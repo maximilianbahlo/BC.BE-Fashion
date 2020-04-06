@@ -19,7 +19,14 @@ codeunit 951 "Time Sheet Approval Management"
         Text010: Label 'Reject for correction';
 
     procedure Submit(var TimeSheetLine: Record "Time Sheet Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSubmit(TimeSheetLine, IsHandled);
+        if isHandled then
+            exit;
+
         with TimeSheetLine do begin
             if Status = Status::Submitted then
                 exit;
@@ -29,11 +36,7 @@ codeunit 951 "Time Sheet Approval Management"
             CalcFields("Total Quantity");
             if "Total Quantity" = 0 then
                 Error(
-                  Text001,
-                  FieldCaption("Time Sheet No."),
-                  "Time Sheet No.",
-                  FieldCaption("Line No."),
-                  "Line No.");
+                  Text001, FieldCaption("Time Sheet No."), "Time Sheet No.", FieldCaption("Line No."), "Line No.");
             case Type of
                 Type::Job:
                     begin
@@ -47,6 +50,7 @@ codeunit 951 "Time Sheet Approval Management"
             end;
             UpdateApproverID;
             Status := Status::Submitted;
+            OnSubmitOnBeforeTimeSheetLineModify(TimeSheetLine);
             Modify(true);
             OnAfterSubmit(TimeSheetLine);
         end;
@@ -60,6 +64,8 @@ codeunit 951 "Time Sheet Approval Management"
             TestField(Status, Status::Submitted);
             Status := Status::Open;
             Modify(true);
+            OnReopenSubmittedOnAfterModify(TimeSheetLine);
+
             OnAfterReopenSubmitted(TimeSheetLine);
         end;
     end;
@@ -75,7 +81,9 @@ codeunit 951 "Time Sheet Approval Management"
             CheckLinkedServiceDoc(TimeSheetLine);
             UpdateApproverID;
             Status := Status::Submitted;
+            OnReopenApprovedOnBeforeTimeSheetLineModify(TimeSheetLine);
             Modify(true);
+
             OnAfterReopenApproved(TimeSheetLine);
         end;
     end;
@@ -88,13 +96,22 @@ codeunit 951 "Time Sheet Approval Management"
             TestField(Status, Status::Submitted);
             CheckApproverPermissions(TimeSheetLine);
             Status := Status::Rejected;
+            OnRejectOnBeforeTimeSheetLineModify(TimeSheetLine);
             Modify(true);
-            OnAfterReject(TimeSheetLine);
         end;
+
+        OnAfterReject(TimeSheetLine);
     end;
 
     procedure Approve(var TimeSheetLine: Record "Time Sheet Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeApprove(TimeSheetLine, IsHandled);
+        if IsHandled then
+            exit;
+
         with TimeSheetLine do begin
             if Status = Status::Approved then
                 exit;
@@ -103,6 +120,7 @@ codeunit 951 "Time Sheet Approval Management"
             Status := Status::Approved;
             "Approved By" := UserId;
             "Approval Date" := Today;
+            OnApproveOnBeforeTimeSheetLineModify(TimeSheetLine);
             Modify(true);
             case Type of
                 Type::Absence:
@@ -110,8 +128,9 @@ codeunit 951 "Time Sheet Approval Management"
                 Type::Service:
                     AfterApproveServiceOrderTmeSheetEntries(TimeSheetLine);
             end;
-            OnAfterApprove(TimeSheetLine);
         end;
+
+        OnAfterApprove(TimeSheetLine);
     end;
 
     local procedure PostAbsence(var TimeSheetLine: Record "Time Sheet Line")
@@ -131,7 +150,7 @@ codeunit 951 "Time Sheet Approval Management"
         TimeSheetDetail.SetRange("Time Sheet Line No.", TimeSheetLine."Line No.");
         if TimeSheetDetail.FindSet(true) then
             repeat
-                EmployeeAbsence.Init;
+                EmployeeAbsence.Init();
                 EmployeeAbsence.Validate("Employee No.", Employee."No.");
                 EmployeeAbsence.Validate("From Date", TimeSheetDetail.Date);
                 EmployeeAbsence.Validate("Cause of Absence Code", TimeSheetDetail."Cause of Absence Code");
@@ -141,7 +160,7 @@ codeunit 951 "Time Sheet Approval Management"
                 EmployeeAbsence.Insert(true);
 
                 TimeSheetDetail.Posted := true;
-                TimeSheetDetail.Modify;
+                TimeSheetDetail.Modify();
                 TimeSheetMgt.CreateTSPostingEntry(
                   TimeSheetDetail,
                   TimeSheetDetail.Quantity,
@@ -151,7 +170,7 @@ codeunit 951 "Time Sheet Approval Management"
             until TimeSheetDetail.Next = 0;
 
         TimeSheetLine.Posted := true;
-        TimeSheetLine.Modify;
+        TimeSheetLine.Modify();
     end;
 
     local procedure CheckApproverPermissions(TimeSheetLine: Record "Time Sheet Line")
@@ -178,7 +197,15 @@ codeunit 951 "Time Sheet Approval Management"
     end;
 
     procedure GetTimeSheetDialogText(ActionType: Option Submit,Reopen; LinesQty: Integer): Text[100]
+    var
+        IsHandled: Boolean;
+        ReturnText: Text[100];
     begin
+        IsHandled := false;
+        OnBeforeGetTimeSheetDialogText(ActionType, LinesQty, ReturnText, IsHandled);
+        if IsHandled then
+            exit(ReturnText);
+
         case ActionType of
             ActionType::Submit:
                 exit(StrSubstNo(Text004, LinesQty));
@@ -188,7 +215,15 @@ codeunit 951 "Time Sheet Approval Management"
     end;
 
     procedure GetManagerTimeSheetDialogText(ActionType: Option Approve,Reopen,Reject; LinesQty: Integer): Text[100]
+    var
+        IsHandled: Boolean;
+        ReturnText: Text[100];
     begin
+        IsHandled := false;
+        OnBeforeGetManagerTimeSheetDialogText(ActionType, LinesQty, ReturnText, IsHandled);
+        if IsHandled then
+            exit(ReturnText);
+
         case ActionType of
             ActionType::Approve,
           ActionType::Reject:
@@ -259,6 +294,51 @@ codeunit 951 "Time Sheet Approval Management"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterApprove(var TimeSheetLine: Record "Time Sheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnApproveOnBeforeTimeSheetLineModify(var TimeSheetLine: Record "Time Sheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRejectOnBeforeTimeSheetLineModify(var TimeSheetLine: Record "Time Sheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnReopenApprovedOnBeforeTimeSheetLineModify(var TimeSheetLine: Record "Time Sheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnReopenSubmittedOnAfterModify(var TimeSheetLine: Record "Time Sheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSubmitOnBeforeTimeSheetLineModify(var TimeSheetLine: Record "Time Sheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeApprove(var TimeSheetLine: Record "Time Sheet Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSubmit(var TimeSheetLine: Record "Time Sheet Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetTimeSheetDialogText(ActionType: Option; LinesQty: Decimal; var ReturnText: text[100]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetManagerTimeSheetDialogText(ActionType: Option; LinesQty: Decimal; var ReturnText: text[100]; var IsHandled: Boolean)
     begin
     end;
 }

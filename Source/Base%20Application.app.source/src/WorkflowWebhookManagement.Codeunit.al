@@ -69,6 +69,7 @@ codeunit 1543 "Workflow Webhook Management"
     procedure GetCanRequestAndCanCancelJournalBatch(GenJournalBatch: Record "Gen. Journal Batch"; var CanRequestBatchApproval: Boolean; var CanCancelBatchApproval: Boolean; var CanRequestLineApprovals: Boolean)
     var
         GenJournalLine: Record "Gen. Journal Line";
+        WorkflowWebhookEntry: Record "Workflow Webhook Entry";
     begin
         // Helper method to check the General Journal Batch and all its lines for ability to request/cancel approval.
         // Journal pages' ribbon buttons only let users request approval for the batch or its individual lines, but not both.
@@ -82,13 +83,15 @@ codeunit 1543 "Workflow Webhook Management"
             exit;
         end;
 
-        GenJournalLine.FindSet;
-        repeat
-            if not CanRequestApproval(GenJournalLine.RecordId) then begin
-                CanRequestLineApprovals := false;
-                exit;
-            end;
-        until GenJournalLine.Next = 0;
+        WorkflowWebhookEntry.SetRange(Response, WorkflowWebhookEntry.Response::Pending);
+        if WorkflowWebhookEntry.FindSet() then
+            repeat
+                if GenJournalLine.Get(WorkflowWebhookEntry."Record ID") then
+                    if (GenJournalLine."Journal Batch Name" = GenJournalBatch.Name) and (GenJournalLine."Journal Template Name" = GenJournalBatch."Journal Template Name") then begin
+                        CanRequestLineApprovals := false;
+                        exit;
+                    end;
+            until WorkflowWebhookEntry.Next() = 0;
 
         CanRequestLineApprovals := true;
     end;
@@ -218,7 +221,7 @@ codeunit 1543 "Workflow Webhook Management"
                     if WorkflowStepArgument."Response User ID" <> UserId then
                         exit(false);
 
-                    UserSetup.Init;
+                    UserSetup.Init();
                     UserSetup.FilterGroup(-1);
                     UserSetup.SetFilter("Approver ID", '%1', UserId);
                     UserSetup.SetFilter(Substitute, '%1', UserId);
@@ -243,7 +246,7 @@ codeunit 1543 "Workflow Webhook Management"
         if IsNullGuid(WorkflowStepInstance.Argument) or not WorkflowStepArgument.Get(WorkflowStepInstance.Argument) then
             Clear(WorkflowStepArgument);
 
-        WorkflowWebhookEntry.Init;
+        WorkflowWebhookEntry.Init();
         WorkflowWebhookEntry."Workflow Step Instance ID" := WorkflowStepInstance.ID;
         WorkflowWebhookEntry."Initiated By User ID" := UserId;
         WorkflowWebhookEntry.Response := GetInitialResponseValue(WorkflowStepInstance.ID, WorkflowStepInstance."Workflow Code",
@@ -267,7 +270,7 @@ codeunit 1543 "Workflow Webhook Management"
             DATABASE::"Gen. Journal Line":
                 begin
                     RecRef.SetTable(GenJournalLine);
-                    WorkflowWebhookEntry."Data ID" := GenJournalLine.Id;
+                    WorkflowWebhookEntry."Data ID" := GenJournalLine.SystemId;
                 end;
             DATABASE::Item:
                 begin
@@ -307,7 +310,7 @@ codeunit 1543 "Workflow Webhook Management"
         ResponseTypeNotExpected := WorkflowStepArgument."Response Type"::"Not Expected";
 
         if WorkflowStepArgument.IsEmpty or (WorkflowStepArgument."Response Type" <> ResponseTypeNotExpected) then begin
-            WorkflowStepInstance.Init;
+            WorkflowStepInstance.Init();
             WorkflowStepInstance.SetRange(ID, WorkflowStepInstanceID);
             WorkflowStepInstance.SetRange("Workflow Code", WorkflowCode);
 
@@ -364,7 +367,7 @@ codeunit 1543 "Workflow Webhook Management"
 
             WorkflowWebhookEntry.SetRange("Record ID", RecordId);
             if WorkflowWebhookEntry.FindFirst then
-                WorkflowWebhookEntry.DeleteAll;
+                WorkflowWebhookEntry.DeleteAll();
         end;
     end;
 

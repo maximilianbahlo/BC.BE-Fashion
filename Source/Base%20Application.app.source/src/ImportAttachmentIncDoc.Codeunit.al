@@ -79,7 +79,7 @@ codeunit 134 "Import Attachment - Inc. Doc."
             "Posting Date" := IncomingDocument."Posting Date";
             if IncomingDocument.Description = '' then begin
                 IncomingDocument.Description := CopyStr(Name, 1, MaxStrLen(IncomingDocument.Description));
-                IncomingDocument.Modify;
+                IncomingDocument.Modify();
             end;
 
             Insert(true);
@@ -94,7 +94,7 @@ codeunit 134 "Import Attachment - Inc. Doc."
     var
         IncomingDocument: Record "Incoming Document";
     begin
-        IncomingDocument.Init;
+        IncomingDocument.Init();
 
         FindOrCreateIncomingDocument(IncomingDocumentAttachment, IncomingDocument);
 
@@ -223,14 +223,14 @@ codeunit 134 "Import Attachment - Inc. Doc."
                         SalesHeader.Get(DocType, DocNo);
                         CreateIncomingDocumentExtended(IncomingDocumentAttachment, IncomingDocument, 0D, '', SalesHeader.RecordId);
                         SalesHeader."Incoming Document Entry No." := IncomingDocument."Entry No.";
-                        SalesHeader.Modify;
+                        SalesHeader.Modify();
                     end;
                 DATABASE::"Purchase Header":
                     begin
                         PurchaseHeader.Get(DocType, DocNo);
                         CreateIncomingDocumentExtended(IncomingDocumentAttachment, IncomingDocument, 0D, '', PurchaseHeader.RecordId);
                         PurchaseHeader."Incoming Document Entry No." := IncomingDocument."Entry No.";
-                        PurchaseHeader.Modify;
+                        PurchaseHeader.Modify();
                     end;
                 else
                     Error(NotSupportedDocTableErr, DocTableNo);
@@ -259,7 +259,7 @@ codeunit 134 "Import Attachment - Inc. Doc."
             GenJournalLine.Get(JnlTemplateName, JnlBatchName, JnlLineNo);
             CreateIncomingDocumentExtended(IncomingDocumentAttachment, IncomingDocument, 0D, '', GenJournalLine.RecordId);
             GenJournalLine."Incoming Document Entry No." := IncomingDocument."Entry No.";
-            GenJournalLine.Modify;
+            GenJournalLine.Modify();
 
             exit(IncomingDocument."Entry No.");
         end;
@@ -295,7 +295,7 @@ codeunit 134 "Import Attachment - Inc. Doc."
             IncomingDocument."Released Date-Time" := CurrentDateTime;
             IncomingDocument."Released By User ID" := UserSecurityId;
         end;
-        IncomingDocument.Modify;
+        IncomingDocument.Modify();
     end;
 
     local procedure GetDocType(var IncomingDocumentAttachment: Record "Incoming Document Attachment"; var IncomingDocument: Record "Incoming Document"; PostingDate: Date; DocNo: Code[20]; var Posted: Boolean): Integer
@@ -378,14 +378,25 @@ codeunit 134 "Import Attachment - Inc. Doc."
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('Replaced with the version accepting a stream.','15.3')]
     procedure ProcessAndUploadPicture(PictureFilePath: Text; var IncomingDocumentAttachmentOriginal: Record "Incoming Document Attachment")
     var
-        IncomingDocumentAttachment: Record "Incoming Document Attachment";
         File: File;
         InStr: InStream;
+    begin
+        File.Open(PictureFilePath);
+        File.CreateInStream(InStr);
+        ProcessAndUploadPicture(InStr, IncomingDocumentAttachmentOriginal);
+        File.Close;
+        if Erase(PictureFilePath) then;
+    end;
+
+    procedure ProcessAndUploadPicture(PictureStream: InStream; var IncomingDocumentAttachmentOriginal: Record "Incoming Document Attachment")
+    var
+        IncomingDocumentAttachment: Record "Incoming Document Attachment";
         OutStr: OutStream;
     begin
-        IncomingDocumentAttachment.Init;
+        IncomingDocumentAttachment.Init();
         IncomingDocumentAttachment.CopyFilters(IncomingDocumentAttachmentOriginal);
 
         CreateNewAttachment(IncomingDocumentAttachment);
@@ -393,16 +404,11 @@ codeunit 134 "Import Attachment - Inc. Doc."
           CopyStr(StrSubstNo(PhotoLbl, IncomingDocumentAttachment."Line No." div 10000), 1, MaxStrLen(IncomingDocumentAttachment.Name));
         IncomingDocumentAttachment.Validate("File Extension", 'jpg');
 
-        File.Open(PictureFilePath);
-        File.CreateInStream(InStr);
         IncomingDocumentAttachment.Content.CreateOutStream(OutStr);
-        CopyStream(OutStr, InStr);
+        CopyStream(OutStr, PictureStream);
 
         IncomingDocumentAttachment.Insert(true);
-        Commit;
-
-        File.Close;
-        if Erase(PictureFilePath) then;
+        Commit();
     end;
 
     [Scope('OnPrem')]

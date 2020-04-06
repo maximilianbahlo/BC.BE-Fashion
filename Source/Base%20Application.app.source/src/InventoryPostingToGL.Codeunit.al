@@ -86,8 +86,8 @@ codeunit 5802 "Inventory Posting To G/L"
         RunOnlyCheck := SetCheckOnly;
         CalledFromTestReport := SetCalledFromTestReport;
 
-        TempGLItemLedgRelation.Reset;
-        TempGLItemLedgRelation.DeleteAll;
+        TempGLItemLedgRelation.Reset();
+        TempGLItemLedgRelation.DeleteAll();
     end;
 
     procedure BufferInvtPosting(var ValueEntry: Record "Value Entry"): Boolean
@@ -101,9 +101,9 @@ codeunit 5802 "Inventory Posting To G/L"
         Result: Boolean;
     begin
         IsHandled := false;
-        OnBeforeBufferInvtPosting(ValueEntry, Result, IsHandled);
+        OnBeforeBufferInvtPosting(ValueEntry, Result, IsHandled, RunOnlyCheck);
         if IsHandled then
-            exit;
+            exit(Result);
 
         with ValueEntry do begin
             GetGLSetup;
@@ -143,8 +143,8 @@ codeunit 5802 "Inventory Posting To G/L"
                 "Item Ledger Entry Type"::Sale:
                     BufferSalesPosting(ValueEntry, CostToPost, CostToPostACY, ExpCostToPost, ExpCostToPostACY);
                 "Item Ledger Entry Type"::"Positive Adjmt.",
-              "Item Ledger Entry Type"::"Negative Adjmt.",
-              "Item Ledger Entry Type"::Transfer:
+                "Item Ledger Entry Type"::"Negative Adjmt.",
+                "Item Ledger Entry Type"::Transfer:
                     BufferAdjmtPosting(ValueEntry, CostToPost, CostToPostACY, ExpCostToPost, ExpCostToPostACY);
                 "Item Ledger Entry Type"::Consumption:
                     BufferConsumpPosting(ValueEntry, CostToPost, CostToPostACY);
@@ -155,7 +155,7 @@ codeunit 5802 "Inventory Posting To G/L"
                 "Item Ledger Entry Type"::"Assembly Output":
                     BufferAsmOutputPosting(ValueEntry, CostToPost, CostToPostACY);
                 "Item Ledger Entry Type"::" ":
-                    BufferCapPosting(ValueEntry, CostToPost, CostToPostACY);
+                    BufferCapacityPosting(ValueEntry, CostToPost, CostToPostACY);
                 else
                     ErrorNonValidCombination(ValueEntry);
             end;
@@ -377,6 +377,8 @@ codeunit 5802 "Inventory Posting To G/L"
                 else
                     ErrorNonValidCombination(ValueEntry);
             end;
+
+        OnAfterBufferOutputPosting(ValueEntry, CostToPost, CostToPostACY, ExpCostToPost, ExpCostToPostACY);
     end;
 
     local procedure BufferConsumpPosting(ValueEntry: Record "Value Entry"; CostToPost: Decimal; CostToPostACY: Decimal)
@@ -399,9 +401,11 @@ codeunit 5802 "Inventory Posting To G/L"
                 else
                     ErrorNonValidCombination(ValueEntry);
             end;
+
+        OnAfterBufferConsumpPosting(TempInvtPostBuf, ValueEntry, PostBufDimNo, CostToPost, CostToPostACY);
     end;
 
-    local procedure BufferCapPosting(ValueEntry: Record "Value Entry"; CostToPost: Decimal; CostToPostACY: Decimal)
+    local procedure BufferCapacityPosting(ValueEntry: Record "Value Entry"; CostToPost: Decimal; CostToPostACY: Decimal)
     begin
         with ValueEntry do
             if "Order Type" = "Order Type"::Assembly then
@@ -438,6 +442,8 @@ codeunit 5802 "Inventory Posting To G/L"
                     else
                         ErrorNonValidCombination(ValueEntry);
                 end;
+
+        OnAfterBufferCapacityPosting(ValueEntry, CostToPost, CostToPostACY);
     end;
 
     local procedure BufferAsmOutputPosting(ValueEntry: Record "Value Entry"; CostToPost: Decimal; CostToPostACY: Decimal)
@@ -571,7 +577,7 @@ codeunit 5802 "Inventory Posting To G/L"
     local procedure GetGLSetup()
     begin
         if not GLSetupRead then begin
-            GLSetup.Get;
+            GLSetup.Get();
             if GLSetup."Additional Reporting Currency" <> '' then
                 Currency.Get(GLSetup."Additional Reporting Currency");
         end;
@@ -581,7 +587,7 @@ codeunit 5802 "Inventory Posting To G/L"
     local procedure GetInvtSetup()
     begin
         if not InvtSetupRead then
-            InvtSetup.Get;
+            InvtSetup.Get();
         InvtSetupRead := true;
     end;
 
@@ -604,13 +610,13 @@ codeunit 5802 "Inventory Posting To G/L"
         SetAccNo(TempInvtPostBuf[PostBufDimNo], ValueEntry, AccType, BalAccType);
         SetPostBufAmounts(TempInvtPostBuf[PostBufDimNo], CostToPost, CostToPostACY, InterimAccount);
         TempInvtPostBuf[PostBufDimNo]."Dimension Set ID" := ValueEntry."Dimension Set ID";
-        OnAfterInitTempInvtPostBuf(TempInvtPostBuf, ValueEntry);
+        OnAfterInitTempInvtPostBuf(TempInvtPostBuf, ValueEntry, PostBufDimNo);
 
         PostBufDimNo := PostBufDimNo + 1;
         SetAccNo(TempInvtPostBuf[PostBufDimNo], ValueEntry, BalAccType, AccType);
         SetPostBufAmounts(TempInvtPostBuf[PostBufDimNo], -CostToPost, -CostToPostACY, InterimAccount);
         TempInvtPostBuf[PostBufDimNo]."Dimension Set ID" := ValueEntry."Dimension Set ID";
-        OnAfterInitTempInvtPostBuf(TempInvtPostBuf, ValueEntry);
+        OnAfterInitTempInvtPostBuf(TempInvtPostBuf, ValueEntry, PostBufDimNo);
 
         OnAfterInitInvtPostBuf(ValueEntry);
     end;
@@ -637,9 +643,9 @@ codeunit 5802 "Inventory Posting To G/L"
         end;
     end;
 
-    local procedure SetAccNo(var InvtPostBuf: Record "Invt. Posting Buffer"; ValueEntry: Record "Value Entry"; AccType: Option; BalAccType: Option)
+    local procedure SetAccNo(var InvtPostBuf: Record "Invt. Posting Buffer"; ValueEntry: Record "Value Entry"; AccType: Enum "Invt. Posting Buffer Account Type"; BalAccType: Enum "Invt. Posting Buffer Account Type")
     var
-        InvtPostSetup: Record "Inventory Posting Setup";
+        InvtPostingSetup: Record "Inventory Posting Setup";
         GenPostingSetup: Record "General Posting Setup";
         IsHandled: Boolean;
     begin
@@ -648,28 +654,30 @@ codeunit 5802 "Inventory Posting To G/L"
             "Account Type" := AccType;
             "Bal. Account Type" := BalAccType;
             "Location Code" := ValueEntry."Location Code";
-            //"Inventory Posting Group" :=
-            //  GetInvPostingGroupCode(ValueEntry,AccType = "Account Type"::"WIP Inventory",ValueEntry."Inventory Posting Group");
-            "Inventory Posting Group" := ValueEntry."Inventory Posting Group";
+            "Inventory Posting Group" :=
+                GetInvPostingGroupCode(ValueEntry, AccType = "Account Type"::"WIP Inventory", ValueEntry."Inventory Posting Group");
             "Gen. Bus. Posting Group" := ValueEntry."Gen. Bus. Posting Group";
             "Gen. Prod. Posting Group" := ValueEntry."Gen. Prod. Posting Group";
             "Posting Date" := ValueEntry."Posting Date";
 
-            OnBeforeGetInvtPostSetup(InvtPostSetup, "Location Code", "Inventory Posting Group");
+            IsHandled := false;
+            OnBeforeGetInvtPostSetup(InvtPostingSetup, "Location Code", "Inventory Posting Group", GenPostingSetup, IsHandled);
+            if not IsHandled then
+                if UseInvtPostSetup then begin
+                    if CalledFromItemPosting then
+                        InvtPostingSetup.Get("Location Code", "Inventory Posting Group")
+                    else
+                        if not InvtPostingSetup.Get("Location Code", "Inventory Posting Group") then
+                            exit;
+                end else begin
+                    if CalledFromItemPosting then
+                        GenPostingSetup.Get("Gen. Bus. Posting Group", "Gen. Prod. Posting Group")
+                    else
+                        if not GenPostingSetup.Get("Gen. Bus. Posting Group", "Gen. Prod. Posting Group") then
+                            exit;
+                end;
 
-            if UseInvtPostSetup then begin
-                if CalledFromItemPosting then
-                    InvtPostSetup.Get("Location Code", "Inventory Posting Group")
-                else
-                    if not InvtPostSetup.Get("Location Code", "Inventory Posting Group") then
-                        exit;
-            end else begin
-                if CalledFromItemPosting then
-                    GenPostingSetup.Get("Gen. Bus. Posting Group", "Gen. Prod. Posting Group")
-                else
-                    if not GenPostingSetup.Get("Gen. Bus. Posting Group", "Gen. Prod. Posting Group") then
-                        exit;
-            end;
+            OnSetAccNoOnAfterGetPostingSetup(InvtPostBuf, InvtPostingSetup, GenPostingSetup, ValueEntry, UseInvtPostSetup());
 
             IsHandled := false;
             OnBeforeSetAccNo(InvtPostBuf, ValueEntry, AccType, BalAccType, CalledFromItemPosting, IsHandled);
@@ -677,44 +685,44 @@ codeunit 5802 "Inventory Posting To G/L"
                 case "Account Type" of
                     "Account Type"::Inventory:
                         if CalledFromItemPosting then
-                            "Account No." := InvtPostSetup.GetInventoryAccount
+                            "Account No." := InvtPostingSetup.GetInventoryAccount
                         else
-                            "Account No." := InvtPostSetup."Inventory Account";
+                            "Account No." := InvtPostingSetup."Inventory Account";
                     "Account Type"::"Inventory (Interim)":
                         if CalledFromItemPosting then
-                            "Account No." := InvtPostSetup.GetInventoryAccountInterim
+                            "Account No." := InvtPostingSetup.GetInventoryAccountInterim
                         else
-                            "Account No." := InvtPostSetup."Inventory Account (Interim)";
+                            "Account No." := InvtPostingSetup."Inventory Account (Interim)";
                     "Account Type"::"WIP Inventory":
                         if CalledFromItemPosting then
-                            "Account No." := InvtPostSetup.GetWIPAccount
+                            "Account No." := InvtPostingSetup.GetWIPAccount
                         else
-                            "Account No." := InvtPostSetup."WIP Account";
+                            "Account No." := InvtPostingSetup."WIP Account";
                     "Account Type"::"Material Variance":
                         if CalledFromItemPosting then
-                            "Account No." := InvtPostSetup.GetMaterialVarianceAccount
+                            "Account No." := InvtPostingSetup.GetMaterialVarianceAccount
                         else
-                            "Account No." := InvtPostSetup."Material Variance Account";
+                            "Account No." := InvtPostingSetup."Material Variance Account";
                     "Account Type"::"Capacity Variance":
                         if CalledFromItemPosting then
-                            "Account No." := InvtPostSetup.GetCapacityVarianceAccount
+                            "Account No." := InvtPostingSetup.GetCapacityVarianceAccount
                         else
-                            "Account No." := InvtPostSetup."Capacity Variance Account";
+                            "Account No." := InvtPostingSetup."Capacity Variance Account";
                     "Account Type"::"Subcontracted Variance":
                         if CalledFromItemPosting then
-                            "Account No." := InvtPostSetup.GetSubcontractedVarianceAccount
+                            "Account No." := InvtPostingSetup.GetSubcontractedVarianceAccount
                         else
-                            "Account No." := InvtPostSetup."Subcontracted Variance Account";
+                            "Account No." := InvtPostingSetup."Subcontracted Variance Account";
                     "Account Type"::"Cap. Overhead Variance":
                         if CalledFromItemPosting then
-                            "Account No." := InvtPostSetup.GetCapOverheadVarianceAccount
+                            "Account No." := InvtPostingSetup.GetCapOverheadVarianceAccount
                         else
-                            "Account No." := InvtPostSetup."Cap. Overhead Variance Account";
+                            "Account No." := InvtPostingSetup."Cap. Overhead Variance Account";
                     "Account Type"::"Mfg. Overhead Variance":
                         if CalledFromItemPosting then
-                            "Account No." := InvtPostSetup.GetMfgOverheadVarianceAccount
+                            "Account No." := InvtPostingSetup.GetMfgOverheadVarianceAccount
                         else
-                            "Account No." := InvtPostSetup."Mfg. Overhead Variance Account";
+                            "Account No." := InvtPostingSetup."Mfg. Overhead Variance Account";
                     "Account Type"::"Inventory Adjmt.":
                         if CalledFromItemPosting then
                             "Account No." := GenPostingSetup.GetInventoryAdjmtAccount
@@ -752,6 +760,8 @@ codeunit 5802 "Inventory Posting To G/L"
                             "Account No." := GenPostingSetup."Invt. Accrual Acc. (Interim)";
                 end;
 
+
+            OnSetAccNoOnBeforeCheckAccNo(InvtPostBuf, InvtPostingSetup, GenPostingSetup, CalledFromItemPosting);
             CheckAccNo("Account No.");
 
             OnAfterSetAccNo(InvtPostBuf, ValueEntry, CalledFromItemPosting);
@@ -796,10 +806,10 @@ codeunit 5802 "Inventory Posting To G/L"
                 end;
 
                 if not (RunOnlyCheck or CalledFromTestReport) then begin
-                    TempGLItemLedgRelation.Init;
+                    TempGLItemLedgRelation.Init();
                     TempGLItemLedgRelation."G/L Entry No." := "Entry No.";
                     TempGLItemLedgRelation."Value Entry No." := ValueEntryNo;
-                    TempGLItemLedgRelation.Insert;
+                    TempGLItemLedgRelation.Insert();
                 end;
             end;
         end;
@@ -859,7 +869,7 @@ codeunit 5802 "Inventory Posting To G/L"
             TempInvtPostToGLTestBuf.Amount := "Cost Amount (Actual)";
             TempInvtPostToGLTestBuf."Value Entry No." := "Entry No.";
             TempInvtPostToGLTestBuf."Dimension Set ID" := "Dimension Set ID";
-            TempInvtPostToGLTestBuf.Insert;
+            TempInvtPostToGLTestBuf.Insert();
         end;
     end;
 
@@ -905,11 +915,11 @@ codeunit 5802 "Inventory Posting To G/L"
     begin
         with GlobalInvtPostBuf do begin
             Reset;
-            OnPostInvtPostBufferOnBeforeFind(GlobalInvtPostBuf);
+            OnPostInvtPostBufferOnBeforeFind(GlobalInvtPostBuf, TempGLItemLedgRelation);
             if not FindSet then
                 exit;
 
-            GenJnlLine.Init;
+            GenJnlLine.Init();
             GenJnlLine."Document No." := DocNo;
             GenJnlLine."External Document No." := ExternalDocNo;
             GenJnlLine.Description := Desc;
@@ -941,20 +951,22 @@ codeunit 5802 "Inventory Posting To G/L"
                             GenJnlCheckLine.RunCheck(GenJnlLine)
                         end
                     else
-                        InsertTempInvtPostToGLTestBuf(GenJnlLine, ValueEntry."Entry No.");
+                        InsertTempInvtPostToGLTestBuf(GenJnlLine, ValueEntry);
                 end;
                 if not CalledFromTestReport and not RunOnlyCheck then
                     CreateGLItemLedgRelation(ValueEntry);
             until Next = 0;
             RunOnlyCheck := RunOnlyCheckSaved;
-            DeleteAll;
+            OnPostInvtPostBufferOnAfterPostInvtPostBuf(GlobalInvtPostBuf, ValueEntry, CalledFromItemPosting);
+
+            DeleteAll();
         end;
     end;
 
     local procedure GetSourceCodeSetup()
     begin
         if not SourceCodeSetupRead then
-            SourceCodeSetup.Get;
+            SourceCodeSetup.Get();
         SourceCodeSetupRead := true;
     end;
 
@@ -992,12 +1004,14 @@ codeunit 5802 "Inventory Posting To G/L"
                   "Location Code", "Inventory Posting Group",
                   "Gen. Bus. Posting Group", "Gen. Prod. Posting Group"),
                 1, MaxStrLen(GenJnlLine.Description));
+
+        OnAfterSetDesc(GenJnlLine, InvtPostBuf);
     end;
 
-    local procedure InsertTempInvtPostToGLTestBuf(GenJnlLine: Record "Gen. Journal Line"; ValueEntryNo: Integer)
+    local procedure InsertTempInvtPostToGLTestBuf(GenJnlLine: Record "Gen. Journal Line"; ValueEntry: Record "Value Entry")
     begin
         with GenJnlLine do begin
-            TempInvtPostToGLTestBuf.Init;
+            TempInvtPostToGLTestBuf.Init();
             TempInvtPostToGLTestBuf."Line No." := GetNextLineNo;
             TempInvtPostToGLTestBuf."Posting Date" := "Posting Date";
             TempInvtPostToGLTestBuf."Document No." := "Document No.";
@@ -1006,8 +1020,7 @@ codeunit 5802 "Inventory Posting To G/L"
             TempInvtPostToGLTestBuf.Amount := Amount;
             TempInvtPostToGLTestBuf."Source Code" := "Source Code";
             TempInvtPostToGLTestBuf."System-Created Entry" := true;
-            //TempInvtPostToGLTestBuf."Value Entry No." := ValueEntry."Entry No.";
-            TempInvtPostToGLTestBuf."Value Entry No." := ValueEntryNo;
+            TempInvtPostToGLTestBuf."Value Entry No." := ValueEntry."Entry No.";
             TempInvtPostToGLTestBuf."Additional-Currency Posting" := "Additional-Currency Posting";
             TempInvtPostToGLTestBuf."Source Currency Code" := "Source Currency Code";
             TempInvtPostToGLTestBuf."Source Currency Amount" := "Source Currency Amount";
@@ -1015,18 +1028,16 @@ codeunit 5802 "Inventory Posting To G/L"
             TempInvtPostToGLTestBuf."Dimension Set ID" := "Dimension Set ID";
             if GlobalInvtPostBuf.UseInvtPostSetup then begin
                 TempInvtPostToGLTestBuf."Location Code" := GlobalInvtPostBuf."Location Code";
-                //TempInvtPostToGLTestBuf."Invt. Posting Group Code" :=
-                //  GetInvPostingGroupCode(
-                //    ValueEntry,
-                //    TempInvtPostToGLTestBuf."Inventory Account Type" = TempInvtPostToGLTestBuf."Inventory Account Type"::"WIP Inventory",
-                //     GlobalInvtPostBuf."Inventory Posting Group")
-                TempInvtPostToGLTestBuf."Invt. Posting Group Code" := GlobalInvtPostBuf."Inventory Posting Group";
-
+                TempInvtPostToGLTestBuf."Invt. Posting Group Code" :=
+                  GetInvPostingGroupCode(
+                    ValueEntry,
+                    TempInvtPostToGLTestBuf."Inventory Account Type" = TempInvtPostToGLTestBuf."Inventory Account Type"::"WIP Inventory",
+                    GlobalInvtPostBuf."Inventory Posting Group")
             end else begin
                 TempInvtPostToGLTestBuf."Gen. Bus. Posting Group" := GlobalInvtPostBuf."Gen. Bus. Posting Group";
                 TempInvtPostToGLTestBuf."Gen. Prod. Posting Group" := GlobalInvtPostBuf."Gen. Prod. Posting Group";
             end;
-            TempInvtPostToGLTestBuf.Insert;
+            TempInvtPostToGLTestBuf.Insert();
         end;
     end;
 
@@ -1036,7 +1047,7 @@ codeunit 5802 "Inventory Posting To G/L"
     begin
         GenJnlPostLine.GetGLReg(GLReg);
         if GlobalPostPerPostGroup then begin
-            TempGLItemLedgRelation.Reset;
+            TempGLItemLedgRelation.Reset();
             TempGLItemLedgRelation.SetRange("G/L Entry No.", GlobalInvtPostBuf."Entry No.");
             TempGLItemLedgRelation.FindSet;
             repeat
@@ -1054,14 +1065,15 @@ codeunit 5802 "Inventory Posting To G/L"
     var
         GLItemLedgRelation: Record "G/L - Item Ledger Relation";
     begin
-        GLItemLedgRelation.Init;
+        GLItemLedgRelation.Init();
         GLItemLedgRelation."G/L Entry No." := GLReg."To Entry No.";
         GLItemLedgRelation."Value Entry No." := TempGLItemLedgRelation."Value Entry No.";
         GLItemLedgRelation."G/L Register No." := GLReg."No.";
         OnBeforeGLItemLedgRelationInsert(GLItemLedgRelation, GlobalInvtPostBuf, GLReg, TempGLItemLedgRelation);
-        GLItemLedgRelation.Insert;
+        GLItemLedgRelation.Insert();
+        OnAfterGLItemLedgRelationInsert();
         TempGLItemLedgRelation."G/L Entry No." := GlobalInvtPostBuf."Entry No.";
-        TempGLItemLedgRelation.Delete;
+        TempGLItemLedgRelation.Delete();
     end;
 
     local procedure UpdateValueEntry(var ValueEntry: Record "Value Entry")
@@ -1082,13 +1094,13 @@ codeunit 5802 "Inventory Posting To G/L"
 
     procedure GetTempInvtPostToGLTestBuf(var InvtPostToGLTestBuf: Record "Invt. Post to G/L Test Buffer")
     begin
-        InvtPostToGLTestBuf.DeleteAll;
+        InvtPostToGLTestBuf.DeleteAll();
         if not TempInvtPostToGLTestBuf.FindSet then
             exit;
 
         repeat
             InvtPostToGLTestBuf := TempInvtPostToGLTestBuf;
-            InvtPostToGLTestBuf.Insert;
+            InvtPostToGLTestBuf.Insert();
         until TempInvtPostToGLTestBuf.Next = 0;
     end;
 
@@ -1118,14 +1130,43 @@ codeunit 5802 "Inventory Posting To G/L"
 
     procedure GetInvtPostBuf(var InvtPostBuf: Record "Invt. Posting Buffer")
     begin
-        InvtPostBuf.DeleteAll;
+        InvtPostBuf.DeleteAll();
 
-        GlobalInvtPostBuf.Reset;
+        GlobalInvtPostBuf.Reset();
         if GlobalInvtPostBuf.FindSet then
             repeat
                 InvtPostBuf := GlobalInvtPostBuf;
-                InvtPostBuf.Insert;
+                InvtPostBuf.Insert();
             until GlobalInvtPostBuf.Next = 0;
+    end;
+
+    local procedure GetInvPostingGroupCode(ValueEntry: Record "Value Entry"; WIPInventory: Boolean; InvPostingGroupCode: Code[20]): Code[20]
+    var
+        Item: Record Item;
+    begin
+        if WIPInventory then begin
+            OnBeforeGetInvPostingGroupCode(ValueEntry, InvPostingGroupCode);
+            if ValueEntry."Source No." <> ValueEntry."Item No." then
+                if Item.Get(ValueEntry."Source No.") then
+                    exit(Item."Inventory Posting Group");
+        end;
+
+        exit(InvPostingGroupCode);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterBufferCapacityPosting(var ValueEntry: Record "Value Entry"; var CostToPost: Decimal; var CostToPostACY: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterBufferConsumpPosting(var TempInvtPostingBuffer: array[4] of Record "Invt. Posting Buffer" temporary; ValueEntry: Record "Value Entry"; var PostBufDimNo: Integer; var CostToPost: Decimal; var CostToPostACY: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterBufferOutputPosting(var ValueEntry: Record "Value Entry"; var CostToPost: Decimal; var CostToPostACY: Decimal; var ExpCostToPost: Decimal; var ExpCostToPostACY: Decimal)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -1143,18 +1184,28 @@ codeunit 5802 "Inventory Posting To G/L"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGLItemLedgRelationInsert()
+    begin
+    end;
+
     [IntegrationEvent(TRUE, false)]
     local procedure OnAfterInitInvtPostBuf(var ValueEntry: Record "Value Entry")
     begin
     end;
 
     [IntegrationEvent(TRUE, false)]
-    local procedure OnAfterInitTempInvtPostBuf(var TempInvtPostBuf: array[4] of Record "Invt. Posting Buffer" temporary; ValueEntry: Record "Value Entry")
+    local procedure OnAfterInitTempInvtPostBuf(var TempInvtPostBuf: array[4] of Record "Invt. Posting Buffer" temporary; ValueEntry: Record "Value Entry"; PostBufDimNo: Integer)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetAccNo(var InvtPostingBuffer: Record "Invt. Posting Buffer"; ValueEntry: Record "Value Entry"; CalledFromItemPosting: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetDesc(var GenJnlLine: Record "Gen. Journal Line"; var InvtPostBuf: Record "Invt. Posting Buffer")
     begin
     end;
 
@@ -1169,7 +1220,7 @@ codeunit 5802 "Inventory Posting To G/L"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeBufferInvtPosting(var ValueEntry: Record "Value Entry"; var Result: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeBufferInvtPosting(var ValueEntry: Record "Value Entry"; var Result: Boolean; var IsHandled: Boolean; RunOnlyCheck: Boolean)
     begin
     end;
 
@@ -1203,6 +1254,11 @@ codeunit 5802 "Inventory Posting To G/L"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetInvPostingGroupCode(var ValueEntry: Record "Value Entry"; var InvPostingGroupCode: Code[20])
+    begin
+    end;
+
     [IntegrationEvent(TRUE, false)]
     local procedure OnBeforeInitInvtPostBuf(var ValueEntry: Record "Value Entry")
     begin
@@ -1214,7 +1270,7 @@ codeunit 5802 "Inventory Posting To G/L"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetInvtPostSetup(var InventoryPostingSetup: Record "Inventory Posting Setup"; LocationCode: Code[10]; InventoryPostingGroup: Code[20])
+    local procedure OnBeforeGetInvtPostSetup(var InventoryPostingSetup: Record "Inventory Posting Setup"; LocationCode: Code[10]; InventoryPostingGroup: Code[20]; var GenPostingSetup: Record "General Posting Setup"; var IsHandled: Boolean)
     begin
     end;
 
@@ -1234,7 +1290,7 @@ codeunit 5802 "Inventory Posting To G/L"
     end;
 
     [IntegrationEvent(TRUE, false)]
-    local procedure OnPostInvtPostBufferOnBeforeFind(var GlobalInvtPostBuf: Record "Invt. Posting Buffer")
+    local procedure OnPostInvtPostBufferOnBeforeFind(var GlobalInvtPostBuf: Record "Invt. Posting Buffer"; var TempGLItemLedgRelation: Record "G/L - Item Ledger Relation")
     begin
     end;
 
@@ -1244,7 +1300,22 @@ codeunit 5802 "Inventory Posting To G/L"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPostInvtPostBufferOnAfterPostInvtPostBuf(var GlobalInvtPostBuf: Record "Invt. Posting Buffer"; var ValueEntry: Record "Value Entry"; CalledFromItemPosting: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostInvtPostBufOnBeforeSetAmt(var GenJournalLine: Record "Gen. Journal Line"; var ValueEntry: Record "Value Entry"; var GlobalInvtPostingBuffer: Record "Invt. Posting Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetAccNoOnAfterGetPostingSetup(var InvtPostBuf: Record "Invt. Posting Buffer"; var InvtPostingSetup: Record "Inventory Posting Setup"; var GenPostingSetup: Record "General Posting Setup"; ValueEntry: Record "Value Entry"; UseInvtPostSetup: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetAccNoOnBeforeCheckAccNo(var InvtPostBuf: Record "Invt. Posting Buffer"; InvtPostingSetup: Record "Inventory Posting Setup"; GenPostingSetup: Record "General Posting Setup"; CalledFromItemPosting: Boolean)
     begin
     end;
 

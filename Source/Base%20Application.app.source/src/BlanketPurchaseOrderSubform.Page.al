@@ -71,7 +71,7 @@ page 510 "Blanket Purchase Order Subform"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
 
@@ -751,7 +751,7 @@ page 510 "Blanket Purchase Order Subform"
 
     trigger OnInit()
     begin
-        PurchasesPayablesSetup.Get;
+        PurchasesPayablesSetup.Get();
         Currency.InitRoundingPrecision;
     end;
 
@@ -865,8 +865,8 @@ page 510 "Blanket Purchase Order Subform"
     local procedure DeltaUpdateTotals()
     begin
         DocumentTotals.PurchaseDeltaUpdateTotals(Rec, xRec, TotalPurchaseLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
-        CurrPage.SaveRecord;
-        SendLineInvoiceDiscountResetNotification;
+        if "Line Amount" <> xRec."Line Amount" then
+            SendLineInvoiceDiscountResetNotification;
     end;
 
     local procedure UpdateEditableOnRow()
@@ -877,7 +877,7 @@ page 510 "Blanket Purchase Order Subform"
     local procedure ShowOrders()
     begin
         CurrentPurchLine := Rec;
-        PurchLine.Reset;
+        PurchLine.Reset();
         PurchLine.SetCurrentKey("Document Type", "Blanket Order No.", "Blanket Order Line No.");
         PurchLine.SetRange("Document Type", PurchLine."Document Type"::Order);
         PurchLine.SetRange("Blanket Order No.", CurrentPurchLine."Document No.");
@@ -888,7 +888,7 @@ page 510 "Blanket Purchase Order Subform"
     local procedure ShowInvoices()
     begin
         CurrentPurchLine := Rec;
-        PurchLine.Reset;
+        PurchLine.Reset();
         PurchLine.SetCurrentKey("Document Type", "Blanket Order No.", "Blanket Order Line No.");
         PurchLine.SetRange("Document Type", PurchLine."Document Type"::Invoice);
         PurchLine.SetRange("Blanket Order No.", CurrentPurchLine."Document No.");
@@ -899,7 +899,7 @@ page 510 "Blanket Purchase Order Subform"
     local procedure ShowReturnOrders()
     begin
         CurrentPurchLine := Rec;
-        PurchLine.Reset;
+        PurchLine.Reset();
         PurchLine.SetCurrentKey("Document Type", "Blanket Order No.", "Blanket Order Line No.");
         PurchLine.SetRange("Document Type", PurchLine."Document Type"::"Return Order");
         PurchLine.SetRange("Blanket Order No.", CurrentPurchLine."Document No.");
@@ -910,7 +910,7 @@ page 510 "Blanket Purchase Order Subform"
     local procedure ShowCreditMemos()
     begin
         CurrentPurchLine := Rec;
-        PurchLine.Reset;
+        PurchLine.Reset();
         PurchLine.SetCurrentKey("Document Type", "Blanket Order No.", "Blanket Order Line No.");
         PurchLine.SetRange("Document Type", PurchLine."Document Type"::"Credit Memo");
         PurchLine.SetRange("Blanket Order No.", CurrentPurchLine."Document No.");
@@ -923,7 +923,7 @@ page 510 "Blanket Purchase Order Subform"
         PurchRcptLine: Record "Purch. Rcpt. Line";
     begin
         CurrentPurchLine := Rec;
-        PurchRcptLine.Reset;
+        PurchRcptLine.Reset();
         PurchRcptLine.SetCurrentKey("Blanket Order No.", "Blanket Order Line No.");
         PurchRcptLine.SetRange("Blanket Order No.", CurrentPurchLine."Document No.");
         PurchRcptLine.SetRange("Blanket Order Line No.", CurrentPurchLine."Line No.");
@@ -935,7 +935,7 @@ page 510 "Blanket Purchase Order Subform"
         PurchInvLine: Record "Purch. Inv. Line";
     begin
         CurrentPurchLine := Rec;
-        PurchInvLine.Reset;
+        PurchInvLine.Reset();
         PurchInvLine.SetCurrentKey("Blanket Order No.", "Blanket Order Line No.");
         PurchInvLine.SetRange("Blanket Order No.", CurrentPurchLine."Document No.");
         PurchInvLine.SetRange("Blanket Order Line No.", CurrentPurchLine."Line No.");
@@ -947,7 +947,7 @@ page 510 "Blanket Purchase Order Subform"
         ReturnShptLine: Record "Return Shipment Line";
     begin
         CurrentPurchLine := Rec;
-        ReturnShptLine.Reset;
+        ReturnShptLine.Reset();
         ReturnShptLine.SetCurrentKey("Blanket Order No.", "Blanket Order Line No.");
         ReturnShptLine.SetRange("Blanket Order No.", CurrentPurchLine."Document No.");
         ReturnShptLine.SetRange("Blanket Order Line No.", CurrentPurchLine."Line No.");
@@ -959,7 +959,7 @@ page 510 "Blanket Purchase Order Subform"
         PurchCrMemoLine: Record "Purch. Cr. Memo Line";
     begin
         CurrentPurchLine := Rec;
-        PurchCrMemoLine.Reset;
+        PurchCrMemoLine.Reset();
         PurchCrMemoLine.SetCurrentKey("Blanket Order No.", "Blanket Order Line No.");
         PurchCrMemoLine.SetRange("Blanket Order No.", CurrentPurchLine."Document No.");
         PurchCrMemoLine.SetRange("Blanket Order Line No.", CurrentPurchLine."Line No.");
@@ -969,6 +969,8 @@ page 510 "Blanket Purchase Order Subform"
     local procedure NoOnAfterValidate()
     begin
         InsertExtendedText(false);
+
+        OnAfterNoOnAfterValidate(Rec, xRec);
     end;
 
     local procedure CrossReferenceNoOnAfterValidat()
@@ -1002,6 +1004,11 @@ page 510 "Blanket Purchase Order Subform"
           DimVisible1, DimVisible2, DimVisible3, DimVisible4, DimVisible5, DimVisible6, DimVisible7, DimVisible8);
 
         Clear(DimMgt);
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterNoOnAfterValidate(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
+    begin
     end;
 
     [IntegrationEvent(false, false)]

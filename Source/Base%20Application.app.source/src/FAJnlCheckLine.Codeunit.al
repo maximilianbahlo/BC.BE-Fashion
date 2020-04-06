@@ -140,7 +140,7 @@ codeunit 5631 "FA Jnl.-Check Line"
         DeprBookCode: Code[10];
         PostingDate: Date;
         FAPostingDate: Date;
-        FAPostingType: Option "Acquisition Cost",Depreciation,"Write-Down",Appreciation,"Custom 1","Custom 2",Disposal,Maintenance,"Salvage Value";
+        FAPostingType: Enum "FA Journal Line FA Posting Type";
         FieldErrorText: Text[250];
         Text016: Label '%1 + %2 must be %3.';
         Text017: Label '%1 + %2 must be -%3.';
@@ -195,7 +195,7 @@ codeunit 5631 "FA Jnl.-Check Line"
     local procedure CheckJnlLine()
     begin
         FA.Get(FANo);
-        FASetup.Get;
+        FASetup.Get();
         DeprBook.Get(DeprBookCode);
         FADeprBook.Get(FANo, DeprBookCode);
         CheckFAPostingDate;
@@ -235,7 +235,7 @@ codeunit 5631 "FA Jnl.-Check Line"
                     AllowPostingTo := UserSetup."Allow FA Posting To";
                 end;
             if (AllowPostingFrom = 0D) and (AllowPostingTo = 0D) then begin
-                FASetup.Get;
+                FASetup.Get();
                 AllowPostingFrom := FASetup."Allow FA Posting From";
                 AllowPostingTo := FASetup."Allow FA Posting To";
             end;
@@ -290,6 +290,9 @@ codeunit 5631 "FA Jnl.-Check Line"
             FAPostingType::"Salvage Value":
                 GLIntegration := false;
         end;
+
+        OnAfterSetGLIntegration(FAPostingType, GLIntegration, GenJnlPosting);
+
         if GLIntegration and not GenJnlPosting then
             FAJnlLine.FieldError(
               "FA Posting Type",
@@ -460,8 +463,13 @@ codeunit 5631 "FA Jnl.-Check Line"
                         "Salvage Value" <> 0:
                             FieldError("Salvage Value", FieldErrorText);
                         Quantity <> 0:
-                            if "FA Posting Type" <> "FA Posting Type"::Maintenance then
-                                FieldError(Quantity, FieldErrorText);
+                            begin
+                                IsHandled := false;
+                                OnCheckConsistencyOnBeforeCheckQuantity(GenJnlLine, IsHandled);
+                                if not IsHandled then
+                                    if "FA Posting Type" <> "FA Posting Type"::Maintenance then
+                                        FieldError(Quantity, FieldErrorText);
+                            end;
                         "Insurance No." <> '':
                             FieldError("Insurance No.", FieldErrorText);
                     end;
@@ -556,6 +564,11 @@ codeunit 5631 "FA Jnl.-Check Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckFAJnlLine(var FAJnlLine: Record "FA Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetGLIntegration(FAPostingType: Enum "FA Journal Line FA Posting Type"; var GLIntegration: Boolean; GnlJnlPosting: Boolean)
     begin
     end;
 

@@ -421,7 +421,7 @@ report 1322 "Standard Purchase - Order"
                 column(Type_PurchLine; Format(Type, 0, 2))
                 {
                 }
-                column(No_PurchLine; "No.")
+                column(No_PurchLine; ItemNo)
                 {
                 }
                 column(Desc_PurchLine; Description)
@@ -513,6 +513,30 @@ report 1322 "Standard Purchase - Order"
                 column(JobTaskNo_PurchLine_Lbl; JobTaskNoLbl)
                 {
                 }
+                column(PlannedReceiptDateLbl; PlannedReceiptDateLbl)
+                {
+                }
+                column(PlannedReceiptDate; Format("Planned Receipt Date", 0, 4))
+                {
+                }
+                column(ExpectedReceiptDateLbl; ExpectedReceiptDateLbl)
+                {
+                }
+                column(ExpectedReceiptDate; Format("Expected Receipt Date", 0, 4))
+                {
+                }
+                column(PromisedReceiptDateLbl; PromisedReceiptDateLbl)
+                {
+                }
+                column(PromisedReceiptDate; Format("Promised Receipt Date", 0, 4))
+                {
+                }
+                column(RequestedReceiptDateLbl; RequestedReceiptDateLbl)
+                {
+                }
+                column(RequestedReceiptDate; Format("Requested Receipt Date", 0, 4))
+                {
+                }
 
                 trigger OnAfterGetRecord()
                 begin
@@ -520,8 +544,14 @@ report 1322 "Standard Purchase - Order"
                     TotalSubTotal += "Line Amount";
                     TotalInvoiceDiscountAmount -= "Inv. Discount Amount";
                     TotalAmount += Amount;
+
+                    ItemNo := "No.";
+
+                    if "Vendor Item No." <> '' then
+                        ItemNo := "Vendor Item No.";
+
                     if "Cross-Reference No." <> '' then
-                        "No." := "Cross-Reference No.";
+                        ItemNo := "Cross-Reference No.";
 
                     FormatDocument.SetPurchaseLine("Purchase Line", FormattedQuanitity, FormattedDirectUnitCost);
                 end;
@@ -583,8 +613,8 @@ report 1322 "Standard Purchase - Order"
                 begin
                     Clear(TempPurchLine);
                     Clear(PurchPost);
-                    TempPurchLine.DeleteAll;
-                    TempVATAmountLine.DeleteAll;
+                    TempPurchLine.DeleteAll();
+                    TempVATAmountLine.DeleteAll();
                     PurchPost.GetPurchLines("Purchase Header", TempPurchLine, 0);
                     TempPurchLine.CalcVATAmountLines(0, "Purchase Header", TempPurchLine, TempVATAmountLine);
                     TempPurchLine.UpdateVATOnLines(0, "Purchase Header", TempPurchLine, TempVATAmountLine);
@@ -594,7 +624,7 @@ report 1322 "Standard Purchase - Order"
                       TempVATAmountLine.GetTotalVATDiscount("Purchase Header"."Currency Code", "Purchase Header"."Prices Including VAT");
                     TotalAmountInclVAT := TempVATAmountLine.GetTotalAmountInclVAT;
 
-                    TempPrepaymentInvLineBuffer.DeleteAll;
+                    TempPrepaymentInvLineBuffer.DeleteAll();
                     PurchasePostPrepayments.GetPurchLines("Purchase Header", 0, TempPrepmtPurchLine);
                     if not TempPrepmtPurchLine.IsEmpty then begin
                         PurchasePostPrepayments.GetPurchLinesToDeduct("Purchase Header", TempPurchLine);
@@ -654,7 +684,7 @@ report 1322 "Standard Purchase - Order"
                 trigger OnPreDataItem()
                 begin
                     if VATAmount = 0 then
-                        CurrReport.Break;
+                        CurrReport.Break();
                     SetRange(Number, 1, TempVATAmountLine.Count);
                 end;
             }
@@ -693,7 +723,7 @@ report 1322 "Standard Purchase - Order"
                        ("Purchase Header"."Currency Code" = '') or
                        (TempVATAmountLine.GetTotalVATAmount = 0)
                     then
-                        CurrReport.Break;
+                        CurrReport.Break();
 
                     SetRange(Number, 1, TempVATAmountLine.Count);
 
@@ -763,10 +793,10 @@ report 1322 "Standard Purchase - Order"
                 begin
                     if Number = 1 then begin
                         if not TempPrepaymentInvLineBuffer.Find('-') then
-                            CurrReport.Break;
+                            CurrReport.Break();
                     end else
                         if TempPrepaymentInvLineBuffer.Next = 0 then
-                            CurrReport.Break;
+                            CurrReport.Break();
 
                     if "Purchase Header"."Prices Including VAT" then
                         PrepmtLineAmount := TempPrepaymentInvLineBuffer."Amount Incl. VAT"
@@ -894,9 +924,9 @@ report 1322 "Standard Purchase - Order"
 
     trigger OnInitReport()
     begin
-        GLSetup.Get;
-        CompanyInfo.Get;
-        PurchSetup.Get;
+        GLSetup.Get();
+        CompanyInfo.Get();
+        PurchSetup.Get();
         CompanyInfo.CalcFields(Picture);
     end;
 
@@ -928,7 +958,7 @@ report 1322 "Standard Purchase - Order"
         OrderNoCaptionLbl: Label 'Order No.';
         PageCaptionLbl: Label 'Page';
         DocumentDateCaptionLbl: Label 'Document Date';
-        DirectUniCostCaptionLbl: Label 'Unit Price';
+        DirectUniCostCaptionLbl: Label 'Direct Unit Cost';
         PurchLineLineDiscCaptionLbl: Label 'Discount %';
         VATDiscountAmountCaptionLbl: Label 'Payment Discount on VAT';
         PaymentDetailsCaptionLbl: Label 'Payment Details';
@@ -1041,6 +1071,11 @@ report 1322 "Standard Purchase - Order"
         UnitPriceLbl: Label 'Unit Price (LCY)';
         JobNoLbl: Label 'Job No.';
         JobTaskNoLbl: Label 'Job Task No.';
+        PromisedReceiptDateLbl: Label 'Promised Receipt Date';
+        RequestedReceiptDateLbl: Label 'Requested Receipt Date';
+        ExpectedReceiptDateLbl: Label 'Expected Receipt Date';
+        PlannedReceiptDateLbl: Label 'Planned Receipt Date';
+        ItemNo: Text;
 
     procedure InitializeRequest(LogInteractionParam: Boolean)
     begin

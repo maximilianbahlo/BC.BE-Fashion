@@ -10,7 +10,7 @@ codeunit 412 "SMTP Test Mail"
         Address: Text;
     begin
         Mail.CollectCurrentUserEmailAddresses(TempNameValueBuffer);
-        TempNameValueBuffer.Reset;
+        TempNameValueBuffer.Reset();
         if TempNameValueBuffer.FindSet then
             repeat
                 if AddressChoice <> '' then
@@ -50,14 +50,20 @@ codeunit 412 "SMTP Test Mail"
         SMTPMail: Codeunit "SMTP Mail";
         MailManagement: Codeunit "Mail Management";
         SendToList: List of [Text];
+        SenderEmail: Text;
     begin
         SMTPMailSetup.GetSetup;
 
         SendToList.Add(EmailAddress);
 
+        if SMTPMailSetup.Authentication = SMTPMailSetup.Authentication::Anonymous then
+            SenderEmail := EmailAddress
+        else
+            SenderEmail := MailManagement.GetSenderEmailAddress;
+
         SMTPMail.CreateMessage(
           '',
-          MailManagement.GetSenderEmailAddress,
+          SenderEmail,
           SendToList,
           TestMailTitleTxt,
           StrSubstNo(
@@ -68,7 +74,8 @@ codeunit 412 "SMTP Test Mail"
             SMTPMailSetup.Authentication,
             SMTPMailSetup."Secure Connection",
             ServiceInstanceId,
-            TenantId));
+            TenantId),
+            true);
 
         SMTPMail.SendShowError();
     end;

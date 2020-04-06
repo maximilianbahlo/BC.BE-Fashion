@@ -51,7 +51,7 @@ page 5936 "Service Credit Memo Subform"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
@@ -110,7 +110,7 @@ page 5936 "Service Credit Memo Subform"
                     trigger OnDrillDown()
                     begin
                         CurrPage.SaveRecord;
-                        Commit;
+                        Commit();
                         ShowReservationEntries(true);
                         UpdateForm(true);
                     end;
@@ -453,7 +453,7 @@ page 5936 "Service Credit Memo Subform"
         ReserveServLine: Codeunit "Service Line-Reserve";
     begin
         if (Quantity <> 0) and ItemExists("No.") then begin
-            Commit;
+            Commit();
             if not ReserveServLine.DeleteLineConfirm(Rec) then
                 exit(false);
             ReserveServLine.DeleteLine(Rec);
@@ -489,7 +489,7 @@ page 5936 "Service Credit Memo Subform"
         CODEUNIT.Run(CODEUNIT::"Service-Disc. (Yes/No)", Rec);
     end;
 
-    local procedure InsertExtendedText(Unconditionally: Boolean)
+    procedure InsertExtendedText(Unconditionally: Boolean)
     begin
         OnBeforeInsertExtendedText(Rec);
         if TransferExtendedText.ServCheckIfAnyExtText(Rec, Unconditionally) then begin

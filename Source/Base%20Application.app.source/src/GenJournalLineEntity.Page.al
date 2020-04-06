@@ -2,7 +2,7 @@ page 6407 "Gen. Journal Line Entity"
 {
     Caption = 'workflowGenJournalLines', Locked = true;
     DelayedInsert = true;
-    ODataKeyFields = Id;
+    ODataKeyFields = SystemId;
     PageType = List;
     SourceTable = "Gen. Journal Line";
 
@@ -842,7 +842,7 @@ page 6407 "Gen. Journal Line Entity"
                     ApplicationArea = All;
                     Caption = 'Check Transmitted', Locked = true;
                 }
-                field(id; Id)
+                field(id; GlobalSystemId)
                 {
                     ApplicationArea = All;
                     Caption = 'Id', Locked = true;
@@ -884,5 +884,34 @@ page 6407 "Gen. Journal Line Entity"
     actions
     {
     }
+
+    var
+        GlobalSystemId: Guid;
+
+    trigger OnAfterGetRecord()
+    begin
+        GlobalSystemId := SystemId;
+    end;
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        Clear(GlobalSystemId);
+    end;
+
+    trigger OnInsertRecord(BelowxRec: Boolean): Boolean
+    begin
+        // List type Page does not support exposing SystemId thus GlobalSystemId is used.
+        if (not IsNullGuid(GlobalSystemId)) then begin
+            SystemId := GlobalSystemId;
+            Insert(true, true);
+        end
+        else begin
+            Insert(true);
+            GlobalSystemId := SystemId;
+        end;
+
+        // Record is inserted thus the table trigger is skipped.
+        exit(false);
+    end;
 }
 

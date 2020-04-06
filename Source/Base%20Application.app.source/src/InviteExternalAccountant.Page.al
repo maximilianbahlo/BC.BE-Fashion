@@ -22,11 +22,13 @@ page 9033 "Invite External Accountant"
                         Visible = FirstStepVisible;
                         group(Control24)
                         {
-                            Caption = 'This Invite External Accountant feature allows your organization to share its data with an external party either through the use of a separate portal or through the external party''s access to your organization''s online services account. Microsoft has no control over the third-party''s use of your data. You are responsible for ensuring that you have separate agreements in place with any such external user governing such external user''s access to and use of your data.';
+                            InstructionalText = 'This Invite External Accountant feature allows your organization to share its data with an external party either through the use of a separate portal or through the external party''s access to your organization''s online services account. Microsoft has no control over the third-party''s use of your data. You are responsible for ensuring that you have separate agreements in place with any such external user governing such external user''s access to and use of your data.';
+                            ShowCaption = false;
                             Visible = FirstStepVisible;
                             group("By clicking 'I Accept', you consent to share your organization's data with external parties you designate.")
                             {
-                                Caption = 'By clicking ''I Accept'', you consent to share your organization''s data with external parties you designate.';
+                                InstructionalText = 'By clicking ''I Accept'', you consent to share your organization''s data with external parties you designate.';
+                                ShowCaption = false;
                                 Visible = FirstStepVisible;
                                 field(DataPrivacy; DataPrivacyAccepted)
                                 {
@@ -36,7 +38,7 @@ page 9033 "Invite External Accountant"
 
                                     trigger OnValidate()
                                     begin
-                                        NextActionEnabled := true;
+                                        NextActionEnabled := DataPrivacyAccepted;
                                     end;
                                 }
                                 group(Control7)
@@ -56,25 +58,26 @@ page 9033 "Invite External Accountant"
                 Visible = DefineInformationStepVisible;
                 group(Control20)
                 {
-                    InstructionalText = 'Please enter the email address of the accountant.';
                     ShowCaption = false;
                     Visible = DefineInformationStepVisible;
                     field(NewUserEmailAddress; NewUserEmailAddress)
                     {
                         ApplicationArea = Basic, Suite;
-                        ShowCaption = false;
+                        Caption = 'Email Address';
+                        ShowCaption = true;
                         ShowMandatory = true;
+                        ToolTip = 'AAD email address of accountant.';
                     }
                 }
                 group(Control25)
                 {
-                    InstructionalText = 'Please enter the first name.';
                     ShowCaption = false;
                     Visible = DefineInformationStepVisible;
                     field(NewFirstName; NewFirstName)
                     {
                         ApplicationArea = Basic, Suite;
-                        ShowCaption = false;
+                        Caption = 'First Name';
+                        ShowCaption = true;
                         ShowMandatory = true;
 
                         trigger OnValidate()
@@ -85,13 +88,13 @@ page 9033 "Invite External Accountant"
                 }
                 group(Control15)
                 {
-                    InstructionalText = 'Please enter the last name.';
                     ShowCaption = false;
                     Visible = DefineInformationStepVisible;
                     field(NewLastName; NewLastName)
                     {
                         ApplicationArea = Basic, Suite;
-                        ShowCaption = false;
+                        Caption = 'Last Name';
+                        ShowCaption = true;
                         ShowMandatory = true;
                     }
                 }
@@ -104,6 +107,7 @@ page 9033 "Invite External Accountant"
                         ApplicationArea = Basic, Suite;
                         MultiLine = true;
                         ShowCaption = false;
+                        RowSpan = 8;
                     }
                 }
             }
@@ -163,12 +167,9 @@ page 9033 "Invite External Accountant"
                 begin
                     if Step = Step::DefineInformation then begin
                         if (NewUserEmailAddress <> '') and (NewFirstName <> '') and (NewLastName <> '') and (NewUserWelcomeEmail <> '') then begin
-                            if InviteExternalAccountant.InvokeEmailAddressIsAADAccount(NewUserEmailAddress, ErrorMessage) then begin
-                                Invite;
-                                OnInvitationEnd(WasInvitationSuccessful, InvitationResult, TargetLicense);
-                                NextStep(false);
-                            end else
-                                Error(ErrorMessage);
+                            Invite;
+                            OnInvitationEnd(WasInvitationSuccessful, InvitationResult, TargetLicense);
+                            NextStep(false);
                         end else
                             Error(NotAllFieldsEnteredErrorErr);
                     end else
@@ -263,7 +264,7 @@ page 9033 "Invite External Accountant"
         EmailClosingTxt: Label 'Best Regards,';
         SaaSOnlyErrorErr: Label 'This functionality is not intended for on premises.';
         InviteProgress: Text;
-        InvitationErrorTxt: Label 'Inviting external accountant failed while doing the %1.  %2', Comment = '%1=part of the invite process, e.g. invite, profile update, license assignment.  %2 =the error message.';
+        InvitationErrorTxt: Label 'Inviting the external accountant failed while doing the %1.\\You can invite accountant manually instead. For more information, see this Help article:\https://go.microsoft.com/fwlink/?linkid=2114063', Comment = '%1=part of the invite process, e.g. invite, profile update, license assignment.';
         InviteTxt: Label 'invite';
         ProfileUpdateTxt: Label 'profile update';
         LicenseAssignmentTxt: Label 'license assignment';
@@ -277,6 +278,7 @@ page 9033 "Invite External Accountant"
         OpenTheFollowingLinkTxt: Label 'Open the following link to verify that you can log in.';
         ToAddMyCompanyTxt: Label 'To add my company to your Accountant Hub, click <a href="%1">here</a>.', Comment = '%1=Link for creating a client in the Accountant Hub.';
         EmailNotUsingAccountantPortalTxt: Label 'Not using the Accountant Hub?  Click <a href="https://dynamics.microsoft.com/en-us/business-central/accountants">here</a> to learn more.', Comment = '{Do not translate html portion.}';
+        LicenseAlreadyAssignedTxt: Label 'A license is already assigned to %1.', Comment = '%1 - user email';
         InvitationResult: Text;
         FailureTxt: Label 'Failure';
         SuccessTxt: Label 'Success';
@@ -350,43 +352,54 @@ page 9033 "Invite External Accountant"
              NewUserEmailAddress, GetWebClientUrl, InvitedUserId, InviteRedeemUrl, ErrorMessage)
         then begin
             InvitationResult := FailureTxt;
-            InviteProgress := StrSubstNo(InvitationErrorTxt, InviteTxt, ErrorMessage);
+            InviteProgress := StrSubstNo(InvitationErrorTxt, InviteTxt);
+            InviteExternalAccountant.SendTelemetryForWizardFailure(InviteTxt, ErrorMessage);
             ProgressWindow.Close;
             exit;
         end;
 
         if not InviteExternalAccountant.TryGetGuestGraphUser(InvitedUserId, GuestGraphUser) then begin
             InvitationResult := FailureTxt;
-            InviteProgress := StrSubstNo(InvitationErrorTxt, InviteTxt, ErrorMessage);
+            InviteProgress := StrSubstNo(InvitationErrorTxt, InviteTxt);
+            InviteExternalAccountant.SendTelemetryForWizardFailure(InviteTxt, ErrorMessage);
             ProgressWindow.Close;
             exit;
         end;
 
-        AzureADGraph.GetTenantDetail(TenantDetail);
+        if not InviteExternalAccountant.IsLicenseAlreadyAssigned(GuestGraphUser) then begin
+            AzureADGraph.GetTenantDetail(TenantDetail);
 
-        if not InviteExternalAccountant.InvokeUserProfileUpdateRequest(GuestGraphUser,
-             TenantDetail.CountryLetterCode, ErrorMessage)
-        then begin
-            InvitationResult := FailureTxt;
-            InviteProgress := StrSubstNo(InvitationErrorTxt, ProfileUpdateTxt, ErrorMessage);
-            ProgressWindow.Close;
-            exit;
-        end;
+            if not InviteExternalAccountant.InvokeUserProfileUpdateRequest(GuestGraphUser,
+                TenantDetail.CountryLetterCode, ErrorMessage)
+            then begin
+                InvitationResult := FailureTxt;
+                InviteProgress := StrSubstNo(InvitationErrorTxt, ProfileUpdateTxt);
+                InviteExternalAccountant.SendTelemetryForWizardFailure(ProfileUpdateTxt, ErrorMessage);
+                ProgressWindow.Close;
+                exit;
+            end;
 
-        if not InviteExternalAccountant.InvokeUserAssignLicenseRequest(GuestGraphUser, TargetLicense, ErrorMessage) then begin
-            InvitationResult := FailureTxt;
-            InviteProgress := StrSubstNo(InvitationErrorTxt, LicenseAssignmentTxt, ErrorMessage);
-            ProgressWindow.Close;
-            exit;
-        end;
+            if not InviteExternalAccountant.InvokeUserAssignLicenseRequest(GuestGraphUser, TargetLicense, ErrorMessage) then begin
+                InvitationResult := FailureTxt;
+                InviteProgress := StrSubstNo(InvitationErrorTxt, LicenseAssignmentTxt);
+                InviteExternalAccountant.SendTelemetryForWizardFailure(LicenseAssignmentTxt, ErrorMessage);
+                ProgressWindow.Close;
+                exit;
+            end;
+
+            InviteExternalAccountant.CreateNewUser(InvitedUserId);
+        end else
+            Message(StrSubstNo(LicenseAlreadyAssignedTxt, NewUserEmailAddress));
 
         SendToList.Add(NewUserEmailAddress);
 
         SMTPMail.CreateMessage('', MailManagement.GetSenderEmailAddress, SendToList,
-          StrSubstNo(EmailSubjectTxt, PRODUCTNAME.Marketing), DefineFullEmailBody(NewUserWelcomeEmail));
+          StrSubstNo(EmailSubjectTxt, PRODUCTNAME.Marketing), DefineFullEmailBody(NewUserWelcomeEmail), true);
+
         if not SMTPMail.Send then begin
             InvitationResult := FailureTxt;
-            InviteProgress := StrSubstNo(InvitationErrorTxt, EmailTxt, EmailErrorTxt);
+            InviteProgress := StrSubstNo(InvitationErrorTxt, EmailTxt);
+            InviteExternalAccountant.SendTelemetryForWizardFailure(EmailTxt, EmailErrorTxt);
             ProgressWindow.Close;
             exit;
         end;
@@ -396,21 +409,18 @@ page 9033 "Invite External Accountant"
         InvitationResult := SuccessTxt;
         WasInvitationSuccessful := true;
         InviteProgress := StrSubstNo(InvitationSuccessTxt, NewFirstName, NewLastName);
-        CurrPage.Update(false);
         InviteExternalAccountant.UpdateAssistedSetup;
-        InviteExternalAccountant.CreateNewUser(InvitedUserId);
+
+        CurrPage.Update(false);
     end;
 
     local procedure ResetControls()
     begin
         FirstStepVisible := false;
         DefineInformationStepVisible := false;
-        NextActionEnabled := false;
+        NextActionEnabled := DataPrivacyAccepted;
 
         BackActionEnabled := true;
-
-        if DataPrivacyAccepted then
-            NextActionEnabled := true;
 
         CloseActionVisible := false;
     end;

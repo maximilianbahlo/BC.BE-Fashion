@@ -150,20 +150,20 @@ table 1650 "Curr. Exch. Rate Update Setup"
         if DataExchDef.Get(DataExchCode) then
             exit;
 
-        DataExchDef.Init;
+        DataExchDef.Init();
         DataExchDef.Code := DataExchCode;
         DataExchDef.Name := Code;
         DataExchDef.Type := DataExchDef.Type::"Generic Import";
         DataExchDef."Reading/Writing Codeunit" := CODEUNIT::"Import XML File to Data Exch.";
         DataExchDef.Insert(true);
 
-        DataExchLineDef.Init;
+        DataExchLineDef.Init();
         DataExchLineDef."Data Exch. Def Code" := DataExchDef.Code;
         DataExchLineDef.Code := DataExchangeLineDefCodeTxt;
         DataExchLineDef.Name := DataExchangeLineDefNameTxt;
         DataExchLineDef.Insert(true);
 
-        DataExchMapping.Init;
+        DataExchMapping.Init();
         DataExchMapping."Data Exch. Def Code" := DataExchDef.Code;
         DataExchMapping."Data Exch. Line Def Code" := DataExchangeLineDefCodeTxt;
         DataExchMapping.Name := DataExchangeMappingDefNameTxt;
@@ -234,7 +234,7 @@ table 1650 "Curr. Exch. Rate Update Setup"
             CODEUNIT.Run(CODEUNIT::"Set Up Curr Exch Rate Service");
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterGetWebServiceURL(var ServiceURL: Text)
     begin
     end;
@@ -245,21 +245,13 @@ table 1650 "Curr. Exch. Rate Update Setup"
     end;
 
     local procedure LogTelemetryWhenServiceEnabled()
-    var
-        ServiceURL: Text;
     begin
-        GetWebServiceURL(ServiceURL);
         SendTraceTag('00008AE', TelemetryCategoryTok, VERBOSITY::Normal, ExchRateServiceEnabledTxt, DATACLASSIFICATION::SystemMetadata);
-        SendTraceTag('00008AF', TelemetryCategoryTok, VERBOSITY::Normal, ServiceURL, DATACLASSIFICATION::SystemMetadata);
     end;
 
     local procedure LogTelemetryWhenServiceDisabled()
-    var
-        ServiceURL: Text;
     begin
-        GetWebServiceURL(ServiceURL);
         SendTraceTag('00008AG', TelemetryCategoryTok, VERBOSITY::Normal, ExchRateServiceDisabledTxt, DATACLASSIFICATION::SystemMetadata);
-        SendTraceTag('00008AH', TelemetryCategoryTok, VERBOSITY::Normal, ServiceURL, DATACLASSIFICATION::SystemMetadata);
     end;
 
     local procedure LogTelemetryWhenServiceCreated()

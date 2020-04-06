@@ -91,21 +91,21 @@ codeunit 99000854 "Inventory Profile Offsetting"
         ItemTrackingCode: Record "Item Tracking Code";
     begin
         ManufacturingSetup := ManufacturingSetup2;
-        InvtSetup.Get;
+        InvtSetup.Get();
         CurrTemplateName := TemplateName;
         CurrWorksheetName := WorksheetName;
-        InventoryProfile.Reset;
-        InventoryProfile.DeleteAll;
-        TempSKU.Reset;
-        TempSKU.DeleteAll;
+        InventoryProfile.Reset();
+        InventoryProfile.DeleteAll();
+        TempSKU.Reset();
+        TempSKU.DeleteAll();
         Clear(TempSKU);
-        TempTransferSKU.Reset;
-        TempTransferSKU.DeleteAll;
+        TempTransferSKU.Reset();
+        TempTransferSKU.DeleteAll();
         Clear(TempTransferSKU);
-        TempTrkgReservEntry.Reset;
-        TempTrkgReservEntry.DeleteAll;
-        TempItemTrkgEntry.Reset;
-        TempItemTrkgEntry.DeleteAll;
+        TempTrkgReservEntry.Reset();
+        TempTrkgReservEntry.DeleteAll();
+        TempItemTrkgEntry.Reset();
+        TempItemTrkgEntry.DeleteAll();
         PlanMRP := MRPPlanning;
         if Item."Item Tracking Code" <> '' then begin
             ItemTrackingCode.Get(Item."Item Tracking Code");
@@ -121,11 +121,11 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
     local procedure CreateTempSKUForLocation(ItemNo: Code[20]; LocationCode: Code[10])
     begin
-        TempSKU.Init;
+        TempSKU.Init();
         TempSKU."Item No." := ItemNo;
         TransferPlanningParameters(TempSKU);
         TempSKU."Location Code" := LocationCode;
-        TempSKU.Insert;
+        TempSKU.Insert();
     end;
 
     local procedure DemandToInvtProfile(var InventoryProfile: Record "Inventory Profile"; var Item: Record Item; ToDate: Date)
@@ -161,8 +161,8 @@ codeunit 99000854 "Inventory Profile Offsetting"
     var
         CopyOfItem: Record Item;
     begin
-        InventoryProfile.Reset;
-        ItemLedgEntry.Reset;
+        InventoryProfile.Reset();
+        ItemLedgEntry.Reset();
         InventoryProfile.SetCurrentKey("Line No.");
 
         CopyOfItem.Copy(Item);
@@ -187,12 +187,12 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if InventoryProfile.IsSupply then begin
             if InventoryProfile."Due Date" > ToDate then
                 InventoryProfile."Planning Flexibility" := InventoryProfile."Planning Flexibility"::None;
-            InventoryProfile.Insert;
+            InventoryProfile.Insert();
         end else
             if InventoryProfile."Due Date" <= ToDate then begin
                 InventoryProfile.ChangeSign;
                 InventoryProfile."Planning Flexibility" := InventoryProfile."Planning Flexibility"::None;
-                InventoryProfile.Insert;
+                InventoryProfile.Insert();
             end;
     end;
 
@@ -207,13 +207,13 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     IsHandled := false;
                     OnAfterFindLinesWithItemToPlan(SalesLine, IsHandled);
                     if not IsHandled then begin
-                        InventoryProfile.Init;
+                        InventoryProfile.Init();
                         InventoryProfile."Line No." := NextLineNo;
                         InventoryProfile.TransferFromSalesLine(SalesLine, TempItemTrkgEntry);
                         if InventoryProfile.IsSupply then
                             InventoryProfile.ChangeSign;
                         InventoryProfile."MPS Order" := true;
-                        InventoryProfile.Insert;
+                        InventoryProfile.Insert();
                     end;
                 end;
             until SalesLine.Next = 0;
@@ -224,12 +224,12 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     IsHandled := false;
                     OnAfterFindLinesWithItemToPlan(SalesLine, IsHandled);
                     if not IsHandled then begin
-                        InventoryProfile.Init;
+                        InventoryProfile.Init();
                         InventoryProfile."Line No." := NextLineNo;
                         InventoryProfile.TransferFromSalesLine(SalesLine, TempItemTrkgEntry);
                         if InventoryProfile.IsSupply then
                             InventoryProfile.ChangeSign;
-                        InventoryProfile.Insert;
+                        InventoryProfile.Insert();
                     end;
                 end;
             until SalesLine.Next = 0;
@@ -242,12 +242,12 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if ServLine.FindLinesWithItemToPlan(Item) then
             repeat
                 if ServLine."Needed by Date" <> 0D then begin
-                    InventoryProfile.Init;
+                    InventoryProfile.Init();
                     InventoryProfile."Line No." := NextLineNo;
                     InventoryProfile.TransferFromServLine(ServLine, TempItemTrkgEntry);
                     if InventoryProfile.IsSupply then
                         InventoryProfile.ChangeSign;
-                    InventoryProfile.Insert;
+                    InventoryProfile.Insert();
                 end;
             until ServLine.Next = 0;
     end;
@@ -259,12 +259,12 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if JobPlanningLine.FindLinesWithItemToPlan(Item) then
             repeat
                 if JobPlanningLine."Planning Date" <> 0D then begin
-                    InventoryProfile.Init;
+                    InventoryProfile.Init();
                     InventoryProfile."Line No." := NextLineNo;
                     InventoryProfile.TransferFromJobPlanningLine(JobPlanningLine, TempItemTrkgEntry);
                     if InventoryProfile.IsSupply then
                         InventoryProfile.ChangeSign;
-                    InventoryProfile.Insert;
+                    InventoryProfile.Insert();
                 end;
             until JobPlanningLine.Next = 0;
     end;
@@ -281,12 +281,12 @@ codeunit 99000854 "Inventory Profile Offsetting"
                       ProdOrderComp."Prod. Order No.", ProdOrderComp."Prod. Order Line No.");
                     ReqLine.SetRange("Operation No.", '');
                     if not ReqLine.FindFirst then begin
-                        InventoryProfile.Init;
+                        InventoryProfile.Init();
                         InventoryProfile."Line No." := NextLineNo;
                         InventoryProfile.TransferFromComponent(ProdOrderComp, TempItemTrkgEntry);
                         if InventoryProfile.IsSupply then
                             InventoryProfile.ChangeSign;
-                        InventoryProfile.Insert;
+                        InventoryProfile.Insert();
                     end;
                 end;
             until ProdOrderComp.Next = 0;
@@ -302,13 +302,13 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if PlanningComponent.FindLinesWithItemToPlan(Item) then
             repeat
                 if PlanningComponent."Due Date" <> 0D then begin
-                    InventoryProfile.Init;
+                    InventoryProfile.Init();
                     InventoryProfile."Line No." := NextLineNo;
                     InventoryProfile."Item No." := Item."No.";
                     InventoryProfile.TransferFromPlanComponent(PlanningComponent, TempItemTrkgEntry);
                     if InventoryProfile.IsSupply then
                         InventoryProfile.ChangeSign;
-                    InventoryProfile.Insert;
+                    InventoryProfile.Insert();
                 end;
             until PlanningComponent.Next = 0;
     end;
@@ -357,13 +357,13 @@ codeunit 99000854 "Inventory Profile Offsetting"
         TransferReqLine.SetFilter("Transfer Shipment Date", '>%1&<=%2', 0D, ToDate);
         if TransferReqLine.FindSet then
             repeat
-                InventoryProfile.Init;
+                InventoryProfile.Init();
                 InventoryProfile."Line No." := NextLineNo;
                 InventoryProfile."Item No." := Item."No.";
                 InventoryProfile.TransferFromOutboundTransfPlan(TransferReqLine, TempItemTrkgEntry);
                 if InventoryProfile.IsSupply then
                     InventoryProfile.ChangeSign;
-                InventoryProfile.Insert;
+                InventoryProfile.Insert();
             until TransferReqLine.Next = 0;
     end;
 
@@ -376,7 +376,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if TransLine.FindLinesWithItemToPlan(Item, false, true) then
             repeat
                 if TransLine."Shipment Date" <> 0D then begin
-                    InventoryProfile.Init;
+                    InventoryProfile.Init();
                     InventoryProfile."Line No." := NextLineNo;
                     InventoryProfile."Item No." := Item."No.";
                     InventoryProfile.TransferFromOutboundTransfer(TransLine, TempItemTrkgEntry);
@@ -385,7 +385,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     if FilterIsSetOnLocation then
                         InventoryProfile."Transfer Location Not Planned" := TransferLocationIsFilteredOut(Item, TransLine);
                     SyncTransferDemandWithReqLine(InventoryProfile, TransLine."Transfer-to Code");
-                    InventoryProfile.Insert;
+                    InventoryProfile.Insert();
                 end;
             until TransLine.Next = 0;
     end;
@@ -394,13 +394,13 @@ codeunit 99000854 "Inventory Profile Offsetting"
     begin
         if ItemLedgEntry.FindLinesWithItemToPlan(Item, false) then
             repeat
-                InventoryProfile.Init;
+                InventoryProfile.Init();
                 InventoryProfile."Line No." := NextLineNo;
                 InventoryProfile.TransferFromItemLedgerEntry(ItemLedgEntry, TempItemTrkgEntry);
                 InventoryProfile."Due Date" := 0D;
                 if not InventoryProfile.IsSupply then
                     InventoryProfile.ChangeSign;
-                InventoryProfile.Insert;
+                InventoryProfile.Insert();
             until ItemLedgEntry.Next = 0;
     end;
 
@@ -411,7 +411,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if ReqLine.FindLinesWithItemToPlan(Item) then
             repeat
                 if ReqLine."Due Date" <> 0D then begin
-                    InventoryProfile.Init;
+                    InventoryProfile.Init();
                     InventoryProfile."Line No." := NextLineNo;
                     InventoryProfile."Item No." := Item."No.";
                     InventoryProfile.TransferFromRequisitionLine(ReqLine, TempItemTrkgEntry);
@@ -448,7 +448,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if ProdOrderLine.FindLinesWithItemToPlan(Item, true) then
             repeat
                 if ProdOrderLine."Due Date" <> 0D then begin
-                    InventoryProfile.Init;
+                    InventoryProfile.Init();
                     InventoryProfile."Line No." := NextLineNo;
                     InventoryProfile.TransferFromProdOrderLine(ProdOrderLine, TempItemTrkgEntry);
                     if (ProdOrderLine."Planning Flexibility" = ProdOrderLine."Planning Flexibility"::Unlimited) and
@@ -457,7 +457,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                         CapLedgEntry.SetCurrentKey("Order Type", "Order No.");
                         CapLedgEntry.SetRange("Order Type", CapLedgEntry."Order Type"::Production);
                         CapLedgEntry.SetRange("Order No.", ProdOrderLine."Prod. Order No.");
-                        ItemLedgEntry.Reset;
+                        ItemLedgEntry.Reset();
                         ItemLedgEntry.SetCurrentKey("Order Type", "Order No.");
                         ItemLedgEntry.SetRange("Order Type", ItemLedgEntry."Order Type"::Production);
                         ItemLedgEntry.SetRange("Order No.", ProdOrderLine."Prod. Order No.");
@@ -484,7 +484,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if AsmHeader.FindLinesWithItemToPlan(Item, AsmHeader."Document Type"::Order) then
             repeat
                 if AsmHeader."Due Date" <> 0D then begin
-                    InventoryProfile.Init;
+                    InventoryProfile.Init();
                     InventoryProfile."Line No." := NextLineNo;
                     InventoryProfile.TransferFromAsmHeader(AsmHeader, TempItemTrkgEntry);
                     if InventoryProfile."Finished Quantity" > 0 then
@@ -504,7 +504,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if TransLine.FindLinesWithItemToPlan(Item, true, true) then
             repeat
                 if TransLine."Receipt Date" <> 0D then begin
-                    InventoryProfile.Init;
+                    InventoryProfile.Init();
                     InventoryProfile."Line No." := NextLineNo;
                     InventoryProfile.TransferFromInboundTransfer(TransLine, TempItemTrkgEntry);
                     if TransLine."Planning Flexibility" = TransLine."Planning Flexibility"::Unlimited then
@@ -531,7 +531,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         TempTransLine: Record "Transfer Line" temporary;
     begin
         TempTransLine := TransLine;
-        TempTransLine.Insert;
+        TempTransLine.Insert();
         Item.CopyFilter("Location Filter", TempTransLine."Transfer-from Code");
         Item.CopyFilter("Location Filter", TempTransLine."Transfer-to Code");
         exit(TempTransLine.IsEmpty);
@@ -539,7 +539,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
     local procedure InsertPurchLineToProfile(var InventoryProfile: Record "Inventory Profile"; PurchLine: Record "Purchase Line"; ToDate: Date)
     begin
-        InventoryProfile.Init;
+        InventoryProfile.Init();
         InventoryProfile."Line No." := NextLineNo;
         InventoryProfile.TransferFromPurchaseLine(PurchLine, TempItemTrkgEntry);
         if InventoryProfile."Finished Quantity" > 0 then
@@ -549,7 +549,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
     local procedure InsertAsmLineToProfile(var InventoryProfile: Record "Inventory Profile"; AsmLine: Record "Assembly Line"; RemRatio: Decimal)
     begin
-        InventoryProfile.Init;
+        InventoryProfile.Init();
         InventoryProfile."Line No." := NextLineNo;
         InventoryProfile.TransferFromAsmLine(AsmLine, TempItemTrkgEntry);
         if RemRatio <> 1 then begin
@@ -558,7 +558,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         end;
         if InventoryProfile.IsSupply then
             InventoryProfile.ChangeSign;
-        InventoryProfile.Insert;
+        InventoryProfile.Insert();
     end;
 
     local procedure ForecastConsumption(var DemandInvtProfile: Record "Inventory Profile"; var Item: Record Item; OrderDate: Date; ToDate: Date) UpdatedOrderDate: Date
@@ -574,7 +574,15 @@ codeunit 99000854 "Inventory Profile Offsetting"
         ReplenishmentLocationFound: Boolean;
         ComponentForecast: Boolean;
         ComponentForecastFrom: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeForecastConsumption(
+            DemandInvtProfile, Item, OrderDate, ToDate, UpdatedOrderDate, IsHandled,
+            CurrForecast, ExcludeForecastBefore, UseParm, LineNo);
+        if IsHandled then
+            exit;
+
         UpdatedOrderDate := OrderDate;
         ComponentForecastFrom := false;
         if not ManufacturingSetup."Use Forecast on Locations" then begin
@@ -588,7 +596,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             ForecastEntry.SetCurrentKey(
               "Production Forecast Name", "Item No.", "Location Code", "Forecast Date", "Component Forecast");
 
-        ItemLedgEntry.Reset;
+        ItemLedgEntry.Reset();
         ItemLedgEntry.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code");
         DemandInvtProfile.SetCurrentKey(
           "Item No.", "Variant Code", "Location Code", "Due Date");
@@ -707,7 +715,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                                 DemandInvtProfile."Due Date" := CalendarManagement.CalcDateBOC2('<0D>', ForecastEntry."Forecast Date", CustomCalendarChange, false);
                                 if DemandInvtProfile."Due Date" < UpdatedOrderDate then
                                     UpdatedOrderDate := DemandInvtProfile."Due Date";
-                                DemandInvtProfile.Insert;
+                                DemandInvtProfile.Insert();
                             end;
                             ForecastEntry.SetRange("Forecast Date", ExcludeForecastBefore, ToDate);
                         until ForecastEntry.Next = 0;
@@ -720,7 +728,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         BlanketSalesLine: Record "Sales Line";
         QtyReleased: Decimal;
     begin
-        InventoryProfile.Reset;
+        InventoryProfile.Reset();
         with BlanketSalesLine do begin
             SetCurrentKey("Document Type", "Document No.", Type, "No.");
             SetRange("Document Type", "Document Type"::"Blanket Order");
@@ -736,18 +744,18 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     QtyReleased := CalcInventoryProfileRemainingQty(InventoryProfile, "Document No.", "Line No.");
                     if "Quantity (Base)" <> "Qty. to Asm. to Order (Base)" then
                         if "Outstanding Qty. (Base)" - "Qty. to Asm. to Order (Base)" > QtyReleased then begin
-                            InventoryProfile.Init;
+                            InventoryProfile.Init();
                             InventoryProfile."Line No." := NextLineNo;
                             InventoryProfile.TransferFromSalesLine(BlanketSalesLine, TempItemTrkgEntry);
                             InventoryProfile."Untracked Quantity" := "Outstanding Qty. (Base)" - QtyReleased;
                             InventoryProfile."Remaining Quantity (Base)" := InventoryProfile."Untracked Quantity";
-                            InventoryProfile.Insert;
+                            InventoryProfile.Insert();
                         end;
                 until Next = 0;
         end;
     end;
 
-    local procedure CheckForecastExist(var ForecastEntry: Record "Production Forecast Entry"; OrderDate: Date; ToDate: Date): Boolean
+    procedure CheckForecastExist(var ForecastEntry: Record "Production Forecast Entry"; OrderDate: Date; ToDate: Date): Boolean
     var
         ForecastExist: Boolean;
     begin
@@ -780,7 +788,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         exit(ForecastExist);
     end;
 
-    local procedure FindReplishmentLocation(var ReplenishmentLocation: Code[10]; var Item: Record Item): Boolean
+    procedure FindReplishmentLocation(var ReplenishmentLocation: Code[10]; var Item: Record Item): Boolean
     var
         SKU: Record "Stockkeeping Unit";
     begin
@@ -824,7 +832,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                    (SKU."Reorder Quantity" <> 0) or (SKU."Maximum Inventory" <> 0)
                 then begin
                     TempSKU.TransferFields(SKU);
-                    if TempSKU.Insert then;
+                    if TempSKU.Insert() then;
                     while (TempSKU."Replenishment System" = TempSKU."Replenishment System"::Transfer) and
                           (TempSKU."Reordering Policy" <> TempSKU."Reordering Policy"::" ")
                     do begin
@@ -927,11 +935,13 @@ codeunit 99000854 "Inventory Profile Offsetting"
     begin
         with TempSKU do
             if not Find('=') then begin
-                PlanningGetParameters.SetLotForLot;
+                PlanningGetParameters.SetLotForLot();
                 PlanningGetParameters.AtSKU(SKU2, "Item No.", "Variant Code", "Location Code");
                 TempSKU := SKU2;
-                if "Reordering Policy" <> "Reordering Policy"::" " then
-                    Insert;
+                if "Reordering Policy" <> "Reordering Policy"::" " then begin
+                    OnBeforeTempSKUInsert(TempSKU, PlanningGetParameters);
+                    Insert();
+                end;
             end;
     end;
 
@@ -939,6 +949,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
     begin
         TempSKU."Variant Code" := InventoryProfile."Variant Code";
         TempSKU."Location Code" := InventoryProfile."Location Code";
+        OnFindNextSKUOnAfterAssignTempSKU(TempSKU, InventoryProfile);
 
         InventoryProfile.SetRange("Variant Code", TempSKU."Variant Code");
         InventoryProfile.SetRange("Location Code", TempSKU."Location Code");
@@ -982,14 +993,14 @@ codeunit 99000854 "Inventory Profile Offsetting"
                                ("Reservation Status" = "Reservation Status"::Tracking)
                             then
                                 if ReservEntry1.Get("Entry No.", not Positive) then
-                                    ReservEntry1.Delete;
+                                    ReservEntry1.Delete();
                             Delete;
                         end else
                             ResEntryWasDeleted := CloseTracking(ReservEntry, SupplyInventoryProfile, ToDate);
 
                         if ResEntryWasDeleted then begin
                             ActionMsgEntry.SetRange("Reservation Entry", "Entry No.");
-                            ActionMsgEntry.DeleteAll;
+                            ActionMsgEntry.DeleteAll();
                         end;
                     end;
                 until Next = 0;
@@ -1051,22 +1062,22 @@ codeunit 99000854 "Inventory Profile Offsetting"
             SetRange(IsSupply);
             SetRange("Source Type", DATABASE::"Item Ledger Entry");
             SetFilter(Binding, '<>%1', Supply2.Binding::"Order-to-Order");
-            DeleteAll;
+            DeleteAll();
             Copy(Supply2);
         end;
     end;
 
     local procedure UnfoldItemTracking(var ParentInvProfile: Record "Inventory Profile"; var ChildInvProfile: Record "Inventory Profile")
     begin
-        ParentInvProfile.Reset;
-        TempItemTrkgEntry.Reset;
+        ParentInvProfile.Reset();
+        TempItemTrkgEntry.Reset();
         if not TempItemTrkgEntry.Find('-') then
             exit;
         ParentInvProfile.SetFilter("Source Type", '<>%1', DATABASE::"Item Ledger Entry");
         ParentInvProfile.SetRange("Tracking Reference", 0);
         if ParentInvProfile.Find('-') then
             repeat
-                TempItemTrkgEntry.Reset;
+                TempItemTrkgEntry.Reset();
                 TempItemTrkgEntry.SetSourceFilter(
                   ParentInvProfile."Source Type", ParentInvProfile."Source Order Status", ParentInvProfile."Source ID",
                   ParentInvProfile."Source Ref. No.", false);
@@ -1080,14 +1091,13 @@ codeunit 99000854 "Inventory Profile Offsetting"
                         ChildInvProfile := ParentInvProfile;
                         ChildInvProfile."Line No." := NextLineNo;
                         ChildInvProfile."Tracking Reference" := ParentInvProfile."Line No.";
-                        ChildInvProfile."Lot No." := TempItemTrkgEntry."Lot No.";
-                        ChildInvProfile."Serial No." := TempItemTrkgEntry."Serial No.";
+                        ChildInvProfile.CopyTrackingFromReservEntry(TempItemTrkgEntry);
                         ChildInvProfile."Expiration Date" := TempItemTrkgEntry."Expiration Date";
                         ChildInvProfile.TransferQtyFromItemTrgkEntry(TempItemTrkgEntry);
                         OnAfterTransToChildInvProfile(TempItemTrkgEntry, ChildInvProfile);
-                        ChildInvProfile.Insert;
+                        ChildInvProfile.Insert();
                         ParentInvProfile.ReduceQtyByItemTracking(ChildInvProfile);
-                        ParentInvProfile.Modify;
+                        ParentInvProfile.Modify();
                     until TempItemTrkgEntry.Next = 0;
                 end;
             until ParentInvProfile.Next = 0;
@@ -1113,6 +1123,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 SupplyInvtProfile.SetRange("Primary Order Status", DemandInvtProfile."Primary Order Status");
                 SupplyInvtProfile.SetRange("Primary Order No.", DemandInvtProfile."Primary Order No.");
                 SupplyInvtProfile.SetRange("Primary Order Line", DemandInvtProfile."Primary Order Line");
+                SupplyInvtProfile.SetRange("Source Prod. Order Line");
                 if (DemandInvtProfile."Ref. Order Type" = DemandInvtProfile."Ref. Order Type"::Assembly) and
                    (DemandInvtProfile.Binding = DemandInvtProfile.Binding::"Order-to-Order") and
                    (DemandInvtProfile."Primary Order No." = '')
@@ -1147,10 +1158,11 @@ codeunit 99000854 "Inventory Profile Offsetting"
                         end;
                     end;
                     if not SupplyExists or (SupplyInvtProfile."Due Date" > DemandInvtProfile."Due Date") then begin
-                        InitSupply(SupplyInvtProfile, DemandInvtProfile."Untracked Quantity", DemandInvtProfile."Due Date");
+                        InitSupply(
+                          SupplyInvtProfile, DemandInvtProfile."Untracked Quantity", DemandInvtProfile."Due Date", DemandInvtProfile."Due Time");
                         TransferAttributes(SupplyInvtProfile, DemandInvtProfile);
                         SupplyInvtProfile."Fixed Date" := SupplyInvtProfile."Due Date";
-                        SupplyInvtProfile.Insert;
+                        SupplyInvtProfile.Insert();
                         SupplyExists := true;
                     end;
 
@@ -1197,11 +1209,11 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     // Ensure that the directly allocated quantity will not be part of Projected Inventory
                     if SupplyInvtProfile."Untracked Quantity" <> 0 then begin
                         UpdateQty(SupplyInvtProfile, SupplyInvtProfile."Untracked Quantity");
-                        SupplyInvtProfile.Modify;
+                        SupplyInvtProfile.Modify();
                     end;
                 end;
                 if SupplyInvtProfile."Untracked Quantity" = 0 then
-                    SupplyInvtProfile.Delete;
+                    SupplyInvtProfile.Delete();
             until SupplyInvtProfile.Next = 0;
 
         DemandInvtProfile.CopyFilters(xDemandInvtProfile);
@@ -1244,10 +1256,10 @@ codeunit 99000854 "Inventory Profile Offsetting"
         InitialProjectedInventory: Decimal;
         IsHandled: Boolean;
     begin
-        ReqLine.Reset;
+        ReqLine.Reset();
         ReqLine.SetRange("Worksheet Template Name", CurrTemplateName);
         ReqLine.SetRange("Journal Batch Name", CurrWorksheetName);
-        ReqLine.LockTable;
+        ReqLine.LockTable();
         if ReqLine.FindLast then;
 
         if PlanningResilicency then
@@ -1320,7 +1332,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                             LastAvailableInventory -= DemandInvtProfile."Untracked Quantity";
                         end;
                         DemandInvtProfile."Untracked Quantity" := 0;
-                        DemandInvtProfile.Modify;
+                        DemandInvtProfile.Modify();
                         DemandExists := DemandInvtProfile.Next <> 0;
                     end;
 
@@ -1333,35 +1345,14 @@ codeunit 99000854 "Inventory Profile Offsetting"
                             LastAvailableInventory += SupplyInvtProfile."Untracked Quantity";
                         end;
                         SupplyInvtProfile."Planning Flexibility" := SupplyInvtProfile."Planning Flexibility"::None;
-                        SupplyInvtProfile.Modify;
+                        SupplyInvtProfile.Modify();
                         SupplyExists := SupplyInvtProfile.Next <> 0;
                     end;
                     OnAfterPrePlanDateSupplyProc(SupplyInvtProfile, DemandInvtProfile, SupplyExists, DemandExists);
 
-                    if LastAvailableInventory < 0 then begin // Emergency order
-                                                             // Insert Supply
-                        InitSupply(SupplyInvtProfile, -LastAvailableInventory, PlanningStartDate - 1);
-                        SupplyInvtProfile."Planning Flexibility" := SupplyInvtProfile."Planning Flexibility"::None;
-                        SupplyInvtProfile.Insert;
-                        MaintainPlanningLine(SupplyInvtProfile, DemandInvtProfile, PlanningLineStage::Exploded, ScheduleDirection::Backward);
-                        Track(SupplyInvtProfile, DemandInvtProfile, true, false, SupplyInvtProfile.Binding::" ");
-                        LastProjectedInventory += SupplyInvtProfile."Remaining Quantity (Base)";
-                        LastAvailableInventory += SupplyInvtProfile."Untracked Quantity";
-                        PlanningTransparency.LogSurplus(
-                          SupplyInvtProfile."Line No.", SupplyInvtProfile."Line No.", 0, '',
-                          SupplyInvtProfile."Untracked Quantity", SurplusType::EmergencyOrder);
-                        SupplyInvtProfile."Untracked Quantity" := 0;
-                        if SupplyInvtProfile."Planning Line No." <> ReqLine."Line No." then
-                            ReqLine.Get(CurrTemplateName, CurrWorksheetName, SupplyInvtProfile."Planning Line No.");
-                        PlanningTransparency.PublishSurplus(SupplyInvtProfile, TempSKU, ReqLine, TempTrkgReservEntry);
-                        DummyInventoryProfileTrackBuffer."Warning Level" := DummyInventoryProfileTrackBuffer."Warning Level"::Emergency;
-                        PlanningTransparency.LogWarning(
-                          0, ReqLine, DummyInventoryProfileTrackBuffer."Warning Level",
-                          StrSubstNo(
-                            Text006, DummyInventoryProfileTrackBuffer."Warning Level", -SupplyInvtProfile."Remaining Quantity (Base)",
-                            PlanningStartDate));
-                        SupplyInvtProfile.Delete;
-                    end;
+                    // Insert supply for emergency order
+                    if LastAvailableInventory < 0 then
+                        InsertEmergencyOrderSupply(SupplyInvtProfile, DemandInvtProfile, LastAvailableInventory, LastProjectedInventory, PlanningStartDate);
 
                     if LastAvailableInventory < TempSKU."Safety Stock Quantity" then begin // Initial Safety Stock Warning
                         SupplyAvailableWithinLeadTime := SumUpAvailableSupply(SupplyInvtProfile, PlanningStartDate, PlanningStartDate);
@@ -1378,7 +1369,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                           SumUpProjectedSupply(SupplyInvtProfile, PlanningStartDate, PlanningStartDate + BucketSizeInDays - 1);
 
                         if LastProjectedInventory + SupplyWithinLeadtime <= TempSKU."Reorder Point" then begin
-                            InitSupply(SupplyInvtProfile, 0, 0D);
+                            InitSupply(SupplyInvtProfile, 0, 0D, 0T);
                             CreateSupplyForward(
                               SupplyInvtProfile, DemandInvtProfile, PlanningStartDate, LastProjectedInventory, NewSupplyHasTakenOver,
                               DemandInvtProfile."Due Date");
@@ -1476,17 +1467,17 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 DemandInvtProfile."Untracked Quantity" -= SupplyInvtProfile."Untracked Quantity";
                 FrozenZoneTrack(SupplyInvtProfile, DemandInvtProfile);
                 SupplyInvtProfile."Untracked Quantity" := 0;
-                SupplyInvtProfile.Modify;
+                SupplyInvtProfile.Modify();
                 SupplyExists := SupplyInvtProfile.Next <> 0;
             end else begin
                 LastProjectedInventory -= DemandInvtProfile."Remaining Quantity (Base)";
                 SupplyInvtProfile."Untracked Quantity" -= DemandInvtProfile."Untracked Quantity";
                 FrozenZoneTrack(DemandInvtProfile, SupplyInvtProfile);
                 DemandInvtProfile."Untracked Quantity" := 0;
-                DemandInvtProfile.Modify;
+                DemandInvtProfile.Modify();
                 DemandExists := DemandInvtProfile.Next <> 0;
                 if not DemandExists then
-                    SupplyInvtProfile.Modify;
+                    SupplyInvtProfile.Modify();
             end;
             OnEndOfPrePlanDateApplicationLoop(SupplyInvtProfile, DemandInvtProfile, SupplyExists, DemandExists);
         end;
@@ -1511,7 +1502,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 if SupplyInvtProfile."Action Message" <> SupplyInvtProfile."Action Message"::" " then
                     MaintainPlanningLine(
                       SupplyInvtProfile, DemandInvtProfile, PlanningLineStage::"Line Created", ScheduleDirection::Backward);
-                SupplyInvtProfile.Modify;
+                SupplyInvtProfile.Modify();
                 if IsReorderPointPlanning and (SupplyInvtProfile."Due Date" >= LatestBucketStartDate) then
                     PostInvChgReminder(TempReminderInvtProfile, SupplyInvtProfile, true);
                 CheckSupplyAndTrack(DemandInvtProfile, SupplyInvtProfile);
@@ -1524,7 +1515,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             end;
         end;
 
-        DemandInvtProfile.Delete;
+        DemandInvtProfile.Delete();
 
         // If just handled demand was safetystock
         if DemandInvtProfile."Order Relation" = DemandInvtProfile."Order Relation"::"Safety Stock" then
@@ -1555,7 +1546,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
     begin
         if DemandExists and (SupplyInvtProfile."Untracked Quantity" > 0) then begin
             DemandInvtProfile."Untracked Quantity" -= SupplyInvtProfile."Untracked Quantity";
-            DemandInvtProfile.Modify;
+            DemandInvtProfile.Modify();
         end;
 
         if DemandExists and
@@ -1585,7 +1576,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                (SupplyInvtProfile."Planning Flexibility" = SupplyInvtProfile."Planning Flexibility"::"Reduce Only") or
                (SupplyInvtProfile."Planning Flexibility" <> SupplyInvtProfile."Planning Flexibility"::"Reduce Only")
             then
-                SupplyInvtProfile.Delete;
+                SupplyInvtProfile.Delete();
 
             // Planning Transparency
             if DemandExists then begin
@@ -1790,8 +1781,8 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
     local procedure PlanItemSetInvtProfileFilters(var DemandInvtProfile: Record "Inventory Profile"; var SupplyInvtProfile: Record "Inventory Profile")
     begin
-        DemandInvtProfile.Reset;
-        SupplyInvtProfile.Reset;
+        DemandInvtProfile.Reset();
+        SupplyInvtProfile.Reset();
         DemandInvtProfile.SetRange(IsSupply, false);
         SupplyInvtProfile.SetRange(IsSupply, true);
 
@@ -1831,8 +1822,9 @@ codeunit 99000854 "Inventory Profile Offsetting"
             exit(false);
 
         if CheckSourceType then
-            if (DemandInvtProfile."Source Type" = DATABASE::"Planning Component") and
-               (SupplyInvtProfile."Source Type" = DATABASE::"Prod. Order Line") and
+            if ((DemandInvtProfile."Source Type" = DATABASE::"Planning Component") and
+                (SupplyInvtProfile."Source Type" = DATABASE::"Prod. Order Line") or
+                (DemandInvtProfile."Source Type" = DATABASE::"Requisition Line")) and
                (DemandInvtProfile.Binding = DemandInvtProfile.Binding::"Order-to-Order")
             then
                 exit(false);
@@ -1878,7 +1870,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             if SupplyInvtProfile."Original Due Date" = 0D then
                 SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Change Qty."
             else
-                SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Resched.& Chg. Qty.";
+                SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Resched. & Chg. Qty.";
         end;
 
         SupplyInvtProfile."Untracked Quantity" :=
@@ -1890,7 +1882,39 @@ codeunit 99000854 "Inventory Profile Offsetting"
           SupplyInvtProfile."Quantity (Base)" +
           SupplyInvtProfile."Remaining Quantity (Base)" -
           TempQty;
-        SupplyInvtProfile.Modify;
+        SupplyInvtProfile.Modify();
+    end;
+
+    local procedure InsertEmergencyOrderSupply(var SupplyInvtProfile: Record "Inventory Profile"; var DemandInvtProfile: Record "Inventory Profile"; var LastAvailableInventory: Decimal; var LastProjectedInventory: Decimal; PlanningStartDate: Date)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeInsertEmergencyOrderSupply(SupplyInvtProfile, DemandInvtProfile, IsHandled);
+        if IsHandled then
+            exit;
+
+        InitSupply(SupplyInvtProfile, -LastAvailableInventory, PlanningStartDate - 1, 0T);
+        SupplyInvtProfile."Planning Flexibility" := SupplyInvtProfile."Planning Flexibility"::None;
+        SupplyInvtProfile.Insert();
+        MaintainPlanningLine(SupplyInvtProfile, DemandInvtProfile, PlanningLineStage::Exploded, ScheduleDirection::Backward);
+        Track(SupplyInvtProfile, DemandInvtProfile, true, false, SupplyInvtProfile.Binding::" ");
+        LastProjectedInventory += SupplyInvtProfile."Remaining Quantity (Base)";
+        LastAvailableInventory += SupplyInvtProfile."Untracked Quantity";
+        PlanningTransparency.LogSurplus(
+            SupplyInvtProfile."Line No.", SupplyInvtProfile."Line No.", 0, '',
+            SupplyInvtProfile."Untracked Quantity", SurplusType::EmergencyOrder);
+        SupplyInvtProfile."Untracked Quantity" := 0;
+        if SupplyInvtProfile."Planning Line No." <> ReqLine."Line No." then
+            ReqLine.Get(CurrTemplateName, CurrWorksheetName, SupplyInvtProfile."Planning Line No.");
+        PlanningTransparency.PublishSurplus(SupplyInvtProfile, TempSKU, ReqLine, TempTrkgReservEntry);
+        DummyInventoryProfileTrackBuffer."Warning Level" := DummyInventoryProfileTrackBuffer."Warning Level"::Emergency;
+        PlanningTransparency.LogWarning(
+            0, ReqLine, DummyInventoryProfileTrackBuffer."Warning Level",
+            StrSubstNo(
+            Text006, DummyInventoryProfileTrackBuffer."Warning Level", -SupplyInvtProfile."Remaining Quantity (Base)",
+            PlanningStartDate));
+        SupplyInvtProfile.Delete();
     end;
 
     local procedure DecreaseQty(var SupplyInvtProfile: Record "Inventory Profile"; ReduceQty: Decimal; RespectPlanningParm: Boolean): Boolean
@@ -1932,7 +1956,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     if SupplyInvtProfile."Original Due Date" = 0D then
                         SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Change Qty."
                     else
-                        SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Resched.& Chg. Qty.";
+                        SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Resched. & Chg. Qty.";
             end;
 
             SupplyInvtProfile."Untracked Quantity" :=
@@ -1945,7 +1969,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
               TempQty +
               SupplyInvtProfile."Remaining Quantity (Base)";
 
-            SupplyInvtProfile.Modify;
+            SupplyInvtProfile.Modify();
         end;
 
         exit(SupplyInvtProfile."Untracked Quantity" = 0);
@@ -1984,7 +2008,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
     var
         ReorderQty: Decimal;
     begin
-        InitSupply(SupplyInvtProfile, 0, DemandInvtProfile."Due Date");
+        InitSupply(SupplyInvtProfile, 0, DemandInvtProfile."Due Date", DemandInvtProfile."Due Time");
         ReorderQty := DemandInvtProfile."Untracked Quantity";
         if (not IsExceptionOrder) or RespectPlanningParm then begin
             if not RespectPlanningParm then
@@ -2018,7 +2042,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         SupplyInvtProfile."Min. Quantity" := SupplyInvtProfile."Remaining Quantity (Base)";
         TransferAttributes(SupplyInvtProfile, DemandInvtProfile);
         SupplyInvtProfile."Is Exception Order" := IsExceptionOrder;
-        SupplyInvtProfile.Insert;
+        SupplyInvtProfile.Insert();
         if (not IsExceptionOrder or RespectPlanningParm) and (OverflowLevel > 0) then
             // the new supply might cause overflow in inventory since
             // it wasn't considered when Overflow was calculated
@@ -2027,7 +2051,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
     local procedure CreateDemand(var DemandInvtProfile: Record "Inventory Profile"; var SKU: Record "Stockkeeping Unit"; NeededQuantity: Decimal; NeededDueDate: Date; OrderRelation: Option Normal,"Safety Stock","Reorder Point")
     begin
-        DemandInvtProfile.Init;
+        DemandInvtProfile.Init();
         DemandInvtProfile."Line No." := NextLineNo;
         DemandInvtProfile."Item No." := SKU."Item No.";
         DemandInvtProfile."Variant Code" := SKU."Variant Code";
@@ -2041,7 +2065,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         DemandInvtProfile."Due Date" := NeededDueDate;
         DemandInvtProfile."Planning Flexibility" := DemandInvtProfile."Planning Flexibility"::None;
         OnBeforeDemandInvtProfileInsert(DemandInvtProfile, SKU);
-        DemandInvtProfile.Insert;
+        DemandInvtProfile.Insert();
     end;
 
     local procedure Track(FromProfile: Record "Inventory Profile"; ToProfile: Record "Inventory Profile"; IsSurplus: Boolean; IssueActionMessage: Boolean; Binding: Option " ","Order-to-Order")
@@ -2056,7 +2080,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         DecreaseSupply :=
           FromProfile.IsSupply and
           (FromProfile."Action Message" in [FromProfile."Action Message"::"Change Qty.",
-                                            FromProfile."Action Message"::"Resched.& Chg. Qty."]) and
+                                            FromProfile."Action Message"::"Resched. & Chg. Qty."]) and
           (FromProfile."Quantity (Base)" < FromProfile."Original Quantity" * FromProfile."Qty. per Unit of Measure");
 
         if ((FromProfile."Action Message" = FromProfile."Action Message"::Cancel) and
@@ -2092,7 +2116,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                   FromProfile."Untracked Quantity" - FromProfile."Quantity (Base)";
 
                 case FromProfile."Action Message" of
-                    FromProfile."Action Message"::"Resched.& Chg. Qty.",
+                    FromProfile."Action Message"::"Resched. & Chg. Qty.",
                     FromProfile."Action Message"::Reschedule,
                     FromProfile."Action Message"::New,
                     FromProfile."Action Message"::"Change Qty.":
@@ -2101,7 +2125,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                                 SplitState := SplitState::SplitFromProfile;
                                 FromProfile.TransferToTrackingEntry(TrkgReservEntryArray[1],
                                   (FromProfile."Action Message" = FromProfile."Action Message"::Reschedule) or
-                                  (FromProfile."Action Message" = FromProfile."Action Message"::"Resched.& Chg. Qty."));
+                                  (FromProfile."Action Message" = FromProfile."Action Message"::"Resched. & Chg. Qty."));
                                 TrkgReservEntryArray[3] := TrkgReservEntryArray[1];
                                 ReqLine.TransferToTrackingEntry(TrkgReservEntryArray[3], true);
                                 if IsSurplus then begin
@@ -2174,7 +2198,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                         SplitState := SplitState::SplitToProfile;
                         ToProfile.TransferToTrackingEntry(TrkgReservEntryArray[2],
                           (FromProfile."Action Message" = FromProfile."Action Message"::Reschedule) or
-                          (FromProfile."Action Message" = FromProfile."Action Message"::"Resched.& Chg. Qty."));
+                          (FromProfile."Action Message" = FromProfile."Action Message"::"Resched. & Chg. Qty."));
                         TrkgReservEntryArray[3] := TrkgReservEntryArray[2];
                         ReqLine.TransferToTrackingEntry(TrkgReservEntryArray[2], true);
                         TrkgReservEntryArray[2]."Quantity (Base)" := TrackQty - SplitQty;
@@ -2235,6 +2259,8 @@ codeunit 99000854 "Inventory Profile Offsetting"
         FromTrkgReservEntry.Binding := Binding;
         ToTrkgReservEntry.Binding := Binding;
 
+        OnPrepareTempTrackingOnBeforeInsertTempTracking(FromTrkgReservEntry, ToTrkgReservEntry, IsSurplus);
+
         if IsSurplus or (ToTrkgReservEntry."Reservation Status" = ToTrkgReservEntry."Reservation Status"::Surplus) then begin
             FromTrkgReservEntry."Reservation Status" := FromTrkgReservEntry."Reservation Status"::Surplus;
             FromTrkgReservEntry."Suppressed Action Msg." := ToTrkgReservEntry."Suppressed Action Msg.";
@@ -2265,7 +2291,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             TempTrkgReservEntry := FromTrkgReservEntry;
             TempTrkgReservEntry."Entry No." := NextEntryNo;
             SetQtyToHandle(TempTrkgReservEntry);
-            TempTrkgReservEntry.Insert;
+            TempTrkgReservEntry.Insert();
         end else begin
             MatchReservationEntries(FromTrkgReservEntry, ToTrkgReservEntry);
             if FromTrkgReservEntry.Positive then begin
@@ -2289,12 +2315,12 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 TempTrkgReservEntry := FromTrkgReservEntry;
                 TempTrkgReservEntry."Entry No." := NextEntryNo;
                 SetQtyToHandle(TempTrkgReservEntry);
-                TempTrkgReservEntry.Insert;
+                TempTrkgReservEntry.Insert();
 
                 TempTrkgReservEntry := ToTrkgReservEntry;
                 TempTrkgReservEntry."Entry No." := NextEntryNo;
                 SetQtyToHandle(TempTrkgReservEntry);
-                TempTrkgReservEntry.Insert;
+                TempTrkgReservEntry.Insert();
             end;
         end;
     end;
@@ -2313,6 +2339,8 @@ codeunit 99000854 "Inventory Profile Offsetting"
             TrkgReservEntry."Qty. to Handle (Base)" := TrkgReservEntry."Quantity (Base)";
             TrkgReservEntry."Qty. to Invoice (Base)" := TrkgReservEntry."Quantity (Base)";
         end;
+
+        OnAfterSetQtyToHandle(TrkgReservEntry);
     end;
 
     local procedure CommitTracking()
@@ -2331,10 +2359,10 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 ReservEntry."Entry No." := 0;
             ReservEntry.UpdateItemTracking;
             UpdateAppliedItemEntry(ReservEntry);
-            ReservEntry.Insert;
+            ReservEntry.Insert();
             PrevTempEntryNo := TempTrkgReservEntry."Entry No.";
             PrevInsertedEntryNo := ReservEntry."Entry No.";
-            TempTrkgReservEntry.Delete;
+            TempTrkgReservEntry.Delete();
         until TempTrkgReservEntry.Next = 0;
         Clear(TempTrkgReservEntry);
     end;
@@ -2359,7 +2387,8 @@ codeunit 99000854 "Inventory Profile Offsetting"
                         PlanLineNo := "Line No." + 10000
                     else
                         PlanLineNo := 10000;
-                    Init;
+
+                    Init();
                     "Worksheet Template Name" := CurrTemplateName;
                     "Journal Batch Name" := CurrWorksheetName;
                     "Line No." := PlanLineNo;
@@ -2388,6 +2417,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                             TempSKU."Replenishment System"::Transfer:
                                 "Ref. Order Type" := "Ref. Order Type"::Transfer;
                         end;
+                        OnMaintainPlanningLineOnBeforeValidateNo(ReqLine, SupplyInvtProfile, TempSKU);
                         Validate("No.");
                         Validate("Unit of Measure Code", SupplyInvtProfile."Unit of Measure Code");
                         "Starting Time" := ManufacturingSetup."Normal Starting Time";
@@ -2403,6 +2433,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                             DATABASE::"Transfer Line":
                                 SetTransfer(TransLine, SupplyInvtProfile);
                         end;
+
                     OnMaintainPlanningLineOnBeforeAdjustPlanLine(ReqLine, SupplyInvtProfile, TempSKU);
                     AdjustPlanLine(SupplyInvtProfile);
                     "Accept Action Message" := true;
@@ -2422,7 +2453,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 ReqLine.BlockDynamicTracking(true);
                 AdjustPlanLine(SupplyInvtProfile);
                 if NewPhase = NewPhase::"Line Created" then
-                    ReqLine.Modify;
+                    ReqLine.Modify();
             end;
 
         OnMaintainPlanningLineOnAfterLineCreated(SupplyInvtProfile, ReqLine);
@@ -2445,7 +2476,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 if NewPhase = NewPhase::"Routing Created" then
                     SupplyInvtProfile."Planning Line Phase" := SupplyInvtProfile."Planning Line Phase"::"Routing Created";
             end;
-            ReqLine.Modify;
+            ReqLine.Modify();
         end;
 
         if NewPhase = NewPhase::Exploded then begin
@@ -2472,16 +2503,15 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 AdjustTransferDates(ReqLine);
                 if ReqLine."Action Message" = ReqLine."Action Message"::New then begin
                     CurrentSupplyInvtProfile.Copy(SupplyInvtProfile);
-                    SupplyInvtProfile.Init;
+                    SupplyInvtProfile.Init();
                     SupplyInvtProfile."Line No." := NextLineNo;
                     SupplyInvtProfile."Item No." := ReqLine."No.";
                     SupplyInvtProfile.TransferFromOutboundTransfPlan(ReqLine, TempItemTrkgEntry);
-                    SupplyInvtProfile."Lot No." := CurrentSupplyInvtProfile."Lot No.";
-                    SupplyInvtProfile."Serial No." := CurrentSupplyInvtProfile."Serial No.";
+                    SupplyInvtProfile.CopyTrackingFromInvtProfile(CurrentSupplyInvtProfile);
                     if SupplyInvtProfile.IsSupply then
                         SupplyInvtProfile.ChangeSign;
                     OnMaintainPlanningLineOnBeforeSupplyInvtProfileInsert(SupplyInvtProfile, CurrentSupplyInvtProfile);
-                    SupplyInvtProfile.Insert;
+                    SupplyInvtProfile.Insert();
 
                     SupplyInvtProfile.Copy(CurrentSupplyInvtProfile);
                 end else
@@ -2496,7 +2526,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                (ReqLine."Action Message" = ReqLine."Action Message"::New)) and
               (ReqLine."Ref. Order Type" = ReqLine."Ref. Order Type"::"Prod. Order"));
             ReqLine.UpdateDatetime;
-            ReqLine.Modify;
+            ReqLine.Modify();
 
             SupplyInvtProfile."Starting Date" := ReqLine."Starting Date";
             SupplyInvtProfile."Due Date" := ReqLine."Due Date";
@@ -2510,14 +2540,20 @@ codeunit 99000854 "Inventory Profile Offsetting"
             SupplyInvtProfile."Planning Line Phase" := SupplyInvtProfile."Planning Line Phase"::" ";
         end;
 
-        SupplyInvtProfile.Modify;
+        SupplyInvtProfile.Modify();
     end;
 
     procedure AdjustReorderQty(OrderQty: Decimal; SKU: Record "Stockkeeping Unit"; SupplyLineNo: Integer; MinQty: Decimal): Decimal
     var
         DeltaQty: Decimal;
         Rounding: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeAdjustReorderQty(OrderQty, SKU, SupplyLineNo, MinQty, DeltaQty, IsHandled);
+        if IsHandled then
+            exit(DeltaQty);
+
         // Copy of this procedure exists in COD5400- Available Management
         if OrderQty <= 0 then
             exit(0);
@@ -2605,23 +2641,27 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 end;
             TempSKU."Reordering Policy"::"Fixed Reorder Qty.":
                 begin
-                    if PlanningResilicency and (TempSKU."Reorder Quantity" = 0) then
-                        if SKU.Get(TempSKU."Location Code", TempSKU."Item No.", TempSKU."Variant Code") then
-                            ReqLine.SetResiliencyError(
-                              StrSubstNo(
-                                Text004, SKU.FieldCaption("Reorder Quantity"), 0, SKU.TableCaption,
-                                SKU."Location Code", SKU."Item No.", SKU."Variant Code",
-                                SKU.FieldCaption("Reordering Policy"), SKU."Reordering Policy"),
-                              DATABASE::"Stockkeeping Unit", SKU.GetPosition)
-                        else
-                            if Item.Get(TempSKU."Item No.") then
+                    if TempSKU."Reorder Quantity" = 0 then
+                        if SKU.Get(TempSKU."Location Code", TempSKU."Item No.", TempSKU."Variant Code") then begin
+                            if PlanningResilicency then
                                 ReqLine.SetResiliencyError(
                                   StrSubstNo(
-                                    Text005, Item.FieldCaption("Reorder Quantity"), 0, Item.TableCaption,
-                                    Item."No.", Item.FieldCaption("Reordering Policy"), Item."Reordering Policy"),
-                                  DATABASE::Item, Item.GetPosition);
+                                    Text004, SKU.FieldCaption("Reorder Quantity"), 0, SKU.TableCaption,
+                                    SKU."Location Code", SKU."Item No.", SKU."Variant Code",
+                                    SKU.FieldCaption("Reordering Policy"), SKU."Reordering Policy"),
+                                  DATABASE::"Stockkeeping Unit", SKU.GetPosition);
+                            TempSKU.TestField("Reorder Quantity");
+                        end else
+                            if Item.Get(TempSKU."Item No.") then begin
+                                if PlanningResilicency then
+                                    ReqLine.SetResiliencyError(
+                                      StrSubstNo(
+                                        Text005, Item.FieldCaption("Reorder Quantity"), 0, Item.TableCaption,
+                                        Item."No.", Item.FieldCaption("Reordering Policy"), Item."Reordering Policy"),
+                                      DATABASE::Item, Item.GetPosition);
+                                Item.TestField("Reorder Quantity");
+                            end;
 
-                    TempSKU.TestField("Reorder Quantity"); // Assertion
                     QtyToOrder := TempSKU."Reorder Quantity";
                     PlanningTransparency.LogSurplus(
                       SupplyLineNo, 0, DATABASE::Item, TempSKU."Item No.",
@@ -2659,18 +2699,18 @@ codeunit 99000854 "Inventory Profile Offsetting"
             until SalesOrderLine.Next = 0;
     end;
 
-    local procedure AdjustPlanLine(var Supply: Record "Inventory Profile")
+    local procedure AdjustPlanLine(var SupplyInventoryProfile: Record "Inventory Profile")
     begin
-        OnBeforeAdjustPlanLine(ReqLine, Supply);
+        OnBeforeAdjustPlanLine(ReqLine, SupplyInventoryProfile);
 
-        with Supply do begin
+        with SupplyInventoryProfile do begin
             ReqLine."Action Message" := "Action Message";
             ReqLine.BlockDynamicTracking(true);
             if "Action Message" in
                ["Action Message"::New,
                 "Action Message"::"Change Qty.",
                 "Action Message"::Reschedule,
-                "Action Message"::"Resched.& Chg. Qty.",
+                "Action Message"::"Resched. & Chg. Qty.",
                 "Action Message"::Cancel]
             then begin
                 if "Qty. per Unit of Measure" = 0 then
@@ -2682,14 +2722,18 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 ReqLine."Net Quantity (Base)" :=
                   (ReqLine."Remaining Quantity" - ReqLine."Original Quantity") *
                   ReqLine."Qty. per Unit of Measure";
+                OnAdjustPlanLineAfterValidateQuantity(ReqLine, SupplyInventoryProfile);
             end;
             ReqLine."Original Due Date" := "Original Due Date";
             ReqLine."Due Date" := "Due Date";
-            if "Planning Level Code" = 0 then
+            if "Planning Level Code" = 0 then begin
                 ReqLine."Ending Date" :=
                   LeadTimeMgt.PlannedEndingDate(
-                    "Item No.", "Location Code", "Variant Code", "Due Date", '', ReqLine."Ref. Order Type")
-            else begin
+                    "Item No.", "Location Code", "Variant Code", "Due Date", '', ReqLine."Ref. Order Type");
+                if CalcDate(TempSKU."Safety Lead Time", ReqLine."Ending Date") = ReqLine."Ending Date" then
+                    if CalcDate(ManufacturingSetup."Default Safety Lead Time", ReqLine."Ending Date") = ReqLine."Ending Date" then
+                        ReqLine."Ending Time" := "Due Time";
+            end else begin
                 ReqLine."Ending Date" := "Due Date";
                 ReqLine."Ending Time" := "Due Time";
             end;
@@ -2720,14 +2764,14 @@ codeunit 99000854 "Inventory Profile Offsetting"
         PlanningRtngLine.SetRange("Worksheet Template Name", ReqLine."Worksheet Template Name");
         PlanningRtngLine.SetRange("Worksheet Batch Name", ReqLine."Journal Batch Name");
         PlanningRtngLine.SetRange("Worksheet Line No.", ReqLine."Line No.");
-        PlanningRtngLine.DeleteAll;
+        PlanningRtngLine.DeleteAll();
 
         with ProdOrderCapNeed do begin
             SetCurrentKey("Worksheet Template Name", "Worksheet Batch Name", "Worksheet Line No.");
             SetRange("Worksheet Template Name", ReqLine."Worksheet Template Name");
             SetRange("Worksheet Batch Name", ReqLine."Journal Batch Name");
             SetRange("Worksheet Line No.", ReqLine."Line No.");
-            DeleteAll;
+            DeleteAll();
             Reset;
             SetCurrentKey(Status, "Prod. Order No.", Active);
             SetRange(Status, ReqLine."Ref. Order Status");
@@ -2746,7 +2790,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         SupplyInvtProfile.Copy(InventoryProfile);
         if GetTransferSisterProfile(SupplyInvtProfile, InventoryProfile) then begin
             TransferReqLineToInvProfiles(InventoryProfile, TransferReqLine);
-            InventoryProfile.Modify;
+            InventoryProfile.Modify();
         end;
         InventoryProfile.Copy(SupplyInvtProfile);
     end;
@@ -2885,7 +2929,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
     var
         SKU: Record "Stockkeeping Unit";
     begin
-        TempTransferSKU.Init;
+        TempTransferSKU.Init();
         TempTransferSKU."Item No." := TransLine."Item No.";
         TempTransferSKU."Variant Code" := TransLine."Variant Code";
         if TransLine.Quantity > 0 then
@@ -2896,7 +2940,9 @@ codeunit 99000854 "Inventory Profile Offsetting"
             TempTransferSKU."Transfer-from Code" := SKU."Transfer-from Code"
         else
             TempTransferSKU."Transfer-from Code" := '';
-        if TempTransferSKU.Insert then;
+
+        OnBeforeTempTransferSKUInsert(TempTransferSKU, TransLine);
+        if TempTransferSKU.Insert() then;
     end;
 
     local procedure UpdateTempSKUTransferLevels()
@@ -2908,7 +2954,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             Reset;
             if Find('-') then
                 repeat
-                    TempSKU.Reset;
+                    TempSKU.Reset();
                     if TempSKU.Get("Location Code", "Item No.", "Variant Code") then
                         if TempSKU."Transfer-from Code" = '' then begin
                             TempSKU.SetRange("Location Code", "Transfer-from Code");
@@ -2921,7 +2967,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                             TempSKU.Get("Location Code", "Item No.", "Variant Code");
                             TempSKU."Transfer-from Code" := "Transfer-from Code";
                             TempSKU."Transfer-Level Code" := "Transfer-Level Code";
-                            TempSKU.Modify;
+                            TempSKU.Modify();
                             TempSKU.UpdateTempSKUTransferLevels(TempSKU, TempSKU, TempSKU."Transfer-from Code");
                         end;
                 until Next = 0;
@@ -2959,11 +3005,11 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::Cancel
                 else
                     SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Change Qty.";
-                SupplyInvtProfile.Modify;
+                SupplyInvtProfile.Modify();
 
                 MaintainPlanningLine(SupplyInvtProfile, DemandInvtProfile, PlanningLineStage::Exploded, ScheduleDirection::Backward);
                 Track(SupplyInvtProfile, DemandInvtProfile, true, false, SupplyInvtProfile.Binding::" ");
-                SupplyInvtProfile.Delete;
+                SupplyInvtProfile.Delete();
 
                 Cancel := (SupplyInvtProfile."Action Message" = SupplyInvtProfile."Action Message"::Cancel);
 
@@ -2973,7 +3019,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 else begin
                     DemandInvtProfile.Get(DemandInvtProfile."Line No."); // Get the updated version
                     DemandInvtProfile."Untracked Quantity" -= (DemandInvtProfile."Original Quantity" - DemandInvtProfile."Quantity (Base)");
-                    DemandInvtProfile.Modify;
+                    DemandInvtProfile.Modify();
                 end;
             end;
         end;
@@ -2993,8 +3039,8 @@ codeunit 99000854 "Inventory Profile Offsetting"
             TempReminderInvtProfile."Remaining Quantity (Base)" += InvProfile."Safety Stock Quantity";
         end;
 
-        if not TempReminderInvtProfile.Insert then
-            TempReminderInvtProfile.Modify;
+        if not TempReminderInvtProfile.Insert() then
+            TempReminderInvtProfile.Modify();
         OnAfterPostInvChgReminder(TempReminderInvtProfile, InvProfile, PostOnlyMinimum);
     end;
 
@@ -3048,7 +3094,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                             SupplyIncrementQty += TempReminderInvtProfile."Remaining Quantity (Base)";
                     end else
                         DemandIncrementQty -= TempReminderInvtProfile."Remaining Quantity (Base)";
-                    TempReminderInvtProfile.Delete;
+                    TempReminderInvtProfile.Delete();
                 until TempReminderInvtProfile.Next = 0;
 
             NewProjectedInv := LastProjectedInventory + SupplyIncrementQty + DemandIncrementQty;
@@ -3189,7 +3235,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                                 end;
                             end;
                             SupplyInvtProfile."Min. Quantity" := SupplyInvtProfile."Remaining Quantity (Base)";
-                            SupplyInvtProfile.Modify;
+                            SupplyInvtProfile.Modify();
                             if SupplyInvtProfile."Line No." = xSupplyInvtProfile."Line No." then
                                 xSupplyInvtProfile := SupplyInvtProfile;
                         until (SupplyInvtProfile.Next(-1) = 0);
@@ -3248,7 +3294,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     QtyToDecreaseOverFlow := QtyToDecreaseOverFlow - (OriginalSupplyQty - SupplyInvtProfile."Quantity (Base)");
                     InventoryLevel := InventoryLevel - (OriginalSupplyQty - SupplyInvtProfile."Quantity (Base)");
                     SupplyInvtProfile."Min. Quantity" := SupplyInvtProfile."Remaining Quantity (Base)";
-                    SupplyInvtProfile.Modify;
+                    SupplyInvtProfile.Modify();
                 end;
             until (SupplyInvtProfile.Next = 0) or (QtyToDecreaseOverFlow <= 0);
 
@@ -3346,7 +3392,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         CurrSupplyExists := SupplyInvtProfile.Find('=');
 
         // Initiate new supplyprofile
-        InitSupply(TempSupplyInvtProfile, 0, AtDate);
+        InitSupply(TempSupplyInvtProfile, 0, AtDate, 0T);
 
         // Make sure VAR boolean is reset:
         NewSupplyHasTakenOver := false;
@@ -3354,7 +3400,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
         // Use new supplyprofile to determine lead-time
         UpdateQty(TempSupplyInvtProfile, QtyToOrder + AdjustReorderQty(QtyToOrder, TempSKU, TempSupplyInvtProfile."Line No.", 0));
-        TempSupplyInvtProfile.Insert;
+        TempSupplyInvtProfile.Insert();
         ScheduleForward(TempSupplyInvtProfile, DemandInvtProfile, AtDate);
         LeadTimeEndDate := TempSupplyInvtProfile."Due Date";
 
@@ -3395,7 +3441,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         while QtyToOrder > 0 do begin
             // In case of max order the new supply could be split in several new supplies:
             if HasLooped then begin
-                InitSupply(TempSupplyInvtProfile, 0, AtDate);
+                InitSupply(TempSupplyInvtProfile, 0, AtDate, 0T);
                 case TempSKU."Reordering Policy" of
                     TempSKU."Reordering Policy"::"Maximum Qty.":
                         SurplusType := SurplusType::MaxInventory;
@@ -3405,7 +3451,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 PlanningTransparency.LogSurplus(TempSupplyInvtProfile."Line No.", 0, 0, '', QtyToOrder, SurplusType);
                 QtyToOrderThisLine := QtyToOrder + AdjustReorderQty(QtyToOrder, TempSKU, TempSupplyInvtProfile."Line No.", 0);
                 UpdateQty(TempSupplyInvtProfile, QtyToOrderThisLine);
-                TempSupplyInvtProfile.Insert;
+                TempSupplyInvtProfile.Insert();
                 ScheduleForward(TempSupplyInvtProfile, DemandInvtProfile, AtDate);
             end else begin
                 QtyToOrderThisLine := QtyToOrder + AdjustReorderQty(QtyToOrder, TempSKU, TempSupplyInvtProfile."Line No.", 0);
@@ -3418,13 +3464,13 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
             // The supply is inserted into the overall supply dataset
             SupplyInvtProfile := TempSupplyInvtProfile;
-            TempSupplyInvtProfile.Delete;
+            TempSupplyInvtProfile.Delete();
             SupplyInvtProfile."Min. Quantity" := SupplyInvtProfile."Remaining Quantity (Base)";
             SupplyInvtProfile."Max. Quantity" := TempSKU."Maximum Order Quantity";
             SupplyInvtProfile."Fixed Date" := SupplyInvtProfile."Due Date";
             SupplyInvtProfile."Order Priority" := 1000; // Make sure to give last priority if supply exists on the same date
             SupplyInvtProfile."Attribute Priority" := 1000;
-            SupplyInvtProfile.Insert;
+            SupplyInvtProfile.Insert();
 
             // Planning Transparency
             PlanningTransparency.LogSurplus(
@@ -3510,22 +3556,22 @@ codeunit 99000854 "Inventory Profile Offsetting"
             if SupplyInvtProfile."Original Quantity" = 0 then
                 SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::Reschedule
             else
-                SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Resched.& Chg. Qty.";
+                SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::"Resched. & Chg. Qty.";
         end;
         SupplyInvtProfile."Due Date" := TargetDate;
         if (SupplyInvtProfile."Due Time" = 0T) or
            (SupplyInvtProfile."Due Time" > TargetTime)
         then
             SupplyInvtProfile."Due Time" := TargetTime;
-        SupplyInvtProfile.Modify;
+        SupplyInvtProfile.Modify();
     end;
 
-    local procedure InitSupply(var SupplyInvtProfile: Record "Inventory Profile"; OrderQty: Decimal; DueDate: Date)
+    local procedure InitSupply(var SupplyInvtProfile: Record "Inventory Profile"; OrderQty: Decimal; DueDate: Date; DueTime: Time)
     var
         Item: Record Item;
         ItemUnitOfMeasure: Record "Item Unit of Measure";
     begin
-        SupplyInvtProfile.Init;
+        SupplyInvtProfile.Init();
         SupplyInvtProfile."Line No." := NextLineNo;
         SupplyInvtProfile."Item No." := TempSKU."Item No.";
         SupplyInvtProfile."Variant Code" := TempSKU."Variant Code";
@@ -3533,6 +3579,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         SupplyInvtProfile."Action Message" := SupplyInvtProfile."Action Message"::New;
         UpdateQty(SupplyInvtProfile, OrderQty);
         SupplyInvtProfile."Due Date" := DueDate;
+        SupplyInvtProfile."Due Time" := DueTime;
         SupplyInvtProfile.IsSupply := true;
         Item.Get(TempSKU."Item No.");
         SupplyInvtProfile."Unit of Measure Code" := Item."Base Unit of Measure";
@@ -3613,7 +3660,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
                 Error(Text001, SupplyInvtProfile.FieldCaption("Safety Stock Quantity"));
             if (SupplyInvtProfile."Fixed Date" = 0D) or (SupplyInvtProfile."Fixed Date" > AtDate) then
                 SupplyInvtProfile."Fixed Date" := AtDate;
-            SupplyInvtProfile.Modify;
+            SupplyInvtProfile.Modify();
         end;
     end;
 
@@ -3838,7 +3885,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             repeat
                 DemandInvtProfile := TempSafetyStockInvtProfile;
                 DemandInvtProfile."Order Priority" := 1000;
-                DemandInvtProfile.Insert;
+                DemandInvtProfile.Insert();
             until TempSafetyStockInvtProfile.Next = 0;
 
         DemandInvtProfile.Copy(xDemandInvtProfile);
@@ -3872,7 +3919,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             NumberofSupplies += 1;
             TempRescheduledSupplyInvtProfile := SupplyInvtProfile;
             TempRescheduledSupplyInvtProfile."Line No." := -TempRescheduledSupplyInvtProfile."Line No."; // Use negative Line No. to shift sequence
-            TempRescheduledSupplyInvtProfile.Insert;
+            TempRescheduledSupplyInvtProfile.Insert();
             if TryRescheduleSupply then begin
                 Reschedule(TempRescheduledSupplyInvtProfile, NewDate, 0T);
                 Continue := TempRescheduledSupplyInvtProfile."Due Date" <> SupplyInvtProfile."Due Date";
@@ -3901,10 +3948,10 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if TempRescheduledSupplyInvtProfile.FindSet then begin
             repeat
                 SupplyInvtProfile."Line No." := -TempRescheduledSupplyInvtProfile."Line No.";
-                SupplyInvtProfile.Delete;
+                SupplyInvtProfile.Delete();
                 SupplyInvtProfile := TempRescheduledSupplyInvtProfile;
                 SupplyInvtProfile."Line No." := NextLineNo;
-                SupplyInvtProfile.Insert;
+                SupplyInvtProfile.Insert();
                 if not HasLooped then begin
                     xSupplyInvtProfile := SupplyInvtProfile; // The first supply is bookmarked
                     HasLooped := true;
@@ -3937,7 +3984,9 @@ codeunit 99000854 "Inventory Profile Offsetting"
                                         "Primary Order Status" := "Source Order Status";
                                         "Primary Order No." := "Source ID";
                                         if "Source Type" <> DATABASE::"Prod. Order Component" then
-                                            "Primary Order Line" := "Source Ref. No.";
+                                            "Primary Order Line" := "Source Ref. No."
+                                        else
+                                            "Primary Order Line" := "Source Prod. Order Line";
                                     end;
                                     Modify;
                                 end;
@@ -4020,6 +4069,8 @@ codeunit 99000854 "Inventory Profile Offsetting"
                                 end;
                         end;
 
+                    OnSetAcceptActionOnBeforeAcceptActionMsg(ReqLine, AcceptActionMsg);
+
                     if AcceptActionMsg then
                         AcceptActionMsg := PlanningTransparency.ReqLineWarningLevel(ReqLine) = 0;
 
@@ -4061,12 +4112,12 @@ codeunit 99000854 "Inventory Profile Offsetting"
                     DisableRelations;
                     if ProdOrderRoutingLine.Find('-') then
                         repeat
-                            PlanRoutingLine.Init;
+                            PlanRoutingLine.Init();
                             PlanRoutingLine."Worksheet Template Name" := "Worksheet Template Name";
                             PlanRoutingLine."Worksheet Batch Name" := "Journal Batch Name";
                             PlanRoutingLine."Worksheet Line No." := "Line No.";
                             PlanRoutingLine.TransferFromProdOrderRouting(ProdOrderRoutingLine);
-                            PlanRoutingLine.Insert;
+                            PlanRoutingLine.Insert();
                         until ProdOrderRoutingLine.Next = 0;
                     OnAfterGetRoutingFromProdOrder(ReqLine);
                 end;
@@ -4099,16 +4150,16 @@ codeunit 99000854 "Inventory Profile Offsetting"
                             ProdOrderComp.SetRange("Prod. Order Line No.", "Ref. Line No.");
                             if ProdOrderComp.Find('-') then
                                 repeat
-                                    PlanComponent.Init;
+                                    PlanComponent.Init();
                                     PlanComponent."Worksheet Template Name" := "Worksheet Template Name";
                                     PlanComponent."Worksheet Batch Name" := "Journal Batch Name";
                                     PlanComponent."Worksheet Line No." := "Line No.";
                                     PlanComponent."Planning Line Origin" := "Planning Line Origin";
                                     PlanComponent.TransferFromComponent(ProdOrderComp);
-                                    PlanComponent.Insert;
+                                    PlanComponent.Insert();
                                     TempPlanningCompList := PlanComponent;
-                                    if not TempPlanningCompList.Insert then
-                                        TempPlanningCompList.Modify;
+                                    if not TempPlanningCompList.Insert() then
+                                        TempPlanningCompList.Modify();
                                 until ProdOrderComp.Next = 0;
                         end;
                     "Ref. Order Type"::Assembly:
@@ -4118,16 +4169,16 @@ codeunit 99000854 "Inventory Profile Offsetting"
                             AsmLine.SetRange(Type, AsmLine.Type::Item);
                             if AsmLine.Find('-') then
                                 repeat
-                                    PlanComponent.Init;
+                                    PlanComponent.Init();
                                     PlanComponent."Worksheet Template Name" := "Worksheet Template Name";
                                     PlanComponent."Worksheet Batch Name" := "Journal Batch Name";
                                     PlanComponent."Worksheet Line No." := "Line No.";
                                     PlanComponent."Planning Line Origin" := "Planning Line Origin";
                                     PlanComponent.TransferFromAsmLine(AsmLine);
-                                    PlanComponent.Insert;
+                                    PlanComponent.Insert();
                                     TempPlanningCompList := PlanComponent;
-                                    if not TempPlanningCompList.Insert then
-                                        TempPlanningCompList.Modify;
+                                    if not TempPlanningCompList.Insert() then
+                                        TempPlanningCompList.Modify();
                                 until AsmLine.Next = 0;
                         end;
                 end;
@@ -4152,9 +4203,9 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if TempPlanningCompList.Find('-') then
             repeat
                 PlanningCompList := TempPlanningCompList;
-                if not PlanningCompList.Insert then
-                    PlanningCompList.Modify;
-                TempPlanningCompList.Delete;
+                if not PlanningCompList.Insert() then
+                    PlanningCompList.Modify();
+                TempPlanningCompList.Delete();
             until TempPlanningCompList.Next = 0;
     end;
 
@@ -4251,7 +4302,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         ReorderQty := OrderQty;
 
         repeat
-            InitSupply(SupplyInventoryProfile, ReorderQty, PlanningStartDate);
+            InitSupply(SupplyInventoryProfile, ReorderQty, PlanningStartDate, 0T);
             if RespectPlanningParm then begin
                 if IsReorderPointPlanning then
                     ReorderQty := CalcOrderQty(ReorderQty, ProjectedInventory, SupplyInventoryProfile."Line No.");
@@ -4264,7 +4315,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             SupplyInventoryProfile."Fixed Date" := SupplyInventoryProfile."Due Date";
             SupplyInventoryProfile."Order Relation" := SupplyInventoryProfile."Order Relation"::"Safety Stock";
             SupplyInventoryProfile."Is Exception Order" := true;
-            SupplyInventoryProfile.Insert;
+            SupplyInventoryProfile.Insert();
 
             DummyInventoryProfileTrackBuffer."Warning Level" := DummyInventoryProfileTrackBuffer."Warning Level"::Exception;
             PlanningTransparency.LogWarning(
@@ -4452,7 +4503,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         PlanningStageToMaintain: Option " ","Line Created","Routing Created",Exploded,Obsolete;
     begin
         OpenInvtProfile."Untracked Quantity" -= ClosedInvtProfile."Untracked Quantity";
-        OpenInvtProfile.Modify;
+        OpenInvtProfile.Modify();
 
         if OpenInvtProfile.Binding = OpenInvtProfile.Binding::"Order-to-Order" then
             PlanningStageToMaintain := PlanningStageToMaintain::Exploded
@@ -4474,7 +4525,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
         if ClosedInvtProfile."Remaining Quantity (Base)" = 0 then
             ClosedInvtProfile.Delete
         else
-            ClosedInvtProfile.Modify;
+            ClosedInvtProfile.Modify();
     end;
 
     local procedure CloseDemand(var DemandInvtProfile: Record "Inventory Profile"; var SupplyInvtProfile: Record "Inventory Profile")
@@ -4502,7 +4553,7 @@ codeunit 99000854 "Inventory Profile Offsetting"
             CreateTempSKUForLocation(Item."No.", ManufacturingSetup."Components at Location");
     end;
 
-    local procedure ForecastInitDemand(var InventoryProfile: Record "Inventory Profile"; ProductionForecastEntry: Record "Production Forecast Entry"; ItemNo: Code[20]; LocationCode: Code[10]; TotalForecastQty: Decimal)
+    procedure ForecastInitDemand(var InventoryProfile: Record "Inventory Profile"; ProductionForecastEntry: Record "Production Forecast Entry"; ItemNo: Code[20]; LocationCode: Code[10]; TotalForecastQty: Decimal)
     begin
         with InventoryProfile do begin
             Init;
@@ -4575,6 +4626,11 @@ codeunit 99000854 "Inventory Profile Offsetting"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAdjustPlanLineAfterValidateQuantity(var ReqLine: Record "Requisition Line"; var SupplyInventoryProfile: Record "Inventory Profile");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCalculatePlanFromWorksheet(var Item: Record Item)
     begin
     end;
@@ -4606,6 +4662,11 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSupplyToInvProfile(var InventoryProfile: Record "Inventory Profile"; var Item: Record Item; var ToDate: Date; var ReservEntry: Record "Reservation Entry"; var NextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetQtyToHandle(var ReservationEntry: Record "Reservation Entry");
     begin
     end;
 
@@ -4656,6 +4717,21 @@ codeunit 99000854 "Inventory Profile Offsetting"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDemandToInvProfile(var InventoryProfile: Record "Inventory Profile"; var Item: Record Item; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeForecastConsumption(var DemandInvtProfile: Record "Inventory Profile"; var Item: Record Item; OrderDate: Date; ToDate: Date; var UpdatedOrderDate: Date; var IsHandled: Boolean; var CurrForecast: Code[10]; var ExcludeForecastBefore: Date; var UseParm: Boolean; var LineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertEmergencyOrderSupply(var SupplyInventoryProfile: Record "Inventory Profile"; var DemandInventoryProfile: Record "Inventory Profile"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTempTransferSKUInsert(var TempTransferSKU: Record "Stockkeeping Unit" temporary; TransferLine: Record "Transfer Line");
     begin
     end;
 
@@ -4740,6 +4816,16 @@ codeunit 99000854 "Inventory Profile Offsetting"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeAdjustReorderQty(OrderQty: Decimal; var SKU: Record "Stockkeeping Unit"; SupplyLineNo: Integer; MinQty: Decimal; var DeltaQty: Decimal; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTempSKUInsert(var TempSKU: Record "Stockkeeping Unit"; var PlanningGetParameters: Codeunit "Planning-Get Parameters")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnEndOfPrePlanDateApplicationLoop(var SupplyInventoryProfile: Record "Inventory Profile"; var DemandInventoryProfile: Record "Inventory Profile"; var SupplyExists: Boolean; var DemandExists: Boolean)
     begin
     end;
@@ -4800,7 +4886,27 @@ codeunit 99000854 "Inventory Profile Offsetting"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnFindNextSKUOnAfterAssignTempSKU(var TempSKU: Record "Stockkeeping Unit" temporary; var InventoryProfile: Record "Inventory Profile")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnMaintainPlanningLineOnBeforeAdjustPlanLine(var RequisitionLine: Record "Requisition Line"; InventoryProfile: Record "Inventory Profile"; StockkeepingUnit: Record "Stockkeeping Unit")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMaintainPlanningLineOnBeforeValidateNo(var RequisitionLine: Record "Requisition Line"; InventoryProfile: Record "Inventory Profile"; StockkeepingUnit: Record "Stockkeeping Unit")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPrepareTempTrackingOnBeforeInsertTempTracking(var FromReservEntry: Record "Reservation Entry"; var ToReservEntry: Record "Reservation Entry"; IsSurplus: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetAcceptActionOnBeforeAcceptActionMsg(var RequisitionLine: Record "Requisition Line"; var AcceptActionMsg: Boolean)
     begin
     end;
 }

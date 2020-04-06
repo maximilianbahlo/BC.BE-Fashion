@@ -14,7 +14,7 @@ table 5200 Employee
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
-                    HumanResSetup.Get;
+                    HumanResSetup.Get();
                     NoSeriesMgt.TestManual(HumanResSetup."Employee Nos.");
                     "No. Series" := '';
                 end;
@@ -150,6 +150,7 @@ table 5200 Employee
             ObsoleteReason = 'Replaced by Image field';
             ObsoleteState = Pending;
             SubType = Bitmap;
+            ObsoleteTag = '15.0';
         }
         field(20; "Birth Date"; Date)
         {
@@ -168,11 +169,9 @@ table 5200 Employee
         {
             Caption = 'Union Membership No.';
         }
-        field(24; Gender; Option)
+        field(24; Gender; Enum "Employee Gender")
         {
             Caption = 'Gender';
-            OptionCaption = ' ,Female,Male';
-            OptionMembers = " ",Female,Male;
         }
         field(25; "Country/Region Code"; Code[10])
         {
@@ -438,6 +437,7 @@ table 5200 Employee
             Caption = 'Id';
             ObsoleteState = Pending;
             ObsoleteReason = 'This functionality will be replaced by the systemID field';
+            ObsoleteTag = '15.0';
         }
     }
 
@@ -474,25 +474,25 @@ table 5200 Employee
     trigger OnDelete()
     begin
         AlternativeAddr.SetRange("Employee No.", "No.");
-        AlternativeAddr.DeleteAll;
+        AlternativeAddr.DeleteAll();
 
         EmployeeQualification.SetRange("Employee No.", "No.");
-        EmployeeQualification.DeleteAll;
+        EmployeeQualification.DeleteAll();
 
         Relative.SetRange("Employee No.", "No.");
-        Relative.DeleteAll;
+        Relative.DeleteAll();
 
         EmployeeAbsence.SetRange("Employee No.", "No.");
-        EmployeeAbsence.DeleteAll;
+        EmployeeAbsence.DeleteAll();
 
         MiscArticleInformation.SetRange("Employee No.", "No.");
-        MiscArticleInformation.DeleteAll;
+        MiscArticleInformation.DeleteAll();
 
         ConfidentialInformation.SetRange("Employee No.", "No.");
-        ConfidentialInformation.DeleteAll;
+        ConfidentialInformation.DeleteAll();
 
         HumanResComment.SetRange("No.", "No.");
-        HumanResComment.DeleteAll;
+        HumanResComment.DeleteAll();
 
         DimMgt.DeleteDefaultDim(DATABASE::Employee, "No.");
     end;
@@ -503,14 +503,14 @@ table 5200 Employee
         Resource: Record Resource;
     begin
         "Last Modified Date Time" := CurrentDateTime;
-        HumanResSetup.Get;
+        HumanResSetup.Get();
         if "No." = '' then begin
             HumanResSetup.TestField("Employee Nos.");
             NoSeriesMgt.InitSeries(HumanResSetup."Employee Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
         if HumanResSetup."Automatically Create Resource" then begin
-            ResourcesSetup.Get;
-            Resource.Init;
+            ResourcesSetup.Get();
+            Resource.Init();
             if NoSeriesMgt.ManualNoAllowed(ResourcesSetup."Resource Nos.") then begin
                 Resource."No." := "No.";
                 Resource.Insert(true);
@@ -567,7 +567,7 @@ table 5200 Employee
 
     procedure AssistEdit(): Boolean
     begin
-        HumanResSetup.Get;
+        HumanResSetup.Get();
         HumanResSetup.TestField("Employee Nos.");
         if NoSeriesMgt.SelectSeries(HumanResSetup."Employee Nos.", xRec."No. Series", "No. Series") then begin
             NoSeriesMgt.SetSeries("No.");
@@ -595,9 +595,11 @@ table 5200 Employee
         OnBeforeValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
 
         DimMgt.ValidateDimValueCode(FieldNumber, ShortcutDimCode);
-        DimMgt.SaveDefaultDim(DATABASE::Employee, "No.", FieldNumber, ShortcutDimCode);
-        Modify;
-
+        if not IsTemporary then begin
+            DimMgt.SaveDefaultDim(DATABASE::Employee, "No.", FieldNumber, ShortcutDimCode);
+            Modify;
+        end;
+	
         OnAfterValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
     end;
 

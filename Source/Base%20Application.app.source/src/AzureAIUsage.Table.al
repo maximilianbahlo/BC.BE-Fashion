@@ -54,8 +54,8 @@ table 2004 "Azure AI Usage"
 
     var
         ProcessingTimeLessThanZeroErr: Label 'The available Azure Machine Learning processing time is less than or equal to zero.';
-        AzureMLCategoryTxt: Label 'AzureMLCategory', Comment = 'Locked';
-        AzureMLLimitReachedTxt: Label 'The Azure ML usage limit has been reached', Comment = 'Locked';
+        AzureMLCategoryTxt: Label 'AzureMLCategory', Locked = true;
+        AzureMLLimitReachedTxt: Label 'The Azure ML usage limit has been reached', Locked = true;
         TestMode: Boolean;
         TestTime: Time;
         TestDate: Date;
@@ -90,6 +90,7 @@ table 2004 "Azure AI Usage"
             exit("Total Resource Usage");
     end;
 
+    [NonDebuggable]
     procedure GetSingleInstance(ServiceOption: Option): Boolean
     var
         ImageAnalysisSetup: Record "Image Analysis Setup";
@@ -124,8 +125,8 @@ table 2004 "Azure AI Usage"
                     end;
 
                     if not ImageAnalysisSetup.Get then begin
-                        ImageAnalysisSetup.Init;
-                        ImageAnalysisSetup.Insert;
+                        ImageAnalysisSetup.Init();
+                        ImageAnalysisSetup.Insert();
                     end;
 
                     if (not ImageAnalysisIsSetup) and

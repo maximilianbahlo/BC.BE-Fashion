@@ -99,6 +99,8 @@ codeunit 1521 "Workflow Response Handling"
         AddResponseToLibrary(ApplyNewValuesCode, 0, ApplyNewValuesTxt, 'GROUP 7');
         AddResponseToLibrary(DiscardNewValuesCode, 0, DiscardNewValuesTxt, 'GROUP 0');
 
+        AddResponseToLibrary(GetApproveOverReceiptCode, 0, 'Approve Over-Receipt', 'GROUP 0');
+
         OnAddWorkflowResponsesToLibrary;
     end;
 
@@ -226,6 +228,8 @@ codeunit 1521 "Workflow Response Handling"
                 AddResponsePredecessor(GetSendToOCRCode, WorkflowEventHandling.RunWorkflowOnAfterReadyForOCRIncomingDocCode);
             GetSendToOCRAsyncCode:
                 AddResponsePredecessor(GetSendToOCRAsyncCode, WorkflowEventHandling.RunWorkflowOnAfterReadyForOCRIncomingDocCode);
+            GetApproveOverReceiptCode:
+                AddResponsePredecessor(GetApproveOverReceiptCode, WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode);
         end;
         OnAddWorkflowResponsePredecessorsToLibrary(ResponseFunctionName);
     end;
@@ -252,7 +256,7 @@ codeunit 1521 "Workflow Response Handling"
                 DoNothingCode:
                     DoNothing;
                 CreateNotificationEntryCode:
-                    CreateNotificationEntry(Variant, ResponseWorkflowStepInstance);
+                    CreateNotificationEntry(Variant, ResponseWorkflowStepInstance, xVariant);
                 ReleaseDocumentCode:
                     ReleaseDocument(Variant);
                 OpenDocumentCode:
@@ -315,6 +319,8 @@ codeunit 1521 "Workflow Response Handling"
                     WorkflowChangeRecMgt.ApplyNewValues(Variant, ResponseWorkflowStepInstance);
                 DiscardNewValuesCode:
                     WorkflowChangeRecMgt.DiscardNewValues(Variant, ResponseWorkflowStepInstance);
+                GetApproveOverReceiptCode:
+                    ApproveOverReceipt(Variant);
                 else begin
                         OnExecuteWorkflowResponse(ResponseExecuted, Variant, xVariant, ResponseWorkflowStepInstance);
                         if not ResponseExecuted then
@@ -497,14 +503,14 @@ codeunit 1521 "Workflow Response Handling"
     begin
     end;
 
-    local procedure CreateNotificationEntry(Variant: Variant; WorkflowStepInstance: Record "Workflow Step Instance")
+    local procedure CreateNotificationEntry(Variant: Variant; WorkflowStepInstance: Record "Workflow Step Instance"; ApprovalEntry: Record "Approval Entry")
     var
         WorkflowStepArgument: Record "Workflow Step Argument";
         NotificationEntry: Record "Notification Entry";
     begin
         if WorkflowStepArgument.Get(WorkflowStepInstance.Argument) then
-            NotificationEntry.CreateNew(NotificationEntry.Type::"New Record",
-              WorkflowStepArgument."Notification User ID", Variant, WorkflowStepArgument."Link Target Page",
+            NotificationEntry.CreateNew(WorkflowStepArgument."Notification Entry Type",
+              WorkflowStepArgument.GetNotificationUserID(ApprovalEntry), Variant, WorkflowStepArgument."Link Target Page",
               WorkflowStepArgument."Custom Link");
     end;
 
@@ -895,17 +901,17 @@ codeunit 1521 "Workflow Response Handling"
 
         WorkflowResponse.SetRange(Description, Description);
         if not WorkflowResponse.IsEmpty then begin
-            if SystemInitialization.IsInProgress then
+            if SystemInitialization.IsInProgress or (GetExecutionContext <> ExecutionContext::Normal) then
                 exit;
             Error(ResponseAlreadyExistErr, Description);
         end;
 
-        WorkflowResponse.Init;
+        WorkflowResponse.Init();
         WorkflowResponse."Function Name" := FunctionName;
         WorkflowResponse."Table ID" := TableID;
         WorkflowResponse.Description := Description;
         WorkflowResponse."Response Option Group" := ResponseOptionGroup;
-        WorkflowResponse.Insert;
+        WorkflowResponse.Insert();
 
         AddResponsePredecessors(WorkflowResponse."Function Name");
     end;
@@ -914,12 +920,12 @@ codeunit 1521 "Workflow Response Handling"
     var
         WFEventResponseCombination: Record "WF Event/Response Combination";
     begin
-        WFEventResponseCombination.Init;
+        WFEventResponseCombination.Init();
         WFEventResponseCombination.Type := WFEventResponseCombination.Type::Response;
         WFEventResponseCombination."Function Name" := FunctionName;
         WFEventResponseCombination."Predecessor Type" := WFEventResponseCombination."Predecessor Type"::"Event";
         WFEventResponseCombination."Predecessor Function Name" := PredecessorFunctionName;
-        if WFEventResponseCombination.Insert then;
+        if WFEventResponseCombination.Insert() then;
     end;
 
     procedure GetDescription(WorkflowStepArgument: Record "Workflow Step Argument"): Text[250]
@@ -931,7 +937,7 @@ codeunit 1521 "Workflow Response Handling"
         case WorkflowResponse."Function Name" of
             CreateNotificationEntryCode:
                 exit(CopyStr(StrSubstNo(WorkflowResponse.Description,
-                      GetTokenValue(UserIDTok, WorkflowStepArgument."Notification User ID")), 1, 250));
+                      GetTokenValue(UserIDTok, WorkflowStepArgument.GetNotificationUserName)), 1, 250));
             ShowMessageCode:
                 exit(CopyStr(StrSubstNo(WorkflowResponse.Description,
                       GetTokenValue(MessageTok, WorkflowStepArgument.Message)), 1, 250));
@@ -1013,7 +1019,7 @@ codeunit 1521 "Workflow Response Handling"
                         end;
                 end;
             CreateNotificationEntryCode:
-                if WorkflowStepArgument."Notification User ID" = '' then
+                if (WorkflowStepArgument."Notification User ID" = '') and not WorkflowStepArgument."Notify Sender" then
                     exit(false);
         end;
 
@@ -1101,6 +1107,25 @@ codeunit 1521 "Workflow Response Handling"
     begin
         IncomingDocument := Variant;
         IncomingDocument.TryCreateGeneralJournalLineWithDataExchange;
+    end;
+
+    local procedure ApproveOverReceipt(var VariantRecord: Variant)
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        RecRef: RecordRef;
+    begin
+        PurchaseHeader := VariantRecord;
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Over-Receipt Approval Status", PurchaseLine."Over-Receipt Approval Status"::Pending);
+        if not PurchaseLine.IsEmpty then
+            PurchaseLine.ModifyAll("Over-Receipt Approval Status", PurchaseLine."Over-Receipt Approval Status"::Approved);
+    end;
+
+    procedure GetApproveOverReceiptCode(): Text[128]
+    begin
+        EXIT(UPPERCASE('ApproveOverReceipt'));
     end;
 
     [IntegrationEvent(false, false)]

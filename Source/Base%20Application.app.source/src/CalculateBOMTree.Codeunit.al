@@ -39,18 +39,18 @@ codeunit 5870 "Calculate BOM Tree"
 
     local procedure InitVars()
     begin
-        TempItemAvailByDate.Reset;
-        TempItemAvailByDate.DeleteAll;
-        TempMemoizedResult.Reset;
-        TempMemoizedResult.DeleteAll;
-        TempItem.Reset;
-        TempItem.DeleteAll;
+        TempItemAvailByDate.Reset();
+        TempItemAvailByDate.DeleteAll();
+        TempMemoizedResult.Reset();
+        TempMemoizedResult.DeleteAll();
+        TempItem.Reset();
+        TempItem.DeleteAll();
     end;
 
     local procedure InitBOMBuffer(var BOMBuffer: Record "BOM Buffer")
     begin
-        BOMBuffer.Reset;
-        BOMBuffer.DeleteAll;
+        BOMBuffer.Reset();
+        BOMBuffer.DeleteAll();
     end;
 
     local procedure InitTreeType(NewTreeType: Option)
@@ -185,7 +185,7 @@ codeunit 5870 "Calculate BOM Tree"
                 exit(false);
             end;
             TempItem := ParentItem;
-            TempItem.Insert;
+            TempItem.Insert();
 
             if ParentItem."Replenishment System" = ParentItem."Replenishment System"::"Prod. Order" then begin
                 "Is Leaf" := not GenerateProdCompSubTree(ParentItem, BOMBuffer);
@@ -199,7 +199,7 @@ codeunit 5870 "Calculate BOM Tree"
             Modify(true);
 
             TempItem.Get(ItemNo);
-            TempItem.Delete;
+            TempItem.Delete();
             exit(not "Is Leaf");
         end;
     end;
@@ -269,61 +269,66 @@ codeunit 5870 "Calculate BOM Tree"
                 if ParentItem."Replenishment System" <> ParentItem."Replenishment System"::"Prod. Order" then
                     exit(true);
                 repeat
-                    if "No." <> '' then
-                        case Type of
-                            Type::Item:
-                                begin
-                                    BOMBuffer.SetLocationVariantFiltersFrom(ItemFilter);
-                                    BomQtyPerUom :=
-                                      GetQtyPerBOMHeaderUnitOfMeasure(
-                                        ParentItem, ParentBOMBuffer."Production BOM No.",
-                                        VersionMgt.GetBOMVersion(ParentBOMBuffer."Production BOM No.", WorkDate, true));
-                                    BOMBuffer.TransferFromProdComp(
-                                      EntryNo, ProdBOMLine, ParentBOMBuffer.Indentation + 1,
-                                      Round(
-                                        ParentBOMBuffer."Qty. per Top Item" *
-                                        UOMMgt.GetQtyPerUnitOfMeasure(ParentItem, ParentBOMBuffer."Unit of Measure Code"), UOMMgt.QtyRndPrecision),
-                                      Round(
-                                        ParentBOMBuffer."Scrap Qty. per Top Item" *
-                                        UOMMgt.GetQtyPerUnitOfMeasure(ParentItem, ParentBOMBuffer."Unit of Measure Code"), UOMMgt.QtyRndPrecision),
-                                      ParentBOMBuffer."Scrap %",
-                                      CalcCompDueDate(ParentBOMBuffer."Needed by Date", ParentItem, "Lead-Time Offset"),
-                                      ParentBOMBuffer."Location Code",
-                                      ParentItem, BomQtyPerUom);
+                    IsHandled := FALSE;
+                    OnBeforeTransferProdBOMLine(BOMBuffer, ProdBOMLine, ParentItem, ParentBOMBuffer, EntryNo, TreeType, IsHandled);
+                    if not IsHandled then
+                        if "No." <> '' then
+                            case Type of
+                                Type::Item:
+                                    begin
+                                        BOMBuffer.SetLocationVariantFiltersFrom(ItemFilter);
+                                        BomQtyPerUom :=
+                                        GetQtyPerBOMHeaderUnitOfMeasure(
+                                            ParentItem, ParentBOMBuffer."Production BOM No.",
+                                            VersionMgt.GetBOMVersion(ParentBOMBuffer."Production BOM No.", WorkDate, true));
+                                        BOMBuffer.TransferFromProdComp(
+                                        EntryNo, ProdBOMLine, ParentBOMBuffer.Indentation + 1,
+                                        Round(
+                                            ParentBOMBuffer."Qty. per Top Item" *
+                                            UOMMgt.GetQtyPerUnitOfMeasure(ParentItem, ParentBOMBuffer."Unit of Measure Code"), UOMMgt.QtyRndPrecision),
+                                        Round(
+                                            ParentBOMBuffer."Scrap Qty. per Top Item" *
+                                            UOMMgt.GetQtyPerUnitOfMeasure(ParentItem, ParentBOMBuffer."Unit of Measure Code"), UOMMgt.QtyRndPrecision),
+                                        ParentBOMBuffer."Scrap %",
+                                        CalcCompDueDate(ParentBOMBuffer."Needed by Date", ParentItem, "Lead-Time Offset"),
+                                        ParentBOMBuffer."Location Code",
+                                        ParentItem, BomQtyPerUom);
 
-                                    if ParentItem."Production BOM No." <> ParentBOMBuffer."Production BOM No." then begin
-                                        BOMBuffer."Qty. per Parent" := BOMBuffer."Qty. per Parent" * ParentBOMBuffer."Qty. per Parent";
-                                        BOMBuffer."Scrap Qty. per Parent" := BOMBuffer."Scrap Qty. per Parent" * ParentBOMBuffer."Qty. per Parent";
-                                        BOMBuffer."Qty. per BOM Line" := BOMBuffer."Qty. per BOM Line" * ParentBOMBuffer."Qty. per Parent";
+                                        if ParentItem."Production BOM No." <> ParentBOMBuffer."Production BOM No." then begin
+                                            BOMBuffer."Qty. per Parent" := BOMBuffer."Qty. per Parent" * ParentBOMBuffer."Qty. per Parent";
+                                            BOMBuffer."Scrap Qty. per Parent" := BOMBuffer."Scrap Qty. per Parent" * ParentBOMBuffer."Qty. per Parent";
+                                            BOMBuffer."Qty. per BOM Line" := BOMBuffer."Qty. per BOM Line" * ParentBOMBuffer."Qty. per Parent";
+                                        end;
+                                        OnAfterTransferFromProdItem(BOMBuffer, ProdBOMLine);
+                                        GenerateItemSubTree("No.", BOMBuffer);
                                     end;
-                                    OnAfterTransferFromProdItem(BOMBuffer, ProdBOMLine);
-                                    GenerateItemSubTree("No.", BOMBuffer);
-                                end;
-                            Type::"Production BOM":
-                                begin
-                                    OnBeforeTransferFromProdBOM(BOMBuffer, ProdBOMLine, ParentItem, ParentBOMBuffer, EntryNo, TreeType);
+                                Type::"Production BOM":
+                                    begin
+                                        OnBeforeTransferFromProdBOM(BOMBuffer, ProdBOMLine, ParentItem, ParentBOMBuffer, EntryNo, TreeType);
 
-                                    BOMBuffer := ParentBOMBuffer;
-                                    BOMBuffer."Qty. per Top Item" := Round(BOMBuffer."Qty. per Top Item" * "Quantity per", UOMMgt.QtyRndPrecision);
-                                    if ParentItem."Production BOM No." <> ParentBOMBuffer."Production BOM No." then
-                                        BOMBuffer."Qty. per Parent" := ParentBOMBuffer."Qty. per Parent" * "Quantity per"
-                                    else
-                                        BOMBuffer."Qty. per Parent" := "Quantity per";
+                                        BOMBuffer := ParentBOMBuffer;
+                                        BOMBuffer."Qty. per Top Item" := Round(BOMBuffer."Qty. per Top Item" * "Quantity per", UOMMgt.QtyRndPrecision);
+                                        if ParentItem."Production BOM No." <> ParentBOMBuffer."Production BOM No." then
+                                            BOMBuffer."Qty. per Parent" := ParentBOMBuffer."Qty. per Parent" * "Quantity per"
+                                        else
+                                            BOMBuffer."Qty. per Parent" := "Quantity per";
 
-                                    BOMBuffer."Scrap %" := CombineScrapFactors(BOMBuffer."Scrap %", "Scrap %");
-                                    if CostCalculationMgt.FindRountingLine(RoutingLine, ProdBOMLine, WorkDate, ParentItem."Routing No.") then
-                                        BOMBuffer."Scrap %" := CombineScrapFactors(BOMBuffer."Scrap %", RoutingLine."Scrap Factor % (Accumulated)" * 100);
-                                    BOMBuffer."Scrap %" := Round(BOMBuffer."Scrap %", 0.00001);
+                                        BOMBuffer."Scrap %" := CombineScrapFactors(BOMBuffer."Scrap %", "Scrap %");
+                                        if CostCalculationMgt.FindRountingLine(RoutingLine, ProdBOMLine, WorkDate, ParentItem."Routing No.") then
+                                            BOMBuffer."Scrap %" := CombineScrapFactors(BOMBuffer."Scrap %", RoutingLine."Scrap Factor % (Accumulated)" * 100);
+                                        BOMBuffer."Scrap %" := Round(BOMBuffer."Scrap %", 0.00001);
 
-                                    OnAfterTransferFromProdBOM(BOMBuffer, ProdBOMLine);
+                                        OnAfterTransferFromProdBOM(BOMBuffer, ProdBOMLine);
 
-                                    CopyOfParentItem := ParentItem;
-                                    ParentItem."Routing No." := '';
-                                    ParentItem."Production BOM No." := "No.";
-                                    GenerateProdCompSubTree(ParentItem, BOMBuffer);
-                                    ParentItem := CopyOfParentItem;
-                                end;
-                        end;
+                                        CopyOfParentItem := ParentItem;
+                                        ParentItem."Routing No." := '';
+                                        ParentItem."Production BOM No." := "No.";
+                                        GenerateProdCompSubTree(ParentItem, BOMBuffer);
+                                        ParentItem := CopyOfParentItem;
+
+                                        OnAfterGenerateProdCompSubTree(ParentItem, BOMBuffer);
+                                    end;
+                            end;
                 until Next = 0;
                 FoundSubTree := true;
             end;
@@ -352,7 +357,7 @@ codeunit 5870 "Calculate BOM Tree"
                                 BOMBuffer.RoundCosts(
                                   ParentBOMBuffer."Qty. per Top Item" *
                                   UOMMgt.GetQtyPerUnitOfMeasure(ParentItem, ParentBOMBuffer."Unit of Measure Code") / LotSize);
-                                BOMBuffer.Modify;
+                                BOMBuffer.Modify();
                             end;
                         end;
                     until Next = 0;
@@ -466,8 +471,8 @@ codeunit 5870 "Calculate BOM Tree"
         ParentBOMBuffer: Record "BOM Buffer";
     begin
         ParentBOMBuffer := BOMBuffer;
-        TempItemAvailByDate.Reset;
-        TempItemAvailByDate.DeleteAll;
+        TempItemAvailByDate.Reset();
+        TempItemAvailByDate.DeleteAll();
 
         with BOMBuffer do
             repeat
@@ -481,7 +486,7 @@ codeunit 5870 "Calculate BOM Tree"
                     end else
                         BOMItem.SetRange("Variant Filter", "Variant Code");
 
-                    TempItemAvailByDate.Init;
+                    TempItemAvailByDate.Init();
                     TempItemAvailByDate."Item No." := "No.";
                     TempItemAvailByDate.Date := "Needed by Date";
                     TempItemAvailByDate."Variant Code" := "Variant Code";
@@ -492,7 +497,7 @@ codeunit 5870 "Calculate BOM Tree"
                     TempItemAvailByDate."Available Qty" :=
                       AvailableToPromise.QtyAvailabletoPromise(BOMItem, "Gross Requirement", "Scheduled Receipts", "Needed by Date", 0, ZeroDF);
                     TempItemAvailByDate."Updated Available Qty" := TempItemAvailByDate."Available Qty";
-                    TempItemAvailByDate.Insert;
+                    TempItemAvailByDate.Insert();
 
                     Modify;
                 end;
@@ -514,7 +519,7 @@ codeunit 5870 "Calculate BOM Tree"
                     if Indentation = 0 then begin
                         InitItemAvailDates(BOMBuffer);
                         SubOptimalQty := TraverseTree(BOMBuffer, AvailToUse::QtyOnItemAvail);
-                        TempMemoizedResult.DeleteAll;
+                        TempMemoizedResult.DeleteAll();
                         OptimalQty := BinarySearchOptimal(BOMBuffer, UOMMgt.QtyRndPrecision, SubOptimalQty);
                         MarkBottlenecks(BOMBuffer, OptimalQty);
                         CalcAvailability(BOMBuffer, OptimalQty, false);
@@ -656,11 +661,11 @@ codeunit 5870 "Calculate BOM Tree"
         if InputHigh <= 0 then
             exit(0);
         if CalcAvailability(BOMBuffer, InputHigh, true) then begin
-            TempMemoizedResult.DeleteAll;
+            TempMemoizedResult.DeleteAll();
             exit(InputHigh);
         end;
         if InputHigh - InputLow = UOMMgt.QtyRndPrecision then begin
-            TempMemoizedResult.DeleteAll;
+            TempMemoizedResult.DeleteAll();
             exit(InputLow);
         end;
         InputMid := Round((InputLow + InputHigh) / 2, UOMMgt.QtyRndPrecision);
@@ -804,7 +809,7 @@ codeunit 5870 "Calculate BOM Tree"
             Reset;
             SetCurrentKey(Type, "No.", Indentation);
             SetFilter("Entry No.", '>=%1', "Entry No.");
-            TempItemAvailByDate.Reset;
+            TempItemAvailByDate.Reset();
             if TempItemAvailByDate.FindSet then
                 repeat
                     if TempItemAvailByDate."Updated Available Qty" <> 0 then begin
@@ -955,6 +960,11 @@ codeunit 5870 "Calculate BOM Tree"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterGenerateProdCompSubTree(var ParentItem: Record Item; var BOMBuffer: Record "BOM Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterTransferFromProdItem(var BOMBuffer: Record "BOM Buffer"; ProdBOMLine: Record "Production BOM Line")
     begin
     end;
@@ -985,7 +995,12 @@ codeunit 5870 "Calculate BOM Tree"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeTransferFromProdBOM(var BOMBuffer: Record "BOM Buffer"; ProdBOMLine: Record "Production BOM Line"; var ParentItem: Record Item; var ParentBOMBuffer: Record "BOM Buffer"; var EntryNo: Integer; TreeType: Option " ",Availability,Cost)
+    local procedure OnBeforeTransferFromProdBOM(var BOMBuffer: Record "BOM Buffer"; var ProdBOMLine: Record "Production BOM Line"; var ParentItem: Record Item; var ParentBOMBuffer: Record "BOM Buffer"; var EntryNo: Integer; TreeType: Option " ",Availability,Cost)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTransferProdBOMLine(var BOMBuffer: Record "BOM Buffer"; var ProdBOMLine: Record "Production BOM Line"; var ParentItem: Record Item; var ParentBOMBuffer: Record "BOM Buffer"; var EntryNo: Integer; TreeType: Option " ",Availability,Cost; var IsHandled: Boolean)
     begin
     end;
 

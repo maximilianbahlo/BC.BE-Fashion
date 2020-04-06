@@ -34,18 +34,22 @@ table 9091 "Postcode Service Config"
     procedure SaveServiceKey(ServiceKeyText: Text)
     begin
         if ServiceKey = '' then
-            ServiceKey := CreateGuid;
+            ServiceKey := CreateGuid();
 
         IsolatedStorageManagement.Set(ServiceKey, ServiceKeyText, DATASCOPE::Company);
-        Modify;
+        Modify();
     end;
 
     [Scope('OnPrem')]
     procedure GetServiceKey(): Text
     var
         Value: Text;
+        ServiceKeyGUID: Guid;
     begin
-        if not IsNullGuid(ServiceKey) then
+        if ServiceKey <> '' then
+            Evaluate(ServiceKeyGUID, ServiceKey);
+
+        if not IsNullGuid(ServiceKeyGUID) then
             if IsolatedStorageManagement.Get(ServiceKey, DATASCOPE::Company, Value) then
                 exit(Value);
     end;

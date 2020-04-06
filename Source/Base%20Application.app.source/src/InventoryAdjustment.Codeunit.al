@@ -37,6 +37,7 @@ codeunit 5895 "Inventory Adjustment"
         TempFixApplBuffer: Record "Integer" temporary;
         TempOpenItemLedgEntry: Record "Integer" temporary;
         TempJobToAdjustBuf: Record Job temporary;
+        TempValueEntryCalcdOutbndCostBuf: Record "Value Entry" temporary;
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         CostCalcMgt: Codeunit "Cost Calculation Management";
         ItemCostMgt: Codeunit ItemCostManagement;
@@ -118,15 +119,15 @@ codeunit 5895 "Inventory Adjustment"
         Clear(ItemJnlPostLine);
         ItemJnlPostLine.SetCalledFromAdjustment(true, PostToGL);
 
-        InvtSetup.Get;
-        GLSetup.Get;
+        InvtSetup.Get();
+        GLSetup.Get();
         PostingDateForClosedPeriod := GLSetup.FirstAllowedPostingDate;
         GetAddReportingCurrency;
 
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
 
         ItemCostMgt.SetProperties(true, 0);
-        TempJobToAdjustBuf.DeleteAll;
+        TempJobToAdjustBuf.DeleteAll();
     end;
 
     local procedure FinalizeAdjmt()
@@ -134,7 +135,7 @@ codeunit 5895 "Inventory Adjustment"
         Clear(ItemJnlPostLine);
         Clear(CostCalcMgt);
         Clear(ItemCostMgt);
-        AvgCostRndgBuf.DeleteAll;
+        AvgCostRndgBuf.DeleteAll();
         if WindowIsOpen then
             Window.Close;
         WindowIsOpen := false;
@@ -184,7 +185,7 @@ codeunit 5895 "Inventory Adjustment"
             TheItem.SetRange("Low-Level Code", TheItem."Low-Level Code");
 
         with Item do
-            if TheItem.FindSet then
+            if TheItem.FindSet() then
                 repeat
                     Item := TheItem;
                     GetItem("No.");
@@ -193,10 +194,10 @@ codeunit 5895 "Inventory Adjustment"
 
                     repeat
                         LevelExceeded := false;
-                        AdjustItemAppliedCost;
+                        AdjustItemAppliedCost();
                     until not LevelExceeded;
 
-                    AdjustItemAvgCost;
+                    AdjustItemAvgCost();
                     PostAdjmtBuf(TempAvgCostAdjmtEntryPoint);
                     UpdateItemUnitCost(TempAvgCostAdjmtEntryPoint);
                     OnMakeSingleLevelAdjmtOnAfterUpdateItemUnitCost(TheItem, TempAvgCostAdjmtEntryPoint, LevelExceeded);
@@ -211,8 +212,11 @@ codeunit 5895 "Inventory Adjustment"
     begin
         UpDateWindow(WindowAdjmtLevel, WindowItem, Text007, WindowFWLevel, WindowEntry, 0);
 
+        TempValueEntryCalcdOutbndCostBuf.DeleteAll();
+
         with ItemLedgEntry do
             if AppliedEntryToAdjustExists(Item."No.") then begin
+                OnBeforeCopyILEToILE(Item, ItemLedgEntry);
                 CopyILEToILE(ItemLedgEntry, TempItemLedgEntry);
                 TempItemLedgEntry.FindSet;
                 repeat
@@ -392,8 +396,27 @@ codeunit 5895 "Inventory Adjustment"
     local procedure CalcOutbndCost(var OutbndCostElementBuf: Record "Cost Element Buffer"; var AdjustedCostElementBuf: Record "Cost Element Buffer"; OutbndItemLedgEntry: Record "Item Ledger Entry"; Recursion: Boolean)
     var
         OutbndItemApplnEntry: Record "Item Application Entry";
+        TempCostElementBuf: Record "Cost Element Buffer" temporary;
     begin
-        AdjustedCostElementBuf.DeleteAll;
+        AdjustedCostElementBuf.DeleteAll();
+        OutbndCostElementBuf.DeleteAll();
+
+        if RestoreValuesFromBuffers(OutbndCostElementBuf, AdjustedCostElementBuf, OutbndItemLedgEntry."Entry No.") then begin
+            if not Recursion then begin
+                OutbndItemApplnEntry.SetCurrentKey("Inbound Item Entry No.");
+                OutbndItemApplnEntry.SetRange("Inbound Item Entry No.", RndgResidualBuf."Item Ledger Entry No.");
+                OutbndItemApplnEntry.SetRange("Item Ledger Entry No.", OutbndItemLedgEntry."Entry No.");
+                OutbndItemApplnEntry.SetFilter("Transferred-from Entry No.", '<>%1', RndgResidualBuf."Item Ledger Entry No.");
+                if OutbndItemApplnEntry.FindSet() then
+                    repeat
+                        CalcInbndEntryAdjustedCost(
+                          TempCostElementBuf, OutbndItemApplnEntry, OutbndItemLedgEntry."Entry No.", OutbndItemApplnEntry."Inbound Item Entry No.",
+                          OutbndItemLedgEntry.IsExactCostReversingPurchase() or OutbndItemLedgEntry.IsExactCostReversingOutput(), false);
+                    until OutbndItemApplnEntry.Next() = 0;
+            end;
+            exit;
+        end;
+
         with OutbndCostElementBuf do begin
             "Remaining Quantity" := OutbndItemLedgEntry.Quantity;
             "Inbound Completely Invoiced" := true;
@@ -421,6 +444,8 @@ codeunit 5895 "Inventory Adjustment"
             if "Inbound Completely Invoiced" then
                 "Inbound Completely Invoiced" := "Remaining Quantity" = 0;
         end;
+
+        SaveValuesToBuffers(OutbndCostElementBuf, AdjustedCostElementBuf, OutbndItemLedgEntry."Entry No.");
     end;
 
     local procedure CalcOutbndDocNewCost(var NewCostElementBuf: Record "Cost Element Buffer"; OutbndCostElementBuf: Record "Cost Element Buffer"; OutbndValueEntry: Record "Value Entry"; ItemLedgEntryQty: Decimal)
@@ -440,8 +465,8 @@ codeunit 5895 "Inventory Adjustment"
               NewCostElementBuf."Actual Cost (ACY)", NewCostElementBuf."Rounding Residual (ACY)",
               "Actual Cost (ACY)", ShareOfTotalCost, Currency."Amount Rounding Precision");
 
-            if not NewCostElementBuf.Insert then
-                NewCostElementBuf.Modify;
+            if not NewCostElementBuf.Insert() then
+                NewCostElementBuf.Modify();
         end;
     end;
 
@@ -452,7 +477,7 @@ codeunit 5895 "Inventory Adjustment"
         with AvgCostAdjmtEntryPoint do begin
             SetRange("Item No.", ItemNo);
             SetRange("Cost Is Adjusted", false);
-            if FindSet then
+            if FindSet() then
                 repeat
                     InsertEntryPointToUpdate(TempAvgCostAdjmtEntryPoint, "Item No.", "Variant Code", "Location Code");
                 until Next = 0;
@@ -618,8 +643,10 @@ codeunit 5895 "Inventory Adjustment"
 
                     if CreateCostAdjmtBuf(
                          InbndValueEntry, DocCostElementBuf, InbndItemLedgEntry."Posting Date", InbndValueEntry."Entry Type")
-                    then
+                    then begin
                         EntryAdjusted := true;
+                        TempValueEntryCalcdOutbndCostBuf.DeleteAll();
+                    end;
 
                     InbndValueEntry.FindLast;
                     InbndValueEntry.SetRange("Document No.");
@@ -675,7 +702,7 @@ codeunit 5895 "Inventory Adjustment"
 
     local procedure CalcInbndDocOldCost(InbndValueEntry: Record "Value Entry"; var CostElementBuf: Record "Cost Element Buffer")
     begin
-        CostElementBuf.DeleteAll;
+        CostElementBuf.DeleteAll();
 
         InbndValueEntry.SetCurrentKey("Item Ledger Entry No.", "Document No.");
         InbndValueEntry.SetRange("Item Ledger Entry No.", InbndValueEntry."Item Ledger Entry No.");
@@ -695,7 +722,7 @@ codeunit 5895 "Inventory Adjustment"
                         if InbndValueEntry."Invoiced Quantity" <> 0 then begin
                             "Invoiced Quantity" := "Invoiced Quantity" + InbndValueEntry."Invoiced Quantity";
                             if not Modify then
-                                Insert;
+                                Insert();
                         end;
                     end;
                 end;
@@ -733,7 +760,7 @@ codeunit 5895 "Inventory Adjustment"
         QtyNotInvoiced: Decimal;
         ShareOfTotalCost: Decimal;
     begin
-        AdjustedCostElementBuf.DeleteAll;
+        AdjustedCostElementBuf.DeleteAll();
         with InbndValueEntry do begin
             InbndItemLedgEntry.Get(InbndItemLedgEntryNo);
             SetCurrentKey("Item Ledger Entry No.");
@@ -802,7 +829,7 @@ codeunit 5895 "Inventory Adjustment"
     local procedure CalcNewAdjustedCost(var AdjustedCostElementBuf: Record "Cost Element Buffer"; ShareOfTotalCost: Decimal)
     begin
         with AdjustedCostElementBuf do begin
-            if FindSet then
+            if FindSet() then
                 repeat
                     RoundActualCost(ShareOfTotalCost, GLSetup."Amount Rounding Precision", Currency."Amount Rounding Precision");
                     Modify;
@@ -851,7 +878,7 @@ codeunit 5895 "Inventory Adjustment"
     var
         ValueEntry: Record "Value Entry";
     begin
-        CostElementBuf.DeleteAll;
+        CostElementBuf.DeleteAll();
         with ValueEntry do begin
             SetCurrentKey("Item Ledger Entry No.", "Document No.", "Document Line No.");
             SetRange("Item Ledger Entry No.", OutbndValueEntry."Item Ledger Entry No.");
@@ -873,7 +900,7 @@ codeunit 5895 "Inventory Adjustment"
                                 if "Invoiced Quantity" <> 0 then begin
                                     CostElementBuf."Invoiced Quantity" := CostElementBuf."Invoiced Quantity" + "Invoiced Quantity";
                                     if not CostElementBuf.Modify then
-                                        CostElementBuf.Insert;
+                                        CostElementBuf.Insert();
                                 end;
                             end;
                         "Entry Type" = "Entry Type"::"Indirect Cost":
@@ -915,7 +942,7 @@ codeunit 5895 "Inventory Adjustment"
                     RndgCostACY := -(ValueEntry."Cost Amount (Actual) (ACY)" + RndgResidualBuf."Adjusted Cost (ACY)");
 
                     if HasNewCost(RndgCost, RndgCostACY) then begin
-                        ValueEntry.Reset;
+                        ValueEntry.Reset();
                         ValueEntry.SetCurrentKey("Item Ledger Entry No.", "Entry Type");
                         ValueEntry.SetRange("Item Ledger Entry No.", "Entry No.");
                         ValueEntry.SetRange("Entry Type", ValueEntry."Entry Type"::"Direct Cost");
@@ -928,8 +955,8 @@ codeunit 5895 "Inventory Adjustment"
                 end;
             end;
 
-        RndgResidualBuf.Reset;
-        RndgResidualBuf.DeleteAll;
+        RndgResidualBuf.Reset();
+        RndgResidualBuf.DeleteAll();
     end;
 
     local procedure IsRndgAllowed(ItemLedgEntry: Record "Item Ledger Entry"; AppliedQty: Decimal): Boolean
@@ -945,7 +972,7 @@ codeunit 5895 "Inventory Adjustment"
     local procedure InitRndgResidualItemJnlLine(var ItemJnlLine: Record "Item Journal Line"; OrigValueEntry: Record "Value Entry")
     begin
         with OrigValueEntry do begin
-            ItemJnlLine.Init;
+            ItemJnlLine.Init();
             ItemJnlLine."Value Entry Type" := ItemJnlLine."Value Entry Type"::Rounding;
             ItemJnlLine."Quantity (Base)" := 1;
             ItemJnlLine."Invoiced Qty. (Base)" := 1;
@@ -962,13 +989,13 @@ codeunit 5895 "Inventory Adjustment"
         RemainingOutbnd: Integer;
         Restart: Boolean;
     begin
-        if not IsAvgCostItem then
+        if not IsAvgCostItem() then
             exit;
 
         UpDateWindow(WindowAdjmtLevel, WindowItem, Text008, WindowFWLevel, WindowEntry, 0);
 
-        TempFixApplBuffer.Reset;
-        TempFixApplBuffer.DeleteAll;
+        TempFixApplBuffer.Reset();
+        TempFixApplBuffer.DeleteAll();
         DeleteAvgBuffers(TempOutbndValueEntry, TempExcludedValueEntry);
 
         with AvgCostAdjmtEntryPoint do
@@ -983,8 +1010,8 @@ codeunit 5895 "Inventory Adjustment"
                         exit;
 
                     SetAvgCostAjmtFilter(TempAvgCostAdjmtEntryPoint);
-                    TempAvgCostAdjmtEntryPoint.DeleteAll;
-                    TempAvgCostAdjmtEntryPoint.Reset;
+                    TempAvgCostAdjmtEntryPoint.DeleteAll();
+                    TempAvgCostAdjmtEntryPoint.Reset();
 
                     SetAvgCostAjmtFilter(AvgCostAdjmtEntryPoint);
                     ModifyAll("Cost Is Adjusted", true);
@@ -993,7 +1020,7 @@ codeunit 5895 "Inventory Adjustment"
                     while not Restart and AvgValueEntriesToAdjustExist(
                             TempOutbndValueEntry, TempExcludedValueEntry, AvgCostAdjmtEntryPoint)
                     do begin
-                        RemainingOutbnd := TempOutbndValueEntry.Count;
+                        RemainingOutbnd := TempOutbndValueEntry.Count();
                         TempOutbndValueEntry.SetCurrentKey("Item Ledger Entry No.");
                         TempOutbndValueEntry.Find('-');
 
@@ -1037,6 +1064,7 @@ codeunit 5895 "Inventory Adjustment"
 
             CalendarPeriod."Period Start" := AvgCostAdjmtEntryPoint."Valuation Date";
             AvgCostAdjmtEntryPoint.GetValuationPeriod(CalendarPeriod);
+            OnAfterGetValuationPeriod(CalendarPeriod, Item);
 
             SetCurrentKey("Item No.", "Valuation Date", "Location Code", "Variant Code");
             SetRange("Item No.", AvgCostAdjmtEntryPoint."Item No.");
@@ -1088,26 +1116,26 @@ codeunit 5895 "Inventory Adjustment"
                 repeat
                     if "Partial Revaluation" then begin
                         RevaluationPoint.Number := "Entry No.";
-                        if RevaluationPoint.Insert then;
+                        if RevaluationPoint.Insert() then;
                         FillFixApplBuffer("Item Ledger Entry No.");
                     end;
 
                     if "Valued By Average Cost" and not Adjustment and ("Valued Quantity" < 0) then begin
                         OutbndValueEntry := ValueEntry;
-                        OutbndValueEntry.Insert;
+                        OutbndValueEntry.Insert();
                         FindNextRange := false;
                     end;
 
                     if not Adjustment then
                         if IsAvgCostException(IsAvgCostCalcTypeItem) then begin
                             AvgCostExceptionBuf.Number := "Entry No.";
-                            if AvgCostExceptionBuf.Insert then;
+                            if AvgCostExceptionBuf.Insert() then;
                             AvgCostExceptionBuf.Number += 1;
-                            if AvgCostExceptionBuf.Insert then;
+                            if AvgCostExceptionBuf.Insert() then;
                         end;
 
                     ExcludedValueEntry := ValueEntry;
-                    ExcludedValueEntry.Insert;
+                    ExcludedValueEntry.Insert();
                 until Next = 0;
                 FetchOpenItemEntriesToExclude(AvgCostAdjmtEntryPoint, ExcludedValueEntry, TempOpenItemLedgEntry, CalendarPeriod);
             end;
@@ -1229,8 +1257,9 @@ codeunit 5895 "Inventory Adjustment"
             SetCurrentKey("Item Ledger Entry No.", "Entry Type");
             OutbndItemLedgEntry.Get(OutbndValueEntry."Item Ledger Entry No.");
             ItemApplnEntry.GetVisitedEntries(OutbndItemLedgEntry, ItemLedgEntryInChain, true);
+            OnAfterGetVisitedEntries(ExcludedValueEntry, OutbndValueEntry, ItemLedgEntryInChain);
 
-            ItemLedgEntryInChain.Reset;
+            ItemLedgEntryInChain.Reset();
             ItemLedgEntryInChain.SetCurrentKey("Item No.", Positive, "Location Code", "Variant Code");
             ItemLedgEntryInChain.SetRange("Item No.", "Item No.");
             ItemLedgEntryInChain.SetRange(Positive, true);
@@ -1239,7 +1268,7 @@ codeunit 5895 "Inventory Adjustment"
                 ItemLedgEntryInChain.SetRange("Variant Code", "Variant Code");
             end;
 
-            if FindSet then
+            if FindSet() then
                 repeat
                     // Execute this block for the first Value Entry for each ILE
                     if PreviousILENo <> "Item Ledger Entry No." then begin
@@ -1354,7 +1383,7 @@ codeunit 5895 "Inventory Adjustment"
     begin
         ItemApplicationEntry.SetRange("Inbound Item Entry No.", RevaluationValueEntry."Item Ledger Entry No.");
         ItemApplicationEntry.SetFilter("Outbound Item Entry No.", '<>%1', 0);
-        if ItemApplicationEntry.FindSet then
+        if ItemApplicationEntry.FindSet() then
             repeat
                 if IncludedInCostCalculation(RevaluationValueEntry, ItemApplicationEntry."Outbound Item Entry No.") and
                    TempFixApplBuffer.Get(ItemApplicationEntry."Outbound Item Entry No.")
@@ -1418,7 +1447,7 @@ codeunit 5895 "Inventory Adjustment"
                         LevelExceeded := false;
 
                         UpDateWindow(WindowAdjmtLevel, WindowItem, WindowAdjust, LevelNo[3], WindowEntry, WindowOutbndEntry);
-                        AdjustItemAppliedCost;
+                        AdjustItemAppliedCost();
                         UpDateWindow(WindowAdjmtLevel, WindowItem, Text008, WindowFWLevel, WindowEntry, WindowOutbndEntry);
                     end;
                 until Next = 0;
@@ -1451,7 +1480,7 @@ codeunit 5895 "Inventory Adjustment"
     begin
         DoNotSkipItems := FilterItem.GetFilters = '';
         with SourceInvtAdjmtEntryOrder do
-            if FindSet then
+            if FindSet() then
                 repeat
                     if true in [DoNotSkipItems, ItemInFilteredSetExists("Item No.", FilterItem)] then begin
                         GetItem("Item No.");
@@ -1467,7 +1496,7 @@ codeunit 5895 "Inventory Adjustment"
                         end;
                         InvtAdjmtEntryOrder."Cost is Adjusted" := true;
                         InvtAdjmtEntryOrder."Allow Online Adjustment" := true;
-                        InvtAdjmtEntryOrder.Modify;
+                        InvtAdjmtEntryOrder.Modify();
                     end;
                 until Next = 0;
     end;
@@ -1482,7 +1511,7 @@ codeunit 5895 "Inventory Adjustment"
                 exit(false);
             CopyFilters(FilteredItem);
             TempItem := Item;
-            Insert;
+            Insert();
             exit(not IsEmpty);
         end;
     end;
@@ -1491,11 +1520,11 @@ codeunit 5895 "Inventory Adjustment"
     begin
         with TempInvtAdjmtBuf do begin
             Reset;
-            if FindSet then
+            if FindSet() then
                 repeat
                     PostOutput(TempInvtAdjmtBuf, TempAvgCostAdjmtEntryPoint);
                 until Next = 0;
-            DeleteAll;
+            DeleteAll();
         end;
     end;
 
@@ -1510,7 +1539,7 @@ codeunit 5895 "Inventory Adjustment"
         OrigValueEntry.FindFirst;
 
         with OrigValueEntry do begin
-            ItemJnlLine.Init;
+            ItemJnlLine.Init();
             ItemJnlLine."Value Entry Type" := InvtAdjmtBuf."Entry Type";
             ItemJnlLine."Variance Type" := InvtAdjmtBuf."Variance Type";
             ItemJnlLine."Invoiced Quantity" := "Item Ledger Entry Quantity";
@@ -1558,7 +1587,7 @@ codeunit 5895 "Inventory Adjustment"
     begin
         DoNotSkipItems := FilterItem.GetFilters = '';
         with SourceInvtAdjmtEntryOrder do
-            if FindSet then
+            if FindSet() then
                 repeat
                     if true in [DoNotSkipItems, ItemInFilteredSetExists("Item No.", FilterItem)] then begin
                         GetItem("Item No.");
@@ -1576,7 +1605,7 @@ codeunit 5895 "Inventory Adjustment"
                         end;
                         InvtAdjmtEntryOrder."Allow Online Adjustment" := true;
                         InvtAdjmtEntryOrder."Cost is Adjusted" := true;
-                        InvtAdjmtEntryOrder.Modify;
+                        InvtAdjmtEntryOrder.Modify();
                     end;
                 until Next = 0;
     end;
@@ -1606,7 +1635,7 @@ codeunit 5895 "Inventory Adjustment"
             GetOrigValueEntry(SourceOrigValueEntry, OrigValueEntry, EntryType);
             TempInvtAdjmtBuf."Entry Type" := EntryType;
             TempInvtAdjmtBuf."Variance Type" := SourceOrigValueEntry."Variance Type";
-            TempInvtAdjmtBuf.Modify;
+            TempInvtAdjmtBuf.Modify();
         end;
 
         if not OrigValueEntry."Expected Cost" and
@@ -1661,7 +1690,7 @@ codeunit 5895 "Inventory Adjustment"
     begin
         with TempInvtAdjmtBuf do begin
             Reset;
-            if FindSet then begin
+            if FindSet() then begin
                 repeat
                     OrigValueEntry.Get("Entry No.");
                     InsertEntryPointToUpdate(
@@ -1681,7 +1710,7 @@ codeunit 5895 "Inventory Adjustment"
                             PostItemJnlLine(ItemJnlLine, OrigValueEntry, "Cost Amount (Actual)", "Cost Amount (Actual) (ACY)");
                         end;
                 until Next = 0;
-                DeleteAll;
+                DeleteAll();
             end;
         end;
     end;
@@ -1793,7 +1822,7 @@ codeunit 5895 "Inventory Adjustment"
             SetRange("Item Ledger Entry No.", ValueEntry."Item Ledger Entry No.");
             SetRange("Document No.", ValueEntry."Document No.");
 
-            if FindSet then
+            if FindSet() then
                 repeat
                     if ("Expected Cost" = ValueEntry."Expected Cost") and
                        ("Entry Type" = ValueEntryType)
@@ -1831,7 +1860,7 @@ codeunit 5895 "Inventory Adjustment"
         if AppliedEntryToAdjust then
             if not AppliedEntryToAdjustBuf.Get(ItemLedgEntryNo) then begin
                 AppliedEntryToAdjustBuf.Number := ItemLedgEntryNo;
-                AppliedEntryToAdjustBuf.Insert;
+                AppliedEntryToAdjustBuf.Insert();
             end;
     end;
 
@@ -1840,12 +1869,12 @@ codeunit 5895 "Inventory Adjustment"
         ItemLedgEntry: Record "Item Ledger Entry";
     begin
         with AppliedEntryToAdjustBuf do
-            if FindSet then begin
+            if FindSet() then begin
                 repeat
                     ItemLedgEntry.Get(Number);
                     ItemLedgEntry.SetAppliedEntryToAdjust(true);
                 until Next = 0;
-                DeleteAll;
+                DeleteAll();
             end;
     end;
 
@@ -1853,12 +1882,18 @@ codeunit 5895 "Inventory Adjustment"
     var
         AvgCostAdjmtPoint: Record "Avg. Cost Adjmt. Entry Point";
         FilterSKU: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateItemUnitCost(TempAvgCostAdjmtEntryPoint, IsHandled);
+        if IsHandled then
+            exit;
+
         with Item do begin
             if IsDeletedItem then
                 exit;
 
-            LockTable;
+            LockTable();
             Get("No.");
             if not LevelExceeded then begin
                 "Allow Online Adjustment" := true;
@@ -1872,7 +1907,7 @@ codeunit 5895 "Inventory Adjustment"
             end;
 
             if "Costing Method" <> "Costing Method"::Standard then begin
-                if TempAvgCostAdjmtEntryPoint.FindSet then
+                if TempAvgCostAdjmtEntryPoint.FindSet() then
                     repeat
                         FilterSKU := (TempAvgCostAdjmtEntryPoint."Location Code" <> '') or (TempAvgCostAdjmtEntryPoint."Variant Code" <> '');
                         ItemCostMgt.UpdateUnitCost(
@@ -1884,8 +1919,8 @@ codeunit 5895 "Inventory Adjustment"
                 Modify;
         end;
 
-        TempAvgCostAdjmtEntryPoint.Reset;
-        TempAvgCostAdjmtEntryPoint.DeleteAll;
+        TempAvgCostAdjmtEntryPoint.Reset();
+        TempAvgCostAdjmtEntryPoint.DeleteAll();
     end;
 
     local procedure GetItem(ItemNo: Code[20])
@@ -1896,22 +1931,24 @@ codeunit 5895 "Inventory Adjustment"
                 Item.Get(ItemNo)
             else begin
                 Clear(Item);
-                Item.Init;
+                Item.Init();
             end;
     end;
 
     local procedure InsertDeletedItem(var Item: Record Item)
     begin
         Clear(Item);
-        Item.Init;
+        Item.Init();
         Item."Cost is Adjusted" := false;
         Item."Costing Method" := Item."Costing Method"::FIFO;
-        Item.Insert;
+        Item.Insert();
     end;
 
-    local procedure IsAvgCostItem(): Boolean
+    local procedure IsAvgCostItem() AvgCostItem: Boolean
     begin
-        exit(Item."Costing Method" = Item."Costing Method"::Average);
+        AvgCostItem := Item."Costing Method" = Item."Costing Method"::Average;
+
+        OnAfterIsAvgCostItem(Item, AvgCostItem);
     end;
 
     local procedure HasNewCost(NewCost: Decimal; NewCostACY: Decimal): Boolean
@@ -1966,11 +2003,11 @@ codeunit 5895 "Inventory Adjustment"
     begin
         with ToItem do begin
             Reset;
-            DeleteAll;
-            if FromItem.FindSet then
+            DeleteAll();
+            if FromItem.FindSet() then
                 repeat
                     ToItem := FromItem;
-                    Insert;
+                    Insert();
                 until FromItem.Next = 0;
         end;
     end;
@@ -1979,11 +2016,11 @@ codeunit 5895 "Inventory Adjustment"
     begin
         with ToItemLedgEntry do begin
             Reset;
-            DeleteAll;
-            if FromItemLedgEntry.FindSet then
+            DeleteAll();
+            if FromItemLedgEntry.FindSet() then
                 repeat
                     ToItemLedgEntry := FromItemLedgEntry;
-                    Insert;
+                    Insert();
                 until FromItemLedgEntry.Next = 0;
         end;
     end;
@@ -1992,11 +2029,12 @@ codeunit 5895 "Inventory Adjustment"
     begin
         with ToAvgCostAdjmtEntryPoint do begin
             Reset;
-            DeleteAll;
-            if FromAvgCostAdjmtEntryPoint.FindSet then
+            DeleteAll();
+            if FromAvgCostAdjmtEntryPoint.FindSet() then
                 repeat
                     ToAvgCostAdjmtEntryPoint := FromAvgCostAdjmtEntryPoint;
-                    Insert;
+                    Insert();
+                    OnCopyAvgCostAdjmtToAvgCostAdjmtOnAfterInsert(ToAvgCostAdjmtEntryPoint);
                 until FromAvgCostAdjmtEntryPoint.Next = 0;
         end;
     end;
@@ -2005,11 +2043,11 @@ codeunit 5895 "Inventory Adjustment"
     begin
         with ToInventoryAdjmtEntryOrder do begin
             Reset;
-            DeleteAll;
-            if FromInventoryAdjmtEntryOrder.FindSet then
+            DeleteAll();
+            if FromInventoryAdjmtEntryOrder.FindSet() then
                 repeat
                     ToInventoryAdjmtEntryOrder := FromInventoryAdjmtEntryOrder;
-                    Insert;
+                    Insert();
                 until FromInventoryAdjmtEntryOrder.Next = 0;
         end;
     end;
@@ -2064,7 +2102,7 @@ codeunit 5895 "Inventory Adjustment"
             SetRange("Item Ledger Entry No.", ItemLedgEntry."Entry No.");
             SetRange("Entry Type", "Entry Type"::"Direct Cost");
             SetRange("Item Charge No.", '');
-            if FindSet then
+            if FindSet() then
                 repeat
                     InvdQty := InvdQty + "Invoiced Quantity";
                     if "Entry No." < TransValueEntry."Entry No." then
@@ -2091,7 +2129,7 @@ codeunit 5895 "Inventory Adjustment"
             TransValueEntry.SetRange("Item Ledger Entry No.", TransValueEntry."Item Ledger Entry No.");
             TransValueEntry.SetRange("Entry Type", TransValueEntry."Entry Type"::Revaluation);
             TransValueEntry.SetRange("Applies-to Entry", TransValueEntry."Entry No.");
-            if TransValueEntry.FindSet then
+            if TransValueEntry.FindSet() then
                 repeat
                     if TempInvtAdjmtBuf.Get(TransValueEntry."Entry No.") then
                         TransValueEntry.AddCost(TempInvtAdjmtBuf);
@@ -2123,7 +2161,7 @@ codeunit 5895 "Inventory Adjustment"
             SetRange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
             SetFilter("Item Ledger Entry No.", '<>%1', ItemLedgEntry."Entry No.");
             SetRange("Transferred-from Entry No.", 0);
-            if FindSet then
+            if FindSet() then
                 repeat
                     if InbndItemLedgEntry.Get("Inbound Item Entry No.") then
                         if not InbndItemLedgEntry."Completely Invoiced" then
@@ -2179,11 +2217,11 @@ codeunit 5895 "Inventory Adjustment"
             if not Get(ItemLedgerEntryNo) then
                 if ItemApplnEntry.AppliedOutbndEntryExists(ItemLedgerEntryNo, true, false) then begin
                     Number := ItemLedgerEntryNo;
-                    Insert;
+                    Insert();
                     repeat
                         // buffer is filled with couple of entries which are applied and contains revaluation
                         Number := ItemApplnEntry."Item Ledger Entry No.";
-                        Insert;
+                        Insert();
                     until ItemApplnEntry.Next = 0;
                 end;
     end;
@@ -2196,7 +2234,7 @@ codeunit 5895 "Inventory Adjustment"
     begin
         if JobsSetup.Find then
             if JobsSetup."Automatic Update Job Item Cost" then begin
-                if TempJobToAdjustBuf.FindSet then
+                if TempJobToAdjustBuf.FindSet() then
                     repeat
                         Job.SetRange("No.", TempJobToAdjustBuf."No.");
                         Clear(UpdateJobItemCost);
@@ -2214,15 +2252,15 @@ codeunit 5895 "Inventory Adjustment"
         TempItemLedgEntryInChain: Record "Item Ledger Entry" temporary;
         ItemApplnEntry: Record "Item Application Entry";
     begin
-        OpenEntries.Reset;
-        OpenEntries.DeleteAll;
+        OpenEntries.Reset();
+        OpenEntries.DeleteAll();
 
         with OpenItemLedgEntry do begin
             if OpenOutbndItemLedgEntriesExist(OpenItemLedgEntry, AvgCostAdjmtEntryPoint, CalendarPeriod) then
                 repeat
                     CopyOpenItemLedgEntryToBuf(OpenEntries, ExcludedValueEntry, "Entry No.", CalendarPeriod."Period Start");
                     ItemApplnEntry.GetVisitedEntries(OpenItemLedgEntry, TempItemLedgEntryInChain, false);
-                    if TempItemLedgEntryInChain.FindSet then
+                    if TempItemLedgEntryInChain.FindSet() then
                         repeat
                             CopyOpenItemLedgEntryToBuf(
                               OpenEntries, ExcludedValueEntry, TempItemLedgEntryInChain."Entry No.", CalendarPeriod."Period Start");
@@ -2248,20 +2286,21 @@ codeunit 5895 "Inventory Adjustment"
 
     local procedure ResetAvgBuffers(var OutbndValueEntry: Record "Value Entry"; var ExcludedValueEntry: Record "Value Entry")
     begin
-        OutbndValueEntry.Reset;
-        ExcludedValueEntry.Reset;
-        AvgCostExceptionBuf.Reset;
-        RevaluationPoint.Reset;
-        AvgCostBuf.Init;
+        OutbndValueEntry.Reset();
+        ExcludedValueEntry.Reset();
+        AvgCostExceptionBuf.Reset();
+        RevaluationPoint.Reset();
+        AvgCostBuf.Init();
     end;
 
     local procedure DeleteAvgBuffers(var OutbndValueEntry: Record "Value Entry"; var ExcludedValueEntry: Record "Value Entry")
     begin
         ResetAvgBuffers(OutbndValueEntry, ExcludedValueEntry);
-        OutbndValueEntry.DeleteAll;
-        ExcludedValueEntry.DeleteAll;
-        AvgCostExceptionBuf.DeleteAll;
-        RevaluationPoint.DeleteAll;
+        OutbndValueEntry.DeleteAll();
+        ExcludedValueEntry.DeleteAll();
+        AvgCostExceptionBuf.DeleteAll();
+        RevaluationPoint.DeleteAll();
+        TempValueEntryCalcdOutbndCostBuf.DeleteAll();
     end;
 
     local procedure InsertEntryPointToUpdate(var TempAvgCostAdjmtEntryPoint: Record "Avg. Cost Adjmt. Entry Point" temporary; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10])
@@ -2271,7 +2310,7 @@ codeunit 5895 "Inventory Adjustment"
             "Variant Code" := VariantCode;
             "Location Code" := LocationCode;
             "Valuation Date" := 0D;
-            if Insert then;
+            if Insert() then;
         end;
     end;
 
@@ -2313,7 +2352,7 @@ codeunit 5895 "Inventory Adjustment"
     begin
         if CollectOpenValueEntries(ExcludedValueEntry, OpenItemLedgEntryNo, PeriodStart) then begin
             OpenEntries.Number := OpenItemLedgEntryNo;
-            if OpenEntries.Insert then;
+            if OpenEntries.Insert() then;
         end;
     end;
 
@@ -2327,14 +2366,14 @@ codeunit 5895 "Inventory Adjustment"
         if FoundEntries then
             repeat
                 ExcludedValueEntry := OpenValueEntry;
-                if ExcludedValueEntry.Insert then;
+                if ExcludedValueEntry.Insert() then;
             until OpenValueEntry.Next = 0;
     end;
 
     local procedure CopyJobToAdjustmentBuf(JobNo: Code[20])
     begin
         TempJobToAdjustBuf."No." := JobNo;
-        if TempJobToAdjustBuf.Insert then;
+        if TempJobToAdjustBuf.Insert() then;
     end;
 
     local procedure UseStandardCostMirroring(ItemLedgEntry: Record "Item Ledger Entry"): Boolean
@@ -2355,7 +2394,7 @@ codeunit 5895 "Inventory Adjustment"
             SetFilter("Document Line No.", '<>%1', "Document Line No.");
             SetRange("Item No.", "Item No.");
             SetRange(Correction, true);
-            if FindSet then
+            if FindSet() then
                 repeat
                     ReturnShipmentLine.Get("Document No.", "Document Line No.");
                     if ReturnShipmentLine."Appl.-to Item Entry" = EntryNo then
@@ -2396,7 +2435,7 @@ codeunit 5895 "Inventory Adjustment"
             SetCurrentKey("Order Type", "Order No.", "Order Line No.");
             SetRange("Order Type", InbndValueEntry."Order Type");
             SetRange("Order No.", InbndValueEntry."Order No.");
-            if "Order Type" = "Order Type"::Production then
+            if InbndValueEntry."Order Type" = InbndValueEntry."Order Type"::Production then
                 SetRange("Order Line No.", InbndValueEntry."Order Line No.");
 
             SetRange("Item No.", InbndValueEntry."Item No."); // self-consumption
@@ -2413,17 +2452,17 @@ codeunit 5895 "Inventory Adjustment"
                 ConsumpItemLedgEntry.Get("Item Ledger Entry No.");
                 ItemApplicationEntry.GetVisitedEntries(ConsumpItemLedgEntry, TempItemLedgEntry, true);
 
-                TempItemLedgEntry.Reset;
+                TempItemLedgEntry.Reset();
                 TempItemLedgEntry.SetRange("Item No.", "Item No.");
                 if not AvgCostAdjmtEntryPoint.IsAvgCostCalcTypeItem(InbndValueEntry."Valuation Date") then begin
                     TempItemLedgEntry.SetRange("Location Code", "Location Code");
                     TempItemLedgEntry.SetRange("Variant Code", "Variant Code");
                 end;
 
-                if TempItemLedgEntry.FindSet then
+                if TempItemLedgEntry.FindSet() then
                     repeat
                         ItemLedgEntryInChain := TempItemLedgEntry;
-                        if ItemLedgEntryInChain.Insert then;
+                        if ItemLedgEntryInChain.Insert() then;
                     until TempItemLedgEntry.Next = 0;
                 exit(true);
             end;
@@ -2432,13 +2471,121 @@ codeunit 5895 "Inventory Adjustment"
         end;
     end;
 
+    local procedure RestoreValuesFromBuffers(var OutbndCostElementBuf: Record "Cost Element Buffer"; var AdjustedCostElementBuf: Record "Cost Element Buffer"; OutbndItemLedgEntryNo: Integer): Boolean
+    begin
+        with TempValueEntryCalcdOutbndCostBuf do begin
+            Reset();
+            SetRange("Item Ledger Entry No.", OutbndItemLedgEntryNo);
+            if IsEmpty() then
+                exit(false);
+
+            FindSet();
+            CopyValueEntryBufToCostElementBuf(OutbndCostElementBuf, TempValueEntryCalcdOutbndCostBuf);
+
+            Next();
+            repeat
+                CopyValueEntryBufToCostElementBuf(AdjustedCostElementBuf, TempValueEntryCalcdOutbndCostBuf);
+            until Next() = 0;
+        end;
+
+        exit(true);
+    end;
+
+    local procedure SaveValuesToBuffers(var OutbndCostElementBuf: Record "Cost Element Buffer"; var AdjustedCostElementBuf: Record "Cost Element Buffer"; OutbndItemLedgEntryNo: Integer)
+    begin
+        if AdjustedCostElementBuf.IsEmpty() then
+            exit;
+
+        CopyCostElementBufToValueEntryBuf(TempValueEntryCalcdOutbndCostBuf, OutbndCostElementBuf, OutbndItemLedgEntryNo);
+        AdjustedCostElementBuf.FindSet();
+        repeat
+            CopyCostElementBufToValueEntryBuf(TempValueEntryCalcdOutbndCostBuf, AdjustedCostElementBuf, OutbndItemLedgEntryNo);
+        until AdjustedCostElementBuf.Next() = 0;
+    end;
+
+    local procedure CopyCostElementBufToValueEntryBuf(var ValueEntryBuf: Record "Value Entry"; CostElementBuffer: Record "Cost Element Buffer"; ItemLedgEntryNo: Integer)
+    var
+        EntryNo: Integer;
+    begin
+        with ValueEntryBuf do begin
+            Reset();
+            if FindLast() then
+                EntryNo := "Entry No.";
+
+            Init();
+            "Entry No." := EntryNo + 1;
+            "Entry Type" := CostElementBuffer.Type;
+            "Variance Type" := CostElementBuffer."Variance Type";
+            "Item Ledger Entry No." := ItemLedgEntryNo;
+            "Cost Amount (Actual)" := CostElementBuffer."Actual Cost";
+            "Cost Amount (Actual) (ACY)" := CostElementBuffer."Actual Cost (ACY)";
+            "Cost Amount (Expected)" := CostElementBuffer."Expected Cost";
+            "Cost Amount (Expected) (ACY)" := CostElementBuffer."Expected Cost (ACY)";
+            "Cost Amount (Non-Invtbl.)" := CostElementBuffer."Rounding Residual";
+            "Cost Amount (Non-Invtbl.)(ACY)" := CostElementBuffer."Rounding Residual (ACY)";
+            "Invoiced Quantity" := CostElementBuffer."Invoiced Quantity";
+            "Valued Quantity" := CostElementBuffer."Remaining Quantity";
+            "Expected Cost" := CostElementBuffer."Inbound Completely Invoiced";
+            Insert();
+        end;
+    end;
+
+    local procedure CopyValueEntryBufToCostElementBuf(var CostElementBuffer: Record "Cost Element Buffer"; ValueEntryBuf: Record "Value Entry")
+    begin
+        with CostElementBuffer do begin
+            Init();
+            Type := ValueEntryBuf."Entry Type";
+            "Variance Type" := ValueEntryBuf."Variance Type";
+            "Actual Cost" := ValueEntryBuf."Cost Amount (Actual)";
+            "Actual Cost (ACY)" := ValueEntryBuf."Cost Amount (Actual) (ACY)";
+            "Expected Cost" := ValueEntryBuf."Cost Amount (Expected)";
+            "Expected Cost (ACY)" := ValueEntryBuf."Cost Amount (Expected) (ACY)";
+            "Rounding Residual" := ValueEntryBuf."Cost Amount (Non-Invtbl.)";
+            "Rounding Residual (ACY)" := ValueEntryBuf."Cost Amount (Non-Invtbl.)(ACY)";
+            "Invoiced Quantity" := ValueEntryBuf."Invoiced Quantity";
+            "Remaining Quantity" := ValueEntryBuf."Valued Quantity";
+            "Inbound Completely Invoiced" := ValueEntryBuf."Expected Cost";
+            Insert();
+        end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetValuationPeriod(var CalendarPeriod: Record Date; Item: record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetVisitedEntries(var ExcludedValueEntry: Record "Value Entry"; OutbndValueEntry: Record "Value Entry"; var ItemLedgEntryInChain: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterIsAvgCostItem(var Item: Record Item; var AvgCostItem: Boolean)
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterMakeMultiLevelAdjmt(var Item: Record Item; IsOnlineAdjmt: Boolean; PostToGL: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyILEToILE(var Item: Record Item; ItemLedgEntry: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeMakeMultiLevelAdjmt(var Item: Record Item; IsOnlineAdjmt: Boolean; PostToGL: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateItemUnitCost(var TempAvgCostAdjmtEntryPoint: Record "Avg. Cost Adjmt. Entry Point" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyAvgCostAdjmtToAvgCostAdjmtOnAfterInsert(var AvgCostAdjmtEntryPoint: Record "Avg. Cost Adjmt. Entry Point")
     begin
     end;
 

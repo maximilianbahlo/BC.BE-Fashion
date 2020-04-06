@@ -51,7 +51,7 @@ page 5934 "Service Invoice Subform"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
@@ -318,7 +318,7 @@ page 5934 "Service Invoice Subform"
 
                     trigger OnAction()
                     begin
-                        ShowPrices
+                        PickPrice();
                     end;
                 }
                 action("Get Li&ne Discount")
@@ -332,7 +332,7 @@ page 5934 "Service Invoice Subform"
 
                     trigger OnAction()
                     begin
-                        ShowLineDisc
+                        PickDiscount();
                     end;
                 }
                 action("Insert &Ext. Texts")
@@ -473,7 +473,7 @@ page 5934 "Service Invoice Subform"
         ReserveServLine: Codeunit "Service Line-Reserve";
     begin
         if (Quantity <> 0) and ItemExists("No.") then begin
-            Commit;
+            Commit();
             if not ReserveServLine.DeleteLineConfirm(Rec) then
                 exit(false);
             ReserveServLine.DeleteLine(Rec);
@@ -494,7 +494,6 @@ page 5934 "Service Invoice Subform"
     var
         ServHeader: Record "Service Header";
         TransferExtendedText: Codeunit "Transfer Extended Text";
-        SalesPriceCalcMgt: Codeunit "Sales Price Calc. Mgt.";
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         ShortcutDimCode: array[8] of Code[20];
         Text000: Label 'This service invoice was created from the service contract. If you want to get shipment lines, you must create another service invoice.';
@@ -520,7 +519,7 @@ page 5934 "Service Invoice Subform"
         CODEUNIT.Run(CODEUNIT::"Service-Get Shipment", Rec);
     end;
 
-    local procedure InsertExtendedText(Unconditionally: Boolean)
+    procedure InsertExtendedText(Unconditionally: Boolean)
     begin
         OnBeforeInsertExtendedText(Rec);
         if TransferExtendedText.ServCheckIfAnyExtText(Rec, Unconditionally) then begin
@@ -534,20 +533,6 @@ page 5934 "Service Invoice Subform"
     procedure UpdateForm(SetSaveRecord: Boolean)
     begin
         CurrPage.Update(SetSaveRecord);
-    end;
-
-    local procedure ShowPrices()
-    begin
-        ServHeader.Get("Document Type", "Document No.");
-        Clear(SalesPriceCalcMgt);
-        SalesPriceCalcMgt.GetServLinePrice(ServHeader, Rec);
-    end;
-
-    local procedure ShowLineDisc()
-    begin
-        ServHeader.Get("Document Type", "Document No.");
-        Clear(SalesPriceCalcMgt);
-        SalesPriceCalcMgt.GetServLineLineDisc(ServHeader, Rec);
     end;
 
     local procedure NoOnAfterValidate()

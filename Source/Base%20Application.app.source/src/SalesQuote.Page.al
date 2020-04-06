@@ -172,7 +172,7 @@ page 41 "Sales Quote"
                     trigger OnDrillDown()
                     begin
                         CurrPage.SaveRecord;
-                        Commit;
+                        Commit();
                         SalesHeaderArchive.SetRange("Document Type", "Document Type"::Quote);
                         SalesHeaderArchive.SetRange("No.", "No.");
                         SalesHeaderArchive.SetRange("Doc. No. Occurrence", "Doc. No. Occurrence");
@@ -331,7 +331,7 @@ page 41 "Sales Quote"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
 
                     trigger OnValidate()
@@ -656,10 +656,11 @@ page 41 "Sales Quote"
                                 if "Bill-to Customer No." <> xRec."Bill-to Customer No." then
                                     SetRange("Bill-to Customer No.");
 
+                            CurrPage.SaveRecord;
                             if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                                 SalesCalcDiscByType.ApplyDefaultInvoiceDiscount(0, Rec);
 
-                            CurrPage.Update;
+                            CurrPage.Update(false);
                         end;
                     }
                     field("Bill-to Address"; "Bill-to Address")
@@ -928,7 +929,8 @@ page 41 "Sales Quote"
                     Promoted = true;
                     PromotedCategory = Category11;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No."),
+                                  "Date Filter" = FIELD("Date Filter");
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'View or edit detailed information about the customer on the sales document.';
                 }
@@ -989,7 +991,7 @@ page 41 "Sales Quote"
                         OnBeforeStatisticsAction(Rec, Handled);
                         if not Handled then begin
                             CalcInvDiscForHeader;
-                            Commit;
+                            Commit();
                             PAGE.RunModal(PAGE::"Sales Statistics", Rec);
                             SalesCalcDiscByType.ResetRecalculateInvoiceDisc(Rec);
                         end
@@ -1046,6 +1048,27 @@ page 41 "Sales Quote"
                         DocPrint.EmailSalesHeader(Rec);
                     end;
                 }
+                action(AttachAsPDF)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Attach as PDF';
+                    Enabled = IsCustomerOrContactNotEmpty;
+                    Image = PrintAttachment;
+                    Promoted = true;
+                    PromotedCategory = Category9;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Create a PDF file and attach it to the document.';
+
+                    trigger OnAction()
+                    var
+                        SalesHeader: Record "Sales Header";
+                    begin
+                        SalesHeader := Rec;
+                        SalesHeader.SetRecFilter();
+                        DocPrint.PrintSalesHeaderToDocumentAttachment(SalesHeader);
+                    end;
+                }
                 action(GetRecurringSalesLines)
                 {
                     ApplicationArea = Suite;
@@ -1077,7 +1100,7 @@ page 41 "Sales Quote"
                     begin
                         if not Find then begin
                             Insert(true);
-                            Commit;
+                            Commit();
                         end;
                         CopySalesDoc.SetSalesHeader(Rec);
                         CopySalesDoc.RunModal;
@@ -1524,7 +1547,7 @@ page 41 "Sales Quote"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        xRec.Init;
+        xRec.Init();
         "Responsibility Center" := UserMgt.GetSalesFilter;
         if (not DocNoVisible) and ("No." = '') then
             SetSellToCustomerFromFilter;
@@ -1545,6 +1568,8 @@ page 41 "Sales Quote"
             SetRange("Responsibility Center", UserMgt.GetSalesFilter);
             FilterGroup(0);
         end;
+
+        SetRange("Date Filter", 0D, WorkDate());
 
         ActivateFields;
 
@@ -1579,8 +1604,6 @@ page 41 "Sales Quote"
         PaymentServiceEnabled: Boolean;
         IsCustomerOrContactNotEmpty: Boolean;
         WorkDescription: Text;
-        ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address";
-        BillToOptions: Option "Default (Customer)","Another Customer","Custom Address";
         EmptyShipToCodeErr: Label 'The Code field can only be empty if you select Custom Address in the Ship-to field.';
         CanRequestApprovalForFlow: Boolean;
         CanCancelApprovalForFlow: Boolean;
@@ -1588,6 +1611,10 @@ page 41 "Sales Quote"
         IsBillToCountyVisible: Boolean;
         IsSellToCountyVisible: Boolean;
         IsShipToCountyVisible: Boolean;
+
+    protected var
+        ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address";
+        BillToOptions: Option "Default (Customer)","Another Customer","Custom Address";
 
     local procedure ActivateFields()
     begin

@@ -18,32 +18,49 @@ page 8900 "Administrator Main Role Center"
                         Caption = 'System Information';
                         RunObject = page "Latest Error";
                     }
+                    action("Table Information")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Table Information';
+                        RunObject = page "Table Information";
+                        Tooltip = 'Open the Table Information page.';
+                    }
                     action("Extension Management")
                     {
                         ApplicationArea = Basic, Suite;
                         Caption = 'Extension Management';
-                        RunObject = Page "Extension Management";
+                        RunObject = page "Extension Management";
                     }
                     action("Profiles")
                     {
                         ApplicationArea = Basic, Suite;
-                        Caption = 'Profiles';
+                        Caption = 'Profiles (Roles)';
                         RunObject = page "Profile List";
                     }
                     action("Devices")
                     {
+                        ApplicationArea = Basic, Suite;
                         Caption = 'Devices';
                         RunObject = page "Devices";
                     }
                     action("Control Add-ins")
                     {
+                        ApplicationArea = Basic, Suite;
                         Caption = 'Control Add-ins';
                         RunObject = page "Control Add-ins";
                     }
                     action("Get the Mobile Device App (Tablet and Phone activatation code)")
                     {
+                        ApplicationArea = All;
                         Caption = 'Mobile device activation and app';
                         RunObject = page "O365 Device Setup";
+                    }
+                    action("Printer Management")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Printer Management';
+                        RunObject = page "Printer Management";
+                        Tooltip = 'Open the Printer Management page.';
                     }
                 }
                 group("Group2")
@@ -271,11 +288,13 @@ page 8900 "Administrator Main Role Center"
                     Caption = 'Developer';
                     action("Sandbox Environment")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sandbox Environment';
                         RunObject = page "Sandbox Environment";
                     }
                     action("Sandbox Environment1")
                     {
+                        ApplicationArea = All;
                         Caption = 'Container Sandbox Environment';
                         RunObject = page "Container Sandbox Environment";
                     }
@@ -298,6 +317,13 @@ page 8900 "Administrator Main Role Center"
                     //	 RunObject = codeunit 9500;
                     // }
                 }
+                action("Feature Management")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Feature Management';
+                    RunObject = page "Feature Management";
+                    Tooltip = 'Open the Feature Management page.';
+                }
             }
             group("Group8")
             {
@@ -313,6 +339,7 @@ page 8900 "Administrator Main Role Center"
                     }
                     action("Companies")
                     {
+                        ApplicationArea = Basic, Suite;
                         Caption = 'Companies';
                         RunObject = page "Companies";
                     }
@@ -417,11 +444,13 @@ page 8900 "Administrator Main Role Center"
                     Caption = 'Data Exchange';
                     action("Import from a Data File")
                     {
+                        ApplicationArea = Basic, Suite;
                         Caption = 'Import from a Data File';
                         RunObject = page "Import Data";
                     }
                     action("Export to a Data File")
                     {
+                        ApplicationArea = Basic, Suite;
                         Caption = 'Export to a Data File';
                         RunObject = page "Export Data";
                     }
@@ -510,11 +539,13 @@ page 8900 "Administrator Main Role Center"
                 Caption = 'Users';
                 action("Users")
                 {
+                    ApplicationArea = Basic, Suite;
                     Caption = 'Users';
                     RunObject = page "Users";
                 }
                 action("User Groups")
                 {
+                    ApplicationArea = Basic, Suite;
                     Caption = 'User Groups';
                     RunObject = page "User Groups";
                 }
@@ -526,6 +557,7 @@ page 8900 "Administrator Main Role Center"
                 }
                 action("Permission Sets")
                 {
+                    ApplicationArea = Basic, Suite;
                     Caption = 'Permission Sets';
                     RunObject = page "Permission Sets";
                 }
@@ -835,11 +867,13 @@ page 8900 "Administrator Main Role Center"
                 }
                 action("Account Schedule KPI Web Servi")
                 {
+                    ApplicationArea = Basic, Suite;
                     Caption = 'Account Schedule KPI Web Service Setup';
                     RunObject = page "Acc. Sched. KPI Web Srv. Setup";
                 }
                 action("Acc. Sched. KPI Web Service")
                 {
+                    ApplicationArea = Basic, Suite;
                     Caption = 'Account Schedule KPI Web Service';
                     RunObject = page "Acc. Sched. KPI Web Service";
                 }

@@ -16,8 +16,6 @@ report 7305 "Whse.-Source - Create Document"
                 TempWhseItemTrkgLine: Record "Whse. Item Tracking Line" temporary;
                 WMSMgt: Codeunit "WMS Management";
                 ItemTrackingManagement: Codeunit "Item Tracking Management";
-                WhseSNRequired: Boolean;
-                WhseLNRequired: Boolean;
             begin
                 WMSMgt.CheckOutboundBlockedBin("Location Code", "Bin Code", "Item No.", "Variant Code", "Unit of Measure Code");
 
@@ -36,8 +34,7 @@ report 7305 "Whse.-Source - Create Document"
                             PostedWhseReceiptLine2."Qty. (Base)" /
                             PostedWhseReceiptLine2."Qty. per Unit of Measure", UOMMgt.QtyRndPrecision);
 
-                        ItemTrackingManagement.CheckWhseItemTrkgSetup("Item No.", WhseSNRequired, WhseLNRequired, false);
-                        if WhseSNRequired or WhseLNRequired then
+                        if ItemTrackingManagement.GetWhseItemTrkgSetup("Item No.") then
                             ItemTrackingManagement.InitItemTrkgForTempWkshLine(
                               WhseWkshLine."Whse. Document Type"::Receipt,
                               PostedWhseReceiptLine2."No.",
@@ -69,7 +66,7 @@ report 7305 "Whse.-Source - Create Document"
             trigger OnPreDataItem()
             begin
                 if WhseDoc <> WhseDoc::"Posted Receipt" then
-                    CurrReport.Break;
+                    CurrReport.Break();
 
                 CreatePutAway.SetValues(AssignedID, SortActivity, DoNotFillQtytoHandle, BreakbulkFilter);
                 CopyFilters(PostedWhseReceiptLine);
@@ -101,6 +98,7 @@ report 7305 "Whse.-Source - Create Document"
 
                 CheckBin("Location Code", "From Bin Code", false);
                 CheckBin("Location Code", "To Bin Code", true);
+                CheckAvailabilityWithTracking("Whse. Mov.-Worksheet Line");
                 UpdateWkshMovementLineBuffer("Whse. Mov.-Worksheet Line");
             end;
 
@@ -112,7 +110,7 @@ report 7305 "Whse.-Source - Create Document"
                 QtyHandledBase: Decimal;
             begin
                 if TempWhseWorksheetLineMovement.IsEmpty then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 TempWhseWorksheetLineMovement.FindSet;
                 repeat
@@ -126,7 +124,7 @@ report 7305 "Whse.-Source - Create Document"
             trigger OnPreDataItem()
             begin
                 if WhseDoc <> WhseDoc::"Whse. Mov.-Worksheet" then
-                    CurrReport.Break;
+                    CurrReport.Break();
 
                 CreatePick.SetValues(
                   AssignedID, 2, SortActivity, 2, 0, 0, false, DoNotFillQtytoHandle, BreakbulkFilter, false);
@@ -135,10 +133,10 @@ report 7305 "Whse.-Source - Create Document"
 
                 CopyFilters(WhseWkshLine);
                 SetFilter("Qty. to Handle (Base)", '>0');
-                LockTable;
+                LockTable();
 
-                TempWhseWorksheetLineMovement.Reset;
-                TempWhseWorksheetLineMovement.DeleteAll;
+                TempWhseWorksheetLineMovement.Reset();
+                TempWhseWorksheetLineMovement.DeleteAll();
 
                 OnBeforeProcessWhseMovWkshLines("Whse. Mov.-Worksheet Line");
             end;
@@ -154,30 +152,11 @@ report 7305 "Whse.-Source - Create Document"
                 QtyHandledBase: Decimal;
                 SourceType: Integer;
             begin
-                LockTable;
+                LockTable();
 
                 CheckBin("Location Code", "From Bin Code", false);
-                if not PostedWhseRcptLine.Get("Whse. Document No.", "Whse. Document Line No.") then begin
-                    PostedWhseRcptLine.Init;
-                    PostedWhseRcptLine."No." := "Whse. Document No.";
-                    PostedWhseRcptLine."Line No." := "Whse. Document Line No.";
-                    PostedWhseRcptLine."Item No." := "Item No.";
-                    PostedWhseRcptLine.Description := Description;
-                    PostedWhseRcptLine."Description 2" := "Description 2";
-                    PostedWhseRcptLine."Location Code" := "Location Code";
-                    PostedWhseRcptLine."Zone Code" := "From Zone Code";
-                    PostedWhseRcptLine."Bin Code" := "From Bin Code";
-                    PostedWhseRcptLine."Shelf No." := "Shelf No.";
-                    PostedWhseRcptLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-                    PostedWhseRcptLine."Due Date" := "Due Date";
-                    PostedWhseRcptLine."Unit of Measure Code" := "Unit of Measure Code";
-                    SourceType := DATABASE::"Whse. Internal Put-away Line";
-                end else
-                    SourceType := DATABASE::"Posted Whse. Receipt Line";
 
-                PostedWhseRcptLine.TestField("Qty. per Unit of Measure");
-                PostedWhseRcptLine.Quantity := "Qty. to Handle";
-                PostedWhseRcptLine."Qty. (Base)" := "Qty. to Handle (Base)";
+                InitPostedWhseReceiptLineFromPutAway(PostedWhseRcptLine, "Whse. Put-away Worksheet Line", SourceType);
 
                 CreatePutAway.SetCrossDockValues(PostedWhseRcptLine."Qty. Cross-Docked" <> 0);
                 CreatePutAwayFromDiffSource(PostedWhseRcptLine, SourceType);
@@ -199,7 +178,7 @@ report 7305 "Whse.-Source - Create Document"
                     then
                         WhseWkshLine.Delete
                     else
-                        WhseWkshLine.Modify;
+                        WhseWkshLine.Modify();
                     UpdateWhseItemTrkgLines(PostedWhseRcptLine, SourceType, TempWhseItemTrkgLine);
                 end else
                     if CreateErrorText = '' then
@@ -209,7 +188,7 @@ report 7305 "Whse.-Source - Create Document"
             trigger OnPreDataItem()
             begin
                 if WhseDoc <> WhseDoc::"Put-away Worksheet" then
-                    CurrReport.Break;
+                    CurrReport.Break();
 
                 CreatePutAway.SetValues(AssignedID, SortActivity, DoNotFillQtytoHandle, BreakbulkFilter);
 
@@ -254,7 +233,7 @@ report 7305 "Whse.-Source - Create Document"
             trigger OnPreDataItem()
             begin
                 if WhseDoc <> WhseDoc::"Internal Pick" then
-                    CurrReport.Break;
+                    CurrReport.Break();
 
                 CreatePick.SetValues(
                   AssignedID, 3, SortActivity, 1, 0, 0, false, DoNotFillQtytoHandle, BreakbulkFilter, false);
@@ -289,42 +268,21 @@ report 7305 "Whse.-Source - Create Document"
                         ("Qty. (Base)" - ("Qty. Put Away (Base)" + "Put-away Qty. (Base)")) /
                         "Qty. per Unit of Measure", UOMMgt.QtyRndPrecision);
 
-                    if QtyToPutAway > 0 then
-                        with PostedWhseReceiptLine do begin
-                            Init;
-                            "No." := "Whse. Internal Put-away Line"."No.";
-                            "Line No." := "Whse. Internal Put-away Line"."Line No.";
-                            "Location Code" := "Whse. Internal Put-away Line"."Location Code";
-                            "Bin Code" := "Whse. Internal Put-away Line"."From Bin Code";
-                            "Zone Code" := "Whse. Internal Put-away Line"."From Zone Code";
-                            "Item No." := "Whse. Internal Put-away Line"."Item No.";
-                            "Shelf No." := "Whse. Internal Put-away Line"."Shelf No.";
-                            Quantity := QtyToPutAway;
-                            "Qty. (Base)" :=
-                              "Whse. Internal Put-away Line"."Qty. (Base)" -
-                              ("Whse. Internal Put-away Line"."Qty. Put Away (Base)" +
-                               "Whse. Internal Put-away Line"."Put-away Qty. (Base)");
-                            "Qty. Put Away" := "Whse. Internal Put-away Line"."Qty. Put Away";
-                            "Qty. Put Away (Base)" := "Whse. Internal Put-away Line"."Qty. Put Away (Base)";
-                            "Put-away Qty." := "Whse. Internal Put-away Line"."Put-away Qty.";
-                            "Put-away Qty. (Base)" := "Whse. Internal Put-away Line"."Put-away Qty. (Base)";
-                            "Unit of Measure Code" := "Whse. Internal Put-away Line"."Unit of Measure Code";
-                            "Qty. per Unit of Measure" := "Whse. Internal Put-away Line"."Qty. per Unit of Measure";
-                            "Variant Code" := "Whse. Internal Put-away Line"."Variant Code";
-                            Description := "Whse. Internal Put-away Line".Description;
-                            "Description 2" := "Whse. Internal Put-away Line"."Description 2";
-                            "Due Date" := "Whse. Internal Put-away Line"."Due Date";
-                            CreatePutAwayFromDiffSource(PostedWhseReceiptLine, DATABASE::"Whse. Internal Put-away Line");
-                            CreatePutAway.GetQtyHandledBase(TempWhseItemTrkgLine);
-                            UpdateWhseItemTrkgLines(PostedWhseReceiptLine, DATABASE::"Whse. Internal Put-away Line", TempWhseItemTrkgLine);
-                        end;
+                    if QtyToPutAway > 0 then begin
+                        InitPostedWhseReceiptLineFromInternalPutAway(PostedWhseReceiptLine, "Whse. Internal Put-away Line", QtyToPutAway);
+
+                        CreatePutAwayFromDiffSource(PostedWhseReceiptLine, DATABASE::"Whse. Internal Put-away Line");
+                        CreatePutAway.GetQtyHandledBase(TempWhseItemTrkgLine);
+
+                        UpdateWhseItemTrkgLines(PostedWhseReceiptLine, DATABASE::"Whse. Internal Put-away Line", TempWhseItemTrkgLine);
+                    end;
                 end;
             end;
 
             trigger OnPreDataItem()
             begin
                 if WhseDoc <> WhseDoc::"Internal Put-away" then
-                    CurrReport.Break;
+                    CurrReport.Break();
 
                 CreatePutAway.SetValues(AssignedID, SortActivity, DoNotFillQtytoHandle, BreakbulkFilter);
 
@@ -351,14 +309,14 @@ report 7305 "Whse.-Source - Create Document"
                 SkipProdOrderComp: Boolean;
             begin
                 if ("Flushing Method" = "Flushing Method"::"Pick + Forward") and ("Routing Link Code" = '') then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 WMSMgt.CheckInboundBlockedBin("Location Code", "Bin Code", "Item No.", "Variant Code", "Unit of Measure Code");
 
                 SkipProdOrderComp := false;
                 OnAfterGetRecordProdOrderComponent("Prod. Order Component", SkipProdOrderComp);
                 if SkipProdOrderComp then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 WhseWkshLine.SetRange("Source Line No.", "Prod. Order Line No.");
                 WhseWkshLine.SetRange("Source Subline No.", "Line No.");
@@ -387,9 +345,9 @@ report 7305 "Whse.-Source - Create Document"
             trigger OnPreDataItem()
             begin
                 if WhseDoc <> WhseDoc::Production then
-                    CurrReport.Break;
+                    CurrReport.Break();
 
-                WhseSetup.Get;
+                WhseSetup.Get();
                 CreatePick.SetValues(
                   AssignedID, 4, SortActivity, 1, 0, 0, false, DoNotFillQtytoHandle, BreakbulkFilter, false);
 
@@ -430,9 +388,9 @@ report 7305 "Whse.-Source - Create Document"
             trigger OnPreDataItem()
             begin
                 if WhseDoc <> WhseDoc::Assembly then
-                    CurrReport.Break;
+                    CurrReport.Break();
 
-                WhseSetup.Get;
+                WhseSetup.Get();
                 CreatePick.SetValues(
                   AssignedID, 5, SortActivity, 1, 0, 0, false, DoNotFillQtytoHandle, BreakbulkFilter, false);
 
@@ -555,7 +513,7 @@ report 7305 "Whse.-Source - Create Document"
             CreatePick.CreateWhseDocument(FirstActivityNo, LastActivityNo, true);
             CreatePick.ReturnTempItemTrkgLines(TempWhseItemTrkgLine);
             ItemTrackingMgt.UpdateWhseItemTrkgLines(TempWhseItemTrkgLine);
-            Commit;
+            Commit();
         end else
             CreatePutAway.GetWhseActivHeaderNo(FirstActivityNo, LastActivityNo);
 
@@ -579,7 +537,7 @@ report 7305 "Whse.-Source - Create Document"
                 OnAfterCreatePutAwayDeleteBlankBinContent(WhseActivHeader);
                 if SortActivity > 0 then
                     WhseActivHeader.SortWhseDoc;
-                Commit;
+                Commit();
             until WhseActivHeader.Next = 0;
 
             if PrintDoc then begin
@@ -614,6 +572,7 @@ report 7305 "Whse.-Source - Create Document"
         AssemblyHeader: Record "Assembly Header";
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
         TempWhseWorksheetLineMovement: Record "Whse. Worksheet Line" temporary;
+        TempWhseItemTrackingLine: Record "Whse. Item Tracking Line" temporary;
         CreatePick: Codeunit "Create Pick";
         CreatePutAway: Codeunit "Create Put-away";
         UOMMgt: Codeunit "Unit of Measure Management";
@@ -635,6 +594,7 @@ report 7305 "Whse.-Source - Create Document"
         DoNotFillQtytoHandle: Boolean;
         Text004: Label 'You can create a Movement only for the available quantity in %1 %2 = %3,%4 = %5,%6 = %7,%8 = %9.';
         BreakbulkFilter: Boolean;
+        TotalPendingMovQtyExceedsBinAvailErr: Label 'Item tracking defined for line %1, lot number %2, serial number %3 cannot be applied.', Comment = '%1=Line No.,%2=Lot No.,%3=Serial No.';
 
     procedure SetPostedWhseReceiptLine(var PostedWhseReceiptLine2: Record "Posted Whse. Receipt Line"; AssignedID2: Code[50])
     begin
@@ -701,7 +661,7 @@ report 7305 "Whse.-Source - Create Document"
         WhseActivityHeader.SetRange("No.", FirstActivityNo, LastActivityNo);
         WhseActivityHeader.SetRange(Type, TypeToFilter);
         if not WhseActivityHeader.FindFirst then
-            WhseActivityHeader.Init;
+            WhseActivityHeader.Init();
     end;
 
     procedure GetResultMessage(WhseDocType: Option): Boolean
@@ -760,6 +720,66 @@ report 7305 "Whse.-Source - Create Document"
         BreakbulkFilter := BreakbulkFilter2;
     end;
 
+    local procedure InitPostedWhseReceiptLineFromPutAway(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; WhseWorksheetLine: Record "Whse. Worksheet Line"; var SourceType: Integer)
+    begin
+        with PostedWhseReceiptLine do begin
+            if not Get(WhseWorksheetLine."Whse. Document No.", WhseWorksheetLine."Whse. Document Line No.") then begin
+                Init;
+                "No." := WhseWorksheetLine."Whse. Document No.";
+                "Line No." := WhseWorksheetLine."Whse. Document Line No.";
+                "Item No." := WhseWorksheetLine."Item No.";
+                Description := WhseWorksheetLine.Description;
+                "Description 2" := WhseWorksheetLine."Description 2";
+                "Location Code" := WhseWorksheetLine."Location Code";
+                "Zone Code" := WhseWorksheetLine."From Zone Code";
+                "Bin Code" := WhseWorksheetLine."From Bin Code";
+                "Shelf No." := WhseWorksheetLine."Shelf No.";
+                "Qty. per Unit of Measure" := WhseWorksheetLine."Qty. per Unit of Measure";
+                "Due Date" := WhseWorksheetLine."Due Date";
+                "Unit of Measure Code" := WhseWorksheetLine."Unit of Measure Code";
+                SourceType := DATABASE::"Whse. Internal Put-away Line";
+            end else
+                SourceType := DATABASE::"Posted Whse. Receipt Line";
+
+            TestField("Qty. per Unit of Measure");
+            Quantity := WhseWorksheetLine."Qty. to Handle";
+            "Qty. (Base)" := WhseWorksheetLine."Qty. to Handle (Base)";
+        end;
+
+        OnAfterInitPostedWhseReceiptLineFromPutAway(PostedWhseReceiptLine, WhseWorksheetLine);
+    end;
+
+    local procedure InitPostedWhseReceiptLineFromInternalPutAway(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; WhseInternalPutAwayLine: Record "Whse. Internal Put-away Line"; QtyToPutAway: Decimal)
+    begin
+        with PostedWhseReceiptLine do begin
+            Init;
+            "No." := WhseInternalPutAwayLine."No.";
+            "Line No." := WhseInternalPutAwayLine."Line No.";
+            "Location Code" := WhseInternalPutAwayLine."Location Code";
+            "Bin Code" := WhseInternalPutAwayLine."From Bin Code";
+            "Zone Code" := WhseInternalPutAwayLine."From Zone Code";
+            "Item No." := WhseInternalPutAwayLine."Item No.";
+            "Shelf No." := WhseInternalPutAwayLine."Shelf No.";
+            Quantity := QtyToPutAway;
+            "Qty. (Base)" :=
+              WhseInternalPutAwayLine."Qty. (Base)" -
+              (WhseInternalPutAwayLine."Qty. Put Away (Base)" +
+               WhseInternalPutAwayLine."Put-away Qty. (Base)");
+            "Qty. Put Away" := WhseInternalPutAwayLine."Qty. Put Away";
+            "Qty. Put Away (Base)" := WhseInternalPutAwayLine."Qty. Put Away (Base)";
+            "Put-away Qty." := WhseInternalPutAwayLine."Put-away Qty.";
+            "Put-away Qty. (Base)" := WhseInternalPutAwayLine."Put-away Qty. (Base)";
+            "Unit of Measure Code" := WhseInternalPutAwayLine."Unit of Measure Code";
+            "Qty. per Unit of Measure" := WhseInternalPutAwayLine."Qty. per Unit of Measure";
+            "Variant Code" := WhseInternalPutAwayLine."Variant Code";
+            Description := WhseInternalPutAwayLine.Description;
+            "Description 2" := WhseInternalPutAwayLine."Description 2";
+            "Due Date" := WhseInternalPutAwayLine."Due Date";
+        end;
+
+        OnAfterInitPostedWhseReceiptLineFromInternalPutAway(PostedWhseReceiptLine, WhseInternalPutAwayLine);
+    end;
+
     procedure SetQuantity(var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; SourceType: Integer; var QtyToHandleBase: Decimal)
     var
         WhseItemTrackingLine: Record "Whse. Item Tracking Line";
@@ -787,7 +807,37 @@ report 7305 "Whse.-Source - Create Document"
                 PostedWhseRcptLine.Quantity :=
                   Round(PostedWhseRcptLine."Qty. (Base)" / PostedWhseRcptLine."Qty. per Unit of Measure", UOMMgt.QtyRndPrecision);
             end;
-        end
+        end;
+
+        OnAfterSetQuantity(PostedWhseRcptLine, WhseItemTrackingLine);
+    end;
+
+    local procedure CheckAvailabilityWithTracking(WhseWorksheetLine: Record "Whse. Worksheet Line")
+    var
+        WhseItemTrackingLine: Record "Whse. Item Tracking Line";
+        WarehouseAvailabilityMgt: Codeunit "Warehouse Availability Mgt.";
+        TrackedQtyInBin: Decimal;
+    begin
+        with WhseItemTrackingLine do begin
+            SetSourceFilter(DATABASE::"Whse. Worksheet Line", 0, WhseWorksheetLine.Name, -1, false);
+            SetRange("Source Batch Name", WhseWorksheetLine."Worksheet Template Name");
+            SetRange("Location Code", WhseWorksheetLine."Location Code");
+            SetRange("Item No.", WhseWorksheetLine."Item No.");
+            SetRange("Variant Code", WhseWorksheetLine."Variant Code");
+            if IsEmpty then
+                exit;
+
+            FindSet;
+            repeat
+                TrackedQtyInBin := WarehouseAvailabilityMgt.CalcQtyOnBin(
+                    WhseWorksheetLine."Location Code", WhseWorksheetLine."From Bin Code", WhseWorksheetLine."Item No.",
+                    WhseWorksheetLine."Variant Code", "Lot No.", "Serial No.");
+                if TrackedQtyInBin < "Quantity (Base)" + WarehouseAvailabilityMgt.CalcQtyAssignedToMove(
+                     WhseWorksheetLine, WhseItemTrackingLine)
+                then
+                    Error(TotalPendingMovQtyExceedsBinAvailErr, WhseWorksheetLine."Line No.", "Lot No.", "Serial No.");
+            until Next = 0;
+        end;
     end;
 
     procedure UpdateWhseItemTrkgLines(PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; SourceType: Integer; var TempWhseItemTrkgLine: Record "Whse. Item Tracking Line")
@@ -815,6 +865,7 @@ report 7305 "Whse.-Source - Create Document"
                     if TempWhseItemTrkgLine.Find('-') then
                         "Quantity Handled (Base)" += TempWhseItemTrkgLine."Quantity (Base)";
                     "Qty. to Handle (Base)" := "Quantity (Base)" - "Quantity Handled (Base)";
+                    OnBeforeWhseItemTrackingLineModify(WhseItemTrackingLine, TempWhseItemTrkgLine);
                     Modify;
                 until Next = 0;
         end
@@ -833,12 +884,54 @@ report 7305 "Whse.-Source - Create Document"
                 "Qty. to Handle" += WhseWorksheetLine."Qty. to Handle";
                 "Qty. Handled (Base)" += WhseWorksheetLine."Qty. Handled (Base)";
                 "Qty. Handled" += WhseWorksheetLine."Qty. Handled (Base)";
+                OnBeforeTempWhseWorksheetLineMovementModify(TempWhseWorksheetLineMovement, WhseWorksheetLine);
                 Modify;
             end else begin
                 TempWhseWorksheetLineMovement := WhseWorksheetLine;
                 Insert;
             end;
+            UpdateWhseItemTrackingBuffer(WhseWorksheetLine, TempWhseWorksheetLineMovement);
             Reset;
+        end;
+    end;
+
+    local procedure UpdateWhseItemTrackingBuffer(SourceWhseWorksheetLine: Record "Whse. Worksheet Line"; BufferWhseWorksheetLine: Record "Whse. Worksheet Line")
+    var
+        WhseItemTrackingLine: Record "Whse. Item Tracking Line";
+        LastWhseItemTrkgLineNo: Integer;
+    begin
+        with TempWhseItemTrackingLine do begin
+            Reset();
+            if FindLast() then
+                LastWhseItemTrkgLineNo := "Entry No.";
+
+            WhseItemTrackingLine.SetSourceFilter(
+              DATABASE::"Whse. Worksheet Line", 0, SourceWhseWorksheetLine.Name, SourceWhseWorksheetLine."Line No.", true);
+            WhseItemTrackingLine.SetSourceFilter(SourceWhseWorksheetLine."Worksheet Template Name", 0);
+            WhseItemTrackingLine.SetRange("Location Code", SourceWhseWorksheetLine."Location Code");
+            WhseItemTrackingLine.SetFilter("Qty. to Handle (Base)", '>0');
+            if WhseItemTrackingLine.FindSet() then
+                repeat
+                    SetSourceFilter(
+                      DATABASE::"Whse. Worksheet Line", 0, BufferWhseWorksheetLine.Name, BufferWhseWorksheetLine."Line No.", false);
+                    SetSourceFilter(BufferWhseWorksheetLine."Worksheet Template Name", 0);
+                    SetRange("Location Code", BufferWhseWorksheetLine."Location Code");
+                    SetRange("Serial No.", WhseItemTrackingLine."Serial No.");
+                    SetRange("Lot No.", WhseItemTrackingLine."Lot No.");
+                    if FindFirst() then begin
+                        "Quantity (Base)" += WhseItemTrackingLine."Quantity (Base)";
+                        "Quantity Handled (Base)" += WhseItemTrackingLine."Quantity Handled (Base)";
+                        "Qty. to Handle (Base)" += WhseItemTrackingLine."Qty. to Handle (Base)";
+                        Modify();
+                    end else begin
+                        Init();
+                        TempWhseItemTrackingLine := WhseItemTrackingLine;
+                        "Source Ref. No." := BufferWhseWorksheetLine."Line No.";
+                        "Entry No." := LastWhseItemTrkgLineNo + 1;
+                        Insert();
+                        LastWhseItemTrkgLineNo := "Entry No.";
+                    end;
+                until WhseItemTrackingLine.Next() = 0;
         end;
     end;
 
@@ -848,7 +941,8 @@ report 7305 "Whse.-Source - Create Document"
         CreatePick.SetWhseWkshLine(WhseWorksheetLine, 1);
 
         with WhseWorksheetLine do begin
-            CreatePick.SetTempWhseItemTrkgLine(
+            CreatePick.SetTempWhseItemTrkgLineFromBuffer(
+              TempWhseItemTrackingLine,
               Name, DATABASE::"Whse. Worksheet Line", "Worksheet Template Name", 0, "Line No.", "Location Code");
             PickQty := "Qty. to Handle";
             PickQtyBase := "Qty. to Handle (Base)";
@@ -928,7 +1022,7 @@ report 7305 "Whse.-Source - Create Document"
         end;
         RemQtyToHandleBase := PostedWhseRcptLine."Qty. (Base)";
 
-        TempPostedWhseRcptLine.Reset;
+        TempPostedWhseRcptLine.Reset();
         if TempPostedWhseRcptLine.Find('-') then
             repeat
                 TempPostedWhseRcptLine2 := TempPostedWhseRcptLine;
@@ -996,6 +1090,16 @@ report 7305 "Whse.-Source - Create Document"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitPostedWhseReceiptLineFromPutAway(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; WhseWorksheetLine: Record "Whse. Worksheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitPostedWhseReceiptLineFromInternalPutAway(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; WhseInternalPutAwayLine: Record "Whse. Internal Put-away Line")
+    begin
+    end;
+
     [IntegrationEvent(TRUE, false)]
     local procedure OnAfterOpenPage(var Location: Record Location)
     begin
@@ -1018,6 +1122,11 @@ report 7305 "Whse.-Source - Create Document"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetProdOrder(ProductionOrder: Record "Production Order"; var SortActivity: Option)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetQuantity(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; WhseItemTrackingLine: Record "Whse. Item Tracking Line")
     begin
     end;
 
@@ -1048,6 +1157,16 @@ report 7305 "Whse.-Source - Create Document"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSortWhseDocsForPrints(WhseDoc: Option "Whse. Mov.-Worksheet","Posted Receipt","Internal Pick","Internal Put-away",Production,"Put-away Worksheet",Assembly,"Service Order"; FirstActivityNo: Code[20]; LastActivityNo: Code[20]; SortActivity: Option " ",Item,Document,"Shelf/Bin No.","Due Date","Ship-To","Bin Ranking","Action Type"; PrintDoc: Boolean; var HideNothingToHandleErr: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTempWhseWorksheetLineMovementModify(var TempWhseWorksheetLineMovement: Record "Whse. Worksheet Line" temporary; WhseWorksheetLine: Record "Whse. Worksheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeWhseItemTrackingLineModify(var WhseItemTrackingLine: Record "Whse. Item Tracking Line"; TempWhseItemTrackingLine: Record "Whse. Item Tracking Line" temporary)
     begin
     end;
 }

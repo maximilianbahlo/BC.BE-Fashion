@@ -196,22 +196,22 @@ codeunit 1502 "Workflow Setup"
 
     local procedure InsertWorkflow(var Workflow: Record Workflow; WorkflowCode: Code[20]; WorkflowDescription: Text[100]; CategoryCode: Code[20])
     begin
-        Workflow.Init;
+        Workflow.Init();
         Workflow.Code := WorkflowCode;
         Workflow.Description := WorkflowDescription;
         Workflow.Category := CategoryCode;
         Workflow.Enabled := false;
-        Workflow.Insert;
+        Workflow.Insert();
     end;
 
     procedure InsertWorkflowTemplate(var Workflow: Record Workflow; WorkflowCode: Code[17]; WorkflowDescription: Text[100]; CategoryCode: Code[20])
     begin
-        Workflow.Init;
+        Workflow.Init();
         Workflow.Code := GetWorkflowTemplateCode(WorkflowCode);
         Workflow.Description := WorkflowDescription;
         Workflow.Category := CategoryCode;
         Workflow.Enabled := false;
-        if Workflow.Insert then;
+        if Workflow.Insert() then;
     end;
 
     procedure InsertApprovalsTableRelations()
@@ -314,7 +314,7 @@ codeunit 1502 "Workflow Setup"
         InsertEventArgument(DocErrorEventID, BuildIncomingDocumentTypeConditions(IncomingDocument.Status::Failed));
         NotifyResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.CreateNotificationEntryCode, DocErrorEventID);
 
-        InsertNotificationArgument(NotifyResponseID, '', PAGE::"Incoming Document", '');
+        InsertNotificationArgument(NotifyResponseID, false, '', PAGE::"Incoming Document", '');
     end;
 
     local procedure InsertIncomingDocumentToGenJnlLineOCRWorkflowTemplate()
@@ -355,7 +355,7 @@ codeunit 1502 "Workflow Setup"
         CreateGenJnlLineFailResponseID :=
           InsertResponseStep(Workflow, WorkflowResponseHandling.CreateNotificationEntryCode, GenJnlLineFailEventID);
 
-        InsertNotificationArgument(CreateGenJnlLineFailResponseID, '', PAGE::"Incoming Document", '');
+        InsertNotificationArgument(CreateGenJnlLineFailResponseID, false, '', PAGE::"Incoming Document", '');
     end;
 
     local procedure InsertIncomingDocumentDocExchWorkflowTemplate()
@@ -399,7 +399,7 @@ codeunit 1502 "Workflow Setup"
         InsertEventArgument(DocErrorEventID, BuildIncomingDocumentTypeConditions(IncomingDocument.Status::Failed));
         NotifyResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.CreateNotificationEntryCode, DocErrorEventID);
 
-        InsertNotificationArgument(NotifyResponseID, '', PAGE::"Incoming Document", '');
+        InsertNotificationArgument(NotifyResponseID, false, '', PAGE::"Incoming Document", '');
     end;
 
     local procedure InsertPurchaseInvoiceWorkflowTemplate()
@@ -447,7 +447,7 @@ codeunit 1502 "Workflow Setup"
         InsertEventArgument(JournalLineCreatedEventID, BuildGeneralJournalLineTypeConditions(GenJournalLine));
 
         NotifyResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.CreateNotificationEntryCode, JournalLineCreatedEventID);
-        InsertNotificationArgument(NotifyResponseID, '', PAGE::"Payment Journal", '');
+        InsertNotificationArgument(NotifyResponseID, false, '', PAGE::"Payment Journal", '');
     end;
 
     procedure InsertIncomingDocumentApprovalWorkflowTemplate()
@@ -899,7 +899,7 @@ codeunit 1502 "Workflow Setup"
         SendApprovalRequestResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.SendApprovalRequestForApprovalCode,
             CreateApprovalRequestResponseID);
 
-        InsertNotificationArgument(SendApprovalRequestResponseID, '', 0, '');
+        InsertNotificationArgument(SendApprovalRequestResponseID, false, '', 0, '');
 
         OnAllRequestsApprovedEventID := InsertEventStep(Workflow, WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode,
             SendApprovalRequestResponseID);
@@ -920,7 +920,7 @@ codeunit 1502 "Workflow Setup"
             SendApprovalRequestResponseID);
         RejectAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.RejectAllApprovalRequestsCode,
             OnRequestRejectedEventID);
-        InsertNotificationArgument(RejectAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(RejectAllApprovalsResponseID, true, '', WorkflowStepArgument."Link Target Page", '');
         InsertResponseStep(Workflow, WorkflowResponseHandling.OpenDocumentCode, RejectAllApprovalsResponseID);
 
         OnRequestCanceledEventID := InsertEventStep(Workflow, WorkflowEventHandling.RunWorkflowOnCancelSalesApprovalRequestCode,
@@ -928,7 +928,7 @@ codeunit 1502 "Workflow Setup"
         InsertEventArgument(OnRequestCanceledEventID, DocCanceledConditionString);
         CancelAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.CancelAllApprovalRequestsCode,
             OnRequestCanceledEventID);
-        InsertNotificationArgument(CancelAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(CancelAllApprovalsResponseID, false, '', WorkflowStepArgument."Link Target Page", '');
         AllowRecordUsageResponseID :=
           InsertResponseStep(Workflow, WorkflowResponseHandling.AllowRecordUsageCode, CancelAllApprovalsResponseID);
         OpenDocumentResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.OpenDocumentCode, AllowRecordUsageResponseID);
@@ -1184,7 +1184,7 @@ codeunit 1502 "Workflow Setup"
           WorkflowStepArgument."Approver Type"::Approver, WorkflowStepArgument."Approver Limit Type"::"Direct Approver",
           0, '', BlankDateFormula, false);
 
-        GenJournalLine.Init;
+        GenJournalLine.Init();
         InsertRecApprovalWorkflowSteps(Workflow, BuildGeneralJournalLineTypeConditions(GenJournalLine),
           WorkflowEventHandling.RunWorkflowOnSendGeneralJournalLineForApprovalCode,
           WorkflowResponseHandling.CreateApprovalRequestsCode,
@@ -1369,7 +1369,7 @@ codeunit 1502 "Workflow Setup"
           WorkflowStepArgument."Due Date Formula", ShowConfirmationMessage);
         SendApprovalRequestResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.SendApprovalRequestForApprovalCode,
             CreateApprovalRequestResponseID);
-        InsertNotificationArgument(SendApprovalRequestResponseID, '', 0, '');
+        InsertNotificationArgument(SendApprovalRequestResponseID, false, '', 0, '');
 
         OnAllRequestsApprovedEventID := InsertEventStep(Workflow, WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode,
             SendApprovalRequestResponseID);
@@ -1390,7 +1390,7 @@ codeunit 1502 "Workflow Setup"
             SendApprovalRequestResponseID);
         RejectAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.RejectAllApprovalRequestsCode,
             OnRequestRejectedEventID);
-        InsertNotificationArgument(RejectAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(RejectAllApprovalsResponseID, true, '', WorkflowStepArgument."Link Target Page", '');
         InsertResponseStep(Workflow, WorkflowResponseHandling.OpenDocumentCode, RejectAllApprovalsResponseID);
 
         OnRequestCanceledEventID := InsertEventStep(Workflow, DocCanceledEventCode,
@@ -1398,7 +1398,7 @@ codeunit 1502 "Workflow Setup"
         InsertEventArgument(OnRequestCanceledEventID, DocCanceledConditionString);
         CancelAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.CancelAllApprovalRequestsCode,
             OnRequestCanceledEventID);
-        InsertNotificationArgument(CancelAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(CancelAllApprovalsResponseID, false, '', WorkflowStepArgument."Link Target Page", '');
         AllowRecordUsageResponseID :=
           InsertResponseStep(Workflow, WorkflowResponseHandling.AllowRecordUsageCode, CancelAllApprovalsResponseID);
         OpenDocumentResponceID := InsertResponseStep(Workflow, WorkflowResponseHandling.OpenDocumentCode, AllowRecordUsageResponseID);
@@ -1445,7 +1445,7 @@ codeunit 1502 "Workflow Setup"
           WorkflowStepArgument."Due Date Formula", ShowConfirmationMessage);
         SendApprovalRequestResponseID := InsertResponseStep(Workflow, RecSendApprovalRequestForApprovalCode,
             CreateApprovalRequestResponseID);
-        InsertNotificationArgument(SendApprovalRequestResponseID, '', 0, '');
+        InsertNotificationArgument(SendApprovalRequestResponseID, false, '', 0, '');
 
         OnAllRequestsApprovedEventID := InsertEventStep(Workflow, WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode,
             SendApprovalRequestResponseID);
@@ -1464,12 +1464,12 @@ codeunit 1502 "Workflow Setup"
             SendApprovalRequestResponseID);
         RejectAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.RejectAllApprovalRequestsCode,
             OnRequestRejectedEventID);
-        InsertNotificationArgument(RejectAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(RejectAllApprovalsResponseID, true, '', WorkflowStepArgument."Link Target Page", '');
 
         OnRequestCanceledEventID := InsertEventStep(Workflow, RecCanceledEventCode, SendApprovalRequestResponseID);
         CancelAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.CancelAllApprovalRequestsCode,
             OnRequestCanceledEventID);
-        InsertNotificationArgument(CancelAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(CancelAllApprovalsResponseID, false, '', WorkflowStepArgument."Link Target Page", '');
 
         TempResponseResponseID := CancelAllApprovalsResponseID;
         if RemoveRestrictionOnCancel then begin
@@ -1520,7 +1520,7 @@ codeunit 1502 "Workflow Setup"
           WorkflowStepArgument."Approver User ID", WorkflowStepArgument."Due Date Formula", false);
         SendApprovalRequestResponseID := InsertResponseStep(Workflow, RecSendApprovalRequestForApprovalCode,
             CreateApprovalRequestResponseID);
-        InsertNotificationArgument(SendApprovalRequestResponseID, '', 0, '');
+        InsertNotificationArgument(SendApprovalRequestResponseID, false, '', 0, '');
         ShowMessageResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.ShowMessageCode,
             SendApprovalRequestResponseID);
         InsertMessageArgument(ShowMessageResponseID, CopyStr(RecordChangeApprovalMsg, 1, 250));
@@ -1546,7 +1546,7 @@ codeunit 1502 "Workflow Setup"
             OnRequestRejectedEventID);
         RejectAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.RejectAllApprovalRequestsCode,
             DiscardNewValuesResponseID);
-        InsertNotificationArgument(RejectAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(RejectAllApprovalsResponseID, true, '', WorkflowStepArgument."Link Target Page", '');
 
         OnRequestDelegatedEventID := InsertEventStep(Workflow, WorkflowEventHandling.RunWorkflowOnDelegateApprovalRequestCode,
             ShowMessageResponseID);
@@ -1595,7 +1595,7 @@ codeunit 1502 "Workflow Setup"
           WorkflowStepArgument."Due Date Formula", ShowConfirmationMessage);
         SendApprovalRequestResponseID := InsertResponseStep(Workflow, RecSendApprovalRequestForApprovalCode,
             CreateApprovalRequestResponseID);
-        InsertNotificationArgument(SendApprovalRequestResponseID, '', 0, '');
+        InsertNotificationArgument(SendApprovalRequestResponseID, false, '', 0, '');
 
         OnAllRequestsApprovedEventID := InsertEventStep(Workflow, WorkflowEventHandling.RunWorkflowOnApproveApprovalRequestCode,
             SendApprovalRequestResponseID);
@@ -1614,12 +1614,12 @@ codeunit 1502 "Workflow Setup"
             SendApprovalRequestResponseID);
         RejectAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.RejectAllApprovalRequestsCode,
             OnRequestRejectedEventID);
-        InsertNotificationArgument(RejectAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(RejectAllApprovalsResponseID, true, '', WorkflowStepArgument."Link Target Page", '');
 
         OnRequestCanceledEventID := InsertEventStep(Workflow, RecCanceledEventCode, SendApprovalRequestResponseID);
         CancelAllApprovalsResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.CancelAllApprovalRequestsCode,
             OnRequestCanceledEventID);
-        InsertNotificationArgument(CancelAllApprovalsResponseID, '', WorkflowStepArgument."Link Target Page", '');
+        InsertNotificationArgument(CancelAllApprovalsResponseID, false, '', WorkflowStepArgument."Link Target Page", '');
         ShowMessageResponseID := InsertResponseStep(Workflow, WorkflowResponseHandling.ShowMessageCode, CancelAllApprovalsResponseID);
         InsertMessageArgument(ShowMessageResponseID, ApprovalRequestCanceledMsg);
 
@@ -1827,22 +1827,22 @@ codeunit 1502 "Workflow Setup"
     var
         WorkflowTableRelation: Record "Workflow - Table Relation";
     begin
-        WorkflowTableRelation.Init;
+        WorkflowTableRelation.Init();
         WorkflowTableRelation."Table ID" := TableId;
         WorkflowTableRelation."Field ID" := FieldId;
         WorkflowTableRelation."Related Table ID" := RelatedTableId;
         WorkflowTableRelation."Related Field ID" := RelatedFieldId;
-        if WorkflowTableRelation.Insert then;
+        if WorkflowTableRelation.Insert() then;
     end;
 
     procedure InsertWorkflowCategory("Code": Code[20]; Description: Text[100])
     var
         WorkflowCategory: Record "Workflow Category";
     begin
-        WorkflowCategory.Init;
+        WorkflowCategory.Init();
         WorkflowCategory.Code := Code;
         WorkflowCategory.Description := Description;
-        if WorkflowCategory.Insert then;
+        if WorkflowCategory.Insert() then;
     end;
 
     procedure InsertEventArgument(WorkflowStepID: Integer; EventConditions: Text)
@@ -1872,7 +1872,7 @@ codeunit 1502 "Workflow Setup"
         WorkflowStep.SetRange(ID, WorkflowStepID);
         WorkflowStep.FindFirst;
 
-        WorkflowRule.Init;
+        WorkflowRule.Init();
         WorkflowRule."Workflow Code" := WorkflowStep."Workflow Code";
         WorkflowRule."Workflow Step ID" := WorkflowStep.ID;
         WorkflowRule.Operator := Operator;
@@ -1883,13 +1883,14 @@ codeunit 1502 "Workflow Setup"
         WorkflowRule.Insert(true);
     end;
 
-    local procedure InsertNotificationArgument(WorkflowStepID: Integer; NotifUserID: Code[50]; LinkTargetPage: Integer; CustomLink: Text[250])
+    local procedure InsertNotificationArgument(WorkflowStepID: Integer; NotifySender: Boolean; NotifUserID: Code[50]; LinkTargetPage: Integer; CustomLink: Text[250])
     var
         WorkflowStepArgument: Record "Workflow Step Argument";
     begin
         InsertStepArgument(WorkflowStepArgument, WorkflowStepID);
 
         WorkflowStepArgument."Notification User ID" := NotifUserID;
+        WorkflowStepArgument.Validate("Notify Sender", NotifySender);
         WorkflowStepArgument."Link Target Page" := LinkTargetPage;
         WorkflowStepArgument."Custom Link" := CustomLink;
         WorkflowStepArgument.Modify(true);
@@ -2000,7 +2001,7 @@ codeunit 1502 "Workflow Setup"
         if WorkflowStep.FindSet then
             repeat
                 if not WorkflowStepArgument.Get(WorkflowStep.Argument) then
-                    InsertNotificationArgument(WorkflowStep.ID, '', 0, '');
+                    InsertNotificationArgument(WorkflowStep.ID, false, '', 0, '');
             until WorkflowStep.Next = 0;
     end;
 
@@ -2011,7 +2012,7 @@ codeunit 1502 "Workflow Setup"
 
     procedure PopulateWorkflowStepArgument(var WorkflowStepArgument: Record "Workflow Step Argument"; ApproverType: Option; ApproverLimitType: Option; ApprovalEntriesPage: Integer; WorkflowUserGroupCode: Code[20]; DueDateFormula: DateFormula; ShowConfirmationMessage: Boolean)
     begin
-        WorkflowStepArgument.Init;
+        WorkflowStepArgument.Init();
         WorkflowStepArgument.Type := WorkflowStepArgument.Type::Response;
         WorkflowStepArgument."Approver Type" := ApproverType;
         WorkflowStepArgument."Approver Limit Type" := ApproverLimitType;

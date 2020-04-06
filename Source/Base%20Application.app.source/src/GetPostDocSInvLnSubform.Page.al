@@ -371,7 +371,7 @@ page 5852 "Get Post.Doc - S.InvLn Subform"
         QtyNotReturned2: Decimal;
         RevUnitCostLCY2: Decimal;
     begin
-        TempSalesInvLine.Reset;
+        TempSalesInvLine.Reset();
         TempSalesInvLine.CopyFilters(Rec);
         TempSalesInvLine.SetRange("Document No.", "Document No.");
         if not TempSalesInvLine.FindFirst then begin
@@ -386,7 +386,7 @@ page 5852 "Get Post.Doc - S.InvLn Subform"
                 ShowRec := IsShowRec(SalesInvLine2);
                 if ShowRec then begin
                     TempSalesInvLine := SalesInvLine2;
-                    TempSalesInvLine.Insert;
+                    TempSalesInvLine.Insert();
                 end;
             until (SalesInvLine2.Next = 0) or ShowRec;
             SalesInvHeader := SalesInvHeader2;
@@ -404,7 +404,15 @@ page 5852 "Get Post.Doc - S.InvLn Subform"
     end;
 
     local procedure IsShowRec(SalesInvLine2: Record "Sales Invoice Line"): Boolean
+    var
+        IsHandled: Boolean;
+        ReturnValue: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeIsShowRec(Rec, SalesInvLine2, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
         with SalesInvLine2 do begin
             QtyNotReturned := 0;
             if "Document No." <> SalesInvHeader."No." then
@@ -441,8 +449,8 @@ page 5852 "Get Post.Doc - S.InvLn Subform"
         Visible := NewVisible;
 
         if Visible then begin
-            TempSalesInvLine.Reset;
-            TempSalesInvLine.DeleteAll;
+            TempSalesInvLine.Reset();
+            TempSalesInvLine.DeleteAll();
         end;
     end;
 
@@ -471,6 +479,11 @@ page 5852 "Get Post.Doc - S.InvLn Subform"
     begin
         if not IsFirstDocLine then
             DocumentNoHideValue := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeIsShowRec(var SalesInvoiceLine: Record "Sales Invoice Line"; var SalesInvoiceLine2: Record "Sales Invoice Line"; var ReturnValue: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
 

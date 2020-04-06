@@ -21,6 +21,7 @@ codeunit 104000 "Upgrade - BaseApp"
     begin
         CreateWorkflowWebhookWebServices();
         CreateExcelTemplateWebServices();
+        CopyRecordLinkURLsIntoOneField();
     end;
 
     trigger OnUpgradePerCompany()
@@ -38,6 +39,7 @@ codeunit 104000 "Upgrade - BaseApp"
         UpgradeStandardVendorPurchaseCode();
         MoveLastUpdateInvoiceEntryNoValue();
         CopyIncomingDocumentURLsIntoOneFiled();
+        UpgradePowerBiEmbedUrl();
 
         UpgradeAPIs();
     end;
@@ -125,7 +127,7 @@ codeunit 104000 "Upgrade - BaseApp"
                     RecordRef.GETTABLE(Job);
                     IntegrationManagement.InsertUpdateIntegrationRecord(RecordRef, CURRENTDATETIME());
                     RecordRef.SETTABLE(Job);
-                    Job.Modify;
+                    Job.Modify();
                     Job.UpdateReferencedIds;
                 END;
             UNTIL Job.NEXT = 0;
@@ -211,7 +213,7 @@ codeunit 104000 "Upgrade - BaseApp"
         ELSE
             CRMSynchStatus."Last Update Invoice Entry No." := 0;
 
-        IF CRMSynchStatus.INSERT THEN;
+        IF CRMSynchStatus.Insert() then;
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetLastUpdateInvoiceEntryNoUpgradeTag());
     end;
@@ -228,10 +230,30 @@ codeunit 104000 "Upgrade - BaseApp"
         IF IncomingDocument.FINDSET THEN
             REPEAT
                 IncomingDocument.URL := IncomingDocument.URL1 + IncomingDocument.URL2 + IncomingDocument.URL3 + IncomingDocument.URL4;
-                IncomingDocument.MODIFY;
+                IncomingDocument.Modify();
             UNTIL IncomingDocument.NEXT = 0;
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetIncomingDocumentURLUpgradeTag());
+    end;
+
+    local procedure CopyRecordLinkURLsIntoOneField()
+    var
+        RecordLink: Record "Record Link";
+        UpgradeTag: Codeunit "Upgrade Tag";
+        UpgradeTagDefinitions: Codeunit "Upgrade Tag Definitions";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetRecordLinkURLUpgradeTag()) then
+            exit;
+
+        RecordLink.SetFilter("URL2", '<>''''');
+
+        if RecordLink.FINDSET then
+            repeat
+                RecordLink.URL1 := RecordLink.URL1 + RecordLink.URL2 + RecordLink.URL3 + RecordLink.URL4;
+                RecordLink.Modify();
+            until RecordLink.Next = 0;
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetRecordLinkURLUpgradeTag());
     end;
 
     local procedure CreateExcelTemplateWebService(ObjectName: Text; PageID: Integer)
@@ -414,7 +436,7 @@ codeunit 104000 "Upgrade - BaseApp"
                     IF SalesCrMemoHeader.FINDFIRST THEN BEGIN
                         SourceRecordRef.GETTABLE(SalesCrMemoHeader);
                         TargetRecordRef.GETTABLE(SalesCrMemoEntityBuffer);
-                        UpdateSalesDocumentFields(SourceRecordRef,TargetRecordRef,TRUE,TRUE,FALSE);
+                        UpdateSalesDocumentFields(SourceRecordRef, TargetRecordRef, TRUE, TRUE, FALSE);
                     END;
                 END ELSE BEGIN
                     SalesHeader.SETRANGE("Document Type", SalesHeader."Document Type"::"Credit Memo");
@@ -422,7 +444,7 @@ codeunit 104000 "Upgrade - BaseApp"
                     IF SalesHeader.FINDFIRST THEN BEGIN
                         SourceRecordRef.GETTABLE(SalesHeader);
                         TargetRecordRef.GETTABLE(SalesCrMemoEntityBuffer);
-                        UpdateSalesDocumentFields(SourceRecordRef,TargetRecordRef,TRUE,TRUE,FALSE);
+                        UpdateSalesDocumentFields(SourceRecordRef, TargetRecordRef, TRUE, TRUE, FALSE);
                     END;
                 END;
             UNTIL SalesCrMemoEntityBuffer.NEXT = 0;
@@ -438,40 +460,69 @@ codeunit 104000 "Upgrade - BaseApp"
         CodeFieldRef: FieldRef;
         IdFieldRef: FieldRef;
         EmptyGuid: Guid;
+        OldId: Guid;
+        NewId: Guid;
+        Changed: Boolean;
     begin
         IF SellTo THEN BEGIN
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Sell-to Phone No."));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Sell-to E-Mail"));
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Sell-to Phone No.")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Sell-to E-Mail")) then
+                Changed := true;
         END;
         IF BillTo THEN BEGIN
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Customer No."));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Name"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Address"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Address 2"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to City"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Contact"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Post Code"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to County"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Country/Region Code"));
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Customer No.")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Name")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Address")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Address 2")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to City")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Contact")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Post Code")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to County")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Bill-to Country/Region Code")) then
+                Changed := true;
             CodeFieldRef := TargetRecordRef.FIELD(SalesOrderEntityBuffer.FIELDNO("Bill-to Customer No."));
             IdFieldRef := TargetRecordRef.FIELD(SalesOrderEntityBuffer.FIELDNO("Bill-to Customer Id"));
+            OldId := IdFieldRef.Value;
             IF Customer.GET(CodeFieldRef.VALUE) THEN
-                IdFieldRef.VALUE := Customer.Id
+                NewId := Customer.Id
             ELSE
-                IdFieldRef.VALUE := EmptyGuid;
+                NewId := EmptyGuid;
+            if OldId <> NewId then begin
+                IdFieldRef.Value := NewId;
+                Changed := true;
+            end;
         END;
         IF ShipTo THEN BEGIN
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Code"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Name"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Address"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Address 2"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to City"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Contact"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Post Code"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to County"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Country/Region Code"));
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Code")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Name")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Address")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Address 2")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to City")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Contact")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Post Code")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to County")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Ship-to Country/Region Code")) then
+                Changed := true;
         END;
-        TargetRecordRef.MODIFY;
+        if Changed then
+            TargetRecordRef.Modify();
     end;
 
     local procedure UpdatePurchaseDocumentFields(var SourceRecordRef: RecordRef; var TargetRecordRef: RecordRef; PayTo: Boolean; ShipTo: Boolean)
@@ -483,53 +534,88 @@ codeunit 104000 "Upgrade - BaseApp"
         CodeFieldRef: FieldRef;
         IdFieldRef: FieldRef;
         EmptyGuid: Guid;
+        OldId: Guid;
+        NewId: Guid;
+        Changed: Boolean;
     begin
         IF PayTo THEN BEGIN
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Vendor No."));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Name"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Address"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Address 2"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to City"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Contact"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Post Code"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to County"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Country/Region Code"));
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Vendor No.")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Name")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Address")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Address 2")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to City")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Contact")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Post Code")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to County")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Pay-to Country/Region Code")) then
+                Changed := true;
             CodeFieldRef := TargetRecordRef.FIELD(PurchInvEntityAggregate.FIELDNO("Pay-to Vendor No."));
             IdFieldRef := TargetRecordRef.FIELD(PurchInvEntityAggregate.FIELDNO("Pay-to Vendor Id"));
+            OldId := IdFieldRef.Value;
             IF Vendor.GET(CodeFieldRef.VALUE) THEN
-                IdFieldRef.VALUE := Vendor.Id
+                NewId := Vendor.Id
             ELSE
-                IdFieldRef.VALUE := EmptyGuid;
+                NewId := EmptyGuid;
+            if OldId <> NewId then begin
+                IdFieldRef.Value := NewId;
+                Changed := true;
+            end;
             CodeFieldRef := TargetRecordRef.FIELD(PurchInvEntityAggregate.FIELDNO("Currency Code"));
             IdFieldRef := TargetRecordRef.FIELD(PurchInvEntityAggregate.FIELDNO("Currency Id"));
-            IF Vendor.GET(CodeFieldRef.VALUE) THEN
-                IdFieldRef.VALUE := Currency.Id
+            OldId := IdFieldRef.Value;
+            IF Currency.GET(CodeFieldRef.VALUE) THEN
+                NewId := Currency.Id
             ELSE
-                IdFieldRef.VALUE := EmptyGuid;
+                NewId := EmptyGuid;
+            if OldId <> NewId then begin
+                IdFieldRef.Value := NewId;
+                Changed := true;
+            end;
         END;
         IF ShipTo THEN BEGIN
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Code"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Name"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Address"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Address 2"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to City"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Contact"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Post Code"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to County"));
-            CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Country/Region Code"));
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Code")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Name")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Address")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Address 2")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to City")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Contact")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Post Code")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to County")) then
+                Changed := true;
+            if CopyFieldValue(SourceRecordRef, TargetRecordRef, PurchaseHeader.FIELDNO("Ship-to Country/Region Code")) then
+                Changed := true;
         END;
-        TargetRecordRef.MODIFY;
+        if Changed then
+            TargetRecordRef.Modify();
     end;
 
-    local procedure CopyFieldValue(var SourceRecordRef: RecordRef; var TargetRecordRef: RecordRef; FieldNo: Integer)
+    local procedure CopyFieldValue(var SourceRecordRef: RecordRef; var TargetRecordRef: RecordRef; FieldNo: Integer): Boolean
     var
         SourceFieldRef: FieldRef;
         TargetFieldRef: FieldRef;
     begin
         SourceFieldRef := SourceRecordRef.FIELD(FieldNo);
         TargetFieldRef := TargetRecordRef.FIELD(FieldNo);
-        IF TargetFieldRef.VALUE <> SourceFieldRef.VALUE THEN
+        IF TargetFieldRef.VALUE <> SourceFieldRef.VALUE THEN BEGIN
             TargetFieldRef.VALUE := SourceFieldRef.VALUE;
+            exit(true);
+        END;
+        exit(false);
     end;
 
     local procedure UpdateItemTrackingCodes()
@@ -555,22 +641,31 @@ codeunit 104000 "Upgrade - BaseApp"
         JobQueueLogEntry: Record "Job Queue Log Entry";
         UpgradeTag: Codeunit "Upgrade Tag";
         UpgradeTagDefinitions: Codeunit "Upgrade Tag Definitions";
+        OldErrorMsg: Text;
     begin
         IF UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetJobQueueEntryMergeErrorMessageFieldsUpgradeTag()) THEN
             EXIT;
 
+        JobQueueEntry.SETFILTER("Error Message 2", '<>%1', '');
         IF JobQueueEntry.FINDSET(TRUE) THEN
             REPEAT
                 JobQueueEntry."Error Message" := JobQueueEntry."Error Message" + JobQueueEntry."Error Message 2" +
-                  JobQueueEntry."Error Message 3" + JobQueueEntry."Error Message 4";
-                JobQueueEntry.MODIFY;
+                    JobQueueEntry."Error Message 3" + JobQueueEntry."Error Message 4";
+                JobQueueEntry."Error Message 2" := '';
+                JobQueueEntry."Error Message 3" := '';
+                JobQueueEntry."Error Message 4" := '';
+                JobQueueEntry.Modify();
             UNTIL JobQueueEntry.NEXT = 0;
 
+        JobQueueLogEntry.SETFILTER("Error Message 2", '<>%1', '');
         IF JobQueueLogEntry.FINDSET(TRUE) THEN
             REPEAT
-                JobQueueLogEntry."Error Message" := JobQueueLogEntry."Error Message" + JobQueueLogEntry."Error Message 2" +
+                OldErrorMsg := JobQueueLogEntry."Error Message" + JobQueueLogEntry."Error Message 2" +
                   JobQueueLogEntry."Error Message 3" + JobQueueLogEntry."Error Message 4";
-                JobQueueLogEntry.MODIFY;
+                JobQueueLogEntry."Error Message 2" := '';
+                JobQueueLogEntry."Error Message 3" := '';
+                JobQueueLogEntry."Error Message 4" := '';
+                JobQueueLogEntry.Modify();
             UNTIL JobQueueLogEntry.NEXT = 0;
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetJobQueueEntryMergeErrorMessageFieldsUpgradeTag);
@@ -660,6 +755,44 @@ codeunit 104000 "Upgrade - BaseApp"
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetStandardPurchaseCodeUpgradeTag());
     end;
 
+    local procedure UpgradePowerBiEmbedUrl()
+    var
+        PowerBIReportUploads: Record "Power BI Report Uploads";
+        PowerBIReportConfiguration: Record "Power BI Report Configuration";
+        PowerBIReportBuffer: Record "Power BI Report Buffer";
+        UpgradeTag: Codeunit "Upgrade Tag";
+        UpgradeTagDefinitions: Codeunit "Upgrade Tag Definitions";
+    begin
+        if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetPowerBiEmbedUrlTooShortUpgradeTag()) then
+            exit;
+
+        if PowerBIReportUploads.FindSet(true, false) then
+            repeat
+                if PowerBIReportUploads."Report Embed Url" = '' then begin
+                    PowerBIReportUploads."Report Embed Url" := PowerBIReportUploads."Embed Url";
+                    PowerBIReportUploads.Modify();
+                end;
+            until PowerBIReportUploads.Next() = 0;
+
+        if PowerBIReportConfiguration.FindSet(true, false) then
+            repeat
+                if PowerBIReportConfiguration.ReportEmbedUrl = '' then begin
+                    PowerBIReportConfiguration.ReportEmbedUrl := PowerBIReportConfiguration.EmbedUrl;
+                    PowerBIReportConfiguration.Modify();
+                end;
+            until PowerBIReportConfiguration.Next() = 0;
+
+        if PowerBIReportBuffer.FindSet(true, false) then
+            repeat
+                if PowerBIReportBuffer.ReportEmbedUrl = '' then begin
+                    PowerBIReportBuffer.ReportEmbedUrl := PowerBIReportBuffer.EmbedUrl;
+                    PowerBIReportBuffer.Modify();
+                end;
+            until PowerBIReportBuffer.Next() = 0;
+
+        UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetPowerBiEmbedUrlTooShortUpgradeTag());
+    end;
+
     local procedure AddDeviceISVEmbPlan()
     var
         UpgradeTag: Codeunit "Upgrade Tag";
@@ -691,11 +824,11 @@ codeunit 104000 "Upgrade - BaseApp"
         IF NOT UserGroup.GET(UserGroupCode) THEN
             EXIT;
 
-        UserGroupPlan.INIT;
+        UserGroupPlan.Init();
         UserGroupPlan."Plan ID" := PlanId;
         UserGroupPlan."User Group Code" := UserGroupCode;
 
-        UserGroupPlan.INSERT;
+        UserGroupPlan.Insert();
 
         SENDTRACETAG('00001PS', 'AL SaaS Upgrade', VERBOSITY::Normal,
           STRSUBSTNO('User Group %1 was linked to Plan %2.', UserGroupCode, PlanId));
@@ -720,8 +853,7 @@ codeunit 104000 "Upgrade - BaseApp"
                 IF SalesHeader.FINDFIRST THEN BEGIN
                     SourceRecordRef.GETTABLE(SalesHeader);
                     TargetRecordRef.GETTABLE(SalesOrderEntityBuffer);
-                    CopySalesDocumentShipmentMethodFields(SourceRecordRef, TargetRecordRef);
-                    TargetRecordRef.MODIFY;
+                    UpdateSalesDocumentShipmentMethodFields(SourceRecordRef, TargetRecordRef);
                 END;
             UNTIL SalesOrderEntityBuffer.NEXT = 0;
 
@@ -745,23 +877,26 @@ codeunit 104000 "Upgrade - BaseApp"
             REPEAT
                 IF SalesCrMemoEntityBuffer.Posted THEN BEGIN
                     SalesCrMemoHeader.SETRANGE(Id, SalesCrMemoEntityBuffer.Id);
-                    IF SalesCrMemoHeader.FINDFIRST THEN
+                    IF SalesCrMemoHeader.FINDFIRST THEN BEGIN
                         SourceRecordRef.GETTABLE(SalesCrMemoHeader);
+                        TargetRecordRef.GETTABLE(SalesCrMemoEntityBuffer);
+                        UpdateSalesDocumentShipmentMethodFields(SourceRecordRef, TargetRecordRef);
+                    END;
                 END ELSE BEGIN
                     SalesHeader.SETRANGE("Document Type", SalesHeader."Document Type"::"Credit Memo");
                     SalesHeader.SETRANGE(Id, SalesCrMemoEntityBuffer.Id);
-                    IF SalesHeader.FINDFIRST THEN
+                    IF SalesHeader.FINDFIRST THEN BEGIN
                         SourceRecordRef.GETTABLE(SalesHeader);
+                        TargetRecordRef.GETTABLE(SalesCrMemoEntityBuffer);
+                        UpdateSalesDocumentShipmentMethodFields(SourceRecordRef, TargetRecordRef);
+                    END;
                 END;
-                TargetRecordRef.GETTABLE(SalesCrMemoEntityBuffer);
-                CopySalesDocumentShipmentMethodFields(SourceRecordRef, TargetRecordRef);
-                TargetRecordRef.MODIFY;
             UNTIL SalesCrMemoEntityBuffer.NEXT = 0;
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetSalesCrMemoShipmentMethodUpgradeTag());
     end;
 
-    local procedure CopySalesDocumentShipmentMethodFields(var SourceRecordRef: RecordRef; var TargetRecordRef: RecordRef)
+    local procedure UpdateSalesDocumentShipmentMethodFields(var SourceRecordRef: RecordRef; var TargetRecordRef: RecordRef)
     var
         SalesHeader: Record "Sales Header";
         SalesOrderEntityBuffer: Record "Sales Order Entity Buffer";
@@ -769,14 +904,25 @@ codeunit 104000 "Upgrade - BaseApp"
         CodeFieldRef: FieldRef;
         IdFieldRef: FieldRef;
         EmptyGuid: Guid;
+        OldId: Guid;
+        NewId: Guid;
+        Changed: Boolean;
     begin
-        CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Shipment Method Code"));
+        if CopyFieldValue(SourceRecordRef, TargetRecordRef, SalesHeader.FIELDNO("Shipment Method Code")) then
+            Changed := true;
         CodeFieldRef := TargetRecordRef.FIELD(SalesOrderEntityBuffer.FIELDNO("Shipment Method Code"));
         IdFieldRef := TargetRecordRef.FIELD(SalesOrderEntityBuffer.FIELDNO("Shipment Method Id"));
+        OldId := IdFieldRef.Value;
         IF ShipmentMethod.GET(CodeFieldRef.VALUE) THEN
-            IdFieldRef.VALUE := ShipmentMethod.Id
+            NewId := ShipmentMethod.Id
         ELSE
-            IdFieldRef.VALUE := EmptyGuid;
+            NewId := EmptyGuid;
+        if OldId <> NewId then begin
+            IdFieldRef.Value := NewId;
+            Changed := true;
+        end;
+        if Changed then
+            TargetRecordRef.Modify();
     end;
 }
 

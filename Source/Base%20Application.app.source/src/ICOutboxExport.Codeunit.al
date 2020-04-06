@@ -18,6 +18,7 @@ codeunit 431 "IC Outbox Export"
         CompanyInfo: Record "Company Information";
         ICInboxOutboxMgt: Codeunit ICInboxOutboxMgt;
         FileMgt: Codeunit "File Management";
+        ClientTypeManagement: Codeunit "Client Type Management";
         FolderPathMissingErr: Label 'Folder Path must have a value in IC Partner: Code=%1. It cannot be zero or empty.', Comment = '%1=Intercompany Code';
         EmailAddressMissingErr: Label 'Email Address must have a value in IC Partner: Code=%1. It cannot be zero or empty.', Comment = '%1=Intercompany Code';
 
@@ -26,7 +27,7 @@ codeunit 431 "IC Outbox Export"
     var
         CopyICOutboxTransaction: Record "IC Outbox Transaction";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         CopyICOutboxTransaction.Copy(ICOutboxTransaction);
         CopyICOutboxTransaction.SetRange("Line Action",
           CopyICOutboxTransaction."Line Action"::"Send to IC Partner");
@@ -47,7 +48,7 @@ codeunit 431 "IC Outbox Export"
         ICOutboxTransaction.SetRange("Transaction No.", ICOutboxTransactionNo);
         if ICOutboxTransaction.FindFirst then begin
             ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
-            ICOutboxTransaction.Modify;
+            ICOutboxTransaction.Modify();
             RunOutboxTransactions(ICOutboxTransaction);
         end;
     end;
@@ -55,7 +56,7 @@ codeunit 431 "IC Outbox Export"
     [Scope('OnPrem')]
     procedure ProcessAutoSendOutboxTransactionNo(ICOutboxTransactionNo: Integer)
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         if CompanyInfo."Auto. Send Transactions" then
             ModifyAndRunOutboxTransactionNo(ICOutboxTransactionNo);
     end;
@@ -66,7 +67,6 @@ codeunit 431 "IC Outbox Export"
         EmailItem: Record "Email Item";
         MailHandler: Codeunit Mail;
         DocumentMailing: Codeunit "Document-Mailing";
-        EnvironmentInfo: Codeunit "Environment Information";
         ICOutboxExportXML: XMLport "IC Outbox Imp/Exp";
         EmailDialog: Page "Email Dialog";
         OFile: File;
@@ -85,9 +85,7 @@ codeunit 431 "IC Outbox Export"
             repeat
                 ICOutboxTrans.SetRange("IC Partner Code", ICPartner.Code);
                 if ICOutboxTrans.Find('-') then begin
-                    if (ICPartner."Inbox Type" = ICPartner."Inbox Type"::"File Location") and
-                       not EnvironmentInfo.IsSaaS
-                    then begin
+                    if (ICPartner."Inbox Type" = ICPartner."Inbox Type"::"File Location") and not IsWebClient() then begin
                         ICPartner.TestField(Blocked, false);
                         if ICPartner."Inbox Details" = '' then
                             Error(FolderPathMissingErr, ICPartner.Code);
@@ -108,7 +106,7 @@ codeunit 431 "IC Outbox Export"
 
                     ExportOutboxTransaction(ICOutboxTrans, FileName);
 
-                    if EnvironmentInfo.IsSaaS then begin
+                    if IsWebClient() then begin
                         OutFileName := StrSubstNo('%1_%2.xml', ICPartner.Code, ICOutboxTrans."Transaction No.");
                         Download(FileName, '', '', '', OutFileName)
                     end else
@@ -126,14 +124,14 @@ codeunit 431 "IC Outbox Export"
                                 CcName := CopyStr(CcName, 1, StrPos(CcName, ';') - 1);
                         end;
 
-                        if EnvironmentInfo.IsSaaS then begin
+                        if IsWebClient() then begin
                             CreateEmailItem(
                               EmailItem,
                               ICPartner."Inbox Details",
                               StrSubstNo('%1 %2', ICOutboxTrans."Document Type", ICOutboxTrans."Document No."),
                               Format(FileName, -MaxStrLen(EmailItem."Attachment File Path")),
                               StrSubstNo('%1.xml', ICPartner.Code));
-                            Commit;
+                            Commit();
 
                             EmailDialog.SetValues(EmailItem, false, true);
                             if EmailDialog.RunModal = ACTION::Cancel then
@@ -173,6 +171,7 @@ codeunit 431 "IC Outbox Export"
         Company: Record Company;
         ICPartner: Record "IC Partner";
         MoveICTransToPartnerCompany: Report "Move IC Trans. to Partner Comp";
+        IsHandled: Boolean;
     begin
         if ICOutboxTrans.Find('-') then
             repeat
@@ -182,9 +181,13 @@ codeunit 431 "IC Outbox Export"
                     ICPartner.TestField("Inbox Details");
                     Company.Get(ICPartner."Inbox Details");
                     ICOutboxTrans.SetRange("Transaction No.", ICOutboxTrans."Transaction No.");
-                    MoveICTransToPartnerCompany.SetTableView(ICOutboxTrans);
-                    MoveICTransToPartnerCompany.UseRequestPage := false;
-                    MoveICTransToPartnerCompany.Run;
+                    IsHandled := false;
+                    OnSendToInternalPartnerOnBeforeMoveICTransToPartnerCompany(ICOutboxTrans, IsHandled);
+                    if not IsHandled then begin
+                        MoveICTransToPartnerCompany.SetTableView(ICOutboxTrans);
+                        MoveICTransToPartnerCompany.UseRequestPage := false;
+                        MoveICTransToPartnerCompany.Run;
+                    end;
                     ICOutboxTrans.SetRange("Transaction No.");
                     if ICOutboxTrans."Line Action" = ICOutboxTrans."Line Action"::"Send to IC Partner" then
                         ICInboxOutboxMgt.MoveOutboxTransToHandledOutbox(ICOutboxTrans);
@@ -227,12 +230,12 @@ codeunit 431 "IC Outbox Export"
                         ICOutboxTransaction."Document Type"::Order:
                             if PurchHeader.Get(PurchHeader."Document Type"::Order, ICOutboxTransaction."Document No.") then begin
                                 PurchHeader.Validate("IC Status", PurchHeader."IC Status"::Sent);
-                                PurchHeader.Modify;
+                                PurchHeader.Modify();
                             end;
                         ICOutboxTransaction."Document Type"::"Return Order":
                             if PurchHeader.Get(PurchHeader."Document Type"::"Return Order", ICOutboxTransaction."Document No.") then begin
                                 PurchHeader.Validate("IC Status", PurchHeader."IC Status"::Sent);
-                                PurchHeader.Modify;
+                                PurchHeader.Modify();
                             end;
                     end
                 else
@@ -241,12 +244,12 @@ codeunit 431 "IC Outbox Export"
                             ICOutboxTransaction."Document Type"::Order:
                                 if SalesHeader.Get(SalesHeader."Document Type"::Order, ICOutboxTransaction."Document No.") then begin
                                     SalesHeader.Validate("IC Status", SalesHeader."IC Status"::Sent);
-                                    SalesHeader.Modify;
+                                    SalesHeader.Modify();
                                 end;
                             ICOutboxTransaction."Document Type"::"Return Order":
                                 if SalesHeader.Get(SalesHeader."Document Type"::"Return Order", ICOutboxTransaction."Document No.") then begin
                                     SalesHeader.Validate("IC Status", SalesHeader."IC Status"::Sent);
-                                    SalesHeader.Modify;
+                                    SalesHeader.Modify();
                                 end;
                         end;
             until ICOutboxTransaction.Next = 0
@@ -255,7 +258,7 @@ codeunit 431 "IC Outbox Export"
     local procedure CreateEmailItem(var EmailItem: Record "Email Item"; SendTo: Text[250]; Subject: Text[250]; AttachmentFilePath: Text[250]; AttachmentFileName: Text[250])
     begin
         EmailItem.Initialize;
-        EmailItem.Insert;
+        EmailItem.Insert();
         EmailItem."Send to" := SendTo;
         EmailItem.Subject := Subject;
 
@@ -290,6 +293,11 @@ codeunit 431 "IC Outbox Export"
         Clear(ICOutboxImpExpXML);
     end;
 
+    local procedure IsWebClient(): Boolean
+    begin
+        exit(ClientTypeManagement.GetCurrentClientType in [CLIENTTYPE::Web, CLIENTTYPE::Phone, CLIENTTYPE::Tablet, CLIENTTYPE::Desktop]);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeExportOutboxTransaction(ICOutboxTransaction: Record "IC Outbox Transaction"; OutStr: OutStream; var IsHandled: Boolean)
     begin
@@ -297,6 +305,11 @@ codeunit 431 "IC Outbox Export"
 
     [IntegrationEvent(false, false)]
     local procedure OnRunOutboxTransactionsOnBeforeSend(var ICOutboxTransaction: Record "IC Outbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSendToInternalPartnerOnBeforeMoveICTransToPartnerCompany(var ICOutboxTransaction: Record "IC Outbox Transaction"; var IsHandled: Boolean)
     begin
     end;
 }

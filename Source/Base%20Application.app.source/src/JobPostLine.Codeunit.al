@@ -36,14 +36,14 @@ codeunit 1001 "Job Post-Line"
         JobPlanningLine.SetRange("Job Task No.", JobPlanningLine."Job Task No.");
         if JobPlanningLine.FindLast then;
         JobPlanningLine."Line No." := JobPlanningLine."Line No." + 10000;
-        JobPlanningLine.Init;
-        JobPlanningLine.Reset;
+        JobPlanningLine.Init();
+        JobPlanningLine.Reset();
         Clear(JobTransferLine);
         JobTransferLine.FromJobLedgEntryToPlanningLine(JobLedgEntry, JobPlanningLine);
         PostPlanningLine(JobPlanningLine);
     end;
 
-    local procedure PostPlanningLine(JobPlanningLine: Record "Job Planning Line")
+    procedure PostPlanningLine(JobPlanningLine: Record "Job Planning Line")
     var
         Job: Record Job;
     begin
@@ -94,6 +94,7 @@ codeunit 1001 "Job Post-Line"
         EntryType: Option Usage,Sale;
         JobLedgEntryNo: Integer;
         JobLineChecked: Boolean;
+        IsHandled: Boolean;
     begin
         OnBeforePostInvoiceContractLine(SalesHeader, SalesLine);
 
@@ -112,7 +113,11 @@ codeunit 1001 "Job Post-Line"
             JobPlanningLine.TestField("Currency Code", '');
         end;
 
-        SalesHeader.TestField("Bill-to Customer No.", Job."Bill-to Customer No.");
+        IsHandled := false;
+        OnPostInvoiceContractLineOnBeforeCheckBillToCustomer(SalesHeader, SalesLine, JobPlanningLine, IsHandled);
+        if not IsHandled then
+            SalesHeader.TestField("Bill-to Customer No.", Job."Bill-to Customer No.");
+
         OnPostInvoiceContractLineBeforeCheckJobLine(SalesHeader, SalesLine, JobPlanningLine, JobLineChecked);
         if not JobLineChecked then begin
             JobPlanningLine.CalcFields("Qty. Transferred to Invoice");
@@ -139,7 +144,7 @@ codeunit 1001 "Job Post-Line"
                     JobPlanningLineInvoice."Invoiced Cost Amount (LCY)" :=
                       JobPlanningLineInvoice."Quantity Transferred" * JobPlanningLine."Unit Cost (LCY)";
                     JobPlanningLineInvoice."Job Ledger Entry No." := JobLedgEntryNo;
-                    JobPlanningLineInvoice.Modify;
+                    JobPlanningLineInvoice.Modify();
                 end;
             SalesHeader."Document Type"::"Credit Memo":
                 if JobPlanningLineInvoice.Get(JobPlanningLine."Job No.", JobPlanningLine."Job Task No.", JobPlanningLine."Line No.",
@@ -157,14 +162,14 @@ codeunit 1001 "Job Post-Line"
                     JobPlanningLineInvoice."Invoiced Cost Amount (LCY)" :=
                       JobPlanningLineInvoice."Quantity Transferred" * JobPlanningLine."Unit Cost (LCY)";
                     JobPlanningLineInvoice."Job Ledger Entry No." := JobLedgEntryNo;
-                    JobPlanningLineInvoice.Modify;
+                    JobPlanningLineInvoice.Modify();
                 end;
         end;
 
         OnBeforeJobPlanningLineUpdateQtyToInvoice(SalesHeader, SalesLine, JobPlanningLine, JobPlanningLineInvoice, JobLedgEntryNo);
 
         JobPlanningLine.UpdateQtyToInvoice;
-        JobPlanningLine.Modify;
+        JobPlanningLine.Modify();
 
         OnAfterJobPlanningLineModify(JobPlanningLine);
 
@@ -178,6 +183,7 @@ codeunit 1001 "Job Post-Line"
     var
         JobTask: Record "Job Task";
         Txt: Text[500];
+        IsHandled: Boolean;
     begin
         OnBeforeValidateRelationship(SalesHeader, SalesLine, JobPlanningLine);
 
@@ -211,9 +217,13 @@ codeunit 1001 "Job Post-Line"
             SalesLine.FieldError("Variant Code", Txt);
         if SalesLine."Gen. Prod. Posting Group" <> JobPlanningLine."Gen. Prod. Posting Group" then
             SalesLine.FieldError("Gen. Prod. Posting Group", Txt);
-        if SalesLine."Line Discount %" <> JobPlanningLine."Line Discount %" then
-            SalesLine.FieldError("Line Discount %", Txt);
-        if JobPlanningLine."Unit Cost (LCY)" <> SalesLine."Unit Cost (LCY)" then
+
+        IsHandled := false;
+        OnValidateRelationshipOnBeforeCheckLineDiscount(SalesLine, JobPlanningLine, IsHandled);
+        if not IsHandled then
+            if SalesLine."Line Discount %" <> JobPlanningLine."Line Discount %" then
+                SalesLine.FieldError("Line Discount %", Txt);
+        if SalesLine."Unit Cost (LCY)" <> JobPlanningLine."Unit Cost (LCY)" then
             SalesLine.FieldError("Unit Cost (LCY)", Txt);
         if SalesLine.Type = SalesLine.Type::" " then begin
             if SalesLine."Line Amount" <> 0 then
@@ -232,7 +242,7 @@ codeunit 1001 "Job Post-Line"
         JobTransferLine.FromPlanningSalesLineToJnlLine(JobPlanningLine, SalesHeader, SalesLine, JobJnlLine, EntryType);
         if SalesLine.Type = SalesLine.Type::"G/L Account" then begin
             TempSalesLineJob := SalesLine;
-            TempSalesLineJob.Insert;
+            TempSalesLineJob.Insert();
             InsertTempJobJournalLine(JobJnlLine, TempSalesLineJob."Line No.");
         end else
             JobJnlPostLine.RunWithCheck(JobJnlLine);
@@ -250,7 +260,7 @@ codeunit 1001 "Job Post-Line"
     var
         JobJnlLine: Record "Job Journal Line";
         Job: Record Job;
-        JT: Record "Job Task";
+        JobTask: Record "Job Task";
         SourceCodeSetup: Record "Source Code Setup";
         JobTransferLine: Codeunit "Job Transfer Line";
     begin
@@ -258,25 +268,26 @@ codeunit 1001 "Job Post-Line"
             exit;
         if GenJnlLine."Job No." = '' then
             exit;
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         if GenJnlLine."Source Code" = SourceCodeSetup."Job G/L WIP" then
             exit;
         GenJnlLine.TestField("Job Task No.");
         GenJnlLine.TestField("Job Quantity");
-        Job.LockTable;
-        JT.LockTable;
+        Job.LockTable();
+        JobTask.LockTable();
         Job.Get(GenJnlLine."Job No.");
         GenJnlLine.TestField("Job Currency Code", Job."Currency Code");
-        JT.Get(GenJnlLine."Job No.", GenJnlLine."Job Task No.");
-        JT.TestField("Job Task Type", JT."Job Task Type"::Posting);
+        JobTask.Get(GenJnlLine."Job No.", GenJnlLine."Job Task No.");
+        JobTask.TestField("Job Task Type", JobTask."Job Task Type"::Posting);
         JobTransferLine.FromGenJnlLineToJnlLine(GenJnlLine, JobJnlLine);
+        OnPostGenJnlLineOnAfterTransferToJnlLine(JobJnlLine, GenJnlLine, JobJnlPostLine);
 
         JobJnlPostLine.SetGLEntryNo(GLEntry."Entry No.");
         JobJnlPostLine.RunWithCheck(JobJnlLine);
         JobJnlPostLine.SetGLEntryNo(0);
     end;
 
-    procedure PostJobOnPurchaseLine(var PurchHeader: Record "Purchase Header"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; PurchLine: Record "Purchase Line"; Sourcecode: Code[10])
+    procedure PostJobOnPurchaseLine(var PurchHeader: Record "Purchase Header"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; PurchLine: Record "Purchase Line"; SourceCode: Code[10])
     var
         JobJnlLine: Record "Job Journal Line";
         Job: Record Job;
@@ -284,7 +295,9 @@ codeunit 1001 "Job Post-Line"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforePostJobOnPurchaseLine(PurchHeader, PurchInvHeader, PurchCrMemoHdr, PurchLine, JobJnlLine, IsHandled);
+        OnBeforePostJobOnPurchaseLine(
+            PurchHeader, PurchInvHeader, PurchCrMemoHdr, PurchLine, JobJnlLine, IsHandled,
+            TempPurchaseLineJob, TempJobJournalLine, SourceCode);
         if IsHandled then
             exit;
 
@@ -293,8 +306,8 @@ codeunit 1001 "Job Post-Line"
         Clear(JobJnlLine);
         PurchLine.TestField("Job No.");
         PurchLine.TestField("Job Task No.");
-        Job.LockTable;
-        JobTask.LockTable;
+        Job.LockTable();
+        JobTask.LockTable();
         Job.Get(PurchLine."Job No.");
         PurchLine.TestField("Job Currency Code", Job."Currency Code");
         JobTask.Get(PurchLine."Job No.", PurchLine."Job Task No.");
@@ -304,7 +317,7 @@ codeunit 1001 "Job Post-Line"
 
         if PurchLine.Type = PurchLine.Type::"G/L Account" then begin
             TempPurchaseLineJob := PurchLine;
-            TempPurchaseLineJob.Insert;
+            TempPurchaseLineJob.Insert();
             InsertTempJobJournalLine(JobJnlLine, TempPurchaseLineJob."Line No.");
         end else
             JobJnlPostLine.RunWithCheck(JobJnlLine);
@@ -390,7 +403,7 @@ codeunit 1001 "Job Post-Line"
             SetRange("VAT Prod. Posting Group", TempInvoicePostBuffer."VAT Prod. Posting Group");
             if FindSet then begin
                 repeat
-                    TempJobJournalLine.Reset;
+                    TempJobJournalLine.Reset();
                     TempJobJournalLine.SetRange("Line No.", "Line No.");
                     TempJobJournalLine.FindFirst;
                     JobJnlPostLine.SetGLEntryNo(GLEntryNo);
@@ -399,7 +412,7 @@ codeunit 1001 "Job Post-Line"
                     if not IsHandled then
                         JobJnlPostLine.RunWithCheck(TempJobJournalLine);
                 until Next = 0;
-                DeleteAll;
+                DeleteAll();
             end;
         end;
     end;
@@ -416,14 +429,14 @@ codeunit 1001 "Job Post-Line"
             SetRange("VAT Prod. Posting Group", TempInvoicePostBuffer."VAT Prod. Posting Group");
             if FindSet then begin
                 repeat
-                    TempJobJournalLine.Reset;
+                    TempJobJournalLine.Reset();
                     TempJobJournalLine.SetRange("Line No.", "Line No.");
                     TempJobJournalLine.FindFirst;
                     JobJnlPostLine.SetGLEntryNo(GLEntryNo);
                     OnPostSalesGLAccountsOnBeforeJobJnlPostLine(TempJobJournalLine, TempSalesLineJob);
                     JobJnlPostLine.RunWithCheck(TempJobJournalLine);
                 until Next = 0;
-                DeleteAll;
+                DeleteAll();
             end;
         end;
     end;
@@ -432,7 +445,7 @@ codeunit 1001 "Job Post-Line"
     begin
         TempJobJournalLine := JobJournalLine;
         TempJobJournalLine."Line No." := LineNo;
-        TempJobJournalLine.Insert;
+        TempJobJournalLine.Insert();
     end;
 
     procedure FindNextJobLedgEntryNo(JobPlanningLineInvoice: Record "Job Planning Line Invoice"): Integer
@@ -440,13 +453,12 @@ codeunit 1001 "Job Post-Line"
         RelatedJobPlanningLineInvoice: Record "Job Planning Line Invoice";
         JobLedgEntry: Record "Job Ledger Entry";
     begin
+        RelatedJobPlanningLineInvoice.SetCurrentKey("Document Type", "Document No.", "Job Ledger Entry No.");
         RelatedJobPlanningLineInvoice.SetRange("Document Type", JobPlanningLineInvoice."Document Type");
         RelatedJobPlanningLineInvoice.SetRange("Document No.", JobPlanningLineInvoice."Document No.");
         if RelatedJobPlanningLineInvoice.FindLast then
             exit(RelatedJobPlanningLineInvoice."Job Ledger Entry No." + 1);
-        if JobLedgEntry.FindLast then
-            exit(JobLedgEntry."Entry No." + 1);
-        exit(1);
+        exit(JobLedgEntry.GetLastEntryNo() + 1);
     end;
 
     [IntegrationEvent(false, false)]
@@ -475,7 +487,7 @@ codeunit 1001 "Job Post-Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostJobOnPurchaseLine(var PurchHeader: Record "Purchase Header"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line"; var JobJnlLine: Record "Job Journal Line"; var IsHandled: Boolean)
+    local procedure OnBeforePostJobOnPurchaseLine(var PurchHeader: Record "Purchase Header"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line"; var JobJnlLine: Record "Job Journal Line"; var IsHandled: Boolean; var TempPurchaseLineJob: Record "Purchase Line"; var TempJobJournalLine: Record "Job Journal Line"; var Sourcecode: Code[10])
     begin
     end;
 
@@ -490,7 +502,17 @@ codeunit 1001 "Job Post-Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPostGenJnlLineOnAfterTransferToJnlLine(var JobJnlLine: Record "Job Journal Line"; GenJnlLine: Record "Gen. Journal Line"; var JobJnlPostLine: Codeunit "Job Jnl.-Post Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostInvoiceContractLineBeforeCheckJobLine(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var JobPlanningLine: Record "Job Planning Line"; var JobLineChecked: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostInvoiceContractLineOnBeforeCheckBillToCustomer(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var JobPlanningLine: Record "Job Planning Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -501,6 +523,11 @@ codeunit 1001 "Job Post-Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostSalesGLAccountsOnBeforeJobJnlPostLine(var JobJournalLine: Record "Job Journal Line"; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateRelationshipOnBeforeCheckLineDiscount(var SalesLine: Record "Sales Line"; var JobPlanningLine: Record "Job Planning Line"; var IsHandled: Boolean)
     begin
     end;
 }

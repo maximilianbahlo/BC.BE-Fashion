@@ -20,7 +20,7 @@ report 6665 "Batch Post Purch. Ret. Orders"
                 PurchaseBatchPostMgt.AddParameter(BatchPostParameterTypes.Print, PrintDoc);
                 PurchaseBatchPostMgt.RunBatch("Purchase Header", ReplacePostingDate, PostingDateReq, ReplaceDocumentDate, CalcInvDisc, false, InvReq);
 
-                CurrReport.Break;
+                CurrReport.Break();
             end;
         }
     }
@@ -82,13 +82,14 @@ report 6665 "Batch Post Purch. Ret. Orders"
                         var
                             PurchasesPayablesSetup: Record "Purchases & Payables Setup";
                         begin
-                            PurchasesPayablesSetup.Get;
+                            PurchasesPayablesSetup.Get();
                             PurchasesPayablesSetup.TestField("Calc. Inv. Discount", false);
                         end;
                     }
                     field(PrintDoc; PrintDoc)
                     {
                         ApplicationArea = Basic, Suite;
+                        Visible = PrintDocVisible;
                         Caption = 'Print';
                         ToolTip = 'Specifies if you want to print the return order after posting. In the Report Output Type field on the Purchases and Payables page, you define if the report will be printed or output as a PDF.';
 
@@ -97,7 +98,7 @@ report 6665 "Batch Post Purch. Ret. Orders"
                             PurchasesPayablesSetup: Record "Purchases & Payables Setup";
                         begin
                             if PrintDoc then begin
-                                PurchasesPayablesSetup.Get;
+                                PurchasesPayablesSetup.Get();
                                 if PurchasesPayablesSetup."Post with Job Queue" then
                                     PurchasesPayablesSetup.TestField("Post & Print with Job Queue");
                             end;
@@ -115,9 +116,10 @@ report 6665 "Batch Post Purch. Ret. Orders"
         var
             PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         begin
-            PurchasesPayablesSetup.Get;
+            PurchasesPayablesSetup.Get();
             CalcInvDisc := PurchasesPayablesSetup."Calc. Inv. Discount";
             PrintDoc := false;
+            PrintDocVisible := PurchasesPayablesSetup."Post & Print with Job Queue";
         end;
     }
 
@@ -134,5 +136,7 @@ report 6665 "Batch Post Purch. Ret. Orders"
         CalcInvDisc: Boolean;
         Text003: Label 'The exchange rate associated with the new posting date on the purchase header will not apply to the purchase lines.';
         PrintDoc: Boolean;
+        [InDataSet]
+        PrintDocVisible: Boolean;
 }
 

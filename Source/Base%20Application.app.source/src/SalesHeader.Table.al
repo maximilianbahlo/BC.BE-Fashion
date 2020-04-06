@@ -6,11 +6,9 @@ table 36 "Sales Header"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Sales Document Type")
         {
             Caption = 'Document Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(2; "Sell-to Customer No."; Code[20])
         {
@@ -60,7 +58,7 @@ table 36 "Sales Header"
                         CheckPrepmtInfo(SalesLine);
                         CheckReturnInfo(SalesLine, false);
 
-                        SalesLine.Reset;
+                        SalesLine.Reset();
                     end else begin
                         Rec := xRec;
                         exit;
@@ -77,7 +75,7 @@ table 36 "Sales Header"
                         Error(
                           Text006,
                           FieldCaption("Sell-to Customer No."));
-                    SalesLine.Reset;
+                    SalesLine.Reset();
                 end;
 
                 GetCust("Sell-to Customer No.");
@@ -97,6 +95,7 @@ table 36 "Sales Header"
                 "Sell-to IC Partner Code" := Cust."IC Partner Code";
                 "Send IC Document" := ("Sell-to IC Partner Code" <> '') and ("IC Direction" = "IC Direction"::Outgoing);
 
+                Validate("Ship-to Code", Cust."Ship-to Code");
                 if Cust."Bill-to Customer No." <> '' then
                     Validate("Bill-to Customer No.", Cust."Bill-to Customer No.")
                 else begin
@@ -105,7 +104,6 @@ table 36 "Sales Header"
                     Validate("Bill-to Customer No.", "Sell-to Customer No.");
                     SkipBillToContact := false;
                 end;
-                Validate("Ship-to Code", Cust."Ship-to Code");
 
                 GetShippingTime(FieldNo("Sell-to Customer No."));
 
@@ -118,9 +116,6 @@ table 36 "Sales Header"
 
                 if not SkipSellToContact then
                     UpdateSellToCont("Sell-to Customer No.");
-
-                if "No." <> '' then
-                    StandardCodesMgt.CheckShowSalesRecurringLinesNotification(Rec);
 
                 if (xRec."Sell-to Customer No." <> '') and (xRec."Sell-to Customer No." <> "Sell-to Customer No.") then
                     RecallModifyAddressNotification(GetModifyCustomerAddressNotificationId);
@@ -158,6 +153,8 @@ table 36 "Sales Header"
                         else
                             Confirmed := Confirm(ConfirmChangeQst, false, BillToCustomerTxt);
                         if Confirmed then begin
+                            OnValidateBillToCustomerNoOnAfterConfirmed(Rec);
+
                             SalesLine.SetRange("Document Type", "Document Type");
                             SalesLine.SetRange("Document No.", "No.");
 
@@ -165,7 +162,7 @@ table 36 "Sales Header"
                             CheckPrepmtInfo(SalesLine);
                             CheckReturnInfo(SalesLine, true);
 
-                            SalesLine.Reset;
+                            SalesLine.Reset();
                         end else
                             "Bill-to Customer No." := xRec."Bill-to Customer No.";
                     end;
@@ -177,7 +174,7 @@ table 36 "Sales Header"
                 CheckCreditLimit;
                 OnAfterCheckBillToCust(Rec, xRec, Cust);
 
-                CopyBillToCustomerAddressFieldsFromCustomer(Cust);
+                SetBillToCustomerAddressFieldsFromCustomer(Cust);
 
                 if not BilltoCustomerNoChanged then
                     if ShippedSalesLinesExist then begin
@@ -217,13 +214,28 @@ table 36 "Sales Header"
         field(5; "Bill-to Name"; Text[100])
         {
             Caption = 'Bill-to Name';
-            TableRelation = Customer;
+            TableRelation = Customer.Name;
             ValidateTableRelation = false;
+
+            trigger OnLookup()
+            var
+                Customer: Record Customer;
+            begin
+                if "Bill-to Customer No." <> '' then
+                    Customer.Get("Bill-to Customer No.");
+
+                if Customer.LookupCustomer(Customer) then begin
+                    "Bill-to Name" := Customer.Name;
+                    Validate("Bill-to Customer No.", Customer."No.");
+                end;
+            end;
 
             trigger OnValidate()
             var
                 Customer: Record Customer;
             begin
+                OnBeforeValidateBillToCustomerName(Rec, Customer);
+
                 if ShouldLookForCustomerByName("Bill-to Customer No.") then
                     Validate("Bill-to Customer No.", Customer.GetCustNo("Bill-to Name"));
             end;
@@ -313,7 +325,7 @@ table 36 "Sales Header"
                         Error(
                           Text006,
                           FieldCaption("Ship-to Code"));
-                    SalesLine.Reset;
+                    SalesLine.Reset();
                 end;
 
                 if not IsCreditDocType then
@@ -325,7 +337,7 @@ table 36 "Sales Header"
                             "Tax Area Code" := Cust."Tax Area Code";
                         end;
                         ShipToAddr.Get("Sell-to Customer No.", "Ship-to Code");
-                        CopyShipToCustomerAddressFieldsFromShipToAddr(ShipToAddr);
+                        SetShipToCustomerAddressFieldsFromShipToAddr(ShipToAddr);
                     end else
                         if "Sell-to Customer No." <> '' then begin
                             GetCust("Sell-to Customer No.");
@@ -501,8 +513,12 @@ table 36 "Sales Header"
                     end;
                 end;
                 if xRec."Payment Terms Code" = "Prepmt. Payment Terms Code" then begin
-                    if xRec."Prepayment Due Date" = 0D then
-                        "Prepayment Due Date" := CalcDate(PaymentTerms."Due Date Calculation", "Document Date");
+                    if xRec."Prepayment Due Date" = 0D then begin
+                        IsHandled := false;
+                        OnValidatePaymentTermsCodeOnBeforeCalculatePrepaymentDueDate(Rec, xRec, CurrFieldNo, IsHandled);
+                        if not IsHandled then
+                            "Prepayment Due Date" := CalcDate(PaymentTerms."Due Date Calculation", "Document Date");
+                    end;
                     Validate("Prepmt. Payment Terms Code", "Payment Terms Code");
                 end;
             end;
@@ -522,7 +538,7 @@ table 36 "Sales Header"
             begin
                 if not (CurrFieldNo in [0, FieldNo("Posting Date"), FieldNo("Document Date")]) then
                     TestStatusOpen;
-                GLSetup.Get;
+                GLSetup.Get();
                 if "Payment Discount %" < GLSetup."VAT Tolerance %" then
                     "VAT Base Discount %" := "Payment Discount %"
                 else
@@ -666,7 +682,7 @@ table 36 "Sales Header"
                         SalesLine.TestField("Job Contract Entry No.", 0);
                     end;
 
-                    SalesLine.Reset;
+                    SalesLine.Reset();
                     SalesLine.SetRange("Document Type", "Document Type");
                     SalesLine.SetRange("Document No.", "No.");
                     SalesLine.SetFilter("Unit Price", '<>%1', 0);
@@ -688,8 +704,8 @@ table 36 "Sales Header"
                             Currency.InitRoundingPrecision
                         else
                             Currency.Get("Currency Code");
-                        SalesLine.LockTable;
-                        LockTable;
+                        SalesLine.LockTable();
+                        LockTable();
                         SalesLine.FindSet;
                         repeat
                             SalesLine.TestField("Quantity Invoiced", 0);
@@ -718,7 +734,7 @@ table 36 "Sales Header"
                                     SalesLine."Line Amount" := SalesLine.Amount + SalesLine."Inv. Discount Amount";
                             end;
                             OnValidatePricesIncludingVATOnBeforeSalesLineModify(Rec, SalesLine, Currency, RecalculatePrice);
-                            SalesLine.Modify;
+                            SalesLine.Modify();
                         until SalesLine.Next = 0;
                     end;
                     OnAfterChangePricesIncludingVAT(Rec);
@@ -765,11 +781,12 @@ table 36 "Sales Header"
             trigger OnValidate()
             var
                 ApprovalEntry: Record "Approval Entry";
+                EnumAssignmentMgt: Codeunit "Enum Assignment Management";
             begin
                 ValidateSalesPersonOnSalesHeader(Rec, false, false);
 
                 ApprovalEntry.SetRange("Table ID", DATABASE::"Sales Header");
-                ApprovalEntry.SetRange("Document Type", "Document Type");
+                ApprovalEntry.SetRange("Document Type", EnumAssignmentMgt.GetSalesApprovalDocumentType("Document Type"));
                 ApprovalEntry.SetRange("Document No.", "No.");
                 ApprovalEntry.SetFilter(Status, '%1|%2', ApprovalEntry.Status::Created, ApprovalEntry.Status::Open);
                 if not ApprovalEntry.IsEmpty then
@@ -805,11 +822,9 @@ table 36 "Sales Header"
         {
             Caption = 'On Hold';
         }
-        field(52; "Applies-to Doc. Type"; Option)
+        field(52; "Applies-to Doc. Type"; Enum "Gen. Journal Document Type")
         {
             Caption = 'Applies-to Doc. Type';
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
         }
         field(53; "Applies-to Doc. No."; Code[20])
         {
@@ -820,7 +835,13 @@ table 36 "Sales Header"
                 GenJnlLine: Record "Gen. Journal Line";
                 GenJnlApply: Codeunit "Gen. Jnl.-Apply";
                 ApplyCustEntries: Page "Apply Customer Entries";
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeLookupAppliesToDocNo(Rec, CustLedgEntry, IsHandled);
+                if IsHandled then
+                    exit;
+
                 TestField("Bal. Account No.", '');
                 CustLedgEntry.SetApplyToFilters("Bill-to Customer No.", "Applies-to Doc. Type", "Applies-to Doc. No.", Amount);
                 OnAfterSetApplyToFilters(CustLedgEntry, Rec);
@@ -842,6 +863,8 @@ table 36 "Sales Header"
 
             trigger OnValidate()
             begin
+                OnBeforeValidateAppliesToDocNo(Rec, CustLedgEntry);
+
                 if "Applies-to Doc. No." <> '' then
                     TestField("Bal. Account No.", '');
 
@@ -1074,16 +1097,32 @@ table 36 "Sales Header"
         field(79; "Sell-to Customer Name"; Text[100])
         {
             Caption = 'Sell-to Customer Name';
-            TableRelation = Customer;
+            TableRelation = Customer.Name;
             ValidateTableRelation = false;
+
+            trigger OnLookup()
+            var
+                Customer: Record Customer;
+            begin
+                if "Sell-to Customer No." <> '' then
+                    Customer.Get("Sell-to Customer No.");
+
+                if Customer.LookupCustomer(Customer) then begin
+                    "Sell-to Customer Name" := Customer.Name;
+                    Validate("Sell-to Customer No.", Customer."No.");
+                end;
+            end;
 
             trigger OnValidate()
             var
                 Customer: Record Customer;
                 EnvInfoProxy: Codeunit "Env. Info Proxy";
             begin
+                OnBeforeValidateSellToCustomerName(Rec, Customer);
+
                 if not EnvInfoProxy.IsInvoicing and ShouldLookForCustomerByName("Sell-to Customer No.") then
                     Validate("Sell-to Customer No.", Customer.GetCustNo("Sell-to Customer Name"));
+
                 GetShippingTime(FieldNo("Sell-to Customer Name"));
             end;
         }
@@ -1166,11 +1205,15 @@ table 36 "Sales Header"
 
             trigger OnLookup()
             begin
+                OnBeforeLookupBillToPostCode(Rec, PostCode);
+
                 PostCode.LookupPostCode("Bill-to City", "Bill-to Post Code", "Bill-to County", "Bill-to Country/Region Code");
             end;
 
             trigger OnValidate()
             begin
+                OnBeforeValidateBillToPostCode(Rec, PostCode);
+
                 PostCode.ValidatePostCode(
                   "Bill-to City", "Bill-to Post Code", "Bill-to County", "Bill-to Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
                 ModifyBillToCustomerAddress;
@@ -1208,11 +1251,15 @@ table 36 "Sales Header"
 
             trigger OnLookup()
             begin
+                OnBeforeLookupSellToPostCode(Rec, PostCode);
+
                 PostCode.LookupPostCode("Sell-to City", "Sell-to Post Code", "Sell-to County", "Sell-to Country/Region Code");
             end;
 
             trigger OnValidate()
             begin
+                OnBeforeValidateSellToPostCode(Rec, PostCode);
+
                 PostCode.ValidatePostCode(
                   "Sell-to City", "Sell-to Post Code", "Sell-to County", "Sell-to Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
                 UpdateShipToAddressFromSellToAddress(FieldNo("Ship-to Post Code"));
@@ -1254,11 +1301,15 @@ table 36 "Sales Header"
 
             trigger OnLookup()
             begin
+                OnBeforeLookupShipToPostCode(Rec, PostCode);
+
                 PostCode.LookupPostCode("Ship-to City", "Ship-to Post Code", "Ship-to County", "Ship-to Country/Region Code");
             end;
 
             trigger OnValidate()
             begin
+                OnBeforeValidateShipToPostCode(Rec, PostCode);
+
                 PostCode.ValidatePostCode(
                   "Ship-to City", "Ship-to Post Code", "Ship-to County", "Ship-to Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
             end;
@@ -1273,11 +1324,9 @@ table 36 "Sales Header"
             Caption = 'Ship-to Country/Region Code';
             TableRelation = "Country/Region";
         }
-        field(94; "Bal. Account Type"; Option)
+        field(94; "Bal. Account Type"; enum "Payment Balance Account Type")
         {
             Caption = 'Bal. Account Type';
-            OptionCaption = 'G/L Account,Bank Account';
-            OptionMembers = "G/L Account","Bank Account";
         }
         field(97; "Exit Point"; Code[10])
         {
@@ -1311,6 +1360,16 @@ table 36 "Sales Header"
         field(100; "External Document No."; Code[35])
         {
             Caption = 'External Document No.';
+
+            trigger OnValidate()
+            var
+                WhseSalesRelease: Codeunit "Whse.-Sales Release";
+            begin
+                if (xRec."External Document No." <> "External Document No.") and (Status = Status::Released) and
+                   ("Document Type" in ["Document Type"::Order, "Document Type"::"Return Order"])
+                then
+                    WhseSalesRelease.UpdateExternalDocNoForReleasedOrder(Rec);
+            end;
         }
         field(101; "Area"; Code[10])
         {
@@ -1341,7 +1400,7 @@ table 36 "Sales Header"
             var
                 SEPADirectDebitMandate: Record "SEPA Direct Debit Mandate";
             begin
-                PaymentMethod.Init;
+                PaymentMethod.Init();
                 if "Payment Method Code" <> '' then
                     PaymentMethod.Get("Payment Method Code");
                 if PaymentMethod."Direct Debit" then begin
@@ -1421,7 +1480,14 @@ table 36 "Sales Header"
             TableRelation = "No. Series";
 
             trigger OnLookup()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeLookupShippingNoSeries(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 with SalesHeader do begin
                     SalesHeader := Rec;
                     GetSalesSetup;
@@ -1477,13 +1543,11 @@ table 36 "Sales Header"
                     RecreateSalesLines(FieldCaption("VAT Bus. Posting Group"));
             end;
         }
-        field(117; Reserve; Option)
+        field(117; Reserve; Enum "Reserve Method")
         {
             AccessByPermission = TableData Item = R;
             Caption = 'Reserve';
             InitValue = Optional;
-            OptionCaption = 'Never,Optional,Always';
-            OptionMembers = Never,Optional,Always;
         }
         field(118; "Applies-to ID"; Code[50])
         {
@@ -1503,7 +1567,7 @@ table 36 "Sales Header"
                     CustLedgEntry.SetRange("Applies-to ID", xRec."Applies-to ID");
                     if CustLedgEntry.FindFirst then
                         CustEntrySetApplID.SetApplId(CustLedgEntry, TempCustLedgEntry, '');
-                    CustLedgEntry.Reset;
+                    CustLedgEntry.Reset();
                 end;
             end;
         }
@@ -1515,12 +1579,10 @@ table 36 "Sales Header"
             MinValue = 0;
 
             trigger OnValidate()
-            var
-                IsHandled: Boolean;
             begin
                 if not (CurrFieldNo in [0, FieldNo("Posting Date"), FieldNo("Document Date")]) then
                     TestStatusOpen;
-                GLSetup.Get;
+                GLSetup.Get();
                 if "VAT Base Discount %" > GLSetup."VAT Tolerance %" then
                     Error(
                       Text007,
@@ -1528,44 +1590,16 @@ table 36 "Sales Header"
                       GLSetup.FieldCaption("VAT Tolerance %"),
                       GLSetup.TableCaption);
 
-                if ("VAT Base Discount %" = xRec."VAT Base Discount %") and
-                   (CurrFieldNo <> 0)
-                then
+                if ("VAT Base Discount %" = xRec."VAT Base Discount %") and (CurrFieldNo <> 0) then
                     exit;
 
-                IsHandled := false;
-                OnBeforeUpdateSalesLineAmounts(Rec, xRec, CurrFieldNo, IsHandled);
-                if IsHandled then
-                    exit;
-
-                SalesLine.SetRange("Document Type", "Document Type");
-                SalesLine.SetRange("Document No.", "No.");
-                SalesLine.SetFilter(Type, '<>%1', SalesLine.Type::" ");
-                SalesLine.SetFilter(Quantity, '<>0');
-                SalesLine.LockTable;
-                LockTable;
-                if SalesLine.FindSet then begin
-                    Modify;
-                    repeat
-                        if (SalesLine."Quantity Invoiced" <> SalesLine.Quantity) or
-                           ("Shipping Advice" <> "Shipping Advice"::Partial) or
-                           (SalesLine.Type <> SalesLine.Type::"Charge (Item)") or
-                           (CurrFieldNo <> 0)
-                        then begin
-                            SalesLine.UpdateAmounts;
-                            SalesLine.Modify;
-                        end;
-                    until SalesLine.Next = 0;
-                end;
-                SalesLine.Reset;
+                UpdateSalesLineAmounts;
             end;
         }
-        field(120; Status; Option)
+        field(120; Status; Enum "Sales Document Status")
         {
             Caption = 'Status';
             Editable = false;
-            OptionCaption = 'Open,Released,Pending Approval,Pending Prepayment';
-            OptionMembers = Open,Released,"Pending Approval","Pending Prepayment";
         }
         field(121; "Invoice Discount Calculation"; Option)
         {
@@ -1755,7 +1789,7 @@ table 36 "Sales Header"
             begin
                 if not (CurrFieldNo in [0, FieldNo("Posting Date"), FieldNo("Document Date")]) then
                     TestStatusOpen;
-                GLSetup.Get;
+                GLSetup.Get();
                 if "Payment Discount %" < GLSetup."VAT Tolerance %" then
                     "VAT Base Discount %" := "Payment Discount %"
                 else
@@ -1899,7 +1933,9 @@ table 36 "Sales Header"
             var
                 MailManagement: Codeunit "Mail Management";
             begin
-                MailManagement.ValidateEmailAddressField("Sell-to E-Mail");
+                if "Sell-to E-Mail" = '' then
+                    exit;
+                MailManagement.CheckValidEmailAddresses("Sell-to E-Mail");
             end;
         }
         field(175; "Payment Instructions Id"; Integer)
@@ -2086,7 +2122,7 @@ table 36 "Sales Header"
                             if Opportunity."Contact No." <> "Sell-to Contact No." then begin
                                 Modify;
                                 Opportunity.Validate("Contact No.", "Sell-to Contact No.");
-                                Opportunity.Modify;
+                                Opportunity.Modify();
                             end
                         end;
                     end else begin
@@ -2284,12 +2320,10 @@ table 36 "Sales Header"
                 end;
             end;
         }
-        field(5750; "Shipping Advice"; Option)
+        field(5750; "Shipping Advice"; Enum "Sales Header Shipping Advice")
         {
             AccessByPermission = TableData "Sales Shipment Header" = R;
             Caption = 'Shipping Advice';
-            OptionCaption = 'Partial,Complete';
-            OptionMembers = Partial,Complete;
 
             trigger OnValidate()
             begin
@@ -2301,6 +2335,7 @@ table 36 "Sales Header"
                 WhseSourceHeader.SalesHeaderVerifyChange(Rec, xRec);
             end;
         }
+
         field(5751; "Shipped Not Invoiced"; Boolean)
         {
             AccessByPermission = TableData "Sales Shipment Header" = R;
@@ -2446,7 +2481,14 @@ table 36 "Sales Header"
             TableRelation = "No. Series";
 
             trigger OnLookup()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeLookupReturnReceiptNoSeries(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 with SalesHeader do begin
                     SalesHeader := Rec;
                     GetSalesSetup;
@@ -2473,6 +2515,10 @@ table 36 "Sales Header"
             Editable = false;
             TableRelation = "Return Receipt Header";
         }
+        field(7000; "Price Calculation Method"; Enum "Price Calculation Method")
+        {
+            Caption = 'Price Calculation Method';
+        }
         field(7001; "Allow Line Disc."; Boolean)
         {
             Caption = 'Allow Line Disc.';
@@ -2493,6 +2539,7 @@ table 36 "Sales Header"
             Caption = 'Id';
             ObsoleteState = Pending;
             ObsoleteReason = 'This functionality will be replaced by the systemID field';
+            ObsoleteTag = '15.0';
         }
         field(9000; "Assigned User ID"; Code[50])
         {
@@ -2546,10 +2593,16 @@ table 36 "Sales Header"
         key(Key11; "Shipment Date", Status, "Location Code", "Responsibility Center")
         {
         }
+        key(Key12; "Salesperson Code")
+        {
+        }
     }
 
     fieldgroups
     {
+        fieldgroup(DropDown; "No.", "Sell-to Customer Name", Amount, "Sell-to Contact", "Amount Including VAT")
+        {
+        }
         fieldgroup(Brick; "No.", "Sell-to Customer Name", Amount, "Sell-to Contact", "Amount Including VAT")
         {
         }
@@ -2577,8 +2630,8 @@ table 36 "Sales Header"
         Validate("Incoming Document Entry No.", 0);
 
         ApprovalsMgmt.OnDeleteRecordInApprovalRequest(RecordId);
-        SalesLine.Reset;
-        SalesLine.LockTable;
+        SalesLine.Reset();
+        SalesLine.LockTable();
 
         WhseRequest.SetRange("Source Type", DATABASE::"Sales Line");
         WhseRequest.SetRange("Source Subtype", "Document Type");
@@ -2596,7 +2649,7 @@ table 36 "Sales Header"
 
         SalesCommentLine.SetRange("Document Type", "Document Type");
         SalesCommentLine.SetRange("No.", "No.");
-        SalesCommentLine.DeleteAll;
+        SalesCommentLine.DeleteAll();
 
         if (SalesShptHeader."No." <> '') or
            (SalesInvHeader."No." <> '') or
@@ -2608,7 +2661,7 @@ table 36 "Sales Header"
             Message(PostedDocsToPrintCreatedMsg);
 
         if EnvInfoProxy.IsInvoicing and CustInvoiceDisc.Get(SalesHeader."Invoice Disc. Code") then
-            CustInvoiceDisc.Delete; // Cleanup of autogenerated cust. invoice discounts
+            CustInvoiceDisc.Delete(); // Cleanup of autogenerated cust. invoice discounts
     end;
 
     trigger OnInsert()
@@ -2629,7 +2682,7 @@ table 36 "Sales Header"
         if "Salesperson Code" = '' then
             SetDefaultSalesperson;
 
-        if "Sell-to Customer No." <> '' then
+        if ("Sell-to Customer No." <> '') and (GetFilterCustNo <> '') then
             StandardCodesMgt.CheckShowSalesRecurringLinesNotification(Rec);
 
         // Remove view filters so that the cards does not show filtered view notification
@@ -2705,7 +2758,7 @@ table 36 "Sales Header"
         Text035: Label 'You cannot Release Quote or Make Order unless you specify a customer on the quote.\\Do you want to create customer(s) now?';
         Text037: Label 'Contact %1 %2 is not related to customer %3.';
         Text038: Label 'Contact %1 %2 is related to a different company than customer %3.';
-        Text039: Label 'Contact %1 %2 is not related to a customer.';
+        ContactIsNotRelatedToAnyCostomerErr: Label 'Contact %1 %2 is not related to a customer.';
         Text040: Label 'A won opportunity is linked to this order.\It has to be changed to status Lost before the Order can be deleted.\Do you want to change the status for this opportunity now?';
         Text044: Label 'The status of the opportunity has not been changed. The program has aborted deleting the order.';
         SkipSellToContact: Boolean;
@@ -2753,6 +2806,8 @@ table 36 "Sales Header"
         MissingExchangeRatesQst: Label 'There are no exchange rates for currency %1 and date %2. Do you want to add them now? Otherwise, the last change you made will be reverted.', Comment = '%1 - currency code, %2 - posting date';
         SplitMessageTxt: Label '%1\%2', Comment = 'Some message text 1.\Some message text 2.';
         StatusCheckSuspended: Boolean;
+        ConfirmEmptyEmailQst: Label 'Contact %1 has no email address specified. The value in the Email field on the sales order, %2, will be deleted. Do you want to continue?', Comment = '%1 - Contact No., %2 - Email';
+        FullSalesTypesTxt: Label 'Sales Quote,Sales Order,Sales Invoice,Sales Credit Memo,Sales Blanket Order,Sales Return Order';
 
     procedure InitInsert()
     var
@@ -2777,7 +2832,7 @@ table 36 "Sales Header"
     begin
         GetSalesSetup;
         IsHandled := false;
-        OnBeforeInitRecord(Rec, IsHandled);
+        OnBeforeInitRecord(Rec, IsHandled, xRec);
         if not IsHandled then
             case "Document Type" of
                 "Document Type"::Quote, "Document Type"::Order:
@@ -2818,12 +2873,11 @@ table 36 "Sales Header"
                     end;
             end;
 
-        if "Document Type" in ["Document Type"::Order, "Document Type"::Invoice, "Document Type"::Quote] then begin
-            "Shipment Date" := WorkDate;
-            "Order Date" := WorkDate;
-        end;
-        if "Document Type" = "Document Type"::"Return Order" then
-            "Order Date" := WorkDate;
+        IsHandled := false;
+        OnInitRecordOnBeforeAssignShipmentDate(Rec, IsHandled);
+        if not IsHandled then
+            if "Document Type" in ["Document Type"::Order, "Document Type"::Invoice, "Document Type"::Quote] then
+                "Shipment Date" := WorkDate;
 
         if not ("Document Type" in ["Document Type"::"Blanket Order", "Document Type"::Quote]) and
            ("Posting Date" = 0D)
@@ -2833,6 +2887,7 @@ table 36 "Sales Header"
         if SalesSetup."Default Posting Date" = SalesSetup."Default Posting Date"::"No Date" then
             "Posting Date" := 0D;
 
+        "Order Date" := WorkDate;
         "Document Date" := WorkDate;
         if "Document Type" = "Document Type"::Quote then
             CalcQuoteValidUntilDate;
@@ -2840,7 +2895,7 @@ table 36 "Sales Header"
         UpdateLocationCode(Cust."Location Code");
 
         if IsCreditDocType then begin
-            GLSetup.Get;
+            GLSetup.Get();
             Correction := GLSetup."Mark Cr. Memos as Corrections";
         end;
 
@@ -2877,14 +2932,19 @@ table 36 "Sales Header"
             "Prepmt. Cr. Memo No." := xRec."Prepmt. Cr. Memo No.";
         end;
 
-        OnAfterInitNoSeries(Rec);
+        OnAfterInitNoSeries(Rec, xRec);
     end;
 
-    [Scope('OnPrem')]
     procedure AssistEdit(OldSalesHeader: Record "Sales Header"): Boolean
     var
         SalesHeader2: Record "Sales Header";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeAssistEdit(Rec, OldSalesHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with SalesHeader do begin
             Copy(Rec);
             GetSalesSetup;
@@ -3015,7 +3075,7 @@ table 36 "Sales Header"
         PostSalesDelete: Codeunit "PostSales-Delete";
         ConfirmManagement: Codeunit "Confirm Management";
     begin
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         SourceCodeSetup.TestField("Deleted Document");
         SourceCode.Get(SourceCodeSetup."Deleted Document");
 
@@ -3060,13 +3120,13 @@ table 36 "Sales Header"
 
     local procedure GetSalesSetup()
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         OnAfterGetSalesSetup(Rec, SalesSetup, CurrFieldNo);
     end;
 
     procedure SalesLinesExist(): Boolean
     begin
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
         exit(not SalesLine.IsEmpty);
@@ -3093,6 +3153,7 @@ table 36 "Sales Header"
         if IsHandled then
             exit;
 
+        IsHandled := false;
         OnRecreateSalesLinesOnBeforeConfirm(Rec, xRec, ChangedFieldName, HideValidationDialog, Confirmed, IsHandled);
         if not IsHandled then
             if GetHideValidationDialog or not GuiAllowed then
@@ -3106,21 +3167,25 @@ table 36 "Sales Header"
             end;
 
         if Confirmed then begin
-            SalesLine.LockTable;
-            ItemChargeAssgntSales.LockTable;
-            ReservEntry.LockTable;
+            SalesLine.LockTable();
+            ItemChargeAssgntSales.LockTable();
+            ReservEntry.LockTable();
             Modify;
             OnBeforeRecreateSalesLines(Rec);
-            SalesLine.Reset;
+            SalesLine.Reset();
             SalesLine.SetRange("Document Type", "Document Type");
             SalesLine.SetRange("Document No.", "No.");
             OnRecreateSalesLinesOnAfterSetSalesLineFilters(SalesLine);
             if SalesLine.FindSet then begin
-                TempReservEntry.DeleteAll;
+                TempReservEntry.DeleteAll();
                 RecreateReservEntryReqLine(TempSalesLine, TempATOLink, ATOLink);
                 TransferItemChargeAssgntSalesToTemp(ItemChargeAssgntSales, TempItemChargeAssgntSales);
-                SalesLine.DeleteAll(true);
-                SalesLine.Init;
+                IsHandled := false;
+                OnRecreateSalesLinesOnBeforeSalesLineDeleteAll(Rec, SalesLine, CurrFieldNo, IsHandled);
+                if not IsHandled then
+                    SalesLine.DeleteAll(true);
+
+                SalesLine.Init();
                 SalesLine."Line No." := 0;
                 TempSalesLine.FindSet;
                 ExtendedTextAdded := false;
@@ -3135,9 +3200,9 @@ table 36 "Sales Header"
                             RecreateSalesLinesFillItemChargeAssignment(SalesLine, TempSalesLine, TempItemChargeAssgntSales);
 
                         if SalesLine.Type = SalesLine.Type::"Charge (Item)" then begin
-                            TempInteger.Init;
+                            TempInteger.Init();
                             TempInteger.Number := SalesLine."Line No.";
-                            TempInteger.Insert;
+                            TempInteger.Insert();
                         end;
                     end else
                         if not ExtendedTextAdded then begin
@@ -3155,19 +3220,19 @@ table 36 "Sales Header"
                     if TempATOLink.AsmExistsForSalesLine(TempSalesLine) then begin
                         ATOLink := TempATOLink;
                         ATOLink."Document Line No." := SalesLine."Line No.";
-                        ATOLink.Insert;
+                        ATOLink.Insert();
                         ATOLink.UpdateAsmFromSalesLineATOExist(SalesLine);
-                        TempATOLink.Delete;
+                        TempATOLink.Delete();
                     end;
                 until TempSalesLine.Next = 0;
 
                 CreateItemChargeAssgntSales(TempItemChargeAssgntSales, TempSalesLine, TempInteger);
 
                 TempSalesLine.SetRange(Type);
-                TempSalesLine.DeleteAll;
+                TempSalesLine.DeleteAll();
                 OnAfterDeleteAllTempSalesLines(Rec);
                 ClearItemAssgntSalesFilter(TempItemChargeAssgntSales);
-                TempItemChargeAssgntSales.DeleteAll;
+                TempItemChargeAssgntSales.DeleteAll();
             end;
         end else
             Rec := xRec;
@@ -3186,7 +3251,7 @@ table 36 "Sales Header"
                 if not TempItemChargeAssgntSales.Mark then begin
                     TempItemChargeAssgntSales."Applies-to Doc. Line No." := SalesLine."Line No.";
                     TempItemChargeAssgntSales.Description := SalesLine.Description;
-                    TempItemChargeAssgntSales.Modify;
+                    TempItemChargeAssgntSales.Modify();
                     TempItemChargeAssgntSales.Mark(true);
                 end;
             until TempItemChargeAssgntSales.Next = 0;
@@ -3244,7 +3309,7 @@ table 36 "Sales Header"
                 if ConfirmManagement.GetResponseOrDefault(
                      StrSubstNo(MissingExchangeRatesQst, "Currency Code", CurrencyDate), true)
                 then begin
-                    Commit;
+                    Commit();
                     UpdateCurrencyExchangeRates.OpenExchangeRatesPage("Currency Code");
                     UpdateCurrencyFactor;
                 end else
@@ -3310,6 +3375,38 @@ table 36 "Sales Header"
         OnAfterUpdateSalesLines(Rec);
     end;
 
+    local procedure UpdateSalesLineAmounts()
+    var
+        SalesLine: Record "Sales Line";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeUpdateSalesLineAmounts(Rec, xRec, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", "Document Type");
+        SalesLine.SetRange("Document No.", "No.");
+        SalesLine.SetFilter(Type, '<>%1', SalesLine.Type::" ");
+        SalesLine.SetFilter(Quantity, '<>0');
+        SalesLine.LockTable();
+        LockTable();
+        if SalesLine.FindSet then begin
+            Modify;
+            repeat
+                if (SalesLine."Quantity Invoiced" <> SalesLine.Quantity) or
+                   ("Shipping Advice" = "Shipping Advice"::Complete) or
+                   (SalesLine.Type <> SalesLine.Type::"Charge (Item)") or
+                   (CurrFieldNo <> 0)
+                then begin
+                    SalesLine.UpdateAmounts;
+                    SalesLine.Modify();
+                end;
+            until SalesLine.Next = 0;
+        end;
+    end;
+
     procedure UpdateSalesLinesByFieldNo(ChangedFieldNo: Integer; AskQuestion: Boolean)
     var
         "Field": Record "Field";
@@ -3357,10 +3454,10 @@ table 36 "Sales Header"
                     ConfirmResvDateConflict;
         end;
 
-        SalesLine.LockTable;
+        SalesLine.LockTable();
         Modify;
 
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
         if SalesLine.FindSet then
@@ -3436,7 +3533,7 @@ table 36 "Sales Header"
         No: array[10] of Code[20];
         OldDimSetID: Integer;
     begin
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         TableID[1] := Type1;
         No[1] := No1;
         TableID[2] := Type2;
@@ -3484,18 +3581,18 @@ table 36 "Sales Header"
         OnAfterValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
     end;
 
-    local procedure ShippedSalesLinesExist(): Boolean
+    procedure ShippedSalesLinesExist(): Boolean
     begin
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
         SalesLine.SetFilter("Quantity Shipped", '<>0');
         exit(SalesLine.FindFirst);
     end;
 
-    local procedure ReturnReceiptExist(): Boolean
+    procedure ReturnReceiptExist(): Boolean
     begin
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
         SalesLine.SetFilter("Return Qty. Received", '<>0');
@@ -3506,6 +3603,8 @@ table 36 "Sales Header"
     var
         ReservMgt: Codeunit "Reservation Management";
     begin
+        OnBeforeDeleteSalesLines(SalesLine);
+
         if SalesLine.FindSet then begin
             ReservMgt.DeleteDocumentReservation(DATABASE::"Sales Line", "Document Type", "No.", GetHideValidationDialog);
             repeat
@@ -3540,7 +3639,7 @@ table 36 "Sales Header"
             TestField("Sell-to Customer Template Code");
             GetContact(Cont, "Sell-to Contact No.");
             Cont.CreateCustomer("Sell-to Customer Template Code");
-            Commit;
+            Commit();
             Get("Document Type"::Quote, "No.");
         end;
 
@@ -3549,7 +3648,7 @@ table 36 "Sales Header"
             TestField("Bill-to Customer Template Code");
             GetContact(Cont, "Bill-to Contact No.");
             Cont.CreateCustomer("Bill-to Customer Template Code");
-            Commit;
+            Commit();
             Get("Document Type"::Quote, "No.");
         end;
 
@@ -3557,7 +3656,14 @@ table 36 "Sales Header"
     end;
 
     local procedure CheckShipmentInfo(var SalesLine: Record "Sales Line"; BillTo: Boolean)
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckShipmentInfo(Rec, xRec, SalesLine, BillTo, IsHandled);
+        if IsHandled then
+            exit;
+
         if "Document Type" = "Document Type"::Order then
             SalesLine.SetFilter("Quantity Shipped", '<>0')
         else
@@ -3628,9 +3734,9 @@ table 36 "Sales Header"
             if ReqLine.FindSet then
                 repeat
                     TempReqLine := ReqLine;
-                    TempReqLine.Insert;
+                    TempReqLine.Insert();
                 until ReqLine.Next = 0;
-            ReqLine.DeleteAll;
+            ReqLine.DeleteAll();
         end else begin
             Clear(TempReqLine);
             TempReqLine.SetCurrentKey("Order Promising ID", "Order Promising Line ID", "Order Promising Line No.");
@@ -3640,9 +3746,9 @@ table 36 "Sales Header"
                 repeat
                     ReqLine := TempReqLine;
                     ReqLine."Order Promising Line ID" := NewSourceRefNo;
-                    ReqLine.Insert;
+                    ReqLine.Insert();
                 until TempReqLine.Next = 0;
-            TempReqLine.DeleteAll;
+            TempReqLine.DeleteAll();
         end;
     end;
 
@@ -3662,7 +3768,7 @@ table 36 "Sales Header"
                 if Cust."Primary Contact No." <> '' then
                     "Sell-to Contact No." := Cust."Primary Contact No."
                 else begin
-                    ContBusRel.Reset;
+                    ContBusRel.Reset();
                     ContBusRel.SetCurrentKey("Link to Table", "No.");
                     ContBusRel.SetRange("Link to Table", ContBusRel."Link to Table"::Customer);
                     ContBusRel.SetRange("No.", "Sell-to Customer No.");
@@ -3690,7 +3796,7 @@ table 36 "Sales Header"
             if Cust."Primary Contact No." <> '' then
                 "Bill-to Contact No." := Cust."Primary Contact No."
             else begin
-                ContBusRel.Reset;
+                ContBusRel.Reset();
                 ContBusRel.SetCurrentKey("Link to Table", "No.");
                 ContBusRel.SetRange("Link to Table", ContBusRel."Link to Table"::Customer);
                 ContBusRel.SetRange("No.", "Bill-to Customer No.");
@@ -3716,7 +3822,10 @@ table 36 "Sales Header"
         CustTemplate: Record "Customer Template";
         SearchContact: Record Contact;
         ContactBusinessRelationFound: Boolean;
+        IsHandled: Boolean;
     begin
+        OnBeforeUpdateSellToCust(Rec, Cont, Customer, ContactNo);
+
         if not Cont.Get(ContactNo) then begin
             "Sell-to Contact" := '';
             exit;
@@ -3738,6 +3847,13 @@ table 36 "Sales Header"
                 Validate("Sell-to Customer No.", ContBusinessRelation."No.");
                 SkipSellToContact := false;
             end;
+
+            if (Cont."E-Mail" = '') and ("Sell-to E-Mail" <> '') and GuiAllowed then begin
+                if Confirm(ConfirmEmptyEmailQst, false, Cont."No.", "Sell-to E-Mail") then
+                    Validate("Sell-to E-Mail", Cont."E-Mail");
+            end else
+                Validate("Sell-to E-Mail", Cont."E-Mail");
+            Validate("Sell-to Phone No.", Cont."Phone No.");
         end else begin
             if "Document Type" = "Document Type"::Quote then begin
                 if Cont."Company No." <> '' then
@@ -3753,8 +3869,14 @@ table 36 "Sales Header"
                   SearchContact.City, SearchContact."Post Code", SearchContact.County, SearchContact."Country/Region Code");
                 if ("Sell-to Customer Template Code" = '') and (not CustTemplate.IsEmpty) then
                     Validate("Sell-to Customer Template Code", Cont.FindCustomerTemplate);
-            end else
-                Error(Text039, Cont."No.", Cont.Name);
+                OnUpdateSellToCustOnAfterSetFromSearchContact(Rec, SearchContact);
+            end else begin
+                IsHandled := false;
+                OnUpdateSellToCustOnBeforeContactIsNotRelatedToAnyCostomerErr(Rec, Cont, ContBusinessRelation, IsHandled);
+                if not IsHandled then
+                    Error(ContactIsNotRelatedToAnyCostomerErr, Cont."No.", Cont.Name);
+            end;
+
             "Sell-to Contact" := Cont.Name;
         end;
 
@@ -3799,6 +3921,7 @@ table 36 "Sales Header"
         CustTemplate: Record "Customer Template";
         SearchContact: Record Contact;
         ContactBusinessRelationFound: Boolean;
+        IsHandled: Boolean;
     begin
         if not Cont.Get(ContactNo) then begin
             "Bill-to Contact" := '';
@@ -3852,9 +3975,15 @@ table 36 "Sales Header"
 
                 if ("Bill-to Customer Template Code" = '') and (not CustTemplate.IsEmpty) then
                     Validate("Bill-to Customer Template Code", Cont.FindCustomerTemplate);
-            end else
-                Error(Text039, Cont."No.", Cont.Name);
+            end else begin
+                IsHandled := false;
+                OnUpdateBillToCustOnBeforeContactIsNotRelatedToAnyCostomerErr(Rec, Cont, ContBusinessRelation, IsHandled);
+                if not IsHandled then
+                    Error(ContactIsNotRelatedToAnyCostomerErr, Cont."No.", Cont.Name);
+            end;
         end;
+
+        OnAfterUpdateBillToCust(SalesHeader, Cont);
     end;
 
     local procedure UpdateSellToCustTemplateCode()
@@ -3868,7 +3997,12 @@ table 36 "Sales Header"
     procedure GetShippingTime(CalledByFieldNo: Integer)
     var
         ShippingAgentServices: Record "Shipping Agent Services";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetShippingTime(Rec, xRec, CalledByFieldNo, IsHandled);
+        if IsHandled then
+            exit;
         if (CalledByFieldNo <> CurrFieldNo) and (CurrFieldNo <> 0) then
             exit;
 
@@ -3889,7 +4023,7 @@ table 36 "Sales Header"
             Contact.Get(Contact."Company No.");
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Function scope will be changed to OnPrem', '15.1')]
     procedure GetSellToCustomerFaxNo(): Text
     var
         Customer: Record Customer;
@@ -3898,7 +4032,7 @@ table 36 "Sales Header"
             exit(Customer."Fax No.");
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Function scope will be changed to OnPrem', '15.1')]
     procedure CheckCreditMaxBeforeInsert()
     var
         SalesHeader: Record "Sales Header";
@@ -3950,7 +4084,7 @@ table 36 "Sales Header"
                 exit;
         TestField(Status, Status::Released);
 
-        WhseRequest.Reset;
+        WhseRequest.Reset();
         WhseRequest.SetCurrentKey("Source Document", "Source No.");
         case "Document Type" of
             "Document Type"::Order:
@@ -3990,7 +4124,7 @@ table 36 "Sales Header"
                   Location."Post Code", Location.County, Location."Country/Region Code");
                 "Ship-to Contact" := Location.Contact;
             end else begin
-                CompanyInfo.Get;
+                CompanyInfo.Get();
                 "Ship-to Code" := '';
                 SetShipToAddress(
                   CompanyInfo."Ship-to Name", CompanyInfo."Ship-to Name 2", CompanyInfo."Ship-to Address", CompanyInfo."Ship-to Address 2",
@@ -4036,10 +4170,10 @@ table 36 "Sales Header"
             if not Confirm(Text064) then
                 exit;
 
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
-        SalesLine.LockTable;
+        SalesLine.LockTable();
         if SalesLine.Find('-') then
             repeat
                 NewDimSetID := DimMgt.GetDeltaDimSetID(SalesLine."Dimension Set ID", NewParentDimSetID, OldParentDimSetID);
@@ -4051,7 +4185,9 @@ table 36 "Sales Header"
 
                     DimMgt.UpdateGlobalDimFromDimSetID(
                       SalesLine."Dimension Set ID", SalesLine."Shortcut Dimension 1 Code", SalesLine."Shortcut Dimension 2 Code");
-                    SalesLine.Modify;
+
+                    OnUpdateAllLineDimOnBeforeSalesLineModify(SalesLine);
+                    SalesLine.Modify();
                     ATOLink.UpdateAsmDimFromSalesLine(SalesLine);
                 end;
             until SalesLine.Next = 0;
@@ -4074,8 +4210,8 @@ table 36 "Sales Header"
     begin
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
-        TempValueEntry.Reset;
-        TempValueEntry.DeleteAll;
+        TempValueEntry.Reset();
+        TempValueEntry.DeleteAll();
 
         case "Document Type" of
             "Document Type"::Order, "Document Type"::Invoice:
@@ -4171,13 +4307,13 @@ table 36 "Sales Header"
                 repeat
                     if Adjustment then begin
                         TempValueEntry := ValueEntry;
-                        if TempValueEntry.Insert then;
+                        if TempValueEntry.Insert() then;
                     end;
                 until Next = 0;
         end;
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Function scope will be changed to OnPrem', '15.1')]
     procedure GetPstdDocLinesToRevere()
     var
         SalesPostedDocLines: Page "Posted Sales Document Lines";
@@ -4213,7 +4349,7 @@ table 36 "Sales Header"
             FilterGroup(0);
         end;
 
-        SetRange("Date Filter", 0D, WorkDate - 1);
+        SetRange("Date Filter", 0D, WorkDate());
     end;
 
     local procedure SynchronizeForReservations(var NewSalesLine: Record "Sales Line"; OldSalesLine: Record "Sales Line")
@@ -4301,7 +4437,7 @@ table 36 "Sales Header"
         exit(RunCheck);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Function scope will be changed to OnPrem', '15.1')]
     procedure CheckItemAvailabilityInLines()
     var
         SalesLine: Record "Sales Line";
@@ -4322,7 +4458,7 @@ table 36 "Sales Header"
 
     procedure QtyToShipIsZero(): Boolean
     begin
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
         SalesLine.SetFilter("Qty. to Ship", '<>0');
@@ -4378,7 +4514,7 @@ table 36 "Sales Header"
         if not IsApprovedForPosting then
             exit;
 
-        Commit;
+        Commit();
         ErrorMessageMgt.Activate(ErrorMessageHandler);
         ErrorMessageMgt.PushContext(ErrorContextElement, RecordId, 0, '');
         IsSuccess := CODEUNIT.Run(PostingCodeunitID, Rec);
@@ -4393,7 +4529,7 @@ table 36 "Sales Header"
         SalesPostViaJobQueue.CancelQueueEntry(Rec);
     end;
 
-    [Scope('OnPrem')]
+    [Scope('Cloud')]
     procedure EmailRecords(ShowDialog: Boolean)
     var
         DocumentSendingProfile: Record "Document Sending Profile";
@@ -4418,14 +4554,29 @@ table 36 "Sales Header"
         OnAfterSendSalesHeader(Rec, ShowDialog);
     end;
 
-    procedure GetDocTypeTxt(): Text[50]
+    procedure GetDocTypeTxt() TypeText: Text[50]
     var
         EnvInfoProxy: Codeunit "Env. Info Proxy";
     begin
         if "Document Type" = "Document Type"::Quote then
             if EnvInfoProxy.IsInvoicing then
-                exit(EstimateTxt);
-        exit(Format("Document Type"));
+                TypeText := EstimateTxt;
+
+        TypeText := Format("Document Type");
+
+        OnAfterGetDocTypeText(Rec, TypeText);
+    end;
+
+    procedure GetFullDocTypeTxt() FullDocTypeTxt: Text
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeGetFullDocTypeTxt(Rec, FullDocTypeTxt, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        FullDocTypeTxt := SelectStr("Document Type" + 1, FullSalesTypesTxt);
     end;
 
     procedure LinkSalesDocWithOpportunity(OldOpportunityNo: Code[20])
@@ -4444,7 +4595,7 @@ table 36 "Sales Header"
                         then begin
                             if SalesHeader.Get("Document Type"::Quote, Opportunity."Sales Document No.") then begin
                                 SalesHeader."Opportunity No." := '';
-                                SalesHeader.Modify;
+                                SalesHeader.Modify();
                             end;
                             UpdateOpportunityLink(Opportunity, Opportunity."Sales Document Type"::Quote, "No.");
                         end else
@@ -4461,7 +4612,7 @@ table 36 "Sales Header"
     begin
         Opportunity."Sales Document Type" := SalesDocumentType;
         Opportunity."Sales Document No." := SalesHeaderNo;
-        Opportunity.Modify;
+        Opportunity.Modify();
     end;
 
     procedure SynchronizeAsmHeader()
@@ -4480,7 +4631,7 @@ table 36 "Sales Header"
                     if "Posting Date" <> AsmHeader."Posting Date" then begin
                         Window.Open(StrSubstNo(SynchronizingMsg, "No.", AsmHeader."No."));
                         AsmHeader.Validate("Posting Date", "Posting Date");
-                        AsmHeader.Modify;
+                        AsmHeader.Modify();
                         Window.Close;
                     end;
             until ATOLink.Next = 0;
@@ -4600,7 +4751,7 @@ table 36 "Sales Header"
             repeat
                 CollectParamsInBufferForCreateDimSet(TempSalesLine, SalesLine);
             until SalesLine.Next = 0;
-        TempSalesLine.Reset;
+        TempSalesLine.Reset();
         TempSalesLine.MarkedOnly(false);
         if TempSalesLine.FindSet then
             repeat
@@ -4621,11 +4772,13 @@ table 36 "Sales Header"
             GenPostingSetup.Get(SalesLine."Gen. Bus. Posting Group", SalesLine."Gen. Prod. Posting Group");
             DefaultDimension.SetRange("Table ID", DATABASE::"G/L Account");
             DefaultDimension.SetRange("No.", GenPostingSetup.GetSalesPrepmtAccount);
+            OnCollectParamsInBufferForCreateDimSetOnBeforeInsertTempSalesLineInBuffer(GenPostingSetup, DefaultDimension);
             InsertTempSalesLineInBuffer(TempSalesLine, SalesLine, GenPostingSetup."Sales Prepayments Account", DefaultDimension.IsEmpty);
         end else
             if not TempSalesLine.Mark then begin
                 TempSalesLine.SetRange("Job No.", SalesLine."Job No.");
                 TempSalesLine.SetRange("Responsibility Center", SalesLine."Responsibility Center");
+                OnCollectParamsInBufferForCreateDimSetOnAfterSetTempSalesLineFilters(TempSalesLine, SalesLine);
                 if TempSalesLine.IsEmpty then
                     InsertTempSalesLineInBuffer(TempSalesLine, SalesLine, TempSalesLine."No.", false);
             end;
@@ -4633,7 +4786,7 @@ table 36 "Sales Header"
 
     local procedure InsertTempSalesLineInBuffer(var TempSalesLine: Record "Sales Line" temporary; SalesLine: Record "Sales Line"; AccountNo: Code[20]; DefaultDimensionsNotExist: Boolean)
     begin
-        TempSalesLine.Init;
+        TempSalesLine.Init();
         TempSalesLine."Line No." := SalesLine."Line No.";
         TempSalesLine."No." := AccountNo;
         TempSalesLine."Job No." := SalesLine."Job No.";
@@ -4641,14 +4794,15 @@ table 36 "Sales Header"
         TempSalesLine."Gen. Bus. Posting Group" := SalesLine."Gen. Bus. Posting Group";
         TempSalesLine."Gen. Prod. Posting Group" := SalesLine."Gen. Prod. Posting Group";
         TempSalesLine.Mark := DefaultDimensionsNotExist;
-        TempSalesLine.Insert;
+        OnInsertTempSalesLineInBufferOnBeforeTempSalesLineInsert(TempSalesLine, SalesLine);
+        TempSalesLine.Insert();
     end;
 
     procedure OpenSalesOrderStatistics()
     begin
         CalcInvDiscForHeader;
         CreateDimSetForPrepmtAccDefaultDim;
-        Commit;
+        Commit();
         PAGE.RunModal(PAGE::"Sales Order Statistics", Rec);
     end;
 
@@ -4726,16 +4880,16 @@ table 36 "Sales Header"
             TempSalesLine := SalesLine;
             if SalesLine.Nonstock then begin
                 SalesLine.Nonstock := false;
-                SalesLine.Modify;
+                SalesLine.Modify();
             end;
 
             if ATOLink.AsmExistsForSalesLine(TempSalesLine) then begin
                 TempATOLink := ATOLink;
-                TempATOLink.Insert;
-                ATOLink.Delete;
+                TempATOLink.Insert();
+                ATOLink.Delete();
             end;
 
-            TempSalesLine.Insert;
+            TempSalesLine.Insert();
             OnAfterInsertTempSalesLine(SalesLine, TempSalesLine);
             SalesLineReserve.CopyReservEntryToTemp(TempReservEntry, SalesLine);
             RecreateReqLine(SalesLine, 0, true);
@@ -4748,11 +4902,11 @@ table 36 "Sales Header"
         ItemChargeAssgntSales.SetRange("Document No.", "No.");
         if ItemChargeAssgntSales.FindSet then begin
             repeat
-                TempItemChargeAssgntSales.Init;
+                TempItemChargeAssgntSales.Init();
                 TempItemChargeAssgntSales := ItemChargeAssgntSales;
-                TempItemChargeAssgntSales.Insert;
+                TempItemChargeAssgntSales.Insert();
             until ItemChargeAssgntSales.Next = 0;
-            ItemChargeAssgntSales.DeleteAll;
+            ItemChargeAssgntSales.DeleteAll();
         end;
     end;
 
@@ -4764,8 +4918,9 @@ table 36 "Sales Header"
         if IsHandled then
             exit;
 
-        SalesLine.Init;
+        SalesLine.Init();
         SalesLine."Line No." := SalesLine."Line No." + 10000;
+        SalesLine."Price Calculation Method" := "Price Calculation Method";
         SalesLine.Validate(Type, TempSalesLine.Type);
         OnCreateSalesLineOnAfterAssignType(SalesLine, TempSalesLine);
         if TempSalesLine."No." = '' then begin
@@ -4786,8 +4941,8 @@ table 36 "Sales Header"
             end;
             SalesLine.Validate("Shipment Date", TempSalesLine."Shipment Date");
         end;
-        OnBeforeSalesLineInsert(SalesLine, TempSalesLine);
-        SalesLine.Insert;
+        OnBeforeSalesLineInsert(SalesLine, TempSalesLine, Rec);
+        SalesLine.Insert();
         OnAfterCreateSalesLine(SalesLine, TempSalesLine);
     end;
 
@@ -4803,18 +4958,18 @@ table 36 "Sales Header"
                 if TempItemChargeAssgntSales.FindSet then begin
                     repeat
                         TempInteger.FindFirst;
-                        ItemChargeAssgntSales.Init;
+                        ItemChargeAssgntSales.Init();
                         ItemChargeAssgntSales := TempItemChargeAssgntSales;
                         ItemChargeAssgntSales."Document Line No." := TempInteger.Number;
                         ItemChargeAssgntSales.Validate("Unit Cost", 0);
-                        ItemChargeAssgntSales.Insert;
+                        ItemChargeAssgntSales.Insert();
                     until TempItemChargeAssgntSales.Next = 0;
-                    TempInteger.Delete;
+                    TempInteger.Delete();
                 end;
             until TempSalesLine.Next = 0;
 
         ClearItemAssgntSalesFilter(TempItemChargeAssgntSales);
-        TempItemChargeAssgntSales.DeleteAll;
+        TempItemChargeAssgntSales.DeleteAll();
     end;
 
     local procedure UpdateOutboundWhseHandlingTime()
@@ -4828,7 +4983,7 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(TRUE, false)]
-    [Scope('OnPrem')]
+    [Obsolete('Function scope will be changed to OnPrem', '15.1')]
     procedure OnCheckSalesPostRestrictions()
     begin
     end;
@@ -4930,7 +5085,7 @@ table 36 "Sales Header"
             BatchConfirm::Update:
                 UpdateSalesLinesByFieldNo(SalesLine.FieldNo("Deferral Code"), false);
         end;
-        Commit;
+        Commit();
     end;
 
     procedure GetSelectedPaymentServicesText(): Text
@@ -5115,7 +5270,7 @@ table 36 "Sales Header"
         OnAfterCopyShipToCustomerAddressFieldsFromCustomer(Rec, SellToCustomer);
     end;
 
-    local procedure CopyShipToCustomerAddressFieldsFromShipToAddr(ShipToAddr: Record "Ship-to Address")
+    procedure SetShipToCustomerAddressFieldsFromShipToAddr(ShipToAddr: Record "Ship-to Address")
     var
         IsHandled: Boolean;
     begin
@@ -5146,7 +5301,7 @@ table 36 "Sales Header"
         OnAfterCopyShipToCustomerAddressFieldsFromShipToAddr(Rec, ShipToAddr);
     end;
 
-    local procedure CopyBillToCustomerAddressFieldsFromCustomer(var BillToCustomer: Record Customer)
+    procedure SetBillToCustomerAddressFieldsFromCustomer(var BillToCustomer: Record Customer)
     begin
         "Bill-to Customer Template Code" := '';
         "Bill-to Name" := BillToCustomer.Name;
@@ -5172,7 +5327,7 @@ table 36 "Sales Header"
         end else
             "Payment Method Code" := BillToCustomer."Payment Method Code";
 
-        GLSetup.Get;
+        GLSetup.Get();
         if GLSetup."Bill-to/Sell-to VAT Calc." = GLSetup."Bill-to/Sell-to VAT Calc."::"Bill-to/Pay-to No." then begin
             "VAT Bus. Posting Group" := BillToCustomer."VAT Bus. Posting Group";
             "VAT Country/Region Code" := BillToCustomer."Country/Region Code";
@@ -5183,6 +5338,7 @@ table 36 "Sales Header"
         "Currency Code" := BillToCustomer."Currency Code";
         "Customer Price Group" := BillToCustomer."Customer Price Group";
         "Prices Including VAT" := BillToCustomer."Prices Including VAT";
+        "Price Calculation Method" := Cust.GetPriceCalculationMethod();
         "Allow Line Disc." := BillToCustomer."Allow Line Disc.";
         "Invoice Disc. Code" := BillToCustomer."Invoice Disc. Code";
         "Customer Disc. Group" := BillToCustomer."Customer Disc. Group";
@@ -5364,11 +5520,11 @@ table 36 "Sales Header"
             OpportunityEntry.SetRange("Opportunity No.", "Opportunity No.");
             OpportunityEntry.ModifyAll(Active, false);
 
-            OpportunityEntry.Init;
+            OpportunityEntry.Init();
             OpportunityEntry.Validate("Opportunity No.", Opp."No.");
 
-            OpportunityEntry.LockTable;
-            OpportunityEntry."Entry No." := GetOpportunityEntryNo;
+            OpportunityEntry.LockTable();
+            OpportunityEntry."Entry No." := OpportunityEntry.GetLastEntryNo() + 1;
             OpportunityEntry."Sales Cycle Code" := Opp."Sales Cycle Code";
             OpportunityEntry."Contact No." := Opp."Contact No.";
             OpportunityEntry."Contact Company No." := Opp."Contact Company No.";
@@ -5384,17 +5540,8 @@ table 36 "Sales Header"
         Opp.Find;
         Opp."Sales Document Type" := Opp."Sales Document Type"::" ";
         Opp."Sales Document No." := '';
-        Opp.Modify;
+        Opp.Modify();
         "Opportunity No." := '';
-    end;
-
-    local procedure GetOpportunityEntryNo(): Integer
-    var
-        OpportunityEntry: Record "Opportunity Entry";
-    begin
-        if OpportunityEntry.FindLast then
-            exit(OpportunityEntry."Entry No." + 1);
-        exit(1);
     end;
 
     local procedure GetOpportunityEntryEstimatedValue(): Decimal
@@ -5425,7 +5572,7 @@ table 36 "Sales Header"
 
     local procedure InitFromContact(ContactNo: Code[20]; CustomerNo: Code[20]; ContactCaption: Text): Boolean
     begin
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
         if (ContactNo = '') and (CustomerNo = '') then begin
@@ -5443,7 +5590,7 @@ table 36 "Sales Header"
 
     local procedure InitFromTemplate(TemplateCode: Code[20]; TemplateCaption: Text): Boolean
     begin
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetRange("Document Type", "Document Type");
         SalesLine.SetRange("Document No.", "No.");
         if TemplateCode = '' then begin
@@ -5477,7 +5624,7 @@ table 36 "Sales Header"
             if Cust.Get("Sell-to Customer No.") then
                 if Cust."Tax Area Code" = '' then begin
                     Cust."Tax Area Code" := "Tax Area Code";
-                    Cust.Modify;
+                    Cust.Modify();
                 end;
         end else
             TaxArea.Get("Tax Area Code");
@@ -5556,7 +5703,7 @@ table 36 "Sales Header"
             Contact.Get(Contact."Company No.");
         if not Contact.ContactToCustBusinessRelationExist then
             if ConfirmManagement.GetResponse(SelectCustomerTemplateQst, false) then begin
-                Commit;
+                Commit();
                 exit(Contact.LookupCustomerTemplate);
             end;
     end;
@@ -5810,6 +5957,27 @@ table 36 "Sales Header"
         OnAfterTestQuantityShippedField(SalesLine);
     end;
 
+    procedure TestStatusIsNotPendingApproval() NotPending: Boolean;
+    begin
+        NotPending := Status in [Status::Open, Status::"Pending Prepayment", Status::Released];
+
+        OnTestStatusIsNotPendingApproval(Rec, NotPending);
+    end;
+
+    procedure TestStatusIsNotPendingPrepayment() NotPending: Boolean;
+    begin
+        NotPending := Status in [Status::Open, Status::"Pending Approval", Status::Released];
+
+        OnTestStatusIsNotPendingPrepayment(Rec, NotPending);
+    end;
+
+    procedure TestStatusIsNotReleased() NotReleased: Boolean;
+    begin
+        NotReleased := Status in [Status::Open, Status::"Pending Approval", Status::"Pending Prepayment"];
+
+        OnTestStatusIsNotReleased(Rec, NotReleased);
+    end;
+
     procedure TestStatusOpen()
     begin
         OnBeforeTestStatusOpen(Rec);
@@ -5863,7 +6031,7 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInitNoSeries(var SalesHeader: Record "Sales Header")
+    local procedure OnAfterInitNoSeries(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header")
     begin
     end;
 
@@ -5944,6 +6112,11 @@ table 36 "Sales Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetSalesSetup(SalesHeader: Record "Sales Header"; var SalesReceivablesSetup: Record "Sales & Receivables Setup"; CalledByFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetDocTypeText(var SalesHeader: Record "Sales Header"; var TypeText: Text[50])
     begin
     end;
 
@@ -6053,6 +6226,11 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeAssistEdit(var SalesHeader: Record "Sales Header"; OldSalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckCreditLimit(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
@@ -6064,6 +6242,11 @@ table 36 "Sales Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckCreditLimitIfLineNotInsertedYet(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckShipmentInfo(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; BillTo: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -6093,6 +6276,11 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteSalesLines(var SalesLine: Record "Sales Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeGetNoSeriesCode(var SalesHeader: Record "Sales Header"; SalesSetup: Record "Sales & Receivables Setup"; var NoSeriesCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
@@ -6103,12 +6291,17 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetShippingTime(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CalledByFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeInitInsert(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInitRecord(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    local procedure OnBeforeInitRecord(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean; xSalesHeader: Record "Sales Header")
     begin
     end;
 
@@ -6118,7 +6311,52 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupAppliesToDocNo(var SalesHeader: Record "Sales Header"; CustLedgEntry: Record "Cust. Ledger Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupBillToPostCode(var SalesHeader: Record "Sales Header"; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupSellToPostCode(var SalesHeader: Record "Sales Header"; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupShipToPostCode(var SalesHeader: Record "Sales Header"; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupShippingNoSeries(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupReturnReceiptNoSeries(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateCurrencyFactor(var SalesHeader: Record "Sales Header"; var Updated: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateBillToPostCode(var SalesHeader: Record "Sales Header"; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateSellToPostCode(var SalesHeader: Record "Sales Header"; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateShipToPostCode(var SalesHeader: Record "Sales Header"; var PostCodeRec: Record "Post Code")
     begin
     end;
 
@@ -6143,7 +6381,7 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
+    local procedure OnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary; SalesHeader: Record "Sales Header")
     begin
     end;
 
@@ -6154,6 +6392,11 @@ table 36 "Sales Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetSecurityFilterOnRespCenter(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateSellToCust(var SalesHeader: Record "Sales Header"; var Contact: Record Contact; var Customer: Record Customer; ContactNo: Code[20])
     begin
     end;
 
@@ -6188,6 +6431,11 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCollectParamsInBufferForCreateDimSetOnAfterSetTempSalesLineFilters(var TempSalesLine: Record "Sales Line" temporary; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCopySelltoCustomerAddressFieldsFromCustomerOnAfterAssignRespCenter(var SalesHeader: Record "Sales Header"; Customer: Record Customer; CallingFieldNo: Integer)
     begin
     end;
@@ -6214,6 +6462,16 @@ table 36 "Sales Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnInitInsertOnBeforeInitRecord(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitRecordOnBeforeAssignShipmentDate(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertTempSalesLineInBufferOnBeforeTempSalesLineInsert(var TempSalesLine: Record "Sales Line" temporary; SalesLine: Record "Sales Line")
     begin
     end;
 
@@ -6258,6 +6516,11 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateBillToCust(var SalesHeader: Record "Sales Header"; Contact: Record Contact)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateSellToCont(var SalesHeader: Record "Sales Header"; Customer: Record Customer; Contact: Record Contact)
     begin
     end;
@@ -6269,6 +6532,21 @@ table 36 "Sales Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateSalesLines(var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateAppliesToDocNo(var SalesHeader: Record "Sales Header"; var CustLedgEntry: Record "Cust. Ledger Entry");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateBillToCustomerName(var SalesHeader: Record "Sales Header"; var Customer: Record Customer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateSellToCustomerName(var SalesHeader: Record "Sales Header"; var Customer: Record Customer)
     begin
     end;
 
@@ -6288,7 +6566,52 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnRecreateSalesLinesOnBeforeSalesLineDeleteAll(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTestStatusIsNotPendingApproval(SalesHeader: Record "Sales Header"; var NotPending: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTestStatusIsNotPendingPrepayment(SalesHeader: Record "Sales Header"; var NotPending: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTestStatusIsNotReleased(SalesHeader: Record "Sales Header"; var NotReleased: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateAllLineDimOnBeforeSalesLineModify(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnUpdateSalesLinesByFieldNoOnBeforeSalesLineModify(var SalesLine: Record "Sales Line"; ChangedFieldNo: Integer; CurrentFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateBillToCustOnBeforeContactIsNotRelatedToAnyCostomerErr(var SalesHeader: Record "Sales Header"; Contact: Record Contact; var ContactBusinessRelation: Record "Contact Business Relation"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateSellToCustOnAfterSetFromSearchContact(var SalesHeader: Record "Sales Header"; SearchContact: Record Contact)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateSellToCustOnBeforeContactIsNotRelatedToAnyCostomerErr(var SalesHeader: Record "Sales Header"; Contact: Record Contact; var ContactBusinessRelation: Record "Contact Business Relation"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateBillToCustomerNoOnAfterConfirmed(var SalesHeader: Record "Sales Header");
     begin
     end;
 
@@ -6318,12 +6641,27 @@ table 36 "Sales Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeCalculatePrepaymentDueDate(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnValidatePricesIncludingVATOnBeforeSalesLineModify(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; Currency: Record Currency; RecalculatePrice: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateShippingAgentCodeOnBeforeUpdateLines(var SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; HideValidationDialog: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetFullDocTypeTxt(var SalesHeader: Record "Sales Header"; var FullDocTypeTxt: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCollectParamsInBufferForCreateDimSetOnBeforeInsertTempSalesLineInBuffer(var GenPostingSetup: Record "General Posting Setup"; var DefaultDimension: Record "Default Dimension")
     begin
     end;
 }

@@ -44,7 +44,7 @@ codeunit 1372 "Purchase Batch Post Mgt."
         BatchProcessingMgt.AddParameter(BatchPostParameterTypes.ReplaceDocumentDate, ReplaceDocumentDate);
 
         PurchaseBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
-        Commit;
+        Commit();
         if PurchaseBatchPostMgt.Run(PurchaseHeader) then;
         BatchProcessingMgt.ResetBatchID;
         if GuiAllowed then begin
@@ -70,7 +70,7 @@ codeunit 1372 "Purchase Batch Post Mgt."
         ErrorMessageMgt.Activate(ErrorMessageHandler);
         ErrorMessageMgt.PushContext(ErrorContextElement, DATABASE::"Purchase Header", 0, BatchPostingMsg);
         PurchaseBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
-        Commit;
+        Commit();
         if PurchaseBatchPostMgt.Run(PurchaseHeader) then;
         BatchProcessingMgt.ResetBatchID;
 
@@ -137,12 +137,12 @@ codeunit 1372 "Purchase Batch Post Mgt."
     var
         PurchaseLine: Record "Purchase Line";
     begin
-        PurchaseLine.Reset;
+        PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         if PurchaseLine.FindFirst then begin
             CODEUNIT.Run(CODEUNIT::"Purch.-Calc.Discount", PurchaseLine);
-            Commit;
+            Commit();
             PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
         end;
     end;
@@ -195,17 +195,24 @@ codeunit 1372 "Purchase Batch Post Mgt."
     local procedure HandleOnCustomProcessing(var RecRef: RecordRef; var Handled: Boolean; var KeepParameters: Boolean)
     var
         PurchaseHeader: Record "Purchase Header";
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         PurchasePostViaJobQueue: Codeunit "Purchase Post via Job Queue";
     begin
         RecRef.SetTable(PurchaseHeader);
 
-        PurchasePostViaJobQueue.EnqueuePurchDocWithUI(PurchaseHeader, false);
-        if not IsNullGuid(PurchaseHeader."Job Queue Entry ID") then begin
-            Commit;
-            KeepParameters := true;
+        PurchasesPayablesSetup.Get();
+        if PurchasesPayablesSetup."Post with Job Queue" then begin
+            PurchaseHeader."Print Posted Documents" :=
+                PurchaseHeader."Print Posted Documents" and PurchasesPayablesSetup."Post & Print with Job Queue";
+            PurchasePostViaJobQueue.EnqueuePurchDocWithUI(PurchaseHeader, false);
+            if not IsNullGuid(PurchaseHeader."Job Queue Entry ID") then begin
+                Commit();
+                KeepParameters := true;
+            end;
+            PurchaseHeader."Print Posted Documents" := false;
+            RecRef.GetTable(PurchaseHeader);
+            Handled := true;
         end;
-        RecRef.GetTable(PurchaseHeader);
-        Handled := true;
     end;
 
     [IntegrationEvent(false, false)]

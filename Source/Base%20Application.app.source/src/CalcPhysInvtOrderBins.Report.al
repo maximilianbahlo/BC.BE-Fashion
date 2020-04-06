@@ -13,6 +13,7 @@ report 5885 "Calc. Phys. Invt. Order (Bins)"
             trigger OnAfterGetRecord()
             var
                 Item: Record Item;
+                IsHandled: Boolean;
             begin
                 Location.Get("Location Code");
                 Location.TestField("Bin Mandatory");
@@ -27,7 +28,7 @@ report 5885 "Calc. Phys. Invt. Order (Bins)"
                 LastItemNo := '';
                 LastVariantCode := '';
 
-                WhseEntry.Reset;
+                WhseEntry.Reset();
                 WhseEntry.SetCurrentKey("Location Code", "Bin Code", "Item No.", "Variant Code");
                 WhseEntry.SetRange("Location Code", "Location Code");
                 WhseEntry.SetRange("Bin Code", Code);
@@ -44,14 +45,19 @@ report 5885 "Calc. Phys. Invt. Order (Bins)"
                                     LastBinCode := WhseEntry."Bin Code";
                                     LastItemNo := WhseEntry."Item No.";
                                     LastVariantCode := WhseEntry."Variant Code";
-                                    if PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
-                                         WhseEntry."Item No.", WhseEntry."Variant Code",
-                                         WhseEntry."Location Code",
-                                         WhseEntry."Bin Code",
-                                         ErrorText,
-                                         PhysInvtOrderLine) = 0
-                                    then
-                                        CreateNewPhysInvtOrderLine;
+                                    IsHandled := false;
+                                    OnBeforeCreateNewPhysInvtOrderLineForWhseEntry(
+                                      Item, WhseEntry, PhysInvtOrderHeader, PhysInvtOrderLine, ErrorText, NextLineNo,
+                                      CalcQtyExpected, LastItemLedgEntryNo, LineCount, IsHandled);
+                                    if not IsHandled then
+                                        if PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
+                                             WhseEntry."Item No.", WhseEntry."Variant Code",
+                                             WhseEntry."Location Code",
+                                             WhseEntry."Bin Code",
+                                             ErrorText,
+                                             PhysInvtOrderLine) = 0
+                                        then
+                                            CreateNewPhysInvtOrderLine;
                                 end else
                                     ItemsBlocked := true;
                     until WhseEntry.Next = 0;
@@ -73,10 +79,10 @@ report 5885 "Calc. Phys. Invt. Order (Bins)"
                 PhysInvtOrderHeader.TestField("No.");
                 PhysInvtOrderHeader.TestField(Status, PhysInvtOrderHeader.Status::Open);
 
-                PhysInvtOrderHeader.LockTable;
-                PhysInvtOrderLine.LockTable;
+                PhysInvtOrderHeader.LockTable();
+                PhysInvtOrderLine.LockTable();
 
-                PhysInvtOrderLine.Reset;
+                PhysInvtOrderLine.Reset();
                 PhysInvtOrderLine.SetRange("Document No.", PhysInvtOrderHeader."No.");
                 if PhysInvtOrderLine.FindLast then
                     NextLineNo := PhysInvtOrderLine."Line No." + 10000
@@ -172,10 +178,21 @@ report 5885 "Calc. Phys. Invt. Order (Bins)"
             PhysInvtOrderLine.CreateDim(DATABASE::Item, PhysInvtOrderLine."Item No.");
             if CalcQtyExpected then
                 PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
-            PhysInvtOrderLine.Modify;
+            OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine, CalcQtyExpected);
+            PhysInvtOrderLine.Modify();
             NextLineNo := NextLineNo + 10000;
             LineCount := LineCount + 1;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateNewPhysInvtOrderLineForWhseEntry(Item: Record Item; WarehouseEntry: Record "Warehouse Entry"; PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var ErrorText: Text; var NextLineNo: Integer; CalcQtyExpected: Boolean; var LastItemLedgEntryNo: Integer; var LineCount: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePhysInvtOrderLineModify(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; CalcQtyExpected: Boolean)
+    begin
     end;
 }
 

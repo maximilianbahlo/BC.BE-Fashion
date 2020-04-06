@@ -352,7 +352,7 @@ page 126 "Cust. Ledg. Entries Preview"
         if TempDetailedCustLedgEntry2.Find('-') then
             repeat
                 TempDetailedCustLedgEntry := TempDetailedCustLedgEntry2;
-                TempDetailedCustLedgEntry.Insert;
+                TempDetailedCustLedgEntry.Insert();
             until TempDetailedCustLedgEntry2.Next = 0;
     end;
 

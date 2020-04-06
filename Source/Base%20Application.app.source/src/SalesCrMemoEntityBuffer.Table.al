@@ -33,7 +33,7 @@ table 5507 "Sales Cr. Memo Entity Buffer"
         {
             Caption = 'Bill-to Name';
             DataClassification = CustomerContent;
-            TableRelation = Customer;
+            TableRelation = Customer.Name;
             ValidateTableRelation = false;
         }
         field(7; "Bill-to Address"; Text[100])
@@ -60,6 +60,11 @@ table 5507 "Sales Cr. Memo Entity Buffer"
         field(10; "Bill-to Contact"; Text[100])
         {
             Caption = 'Bill-to Contact';
+            DataClassification = CustomerContent;
+        }
+        field(20; "Posting Date"; Date)
+        {
+            Caption = 'Posting Date';
             DataClassification = CustomerContent;
         }
         field(23; "Payment Terms Code"; Code[10])
@@ -117,12 +122,10 @@ table 5507 "Sales Cr. Memo Entity Buffer"
             DataClassification = CustomerContent;
             TableRelation = "Salesperson/Purchaser";
         }
-        field(52; "Applies-to Doc. Type"; Option)
+        field(52; "Applies-to Doc. Type"; Enum "Gen. Journal Document Type")
         {
             Caption = 'Applies-to Doc. Type';
             DataClassification = CustomerContent;
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
         }
         field(53; "Applies-to Doc. No."; Code[20])
         {

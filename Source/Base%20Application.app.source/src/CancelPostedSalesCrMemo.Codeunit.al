@@ -14,7 +14,7 @@ codeunit 1339 "Cancel Posted Sales Cr. Memo"
         CODEUNIT.Run(CODEUNIT::"Sales-Post", SalesHeader);
         SetTrackInfoForCancellation(Rec);
 
-        Commit;
+        Commit();
     end;
 
     var
@@ -243,7 +243,7 @@ codeunit 1339 "Cancel Posted Sales Cr. Memo"
         PostingDate: Date;
     begin
         PostingDate := WorkDate;
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
 
         if NoSeriesManagement.TryGetNextNo(SalesReceivablesSetup."Invoice Nos.", PostingDate) = '' then
             ErrorHelperHeader(ErrorType::SerieNumInv, SalesCrMemoHeader);
@@ -256,7 +256,7 @@ codeunit 1339 "Cancel Posted Sales Cr. Memo"
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
         if (SalesCrMemoHeader."External Document No." = '') and SalesReceivablesSetup."Ext. Doc. No. Mandatory" then
             ErrorHelperHeader(ErrorType::ExtDocErr, SalesCrMemoHeader);
     end;
@@ -274,6 +274,7 @@ codeunit 1339 "Cancel Posted Sales Cr. Memo"
     local procedure TestGenPostingSetup(SalesCrMemoLine: Record "Sales Cr.Memo Line")
     var
         GenPostingSetup: Record "General Posting Setup";
+        Item: Record Item;
     begin
         with GenPostingSetup do begin
             Get(SalesCrMemoLine."Gen. Bus. Posting Group", SalesCrMemoLine."Gen. Prod. Posting Group");
@@ -284,8 +285,9 @@ codeunit 1339 "Cancel Posted Sales Cr. Memo"
             TestField("Sales Line Disc. Account");
             TestGLAccount("Sales Line Disc. Account", SalesCrMemoLine);
             if SalesCrMemoLine.Type = SalesCrMemoLine.Type::Item then begin
-                TestField("COGS Account");
-                TestGLAccount("COGS Account", SalesCrMemoLine);
+                Item.Get(SalesCrMemoLine."No.");
+                if Item.IsInventoriableType then
+                    TestGLAccount(GetCOGSAccount, SalesCrMemoLine);
             end;
         end;
     end;

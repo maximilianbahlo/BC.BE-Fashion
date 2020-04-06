@@ -233,7 +233,7 @@ page 6638 "Get Return Receipt Lines"
     var
         ReturnRcptLine: Record "Return Receipt Line";
     begin
-        TempReturnRcptLine.Reset;
+        TempReturnRcptLine.Reset();
         TempReturnRcptLine.CopyFilters(Rec);
         TempReturnRcptLine.SetRange("Document No.", "Document No.");
         if not TempReturnRcptLine.FindFirst then begin
@@ -242,7 +242,7 @@ page 6638 "Get Return Receipt Lines"
             if not ReturnRcptLine.FindFirst then
                 exit(false);
             TempReturnRcptLine := ReturnRcptLine;
-            TempReturnRcptLine.Insert;
+            TempReturnRcptLine.Insert();
         end;
         if "Line No." = TempReturnRcptLine."Line No." then
             exit(true);

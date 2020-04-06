@@ -56,7 +56,7 @@ page 5160 "Sales Order Archive Subform"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
@@ -241,6 +241,18 @@ page 5160 "Sales Order Archive Subform"
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the job number that the archived document was linked to.';
+                    Visible = false;
+                }
+                field("Job Task No."; "Job Task No.")
+                {
+                    ApplicationArea = Jobs;
+                    ToolTip = 'Specifies the number of the related job task.';
+                    Visible = false;
+                }
+                field("Job Contract Entry No."; "Job Contract Entry No.")
+                {
+                    ApplicationArea = Jobs;
+                    ToolTip = 'Specifies the entry number of the job planning line that the sales line is linked to.';
                     Visible = false;
                 }
                 field("Outbound Whse. Handling Time"; "Outbound Whse. Handling Time")

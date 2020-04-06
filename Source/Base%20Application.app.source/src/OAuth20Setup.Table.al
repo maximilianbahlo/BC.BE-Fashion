@@ -116,6 +116,11 @@ table 1140 "OAuth 2.0 Setup"
             Caption = 'Latest Datetime';
             Editable = false;
         }
+        field(20; "Access Token Due DateTime"; DateTime)
+        {
+            Caption = 'Access Token Due DateTime';
+            Editable = false;
+        }
     }
 
     keys
@@ -234,6 +239,7 @@ table 1140 "OAuth 2.0 Setup"
             Result := OAuth20Mgt.RefreshAndSaveAccessToken(Rec, MessageText);
     end;
 
+    [NonDebuggable]
     procedure InvokeRequest(RequestJSON: Text; var ResponseJSON: Text; var HttpError: Text; RetryOnCredentialsFailure: Boolean) Result: Boolean
     var
         Processed: Boolean;

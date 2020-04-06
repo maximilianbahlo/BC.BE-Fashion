@@ -47,7 +47,7 @@ report 7318 "Whse.-Shipment - Create Pick"
                     SalesLine: Record "Sales Line";
                 begin
                     if not "Warehouse Shipment Line"."Assemble to Order" then
-                        CurrReport.Break;
+                        CurrReport.Break();
 
                     SalesLine.Get("Warehouse Shipment Line"."Source Subtype",
                       "Warehouse Shipment Line"."Source No.",
@@ -66,14 +66,14 @@ report 7318 "Whse.-Shipment - Create Pick"
                 if Location."Directed Put-away and Pick" then
                     CheckBin(0, 0);
 
-                WhseWkshLine.Reset;
+                WhseWkshLine.Reset();
                 WhseWkshLine.SetCurrentKey(
                   "Whse. Document Type", "Whse. Document No.", "Whse. Document Line No.");
                 WhseWkshLine.SetRange(
                   "Whse. Document Type", WhseWkshLine."Whse. Document Type"::Shipment);
                 WhseWkshLine.SetRange("Whse. Document No.", WhseShptHeader."No.");
-
                 WhseWkshLine.SetRange("Whse. Document Line No.", "Line No.");
+                OnAfterSetWhseWkshLineFilters(WhseWkshLine, "Warehouse Shipment Line", WhseShptHeader);
                 if not WhseWkshLine.FindFirst then begin
                     TestField("Qty. per Unit of Measure");
                     CalcFields("Pick Qty. (Base)", "Pick Qty.");
@@ -354,6 +354,11 @@ report 7318 "Whse.-Shipment - Create Pick"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostReport(var FirstActivityNo: Code[20]; var LastActivityNo: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetWhseWkshLineFilters(var WhseWkshLine: Record "Whse. Worksheet Line"; WhseShipmentLine: Record "Warehouse Shipment Line"; WhseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
 

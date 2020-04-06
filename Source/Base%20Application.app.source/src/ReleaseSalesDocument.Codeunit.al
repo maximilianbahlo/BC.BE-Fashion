@@ -57,7 +57,7 @@ codeunit 414 "Release Sales Document"
             OnBeforeSalesLineFind(SalesLine, SalesHeader);
             if not SalesLine.Find('-') then
                 Error(Text001, "Document Type", "No.");
-            InvtSetup.Get;
+            InvtSetup.Get();
             if InvtSetup."Location Mandatory" then begin
                 SalesLine.SetRange(Type, SalesLine.Type::Item);
                 if SalesLine.FindSet then
@@ -72,11 +72,11 @@ codeunit 414 "Release Sales Document"
 
             SalesLine.SetRange("Drop Shipment", false);
             NotOnlyDropShipment := SalesLine.FindFirst;
-            SalesLine.Reset;
+            SalesLine.Reset();
 
             OnBeforeCalcInvDiscount(SalesHeader, PreviewMode);
 
-            SalesSetup.Get;
+            SalesSetup.Get();
             if SalesSetup."Calc. Inv. Discount" then begin
                 PostingDate := "Posting Date";
                 PrintPostedDocuments := "Print Posted Documents";
@@ -162,10 +162,10 @@ codeunit 414 "Release Sales Document"
 
         with SalesHeader do
             if ("Document Type" = "Document Type"::Order) and PrepaymentMgt.TestSalesPayment(SalesHeader) then begin
-                if Status <> Status::"Pending Prepayment" then begin
+                if TestStatusIsNotPendingPrepayment then begin
                     Status := Status::"Pending Prepayment";
                     Modify;
-                    Commit;
+                    Commit();
                 end;
                 Error(Text005, "Document Type", "No.");
             end;
@@ -239,8 +239,9 @@ codeunit 414 "Release Sales Document"
         TempVATAmountLine1: Record "VAT Amount Line" temporary;
     begin
         SalesLine.SetSalesHeader(SalesHeader);
-        SalesLine.CalcVATAmountLines(0, SalesHeader, SalesLine, TempVATAmountLine0);
-        SalesLine.CalcVATAmountLines(1, SalesHeader, SalesLine, TempVATAmountLine1);
+        // 0 = General, 1 = Invoicing, 2 = Shipping
+        SalesLine.CalcVATAmountLines(0, SalesHeader, SalesLine, TempVATAmountLine0, false);
+        SalesLine.CalcVATAmountLines(1, SalesHeader, SalesLine, TempVATAmountLine1, false);
         LinesWereModified :=
           SalesLine.UpdateVATOnLines(0, SalesHeader, SalesLine, TempVATAmountLine0) or
           SalesLine.UpdateVATOnLines(1, SalesHeader, SalesLine, TempVATAmountLine1);

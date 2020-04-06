@@ -4,13 +4,11 @@ table 5475 "Sales Invoice Entity Aggregate"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Sales Document Type")
         {
             Caption = 'Document Type';
             DataClassification = CustomerContent;
             InitValue = Invoice;
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(2; "Sell-to Customer No."; Code[20])
         {
@@ -45,7 +43,7 @@ table 5475 "Sales Invoice Entity Aggregate"
         {
             Caption = 'Bill-to Name';
             DataClassification = CustomerContent;
-            TableRelation = Customer;
+            TableRelation = Customer.Name;
             ValidateTableRelation = false;
         }
         field(7; "Bill-to Address"; Text[100])
@@ -218,7 +216,7 @@ table 5475 "Sales Invoice Entity Aggregate"
         {
             Caption = 'Sell-to Customer Name';
             DataClassification = CustomerContent;
-            TableRelation = Customer;
+            TableRelation = Customer.Name;
             ValidateTableRelation = false;
         }
         field(81; "Sell-to Address"; Text[100])
@@ -379,6 +377,7 @@ table 5475 "Sales Invoice Entity Aggregate"
             ObsoleteState = Removed;
             OptionCaption = 'Not Sent,In Process,Finished,Error', Locked = true;
             OptionMembers = "Not Sent","In Process",Finished,Error;
+            ObsoleteTag = '15.0';
         }
         field(170; IsTest; Boolean)
         {

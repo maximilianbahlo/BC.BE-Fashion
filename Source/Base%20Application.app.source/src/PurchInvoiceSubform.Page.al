@@ -121,7 +121,7 @@ page 55 "Purch. Invoice Subform"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.';
                     Visible = false;
 
@@ -387,6 +387,11 @@ page 55 "Purch. Invoice Subform"
                     ApplicationArea = Jobs;
                     ToolTip = 'Specifies the number of the related job task.';
                     Visible = false;
+
+                    trigger OnValidate()
+                    begin
+                        ShowShortcutDimCode(ShortcutDimCode);
+                    end;
                 }
                 field("Job Line Type"; "Job Line Type")
                 {
@@ -978,8 +983,9 @@ page 55 "Purch. Invoice Subform"
                     PromotedCategory = Category8;
                     PromotedIsBig = true;
                     PromotedOnly = true;
+                    Visible = IsSaaSExcelAddinEnabled;
                     ToolTip = 'Send the data in the sub page to an Excel file for analysis or editing';
-                    Visible = IsSaasExcelAddinEnabled;
+                    AccessByPermission = System "Allow Action Export To Excel" = X;
 
                     trigger OnAction()
                     var
@@ -1014,7 +1020,7 @@ page 55 "Purch. Invoice Subform"
         ReservePurchLine: Codeunit "Purch. Line-Reserve";
     begin
         if (Quantity <> 0) and ItemExists("No.") then begin
-            Commit;
+            Commit();
             if not ReservePurchLine.DeleteLineConfirm(Rec) then
                 exit(false);
             ReservePurchLine.DeleteLine(Rec);
@@ -1029,10 +1035,8 @@ page 55 "Purch. Invoice Subform"
     end;
 
     trigger OnInit()
-    var
-        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
     begin
-        PurchasesPayablesSetup.Get;
+        PurchasesPayablesSetup.Get();
         Currency.InitRoundingPrecision;
         TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Purchases);
         IsFoundation := ApplicationAreaMgmtFacade.IsFoundationEnabled;
@@ -1049,14 +1053,9 @@ page 55 "Purch. Invoice Subform"
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
-    var
-        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
     begin
         InitType;
-        // Default to Item for the first line and to previous line type for the others
-        if ApplicationAreaMgmtFacade.IsFoundationEnabled then
-            if xRec."Document No." = '' then
-                Type := Type::Item;
+        SetDefaultType();
 
         Clear(ShortcutDimCode);
         UpdateTypeText;
@@ -1066,7 +1065,8 @@ page 55 "Purch. Invoice Subform"
     var
         ServerSetting: Codeunit "Server Setting";
     begin
-        IsSaasExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
+        IsSaaSExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
+        SuppressTotals := CurrentClientType() = ClientType::ODataV4;
 
         SetDimensionsVisibility;
     end;
@@ -1081,6 +1081,7 @@ page 55 "Purch. Invoice Subform"
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         PurchCalcDiscByType: Codeunit "Purch - Calc Disc. By Type";
         DocumentTotals: Codeunit "Document Totals";
+        ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
         ShortcutDimCode: array[8] of Code[20];
         VATAmount: Decimal;
         InvoiceDiscountAmount: Decimal;
@@ -1088,11 +1089,9 @@ page 55 "Purch. Invoice Subform"
         AmountWithDiscountAllowed: Decimal;
         IsFoundation: Boolean;
         InvDiscAmountEditable: Boolean;
-        IsCommentLine: Boolean;
         UnitofMeasureCodeIsChangeable: Boolean;
         CurrPageIsEditable: Boolean;
-        IsSaasExcelAddinEnabled: Boolean;
-        IsBlankNumber: Boolean;
+        IsSaaSExcelAddinEnabled: Boolean;
         TypeAsText: Text[30];
         ItemChargeStyleExpression: Text;
         DimVisible1: Boolean;
@@ -1103,6 +1102,11 @@ page 55 "Purch. Invoice Subform"
         DimVisible6: Boolean;
         DimVisible7: Boolean;
         DimVisible8: Boolean;
+        SuppressTotals: Boolean;
+
+    protected var
+        IsBlankNumber: Boolean;
+        IsCommentLine: Boolean;
 
     procedure ApproveCalcInvDisc()
     begin
@@ -1114,6 +1118,9 @@ page 55 "Purch. Invoice Subform"
     var
         PurchaseHeader: Record "Purchase Header";
     begin
+        if SuppressTotals then
+            exit;
+
         PurchaseHeader.Get("Document Type", "Document No.");
         PurchCalcDiscByType.ApplyInvDiscBasedOnAmt(InvoiceDiscountAmount, PurchaseHeader);
         DocumentTotals.PurchaseDocTotalsNotUpToDate;
@@ -1126,7 +1133,7 @@ page 55 "Purch. Invoice Subform"
         DocumentTotals.PurchaseDocTotalsNotUpToDate;
     end;
 
-    local procedure GetReceipt()
+    procedure GetReceipt()
     begin
         CODEUNIT.Run(CODEUNIT::"Purch.-Get Receipt", Rec);
         DocumentTotals.PurchaseDocTotalsNotUpToDate;
@@ -1156,19 +1163,27 @@ page 55 "Purch. Invoice Subform"
            (xRec."No." <> '')
         then
             CurrPage.SaveRecord;
+
+        OnAfterNoOnAfterValidate(Rec, xRec);
     end;
 
     procedure UpdateEditableOnRow()
     begin
-        UnitofMeasureCodeIsChangeable := Type <> Type::" ";
         IsCommentLine := Type = Type::" ";
+        IsBlankNumber := IsCommentLine;
+        UnitofMeasureCodeIsChangeable := Type <> Type::" ";
+
         CurrPageIsEditable := CurrPage.Editable;
-        IsBlankNumber := ("No." = '') or IsCommentLine;
         InvDiscAmountEditable := CurrPageIsEditable and not PurchasesPayablesSetup."Calc. Inv. Discount";
+
+        OnAfterUpdateEditableOnRow(Rec, IsCommentLine, IsBlankNumber);
     end;
 
     procedure RedistributeTotalsOnAfterValidate()
     begin
+        if SuppressTotals then
+            exit;
+
         CurrPage.SaveRecord;
 
         DocumentTotals.PurchaseRedistributeInvoiceDiscountAmounts(Rec, VATAmount, TotalPurchaseLine);
@@ -1182,6 +1197,9 @@ page 55 "Purch. Invoice Subform"
 
     local procedure CalculateTotals()
     begin
+        if SuppressTotals then
+            exit;
+
         DocumentTotals.PurchaseCheckIfDocumentChanged(Rec, xRec);
         DocumentTotals.CalculatePurchaseSubPageTotals(
           TotalPurchaseHeader, TotalPurchaseLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
@@ -1190,9 +1208,12 @@ page 55 "Purch. Invoice Subform"
 
     procedure DeltaUpdateTotals()
     begin
+        if SuppressTotals then
+            exit;
+
         DocumentTotals.PurchaseDeltaUpdateTotals(Rec, xRec, TotalPurchaseLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
-        CurrPage.SaveRecord;
-        SendLineInvoiceDiscountResetNotification;
+        if "Line Amount" <> xRec."Line Amount" then
+            SendLineInvoiceDiscountResetNotification;
     end;
 
     procedure UpdateTypeText()
@@ -1205,7 +1226,7 @@ page 55 "Purch. Invoice Subform"
         TypeAsText := TempOptionLookupBuffer.FormatOption(RecRef.Field(FieldNo(Type)));
     end;
 
-    local procedure SetItemChargeFieldsStyle()
+    procedure SetItemChargeFieldsStyle()
     begin
         ItemChargeStyleExpression := '';
         if AssignedItemCharge then
@@ -1231,6 +1252,28 @@ page 55 "Purch. Invoice Subform"
         Clear(DimMgt);
     end;
 
+    local procedure SetDefaultType()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeSetDefaultType(Rec, xRec, IsHandled);
+        if not IsHandled then // Set default type Item
+            if ApplicationAreaMgmtFacade.IsFoundationEnabled then
+                if xRec."Document No." = '' then
+                    Type := Type::Item;
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterNoOnAfterValidate(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateEditableOnRow(PurchaseLine: Record "Purchase Line"; var IsCommentLine: Boolean; var IsBlankNumber: Boolean);
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterValidateShortcutDimCode(var PurchaseLine: Record "Purchase Line"; var ShortcutDimCode: array[8] of Code[20]; DimIndex: Integer)
     begin
@@ -1238,6 +1281,11 @@ page 55 "Purch. Invoice Subform"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertExtendedText(var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetDefaultType(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 

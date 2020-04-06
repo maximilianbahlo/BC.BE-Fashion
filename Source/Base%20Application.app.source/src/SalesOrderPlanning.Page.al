@@ -217,7 +217,7 @@ page 99000883 "Sales Order Planning"
 
                         LastShipmentDate := WorkDate;
 
-                        SalesHeader.LockTable;
+                        SalesHeader.LockTable();
                         SalesHeader.Get(SalesHeader."Document Type"::Order, SalesHeader."No.");
 
                         if Choice = 1 then begin
@@ -227,10 +227,10 @@ page 99000883 "Sales Order Planning"
                                         LastShipmentDate := "Expected Delivery Date";
                                 until Next = 0;
                             SalesHeader.Validate("Shipment Date", LastShipmentDate);
-                            SalesHeader.Modify;
+                            SalesHeader.Modify();
                         end
                         else begin
-                            SalesLine.LockTable;
+                            SalesLine.LockTable();
                             if Find('-') then
                                 repeat
                                     SalesLine.Get(
@@ -238,7 +238,7 @@ page 99000883 "Sales Order Planning"
                                       "Sales Order No.",
                                       "Sales Order Line No.");
                                     SalesLine."Shipment Date" := "Expected Delivery Date";
-                                    SalesLine.Modify;
+                                    SalesLine.Modify();
                                 until Next = 0;
                         end;
                         BuildForm;
@@ -294,7 +294,7 @@ page 99000883 "Sales Order Planning"
 
     trigger OnOpenPage()
     begin
-        BuildForm;
+        BuildForm();
     end;
 
     var
@@ -302,8 +302,6 @@ page 99000883 "Sales Order Planning"
         Text001: Label 'There is nothing to plan.';
         SalesHeader: Record "Sales Header";
         ReservEntry: Record "Reservation Entry";
-        ReservEngineMgt: Codeunit "Reservation Engine Mgt.";
-        ReserveSalesline: Codeunit "Sales Line-Reserve";
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         NewStatus: Option Simulated,Planned,"Firm Planned",Released,Finished;
         NewOrderType: Option ItemOrder,ProjectOrder;
@@ -315,9 +313,9 @@ page 99000883 "Sales Order Planning"
 
     procedure BuildForm()
     begin
-        Reset;
-        DeleteAll;
-        MakeLines;
+        Reset();
+        DeleteAll();
+        MakeLines();
         SetRange("Sales Order No.", SalesHeader."No.");
     end;
 
@@ -346,8 +344,8 @@ page 99000883 "Sales Order Planning"
                 "Planning Status" := "Planning Status"::None;
                 SalesLine.CalcFields("Reserved Qty. (Base)");
                 "Planned Quantity" := SalesLine."Reserved Qty. (Base)";
-                ReservEngineMgt.InitFilterAndSortingLookupFor(ReservEntry, false);
-                ReserveSalesline.FilterReservFor(ReservEntry, SalesLine);
+                ReservEntry.InitSortingAndFilters(false);
+                SalesLine.SetReservationFilters(ReservEntry);
                 ReservEntry.SetRange("Reservation Status", ReservEntry."Reservation Status"::Reservation);
                 if ReservEntry.Find('-') then
                     repeat
@@ -389,8 +387,8 @@ page 99000883 "Sales Order Planning"
                   ("Planned Quantity" <> SalesLine."Outstanding Qty. (Base)") or
                   ("Expected Delivery Date" > "Shipment Date");
                 CalculateDisposalPlan(SalesLine."Variant Code", SalesLine."Location Code");
-                Insert;
-            until SalesLine.Next = 0;
+                Insert();
+            until SalesLine.Next() = 0;
     end;
 
     local procedure CalculateDisposalPlan(VariantCode: Code[20]; LocationCode: Code[10])
@@ -426,6 +424,8 @@ page 99000883 "Sales Order Planning"
 
     local procedure CalculatePlanAndDelivDates(Item: Record Item; var NextPlanningDate: Date; var ExpectedDeliveryDate: Date)
     begin
+        OnBeforeCalculatePlanAndDelivDates(Item);
+
         NextPlanningDate := CalcDate(Item."Lot Accumulation Period", NextPlanningDate);
 
         if (Available > 0) or ("Planning Status" <> "Planning Status"::None) then
@@ -448,13 +448,14 @@ page 99000883 "Sales Order Planning"
     begin
         xSalesPlanLine := Rec;
 
-        if not FindSet then
+        if not FindSet() then
             exit;
 
         repeat
             SalesLine.Get(SalesLine."Document Type"::Order, "Sales Order No.", "Sales Order Line No.");
             SalesLine.TestField("Shipment Date");
             SalesLine.CalcFields("Reserved Qty. (Base)");
+            OnCreateOrdersOnBeforeCreateProdOrder(Rec, SalesLine);
             if SalesLine."Outstanding Qty. (Base)" > SalesLine."Reserved Qty. (Base)" then begin
                 if SKU.Get(SalesLine."Location Code", SalesLine."No.", SalesLine."Variant Code") then
                     CreateProdOrder := SKU."Replenishment System" = SKU."Replenishment System"::"Prod. Order"
@@ -505,9 +506,21 @@ page 99000883 "Sales Order Planning"
 
         SetRange("Planning Status");
 
-        BuildForm;
+        BuildForm();
+
+        OnAfterCreateProdOrder(Rec);
 
         CurrPage.Update(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateProdOrder(var SalesPlanningLine: Record "Sales Planning Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculatePlanAndDelivDates(var Item: Record Item)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -517,6 +530,11 @@ page 99000883 "Sales Order Planning"
 
     [IntegrationEvent(false, false)]
     local procedure OnMakeLinesSetOnAfterSetFilters(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateOrdersOnBeforeCreateProdOrder(var SalesPlanningLine: Record "Sales Planning Line"; var SalesLine: Record "Sales Line")
     begin
     end;
 }

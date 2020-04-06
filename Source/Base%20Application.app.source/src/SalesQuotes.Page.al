@@ -221,6 +221,13 @@ page 9300 "Sales Quotes"
         }
         area(factboxes)
         {
+            part("Attached Documents"; "Document Attachment Factbox")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Table ID" = CONST(36),
+                              "No." = FIELD("No."),
+                              "Document Type" = FIELD("Document Type");
+            }
             part(Control1902018507; "Customer Statistics FactBox")
             {
                 ApplicationArea = Basic, Suite;
@@ -308,7 +315,8 @@ page 9300 "Sales Quotes"
                     Promoted = true;
                     PromotedCategory = Category7;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No."),
+                                  "Date Filter" = FIELD("Date Filter");
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'View or edit detailed information about the customer.';
                 }
@@ -345,10 +353,16 @@ page 9300 "Sales Quotes"
                     ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
 
                     trigger OnAction()
+                    var
+                        IsHandled: Boolean;
                     begin
-                        CalcInvDiscForHeader;
-                        Commit;
-                        PAGE.RunModal(PAGE::"Sales Statistics", Rec);
+                        IsHandled := false;
+                        OnBeforeStatisticsAction(Rec, IsHandled);
+                        if not IsHandled then begin
+                            CalcInvDiscForHeader();
+                            Commit();
+                            PAGE.RunModal(PAGE::"Sales Statistics", Rec);
+                        end;
                     end;
                 }
                 action("Co&mments")
@@ -399,6 +413,28 @@ page 9300 "Sales Quotes"
                     begin
                         CheckSalesCheckAllLinesHaveQuantityAssigned;
                         DocPrint.EmailSalesHeader(Rec);
+                    end;
+                }
+                action(AttachAsPDF)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Attach as PDF';
+                    Enabled = QuoteActionsEnabled;
+                    Image = PrintAttachment;
+                    Promoted = true;
+                    PromotedCategory = Category6;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+                    ToolTip = 'Create a PDF file and attach it to the document.';
+
+                    trigger OnAction()
+                    var
+                        SalesHeader: Record "Sales Header";
+                        DocPrint: Codeunit "Document-Print";
+                    begin
+                        SalesHeader := Rec;
+                        CurrPage.SetSelectionFilter(SalesHeader);
+                        DocPrint.PrintSalesHeaderToDocumentAttachment(SalesHeader);
                     end;
                 }
                 action(DeleteOverdueQuotes)
@@ -625,6 +661,11 @@ page 9300 "Sales Quotes"
             exit('Unfavorable');
 
         exit('');
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeStatisticsAction(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
     end;
 }
 

@@ -28,7 +28,7 @@ codeunit 5899 "Calc. Inventory Value-Check"
 
     procedure SetProperties(NewPostingDate: Date; NewCalculatePer: Option; NewByLocation: Boolean; NewByVariant: Boolean; NewShowDialog: Boolean; NewTestMode: Boolean)
     begin
-        TempErrorBuf.DeleteAll;
+        TempErrorBuf.DeleteAll();
         ClearAll;
 
         PostingDate := NewPostingDate;
@@ -38,7 +38,7 @@ codeunit 5899 "Calc. Inventory Value-Check"
         ShowDialog := NewShowDialog;
         TestMode := NewTestMode;
 
-        InvtSetup.Get;
+        InvtSetup.Get();
     end;
 
     procedure RunCheck(var Item: Record Item; var NewErrorBuf: Record "Error Buffer")
@@ -58,10 +58,11 @@ codeunit 5899 "Calc. Inventory Value-Check"
                     if ShowDialog then
                         Window.Update(1, "No.");
 
+                    OnBeforeFindOpenOutboundEntry(Item2, PostingDate);
                     if FindOpenOutboundEntry(Item2) then
                         if not TestMode then
                             Error(Text018, "No.");
-                    if not Adjusted(Item2) then
+                    if not CheckAdjusted(Item2) then
                         AddError(
                           StrSubstNo(Text007, "No."), DATABASE::Item, "No.", 0);
                 until Next = 0;
@@ -70,24 +71,31 @@ codeunit 5899 "Calc. Inventory Value-Check"
             end;
         end;
 
-        TempErrorBuf.Reset;
+        TempErrorBuf.Reset();
         if TempErrorBuf.FindSet then
             repeat
                 NewErrorBuf := TempErrorBuf;
-                NewErrorBuf.Insert;
+                NewErrorBuf.Insert();
             until TempErrorBuf.Next = 0;
     end;
 
-    local procedure Adjusted(Item: Record Item): Boolean
+    local procedure CheckAdjusted(Item: Record Item): Boolean
     var
-        AvgCostAdjmt: Record "Avg. Cost Adjmt. Entry Point";
+        AvgCostAdjmtEntryPoint: Record "Avg. Cost Adjmt. Entry Point";
+        IsAdjusted: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckAdjusted(Item, IsAdjusted, IsHandled);
+        if IsHandled then
+            exit(IsAdjusted);
+
         if Item."Costing Method" = Item."Costing Method"::Average then begin
-            AvgCostAdjmt.SetCurrentKey("Item No.", "Cost Is Adjusted");
-            AvgCostAdjmt.SetFilter("Item No.", Item."No.");
-            AvgCostAdjmt.SetRange("Cost Is Adjusted", false);
-            AvgCostAdjmt.SetRange("Valuation Date", 0D, PostingDate);
-            exit(AvgCostAdjmt.IsEmpty);
+            AvgCostAdjmtEntryPoint.SetCurrentKey("Item No.", "Cost Is Adjusted");
+            AvgCostAdjmtEntryPoint.SetFilter("Item No.", Item."No.");
+            AvgCostAdjmtEntryPoint.SetRange("Cost Is Adjusted", false);
+            AvgCostAdjmtEntryPoint.SetRange("Valuation Date", 0D, PostingDate);
+            exit(AvgCostAdjmtEntryPoint.IsEmpty);
         end;
         exit(true);
     end;
@@ -102,6 +110,8 @@ codeunit 5899 "Calc. Inventory Value-Check"
             FilterGroup(2);
             SetRange("Costing Method", "Costing Method"::Average);
             FilterGroup(0);
+
+            OnCheckCalculatePerOnAfterSetFilters(Item2, Item, PostingDate);
 
             if FindFirst then
                 case CalculatePer of
@@ -142,13 +152,15 @@ codeunit 5899 "Calc. Inventory Value-Check"
                         end;
                 end;
         end;
+
+        OnAfterCheckCalculatePer(Item);
     end;
 
     local procedure FindOpenOutboundEntry(var Item: Record Item): Boolean
     var
         ItemLedgEntry: Record "Item Ledger Entry";
     begin
-        ItemLedgEntry.Reset;
+        ItemLedgEntry.Reset();
         ItemLedgEntry.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
         ItemLedgEntry.SetRange("Item No.", Item."No.");
         ItemLedgEntry.SetRange(Open, true);
@@ -174,15 +186,35 @@ codeunit 5899 "Calc. Inventory Value-Check"
     begin
         if TestMode then begin
             ErrorCounter := ErrorCounter + 1;
-            TempErrorBuf.Init;
+            TempErrorBuf.Init();
             TempErrorBuf."Error No." := ErrorCounter;
             TempErrorBuf."Error Text" := CopyStr(Text, 1, MaxStrLen(TempErrorBuf."Error Text"));
             TempErrorBuf."Source Table" := SourceTable;
             TempErrorBuf."Source No." := SourceNo;
             TempErrorBuf."Source Ref. No." := SourceRefNo;
-            TempErrorBuf.Insert;
+            TempErrorBuf.Insert();
         end else
             Error(Text);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCalculatePer(var Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckAdjusted(Item: Record Item; var IsAdjusted: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindOpenOutboundEntry(Item: Record Item; PostingDate: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckCalculatePerOnAfterSetFilters(var Item2: Record Item; var Item: Record Item; PostingDate: Date)
+    begin
     end;
 }
 

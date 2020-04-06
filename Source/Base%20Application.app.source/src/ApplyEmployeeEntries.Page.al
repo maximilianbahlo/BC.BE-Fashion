@@ -485,7 +485,7 @@ page 234 "Apply Employee Entries"
 
         AppliesToIDVisible := ApplnType <> ApplnType::"Applies-to Doc. No.";
 
-        GLSetup.Get;
+        GLSetup.Get();
 
         if CalcType = CalcType::GenJnlLine then
             CalcApplnAmount;
@@ -777,7 +777,7 @@ page 234 "Apply Employee Entries"
     local procedure FindAmountRounding()
     begin
         if ApplnCurrencyCode = '' then begin
-            Currency.Init;
+            Currency.Init();
             Currency.Code := '';
             Currency.InitRoundingPrecision;
         end else
@@ -921,7 +921,7 @@ page 234 "Apply Employee Entries"
         if AppliedEmplLedgEntry.FindSet(false, false) then begin
             repeat
                 TempAppliedEmplLedgEntry := AppliedEmplLedgEntry;
-                TempAppliedEmplLedgEntry.Insert;
+                TempAppliedEmplLedgEntry.Insert();
             until AppliedEmplLedgEntry.Next = 0;
         end else
             exit;
@@ -942,7 +942,7 @@ page 234 "Apply Employee Entries"
 
             AppliedAmount := AppliedAmount + TempAppliedEmplLedgEntry."Amount to Apply";
 
-            TempAppliedEmplLedgEntry.Delete;
+            TempAppliedEmplLedgEntry.Delete();
             TempAppliedEmplLedgEntry.SetRange(Positive);
 
         until not TempAppliedEmplLedgEntry.FindFirst;

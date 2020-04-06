@@ -205,7 +205,7 @@ report 20 "Calc. and Post VAT Settlement"
                     trigger OnAfterGetRecord()
                     begin
                         if not PrintVATEntries then
-                            CurrReport.Skip;
+                            CurrReport.Skip();
                     end;
 
                     trigger OnPreDataItem()
@@ -401,13 +401,7 @@ report 20 "Calc. and Post VAT Settlement"
 
                 trigger OnAfterGetRecord()
                 begin
-                    VATEntry.Reset;
-                    if not
-                       VATEntry.SetCurrentKey(
-                         Type, Closed, "VAT Bus. Posting Group", "VAT Prod. Posting Group", "Posting Date")
-                    then
-                        VATEntry.SetCurrentKey(
-                          Type, Closed, "Tax Jurisdiction Code", "Use Tax", "Posting Date");
+                    VATEntry.Reset();
                     VATEntry.SetRange(Type, VATType);
                     VATEntry.SetRange(Closed, false);
                     VATEntry.SetFilter("Posting Date", VATDateFilter);
@@ -419,6 +413,7 @@ report 20 "Calc. and Post VAT Settlement"
                         "VAT Posting Setup"."VAT Calculation Type"::"Reverse Charge VAT",
                         "VAT Posting Setup"."VAT Calculation Type"::"Full VAT":
                             begin
+                                VATEntry.SetCurrentKey(Type, Closed, "VAT Bus. Posting Group", "VAT Prod. Posting Group", "Posting Date");
                                 if FindFirstEntry then begin
                                     if not VATEntry.Find('-') then
                                         repeat
@@ -438,6 +433,7 @@ report 20 "Calc. and Post VAT Settlement"
                             end;
                         "VAT Posting Setup"."VAT Calculation Type"::"Sales Tax":
                             begin
+                                VATEntry.SetCurrentKey(Type, Closed, "Tax Jurisdiction Code", "Use Tax", "Posting Date");
                                 if FindFirstEntry then begin
                                     if not VATEntry.Find('-') then
                                         repeat
@@ -463,7 +459,7 @@ report 20 "Calc. and Post VAT Settlement"
                     end;
 
                     if VATType = VATEntry.Type::Settlement then
-                        CurrReport.Break;
+                        CurrReport.Break();
                 end;
 
                 trigger OnPreDataItem()
@@ -477,7 +473,7 @@ report 20 "Calc. and Post VAT Settlement"
             begin
                 // Post to settlement account
                 if VATAmount <> 0 then begin
-                    GenJnlLine.Init;
+                    GenJnlLine.Init();
                     GenJnlLine."System-Created Entry" := true;
                     GenJnlLine."Account Type" := GenJnlLine."Account Type"::"G/L Account";
 
@@ -506,15 +502,14 @@ report 20 "Calc. and Post VAT Settlement"
 
             trigger OnPreDataItem()
             begin
-                GLEntry.LockTable; // Avoid deadlock with function 12
+                GLEntry.LockTable(); // Avoid deadlock with function 12
                 if GLEntry.FindLast then;
-                VATEntry.LockTable;
-                VATEntry.Reset;
-                if VATEntry.Find('+') then
-                    NextVATEntryNo := VATEntry."Entry No.";
+                VATEntry.LockTable();
+                VATEntry.Reset();
+                NextVATEntryNo := VATEntry.GetLastEntryNo();
 
-                SourceCodeSetup.Get;
-                GLSetup.Get;
+                SourceCodeSetup.Get();
+                GLSetup.Get();
                 VATAmount := 0;
                 VATAmountAddCurr := 0;
 

@@ -18,7 +18,13 @@ codeunit 950 "Time Sheet Management"
     procedure FilterTimeSheets(var TimeSheetHeader: Record "Time Sheet Header"; FieldNo: Integer)
     var
         UserSetup: Record "User Setup";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeFilterTimeSheets(TimeSheetHeader, FieldNo, IsHandled);
+        If IsHandled then
+            exit;
+
         if UserSetup.Get(UserId) then;
         if not UserSetup."Time Sheet Admin." then begin
             TimeSheetHeader.FilterGroup(2);
@@ -51,7 +57,7 @@ codeunit 950 "Time Sheet Management"
     var
         TimeSheetList: Page "Time Sheet List";
     begin
-        Commit;
+        Commit();
         if TimeSheetNo <> '' then begin
             TimeSheetHeader.Get(TimeSheetNo);
             TimeSheetList.SetRecord(TimeSheetHeader);
@@ -69,7 +75,7 @@ codeunit 950 "Time Sheet Management"
     var
         ManagerTimeSheetList: Page "Manager Time Sheet List";
     begin
-        Commit;
+        Commit();
         if TimeSheetNo <> '' then begin
             TimeSheetHeader.Get(TimeSheetNo);
             ManagerTimeSheetList.SetRecord(TimeSheetHeader);
@@ -108,7 +114,7 @@ codeunit 950 "Time Sheet Management"
     var
         Resource: Record Resource;
     begin
-        Resource.Reset;
+        Resource.Reset();
         Resource.SetFilter("No.", '<>%1', CurrResourceNo);
         Resource.SetRange(Type, Resource.Type::Person);
         Resource.SetRange("Time Sheet Owner User ID", TimeSheetOwnerUserID);
@@ -122,7 +128,7 @@ codeunit 950 "Time Sheet Management"
 
     procedure CalcStatusFactBoxData(var TimeSheetHeader: Record "Time Sheet Header"; var OpenQty: Decimal; var SubmittedQty: Decimal; var RejectedQty: Decimal; var ApprovedQty: Decimal; var PostedQty: Decimal; var TotalQuantity: Decimal)
     var
-        Status: Option Open,Submitted,Rejected,Approved,Posted;
+        Status: Enum "Time Sheet Status";
     begin
         TotalQuantity := 0;
         TimeSheetHeader.SetRange("Date Filter", TimeSheetHeader."Starting Date", TimeSheetHeader."Ending Date");
@@ -170,6 +176,8 @@ codeunit 950 "Time Sheet Management"
             TimeSheetHeader.CalcFields(Quantity);
             AbsenceQty := TimeSheetHeader.Quantity;
         end;
+
+        OnAfterCalcActSchedFactBoxData(TimeSheetHeader, TotalQtyText, TotalPresenceQty, AbsenceQty);
     end;
 
     procedure FormatActualSched(ActualQty: Decimal; ScheduledQty: Decimal): Text[30]
@@ -214,7 +222,7 @@ codeunit 950 "Time Sheet Management"
     var
         TimeSheetArchiveList: Page "Time Sheet Archive List";
     begin
-        Commit;
+        Commit();
         if TimeSheetNo <> '' then begin
             TimeSheetHeaderArchive.Get(TimeSheetNo);
             TimeSheetArchiveList.SetRecord(TimeSheetHeaderArchive);
@@ -232,7 +240,7 @@ codeunit 950 "Time Sheet Management"
     var
         ManagerTimeSheetArcList: Page "Manager Time Sheet Arc. List";
     begin
-        Commit;
+        Commit();
         if TimeSheetNo <> '' then begin
             TimeSheetHeaderArchive.Get(TimeSheetNo);
             ManagerTimeSheetArcList.SetRecord(TimeSheetHeaderArchive);
@@ -284,15 +292,15 @@ codeunit 950 "Time Sheet Management"
             Check;
 
             TimeSheetHeaderArchive.TransferFields(TimeSheetHeader);
-            TimeSheetHeaderArchive.Insert;
+            TimeSheetHeaderArchive.Insert();
 
             TimeSheetLine.SetRange("Time Sheet No.", "No.");
             if TimeSheetLine.FindSet then begin
                 repeat
                     TimeSheetLineArchive.TransferFields(TimeSheetLine);
-                    TimeSheetLineArchive.Insert;
+                    TimeSheetLineArchive.Insert();
                 until TimeSheetLine.Next = 0;
-                TimeSheetLine.DeleteAll;
+                TimeSheetLine.DeleteAll();
             end;
 
             TimeSheetDetail.SetRange("Time Sheet No.", "No.");
@@ -301,16 +309,16 @@ codeunit 950 "Time Sheet Management"
                     TimeSheetDetailArchive.TransferFields(TimeSheetDetail);
                     TimeSheetDetailArchive.Insert
                 until TimeSheetDetail.Next = 0;
-                TimeSheetDetail.DeleteAll;
+                TimeSheetDetail.DeleteAll();
             end;
 
             TimeSheetCommentLine.SetRange("No.", "No.");
             if TimeSheetCommentLine.FindSet then begin
                 repeat
                     TimeSheetCmtLineArchive.TransferFields(TimeSheetCommentLine);
-                    TimeSheetCmtLineArchive.Insert;
+                    TimeSheetCmtLineArchive.Insert();
                 until TimeSheetCommentLine.Next = 0;
-                TimeSheetCommentLine.DeleteAll;
+                TimeSheetCommentLine.DeleteAll();
             end;
 
             Delete;
@@ -332,10 +340,11 @@ codeunit 950 "Time Sheet Management"
         if FromTimeSheetHeader.Next(-1) <> 0 then begin
             FromTimeSheetLine.SetRange("Time Sheet No.", FromTimeSheetHeader."No.");
             FromTimeSheetLine.SetFilter(Type, '<>%1&<>%2', FromTimeSheetLine.Type::Service, FromTimeSheetLine.Type::"Assembly Order");
-            if FromTimeSheetLine.FindSet then
+            if FromTimeSheetLine.FindSet() then
                 repeat
+                    OnCopyPrevTimeSheetLinesOnBeforeCopyLine(FromTimeSheetLine);
                     LineNo := LineNo + 10000;
-                    ToTimeSheetLine.Init;
+                    ToTimeSheetLine.Init();
                     ToTimeSheetLine."Time Sheet No." := ToTimeSheetHeader."No.";
                     ToTimeSheetLine."Line No." := LineNo;
                     ToTimeSheetLine."Time Sheet Starting Date" := ToTimeSheetHeader."Starting Date";
@@ -353,9 +362,11 @@ codeunit 950 "Time Sheet Management"
                     ToTimeSheetLine.Chargeable := FromTimeSheetLine.Chargeable;
                     ToTimeSheetLine."Work Type Code" := FromTimeSheetLine."Work Type Code";
                     OnBeforeToTimeSheetLineInsert(ToTimeSheetLine, FromTimeSheetLine);
-                    ToTimeSheetLine.Insert;
-                until FromTimeSheetLine.Next = 0;
+                    ToTimeSheetLine.Insert();
+                until FromTimeSheetLine.Next() = 0;
         end;
+
+        OnAfterCopyPrevTimeSheetLines();
     end;
 
     procedure CalcPrevTimeSheetLines(ToTimeSheetHeader: Record "Time Sheet Header") LinesQty: Integer
@@ -369,7 +380,7 @@ codeunit 950 "Time Sheet Management"
         if TimeSheetHeader.Next(-1) <> 0 then begin
             TimeSheetLine.SetRange("Time Sheet No.", TimeSheetHeader."No.");
             TimeSheetLine.SetFilter(Type, '<>%1&<>%2', TimeSheetLine.Type::Service, TimeSheetLine.Type::"Assembly Order");
-            LinesQty := TimeSheetLine.Count;
+            LinesQty := TimeSheetLine.Count();
         end;
     end;
 
@@ -383,19 +394,20 @@ codeunit 950 "Time Sheet Management"
 
         FillJobPlanningBuffer(TimeSheetHeader, TempJobPlanningLine);
 
-        TempJobPlanningLine.Reset;
+        TempJobPlanningLine.Reset();
         if TempJobPlanningLine.FindSet then
             repeat
                 LineNo := LineNo + 10000;
                 CreatedLinesQty := CreatedLinesQty + 1;
-                TimeSheetLine.Init;
+                TimeSheetLine.Init();
                 TimeSheetLine."Time Sheet No." := TimeSheetHeader."No.";
                 TimeSheetLine."Line No." := LineNo;
                 TimeSheetLine."Time Sheet Starting Date" := TimeSheetHeader."Starting Date";
                 TimeSheetLine.Validate(Type, TimeSheetLine.Type::Job);
                 TimeSheetLine.Validate("Job No.", TempJobPlanningLine."Job No.");
                 TimeSheetLine.Validate("Job Task No.", TempJobPlanningLine."Job Task No.");
-                TimeSheetLine.Insert;
+                OnCreateLinesFromJobPlanningOnBeforeTimeSheetLineInsert(TimeSheetLine, TempJobPlanningLine);
+                TimeSheetLine.Insert();
             until TempJobPlanningLine.Next = 0;
     end;
 
@@ -411,7 +423,13 @@ codeunit 950 "Time Sheet Management"
     var
         JobPlanningLine: Record "Job Planning Line";
         SkipLine: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeFillJobPlanningBuffer(JobPlanningLine, JobPlanningLineBuffer, TimeSheetHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         JobPlanningLine.SetRange(Type, JobPlanningLine.Type::Resource);
         JobPlanningLine.SetRange("No.", TimeSheetHeader."Resource No.");
         JobPlanningLine.SetRange("Planning Date", TimeSheetHeader."Starting Date", TimeSheetHeader."Ending Date");
@@ -425,16 +443,16 @@ codeunit 950 "Time Sheet Management"
                     if JobPlanningLineBuffer.IsEmpty then begin
                         JobPlanningLineBuffer."Job No." := JobPlanningLine."Job No.";
                         JobPlanningLineBuffer."Job Task No." := JobPlanningLine."Job Task No.";
-                        JobPlanningLineBuffer.Insert;
+                        JobPlanningLineBuffer.Insert();
                     end;
                 end;
             until JobPlanningLine.Next = 0;
-        JobPlanningLineBuffer.Reset;
+        JobPlanningLineBuffer.Reset();
     end;
 
     procedure FindTimeSheet(var TimeSheetHeader: Record "Time Sheet Header"; Which: Option Prev,Next): Code[20]
     begin
-        TimeSheetHeader.Reset;
+        TimeSheetHeader.Reset();
         TimeSheetHeader.SetCurrentKey("Resource No.", "Starting Date");
         TimeSheetHeader.SetRange("Resource No.", TimeSheetHeader."Resource No.");
         case Which of
@@ -448,7 +466,7 @@ codeunit 950 "Time Sheet Management"
 
     procedure FindTimeSheetArchive(var TimeSheetHeaderArchive: Record "Time Sheet Header Archive"; Which: Option Prev,Next): Code[20]
     begin
-        TimeSheetHeaderArchive.Reset;
+        TimeSheetHeaderArchive.Reset();
         TimeSheetHeaderArchive.SetCurrentKey("Resource No.", "Starting Date");
         TimeSheetHeaderArchive.SetRange("Resource No.", TimeSheetHeaderArchive."Resource No.");
         case Which of
@@ -495,37 +513,35 @@ codeunit 950 "Time Sheet Management"
     end;
 
     procedure CreateTSLineFromServiceLine(ServiceLine: Record "Service Line"; DocumentNo: Code[20]; Chargeable: Boolean)
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateTSLineFromServiceLine(ServiceLine, IsHandled);
+        if IsHandled then
+            exit;
+
         with ServiceLine do
             if "Time Sheet No." = '' then
                 CreateTSLineFromDocLine(
-                  DATABASE::"Service Line",
-                  "No.",
-                  "Posting Date",
-                  DocumentNo,
-                  "Document No.",
-                  "Line No.",
-                  "Work Type Code",
-                  Chargeable,
-                  Description,
-                  -"Qty. to Ship");
+                  DATABASE::"Service Line", "No.", "Posting Date", DocumentNo, "Document No.", "Line No.",
+                  "Work Type Code", Chargeable, Description, -"Qty. to Ship");
     end;
 
     procedure CreateTSLineFromServiceShptLine(ServiceShipmentLine: Record "Service Shipment Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateTSLineFromServiceShptLine(ServiceShipmentLine, IsHandled);
+        if IsHandled then
+            exit;
+
         with ServiceShipmentLine do
             if "Time Sheet No." = '' then
                 CreateTSLineFromDocLine(
-                  DATABASE::"Service Shipment Line",
-                  "No.",
-                  "Posting Date",
-                  "Document No.",
-                  "Order No.",
-                  "Order Line No.",
-                  "Work Type Code",
-                  true,
-                  Description,
-                  -"Qty. Shipped Not Invoiced");
+                  DATABASE::"Service Shipment Line", "No.", "Posting Date", "Document No.", "Order No.", "Order Line No.",
+                  "Work Type Code", true, Description, -"Qty. Shipped Not Invoiced");
     end;
 
     local procedure CreateTSLineFromDocLine(TableID: Integer; ResourceNo: Code[20]; PostingDate: Date; DocumentNo: Code[20]; OrderNo: Code[20]; OrderLineNo: Integer; WorkTypeCode: Code[10]; Chargbl: Boolean; Desc: Text[100]; Quantity: Decimal)
@@ -579,13 +595,13 @@ codeunit 950 "Time Sheet Management"
             Posted := true;
             Insert;
 
-            TimeSheetDetail.Init;
+            TimeSheetDetail.Init();
             TimeSheetDetail.CopyFromTimeSheetLine(TimeSheetLine);
             TimeSheetDetail.Date := PostingDate;
             TimeSheetDetail.Quantity := Quantity;
             TimeSheetDetail."Posted Quantity" := Quantity;
             TimeSheetDetail.Posted := true;
-            TimeSheetDetail.Insert;
+            TimeSheetDetail.Insert();
 
             CreateTSPostingEntry(TimeSheetDetail, Quantity, PostingDate, DocumentNo, Description);
         end;
@@ -699,7 +715,7 @@ codeunit 950 "Time Sheet Management"
         if TimeSheetLineFrom.FindSet then
             repeat
                 TimeSheetLineTo := TimeSheetLineFrom;
-                TimeSheetLineTo.Insert;
+                TimeSheetLineTo.Insert();
             until TimeSheetLineFrom.Next = 0;
     end;
 
@@ -718,19 +734,19 @@ codeunit 950 "Time Sheet Management"
                     if TimeSheetDetail.Get("Time Sheet No.", "Line No.", TimeSheetDate) then begin
                         TimeSheetDetail.Quantity := AllocatedQty[i];
                         TimeSheetDetail."Posted Quantity" := TimeSheetDetail.Quantity;
-                        TimeSheetDetail.Modify;
+                        TimeSheetDetail.Modify();
                     end else begin
-                        TimeSheetDetail.Init;
+                        TimeSheetDetail.Init();
                         TimeSheetDetail.CopyFromTimeSheetLine(TimeSheetLine);
                         TimeSheetDetail.Posted := true;
                         TimeSheetDetail.Date := TimeSheetDate;
                         TimeSheetDetail.Quantity := AllocatedQty[i];
                         TimeSheetDetail."Posted Quantity" := TimeSheetDetail.Quantity;
-                        TimeSheetDetail.Insert;
+                        TimeSheetDetail.Insert();
                     end;
                 end else begin
                     if TimeSheetDetail.Get("Time Sheet No.", "Line No.", TimeSheetDate) then
-                        TimeSheetDetail.Delete;
+                        TimeSheetDetail.Delete();
                 end;
             end;
         end;
@@ -766,7 +782,11 @@ codeunit 950 "Time Sheet Management"
                         ActivityCaption := FieldCaption("Service Order No.");
                         ActivityID := "Service Order No.";
                     end;
+                else
+                    OnGetActivityInfoCaseTypeElse(TimeSheetLine, ActivitySubCaption, ActivitySubID, ActivityCaption, ActivityID);
             end;
+
+        OnAfterGetActivityInfo(TimeSheetLine, ActivitySubCaption, ActivitySubID, ActivityCaption, ActivityID);
     end;
 
     procedure ShowPostingEntries(TimeSheetNo: Code[20]; TimeSheetLineNo: Integer)
@@ -787,7 +807,7 @@ codeunit 950 "Time Sheet Management"
     var
         ResourcesSetup: Record "Resources Setup";
     begin
-        ResourcesSetup.Get;
+        ResourcesSetup.Get();
         if Date2DWY(Date, 1) = ResourcesSetup."Time Sheet First Weekday" + 1 then
             exit(Date);
 
@@ -820,7 +840,7 @@ codeunit 950 "Time Sheet Management"
                          ServiceLine."Time Sheet Date")
                     then begin
                         TempTimeSheetDetail := TimeSheetDetail;
-                        TempTimeSheetDetail.Insert;
+                        TempTimeSheetDetail.Insert();
                     end;
             until ServiceLine.Next = 0;
 
@@ -853,7 +873,7 @@ codeunit 950 "Time Sheet Management"
     begin
         QtyToPost := TimeSheetDetail.GetMaxQtyToPost;
         if QtyToPost <> 0 then begin
-            ServiceLine.Init;
+            ServiceLine.Init();
             ServiceLine."Document Type" := ServiceHeader."Document Type";
             ServiceLine."Document No." := ServiceHeader."No.";
             ServiceLine."Line No." := LineNo;
@@ -870,8 +890,18 @@ codeunit 950 "Time Sheet Management"
                 ServiceLine.Validate("Qty. to Consume", QtyToPost);
             ServiceLine."Planned Delivery Date" := TimeSheetDetail.Date;
             ServiceLine.Validate("Work Type Code", TimeSheetLine."Work Type Code");
-            ServiceLine.Insert;
+            ServiceLine.Insert();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcActSchedFactBoxData(var TimeSheetHeader: Record "Time Sheet Header"; var TotalQtyText: Text; var TotalPresenceQty: Decimal; var AbsenceQty: Decimal);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyPrevTimeSheetLines()
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -880,7 +910,47 @@ codeunit 950 "Time Sheet Management"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCopyPrevTimeSheetLinesOnBeforeCopyLine(var TimeSheetLine: Record "Time Sheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateTSLineFromServiceLine(var ServiceLine: Record "Service Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateTSLineFromServiceShptLine(var ServiceShipmentLine: Record "Service Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillJobPlanningBuffer(var JobPlanningLine: Record "Job Planning Line"; var JobPlanningLineBuffer: Record "Job Planning Line"; TimeSheetHeader: Record "Time Sheet Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFilterTimeSheets(var TimeSheetHeader: Record "Time Sheet Header"; FieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeToTimeSheetLineInsert(var ToTimeSheetLine: Record "Time Sheet Line"; FromTimeSheetLine: Record "Time Sheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateLinesFromJobPlanningOnBeforeTimeSheetLineInsert(var TimeSheetLine: Record "Time Sheet Line"; var JobPlanningLine: Record "Job Planning Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetActivityInfo(var TimeSheetLine: Record "Time Sheet Line"; var ActivityCaption: Text[30]; var ActivityID: Code[20]; var ActivitySubCaption: Text[30]; var ActivitySubID: Code[20]);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetActivityInfoCaseTypeElse(var TimeSheetLine: Record "Time Sheet Line"; var ActivityCaption: Text[30]; var ActivityID: Code[20]; var ActivitySubCaption: Text[30]; var ActivitySubID: Code[20]);
     begin
     end;
 }

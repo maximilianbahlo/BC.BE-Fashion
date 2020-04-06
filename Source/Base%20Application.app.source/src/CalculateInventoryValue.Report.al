@@ -11,9 +11,16 @@ report 5899 "Calculate Inventory Value"
             RequestFilterFields = "No.", "Costing Method", "Location Filter", "Variant Filter";
 
             trigger OnAfterGetRecord()
+            var
+                SkipItem: Boolean;
             begin
                 if ShowDialog then
                     Window.Update;
+
+                SkipItem := false;
+                OnBeforeOnAfterGetRecord(Item, SkipItem);
+                if SkipItem then
+                    CurrReport.Skip();
 
                 if (CalculatePer = CalculatePer::Item) and ("Costing Method" = "Costing Method"::Average) then begin
                     CalendarPeriod."Period Start" := PostingDate;
@@ -23,8 +30,8 @@ report 5899 "Calculate Inventory Value"
                         Error(Text011, "No.", PostingDate, CalendarPeriod."Period End");
                 end;
 
-                ValJnlBuffer.Reset;
-                ValJnlBuffer.DeleteAll;
+                ValJnlBuffer.Reset();
+                ValJnlBuffer.DeleteAll();
                 IncludeExpectedCost := ("Costing Method" = "Costing Method"::Standard) and (CalculatePer = CalculatePer::Item);
                 ItemLedgEntry.SetRange("Item No.", "No.");
                 ItemLedgEntry.SetRange(Positive, true);
@@ -95,7 +102,7 @@ report 5899 "Calculate Inventory Value"
                             ItemVariant.SetRange("Item No.", "No.");
                             CopyFilter("Variant Filter", ItemVariant.Code);
                             if ItemVariant.Find('-') then begin
-                                ValJnlBuffer.Reset;
+                                ValJnlBuffer.Reset();
                                 ValJnlBuffer.SetCurrentKey("Item No.", "Variant Code");
                                 ValJnlBuffer.SetRange("Item No.", "No.");
                                 repeat
@@ -107,7 +114,7 @@ report 5899 "Calculate Inventory Value"
                             ValJnlBuffer.SetRange("Variant Code", '');
                             Calculate(Item, '', '');
                         end else begin
-                            ValJnlBuffer.Reset;
+                            ValJnlBuffer.Reset();
                             ValJnlBuffer.SetCurrentKey("Item No.");
                             ValJnlBuffer.SetRange("Item No.", "No.");
                             Calculate(Item, '', '');
@@ -138,7 +145,7 @@ report 5899 "Calculate Inventory Value"
                             repeat
                                 if not UpdatedStdCostSKU.Get(SKU."Location Code", NewStdCostItem."No.", SKU."Variant Code") then begin
                                     SKU.Validate("Standard Cost", NewStdCostItem."Standard Cost");
-                                    SKU.Modify;
+                                    SKU.Modify();
                                 end;
                             until SKU.Next = 0;
                     until NewStdCostItem.Next = 0;
@@ -158,7 +165,7 @@ report 5899 "Calculate Inventory Value"
                         ItemJnlLine.SetRange("Journal Batch Name", ItemJnlLine."Journal Batch Name");
                         if not ItemJnlLine.FindFirst then
                             NextDocNo := NoSeriesMgt.GetNextNo(ItemJnlBatch."No. Series", PostingDate, false);
-                        ItemJnlLine.Init;
+                        ItemJnlLine.Init();
                     end;
                     if NextDocNo = '' then
                         Error(Text003);
@@ -174,14 +181,16 @@ report 5899 "Calculate Inventory Value"
                 if ShowDialog then
                     Window.Open(Text010, "No.");
 
-                GLSetup.Get;
-                SourceCodeSetup.Get;
+                GLSetup.Get();
+                SourceCodeSetup.Get();
 
                 if CalcBase in [CalcBase::"Standard Cost - Assembly List", CalcBase::"Standard Cost - Manufacturing"] then begin
                     CalculateStdCost.SetProperties(PostingDate, true, CalcBase = CalcBase::"Standard Cost - Assembly List", false, '', true);
                     CalculateStdCost.CalcItems(Item, NewStdCostItem);
                     Clear(CalculateStdCost);
                 end;
+
+                OnAfterOnPreDataItem(Item);
             end;
         }
     }
@@ -282,6 +291,11 @@ report 5899 "Calculate Inventory Value"
     {
     }
 
+    trigger OnPreReport()
+    begin
+        OnBeforePreReport;
+    end;
+
     var
         Text003: Label 'You must enter a document number.';
         Text010: Label 'Processing items #1##########';
@@ -356,33 +370,33 @@ report 5899 "Calculate Inventory Value"
 
     local procedure ValidateCalcLevel()
     begin
-        PageValidateCalcLevel;
+        PageValidateCalcLevel();
         exit;
     end;
 
     local procedure InsertValJnlBuffer(ItemNo2: Code[20]; VariantCode2: Code[10]; LocationCode2: Code[10]; Quantity2: Decimal; Amount2: Decimal)
     begin
-        ValJnlBuffer.Reset;
+        ValJnlBuffer.Reset();
         ValJnlBuffer.SetCurrentKey("Item No.", "Location Code", "Variant Code");
         ValJnlBuffer.SetRange("Item No.", ItemNo2);
         ValJnlBuffer.SetRange("Location Code", LocationCode2);
         ValJnlBuffer.SetRange("Variant Code", VariantCode2);
-        if ValJnlBuffer.FindFirst then begin
+        if ValJnlBuffer.FindFirst() then begin
             ValJnlBuffer.Quantity := ValJnlBuffer.Quantity + Quantity2;
             ValJnlBuffer."Inventory Value (Calculated)" :=
               ValJnlBuffer."Inventory Value (Calculated)" + Amount2;
-            ValJnlBuffer.Modify;
+            ValJnlBuffer.Modify();
         end else
             if Quantity2 <> 0 then begin
                 NextLineNo2 := NextLineNo2 + 10000;
-                ValJnlBuffer.Init;
+                ValJnlBuffer.Init();
                 ValJnlBuffer."Line No." := NextLineNo2;
                 ValJnlBuffer."Item No." := ItemNo2;
                 ValJnlBuffer."Variant Code" := VariantCode2;
                 ValJnlBuffer."Location Code" := LocationCode2;
                 ValJnlBuffer.Quantity := Quantity2;
                 ValJnlBuffer."Inventory Value (Calculated)" := Amount2;
-                ValJnlBuffer.Insert;
+                ValJnlBuffer.Insert();
             end;
     end;
 
@@ -468,7 +482,6 @@ report 5899 "Calculate Inventory Value"
     var
         Item: Record Item;
         SKU: Record "Stockkeeping Unit";
-        IsHandled: Boolean;
     begin
         if Quantity2 = 0 then
             exit;
@@ -480,33 +493,9 @@ report 5899 "Calculate Inventory Value"
                         HideDuplWarning := true
                     else
                         Error('');
-            if NextLineNo = 0 then begin
-                LockTable;
-                SetRange("Journal Template Name", "Journal Template Name");
-                SetRange("Journal Batch Name", "Journal Batch Name");
-                if FindLast then
-                    NextLineNo := "Line No.";
-            end;
 
-            NextLineNo := NextLineNo + 10000;
-            Init;
-            "Line No." := NextLineNo;
-            "Value Entry Type" := "Value Entry Type"::Revaluation;
-            Validate("Posting Date", PostingDate);
-            Validate("Entry Type", EntryType2);
-            Validate("Document No.", NextDocNo);
-            Validate("Item No.", ItemNo2);
-            "Reason Code" := ItemJnlBatch."Reason Code";
-            // beterna CLI 30.10.19...
-            // beterna SKe 13.02.2020 #todo BC16 update: Event entfernen
-			// Variant Code validieren in neuem Event OnAfterInitItemJnlLine()
-            IsHandled := false;
-            OnInsertItemJnlLineOnBeforeInsertVariantCode_FN(ItemJnlLine, VariantCode2, IsHandled);
-            If not IsHandled then
-              "Variant Code" := VariantCode2;
-            // ...beterna CLI 30.10.19
-            "Location Code" := LocationCode2;
-            "Source Code" := SourceCodeSetup."Revaluation Journal";
+            InitItemJnlLine(ItemJnlLine, EntryType2, ItemNo2, VariantCode2, LocationCode2);
+
             Validate("Unit Amount", 0);
             if ApplyToEntry2 <> 0 then
                 "Inventory Value Per" := "Inventory Value Per"::" "
@@ -555,7 +544,7 @@ report 5899 "Calculate Inventory Value"
                             UpdatedStdCostSKU."Item No." := ItemNo2;
                             UpdatedStdCostSKU."Location Code" := LocationCode2;
                             UpdatedStdCostSKU."Variant Code" := VariantCode2;
-                            if UpdatedStdCostSKU.Insert then;
+                            if UpdatedStdCostSKU.Insert() then;
                         end else
                             Validate("Inventory Value (Revalued)", "Inventory Value (Calculated)");
                     end;
@@ -566,6 +555,37 @@ report 5899 "Calculate Inventory Value"
             Insert;
             OnAfterInsertItemJnlLine(ItemJnlLine);
         end;
+    end;
+
+    local procedure InitItemJnlLine(var ItemJnlLine: Record "Item Journal Line"; EntryType2: Option; ItemNo2: Code[20]; VariantCode2: Code[10]; LocationCode2: Code[10])
+    begin
+        with ItemJnlLine do begin
+            if NextLineNo = 0 then begin
+                LockTable();
+                SetRange("Journal Template Name", "Journal Template Name");
+                SetRange("Journal Batch Name", "Journal Batch Name");
+                if FindLast then
+                    NextLineNo := "Line No.";
+            end;
+
+            NextLineNo := NextLineNo + 10000;
+            Init;
+            "Line No." := NextLineNo;
+            "Value Entry Type" := "Value Entry Type"::Revaluation;
+
+            OnInitItemJnlLineOnBeforeValidateFields(ItemJnlLine);
+
+            Validate("Posting Date", PostingDate);
+            Validate("Entry Type", EntryType2);
+            Validate("Document No.", NextDocNo);
+            Validate("Item No.", ItemNo2);
+            "Reason Code" := ItemJnlBatch."Reason Code";
+            "Variant Code" := VariantCode2;
+            "Location Code" := LocationCode2;
+            "Source Code" := SourceCodeSetup."Revaluation Journal";
+        end;
+
+        OnAfterInitItemJnlLine(ItemJnlLine);
     end;
 
     procedure InitializeRequest(NewPostingDate: Date; NewDocNo: Code[20]; NewHideDuplWarning: Boolean; NewCalculatePer: Option; NewByLocation: Boolean; NewByVariant: Boolean; NewUpdStdCost: Boolean; NewCalcBase: Option; NewShowDialog: Boolean)
@@ -646,14 +666,33 @@ report 5899 "Calculate Inventory Value"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterInitItemJnlLine(var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterInsertItemJnlLine(var ItemJournalLine: Record "Item Journal Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInsertItemJnlLineOnBeforeInsertVariantCode_FN(var ItemJnlLine: Record "Item Journal Line"; VariantCode2: Code[10]; var IsHandled: Boolean);
+    local procedure OnAfterOnPreDataItem(var Item: Record Item)
     begin
-        // beterna CLI 30.10.19 Event created
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnAfterGetRecord(var Item: Record Item; var SkipItem: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePreReport()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitItemJnlLineOnBeforeValidateFields(var ItemJournalLine: Record "Item Journal Line")
+    begin
     end;
 }
 

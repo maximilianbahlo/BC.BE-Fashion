@@ -39,7 +39,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
         GeneralLedgerSetup.TestField("Acc. Sched. for Balance Sheet");
         AccScheduleName.Get(GeneralLedgerSetup."Acc. Sched. for Balance Sheet");
         AccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
-        AccScheduleLine.DeleteAll;
+        AccScheduleLine.DeleteAll();
         AccScheduleLine."Schedule Name" := AccScheduleName.Name;
 
         AddAccSchedLineGroup(AccScheduleLine, RowNo, GLAccountCategory."Account Category"::Assets);
@@ -69,12 +69,13 @@ codeunit 571 "Categ. Generate Acc. Schedules"
         COGSRowNo: Integer;
         GrossProfitRowNo: Integer;
         ExpensesRowNo: Integer;
+        IsHandled: Boolean;
     begin
         GLAccountCategoryMgt.GetGLSetup(GeneralLedgerSetup);
         GeneralLedgerSetup.TestField("Acc. Sched. for Income Stmt.");
         AccScheduleName.Get(GeneralLedgerSetup."Acc. Sched. for Income Stmt.");
         AccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
-        AccScheduleLine.DeleteAll;
+        AccScheduleLine.DeleteAll();
         AccScheduleLine."Schedule Name" := AccScheduleName.Name;
 
         AddAccSchedLineGroup(AccScheduleLine, RowNo, GLAccountCategory."Account Category"::Income);
@@ -82,6 +83,11 @@ codeunit 571 "Categ. Generate Acc. Schedules"
         AddBlankLine(AccScheduleLine, RowNo);
         AddAccSchedLineGroup(AccScheduleLine, RowNo, GLAccountCategory."Account Category"::"Cost of Goods Sold");
         COGSRowNo := RowNo;
+
+        OnCreateIncomeStatementOnAfterCreateCOGSGroup(AccScheduleLine, IsHandled);
+        if IsHandled then
+            exit;
+
         AddBlankLine(AccScheduleLine, RowNo);
         AddAccShedLine(
           AccScheduleLine, RowNo, AccScheduleLine."Totaling Type"::Formula, GrossProfitTxt,
@@ -117,7 +123,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
         GeneralLedgerSetup.TestField("Acc. Sched. for Cash Flow Stmt");
         AccScheduleName.Get(GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt");
         AccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
-        AccScheduleLine.DeleteAll;
+        AccScheduleLine.DeleteAll();
         AccScheduleLine."Schedule Name" := AccScheduleName.Name;
 
         AddAccShedLine(
@@ -133,7 +139,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
 
         CreateCashFlowActivityPart(AccScheduleLine, RowNo, GLAccountCategory."Additional Report Definition"::"Operating Activities", false);
         AccScheduleLine.Totaling := StrSubstNo('%1+%2', FormatRowNo(PartStartRowNo, false), AccScheduleLine.Totaling);
-        AccScheduleLine.Modify;
+        AccScheduleLine.Modify();
         OperatingActRowNo := AccScheduleLine."Row No.";
 
         AddBlankLine(AccScheduleLine, RowNo);
@@ -161,7 +167,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
           GetAccFilterForReportingDefinition(GLAccountCategory."Additional Report Definition"::"Cash Accounts"),
           false, true, false, 0);
         AccScheduleLine."Row Type" := AccScheduleLine."Row Type"::"Beginning Balance";
-        AccScheduleLine.Modify;
+        AccScheduleLine.Modify();
         CashBeginningRowNo := AccScheduleLine."Row No.";
 
         AddAccShedLine(
@@ -198,7 +204,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
             until GLAccountCategory.Next = 0;
             // Last line in group should be underlined
             AccScheduleLine.Underline := true;
-            AccScheduleLine.Modify;
+            AccScheduleLine.Modify();
 
             AddAccShedLine(
               AccScheduleLine, RowNo, AccScheduleLine."Totaling Type"::Formula,
@@ -224,7 +230,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
         GeneralLedgerSetup.TestField("Acc. Sched. for Retained Earn.");
         AccScheduleName.Get(GeneralLedgerSetup."Acc. Sched. for Retained Earn.");
         AccScheduleLine.SetRange("Schedule Name", AccScheduleName.Name);
-        AccScheduleLine.DeleteAll;
+        AccScheduleLine.DeleteAll();
         AccScheduleLine."Schedule Name" := AccScheduleName.Name;
 
         AddAccShedLine(
@@ -233,7 +239,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
           GetAccFilterForReportingDefinition(GLAccountCategory."Additional Report Definition"::"Retained Earnings"),
           false, false, true, 0);
         AccScheduleLine."Row Type" := AccScheduleLine."Row Type"::"Beginning Balance";
-        AccScheduleLine.Modify;
+        AccScheduleLine.Modify();
         RetainedEarningsPrimoRowNo := AccScheduleLine."Row No.";
 
         AddAccShedLine(
@@ -258,7 +264,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
 
         AddBlankLine(AccScheduleLine, RowNo);
         AccScheduleLine.Underline := true;
-        AccScheduleLine.Modify;
+        AccScheduleLine.Modify();
 
         AddAccShedLine(
           AccScheduleLine, RowNo, AccScheduleLine."Totaling Type"::Formula,
@@ -266,7 +272,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
           StrSubstNo('%1-%2', GrossRetainedEarningsRowNo, DistributionRowNo),
           true, true, true, 0);
         AccScheduleLine."Row Type" := AccScheduleLine."Row Type"::"Balance at Date";
-        AccScheduleLine.Modify;
+        AccScheduleLine.Modify();
     end;
 
     local procedure AddAccSchedLineGroup(var AccScheduleLine: Record "Acc. Schedule Line"; var RowNo: Integer; Category: Option)
@@ -323,16 +329,16 @@ codeunit 571 "Categ. Generate Acc. Schedules"
               AccScheduleLine, RowNo, AccScheduleLine."Totaling Type"::"Posting Accounts",
               ParentGLAccountCategory.Description, CopyStr(TotalingFilter, 1, 250),
               Indentation = 0, false, not ParentGLAccountCategory.PositiveNormalBalance, Indentation);
-            OnAfterAddAccSchedLine(AccScheduleLine, ParentGLAccountCategory);
+            OnAfterAddAccSchedLine(AccScheduleLine, ParentGLAccountCategory, RowNo);
             AccScheduleLine.Show := AccScheduleLine.Show::"If Any Column Not Zero";
-            AccScheduleLine.Modify;
+            AccScheduleLine.Modify();
         end;
     end;
 
     local procedure AddAccShedLine(var AccScheduleLine: Record "Acc. Schedule Line"; var RowNo: Integer; TotalingType: Option; Description: Text[80]; Totaling: Text[250]; Bold: Boolean; Underline: Boolean; ShowOppositeSign: Boolean; Indentation: Integer)
     begin
         if AccScheduleLine.FindLast then;
-        AccScheduleLine.Init;
+        AccScheduleLine.Init();
         AccScheduleLine."Line No." += 10000;
         RowNo += 1;
         AccScheduleLine."Row No." := FormatRowNo(RowNo, TotalingType = AccScheduleLine."Totaling Type"::Formula);
@@ -343,7 +349,7 @@ codeunit 571 "Categ. Generate Acc. Schedules"
         AccScheduleLine.Bold := Bold;
         AccScheduleLine.Underline := Underline;
         AccScheduleLine.Indentation := Indentation;
-        AccScheduleLine.Insert;
+        AccScheduleLine.Insert();
     end;
 
     local procedure FormatRowNo(RowNo: Integer; AddPrefix: Boolean): Text[5]
@@ -386,18 +392,23 @@ codeunit 571 "Categ. Generate Acc. Schedules"
         GLAccount: Record "G/L Account";
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
     begin
-        GLAccount.Reset;
+        GLAccount.Reset();
         GLAccount.SetRange("Income/Balance", GLAccount."Income/Balance"::"Income Statement");
         exit(CopyStr(SelectionFilterManagement.GetSelectionFilterForGLAccount(GLAccount), 1, 250));
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterAddAccSchedLine(var AccScheduleLine: Record "Acc. Schedule Line"; ParentGLAccountCategory: Record "G/L Account Category")
+    local procedure OnAfterAddAccSchedLine(var AccScheduleLine: Record "Acc. Schedule Line"; ParentGLAccountCategory: Record "G/L Account Category"; var RowNo: Integer)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterAddParentAccSchedLine(var AccScheduleLine: Record "Acc. Schedule Line"; ParentGLAccountCategory: Record "G/L Account Category")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateIncomeStatementOnAfterCreateCOGSGroup(var AccScheduleLine: Record "Acc. Schedule Line"; var IsHandled: Boolean)
     begin
     end;
 }

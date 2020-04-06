@@ -31,11 +31,9 @@ table 5410 "Prod. Order Capacity Need"
         {
             Caption = 'Operation No.';
         }
-        field(6; Type; Option)
+        field(6; Type; Enum "Capacity Type")
         {
             Caption = 'Type';
-            OptionCaption = 'Work Center,Machine Center';
-            OptionMembers = "Work Center","Machine Center";
         }
         field(7; "No."; Code[20])
         {
@@ -221,6 +219,14 @@ table 5410 "Prod. Order Capacity Need"
             "Ending Date-Time" := CreateDateTime(Date, "Ending Time")
         else
             "Ending Date-Time" := 0DT;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetStartingEndingDateAndTime(var StartingTime: Time; var EndingTime: Time; var CurrDate: Date)
+    begin
+        StartingTime := DT2Time("Starting Date-Time");
+        EndingTime := DT2Time("Ending Date-Time");
+        CurrDate := DT2Date("Ending Date-Time");
     end;
 
     procedure SetFilters(Type2: Option; No2: Code[20])

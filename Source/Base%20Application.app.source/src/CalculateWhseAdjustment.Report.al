@@ -15,17 +15,21 @@ report 7315 "Calculate Whse. Adjustment"
 
                 trigger OnAfterGetRecord()
                 var
+                    AdjmtBin: Record Bin;
                     ReservationEntry: Record "Reservation Entry";
                     SNLotNumbersByBin: Query "Lot Numbers by Bin";
                 begin
                     with AdjmtBinQuantityBuffer do begin
-                        Location.Reset;
+                        Location.Reset();
                         Item.CopyFilter("Location Filter", Location.Code);
                         Location.SetRange("Directed Put-away and Pick", true);
                         if Location.FindSet then
                             repeat
+                                AdjmtBin.Get(Location.Code, Location."Adjustment Bin Code");
+
                                 SNLotNumbersByBin.SetRange(Location_Code, Location.Code);
-                                SNLotNumbersByBin.SetRange(Bin_Code, Location."Adjustment Bin Code");
+                                SNLotNumbersByBin.SetRange(Zone_Code, AdjmtBin."Zone Code");
+                                SNLotNumbersByBin.SetRange(Bin_Code, AdjmtBin.Code);
                                 SNLotNumbersByBin.SetRange(Item_No, Item."No.");
                                 SNLotNumbersByBin.SetFilter(Variant_Code, Item.GetFilter("Variant Filter"));
                                 SNLotNumbersByBin.SetFilter(Lot_No, Item.GetFilter("Lot No. Filter"));
@@ -43,19 +47,19 @@ report 7315 "Calculate Whse. Adjustment"
                                     "Lot No." := SNLotNumbersByBin.Lot_No;
                                     "Serial No." := SNLotNumbersByBin.Serial_No;
                                     "Qty. to Handle (Base)" := SNLotNumbersByBin.Sum_Qty_Base;
-                                    OnBeforeAdjmtBinQuantityBufferInsert(AdjmtBinQuantityBuffer, WhseEntry);
+                                    OnBeforeAdjmtBinQuantityBufferInsert(AdjmtBinQuantityBuffer, WhseEntry, SNLotNumbersByBin);
                                     Insert;
                                 end;
                             until Location.Next = 0;
 
                         Reset;
-                        ReservationEntry.Reset;
+                        ReservationEntry.Reset();
                         ReservationEntry.SetCurrentKey("Source ID");
-                        ItemJnlLine.Reset;
+                        ItemJnlLine.Reset();
                         ItemJnlLine.SetCurrentKey("Item No.");
                         if FindSet then begin
                             repeat
-                                ItemJnlLine.Reset;
+                                ItemJnlLine.Reset();
                                 ItemJnlLine.SetCurrentKey("Item No.");
                                 ItemJnlLine.SetRange("Journal Template Name", ItemJnlLine."Journal Template Name");
                                 ItemJnlLine.SetRange("Journal Batch Name", ItemJnlLine."Journal Batch Name");
@@ -76,6 +80,7 @@ report 7315 "Calculate Whse. Adjustment"
                                         ReservationEntry.CalcSums("Qty. to Handle (Base)");
                                         if ReservationEntry."Qty. to Handle (Base)" <> 0 then begin
                                             "Qty. to Handle (Base)" += ReservationEntry."Qty. to Handle (Base)";
+                                            OnBeforeAdjmtBinQuantityBufferModify(AdjmtBinQuantityBuffer, ReservationEntry);
                                             Modify;
                                         end;
                                     until ItemJnlLine.Next = 0;
@@ -98,20 +103,28 @@ report 7315 "Calculate Whse. Adjustment"
 
                                 SetFilter("Qty. to Handle (Base)", '>0');
                                 CalcSums("Qty. to Handle (Base)");
-                                QtyInUOM := UOMMgt.CalcQtyFromBase(-"Qty. to Handle (Base)", UOMMgt.GetQtyPerUnitOfMeasure(Item, "Unit of Measure Code"));
+                                QtyInUOM :=
+                                    UOMMgt.CalcQtyFromBase(
+                                        "Item No.", "Variant Code", "Unit of Measure Code", -"Qty. to Handle (Base)",
+                                        UOMMgt.GetQtyPerUnitOfMeasure(Item, "Unit of Measure Code"));
                                 if QtyInUOM <> 0 then
                                     InsertItemJnlLine(AdjmtBinQuantityBuffer, QtyInUOM, -"Qty. to Handle (Base)", "Unit of Measure Code", 1);
 
                                 SetFilter("Qty. to Handle (Base)", '<0');
                                 CalcSums("Qty. to Handle (Base)");
-                                QtyInUOM := UOMMgt.CalcQtyFromBase(-"Qty. to Handle (Base)", UOMMgt.GetQtyPerUnitOfMeasure(Item, "Unit of Measure Code"));
+                                QtyInUOM :=
+                                    UOMMgt.CalcQtyFromBase("Item No.", "Variant Code", "Unit of Measure Code", -"Qty. to Handle (Base)",
+                                        UOMMgt.GetQtyPerUnitOfMeasure(Item, "Unit of Measure Code"));
                                 if QtyInUOM <> 0 then
                                     InsertItemJnlLine(AdjmtBinQuantityBuffer, QtyInUOM, -"Qty. to Handle (Base)", "Unit of Measure Code", 0);
 
                                 // rounding residue
                                 SetRange("Qty. to Handle (Base)");
                                 CalcSums("Qty. to Handle (Base)");
-                                QtyInUOM := UOMMgt.CalcQtyFromBase(-"Qty. to Handle (Base)", UOMMgt.GetQtyPerUnitOfMeasure(Item, "Unit of Measure Code"));
+                                QtyInUOM :=
+                                    UOMMgt.CalcQtyFromBase(
+                                        "Item No.", "Variant Code", "Unit of Measure Code", -"Qty. to Handle (Base)",
+                                        UOMMgt.GetQtyPerUnitOfMeasure(Item, "Unit of Measure Code"));
                                 if (QtyInUOM = 0) and ("Qty. to Handle (Base)" > 0) then
                                     InsertItemJnlLine(AdjmtBinQuantityBuffer, -"Qty. to Handle (Base)", -"Qty. to Handle (Base)", "Base Unit of Measure", 1);
 
@@ -121,14 +134,14 @@ report 7315 "Calculate Whse. Adjustment"
                                 SetRange("Unit of Measure Code");
                             until Next = 0;
                         Reset;
-                        DeleteAll;
+                        DeleteAll();
                     end;
                 end;
 
                 trigger OnPreDataItem()
                 begin
                     Clear(Location);
-                    WhseEntry.Reset;
+                    WhseEntry.Reset();
                     WhseEntry.SetCurrentKey("Item No.", "Bin Code", "Location Code", "Variant Code");
                     WhseEntry.SetRange("Item No.", Item."No.");
                     Item.CopyFilter("Variant Filter", WhseEntry."Variant Code");
@@ -136,12 +149,12 @@ report 7315 "Calculate Whse. Adjustment"
                     Item.CopyFilter("Serial No. Filter", WhseEntry."Serial No.");
 
                     if WhseEntry.IsEmpty then
-                        CurrReport.Break;
+                        CurrReport.Break();
 
                     FillProspectReservationEntryBuffer(Item, ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name");
 
-                    AdjmtBinQuantityBuffer.Reset;
-                    AdjmtBinQuantityBuffer.DeleteAll;
+                    AdjmtBinQuantityBuffer.Reset();
+                    AdjmtBinQuantityBuffer.DeleteAll();
                 end;
             }
 
@@ -173,7 +186,7 @@ report 7315 "Calculate Whse. Adjustment"
                         ItemJnlLine.SetRange("Journal Batch Name", ItemJnlLine."Journal Batch Name");
                         if not ItemJnlLine.Find('-') then
                             NextDocNo := NoSeriesMgt.GetNextNo(ItemJnlBatch."No. Series", PostingDate, false);
-                        ItemJnlLine.Init;
+                        ItemJnlLine.Init();
                     end;
                     if NextDocNo = '' then
                         Error(Text001);
@@ -279,14 +292,14 @@ report 7315 "Calculate Whse. Adjustment"
 
         with ItemJnlLine do begin
             if NextLineNo = 0 then begin
-                LockTable;
+                LockTable();
                 Reset;
                 SetRange("Journal Template Name", "Journal Template Name");
                 SetRange("Journal Batch Name", "Journal Batch Name");
                 if Find('+') then
                     NextLineNo := "Line No.";
 
-                SourceCodeSetup.Get;
+                SourceCodeSetup.Get();
             end;
             NextLineNo := NextLineNo + 10000;
 
@@ -301,6 +314,8 @@ report 7315 "Calculate Whse. Adjustment"
                     Quantity2 := -Quantity2;
                     QuantityBase2 := -QuantityBase2;
                 end;
+
+                OnInsertItemLineOnBeforeValidateFields(ItemJnlLine);
                 Validate("Document No.", NextDocNo);
                 Validate("Item No.", TempBinContentBuffer."Item No.");
                 Validate("Variant Code", TempBinContentBuffer."Variant Code");
@@ -340,9 +355,9 @@ report 7315 "Calculate Whse. Adjustment"
     var
         ReservationEntry: Record "Reservation Entry";
     begin
-        TempReservationEntryBuffer.Reset;
-        TempReservationEntryBuffer.DeleteAll;
-        ReservationEntry.Reset;
+        TempReservationEntryBuffer.Reset();
+        TempReservationEntryBuffer.DeleteAll();
+        ReservationEntry.Reset();
         ReservationEntry.SetRange("Source Type", DATABASE::"Item Journal Line");
         ReservationEntry.SetRange("Source ID", JournalTemplateName);
         ReservationEntry.SetRange("Source Batch Name", JournalBatchName);
@@ -353,7 +368,7 @@ report 7315 "Calculate Whse. Adjustment"
         if ReservationEntry.FindSet then
             repeat
                 TempReservationEntryBuffer := ReservationEntry;
-                TempReservationEntryBuffer.Insert;
+                TempReservationEntryBuffer.Insert();
             until ReservationEntry.Next = 0;
     end;
 
@@ -379,7 +394,7 @@ report 7315 "Calculate Whse. Adjustment"
             if not WarehouseEntry.FindFirst then
                 exit;
 
-            TempReservationEntryBuffer.Reset;
+            TempReservationEntryBuffer.Reset();
             WarehouseEntry.CalcSums("Qty. (Base)", Quantity);
             UpdateWarehouseEntryQtyByReservationEntryBuffer(
               WarehouseEntry, WarehouseEntry."Lot No.", WarehouseEntry."Serial No.");
@@ -440,6 +455,8 @@ report 7315 "Calculate Whse. Adjustment"
 
         WarehouseEntry."Qty. (Base)" += TempReservationEntryBuffer."Quantity (Base)";
         WarehouseEntry.Quantity += TempReservationEntryBuffer.Quantity;
+
+        OnAfterUpdateWarehouseEntryQtyByReservationEntryBuffer(WarehouseEntry, TempReservationEntryBuffer);
     end;
 
     [IntegrationEvent(false, false)]
@@ -458,12 +475,27 @@ report 7315 "Calculate Whse. Adjustment"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeAdjmtBinQuantityBufferInsert(var BinContentBuffer: Record "Bin Content Buffer"; WarehouseEntry: Record "Warehouse Entry")
+    local procedure OnAfterUpdateWarehouseEntryQtyByReservationEntryBuffer(var WarehouseEntry: Record "Warehouse Entry"; var TempReservationEntryBuffer: Record "Reservation Entry" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAdjmtBinQuantityBufferInsert(var BinContentBuffer: Record "Bin Content Buffer"; WarehouseEntry: Record "Warehouse Entry"; var SNLotNumbersByBin: Query "Lot Numbers by Bin")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAdjmtBinQuantityBufferModify(var BinContentBuffer: Record "Bin Content Buffer"; ReservationEntry: Record "Reservation Entry")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateReservEntryFor(var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertItemLineOnBeforeValidateFields(var ItemJournalLine: Record "Item Journal Line")
     begin
     end;
 }

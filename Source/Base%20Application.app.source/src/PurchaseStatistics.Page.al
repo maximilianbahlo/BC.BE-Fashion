@@ -161,13 +161,13 @@ page 161 "Purchase Statistics"
 
     trigger OnOpenPage()
     begin
-        PurchSetup.Get;
+        PurchSetup.Get();
         AllowInvDisc :=
           not (PurchSetup."Calc. Inv. Discount" and VendInvDiscRecExists("Invoice Disc. Code"));
         AllowVATDifference :=
           PurchSetup."Allow VAT Difference" and
           not ("Document Type" in ["Document Type"::Quote, "Document Type"::"Blanket Order"]);
-        OnOpenPageOnBeforeSetEditable(AllowInvDisc, AllowVATDifference);
+        OnOpenPageOnBeforeSetEditable(AllowInvDisc, AllowVATDifference, Rec);
         CurrPage.Editable := AllowVATDifference or AllowInvDisc;
         SetVATSpecification;
     end;
@@ -233,6 +233,8 @@ page 161 "Purchase Statistics"
               CurrExchRate.ExchangeAmtFCYToLCY(
                 UseDate, "Currency Code", TotalPurchLineLCY.Amount, "Currency Factor");
         end;
+
+        OnAfterUpdateHeaderInfo();
     end;
 
     local procedure GetVATSpecification()
@@ -300,7 +302,7 @@ page 161 "Purchase Statistics"
         exit('2,0,' + FieldCaption);
     end;
 
-    local procedure UpdateVATOnPurchLines()
+    procedure UpdateVATOnPurchLines()
     var
         PurchLine: Record "Purchase Line";
     begin
@@ -367,8 +369,13 @@ page 161 "Purchase Statistics"
     begin
     end;
 
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterUpdateHeaderInfo()
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
-    local procedure OnOpenPageOnBeforeSetEditable(var AllowInvDisc: Boolean; var AllowVATDifference: Boolean)
+    local procedure OnOpenPageOnBeforeSetEditable(var AllowInvDisc: Boolean; var AllowVATDifference: Boolean; PurchaseHeader: Record "Purchase Header")
     begin
     end;
 }

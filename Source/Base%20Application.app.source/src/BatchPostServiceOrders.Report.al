@@ -18,11 +18,8 @@ report 6001 "Batch Post Service Orders"
                 Counter := Counter + 1;
                 Window.Update(1, "No.");
                 Window.Update(2, Round(Counter / CounterTotal * 10000, 1));
-                Clear(ServPost);
-                ServPost.SetPostingDate(ReplacePostingDate, ReplaceDocumentDate, PostingDateReq);
-                ServPost.SetPostingOptions(ShipReq, false, InvReq);
-                ServPost.SetHideValidationDialog(true);
-                if ServPost.Run("Service Header") then begin
+
+                if PostServiceHeader("Service Header") then begin
                     CounterOK := CounterOK + 1;
                     if MarkedOnly then
                         Mark(false);
@@ -100,7 +97,7 @@ report 6001 "Batch Post Service Orders"
 
                         trigger OnValidate()
                         begin
-                            SalesSetup.Get;
+                            SalesSetup.Get();
                             SalesSetup.TestField("Calc. Inv. Discount", false);
                         end;
                     }
@@ -154,13 +151,13 @@ report 6001 "Batch Post Service Orders"
 
     local procedure CalculateInvoiceDiscount()
     begin
-        ServLine.Reset;
+        ServLine.Reset();
         ServLine.SetRange("Document Type", "Service Header"."Document Type");
         ServLine.SetRange("Document No.", "Service Header"."No.");
         if ServLine.FindFirst then
             if ServCalcDisc.Run(ServLine) then begin
                 "Service Header".Get("Service Header"."Document Type", "Service Header"."No.");
-                Commit;
+                Commit();
             end;
     end;
 
@@ -179,14 +176,35 @@ report 6001 "Batch Post Service Orders"
 
     procedure InitValues()
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         CalcInvDisc := SalesSetup."Calc. Inv. Discount";
         ReplacePostingDate := false;
         ReplaceDocumentDate := false;
     end;
 
+    local procedure PostServiceHeader(var ServiceHeader: Record "Service Header"): Boolean
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforePostServiceHeader(ServiceHeader, IsHandled);
+        if IsHandled then
+            exit(true);
+
+        Clear(ServPost);
+        ServPost.SetPostingDate(ReplacePostingDate, ReplaceDocumentDate, PostingDateReq);
+        ServPost.SetPostingOptions(ShipReq, false, InvReq);
+        ServPost.SetHideValidationDialog(true);
+        exit(ServPost.Run(ServiceHeader));
+    end;
+
     [IntegrationEvent(TRUE, false)]
     local procedure OnAfterPostReport(var ServiceHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostServiceHeader(var ServiceHeader: Record "Service Header"; var IsHandled: Boolean)
     begin
     end;
 

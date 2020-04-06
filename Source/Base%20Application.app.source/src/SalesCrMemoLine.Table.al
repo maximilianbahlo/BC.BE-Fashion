@@ -23,11 +23,9 @@ table 115 "Sales Cr.Memo Line"
         {
             Caption = 'Line No.';
         }
-        field(5; Type; Option)
+        field(5; Type; Enum "Sales Line Type")
         {
             Caption = 'Type';
-            OptionCaption = ' ,G/L Account,Item,Resource,Fixed Asset,Charge (Item)';
-            OptionMembers = " ","G/L Account",Item,Resource,"Fixed Asset","Charge (Item)";
         }
         field(6; "No."; Code[20])
         {
@@ -207,11 +205,9 @@ table 115 "Sales Cr.Memo Line"
             Caption = 'Gen. Prod. Posting Group';
             TableRelation = "Gen. Product Posting Group";
         }
-        field(77; "VAT Calculation Type"; Option)
+        field(77; "VAT Calculation Type"; Enum "Tax Calculation Type")
         {
             Caption = 'VAT Calculation Type';
-            OptionCaption = 'Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax';
-            OptionMembers = "Normal VAT","Reverse Charge VAT","Full VAT","Sales Tax";
         }
         field(78; "Transaction Type"; Code[10])
         {
@@ -328,11 +324,9 @@ table 115 "Sales Cr.Memo Line"
             Caption = 'VAT Identifier';
             Editable = false;
         }
-        field(107; "IC Partner Ref. Type"; Option)
+        field(107; "IC Partner Ref. Type"; Enum "IC Partner Reference Type")
         {
             Caption = 'IC Partner Ref. Type';
-            OptionCaption = ' ,G/L Account,Item,,,Charge (Item),Cross reference,Common Item No.';
-            OptionMembers = " ","G/L Account",Item,,,"Charge (Item)","Cross reference","Common Item No.";
         }
         field(108; "IC Partner Reference"; Code[20])
         {
@@ -489,6 +483,7 @@ table 115 "Sales Cr.Memo Line"
             ObsoleteState = Removed;
             TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
             ValidateTableRelation = false;
+            ObsoleteTag = '15.0';
         }
         field(5811; "Appl.-from Item Entry"; Integer)
         {
@@ -525,12 +520,14 @@ table 115 "Sales Cr.Memo Line"
             Caption = 'Order No. (Old)';
             ObsoleteReason = 'Merged to W1';
             ObsoleteState = Removed;
+            ObsoleteTag = '15.0';
         }
         field(5005397; "Order Line No. (Old)"; Integer)
         {
             Caption = 'Order Line No. (Old)';
             ObsoleteReason = 'Merged to W1';
             ObsoleteState = Removed;
+            ObsoleteTag = '15.0';
         }
     }
 
@@ -579,7 +576,7 @@ table 115 "Sales Cr.Memo Line"
         SalesDocLineComments.SetRange("No.", "Document No.");
         SalesDocLineComments.SetRange("Document Line No.", "Line No.");
         if not SalesDocLineComments.IsEmpty then
-            SalesDocLineComments.DeleteAll;
+            SalesDocLineComments.DeleteAll();
 
         PostedDeferralHeader.DeleteHeader(DeferralUtilities.GetSalesDeferralDocType, '', '',
           SalesDocLineComments."Document Type"::"Posted Credit Memo", "Document No.", "Line No.");
@@ -611,11 +608,11 @@ table 115 "Sales Cr.Memo Line"
 
     procedure CalcVATAmountLines(SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var TempVATAmountLine: Record "VAT Amount Line" temporary)
     begin
-        TempVATAmountLine.DeleteAll;
+        TempVATAmountLine.DeleteAll();
         SetRange("Document No.", SalesCrMemoHeader."No.");
         if Find('-') then
             repeat
-                TempVATAmountLine.Init;
+                TempVATAmountLine.Init();
                 TempVATAmountLine.CopyFromSalesCrMemoLine(Rec);
                 TempVATAmountLine.InsertLine;
             until Next = 0;
@@ -644,7 +641,7 @@ table 115 "Sales Cr.Memo Line"
         if SalesCrMemoHeader."No." = "Document No." then
             exit;
         if not SalesCrMemoHeader.Get("Document No.") then
-            SalesCrMemoHeader.Init;
+            SalesCrMemoHeader.Init();
 
         if SalesCrMemoHeader."Currency Code" = '' then
             Currency.InitRoundingPrecision
@@ -689,8 +686,8 @@ table 115 "Sales Cr.Memo Line"
         ItemLedgEntry: Record "Item Ledger Entry";
         ValueEntry: Record "Value Entry";
     begin
-        TempReturnRcptLine.Reset;
-        TempReturnRcptLine.DeleteAll;
+        TempReturnRcptLine.Reset();
+        TempReturnRcptLine.DeleteAll();
 
         if Type <> Type::Item then
             exit;
@@ -702,9 +699,9 @@ table 115 "Sales Cr.Memo Line"
                 ItemLedgEntry.Get(ValueEntry."Item Ledger Entry No.");
                 if ItemLedgEntry."Document Type" = ItemLedgEntry."Document Type"::"Sales Return Receipt" then
                     if ReturnRcptLine.Get(ItemLedgEntry."Document No.", ItemLedgEntry."Document Line No.") then begin
-                        TempReturnRcptLine.Init;
+                        TempReturnRcptLine.Init();
                         TempReturnRcptLine := ReturnRcptLine;
-                        if TempReturnRcptLine.Insert then;
+                        if TempReturnRcptLine.Insert() then;
                     end;
             until ValueEntry.Next = 0;
     end;
@@ -715,8 +712,8 @@ table 115 "Sales Cr.Memo Line"
         ValueEntry: Record "Value Entry";
     begin
         if SetQuantity then begin
-            TempItemLedgEntry.Reset;
-            TempItemLedgEntry.DeleteAll;
+            TempItemLedgEntry.Reset();
+            TempItemLedgEntry.DeleteAll();
 
             if Type <> Type::Item then
                 exit;
@@ -733,13 +730,14 @@ table 115 "Sales Cr.Memo Line"
                     if Abs(TempItemLedgEntry."Shipped Qty. Not Returned") > Abs(TempItemLedgEntry.Quantity) then
                         TempItemLedgEntry."Shipped Qty. Not Returned" := TempItemLedgEntry.Quantity;
                 end;
-                if TempItemLedgEntry.Insert then;
+                OnGetItemLedgEntriesOnBeforeTempItemLedgEntryInsert(TempItemLedgEntry, ValueEntry, SetQuantity);
+                if TempItemLedgEntry.Insert() then;
             until ValueEntry.Next = 0;
     end;
 
     procedure FilterPstdDocLineValueEntries(var ValueEntry: Record "Value Entry")
     begin
-        ValueEntry.Reset;
+        ValueEntry.Reset();
         ValueEntry.SetCurrentKey("Document No.");
         ValueEntry.SetRange("Document No.", "Document No.");
         ValueEntry.SetRange("Document Type", ValueEntry."Document Type"::"Sales Credit Memo");
@@ -772,7 +770,7 @@ table 115 "Sales Cr.Memo Line"
     begin
         Init;
         TransferFields(SalesLine);
-        if ("No." = '') and (Type in [Type::"G/L Account" .. Type::"Charge (Item)"]) then
+        if ("No." = '') and HasTypeToFillMandatoryFields() then
             Type := Type::" ";
         "Posting Date" := SalesCrMemoHeader."Posting Date";
         "Document No." := SalesCrMemoHeader."No.";
@@ -813,6 +811,11 @@ table 115 "Sales Cr.Memo Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitFromSalesLine(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetItemLedgEntriesOnBeforeTempItemLedgEntryInsert(var TempItemLedgerEntry: Record "Item Ledger Entry" temporary; ValueEntry: Record "Value Entry"; SetQuantity: Boolean)
     begin
     end;
 }

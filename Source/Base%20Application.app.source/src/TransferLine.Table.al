@@ -39,6 +39,7 @@ table 5741 "Transfer Line"
                 TempTransferLine := Rec;
                 Init;
                 "Item No." := TempTransferLine."Item No.";
+                OnValidateItemNoOnCopyFromTempTransLine(Rec, TempTransferLine);
                 if "Item No." = '' then
                     exit;
 
@@ -63,6 +64,8 @@ table 5741 "Transfer Line"
                 Validate("Units per Parcel", Item."Units per Parcel");
                 "Item Category Code" := Item."Item Category Code";
 
+                OnAfterAssignItemValues(Rec, Item);
+
                 CreateDim(DATABASE::Item, "Item No.");
                 DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
             end;
@@ -81,7 +84,8 @@ table 5741 "Transfer Line"
                     TestStatusOpen;
                 if Quantity <> 0 then
                     TestField("Item No.");
-                "Quantity (Base)" := UOMMgt.CalcBaseQty(Quantity, "Qty. per Unit of Measure");
+                "Quantity (Base)" :=
+                    UOMMgt.CalcBaseQty("Item No.", "Variant Code", "Unit of Measure Code", Quantity, "Qty. per Unit of Measure");
                 if ((Quantity * "Quantity Shipped") < 0) or
                    (Abs(Quantity) < Abs("Quantity Shipped"))
                 then
@@ -140,7 +144,8 @@ table 5741 "Transfer Line"
                           "Outstanding Quantity")
                     else
                         Error(Text006);
-                "Qty. to Ship (Base)" := UOMMgt.CalcBaseQty("Qty. to Ship", "Qty. per Unit of Measure");
+                "Qty. to Ship (Base)" :=
+                    UOMMgt.CalcBaseQty("Item No.", "Variant Code", "Unit of Measure Code", "Qty. to Ship", "Qty. per Unit of Measure");
 
                 if ("In-Transit Code" = '') and ("Quantity Shipped" = "Quantity Received") then
                     Validate("Qty. to Receive", "Qty. to Ship");
@@ -173,7 +178,8 @@ table 5741 "Transfer Line"
                               "Qty. in Transit")
                         else
                             Error(Text009);
-                "Qty. to Receive (Base)" := UOMMgt.CalcBaseQty("Qty. to Receive", "Qty. per Unit of Measure");
+                "Qty. to Receive (Base)" :=
+                    UOMMgt.CalcBaseQty("Item No.", "Variant Code", "Unit of Measure Code", "Qty. to Receive", "Qty. per Unit of Measure");
             end;
         }
         field(8; "Quantity Shipped"; Decimal)
@@ -184,7 +190,8 @@ table 5741 "Transfer Line"
 
             trigger OnValidate()
             begin
-                "Qty. Shipped (Base)" := UOMMgt.CalcBaseQty("Quantity Shipped", "Qty. per Unit of Measure");
+                "Qty. Shipped (Base)" :=
+                    UOMMgt.CalcBaseQty("Item No.", "Variant Code", "Unit of Measure Code", "Quantity Shipped", "Qty. per Unit of Measure");
                 InitQtyInTransit;
                 InitOutstandingQty;
                 InitQtyToShip;
@@ -199,7 +206,8 @@ table 5741 "Transfer Line"
 
             trigger OnValidate()
             begin
-                "Qty. Received (Base)" := UOMMgt.CalcBaseQty("Quantity Received", "Qty. per Unit of Measure");
+                "Qty. Received (Base)" :=
+                    UOMMgt.CalcBaseQty("Item No.", "Variant Code", "Unit of Measure Code", "Quantity Received", "Qty. per Unit of Measure");
                 InitQtyInTransit;
                 InitOutstandingQty;
                 InitQtyToReceive;
@@ -246,7 +254,13 @@ table 5741 "Transfer Line"
                 Item: Record Item;
                 ReturnValue: Text[50];
                 ItemDescriptionIsNo: Boolean;
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateDescription(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if (StrLen(Description) <= MaxStrLen(Item."No.")) and ("Item No." <> '') then
                     ItemDescriptionIsNo := Item.Get(Description);
 
@@ -256,7 +270,9 @@ table 5741 "Transfer Line"
                         exit;
                     if Item."No." = "Item No." then
                         exit;
-                    if Confirm(AnotherItemWithSameDescrQst, false, Item."No.", Item.Description) then
+                    if ConfirmManagement.GetResponseOrDefault(
+                        StrSubstNo(AnotherItemWithSameDescrQst, Item."No.", Item.Description), true)
+                    then
                         Validate("Item No.", Item."No.");
                     exit;
                 end;
@@ -384,7 +400,7 @@ table 5741 "Transfer Line"
                     "Unit of Measure" := ''
                 else begin
                     if not UnitOfMeasure.Get("Unit of Measure Code") then
-                        UnitOfMeasure.Init;
+                        UnitOfMeasure.Init();
                     "Unit of Measure" := UnitOfMeasure.Description;
                 end;
                 GetItem;
@@ -741,6 +757,7 @@ table 5741 "Transfer Line"
             ObsoleteState = Removed;
             TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
             ValidateTableRelation = false;
+            ObsoleteTag = '15.0';
         }
         field(5750; "Whse. Inbnd. Otsdg. Qty (Base)"; Decimal)
         {
@@ -845,11 +862,9 @@ table 5741 "Transfer Line"
                 end;
             end;
         }
-        field(99000755; "Planning Flexibility"; Option)
+        field(99000755; "Planning Flexibility"; Enum "Reservation Planning Flexibility")
         {
             Caption = 'Planning Flexibility';
-            OptionCaption = 'Unlimited,None';
-            OptionMembers = Unlimited,"None";
 
             trigger OnValidate()
             begin
@@ -888,6 +903,9 @@ table 5741 "Transfer Line"
 
     fieldgroups
     {
+        fieldgroup(DropDown; "Item No.", Description, Quantity, "Unit of Measure", "Transfer-from Code", "Transfer-to Code")
+        {
+        }
     }
 
     trigger OnDelete()
@@ -918,7 +936,7 @@ table 5741 "Transfer Line"
         TransLine2: Record "Transfer Line";
     begin
         TestStatusOpen;
-        TransLine2.Reset;
+        TransLine2.Reset();
         TransLine2.SetFilter("Document No.", TransHeader."No.");
         if TransLine2.FindLast then
             "Line No." := TransLine2."Line No." + 10000;
@@ -959,6 +977,7 @@ table 5741 "Transfer Line"
         CheckDateConflict: Codeunit "Reservation-Check Date Confl.";
         WMSManagement: Codeunit "WMS Management";
         UOMMgt: Codeunit "Unit of Measure Management";
+        ConfirmManagement: Codeunit "Confirm Management";
         Reservation: Page Reservation;
         TrackingBlocked: Boolean;
         MustUseTrackingErr: Label 'You must use the %1 page to specify the %2, if you use item tracking.', Comment = '%1 = Form Name, %2 = Value to Enter';
@@ -972,12 +991,16 @@ table 5741 "Transfer Line"
         "Outstanding Quantity" := Quantity - "Quantity Shipped";
         "Outstanding Qty. (Base)" := "Quantity (Base)" - "Qty. Shipped (Base)";
         "Completely Shipped" := (Quantity <> 0) and ("Outstanding Quantity" = 0);
+
+        OnAfterInitOutstandingQty(Rec, CurrFieldNo);
     end;
 
     procedure InitQtyToShip()
     begin
         "Qty. to Ship" := "Outstanding Quantity";
         "Qty. to Ship (Base)" := "Outstanding Qty. (Base)";
+
+        OnAfterInitQtyToShip(Rec, CurrFieldNo);
     end;
 
     procedure InitQtyToReceive()
@@ -990,6 +1013,8 @@ table 5741 "Transfer Line"
             "Qty. to Receive" := "Qty. to Ship";
             "Qty. to Receive (Base)" := "Qty. to Ship (Base)";
         end;
+
+        OnAfterInitQtyToReceive(Rec, CurrFieldNo);
     end;
 
     procedure InitQtyInTransit()
@@ -1002,6 +1027,8 @@ table 5741 "Transfer Line"
             "Qty. in Transit (Base)" := 0;
         end;
         "Completely Received" := (Quantity <> 0) and (Quantity = "Quantity Received");
+
+        OnAfterInitQtyInTransit(Rec, CurrFieldNo);
     end;
 
     procedure ResetPostedQty()
@@ -1017,15 +1044,18 @@ table 5741 "Transfer Line"
     end;
 
     local procedure GetTransHeader()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetTransHeader(Rec, TransHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         GetTransferHeaderNoVerification;
 
-        TransHeader.TestField("Shipment Date");
-        TransHeader.TestField("Receipt Date");
-        TransHeader.TestField("Transfer-from Code");
-        TransHeader.TestField("Transfer-to Code");
-        if not TransHeader."Direct Transfer" and ("Direct Transfer" = xRec."Direct Transfer") then
-            TransHeader.TestField("In-Transit Code");
+        CheckTransferHeader(TransHeader);
+
         "In-Transit Code" := TransHeader."In-Transit Code";
         "Transfer-from Code" := TransHeader."Transfer-from Code";
         "Transfer-to Code" := TransHeader."Transfer-to Code";
@@ -1040,6 +1070,23 @@ table 5741 "Transfer Line"
         "Direct Transfer" := TransHeader."Direct Transfer";
 
         OnAfterGetTransHeader(Rec, TransHeader);
+    end;
+
+    local procedure CheckTransferHeader(TransferHeader: Record "Transfer Header")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckTransferHeader(TransferHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        TransHeader.TestField("Shipment Date");
+        TransHeader.TestField("Receipt Date");
+        TransHeader.TestField("Transfer-from Code");
+        TransHeader.TestField("Transfer-to Code");
+        if not TransHeader."Direct Transfer" and ("Direct Transfer" = xRec."Direct Transfer") then
+            TransHeader.TestField("In-Transit Code");
     end;
 
     local procedure GetItem()
@@ -1061,6 +1108,8 @@ table 5741 "Transfer Line"
           DimMgt.EditDimensionSet("Dimension Set ID", StrSubstNo('%1 %2 %3', TableCaption, "Document No.", "Line No."));
         VerifyItemLineDim;
         DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
+
+        OnAfterShowDimensions(Rec, xRec);
     end;
 
     procedure CreateDim(Type1: Integer; No1: Code[20])
@@ -1069,7 +1118,7 @@ table 5741 "Transfer Line"
         TableID: array[10] of Integer;
         No: array[10] of Code[20];
     begin
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         TableID[1] := Type1;
         No[1] := No1;
         OnAfterCreateDimTableIDs(Rec, CurrFieldNo, TableID, No);
@@ -1106,7 +1155,13 @@ table 5741 "Transfer Line"
     local procedure CheckItemAvailable(CalledByFieldNo: Integer)
     var
         ItemCheckAvail: Codeunit "Item-Check Avail.";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckItemAvailable(Rec, CalledByFieldNo, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
         if (CurrFieldNo <> 0) and
            (CurrFieldNo = CalledByFieldNo) and
            ("Item No." <> '') and
@@ -1116,7 +1171,7 @@ table 5741 "Transfer Line"
                 ItemCheckAvail.RaiseUpdateInterruptedError;
     end;
 
-    procedure OpenItemTrackingLines(Direction: Option Outbound,Inbound)
+    procedure OpenItemTrackingLines(Direction: Enum "Transfer Direction")
     begin
         TestField("Item No.");
         TestField("Quantity (Base)");
@@ -1124,7 +1179,7 @@ table 5741 "Transfer Line"
         ReserveTransferLine.CallItemTracking(Rec, Direction);
     end;
 
-    local procedure TestStatusOpen()
+    procedure TestStatusOpen()
     begin
         if StatusCheckSuspended then
             exit;
@@ -1153,8 +1208,8 @@ table 5741 "Transfer Line"
         Clear(Reservation);
         OptionNumber := StrMenu(Text011);
         if OptionNumber > 0 then begin
-            Reservation.SetTransLine(Rec, OptionNumber - 1);
-            Reservation.RunModal;
+            Reservation.SetReservSource(Rec, OptionNumber - 1);
+            Reservation.RunModal();
         end;
     end;
 
@@ -1173,6 +1228,8 @@ table 5741 "Transfer Line"
             if ("In-Transit Code" = '') and ("Quantity Shipped" = "Quantity Received") then
                 Validate("Qty. to Receive", "Qty. to Ship");
         end;
+
+        OnAfterUpdateWithWarehouseShipReceive(Rec, CurrFieldNo);
     end;
 
     procedure RenameNo(OldNo: Code[20]; NewNo: Code[20])
@@ -1269,6 +1326,87 @@ table 5741 "Transfer Line"
         end;
     end;
 
+    procedure GetRemainingQty(var RemainingQty: Decimal; var RemainingQtyBase: Decimal; Direction: Integer)
+    begin
+        case Direction of
+            0: // Outbound
+                begin
+                    CalcFields("Reserved Quantity Outbnd.", "Reserved Qty. Outbnd. (Base)");
+                    RemainingQty := "Outstanding Quantity" - Abs("Reserved Quantity Outbnd.");
+                    RemainingQtyBase := "Outstanding Qty. (Base)" - Abs("Reserved Qty. Outbnd. (Base)");
+                end;
+            1: // Inbound
+                begin
+                    CalcFields("Reserved Quantity Inbnd.", "Reserved Qty. Inbnd. (Base)");
+                    RemainingQty := "Outstanding Quantity" - Abs("Reserved Quantity Inbnd.");
+                    RemainingQtyBase := "Outstanding Qty. (Base)" - Abs("Reserved Qty. Inbnd. (Base)");
+                end;
+        end;
+    end;
+
+    procedure GetReservationQty(var QtyReserved: Decimal; var QtyReservedBase: Decimal; var QtyToReserve: Decimal; var QtyToReserveBase: Decimal; Direction: Integer): Decimal
+    begin
+        if Direction = 0 then begin // Outbound
+            CalcFields("Reserved Quantity Outbnd.", "Reserved Qty. Outbnd. (Base)");
+            QtyReserved := "Reserved Quantity Outbnd.";
+            QtyReservedBase := "Reserved Qty. Outbnd. (Base)";
+            QtyToReserve := "Outstanding Quantity";
+            QtyToReserveBase := "Outstanding Qty. (Base)";
+        end else begin // Inbound
+            CalcFields("Reserved Quantity Inbnd.", "Reserved Qty. Inbnd. (Base)");
+            QtyReserved := "Reserved Quantity Inbnd.";
+            QtyReservedBase := "Reserved Qty. Inbnd. (Base)";
+            QtyToReserve := "Outstanding Quantity";
+            QtyToReserveBase := "Outstanding Qty. (Base)";
+        end;
+        exit("Qty. per Unit of Measure");
+    end;
+
+    procedure GetSourceCaption(): Text
+    begin
+        exit(StrSubstNo('%1 %2 %3', "Document No.", "Line No.", "Item No."));
+    end;
+
+    procedure SetReservationEntry(var ReservEntry: Record "Reservation Entry"; Direction: Enum "Transfer Direction")
+    begin
+        ReservEntry.SetSource(
+            DATABASE::"Transfer Line", Direction, "Document No.", "Line No.", '', "Derived From Line No.");
+        case Direction of
+            0: // Outbound
+                begin
+                    ReservEntry.SetItemData(
+                        "Item No.", Description, "Transfer-from Code", "Variant Code", "Qty. per Unit of Measure");
+                    ReservEntry."Shipment Date" := "Shipment Date";
+                    ReservEntry."Expected Receipt Date" := "Shipment Date";
+                end;
+            1: // Inbound:
+                begin
+                    ReservEntry.SetItemData(
+                        "Item No.", Description, "Transfer-to Code", "Variant Code", "Qty. per Unit of Measure");
+                    ReservEntry."Shipment Date" := "Receipt Date";
+                    ReservEntry."Expected Receipt Date" := "Receipt Date";
+                end;
+        end;
+    end;
+
+    procedure SetReservationFilters(var ReservEntry: Record "Reservation Entry"; Direction: Enum "Transfer Direction")
+    begin
+        ReservEntry.SetSourceFilter(DATABASE::"Transfer Line", Direction, "Document No.", "Line No.", false);
+        ReservEntry.SetSourceFilter('', "Derived From Line No.");
+
+        OnAfterSetReservationFilters(ReservEntry, Rec);
+    end;
+
+    procedure ReservEntryExist(): Boolean
+    var
+        ReservEntry: Record "Reservation Entry";
+    begin
+        ReservEntry.InitSortingAndFilters(false);
+        SetReservationFilters(ReservEntry, 0);
+        ReservEntry.SetRange("Source Subtype"); // Ignore direction
+        exit(not ReservEntry.IsEmpty);
+    end;
+
     procedure IsInbound(): Boolean
     begin
         exit("Quantity (Base)" < 0);
@@ -1300,6 +1438,7 @@ table 5741 "Transfer Line"
         end;
         SetFilter("Shortcut Dimension 1 Code", Item.GetFilter("Global Dimension 1 Filter"));
         SetFilter("Shortcut Dimension 2 Code", Item.GetFilter("Global Dimension 2 Filter"));
+        SetFilter("Unit of Measure Code", Item.GetFilter("Unit of Measure Filter"));
     end;
 
     procedure FindLinesWithItemToPlan(var Item: Record Item; IsReceipt: Boolean; IsSupplyForPlanning: Boolean): Boolean
@@ -1312,6 +1451,34 @@ table 5741 "Transfer Line"
     begin
         FilterLinesWithItemToPlan(Item, IsReceipt, false);
         exit(not IsEmpty);
+    end;
+
+    procedure FilterInboundLinesForReservation(ReservationEntry: Record "Reservation Entry"; AvailabilityFilter: Text; Positive: Boolean)
+    begin
+        Reset;
+        SetCurrentKey("Transfer-to Code", "Receipt Date", "Item No.", "Variant Code");
+        SetRange("Item No.", ReservationEntry."Item No.");
+        SetRange("Variant Code", ReservationEntry."Variant Code");
+        SetRange("Transfer-to Code", ReservationEntry."Location Code");
+        SetFilter("Receipt Date", AvailabilityFilter);
+        if Positive then
+            SetFilter("Outstanding Qty. (Base)", '>0')
+        else
+            SetFilter("Outstanding Qty. (Base)", '<0');
+    end;
+
+    procedure FilterOutboundLinesForReservation(ReservationEntry: Record "Reservation Entry"; AvailabilityFilter: Text; Positive: Boolean)
+    begin
+        Reset;
+        SetCurrentKey("Transfer-from Code", "Shipment Date", "Item No.", "Variant Code");
+        SetRange("Item No.", ReservationEntry."Item No.");
+        SetRange("Variant Code", ReservationEntry."Variant Code");
+        SetRange("Transfer-from Code", ReservationEntry."Location Code");
+        SetFilter("Shipment Date", AvailabilityFilter);
+        if Positive then
+            SetFilter("Outstanding Qty. (Base)", '<0')
+        else
+            SetFilter("Outstanding Qty. (Base)", '>0');
     end;
 
     local procedure VerifyItemLineDim()
@@ -1380,7 +1547,7 @@ table 5741 "Transfer Line"
         exit(IEItem.Get(ItemNo));
     end;
 
-    procedure RowID1(Direction: Option Outbound,Inbound): Text[250]
+    procedure RowID1(Direction: Enum "Transfer Direction"): Text[250]
     var
         ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
@@ -1388,7 +1555,32 @@ table 5741 "Transfer Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterAssignItemValues(var TransferLine: Record "Transfer Line"; Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterGetTransHeader(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitOutstandingQty(var TransferLine: Record "Transfer Line"; CurrentFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitQtyInTransit(var TransferLine: Record "Transfer Line"; CurrentFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitQtyToReceive(var TransferLine: Record "Transfer Line"; CurrentFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitQtyToShip(var TransferLine: Record "Transfer Line"; CurrentFieldNo: Integer)
     begin
     end;
 
@@ -1398,7 +1590,22 @@ table 5741 "Transfer Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterShowDimensions(var TransferLine: Record "Transfer Line"; xTransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetReservationFilters(var ReservEntry: Record "Reservation Entry"; TransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterTestStatusOpen(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateWithWarehouseShipReceive(var TransferLine: Record "Transfer Line"; CurrentFieldNo: Integer)
     begin
     end;
 
@@ -1408,12 +1615,32 @@ table 5741 "Transfer Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckItemAvailable(var TransferLine: Record "Transfer Line"; CalledByFieldNo: Integer; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckTransferHeader(TransferHeader: Record "Transfer Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckWarehouse(TransferLine: Record "Transfer Line"; Location: Record Location; Receive: Boolean; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetTransHeader(var TransferLine: Record "Transfer Line"; var TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeTestStatusOpen(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateDescription(var TransferLine: Record "Transfer Line"; xTransferLine: Record "Transfer Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
@@ -1424,6 +1651,11 @@ table 5741 "Transfer Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateItemNoOnAfterInitLine(var TransferLine: Record "Transfer Line"; TempTransferLine: Record "Transfer Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateItemNoOnCopyFromTempTransLine(var TransferLine: Record "Transfer Line"; TempTransferLine: Record "Transfer Line" temporary)
     begin
     end;
 

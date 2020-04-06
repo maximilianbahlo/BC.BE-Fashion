@@ -66,7 +66,6 @@ page 7315 "Warehouse Movement"
                 field("Sorting Method"; "Sorting Method")
                 {
                     ApplicationArea = Warehouse;
-                    OptionCaption = ' ,Item,,Bin Code,Due Date,,Bin Ranking,Action Type';
                     ToolTip = 'Specifies the method by which the lines are sorted on the warehouse header, such as Item or Document.';
 
                     trigger OnValidate()
@@ -239,19 +238,14 @@ page 7315 "Warehouse Movement"
         CurrPage.Update;
     end;
 
-    trigger OnFindRecord(Which: Text): Boolean
-    begin
-        exit(FindFirstAllowedRec(Which));
-    end;
-
-    trigger OnNextRecord(Steps: Integer): Integer
-    begin
-        exit(FindNextAllowedRec(Steps));
-    end;
-
     trigger OnOpenPage()
+    var
+        WMSManagement: Codeunit "WMS Management";
     begin
         ErrorIfUserIsNotWhseEmployee;
+        FilterGroup(2); // set group of filters user cannot change
+        SetFilter("Location Code", WMSManagement.GetWarehouseEmployeeLocationFilter(UserId));
+        FilterGroup(0); // set filter group back to standard
     end;
 
     var

@@ -21,7 +21,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
     trigger OnRun()
     begin
-        GetGLSetup;
+        GetGLSetup();
         RunWithCheck(Rec);
     end;
 
@@ -102,6 +102,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
     var
         GenJnlLine: Record "Gen. Journal Line";
     begin
+        OnBeforeRunWithCheck(GenJnlLine);
+
         GenJnlLine.Copy(GenJnlLine2);
         Code(GenJnlLine, true);
         OnAfterRunWithCheck(GenJnlLine);
@@ -113,6 +115,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
     var
         GenJnlLine: Record "Gen. Journal Line";
     begin
+        OnBeforeRunWithoutCheck(GenJnlLine);
+
         GenJnlLine.Copy(GenJnlLine2);
         Code(GenJnlLine, false);
         OnAfterRunWithoutCheck(GenJnlLine);
@@ -228,10 +232,16 @@ codeunit 12 "Gen. Jnl.-Post Line"
     local procedure InitAmounts(var GenJnlLine: Record "Gen. Journal Line"): Decimal
     var
         Currency: Record Currency;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInitAmounts(GenJnlLine, Currency, IsHandled);
+        if IsHandled then
+            exit(Currency."Amount Rounding Precision");
+
         with GenJnlLine do begin
             if "Currency Code" = '' then begin
-                Currency.InitRoundingPrecision;
+                Currency.InitRoundingPrecision();
                 "Amount (LCY)" := Amount;
                 "VAT Amount (LCY)" := "VAT Amount";
                 "VAT Base Amount (LCY)" := "VAT Base Amount";
@@ -272,17 +282,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
     local procedure InitNextEntryNo()
     var
-        [SecurityFiltering(SecurityFilter::Ignored)]
         GLEntry: Record "G/L Entry";
+        LastEntryNo: Integer;
+        LastTransactionNo: Integer;
     begin
-        GLEntry.LockTable;
-        if GLEntry.FindLast then begin
-            NextEntryNo := GLEntry."Entry No." + 1;
-            NextTransactionNo := GLEntry."Transaction No." + 1;
-        end else begin
-            NextEntryNo := 1;
-            NextTransactionNo := 1;
-        end;
+        GLEntry.LockTable();
+        GLEntry.GetLastEntry(LastEntryNo, LastTransactionNo);
+        NextEntryNo := LastEntryNo + 1;
+        NextTransactionNo := LastTransactionNo + 1;
     end;
 
     local procedure InitVAT(var GenJnlLine: Record "Gen. Journal Line"; var GLEntry: Record "G/L Entry"; var VATPostingSetup: Record "VAT Posting Setup")
@@ -293,7 +300,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         OnBeforeInitVAT(GenJnlLine, GLEntry, VATPostingSetup);
 
-        LCYCurrency.InitRoundingPrecision;
+        LCYCurrency.InitRoundingPrecision();
         with GenJnlLine do
             if "Gen. Posting Type" <> 0 then begin // None
                 VATPostingSetup.Get("VAT Bus. Posting Group", "VAT Prod. Posting Group");
@@ -533,7 +540,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         with GenJnlLine do begin
             // Post VAT
             // VAT for VAT entry
-            VATEntry.Init;
+            VATEntry.Init();
             VATEntry.CopyFromGenJnlLine(GenJnlLine);
             VATEntry."Entry No." := NextVATEntryNo;
             VATEntry."EU Service" := VATPostingSetup."EU Service";
@@ -661,7 +668,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     "Gen. Posting Type"::Purchase:
                         case VATPostingSetup."VAT Calculation Type" of
                             VATPostingSetup."VAT Calculation Type"::"Normal VAT",
-                          VATPostingSetup."VAT Calculation Type"::"Full VAT":
+                            VATPostingSetup."VAT Calculation Type"::"Full VAT":
                                 CreateGLEntry(GenJnlLine, VATPostingSetup.GetPurchAccount(UnrealizedVAT),
                                   GLEntryVATAmount, SrcCurrGLEntryVATAmt, true);
                             VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT":
@@ -712,7 +719,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         InsertedTempVAT := false;
         if SummarizeGLEntries then
-            if TempGLEntryVAT.FindSet then
+            if TempGLEntryVAT.FindSet() then
                 repeat
                     if (TempGLEntryVAT."G/L Account No." = GLEntry."G/L Account No.") and
                        (TempGLEntryVAT."Bal. Account No." = GLEntry."Bal. Account No.")
@@ -720,26 +727,26 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         TempGLEntryVAT.Amount := TempGLEntryVAT.Amount + GLEntry.Amount;
                         TempGLEntryVAT."Additional-Currency Amount" :=
                           TempGLEntryVAT."Additional-Currency Amount" + GLEntry."Additional-Currency Amount";
-                        TempGLEntryVAT.Modify;
+                        TempGLEntryVAT.Modify();
                         InsertedTempVAT := true;
                     end;
-                until (TempGLEntryVAT.Next = 0) or InsertedTempVAT;
+                until (TempGLEntryVAT.Next() = 0) or InsertedTempVAT;
         if not InsertedTempVAT or not SummarizeGLEntries then begin
             TempGLEntryVAT := GLEntry;
             TempGLEntryVAT."Entry No." :=
               TempGLEntryVAT."Entry No." + InsertedTempGLEntryVAT;
-            TempGLEntryVAT.Insert;
+            TempGLEntryVAT.Insert();
             InsertedTempGLEntryVAT := InsertedTempGLEntryVAT + 1;
         end;
     end;
 
     local procedure InsertSummarizedVAT(GenJnlLine: Record "Gen. Journal Line")
     begin
-        if TempGLEntryVAT.FindSet then begin
+        if TempGLEntryVAT.FindSet() then begin
             repeat
                 InsertGLEntry(GenJnlLine, TempGLEntryVAT, true);
-            until TempGLEntryVAT.Next = 0;
-            TempGLEntryVAT.DeleteAll;
+            until TempGLEntryVAT.Next() = 0;
+            TempGLEntryVAT.DeleteAll();
             InsertedTempGLEntryVAT := 0;
         end;
         NextConnectionNo := NextConnectionNo + 1;
@@ -809,7 +816,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         ReceivablesAccount: Code[20];
         DtldLedgEntryInserted: Boolean;
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         with GenJnlLine do begin
             Cust.Get("Account No.");
             Cust.CheckBlockedCustOnJnls(Cust, "Document Type", true);
@@ -819,10 +826,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 "Posting Group" := Cust."Customer Posting Group";
             end;
             CustPostingGr.Get("Posting Group");
-            ReceivablesAccount := CustPostingGr.GetReceivablesAccount;
+            ReceivablesAccount := CustPostingGr.GetReceivablesAccount();
 
-            DtldCustLedgEntry.LockTable;
-            CustLedgEntry.LockTable;
+            DtldCustLedgEntry.LockTable();
+            CustLedgEntry.LockTable();
 
             InitCustLedgEntry(GenJnlLine, CustLedgEntry);
 
@@ -831,8 +838,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                   GenJnlLine, CustLedgEntry."Pmt. Discount Date", CustLedgEntry."Pmt. Disc. Tolerance Date",
                   CustLedgEntry."Max. Payment Tolerance");
 
-            TempDtldCVLedgEntryBuf.DeleteAll;
-            TempDtldCVLedgEntryBuf.Init;
+            TempDtldCVLedgEntryBuf.DeleteAll();
+            TempDtldCVLedgEntryBuf.Init();
             TempDtldCVLedgEntryBuf.CopyFromGenJnlLine(GenJnlLine);
             TempDtldCVLedgEntryBuf."CV Ledger Entry No." := CustLedgEntry."Entry No.";
             CVLedgEntryBuf.CopyFromCustLedgEntry(CustLedgEntry);
@@ -866,13 +873,13 @@ codeunit 12 "Gen. Jnl.-Post Line"
             CustLedgEntry."Applies-to Doc. No." := '';
             if SalesSetup."Copy Customer Name to Entries" then
                 CustLedgEntry."Customer Name" := Cust.Name;
-            OnBeforeCustLedgEntryInsert(CustLedgEntry, GenJnlLine);
+            OnBeforeCustLedgEntryInsert(CustLedgEntry, GenJnlLine, GLReg);
             CustLedgEntry.Insert(true);
 
             // Post detailed customer entries
             DtldLedgEntryInserted := PostDtldCustLedgEntries(GenJnlLine, TempDtldCVLedgEntryBuf, CustPostingGr, true);
 
-            OnAfterCustLedgEntryInsert(CustLedgEntry, GenJnlLine);
+            OnAfterCustLedgEntryInsert(CustLedgEntry, GenJnlLine, DtldLedgEntryInserted);
 
             // Post Reminder Terms - Note About Line Fee on Report
             LineFeeNoteOnReportHist.Save(CustLedgEntry);
@@ -901,7 +908,9 @@ codeunit 12 "Gen. Jnl.-Post Line"
         DtldLedgEntryInserted: Boolean;
         CheckExtDocNoHandled: Boolean;
     begin
-        PurchSetup.Get;
+        OnBeforePostVend(GenJnlLine);
+
+        PurchSetup.Get();
         with GenJnlLine do begin
             Vend.Get("Account No.");
             Vend.CheckBlockedVendOnJnls(Vend, "Document Type", true);
@@ -911,10 +920,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 "Posting Group" := Vend."Vendor Posting Group";
             end;
             VendPostingGr.Get("Posting Group");
-            PayablesAccount := VendPostingGr.GetPayablesAccount;
+            PayablesAccount := VendPostingGr.GetPayablesAccount();
 
-            DtldVendLedgEntry.LockTable;
-            VendLedgEntry.LockTable;
+            DtldVendLedgEntry.LockTable();
+            VendLedgEntry.LockTable();
 
             InitVendLedgEntry(GenJnlLine, VendLedgEntry);
 
@@ -923,8 +932,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                   GenJnlLine, VendLedgEntry."Pmt. Discount Date", VendLedgEntry."Pmt. Disc. Tolerance Date",
                   VendLedgEntry."Max. Payment Tolerance");
 
-            TempDtldCVLedgEntryBuf.DeleteAll;
-            TempDtldCVLedgEntryBuf.Init;
+            TempDtldCVLedgEntryBuf.DeleteAll();
+            TempDtldCVLedgEntryBuf.Init();
             TempDtldCVLedgEntryBuf.CopyFromGenJnlLine(GenJnlLine);
             TempDtldCVLedgEntryBuf."CV Ledger Entry No." := VendLedgEntry."Entry No.";
             CVLedgEntryBuf.CopyFromVendLedgEntry(VendLedgEntry);
@@ -960,13 +969,13 @@ codeunit 12 "Gen. Jnl.-Post Line"
             VendLedgEntry."Applies-to Doc. No." := '';
             if PurchSetup."Copy Vendor Name to Entries" then
                 VendLedgEntry."Vendor Name" := Vend.Name;
-            OnBeforeVendLedgEntryInsert(VendLedgEntry, GenJnlLine);
+            OnBeforeVendLedgEntryInsert(VendLedgEntry, GenJnlLine, GLReg);
             VendLedgEntry.Insert(true);
 
             // Post detailed vendor entries
             DtldLedgEntryInserted := PostDtldVendLedgEntries(GenJnlLine, TempDtldCVLedgEntryBuf, VendPostingGr, true);
 
-            OnAfterVendLedgEntryInsert(VendLedgEntry, GenJnlLine);
+            OnAfterVendLedgEntryInsert(VendLedgEntry, GenJnlLine, DtldLedgEntryInserted);
 
             if DtldLedgEntryInserted then
                 if IsTempGLEntryBufEmpty then
@@ -998,13 +1007,13 @@ codeunit 12 "Gen. Jnl.-Post Line"
             end;
             EmployeePostingGr.Get("Posting Group");
 
-            DtldEmplLedgEntry.LockTable;
-            EmployeeLedgerEntry.LockTable;
+            DtldEmplLedgEntry.LockTable();
+            EmployeeLedgerEntry.LockTable();
 
             InitEmployeeLedgerEntry(GenJnlLine, EmployeeLedgerEntry);
 
-            TempDtldCVLedgEntryBuf.DeleteAll;
-            TempDtldCVLedgEntryBuf.Init;
+            TempDtldCVLedgEntryBuf.DeleteAll();
+            TempDtldCVLedgEntryBuf.Init();
             TempDtldCVLedgEntryBuf.CopyFromGenJnlLine(GenJnlLine);
             TempDtldCVLedgEntryBuf."CV Ledger Entry No." := EmployeeLedgerEntry."Entry No.";
             CVLedgEntryBuf.CopyFromEmplLedgEntry(EmployeeLedgerEntry);
@@ -1052,7 +1061,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
             BankAcc.TestField("Bank Acc. Posting Group");
             BankAccPostingGr.Get(BankAcc."Bank Acc. Posting Group");
 
-            BankAccLedgEntry.LockTable;
+            BankAccLedgEntry.LockTable();
 
             OnPostBankAccOnBeforeInitBankAccLedgEntry(GenJnlLine, CurrencyFactor, NextEntryNo, NextTransactionNo);
 
@@ -1082,27 +1091,27 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     "Bank Payment Type"::"Computer Check":
                         begin
                             TestField("Check Printed", true);
-                            CheckLedgEntry.LockTable;
-                            CheckLedgEntry.Reset;
+                            CheckLedgEntry.LockTable();
+                            CheckLedgEntry.Reset();
                             CheckLedgEntry.SetCurrentKey("Bank Account No.", "Entry Status", "Check No.");
                             CheckLedgEntry.SetRange("Bank Account No.", "Account No.");
                             CheckLedgEntry.SetRange("Entry Status", CheckLedgEntry."Entry Status"::Printed);
                             CheckLedgEntry.SetRange("Check No.", "Document No.");
-                            if CheckLedgEntry.FindSet then
+                            if CheckLedgEntry.FindSet() then
                                 repeat
                                     CheckLedgEntry2 := CheckLedgEntry;
                                     CheckLedgEntry2."Entry Status" := CheckLedgEntry2."Entry Status"::Posted;
                                     CheckLedgEntry2."Bank Account Ledger Entry No." := BankAccLedgEntry."Entry No.";
-                                    CheckLedgEntry2.Modify;
-                                until CheckLedgEntry.Next = 0;
+                                    CheckLedgEntry2.Modify();
+                                until CheckLedgEntry.Next() = 0;
                         end;
                     "Bank Payment Type"::"Manual Check":
                         begin
                             if "Document No." = '' then
                                 Error(DocNoMustBeEnteredErr, "Bank Payment Type");
-                            CheckLedgEntry.Reset;
+                            CheckLedgEntry.Reset();
                             if NextCheckEntryNo = 0 then begin
-                                CheckLedgEntry.LockTable;
+                                CheckLedgEntry.LockTable();
                                 if CheckLedgEntry.FindLast then
                                     NextCheckEntryNo := CheckLedgEntry."Entry No." + 1
                                 else
@@ -1167,11 +1176,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
             InitVAT(GenJnlLine, GLEntry, VATPostingSetup);
             GLEntry2 := GLEntry;
             FAJnlPostLine.GenJnlPostLine(
-              GenJnlLine, GLEntry2.Amount, GLEntry2."VAT Amount", NextTransactionNo, NextEntryNo, GLReg."No.");
+                GenJnlLine, GLEntry2.Amount, GLEntry2."VAT Amount", NextTransactionNo, NextEntryNo, GLReg."No.");
             ShortcutDim1Code := "Shortcut Dimension 1 Code";
             ShortcutDim2Code := "Shortcut Dimension 2 Code";
             DimensionSetID := "Dimension Set ID";
             Correction2 := Correction;
+            OnPostFixedAssetOnAfterSaveGenJnlLineValues(GenJnlLine);
         end;
         with TempFAGLPostBuf do
             if FAJnlPostLine.FindFirstGLAcc(TempFAGLPostBuf) then
@@ -1180,6 +1190,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     GenJnlLine."Shortcut Dimension 2 Code" := "Global Dimension 2 Code";
                     GenJnlLine."Dimension Set ID" := "Dimension Set ID";
                     GenJnlLine.Correction := Correction;
+
+                    OnPostFixedAssetOnBeforeInitGLEntryFromTempFAGLPostBuf(GenJnlLine, TempFAGLPostBuf);
                     FADimAlreadyChecked := "FA Posting Group" <> '';
                     CheckDimValueForDisposal(GenJnlLine, "Account No.");
                     if "Original General Journal Line" then
@@ -1206,7 +1218,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     if "FA Posting Group" <> '' then begin
                         FAGLPostBuf := TempFAGLPostBuf;
                         FAGLPostBuf."Entry No." := NextEntryNo;
-                        FAGLPostBuf.Insert;
+                        FAGLPostBuf.Insert();
                     end;
                     IsHandled := false;
                     OnPostFixedAssetOnBeforeInsertGLEntry(GenJnlLine, GLEntry, IsHandled, TempFAGLPostBuf);
@@ -1223,8 +1235,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
         if VATEntryGLEntryNo = 0 then
             VATEntryGLEntryNo := GLEntry."Entry No.";
         TempGLEntryBuf."Entry No." := VATEntryGLEntryNo; // Used later in InsertVAT(): GLEntryVATEntryLink.InsertLink(TempGLEntryBuf."Entry No.",VATEntry."Entry No.")
+        OnPostFixedAssetOnBeforePostVAT(GenJnlLine);
         PostVAT(GenJnlLine, GLEntry, VATPostingSetup);
-
         FAJnlPostLine.UpdateRegNo(GLReg."No.");
         OnMoveGenJournalLine(GenJnlLine, GLEntry.RecordId);
     end;
@@ -1255,6 +1267,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
     var
         JobPostLine: Codeunit "Job Post-Line";
     begin
+        OnBeforePostJob(GenJnlLine, GLEntry, JobLine);
+
         if JobLine then begin
             JobLine := false;
             JobPostLine.PostGenJnlLine(GenJnlLine, GLEntry);
@@ -1269,7 +1283,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         OnBeforeStartPosting(GenJnlLine);
 
         with GenJnlLine do begin
-            InitNextEntryNo;
+            InitNextEntryNo();
             FirstTransactionNo := NextTransactionNo;
 
             InitLastDocDate(GenJnlLine);
@@ -1277,12 +1291,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
             FiscalYearStartDate := AccountingPeriodMgt.GetPeriodStartingDate;
 
-            GetGLSetup;
+            GetGLSetup();
 
             if not GenJnlTemplate.Get("Journal Template Name") then
-                GenJnlTemplate.Init;
+                GenJnlTemplate.Init();
 
-            VATEntry.LockTable;
+            VATEntry.LockTable();
             if VATEntry.FindLast then
                 NextVATEntryNo := VATEntry."Entry No." + 1
             else
@@ -1290,12 +1304,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
             NextConnectionNo := 1;
             FirstNewVATEntryNo := NextVATEntryNo;
 
-            GLReg.LockTable;
+            GLReg.LockTable();
             if GLReg.FindLast then
                 GLReg."No." := GLReg."No." + 1
             else
                 GLReg."No." := 1;
-            GLReg.Init;
+            GLReg.Init();
             GLReg."From Entry No." := NextEntryNo;
             GLReg."From VAT Entry No." := NextVATEntryNo;
             GLReg."Creation Date" := Today;
@@ -1308,7 +1322,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
             OnAfterInitGLRegister(GLReg, GenJnlLine);
 
             GetCurrencyExchRate(GenJnlLine);
-            TempGLEntryBuf.DeleteAll;
+            TempGLEntryBuf.DeleteAll();
             CalculateCurrentBalance(
               "Account No.", "Bal. Account No.", IncludeVATAmount, "Amount (LCY)", "VAT Amount");
         end;
@@ -1328,7 +1342,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         OnContinuePostingOnBeforeCalculateCurrentBalance(GenJnlLine, NextTransactionNo);
 
         GetCurrencyExchRate(GenJnlLine);
-        TempGLEntryBuf.DeleteAll;
+        TempGLEntryBuf.DeleteAll();
         CalculateCurrentBalance(
           GenJnlLine."Account No.", GenJnlLine."Bal. Account No.", GenJnlLine.IncludeVATAmount,
           GenJnlLine."Amount (LCY)", GenJnlLine."VAT Amount");
@@ -1360,7 +1374,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         OnAfterSettingIsTransactionConsistent(GenJnlLine, IsTransactionConsistent);
 
-        if TempGLEntryBuf.FindSet then begin
+        if TempGLEntryBuf.FindSet() then begin
             repeat
                 GlobalGLEntry := TempGLEntryBuf;
                 if AddCurrencyCode = '' then begin
@@ -1369,24 +1383,24 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     GlobalGLEntry."Add.-Currency Credit Amount" := 0;
                 end;
                 GlobalGLEntry."Prior-Year Entry" := GlobalGLEntry."Posting Date" < FiscalYearStartDate;
-                OnBeforeInsertGlobalGLEntry(GlobalGLEntry, GenJnlLine);
+                OnBeforeInsertGlobalGLEntry(GlobalGLEntry, GenJnlLine, GLReg);
                 GlobalGLEntry.Insert(true);
-                OnAfterInsertGlobalGLEntry(GlobalGLEntry);
-            until TempGLEntryBuf.Next = 0;
+                OnAfterInsertGlobalGLEntry(GlobalGLEntry, TempGLEntryBuf, NextEntryNo);
+            until TempGLEntryBuf.Next() = 0;
 
             GLReg."To VAT Entry No." := NextVATEntryNo - 1;
             GLReg."To Entry No." := GlobalGLEntry."Entry No.";
             if IsTransactionConsistent then
                 if IsGLRegInserted then
-                    GLReg.Modify
+                    GLReg.Modify()
                 else begin
-                    GLReg.Insert;
+                    GLReg.Insert();
                     IsGLRegInserted := true;
                 end;
         end;
         GlobalGLEntry.Consistent(IsTransactionConsistent);
 
-        if CostAccSetup.Get then
+        if CostAccSetup.Get() then
             if CostAccSetup."Auto Transfer from G/L" then
                 TransferGlEntriesToCA.GetGLEntries;
 
@@ -1435,7 +1449,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 CheckGLAccDimError(GenJnlLine, GLAccNo);
         end;
 
-        GLEntry.Init;
+        GLEntry.Init();
         GLEntry.CopyFromGenJnlLine(GenJnlLine);
         GLEntry."Entry No." := NextEntryNo;
         GLEntry."Transaction No." := NextTransactionNo;
@@ -1480,14 +1494,17 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     procedure InsertGLEntry(GenJnlLine: Record "Gen. Journal Line"; GLEntry: Record "G/L Entry"; CalcAddCurrResiduals: Boolean)
+    var
+        IsHandled: Boolean;
     begin
         with GLEntry do begin
             TestField("G/L Account No.");
 
-            if Amount <> Round(Amount) then
-                FieldError(
-                  Amount,
-                  StrSubstNo(NeedsRoundingErr, Amount));
+            IsHandled := false;
+            OnInsertGLEntryOnBeforeCheckAmountRounding(GLEntry, IsHandled);
+            if not IsHandled then
+                if Amount <> Round(Amount) then
+                    FieldError(Amount, StrSubstNo(NeedsRoundingErr, Amount));
 
             UpdateCheckAmounts(
               "Posting Date", Amount, "Additional-Currency Amount",
@@ -1498,10 +1515,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         TempGLEntryBuf := GLEntry;
 
-        OnBeforeInsertGLEntryBuffer(TempGLEntryBuf, GenJnlLine,
-          BalanceCheckAmount, BalanceCheckAmount2, BalanceCheckAddCurrAmount, BalanceCheckAddCurrAmount2, NextEntryNo);
+        OnBeforeInsertGLEntryBuffer(
+            TempGLEntryBuf, GenJnlLine, BalanceCheckAmount, BalanceCheckAmount2, BalanceCheckAddCurrAmount, BalanceCheckAddCurrAmount2,
+            NextEntryNo, TotalAmount, TotalAddCurrAmount);
 
-        TempGLEntryBuf.Insert;
+        TempGLEntryBuf.Insert();
 
         if FirstEntryNo = 0 then
             FirstEntryNo := TempGLEntryBuf."Entry No.";
@@ -1629,7 +1647,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     local procedure CalcPmtDiscPossible(GenJnlLine: Record "Gen. Journal Line"; var CVLedgEntryBuf: Record "CV Ledger Entry Buffer")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := FALSE;
+        OnBeforeCalcPmtDiscPossible(GenJnlLine, CVLedgEntryBuf, IsHandled);
+        if IsHandled then
+            exit;
+
         with GenJnlLine do
             if "Amount (LCY)" <> 0 then begin
                 if (CVLedgEntryBuf."Pmt. Discount Date" >= CVLedgEntryBuf."Posting Date") or
@@ -1637,18 +1662,18 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 then begin
                     if GLSetup."Pmt. Disc. Excl. VAT" then begin
                         if "Sales/Purch. (LCY)" = 0 then
-                            CVLedgEntryBuf."Original Pmt. Disc. Possible" :=
-                              ("Amount (LCY)" + TotalVATAmountOnJnlLines(GenJnlLine)) * Amount / "Amount (LCY)"
+                            CVLedgEntryBuf."Original Pmt. Disc. Possible" := ("Amount (LCY)" + TotalVATAmountOnJnlLines(GenJnlLine)) * Amount / "Amount (LCY)"
                         else
                             CVLedgEntryBuf."Original Pmt. Disc. Possible" := "Sales/Purch. (LCY)" * Amount / "Amount (LCY)"
                     end else
                         CVLedgEntryBuf."Original Pmt. Disc. Possible" := Amount;
                     CVLedgEntryBuf."Original Pmt. Disc. Possible" :=
-                      Round(
-                        CVLedgEntryBuf."Original Pmt. Disc. Possible" * "Payment Discount %" / 100, AmountRoundingPrecision);
+                        Round(CVLedgEntryBuf."Original Pmt. Disc. Possible" * "Payment Discount %" / 100, AmountRoundingPrecision);
                 end;
                 CVLedgEntryBuf."Remaining Pmt. Disc. Possible" := CVLedgEntryBuf."Original Pmt. Disc. Possible";
             end;
+
+        OnAfterCalcPmtDiscPossible(GenJnlLine, CVLedgEntryBuf);
     end;
 
     local procedure CalcPmtTolerancePossible(GenJnlLine: Record "Gen. Journal Line"; PmtDiscountDate: Date; var PmtDiscToleranceDate: Date; var MaxPaymentTolerance: Decimal)
@@ -1656,18 +1681,15 @@ codeunit 12 "Gen. Jnl.-Post Line"
         with GenJnlLine do
             if "Document Type" in ["Document Type"::Invoice, "Document Type"::"Credit Memo"] then begin
                 if PmtDiscountDate <> 0D then
-                    PmtDiscToleranceDate :=
-                      CalcDate(GLSetup."Payment Discount Grace Period", PmtDiscountDate)
+                    PmtDiscToleranceDate := CalcDate(GLSetup."Payment Discount Grace Period", PmtDiscountDate)
                 else
                     PmtDiscToleranceDate := PmtDiscountDate;
 
                 case "Account Type" of
                     "Account Type"::Customer:
-                        PaymentToleranceMgt.CalcMaxPmtTolerance(
-                          "Document Type", "Currency Code", Amount, "Amount (LCY)", 1, MaxPaymentTolerance);
+                        PaymentToleranceMgt.CalcMaxPmtTolerance("Document Type", "Currency Code", Amount, "Amount (LCY)", 1, MaxPaymentTolerance);
                     "Account Type"::Vendor:
-                        PaymentToleranceMgt.CalcMaxPmtTolerance(
-                          "Document Type", "Currency Code", Amount, "Amount (LCY)", -1, MaxPaymentTolerance);
+                        PaymentToleranceMgt.CalcMaxPmtTolerance("Document Type", "Currency Code", Amount, "Amount (LCY)", -1, MaxPaymentTolerance);
                 end;
             end;
     end;
@@ -1691,13 +1713,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
         PmtTol := -OldCVLedgEntryBuf2."Accepted Payment Tolerance";
         PmtTolAmtToBeApplied := PmtTolAmtToBeApplied + PmtTol;
         PmtTolLCY :=
-          Round(
-            (NewCVLedgEntryBuf."Original Amount" + PmtTol) / NewCVLedgEntryBuf."Original Currency Factor") -
-          NewCVLedgEntryBuf."Original Amt. (LCY)";
+            Round((NewCVLedgEntryBuf."Original Amount" + PmtTol) / NewCVLedgEntryBuf."Original Currency Factor") -
+            NewCVLedgEntryBuf."Original Amt. (LCY)";
 
         OnCalcPmtToleranceOnAfterAssignPmtDisc(
-          PmtTol, PmtTolLCY, PmtTolAmtToBeApplied, OldCVLedgEntryBuf, OldCVLedgEntryBuf2,
-          NewCVLedgEntryBuf, DtldCVLedgEntryBuf, NextTransactionNo, FirstNewVATEntryNo);
+            PmtTol, PmtTolLCY, PmtTolAmtToBeApplied, OldCVLedgEntryBuf, OldCVLedgEntryBuf2,
+            NewCVLedgEntryBuf, DtldCVLedgEntryBuf, NextTransactionNo, FirstNewVATEntryNo);
 
         OldCVLedgEntryBuf."Accepted Payment Tolerance" := 0;
         OldCVLedgEntryBuf."Pmt. Tolerance (LCY)" := -PmtTolLCY;
@@ -1709,12 +1730,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         if not GLSetup."Pmt. Disc. Excl. VAT" and GLSetup."Adjust for Payment Disc." and (PmtTolLCY <> 0) then
             CalcPmtDiscIfAdjVAT(
-              NewCVLedgEntryBuf, OldCVLedgEntryBuf2, DtldCVLedgEntryBuf, GenJnlLine, PmtTolLCY, PmtTolAddCurr,
-              NextTransactionNo, FirstNewVATEntryNo, DtldCVLedgEntryBuf."Entry Type"::"Payment Tolerance (VAT Excl.)");
+                NewCVLedgEntryBuf, OldCVLedgEntryBuf2, DtldCVLedgEntryBuf, GenJnlLine, PmtTolLCY, PmtTolAddCurr,
+                NextTransactionNo, FirstNewVATEntryNo, DtldCVLedgEntryBuf."Entry Type"::"Payment Tolerance (VAT Excl.)");
 
         DtldCVLedgEntryBuf.InitDtldCVLedgEntryBuf(
-          GenJnlLine, NewCVLedgEntryBuf, DtldCVLedgEntryBuf,
-          DtldCVLedgEntryBuf."Entry Type"::"Payment Tolerance", PmtTol, PmtTolLCY, PmtTolAddCurr, 0, 0, 0);
+            GenJnlLine, NewCVLedgEntryBuf, DtldCVLedgEntryBuf,
+            DtldCVLedgEntryBuf."Entry Type"::"Payment Tolerance", PmtTol, PmtTolLCY, PmtTolAddCurr, 0, 0, 0);
+
+        OnAfterCalcPmtTolerance(DtldCVLedgEntryBuf, OldCVLedgEntryBuf2, PmtTol, PmtTolLCY);
     end;
 
     local procedure CalcPmtDisc(var NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var OldCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer"; var DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; GenJnlLine: Record "Gen. Journal Line"; PmtTolAmtToBeApplied: Decimal; ApplnRoundingPrecision: Decimal; NextTransactionNo: Integer; FirstNewVATEntryNo: Integer)
@@ -1729,7 +1752,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         IsHandled := false;
         OnBeforeCalcPmtDisc(
-          NewCVLedgEntryBuf, OldCVLedgEntryBuf, OldCVLedgEntryBuf2, DtldCVLedgEntryBuf, GenJnlLine, PmtTolAmtToBeApplied, IsHandled);
+            NewCVLedgEntryBuf, OldCVLedgEntryBuf, OldCVLedgEntryBuf2, DtldCVLedgEntryBuf, GenJnlLine, PmtTolAmtToBeApplied, IsHandled);
         if IsHandled then
             exit;
 
@@ -1738,13 +1761,13 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         PaymentExceedsLiability := Abs(OldCVLedgEntryBuf2."Amount to Apply") >= MinimalPossibleLiability;
         OnAfterCalcPaymentExceedsLiability(
-          NewCVLedgEntryBuf, OldCVLedgEntryBuf, OldCVLedgEntryBuf2, MinimalPossibleLiability, PaymentExceedsLiability);
+            NewCVLedgEntryBuf, OldCVLedgEntryBuf, OldCVLedgEntryBuf2, MinimalPossibleLiability, PaymentExceedsLiability);
 
         ToleratedPaymentExceedsLiability :=
-          Abs(NewCVLedgEntryBuf."Remaining Amount" + PmtTolAmtToBeApplied) >= MinimalPossibleLiability;
+            Abs(NewCVLedgEntryBuf."Remaining Amount" + PmtTolAmtToBeApplied) >= MinimalPossibleLiability;
         OnAfterCalcToleratedPaymentExceedsLiability(
-          NewCVLedgEntryBuf, OldCVLedgEntryBuf, OldCVLedgEntryBuf2, MinimalPossibleLiability,
-          ToleratedPaymentExceedsLiability, PmtTolAmtToBeApplied);
+            NewCVLedgEntryBuf, OldCVLedgEntryBuf, OldCVLedgEntryBuf2, MinimalPossibleLiability,
+            ToleratedPaymentExceedsLiability, PmtTolAmtToBeApplied);
 
         if (PaymentToleranceMgt.CheckCalcPmtDisc(NewCVLedgEntryBuf, OldCVLedgEntryBuf2, ApplnRoundingPrecision, true, true) and
             ((OldCVLedgEntryBuf2."Amount to Apply" = 0) or PaymentExceedsLiability) or
@@ -1767,19 +1790,19 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 PmtDiscAddCurr := CalcLCYToAddCurr(PmtDiscLCY);
 
             OnAfterCalcPmtDiscount(
-              NewCVLedgEntryBuf, OldCVLedgEntryBuf, OldCVLedgEntryBuf2, DtldCVLedgEntryBuf, GenJnlLine,
-              PmtTolAmtToBeApplied, PmtDisc, PmtDiscLCY, PmtDiscAddCurr);
+                NewCVLedgEntryBuf, OldCVLedgEntryBuf, OldCVLedgEntryBuf2, DtldCVLedgEntryBuf, GenJnlLine,
+                PmtTolAmtToBeApplied, PmtDisc, PmtDiscLCY, PmtDiscAddCurr);
 
-            if not GLSetup."Pmt. Disc. Excl. VAT" and GLSetup."Adjust for Payment Disc." and
-               (PmtDiscLCY <> 0)
-            then
+            if not GLSetup."Pmt. Disc. Excl. VAT" and GLSetup."Adjust for Payment Disc." and (PmtDiscLCY <> 0) then
                 CalcPmtDiscIfAdjVAT(
                   NewCVLedgEntryBuf, OldCVLedgEntryBuf2, DtldCVLedgEntryBuf, GenJnlLine, PmtDiscLCY, PmtDiscAddCurr,
                   NextTransactionNo, FirstNewVATEntryNo, DtldCVLedgEntryBuf."Entry Type"::"Payment Discount (VAT Excl.)");
 
             DtldCVLedgEntryBuf.InitDtldCVLedgEntryBuf(
-              GenJnlLine, NewCVLedgEntryBuf, DtldCVLedgEntryBuf,
-              DtldCVLedgEntryBuf."Entry Type"::"Payment Discount", PmtDisc, PmtDiscLCY, PmtDiscAddCurr, 0, 0, 0);
+                GenJnlLine, NewCVLedgEntryBuf, DtldCVLedgEntryBuf,
+                DtldCVLedgEntryBuf."Entry Type"::"Payment Discount", PmtDisc, PmtDiscLCY, PmtDiscAddCurr, 0, 0, 0);
+
+            OnCalcPmtDiscOnAfterCalcPmtDisc(DtldCVLedgEntryBuf, OldCVLedgEntryBuf2, PmtDisc, PmtDiscLCY);
         end;
     end;
 
@@ -1816,15 +1839,22 @@ codeunit 12 "Gen. Jnl.-Post Line"
             PmtDiscFactorAddCurr := PmtDiscAddCurr2 / OriginalAmountAddCurr
         else
             PmtDiscFactorAddCurr := 0;
-        VATEntry2.Reset;
+        VATEntry2.Reset();
         VATEntry2.SetCurrentKey("Transaction No.");
         VATEntry2.SetRange("Transaction No.", OldCVLedgEntryBuf."Transaction No.");
         if OldCVLedgEntryBuf."Transaction No." = NextTransactionNo then
             VATEntry2.SetRange("Entry No.", 0, FirstNewVATEntryNo - 1);
-        if VATEntry2.FindSet then begin
+
+        OnCalcPmtDiscIfAdjVATOnBeforeVATEntryFind(
+            GenJnlLine, OldCVLedgEntryBuf, NewCVLedgEntryBuf, VATEntry2,
+            PmtDiscLCY2, PmtDiscAddCurr2, PmtDiscFactorLCY, PmtDiscFactorAddCurr);
+
+        if VATEntry2.FindSet() then begin
             TotalVATAmount := 0;
             LastConnectionNo := 0;
             repeat
+                OnCalcPmtDiscAdjVATAmountsOnBeforeProcessVATEntry(GenJnlLine, OldCVLedgEntryBuf, NewCVLedgEntryBuf, VATEntry2);
+
                 VATPostingSetup.Get(VATEntry2."VAT Bus. Posting Group", VATEntry2."VAT Prod. Posting Group");
                 if VATEntry2."VAT Calculation Type" =
                    VATEntry2."VAT Calculation Type"::"Sales Tax"
@@ -1852,7 +1882,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         VATBaseAddCurr := Round(CalcLCYToAddCurr(VATBase), AddCurrency."Amount Rounding Precision");
                         PmtDiscAddCurr2 := PmtDiscAddCurr2 + VATBaseAddCurr;
 
-                        DtldCVLedgEntryBuf2.Init;
+                        DtldCVLedgEntryBuf2.Init();
                         DtldCVLedgEntryBuf2."Posting Date" := GenJnlLine."Posting Date";
                         DtldCVLedgEntryBuf2."Document Type" := GenJnlLine."Document Type";
                         DtldCVLedgEntryBuf2."Document No." := GenJnlLine."Document No.";
@@ -1870,7 +1900,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         DtldCVLedgEntryBuf2.CopyFromCVLedgEntryBuf(NewCVLedgEntryBuf);
                         // The total payment discount in currency is posted on the entry made in
                         // the function CalcPmtDisc.
-                        DtldCVLedgEntryBuf2."User ID" := UserId;
+                        DtldCVLedgEntryBuf2."User ID" := UserId();
                         DtldCVLedgEntryBuf2."Additional-Currency Amount" := -VATBaseAddCurr;
                         OnCalcPmtDiscIfAdjVATCopyFields(DtldCVLedgEntryBuf2, OldCVLedgEntryBuf, GenJnlLine);
                         DtldCVLedgEntryBuf2.CopyPostingGroupsFromVATEntry(VATEntry2);
@@ -1879,8 +1909,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     end;
 
                     CalcPmtDiscVATAmounts(
-                      VATEntry2, VATBase, VATBaseAddCurr, VATAmount, VATAmountAddCurr,
-                      PmtDiscRounding, PmtDiscFactorLCY, PmtDiscLCY2, PmtDiscAddCurr2);
+                        VATEntry2, VATBase, VATBaseAddCurr, VATAmount, VATAmountAddCurr,
+                        PmtDiscRounding, PmtDiscFactorLCY, PmtDiscLCY2, PmtDiscAddCurr2);
 
                     TotalVATAmount := TotalVATAmount + VATAmount;
 
@@ -1893,21 +1923,22 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     // VAT for VAT entry
                     if VATEntry2.Type <> 0 then
                         InsertPmtDiscVATForVATEntry(
-                          GenJnlLine, TempVATEntry, VATEntry2, VATEntryModifier,
-                          VATAmount, VATAmountAddCurr, VATBase, VATBaseAddCurr,
-                          PmtDiscFactorLCY, PmtDiscFactorAddCurr);
+                            GenJnlLine, TempVATEntry, VATEntry2, VATEntryModifier,
+                            VATAmount, VATAmountAddCurr, VATBase, VATBaseAddCurr,
+                            PmtDiscFactorLCY, PmtDiscFactorAddCurr);
 
                     // VAT for G/L entry/entries
                     InsertPmtDiscVATForGLEntry(
-                      GenJnlLine, DtldCVLedgEntryBuf, NewCVLedgEntryBuf, VATEntry2,
-                      VATPostingSetup, TaxJurisdiction, EntryType, VATAmount, VATAmountAddCurr);
+                        GenJnlLine, DtldCVLedgEntryBuf, NewCVLedgEntryBuf, VATEntry2,
+                        VATPostingSetup, TaxJurisdiction, EntryType, VATAmount, VATAmountAddCurr);
                 end;
-            until VATEntry2.Next = 0;
+            until VATEntry2.Next() = 0;
 
             if LastConnectionNo <> 0 then begin
                 DtldCVLedgEntryBuf := DtldCVLedgEntryBuf2;
                 DtldCVLedgEntryBuf."VAT Amount (LCY)" := -TotalVATAmount;
                 DtldCVLedgEntryBuf.InsertDtldCVLedgEntry(DtldCVLedgEntryBuf, NewCVLedgEntryBuf, true);
+                OnCalcPmtDiscIfAdjVATOnBeforeInsertSummarizedVATAfterLoop(DtldCVLedgEntryBuf, OldCVLedgEntryBuf);
                 InsertSummarizedVAT(GenJnlLine);
             end;
         end;
@@ -1954,6 +1985,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
         DtldCVLedgEntryBuf.InitDtldCVLedgEntryBuf(
           GenJnlLine, NewCVLedgEntryBuf, DtldCVLedgEntryBuf,
           DtldCVLedgEntryBuf."Entry Type"::"Payment Discount Tolerance", PmtDiscTol, PmtDiscTolLCY, PmtDiscTolAddCurr, 0, 0, 0);
+
+        OnAfterCalcPmtDiscToleranceProc(DtldCVLedgEntryBuf, OldCVLedgEntryBuf, PmtDiscTol, PmtDiscTolLCY);
     end;
 
     local procedure CalcPmtDiscVATBases(VATEntry2: Record "VAT Entry"; var VATBase: Decimal; var VATBaseAddCurr: Decimal)
@@ -1973,7 +2006,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 end;
             VATEntry2."VAT Calculation Type"::"Sales Tax":
                 begin
-                    VATEntry.Reset;
+                    VATEntry.Reset();
                     VATEntry.SetCurrentKey("Transaction No.");
                     VATEntry.SetRange("Transaction No.", VATEntry2."Transaction No.");
                     VATEntry.SetRange("Sales Tax Connection No.", VATEntry2."Sales Tax Connection No.");
@@ -1984,7 +2017,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         else
                             VATEntry.SetFilter(Base, '<%1', VATEntry.Base);
                     until not VATEntry.FindLast;
-                    VATEntry.Reset;
+                    VATEntry.Reset();
                     VATBase :=
                       VATEntry.Base + VATEntry."Unrealized Base";
                     VATBaseAddCurr :=
@@ -2067,7 +2100,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     var
         TempVATEntryNo: Integer;
     begin
-        TempVATEntry.Reset;
+        TempVATEntry.Reset();
         TempVATEntry.SetRange("Entry No.", VATEntryModifier, VATEntryModifier + 999999);
         if TempVATEntry.FindLast then
             TempVATEntryNo := TempVATEntry."Entry No." + 1
@@ -2119,12 +2152,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
             TempVATEntry."Add.-Currency Unrealized Base" := 0;
         end;
         OnBeforeInsertTempVATEntry(TempVATEntry, GenJnlLine, VATEntry2);
-        TempVATEntry.Insert;
+        TempVATEntry.Insert();
     end;
 
     local procedure InsertPmtDiscVATForGLEntry(GenJnlLine: Record "Gen. Journal Line"; var DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; var NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; VATEntry2: Record "VAT Entry"; var VATPostingSetup: Record "VAT Posting Setup"; var TaxJurisdiction: Record "Tax Jurisdiction"; EntryType: Integer; VATAmount: Decimal; VATAmountAddCurr: Decimal)
     begin
-        DtldCVLedgEntryBuf.Init;
+        DtldCVLedgEntryBuf.Init();
         DtldCVLedgEntryBuf.CopyFromCVLedgEntryBuf(NewCVLedgEntryBuf);
         case EntryType of
             DtldCVLedgEntryBuf."Entry Type"::"Payment Discount (VAT Excl.)":
@@ -2451,7 +2484,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         OnBeforeInitBankAccLedgEntry(BankAccLedgEntry, GenJnlLine);
 
-        BankAccLedgEntry.Init;
+        BankAccLedgEntry.Init();
         BankAccLedgEntry.CopyFromGenJnlLine(GenJnlLine);
         BankAccLedgEntry."Entry No." := NextEntryNo;
         BankAccLedgEntry."Transaction No." := NextTransactionNo;
@@ -2463,7 +2496,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         OnBeforeInitCheckEntry(BankAccLedgEntry, CheckLedgEntry);
 
-        CheckLedgEntry.Init;
+        CheckLedgEntry.Init();
         CheckLedgEntry.CopyFromBankAccLedgEntry(BankAccLedgEntry);
         CheckLedgEntry."Entry No." := NextCheckEntryNo;
 
@@ -2474,7 +2507,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         OnBeforeInitCustLedgEntry(CustLedgEntry, GenJnlLine);
 
-        CustLedgEntry.Init;
+        CustLedgEntry.Init();
         CustLedgEntry.CopyFromGenJnlLine(GenJnlLine);
         CustLedgEntry."Entry No." := NextEntryNo;
         CustLedgEntry."Transaction No." := NextTransactionNo;
@@ -2486,7 +2519,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         OnBeforeInitVendLedgEntry(VendLedgEntry, GenJnlLine);
 
-        VendLedgEntry.Init;
+        VendLedgEntry.Init();
         VendLedgEntry.CopyFromGenJnlLine(GenJnlLine);
         VendLedgEntry."Entry No." := NextEntryNo;
         VendLedgEntry."Transaction No." := NextTransactionNo;
@@ -2498,7 +2531,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         OnBeforeInitEmployeeLedgEntry(EmployeeLedgerEntry, GenJnlLine);
 
-        EmployeeLedgerEntry.Init;
+        EmployeeLedgerEntry.Init();
         EmployeeLedgerEntry.CopyFromGenJnlLine(GenJnlLine);
         EmployeeLedgerEntry."Entry No." := NextEntryNo;
         EmployeeLedgerEntry."Transaction No." := NextTransactionNo;
@@ -2616,7 +2649,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
             OldCustLedgEntry := TempOldCustLedgEntry;
             OldCustLedgEntry."Applies-to ID" := '';
             OldCustLedgEntry."Amount to Apply" := 0;
-            OldCustLedgEntry.Modify;
+            OldCustLedgEntry.Modify();
 
             OnAfterOldCustLedgEntryModify(OldCustLedgEntry);
 
@@ -2635,7 +2668,9 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         TempOldCustLedgEntry."Currency Code", NewCVLedgEntryBuf."Posting Date"));
                 end;
 
-            TempOldCustLedgEntry.Delete;
+            TempOldCustLedgEntry.Delete();
+
+            OnApplyCustLedgerEntryOnBeforeSetCompleted(GenJnlLine, OldCustLedgEntry, NewCVLedgEntryBuf);
 
             Completed := FindNextOldCustLedgEntryToApply(GenJnlLine, TempOldCustLedgEntry, NewCVLedgEntryBuf);
         until Completed;
@@ -2694,7 +2729,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 end
             else
                 if NewCVLedgEntryBuf.Open then
-                    Completed := TempOldCustLedgEntry.Next = 0
+                    Completed := TempOldCustLedgEntry.Next() = 0
                 else
                     Completed := true;
     end;
@@ -2710,6 +2745,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
         GenJnlLine: Record "Gen. Journal Line";
         DtldLedgEntryInserted: Boolean;
     begin
+        OnBeforeCustPostApplyCustLedgEntry(GenJnlLinePostApply);
+
         GenJnlLine := GenJnlLinePostApply;
         CustLedgEntry.TransferFields(CustLedgEntryPostApply);
         with GenJnlLine do begin
@@ -2733,10 +2770,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 "Posting Group" := Cust."Customer Posting Group";
             end;
             CustPostingGr.Get("Posting Group");
-            CustPostingGr.GetReceivablesAccount;
+            CustPostingGr.GetReceivablesAccount();
 
-            DtldCustLedgEntry.LockTable;
-            CustLedgEntry.LockTable;
+            DtldCustLedgEntry.LockTable();
+            CustLedgEntry.LockTable();
 
             // Post the application
             CustLedgEntry.CalcFields(
@@ -2745,7 +2782,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
             CVLedgEntryBuf.CopyFromCustLedgEntry(CustLedgEntry);
             ApplyCustLedgEntry(CVLedgEntryBuf, TempDtldCVLedgEntryBuf, GenJnlLine, Cust);
             CustLedgEntry.CopyFromCVLedgEntryBuffer(CVLedgEntryBuf);
-            CustLedgEntry.Modify;
+            CustLedgEntry.Modify();
 
             // Post the Dtld customer entry
             DtldLedgEntryInserted := PostDtldCustLedgEntries(GenJnlLine, TempDtldCVLedgEntryBuf, CustPostingGr, false);
@@ -2755,6 +2792,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
             if DtldLedgEntryInserted then
                 if IsTempGLEntryBufEmpty then
                     DtldCustLedgEntry.SetZeroTransNo(NextTransactionNo);
+
+            OnCustPostApplyCustLedgEntryOnBeforeFinishPosting(GenJnlLine, CustLedgEntry);
 
             FinishPosting(GenJnlLine);
         end;
@@ -2772,14 +2811,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         if GenJnlLine."Applies-to Doc. No." <> '' then begin
             // Find the entry to be applied to
-            OldCustLedgEntry.Reset;
+            OldCustLedgEntry.Reset();
             OldCustLedgEntry.SetCurrentKey("Document No.");
             OldCustLedgEntry.SetRange("Document No.", GenJnlLine."Applies-to Doc. No.");
             OldCustLedgEntry.SetRange("Document Type", GenJnlLine."Applies-to Doc. Type");
             OldCustLedgEntry.SetRange("Customer No.", NewCVLedgEntryBuf."CV No.");
             OldCustLedgEntry.SetRange(Open, true);
             OnPrepareTempCustLedgEntryOnAfterSetFilters(OldCustLedgEntry, GenJnlLine, NewCVLedgEntryBuf);
-            OldCustLedgEntry.FindFirst;
+            OldCustLedgEntry.FindFirst();
             OnPrepareTempCustLedgEntryOnBeforeTestPositive(GenJnlLine, IsHandled);
             if not IsHandled then
                 OldCustLedgEntry.TestField(Positive, not NewCVLedgEntryBuf.Positive);
@@ -2789,10 +2828,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
               NewCVLedgEntryBuf."Currency Code", OldCustLedgEntry."Currency Code", GenJnlLine."Account Type"::Customer, true);
             TempOldCustLedgEntry := OldCustLedgEntry;
             OnPrepareTempCustLedgEntryOnBeforeTempOldCustLedgEntryInsert(TempOldCustLedgEntry, GenJnlLine);
-            TempOldCustLedgEntry.Insert;
+            TempOldCustLedgEntry.Insert();
         end else begin
             // Find the first old entry (Invoice) which the new entry (Payment) should apply to
-            OldCustLedgEntry.Reset;
+            OldCustLedgEntry.Reset();
             OldCustLedgEntry.SetCurrentKey("Customer No.", "Applies-to ID", Open, Positive, "Due Date");
             TempOldCustLedgEntry.SetCurrentKey("Customer No.", "Applies-to ID", Open, Positive, "Due Date");
             OldCustLedgEntry.SetRange("Customer No.", NewCVLedgEntryBuf."CV No.");
@@ -2806,7 +2845,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 OldCustLedgEntry.SetFilter("Posting Date", '..%1', GenJnlLine."Posting Date");
 
             // Check Cust Ledger Entry and add to Temp.
-            SalesSetup.Get;
+            SalesSetup.Get();
             if SalesSetup."Appln. between Currencies" = SalesSetup."Appln. between Currencies"::None then
                 OldCustLedgEntry.SetRange("Currency Code", NewCVLedgEntryBuf."Currency Code");
             if OldCustLedgEntry.FindSet(false, false) then
@@ -2818,9 +2857,9 @@ codeunit 12 "Gen. Jnl.-Post Line"
                             ApplyingDate := OldCustLedgEntry."Posting Date";
                         TempOldCustLedgEntry := OldCustLedgEntry;
                         OnPrepareTempCustLedgEntryOnBeforeTempOldCustLedgEntryInsert(TempOldCustLedgEntry, GenJnlLine);
-                        TempOldCustLedgEntry.Insert;
+                        TempOldCustLedgEntry.Insert();
                     end;
-                until OldCustLedgEntry.Next = 0;
+                until OldCustLedgEntry.Next() = 0;
 
             TempOldCustLedgEntry.SetRange(Positive, NewCVLedgEntryBuf."Remaining Amount" > 0);
 
@@ -2835,7 +2874,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     if PaymentToleranceMgt.CheckCalcPmtDiscCVCust(NewCVLedgEntryBuf, TempOldCustLedgEntry, 0, false, false) then
                         TempOldCustLedgEntry."Remaining Amount" -= TempOldCustLedgEntry."Remaining Pmt. Disc. Possible";
                     RemainingAmount += TempOldCustLedgEntry."Remaining Amount";
-                until TempOldCustLedgEntry.Next = 0;
+                until TempOldCustLedgEntry.Next() = 0;
                 TempOldCustLedgEntry.SetRange(Positive, RemainingAmount < 0);
             end else
                 TempOldCustLedgEntry.SetRange(Positive);
@@ -2862,8 +2901,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
         else
             DtldCustLedgEntryNoOffset := 0;
 
-        DtldCVLedgEntryBuf.Reset;
-        if DtldCVLedgEntryBuf.FindSet then begin
+        DtldCVLedgEntryBuf.Reset();
+        if DtldCVLedgEntryBuf.FindSet() then begin
             if LedgEntryInserted then begin
                 SaveEntryNo := NextEntryNo;
                 NextEntryNo := NextEntryNo + 1;
@@ -2876,14 +2915,16 @@ codeunit 12 "Gen. Jnl.-Post Line"
                    ((AddCurrencyCode <> '') and (DtldCVLedgEntryBuf."Additional-Currency Amount" <> 0))
                 then
                     PostDtldCustLedgEntry(GenJnlLine, DtldCVLedgEntryBuf, CustPostingGr, AdjAmount);
-            until DtldCVLedgEntryBuf.Next = 0;
+            until DtldCVLedgEntryBuf.Next() = 0;
         end;
 
         CreateGLEntriesForTotalAmounts(
-          GenJnlLine, TempInvPostBuf, AdjAmount, SaveEntryNo, CustPostingGr.GetReceivablesAccount, LedgEntryInserted);
+          GenJnlLine, TempInvPostBuf, AdjAmount, SaveEntryNo, CustPostingGr.GetReceivablesAccount(), LedgEntryInserted);
+
+        OnPostDtldCustLedgEntriesOnAfterCreateGLEntriesForTotalAmounts(TempGLEntryBuf, GlobalGLEntry, NextTransactionNo);
 
         DtldLedgEntryInserted := not DtldCVLedgEntryBuf.IsEmpty;
-        DtldCVLedgEntryBuf.DeleteAll;
+        DtldCVLedgEntryBuf.DeleteAll();
     end;
 
     local procedure PostDtldCustLedgEntry(GenJnlLine: Record "Gen. Journal Line"; DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; CustPostingGr: Record "Customer Posting Group"; var AdjAmount: array[4] of Decimal)
@@ -3017,10 +3058,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
             exit;
 
         PaidAmount := CustLedgEntry2."Amount (LCY)" - CustLedgEntry2."Remaining Amt. (LCY)";
-        VATEntry2.Reset;
+        VATEntry2.Reset();
         VATEntry2.SetCurrentKey("Transaction No.");
         VATEntry2.SetRange("Transaction No.", CustLedgEntry2."Transaction No.");
-        if VATEntry2.FindSet then
+        if VATEntry2.FindSet() then
             repeat
                 VATPostingSetup.Get(VATEntry2."VAT Bus. Posting Group", VATEntry2."VAT Prod. Posting Group");
                 if VATPostingSetup."Unrealized VAT Type" in
@@ -3031,8 +3072,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                    [VATPostingSetup."Unrealized VAT Type"::First, VATPostingSetup."Unrealized VAT Type"::"First (Fully Paid)"]
                 then
                     TotalUnrealVATAmountFirst := TotalUnrealVATAmountFirst - VATEntry2."Remaining Unrealized Amount";
-            until VATEntry2.Next = 0;
-        if VATEntry2.FindSet then begin
+            until VATEntry2.Next() = 0;
+        if VATEntry2.FindSet() then begin
             LastConnectionNo := 0;
             repeat
                 VATPostingSetup.Get(VATEntry2."VAT Bus. Posting Group", VATEntry2."VAT Prod. Posting Group");
@@ -3089,7 +3130,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
                     IsHandled := false;
                     OnCustUnrealizedVATOnBeforeInitGLEntryVAT(
-                      GenJnlLine, VATEntry2, VATAmount, VATBase, VATAmountAddCurr, VATBaseAddCurr, IsHandled);
+                      GenJnlLine, VATEntry2, VATAmount, VATBase, VATAmountAddCurr, VATBaseAddCurr, IsHandled, SalesVATUnrealAccount);
                     if not IsHandled then
                         InitGLEntryVAT(
                             GenJnlLine, SalesVATUnrealAccount, SalesVATAccount, -VATAmount, -VATAmountAddCurr, false);
@@ -3099,7 +3140,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
                     PostUnrealVATEntry(GenJnlLine, VATEntry2, VATAmount, VATBase, VATAmountAddCurr, VATBaseAddCurr, GLEntryNo);
                 end;
-            until VATEntry2.Next = 0;
+            until VATEntry2.Next() = 0;
 
             InsertSummarizedVAT(GenJnlLine);
         end;
@@ -3160,7 +3201,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
             OldVendLedgEntry := TempOldVendLedgEntry;
             OldVendLedgEntry."Applies-to ID" := '';
             OldVendLedgEntry."Amount to Apply" := 0;
-            OldVendLedgEntry.Modify;
+            OldVendLedgEntry.Modify();
 
             OnAfterOldVendLedgEntryModify(OldVendLedgEntry);
 
@@ -3179,7 +3220,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         TempOldVendLedgEntry."Currency Code", NewCVLedgEntryBuf."Posting Date"));
                 end;
 
-            TempOldVendLedgEntry.Delete;
+            TempOldVendLedgEntry.Delete();
 
             Completed := FindNextOldVendLedgEntryToApply(GenJnlLine, TempOldVendLedgEntry, NewCVLedgEntryBuf);
         until Completed;
@@ -3235,7 +3276,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 end
             else
                 if NewCVLedgEntryBuf.Open then
-                    Completed := TempOldVendLedgEntry.Next = 0
+                    Completed := TempOldVendLedgEntry.Next() = 0
                 else
                     Completed := true;
     end;
@@ -3290,9 +3331,9 @@ codeunit 12 "Gen. Jnl.-Post Line"
             OldEmplLedgEntry := TempOldEmplLedgEntry;
             OldEmplLedgEntry."Applies-to ID" := '';
             OldEmplLedgEntry."Amount to Apply" := 0;
-            OldEmplLedgEntry.Modify;
+            OldEmplLedgEntry.Modify();
 
-            TempOldEmplLedgEntry.Delete;
+            TempOldEmplLedgEntry.Delete();
 
             Completed := FindNextOldEmplLedgEntryToApply(GenJnlLine, TempOldEmplLedgEntry, NewCVLedgEntryBuf);
         until Completed;
@@ -3330,7 +3371,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 end
             else
                 if NewCVLedgEntryBuf.Open then
-                    Completed := TempOldEmplLedgEntry.Next = 0
+                    Completed := TempOldEmplLedgEntry.Next() = 0
                 else
                     Completed := true;
     end;
@@ -3346,6 +3387,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
         GenJnlLine: Record "Gen. Journal Line";
         DtldLedgEntryInserted: Boolean;
     begin
+        OnBeforeVendPostApplyVendLedgEntry(GenJnlLinePostApply);
+
         GenJnlLine := GenJnlLinePostApply;
         VendLedgEntry.TransferFields(VendLedgEntryPostApply);
         with GenJnlLine do begin
@@ -3368,10 +3411,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 "Posting Group" := Vend."Vendor Posting Group";
             end;
             VendPostingGr.Get("Posting Group");
-            VendPostingGr.GetPayablesAccount;
+            VendPostingGr.GetPayablesAccount();
 
-            DtldVendLedgEntry.LockTable;
-            VendLedgEntry.LockTable;
+            DtldVendLedgEntry.LockTable();
+            VendLedgEntry.LockTable();
 
             // Post the application
             VendLedgEntry.CalcFields(
@@ -3390,6 +3433,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
             if DtldLedgEntryInserted then
                 if IsTempGLEntryBufEmpty then
                     DtldVendLedgEntry.SetZeroTransNo(NextTransactionNo);
+
+            OnVendPostApplyVendLedgEntryOnBeforeFinishPosting(GenJnlLine, VendLedgEntry);
 
             FinishPosting(GenJnlLine);
         end;
@@ -3426,10 +3471,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 "Posting Group" := Empl."Employee Posting Group";
             end;
             EmplPostingGr.Get("Posting Group");
-            EmplPostingGr.GetPayablesAccount;
+            EmplPostingGr.GetPayablesAccount();
 
-            DtldEmplLedgEntry.LockTable;
-            EmplLedgEntry.LockTable;
+            DtldEmplLedgEntry.LockTable();
+            EmplLedgEntry.LockTable();
 
             // Post the application
             EmplLedgEntry.CalcFields(
@@ -3465,7 +3510,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         if GenJnlLine."Applies-to Doc. No." <> '' then begin
             // Find the entry to be applied to
-            OldVendLedgEntry.Reset;
+            OldVendLedgEntry.Reset();
             OldVendLedgEntry.SetCurrentKey("Document No.");
             OldVendLedgEntry.SetRange("Document No.", GenJnlLine."Applies-to Doc. No.");
             OldVendLedgEntry.SetRange("Document Type", GenJnlLine."Applies-to Doc. Type");
@@ -3480,10 +3525,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
               NewCVLedgEntryBuf."Currency Code", OldVendLedgEntry."Currency Code", GenJnlLine."Account Type"::Vendor, true);
             TempOldVendLedgEntry := OldVendLedgEntry;
             OnPrepareTempVendLedgEntryOnBeforeTempOldVendLedgEntryInsert(TempOldVendLedgEntry, GenJnlLine);
-            TempOldVendLedgEntry.Insert;
+            TempOldVendLedgEntry.Insert();
         end else begin
             // Find the first old entry (Invoice) which the new entry (Payment) should apply to
-            OldVendLedgEntry.Reset;
+            OldVendLedgEntry.Reset();
             OldVendLedgEntry.SetCurrentKey("Vendor No.", "Applies-to ID", Open, Positive, "Due Date");
             TempOldVendLedgEntry.SetCurrentKey("Vendor No.", "Applies-to ID", Open, Positive, "Due Date");
             OldVendLedgEntry.SetRange("Vendor No.", NewCVLedgEntryBuf."CV No.");
@@ -3497,7 +3542,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 OldVendLedgEntry.SetFilter("Posting Date", '..%1', GenJnlLine."Posting Date");
 
             // Check and Move Ledger Entries to Temp
-            PurchSetup.Get;
+            PurchSetup.Get();
             if PurchSetup."Appln. between Currencies" = PurchSetup."Appln. between Currencies"::None then
                 OldVendLedgEntry.SetRange("Currency Code", NewCVLedgEntryBuf."Currency Code");
             if OldVendLedgEntry.FindSet(false, false) then
@@ -3509,9 +3554,9 @@ codeunit 12 "Gen. Jnl.-Post Line"
                             ApplyingDate := OldVendLedgEntry."Posting Date";
                         TempOldVendLedgEntry := OldVendLedgEntry;
                         OnPrepareTempVendLedgEntryOnBeforeTempOldVendLedgEntryInsert(TempOldVendLedgEntry, GenJnlLine);
-                        TempOldVendLedgEntry.Insert;
+                        TempOldVendLedgEntry.Insert();
                     end;
-                until OldVendLedgEntry.Next = 0;
+                until OldVendLedgEntry.Next() = 0;
 
             TempOldVendLedgEntry.SetRange(Positive, NewCVLedgEntryBuf."Remaining Amount" > 0);
 
@@ -3526,7 +3571,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     if PaymentToleranceMgt.CheckCalcPmtDiscCVVend(NewCVLedgEntryBuf, TempOldVendLedgEntry, 0, false, false) then
                         TempOldVendLedgEntry."Remaining Amount" -= TempOldVendLedgEntry."Remaining Pmt. Disc. Possible";
                     RemainingAmount += TempOldVendLedgEntry."Remaining Amount";
-                until TempOldVendLedgEntry.Next = 0;
+                until TempOldVendLedgEntry.Next() = 0;
                 TempOldVendLedgEntry.SetRange(Positive, RemainingAmount < 0);
             end else
                 TempOldVendLedgEntry.SetRange(Positive);
@@ -3544,7 +3589,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
         if GenJnlLine."Applies-to Doc. No." <> '' then begin
             // Find the entry to be applied to
-            OldEmplLedgEntry.Reset;
+            OldEmplLedgEntry.Reset();
             OldEmplLedgEntry.SetCurrentKey("Document No.");
             OldEmplLedgEntry.SetRange("Document Type", GenJnlLine."Applies-to Doc. Type");
             OldEmplLedgEntry.SetRange("Document No.", GenJnlLine."Applies-to Doc. No.");
@@ -3555,10 +3600,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
             if OldEmplLedgEntry."Posting Date" > ApplyingDate then
                 ApplyingDate := OldEmplLedgEntry."Posting Date";
             TempOldEmplLedgEntry := OldEmplLedgEntry;
-            TempOldEmplLedgEntry.Insert;
+            TempOldEmplLedgEntry.Insert();
         end else begin
             // Find the first old entry which the new entry (Payment) should apply to
-            OldEmplLedgEntry.Reset;
+            OldEmplLedgEntry.Reset();
             OldEmplLedgEntry.SetCurrentKey("Employee No.", "Applies-to ID", Open, Positive);
             TempOldEmplLedgEntry.SetCurrentKey("Employee No.", "Applies-to ID", Open, Positive);
             OldEmplLedgEntry.SetRange("Employee No.", NewCVLedgEntryBuf."CV No.");
@@ -3577,8 +3622,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     if (OldEmplLedgEntry."Posting Date" > ApplyingDate) and (OldEmplLedgEntry."Applies-to ID" <> '') then
                         ApplyingDate := OldEmplLedgEntry."Posting Date";
                     TempOldEmplLedgEntry := OldEmplLedgEntry;
-                    TempOldEmplLedgEntry.Insert;
-                until OldEmplLedgEntry.Next = 0;
+                    TempOldEmplLedgEntry.Insert();
+                until OldEmplLedgEntry.Next() = 0;
 
             TempOldEmplLedgEntry.SetRange(Positive, NewCVLedgEntryBuf."Remaining Amount" > 0);
 
@@ -3589,7 +3634,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 repeat
                     TempOldEmplLedgEntry.CalcFields("Remaining Amount");
                     RemainingAmount += TempOldEmplLedgEntry."Remaining Amount";
-                until TempOldEmplLedgEntry.Next = 0;
+                until TempOldEmplLedgEntry.Next() = 0;
                 TempOldEmplLedgEntry.SetRange(Positive, RemainingAmount < 0);
             end else
                 TempOldEmplLedgEntry.SetRange(Positive);
@@ -3614,8 +3659,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
         else
             DtldVendLedgEntryNoOffset := 0;
 
-        DtldCVLedgEntryBuf.Reset;
-        if DtldCVLedgEntryBuf.FindSet then begin
+        DtldCVLedgEntryBuf.Reset();
+        if DtldCVLedgEntryBuf.FindSet() then begin
             if LedgEntryInserted then begin
                 SaveEntryNo := NextEntryNo;
                 NextEntryNo := NextEntryNo + 1;
@@ -3628,14 +3673,16 @@ codeunit 12 "Gen. Jnl.-Post Line"
                    ((AddCurrencyCode <> '') and (DtldCVLedgEntryBuf."Additional-Currency Amount" <> 0))
                 then
                     PostDtldVendLedgEntry(GenJnlLine, DtldCVLedgEntryBuf, VendPostingGr, AdjAmount);
-            until DtldCVLedgEntryBuf.Next = 0;
+            until DtldCVLedgEntryBuf.Next() = 0;
         end;
 
         CreateGLEntriesForTotalAmounts(
-          GenJnlLine, TempInvPostBuf, AdjAmount, SaveEntryNo, VendPostingGr.GetPayablesAccount, LedgEntryInserted);
+            GenJnlLine, TempInvPostBuf, AdjAmount, SaveEntryNo, VendPostingGr.GetPayablesAccount(), LedgEntryInserted);
+
+        OnPostDtldVendLedgEntriesOnAfterCreateGLEntriesForTotalAmounts(TempGLEntryBuf, GlobalGLEntry, NextTransactionNo);
 
         DtldLedgEntryInserted := not DtldCVLedgEntryBuf.IsEmpty;
-        DtldCVLedgEntryBuf.DeleteAll;
+        DtldCVLedgEntryBuf.DeleteAll();
     end;
 
     local procedure PostDtldVendLedgEntry(GenJnlLine: Record "Gen. Journal Line"; DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; VendPostingGr: Record "Vendor Posting Group"; var AdjAmount: array[4] of Decimal)
@@ -3758,8 +3805,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
         else
             DtldEmplLedgEntryNoOffset := 0;
 
-        DtldCVLedgEntryBuf.Reset;
-        if DtldCVLedgEntryBuf.FindSet then begin
+        DtldCVLedgEntryBuf.Reset();
+        if DtldCVLedgEntryBuf.FindSet() then begin
             if LedgEntryInserted then begin
                 SaveEntryNo := NextEntryNo;
                 NextEntryNo := NextEntryNo + 1;
@@ -3767,14 +3814,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
             repeat
                 InsertDtldEmplLedgEntry(GenJnlLine, DtldCVLedgEntryBuf, DtldEmplLedgEntry, DtldEmplLedgEntryNoOffset);
                 UpdateTotalAmounts(TempInvPostBuf, GenJnlLine."Dimension Set ID", DtldCVLedgEntryBuf);
-            until DtldCVLedgEntryBuf.Next = 0;
+            until DtldCVLedgEntryBuf.Next() = 0;
         end;
 
         CreateGLEntriesForTotalAmounts(
           GenJnlLine, TempInvPostBuf, DummyAdjAmount, SaveEntryNo, EmplPostingGr.GetPayablesAccount, LedgEntryInserted);
 
         DtldLedgEntryInserted := not DtldCVLedgEntryBuf.IsEmpty;
-        DtldCVLedgEntryBuf.DeleteAll;
+        DtldCVLedgEntryBuf.DeleteAll();
     end;
 
     local procedure PostDtldCVLedgEntry(GenJnlLine: Record "Gen. Journal Line"; DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; AccNo: Code[20]; var AdjAmount: array[4] of Decimal; Unapply: Boolean)
@@ -3802,6 +3849,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 "Entry Type"::"Payment Discount Tolerance":
                     begin
                         CreateGLEntry(GenJnlLine, AccNo, -"Amount (LCY)", -"Additional-Currency Amount", false);
+                        OnPostDtldCVLedgEntryOnAfterCreateGLEntryPmtDiscTol(DtldCVLedgEntryBuf, TempGLEntryBuf);
                         if not Unapply then
                             CollectAdjustment(AdjAmount, -"Amount (LCY)", -"Additional-Currency Amount");
                     end;
@@ -3816,6 +3864,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         else
                             CreateGLEntryVAT(
                               GenJnlLine, AccNo, -"Amount (LCY)", -"Additional-Currency Amount", -"VAT Amount (LCY)", DtldCVLedgEntryBuf);
+                        OnPostDtldCVLedgEntryOnAfterCreateGLEntryPmtDiscTolVATExcl(DtldCVLedgEntryBuf, TempGLEntryBuf);
                     end;
                 "Entry Type"::"Appln. Rounding":
                     if "Amount (LCY)" <> 0 then begin
@@ -3830,8 +3879,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                             CollectAdjustment(AdjAmount, -"Amount (LCY)", 0);
                     end;
                 "Entry Type"::"Payment Discount (VAT Adjustment)",
-              "Entry Type"::"Payment Tolerance (VAT Adjustment)",
-              "Entry Type"::"Payment Discount Tolerance (VAT Adjustment)":
+                "Entry Type"::"Payment Tolerance (VAT Adjustment)",
+                "Entry Type"::"Payment Discount Tolerance (VAT Adjustment)":
                     ;
                 else
                     FieldError("Entry Type");
@@ -3938,11 +3987,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
         if IsHandled then
             exit;
 
-        VATEntry2.Reset;
+        VATEntry2.Reset();
         VATEntry2.SetCurrentKey("Transaction No.");
         VATEntry2.SetRange("Transaction No.", VendLedgEntry2."Transaction No.");
         PaidAmount := -VendLedgEntry2."Amount (LCY)" + VendLedgEntry2."Remaining Amt. (LCY)";
-        if VATEntry2.FindSet then
+        if VATEntry2.FindSet() then
             repeat
                 VATPostingSetup.Get(VATEntry2."VAT Bus. Posting Group", VATEntry2."VAT Prod. Posting Group");
                 if VATPostingSetup."Unrealized VAT Type" in
@@ -3953,8 +4002,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                    [VATPostingSetup."Unrealized VAT Type"::First, VATPostingSetup."Unrealized VAT Type"::"First (Fully Paid)"]
                 then
                     TotalUnrealVATAmountFirst := TotalUnrealVATAmountFirst - VATEntry2."Remaining Unrealized Amount";
-            until VATEntry2.Next = 0;
-        if VATEntry2.FindSet then begin
+            until VATEntry2.Next() = 0;
+        if VATEntry2.FindSet() then begin
             LastConnectionNo := 0;
             repeat
                 VATPostingSetup.Get(VATEntry2."VAT Bus. Posting Group", VATEntry2."VAT Prod. Posting Group");
@@ -4023,17 +4072,22 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
                     OnVendUnrealizedVATOnBeforeInitGLEntryVAT(GenJnlLine, VATEntry2, VATAmount, VATBase, VATAmountAddCurr, VATBaseAddCurr);
 
-                    InitGLEntryVAT(
-                      GenJnlLine, PurchVATUnrealAccount, PurchVATAccount, -VATAmount, -VATAmountAddCurr, false);
-                    GLEntryNo :=
-                      InitGLEntryVATCopy(GenJnlLine, PurchVATAccount, PurchVATUnrealAccount, VATAmount, VATAmountAddCurr, VATEntry2);
-
-                    if (VATEntry2."VAT Calculation Type" =
-                        VATEntry2."VAT Calculation Type"::"Reverse Charge VAT") or
-                       ((VATEntry2."VAT Calculation Type" =
-                         VATEntry2."VAT Calculation Type"::"Sales Tax") and
-                        (VATEntry2.Type = VATEntry2.Type::Purchase) and VATEntry2."Use Tax")
+                    if (VATEntry2."VAT Calculation Type" = VATEntry2."VAT Calculation Type"::"Sales Tax") and
+                       (VATEntry2.Type = VATEntry2.Type::Purchase) and VATEntry2."Use Tax"
                     then begin
+                        InitGLEntryVAT(
+                          GenJnlLine, PurchReverseUnrealAccount, PurchReverseAccount, -VATAmount, -VATAmountAddCurr, false);
+                        GLEntryNo :=
+                          InitGLEntryVATCopy(
+                            GenJnlLine, PurchReverseAccount, PurchReverseUnrealAccount, VATAmount, VATAmountAddCurr, VATEntry2);
+                    end else begin
+                        InitGLEntryVAT(
+                          GenJnlLine, PurchVATUnrealAccount, PurchVATAccount, -VATAmount, -VATAmountAddCurr, false);
+                        GLEntryNo :=
+                          InitGLEntryVATCopy(GenJnlLine, PurchVATAccount, PurchVATUnrealAccount, VATAmount, VATAmountAddCurr, VATEntry2);
+                    end;
+
+                    if VATEntry2."VAT Calculation Type" = VATEntry2."VAT Calculation Type"::"Reverse Charge VAT" then begin
                         InitGLEntryVAT(
                           GenJnlLine, PurchReverseUnrealAccount, PurchReverseAccount, VATAmount, VATAmountAddCurr, false);
                         GLEntryNo :=
@@ -4042,7 +4096,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
                     PostUnrealVATEntry(GenJnlLine, VATEntry2, VATAmount, VATBase, VATAmountAddCurr, VATBaseAddCurr, GLEntryNo);
                 end;
-            until VATEntry2.Next = 0;
+            until VATEntry2.Next() = 0;
 
             InsertSummarizedVAT(GenJnlLine);
         end;
@@ -4051,7 +4105,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     local procedure PostUnrealVATEntry(GenJnlLine: Record "Gen. Journal Line"; var VATEntry2: Record "VAT Entry"; VATAmount: Decimal; VATBase: Decimal; VATAmountAddCurr: Decimal; VATBaseAddCurr: Decimal; GLEntryNo: Integer)
     begin
         OnBeforePostUnrealVATEntry(GenJnlLine, VATEntry);
-        VATEntry.LockTable;
+        VATEntry.LockTable();
         VATEntry := VATEntry2;
         VATEntry."Entry No." := NextVATEntryNo;
         VATEntry."Posting Date" := GenJnlLine."Posting Date";
@@ -4085,7 +4139,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
           VATEntry2."Add.-Curr. Rem. Unreal. Amount" - VATEntry."Additional-Currency Amount";
         VATEntry2."Add.-Curr. Rem. Unreal. Base" :=
           VATEntry2."Add.-Curr. Rem. Unreal. Base" - VATEntry."Additional-Currency Base";
-        VATEntry2.Modify;
+        VATEntry2.Modify();
         OnAfterPostUnrealVATEntry(GenJnlLine, VATEntry2);
     end;
 
@@ -4195,15 +4249,15 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         OnUnapplyCustLedgEntryOnBeforeCheckPostingGroup(GenJnlLine, Cust);
         CustPostingGr.Get(GenJnlLine."Posting Group");
-        CustPostingGr.GetReceivablesAccount;
+        CustPostingGr.GetReceivablesAccount();
 
-        VATEntry.LockTable;
-        DtldCustLedgEntry.LockTable;
-        CustLedgEntry.LockTable;
+        VATEntry.LockTable();
+        DtldCustLedgEntry.LockTable();
+        CustLedgEntry.LockTable();
 
         DtldCustLedgEntry.TestField("Entry Type", DtldCustLedgEntry."Entry Type"::Application);
 
-        DtldCustLedgEntry2.Reset;
+        DtldCustLedgEntry2.Reset();
         DtldCustLedgEntry2.FindLast;
         NextDtldLedgEntryNo := DtldCustLedgEntry2."Entry No." + 1;
         if DtldCustLedgEntry."Transaction No." = 0 then begin
@@ -4218,7 +4272,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         OnUnapplyCustLedgEntryOnAfterDtldCustLedgEntrySetFilters(DtldCustLedgEntry2, DtldCustLedgEntry);
         if DtldCustLedgEntry."Transaction No." <> 0 then begin
             UnapplyVATEntries := false;
-            DtldCustLedgEntry2.FindSet;
+            DtldCustLedgEntry2.FindSet();
             repeat
                 DtldCustLedgEntry2.TestField(Unapplied, false);
                 if IsVATAdjustment(DtldCustLedgEntry2."Entry Type") then
@@ -4228,7 +4282,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         UnapplyVATEntries := true;
                 if DtldCustLedgEntry2."Entry Type" = DtldCustLedgEntry2."Entry Type"::"Payment Discount Tolerance (VAT Excl.)" then
                     PmtDiscTolExists := true;
-            until DtldCustLedgEntry2.Next = 0;
+            until DtldCustLedgEntry2.Next() = 0;
 
             OnUnapplyCustLedgEntryOnBeforePostUnapply(DtldCustLedgEntry, DtldCustLedgEntry2);
 
@@ -4248,16 +4302,16 @@ codeunit 12 "Gen. Jnl.-Post Line"
         end;
 
         // Look one more time
-        DtldCustLedgEntry2.FindSet;
-        TempInvPostBuf.DeleteAll;
+        DtldCustLedgEntry2.FindSet();
+        TempInvPostBuf.DeleteAll();
         repeat
             DtldCustLedgEntry2.TestField(Unapplied, false);
             InsertDtldCustLedgEntryUnapply(GenJnlLine, NewDtldCustLedgEntry, DtldCustLedgEntry2, NextDtldLedgEntryNo);
 
-            DtldCVLedgEntryBuf.Init;
+            DtldCVLedgEntryBuf.Init();
             DtldCVLedgEntryBuf.TransferFields(NewDtldCustLedgEntry);
             SetAddCurrForUnapplication(DtldCVLedgEntryBuf);
-            CurrencyLCY.InitRoundingPrecision;
+            CurrencyLCY.InitRoundingPrecision();
 
             if (DtldCustLedgEntry2."Transaction No." <> 0) and IsVATExcluded(DtldCustLedgEntry2."Entry Type") then begin
                 UnapplyExcludedVAT(
@@ -4280,13 +4334,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
             DtldCustLedgEntry2.Unapplied := true;
             DtldCustLedgEntry2."Unapplied by Entry No." := NewDtldCustLedgEntry."Entry No.";
-            DtldCustLedgEntry2.Modify;
+            DtldCustLedgEntry2.Modify();
 
+            OnUnapplyCustLedgEntryOnBeforeUpdateCustLedgEntry(DtldCustLedgEntry2, DtldCVLedgEntryBuf);
             UpdateCustLedgEntry(DtldCustLedgEntry2);
-        until DtldCustLedgEntry2.Next = 0;
+        until DtldCustLedgEntry2.Next() = 0;
 
         OnBeforeCreateGLEntriesForTotalAmountsUnapply(DtldCustLedgEntry, CustPostingGr, GenJnlLine, TempInvPostBuf);
-        CreateGLEntriesForTotalAmountsUnapply(GenJnlLine, TempInvPostBuf, CustPostingGr.GetReceivablesAccount);
+        CreateGLEntriesForTotalAmountsUnapply(GenJnlLine, TempInvPostBuf, CustPostingGr.GetReceivablesAccount());
 
         OnUnapplyCustLedgEntryOnAfterCreateGLEntriesForTotalAmounts(GenJnlLine2, DtldCustLedgEntry);
 
@@ -4331,15 +4386,15 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         OnUnapplyVendLedgEntryOnBeforeCheckPostingGroup(GenJnlLine, Vend);
         VendPostingGr.Get(GenJnlLine."Posting Group");
-        VendPostingGr.GetPayablesAccount;
+        VendPostingGr.GetPayablesAccount();
 
-        VATEntry.LockTable;
-        DtldVendLedgEntry.LockTable;
-        VendLedgEntry.LockTable;
+        VATEntry.LockTable();
+        DtldVendLedgEntry.LockTable();
+        VendLedgEntry.LockTable();
 
         DtldVendLedgEntry.TestField("Entry Type", DtldVendLedgEntry."Entry Type"::Application);
 
-        DtldVendLedgEntry2.Reset;
+        DtldVendLedgEntry2.Reset();
         DtldVendLedgEntry2.FindLast;
         NextDtldLedgEntryNo := DtldVendLedgEntry2."Entry No." + 1;
         if DtldVendLedgEntry."Transaction No." = 0 then begin
@@ -4354,7 +4409,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         OnUnapplyVendLedgEntryOnAfterFilterSourceEntries(DtldVendLedgEntry, DtldVendLedgEntry2);
         if DtldVendLedgEntry."Transaction No." <> 0 then begin
             UnapplyVATEntries := false;
-            DtldVendLedgEntry2.FindSet;
+            DtldVendLedgEntry2.FindSet();
             repeat
                 DtldVendLedgEntry2.TestField(Unapplied, false);
                 if IsVATAdjustment(DtldVendLedgEntry2."Entry Type") then
@@ -4364,7 +4419,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         UnapplyVATEntries := true;
                 if DtldVendLedgEntry2."Entry Type" = DtldVendLedgEntry2."Entry Type"::"Payment Discount Tolerance (VAT Excl.)" then
                     PmtDiscTolExists := true;
-            until DtldVendLedgEntry2.Next = 0;
+            until DtldVendLedgEntry2.Next() = 0;
 
             OnUnapplyVendLedgEntryOnBeforePostUnapply(DtldVendLedgEntry, DtldVendLedgEntry2);
 
@@ -4384,16 +4439,16 @@ codeunit 12 "Gen. Jnl.-Post Line"
         end;
 
         // Look one more time
-        DtldVendLedgEntry2.FindSet;
-        TempInvPostBuf.DeleteAll;
+        DtldVendLedgEntry2.FindSet();
+        TempInvPostBuf.DeleteAll();
         repeat
             DtldVendLedgEntry2.TestField(Unapplied, false);
             InsertDtldVendLedgEntryUnapply(GenJnlLine, NewDtldVendLedgEntry, DtldVendLedgEntry2, NextDtldLedgEntryNo);
 
-            DtldCVLedgEntryBuf.Init;
+            DtldCVLedgEntryBuf.Init();
             DtldCVLedgEntryBuf.TransferFields(NewDtldVendLedgEntry);
             SetAddCurrForUnapplication(DtldCVLedgEntryBuf);
-            CurrencyLCY.InitRoundingPrecision;
+            CurrencyLCY.InitRoundingPrecision();
 
             if (DtldVendLedgEntry2."Transaction No." <> 0) and IsVATExcluded(DtldVendLedgEntry2."Entry Type") then begin
                 UnapplyExcludedVAT(
@@ -4416,13 +4471,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
             DtldVendLedgEntry2.Unapplied := true;
             DtldVendLedgEntry2."Unapplied by Entry No." := NewDtldVendLedgEntry."Entry No.";
-            DtldVendLedgEntry2.Modify;
+            DtldVendLedgEntry2.Modify();
 
+            OnUnapplyVendLedgEntryOnBeforeUpdateVendLedgEntry(DtldVendLedgEntry2, DtldCVLedgEntryBuf);
             UpdateVendLedgEntry(DtldVendLedgEntry2);
-        until DtldVendLedgEntry2.Next = 0;
+        until DtldVendLedgEntry2.Next() = 0;
 
         OnBeforeCreateGLEntriesForTotalAmountsUnapplyVendor(DtldVendLedgEntry, VendPostingGr, GenJnlLine, TempInvPostBuf);
-        CreateGLEntriesForTotalAmountsUnapply(GenJnlLine, TempInvPostBuf, VendPostingGr.GetPayablesAccount);
+        CreateGLEntriesForTotalAmountsUnapply(GenJnlLine, TempInvPostBuf, VendPostingGr.GetPayablesAccount());
 
         OnUnapplyVendLedgEntryOnAfterCreateGLEntriesForTotalAmounts(GenJnlLine2, DtldVendLedgEntry);
 
@@ -4460,14 +4516,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
         Employee.Get(DtldEmplLedgEntry."Employee No.");
         Employee.CheckBlockedEmployeeOnJnls(true);
         EmployeePostingGroup.Get(GenJnlLine."Posting Group");
-        EmployeePostingGroup.GetPayablesAccount;
+        EmployeePostingGroup.GetPayablesAccount();
 
-        DtldEmplLedgEntry.LockTable;
-        EmplLedgEntry.LockTable;
+        DtldEmplLedgEntry.LockTable();
+        EmplLedgEntry.LockTable();
 
         DtldEmplLedgEntry.TestField("Entry Type", DtldEmplLedgEntry."Entry Type"::Application);
 
-        DtldEmplLedgEntry2.Reset;
+        DtldEmplLedgEntry2.Reset();
         DtldEmplLedgEntry2.FindLast;
         NextDtldLedgEntryNo := DtldEmplLedgEntry2."Entry No." + 1;
         if DtldEmplLedgEntry."Transaction No." = 0 then begin
@@ -4481,23 +4537,23 @@ codeunit 12 "Gen. Jnl.-Post Line"
         DtldEmplLedgEntry2.SetFilter("Entry Type", '>%1', DtldEmplLedgEntry."Entry Type"::"Initial Entry");
 
         // Look one more time
-        DtldEmplLedgEntry2.FindSet;
-        TempInvPostBuf.DeleteAll;
+        DtldEmplLedgEntry2.FindSet();
+        TempInvPostBuf.DeleteAll();
         repeat
             DtldEmplLedgEntry2.TestField(Unapplied, false);
             InsertDtldEmplLedgEntryUnapply(GenJnlLine, NewDtldEmplLedgEntry, DtldEmplLedgEntry2, NextDtldLedgEntryNo);
 
-            DtldCVLedgEntryBuf.Init;
+            DtldCVLedgEntryBuf.Init();
             DtldCVLedgEntryBuf.TransferFields(NewDtldEmplLedgEntry);
             SetAddCurrForUnapplication(DtldCVLedgEntryBuf);
-            CurrencyLCY.InitRoundingPrecision;
+            CurrencyLCY.InitRoundingPrecision();
             UpdateTotalAmounts(TempInvPostBuf, GenJnlLine."Dimension Set ID", DtldCVLedgEntryBuf);
             DtldEmplLedgEntry2.Unapplied := true;
             DtldEmplLedgEntry2."Unapplied by Entry No." := NewDtldEmplLedgEntry."Entry No.";
-            DtldEmplLedgEntry2.Modify;
+            DtldEmplLedgEntry2.Modify();
 
             UpdateEmplLedgEntry(DtldEmplLedgEntry2);
-        until DtldEmplLedgEntry2.Next = 0;
+        until DtldEmplLedgEntry2.Next() = 0;
 
         CreateGLEntriesForTotalAmountsUnapply(GenJnlLine, TempInvPostBuf, EmployeePostingGroup.GetPayablesAccount);
 
@@ -4513,12 +4569,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
         TempVATEntry.SetRange("VAT Prod. Posting Group", VATProdPostingGroup);
         TempVATEntry.SetRange("Gen. Prod. Posting Group", GenProdPostingGroup);
         if not TempVATEntry.FindFirst then begin
-            TempVATEntry.Reset;
+            TempVATEntry.Reset();
             if TempVATEntry.FindLast then
                 TempVATEntry."Entry No." := TempVATEntry."Entry No." + 1
             else
                 TempVATEntry."Entry No." := 1;
-            TempVATEntry.Init;
+            TempVATEntry.Init();
             TempVATEntry."VAT Bus. Posting Group" := VATBusPostingGroup;
             TempVATEntry."VAT Prod. Posting Group" := VATProdPostingGroup;
             TempVATEntry."Gen. Prod. Posting Group" := GenProdPostingGroup;
@@ -4527,15 +4583,15 @@ codeunit 12 "Gen. Jnl.-Post Line"
             VATEntry.SetRange("VAT Bus. Posting Group", VATBusPostingGroup);
             VATEntry.SetRange("VAT Prod. Posting Group", VATProdPostingGroup);
             VATEntry.SetRange("Gen. Prod. Posting Group", GenProdPostingGroup);
-            if VATEntry.FindSet then
+            if VATEntry.FindSet() then
                 repeat
                     if VATEntry."Unrealized VAT Entry No." = 0 then begin
                         TempVATEntry.Base := TempVATEntry.Base + VATEntry.Base;
                         TempVATEntry.Amount := TempVATEntry.Amount + VATEntry.Amount;
                     end;
-                until VATEntry.Next = 0;
+                until VATEntry.Next() = 0;
             Clear(VATEntry);
-            TempVATEntry.Insert;
+            TempVATEntry.Insert();
         end;
     end;
 
@@ -4570,9 +4626,13 @@ codeunit 12 "Gen. Jnl.-Post Line"
     var
         AmountAddCurr: Decimal;
     begin
+        OnBeforePostPmtDiscountVATByUnapply(GenJnlLine, VATEntry);
+
         AmountAddCurr := CalcAddCurrForUnapplication(VATEntry."Posting Date", VATEntry.Amount);
         CreateGLEntry(GenJnlLine, ReverseChargeVATAccNo, VATEntry.Amount, AmountAddCurr, false);
         CreateGLEntry(GenJnlLine, VATAccNo, -VATEntry.Amount, -AmountAddCurr, false);
+
+        OnAfterPostPmtDiscountVATByUnapply(GenJnlLine, VATEntry);
     end;
 
     local procedure PostUnapply(GenJnlLine: Record "Gen. Journal Line"; var VATEntry: Record "VAT Entry"; VATEntryType: Option; BilltoPaytoNo: Code[20]; TransactionNo: Integer; UnapplyVATEntries: Boolean; var TempVATEntry: Record "VAT Entry" temporary)
@@ -4590,7 +4650,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         VATEntry.SetRange("Bill-to/Pay-to No.", BilltoPaytoNo);
         VATEntry.SetRange("Transaction No.", TransactionNo);
         OnPostUnapplyOnAfterVATEntrySetFilters(VATEntry, GenJnlLine);
-        if VATEntry.FindSet then
+        if VATEntry.FindSet() then
             repeat
                 VATPostingSetup.Get(VATEntry."VAT Bus. Posting Group", VATEntry."VAT Prod. Posting Group");
                 OnPostUnapplyOnBeforeUnapplyVATEntry(VATEntry, UnapplyVATEntries);
@@ -4617,11 +4677,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         VATEntry2 := TempVATEntry;
                         VATEntry2."Entry No." := NextVATEntryNo;
                         OnPostUnapplyOnBeforeVATEntryInsert(VATEntry2, GenJnlLine, VATEntry);
-                        VATEntry2.Insert;
+                        VATEntry2.Insert();
                         if GLEntryNoFromVAT <> 0 then
                             GLEntryVATEntryLink.InsertLink(GLEntryNoFromVAT, VATEntry2."Entry No.");
                         GLEntryNoFromVAT := 0;
-                        TempVATEntry.Delete;
+                        TempVATEntry.Delete();
                         IncrNextVATEntryNo;
                     end;
 
@@ -4639,7 +4699,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         PostPmtDiscountVATByUnapply(GenJnlLine, VATPostingSetup.GetRevChargeAccount(false), AccNo, VATEntry);
                     end;
                 end;
-            until VATEntry.Next = 0;
+            until VATEntry.Next() = 0;
     end;
 
     local procedure CalcAddCurrForUnapplication(Date: Date; Amt: Decimal): Decimal
@@ -4788,13 +4848,13 @@ codeunit 12 "Gen. Jnl.-Post Line"
             exit;
 
         DeductedVATBase := 0;
-        TempVATEntry.Reset;
+        TempVATEntry.Reset();
         TempVATEntry.SetRange("Entry No.", 0, 999999);
         TempVATEntry.SetRange("Gen. Bus. Posting Group", DtldCVLedgEntryBuf."Gen. Bus. Posting Group");
         TempVATEntry.SetRange("Gen. Prod. Posting Group", DtldCVLedgEntryBuf."Gen. Prod. Posting Group");
         TempVATEntry.SetRange("VAT Bus. Posting Group", DtldCVLedgEntryBuf."VAT Bus. Posting Group");
         TempVATEntry.SetRange("VAT Prod. Posting Group", DtldCVLedgEntryBuf."VAT Prod. Posting Group");
-        if TempVATEntry.FindSet then
+        if TempVATEntry.FindSet() then
             repeat
                 case true of
                     SummarizedVAT and (VATBaseSum[3] + TempVATEntry.Base = DtldCVLedgEntryBuf."Amount (LCY)" - DeductedVATBase):
@@ -4809,7 +4869,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         i := 0;
                 end;
                 if i > 0 then begin
-                    TempVATEntry.Reset;
+                    TempVATEntry.Reset();
                     if i > 1 then begin
                         if EntryNoBegin[i - 1] < TempVATEntry."Entry No." then
                             TempVATEntry.SetRange("Entry No.", EntryNoBegin[i - 1], TempVATEntry."Entry No.")
@@ -4817,7 +4877,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                             TempVATEntry.SetRange("Entry No.", TempVATEntry."Entry No.", EntryNoBegin[i - 1]);
                     end else
                         TempVATEntry.SetRange("Entry No.", TempVATEntry."Entry No.");
-                    TempVATEntry.FindSet;
+                    TempVATEntry.FindSet();
                     repeat
                         VATEntrySaved := TempVATEntry;
                         case DtldCVLedgEntryBuf."Entry Type" of
@@ -4830,7 +4890,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         end;
                         TempVATEntry := VATEntrySaved;
                         DeductedVATBase += TempVATEntry.Base;
-                    until TempVATEntry.Next = 0;
+                    until TempVATEntry.Next() = 0;
                     for i := 1 to 3 do begin
                         VATBaseSum[i] := 0;
                         EntryNoBegin[i] := 0;
@@ -4847,33 +4907,33 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     EntryNoBegin[1] := TempVATEntry."Entry No.";
                     SummarizedVAT := true;
                 end;
-            until TempVATEntry.Next = 0;
+            until TempVATEntry.Next() = 0;
     end;
 
     local procedure ProcessTempVATEntryCust(var DetailedCustLedgEntry: Record "Detailed Cust. Ledg. Entry"; var TempVATEntry: Record "VAT Entry" temporary)
     var
         DetailedCVLedgEntryBuffer: Record "Detailed CV Ledg. Entry Buffer";
     begin
-        if not DetailedCustLedgEntry.FindSet then
+        if not DetailedCustLedgEntry.FindSet() then
             exit;
         repeat
-            DetailedCVLedgEntryBuffer.Init;
+            DetailedCVLedgEntryBuffer.Init();
             DetailedCVLedgEntryBuffer.TransferFields(DetailedCustLedgEntry);
             ProcessTempVATEntry(DetailedCVLedgEntryBuffer, TempVATEntry);
-        until DetailedCustLedgEntry.Next = 0;
+        until DetailedCustLedgEntry.Next() = 0;
     end;
 
     local procedure ProcessTempVATEntryVend(var DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry"; var TempVATEntry: Record "VAT Entry" temporary)
     var
         DetailedCVLedgEntryBuffer: Record "Detailed CV Ledg. Entry Buffer";
     begin
-        if not DetailedVendorLedgEntry.FindSet then
+        if not DetailedVendorLedgEntry.FindSet() then
             exit;
         repeat
-            DetailedCVLedgEntryBuffer.Init;
+            DetailedCVLedgEntryBuffer.Init();
             DetailedCVLedgEntryBuffer.TransferFields(DetailedVendorLedgEntry);
             ProcessTempVATEntry(DetailedCVLedgEntryBuffer, TempVATEntry);
-        until DetailedVendorLedgEntry.Next = 0;
+        until DetailedVendorLedgEntry.Next() = 0;
     end;
 
     local procedure UpdateCustLedgEntry(DtldCustLedgEntry: Record "Detailed Cust. Ledg. Entry")
@@ -4901,7 +4961,9 @@ codeunit 12 "Gen. Jnl.-Post Line"
         end;
 
         OnBeforeCustLedgEntryModify(CustLedgEntry, DtldCustLedgEntry);
-        CustLedgEntry.Modify;
+        CustLedgEntry.Modify();
+
+        OnAfterUpdateCustLedgEntry(DtldCustLedgEntry, TempGLEntryBuf, GlobalGLEntry, NextTransactionNo);
     end;
 
     local procedure UpdateVendLedgEntry(DtldVendLedgEntry: Record "Detailed Vendor Ledg. Entry")
@@ -4928,7 +4990,9 @@ codeunit 12 "Gen. Jnl.-Post Line"
         end;
 
         OnBeforeVendLedgEntryModify(VendLedgEntry, DtldVendLedgEntry);
-        VendLedgEntry.Modify;
+        VendLedgEntry.Modify();
+
+        OnAfterUpdateVendLedgEntry(DtldVendLedgEntry, TempGLEntryBuf, GlobalGLEntry, NextTransactionNo);
     end;
 
     local procedure UpdateEmplLedgEntry(DtldEmplLedgEntry: Record "Detailed Employee Ledger Entry")
@@ -4948,7 +5012,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         end;
 
         OnBeforeEmplLedgEntryModify(EmplLedgEntry, DtldEmplLedgEntry);
-        EmplLedgEntry.Modify;
+        EmplLedgEntry.Modify();
     end;
 
     local procedure UpdateCalcInterest(var CVLedgEntryBuf: Record "CV Ledger Entry Buffer")
@@ -4963,11 +5027,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
             end;
             CustLedgEntry.SetCurrentKey("Closed by Entry No.");
             CustLedgEntry.SetRange("Closed by Entry No.", "Entry No.");
-            if CustLedgEntry.FindSet then
+            if CustLedgEntry.FindSet() then
                 repeat
                     CVLedgEntryBuf2.TransferFields(CustLedgEntry);
                     UpdateCalcInterest(CVLedgEntryBuf, CVLedgEntryBuf2);
-                until CustLedgEntry.Next = 0;
+                until CustLedgEntry.Next() = 0;
         end;
     end;
 
@@ -5006,7 +5070,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
            (TotalAmount = 0) and (TotalAddCurrAmount <> 0) and
            CheckNonAddCurrCodeOccurred(GenJnlLine."Source Currency Code")
         then begin
-            GLEntry.Init;
+            GLEntry.Init();
             GLEntry.CopyFromGenJnlLine(GenJnlLine);
             GLEntry."External Document No." := '';
             GLEntry.Description :=
@@ -5130,7 +5194,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         FirstEntryNo: Integer;
         LastEntryNo: Integer;
     begin
-        TempVATEntry.Reset;
+        TempVATEntry.Reset();
         TempVATEntry.SetRange("Gen. Bus. Posting Group", GLEntry."Gen. Bus. Posting Group");
         TempVATEntry.SetRange("Gen. Prod. Posting Group", GLEntry."Gen. Prod. Posting Group");
         TempVATEntry.SetRange("VAT Bus. Posting Group", GLEntry."VAT Bus. Posting Group");
@@ -5153,7 +5217,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 end;
         end;
         TempVATEntry.SetRange("Entry No.", FirstEntryNo, LastEntryNo);
-        if TempVATEntry.FindSet then
+        if TempVATEntry.FindSet() then
             repeat
                 VATEntry := TempVATEntry;
                 VATEntry."Entry No." := NextVATEntryNo;
@@ -5165,10 +5229,10 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 LinkedAmount += VATEntry.Amount + VATEntry.Base;
                 Complete := LinkedAmount = -(DtldCVLedgEntryBuf."Amount (LCY)" + DtldCVLedgEntryBuf."VAT Amount (LCY)");
                 LastEntryNo := TempVATEntry."Entry No.";
-            until Complete or (TempVATEntry.Next = 0);
+            until Complete or (TempVATEntry.Next() = 0);
 
         TempVATEntry.SetRange("Entry No.", FirstEntryNo, LastEntryNo);
-        TempVATEntry.DeleteAll;
+        TempVATEntry.DeleteAll();
     end;
 
     procedure ABSMin(Decimal1: Decimal; Decimal2: Decimal): Decimal
@@ -5200,7 +5264,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
         if GLSetupRead then
             exit;
 
-        GLSetup.Get;
+        GLSetup.Get();
         GLSetupRead := true;
 
         AddCurrencyCode := GLSetup."Additional Reporting Currency";
@@ -5215,7 +5279,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     var
         SalesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         if not SalesSetup."Ext. Doc. No. Mandatory" then
             exit;
 
@@ -5235,12 +5299,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
         OldVendLedgEntry: Record "Vendor Ledger Entry";
         VendorMgt: Codeunit "Vendor Mgt.";
     begin
-        PurchSetup.Get;
+        PurchSetup.Get();
         if not (PurchSetup."Ext. Doc. No. Mandatory" or (GenJnlLine."External Document No." <> '')) then
             exit;
 
         GenJnlLine.TestField("External Document No.");
-        OldVendLedgEntry.Reset;
+        OldVendLedgEntry.Reset();
         VendorMgt.SetFilterForExternalDocNo(
           OldVendLedgEntry, GenJnlLine."Document Type", GenJnlLine."External Document No.",
           GenJnlLine."Account No.", GenJnlLine."Document Date");
@@ -5476,21 +5540,22 @@ codeunit 12 "Gen. Jnl.-Post Line"
         end;
     end;
 
-    local procedure CreateGLEntriesForTotalAmountsUnapply(GenJnlLine: Record "Gen. Journal Line"; var TempInvPostBuf: Record "Invoice Post. Buffer" temporary; Account: Code[20])
+    local procedure CreateGLEntriesForTotalAmountsUnapply(GenJnlLine: Record "Gen. Journal Line"; var TempInvPostBuf: Record "Invoice Post. Buffer" temporary; GLAccNo: Code[20])
     var
         DimMgt: Codeunit DimensionManagement;
     begin
         with TempInvPostBuf do begin
             SetRange("Dimension Set ID");
-            if FindSet then
+            if FindSet() then
                 repeat
                     if (Amount <> 0) or
                        ("Amount (ACY)" <> 0) and (GLSetup."Additional Reporting Currency" <> '')
                     then begin
                         DimMgt.UpdateGenJnlLineDim(GenJnlLine, "Dimension Set ID");
-                        CreateGLEntry(GenJnlLine, Account, Amount, "Amount (ACY)", true);
+                        OnCreateGLEntriesForTotalAmountsUnapplyOnBeforeCreateGLEntry(GenJnlLine, TempInvPostBuf, GLAccNo);
+                        CreateGLEntry(GenJnlLine, GLAccNo, Amount, "Amount (ACY)", true);
                     end;
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -5505,14 +5570,15 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
         with InvPostBuf do begin
             Reset;
-            if FindSet then
+            if FindSet() then
                 repeat
                     if (Amount <> 0) or ("Amount (ACY)" <> 0) and (AddCurrencyCode <> '') then begin
                         DimMgt.UpdateGenJnlLineDim(GenJnlLine, "Dimension Set ID");
+                        OnBeforeCreateGLEntryForTotalAmountsForInvPostBuf(GenJnlLine, InvPostBuf, GLAccNo);
                         CreateGLEntryForTotalAmounts(GenJnlLine, Amount, "Amount (ACY)", AdjAmountBuf, SavedEntryNo, GLAccNo);
                         GLEntryInserted := true;
                     end;
-                until Next = 0;
+                until Next() = 0;
         end;
 
         if not GLEntryInserted and LedgEntryInserted then
@@ -5576,17 +5642,17 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 // Get the range of detail records for this schedule
                 DeferralUtilities.FilterDeferralLines(
                   DeferralLine, DeferralDocType::"G/L", "Journal Template Name", "Journal Batch Name", 0, '', "Line No.");
-                if DeferralLine.FindSet then
+                if DeferralLine.FindSet() then
                     repeat
                         if DeferralLine.Amount = 0.0 then
                             EmptyDeferralLine := true;
-                    until (DeferralLine.Next = 0) or EmptyDeferralLine;
+                    until (DeferralLine.Next() = 0) or EmptyDeferralLine;
                 if EmptyDeferralLine then
                     Error(ZeroDeferralAmtErr, "Line No.", "Deferral Code");
                 DeferralHeader."Amount to Defer (LCY)" :=
                   Round(CurrExchRate.ExchangeAmtFCYToLCY("Posting Date", "Currency Code",
                       DeferralHeader."Amount to Defer", "Currency Factor"));
-                DeferralHeader.Modify;
+                DeferralHeader.Modify();
             end;
 
             DeferralUtilities.RoundDeferralAmount(
@@ -5619,7 +5685,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
             InsertGLEntry(GenJournalLine, GLEntry, true);
 
             // Here we want to get the Deferral Details table range and loop through them...
-            if DeferralLine.FindSet then begin
+            if DeferralLine.FindSet() then begin
                 PeriodicCount := 1;
                 repeat
                     PerPostDate := DeferralLine."Posting Date";
@@ -5640,7 +5706,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
                     GLEntry.Description := DeferralLine.Description;
                     InsertGLEntry(GenJournalLine, GLEntry, true);
                     PeriodicCount := PeriodicCount + 1;
-                until DeferralLine.Next = 0;
+                until DeferralLine.Next() = 0;
             end else
                 Error(NoDeferralScheduleErr, "Line No.", "Deferral Code");
         end;
@@ -5663,8 +5729,9 @@ codeunit 12 "Gen. Jnl.-Post Line"
             DeferralPostBuffer.SetRange("Deferral Doc. Type", DeferralDocType);
             DeferralPostBuffer.SetRange("Document No.", "Document No.");
             DeferralPostBuffer.SetRange("Deferral Line No.", "Deferral Line No.");
+            OnPostDeferralPostBufferOnAfterSetFilters(DeferralPostBuffer, GenJournalLine);
 
-            if DeferralPostBuffer.FindSet then begin
+            if DeferralPostBuffer.FindSet() then begin
                 repeat
                     PostDate := DeferralPostBuffer."Posting Date";
                     if GenJnlCheckLine.DateNotAllowed(PostDate) then
@@ -5692,8 +5759,8 @@ codeunit 12 "Gen. Jnl.-Post Line"
                         GLEntry.Description := DeferralPostBuffer.Description;
                         InsertGLEntry(GenJournalLine, GLEntry, true);
                     end;
-                until DeferralPostBuffer.Next = 0;
-                DeferralPostBuffer.DeleteAll;
+                until DeferralPostBuffer.Next() = 0;
+                DeferralPostBuffer.DeleteAll();
             end;
         end;
     end;
@@ -5715,7 +5782,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     var
         SourceCodeSetup: Record "Source Code Setup";
     begin
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         GLSourceCode := SourceCodeSetup."General Journal";
     end;
 
@@ -5757,7 +5824,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 VATEntry.Type::Sale:
                     exit(TaxJurisdiction.GetSalesAccount(UnrealizedVAT));
                 VATEntry.Type::Purchase:
-                    exit(TaxJurisdiction.GetPurchAccount(UnrealizedVAT));
+                    begin
+                        if VATEntry."Use Tax" then
+                            exit(TaxJurisdiction.GetRevChargeAccount(UnrealizedVAT));
+                        exit(TaxJurisdiction.GetPurchAccount(UnrealizedVAT));
+                    end;
             end;
         end;
 
@@ -5791,6 +5862,16 @@ codeunit 12 "Gen. Jnl.-Post Line"
                 exit(EntryAmount > 0);
             exit(EntryAmount <= 0);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRunWithCheck(var GenJournalLine: Record "Gen. Journal Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRunWithoutCheck(var GenJournalLine: Record "Gen. Journal Line");
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -5828,7 +5909,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnBeforePostGenJnlLine(var GenJournalLine: Record "Gen. Journal Line"; Balancing: Boolean)
     begin
     end;
@@ -5844,6 +5925,16 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePostPmtDiscountVATByUnapply(var GenJournalLine: Record "Gen. Journal Line"; var VATEntry: Record "VAT Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostVend(var GenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeFindAmtForAppln(var NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var OldCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer"; var AppliedAmount: Decimal; var AppliedAmountLCY: Decimal; var OldAppliedAmount: Decimal; var Handled: Boolean; var ApplnRoundingPrecision: Decimal)
     begin
     end;
@@ -5854,12 +5945,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCustLedgEntryInsert(var CustLedgerEntry: Record "Cust. Ledger Entry"; GenJournalLine: Record "Gen. Journal Line")
+    local procedure OnAfterCustLedgEntryInsert(var CustLedgerEntry: Record "Cust. Ledger Entry"; GenJournalLine: Record "Gen. Journal Line"; DtldLedgEntryInserted: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterVendLedgEntryInsert(var VendorLedgerEntry: Record "Vendor Ledger Entry"; GenJournalLine: Record "Gen. Journal Line")
+    local procedure OnAfterVendLedgEntryInsert(var VendorLedgerEntry: Record "Vendor Ledger Entry"; GenJournalLine: Record "Gen. Journal Line"; DtldLedgEntryInserted: Boolean)
     begin
     end;
 
@@ -5914,7 +6005,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInsertGlobalGLEntry(var GLEntry: Record "G/L Entry")
+    local procedure OnAfterInsertGlobalGLEntry(var GLEntry: Record "G/L Entry"; var TempGLEntryBuf: Record "G/L Entry"; var NextEntryNo: Integer)
     begin
     end;
 
@@ -5923,7 +6014,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterInsertVAT(var GenJournalLine: Record "Gen. Journal Line"; var VATEntry: Record "VAT Entry"; var UnrealizedVAT: Boolean; var AddCurrencyCode: Code[10]; var VATPostingSetup: Record "VAT Posting Setup"; var GLEntryAmount: Decimal; var GLEntryVATAmount: Decimal; var GLEntryBaseAmount: Decimal; var SrcCurrCode: Code[10]; var SrcCurrGLEntryAmt: Decimal; var SrcCurrGLEntryVATAmt: Decimal; var SrcCurrGLEntryBaseAmt: Decimal; AddCurrGLEntryVATAmt: Decimal; var NextConnectionNo: Integer; var NextVATEntryNo: Integer; var NextTransactionNo: Integer; TempGLEntryBufEntryNo: Integer)
     begin
     end;
@@ -5933,13 +6024,18 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterRunWithCheck(var GenJnlLine: Record "Gen. Journal Line")
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterRunWithoutCheck(var GenJnlLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostPmtDiscountVATByUnapply(var GenJournalLine: Record "Gen. Journal Line"; var VATEntry: Record "VAT Entry")
     begin
     end;
 
@@ -5964,12 +6060,12 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCustLedgEntryInsert(var CustLedgerEntry: Record "Cust. Ledger Entry"; GenJournalLine: Record "Gen. Journal Line")
+    local procedure OnBeforeCustLedgEntryInsert(var CustLedgerEntry: Record "Cust. Ledger Entry"; GenJournalLine: Record "Gen. Journal Line"; GLRegister: Record "G/L Register")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeVendLedgEntryInsert(var VendorLedgerEntry: Record "Vendor Ledger Entry"; GenJournalLine: Record "Gen. Journal Line")
+    local procedure OnBeforeVendLedgEntryInsert(var VendorLedgerEntry: Record "Vendor Ledger Entry"; GenJournalLine: Record "Gen. Journal Line"; GLRegister: Record "G/L Register")
     begin
     end;
 
@@ -6004,17 +6100,22 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertGLEntryBuffer(var TempGLEntryBuf: Record "G/L Entry" temporary; var GenJournalLine: Record "Gen. Journal Line"; var BalanceCheckAmount: Decimal; var BalanceCheckAmount2: Decimal; var BalanceCheckAddCurrAmount: Decimal; var BalanceCheckAddCurrAmount2: Decimal; var NextEntryNo: Integer)
+    local procedure OnBeforeInsertGLEntryBuffer(var TempGLEntryBuf: Record "G/L Entry" temporary; var GenJournalLine: Record "Gen. Journal Line"; var BalanceCheckAmount: Decimal; var BalanceCheckAmount2: Decimal; var BalanceCheckAddCurrAmount: Decimal; var BalanceCheckAddCurrAmount2: Decimal; var NextEntryNo: Integer; var TotalAmount: Decimal; var TotalAddCurrAmount: Decimal)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertGlobalGLEntry(var GlobalGLEntry: Record "G/L Entry"; GenJournalLine: Record "Gen. Journal Line")
+    local procedure OnBeforeInsertGlobalGLEntry(var GlobalGLEntry: Record "G/L Entry"; GenJournalLine: Record "Gen. Journal Line"; GLRegister: Record "G/L Register")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertTempVATEntry(var TempVATEntry: Record "VAT Entry" temporary; GenJournalLine: Record "Gen. Journal Line"; VATEntry: Record "VAT Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitAmounts(var GenJnlLine: Record "Gen. Journal Line"; var Currency: Record Currency; var IsHandled: Boolean)
     begin
     end;
 
@@ -6073,7 +6174,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnBeforeFinishPosting(var GenJournalLine: Record "Gen. Journal Line")
     begin
     end;
@@ -6104,6 +6205,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCalcPmtDiscOnAfterCalcPmtDisc(DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer"; var PmtDisc: Decimal; var PmtDiscLCY: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCalcPmtToleranceOnAfterAssignPmtDisc(var PmtTol: Decimal; var PmtTolLCY: Decimal; var PmtTolAmtToBeApplied: Decimal; var OldCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer"; var NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; var NextTransactionNo: Integer; var FirstNewVATEntryNo: Integer)
     begin
     end;
@@ -6124,6 +6230,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePostJob(var GenJournalLine: Record "Gen. Journal Line"; GLEntry: Record "G/L Entry"; var IsJobLine: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateGLEntriesForTotalAmounts(var InvoicePostBuffer: Record "Invoice Post. Buffer"; GenJournalLine: Record "Gen. Journal Line"; GLAccNo: Code[20])
     begin
     end;
@@ -6138,7 +6249,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterPostGenJnlLine(var GenJournalLine: Record "Gen. Journal Line"; Balancing: Boolean)
     begin
     end;
@@ -6229,7 +6340,22 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcPmtDiscPossible(GenJnlLine: Record "Gen. Journal Line"; var CVLedgEntryBuf: Record "CV Ledger Entry Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCalcPmtDiscTolerance(var NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var OldCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer"; var DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; var GenJnlLine: Record "Gen. Journal Line"; var PmtDiscTol: Decimal; var PmtDiscTolLCY: Decimal; var PmtDiscTolAddCurr: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcPmtDiscToleranceProc(DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; OldCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var PmtDiscTol: Decimal; var PmtDiscTolLCY: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcPmtTolerance(DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer"; var PmtTol: Decimal; var PmtTolLCY: Decimal)
     begin
     end;
 
@@ -6243,7 +6369,7 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterSettingIsTransactionConsistent(GenJournalLine: Record "Gen. Journal Line"; var IsTransactionConsistent: Boolean)
     begin
     end;
@@ -6260,6 +6386,21 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalcCurrencyUnrealizedGainLoss(var CVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var TempDtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer" temporary; var GenJnlLine: Record "Gen. Journal Line"; var AppliedAmount: Decimal; var RemainingAmountBeforeAppln: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcPmtDiscPossible(var GenJnlLine: Record "Gen. Journal Line"; var CVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCustPostApplyCustLedgEntry(var GenJnlLinePostApply: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeVendPostApplyVendLedgEntry(var GenJnlLinePostApply: Record "Gen. Journal Line")
     begin
     end;
 
@@ -6369,7 +6510,17 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnApplyCustLedgerEntryOnBeforeSetCompleted(var GenJournalLine: Record "Gen. Journal Line"; var OldCustLedgEntry: Record "Cust. Ledger Entry"; var NewCVLedgerEntryBuffer: Record "CV Ledger Entry Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnApplyVendLedgEntryOnAfterRecalculateAmounts(var TempOldVendorLedgerEntry: Record "Vendor Ledger Entry" temporary; OldVendorLedgerEntry: Record "Vendor Ledger Entry"; CVLedgerEntryBuffer: Record "CV Ledger Entry Buffer"; GenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateGLEntryForTotalAmountsForInvPostBuf(var GenJnlLine: Record "Gen. Journal Line"; InvPostBuf: Record "Invoice Post. Buffer"; var GLAccNo: Code[20])
     begin
     end;
 
@@ -6403,7 +6554,27 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcPmtDiscIfAdjVATOnBeforeVATEntryFind(var GenJnlLine: Record "Gen. Journal Line"; var OldCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var VATEntry: Record "VAT Entry"; var PmtDiscLCY2: Decimal; var PmtDiscAddCurr2: Decimal; var PmtDiscFactorLCY: Decimal; var PmtDiscFactorAddCurr: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcPmtDiscAdjVATAmountsOnBeforeProcessVATEntry(var GenJnlLine: Record "Gen. Journal Line"; var OldCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var VATEntry: Record "VAT Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcPmtDiscIfAdjVATOnBeforeInsertSummarizedVATAfterLoop(var DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; var OldCVLedgEntryBuf: Record "CV Ledger Entry Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateGLEntriesForTotalAmountsUnapplyOnBeforeCreateGLEntry(var GenJnlLine: Record "Gen. Journal Line"; var TempInvPostBuf: Record "Invoice Post. Buffer" temporary; var GLAccNo: Code[20]);
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
     local procedure OnCodeOnBeforeFinishPosting(var GenJournalLine: Record "Gen. Journal Line"; Balancing: Boolean)
     begin
     end;
@@ -6415,6 +6586,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnCustPostApplyCustLedgEntryOnBeforeCheckPostingGroup(var GenJournalLine: Record "Gen. Journal Line"; var Customer: Record Customer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCustPostApplyCustLedgEntryOnBeforeFinishPosting(var GenJournalLine: Record "Gen. Journal Line"; CustLedgEntry: Record "Cust. Ledger Entry");
     begin
     end;
 
@@ -6435,6 +6611,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnInitVATOnBeforeTestFullVATAccount(var GenJournalLine: Record "Gen. Journal Line"; var GLEntry: Record "G/L Entry"; var VATPostingSetup: Record "VAT Posting Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertGLEntryOnBeforeCheckAmountRounding(var GLEntry: Record "G/L Entry"; var IsHandled: Boolean)
     begin
     end;
 
@@ -6508,13 +6689,53 @@ codeunit 12 "Gen. Jnl.-Post Line"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(false, false)]
+    local procedure OnPostDtldCVLedgEntryOnAfterCreateGLEntryPmtDiscTol(DtldCVLedgEntryBuffer: Record "Detailed CV Ledg. Entry Buffer"; TempGLEntryBuf: Record "G/L Entry" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostDtldCVLedgEntryOnAfterCreateGLEntryPmtDiscTolVATExcl(DtldCVLedgEntryBuffer: Record "Detailed CV Ledg. Entry Buffer"; TempGLEntryBuf: Record "G/L Entry" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostDtldCustLedgEntriesOnAfterCreateGLEntriesForTotalAmounts(var TempGLEntryBuf: Record "G/L Entry" temporary; var GlobalGLEntry: Record "G/L Entry"; NextTransactionNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostDtldVendLedgEntriesOnAfterCreateGLEntriesForTotalAmounts(var TempGLEntryBuf: Record "G/L Entry" temporary; var GlobalGLEntry: Record "G/L Entry"; NextTransactionNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
     local procedure OnPostGLAccOnBeforeInsertGLEntry(var GenJournalLine: Record "Gen. Journal Line"; var GLEntry: Record "G/L Entry"; var IsHandled: Boolean)
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(false, false)]
+    local procedure OnPostFixedAssetOnAfterSaveGenJnlLineValues(var GenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
     local procedure OnPostFixedAssetOnBeforeInsertGLEntry(var GenJournalLine: Record "Gen. Journal Line"; var GLEntry: Record "G/L Entry"; var IsHandled: Boolean; var TempFAGLPostBuf: Record "FA G/L Posting Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostFixedAssetOnBeforePostVAT(var GenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostFixedAssetOnBeforeInitGLEntryFromTempFAGLPostBuf(var GenJournalLine: Record "Gen. Journal Line"; var TempFAGLPostBuf: Record "FA G/L Posting Buffer" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostDeferralPostBufferOnAfterSetFilters(var DeferralPostBuffer: Record "Deferral Posting Buffer"; GenJournalLine: Record "Gen. Journal Line")
     begin
     end;
 
@@ -6589,6 +6810,11 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnUnapplyCustLedgEntryOnBeforeUpdateCustLedgEntry(var DetailedCustLedgEntry: Record "Detailed Cust. Ledg. Entry"; var DetailedCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnUnapplyVendLedgEntryOnAfterCreateGLEntriesForTotalAmounts(var GenJournalLine: Record "Gen. Journal Line"; DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry")
     begin
     end;
@@ -6609,17 +6835,27 @@ codeunit 12 "Gen. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnUnapplyVendLedgEntryOnBeforeUpdateVendLedgEntry(var DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry"; var DetailedCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCustUnrealizedVATOnAfterVATPartCalculation(GenJournalLine: Record "Gen. Journal Line"; var CustLedgerEntry: Record "Cust. Ledger Entry"; PaidAmount: Decimal; TotalUnrealVATAmountFirst: Decimal; TotalUnrealVATAmountLast: Decimal; SettledAmount: Decimal; VATEntry2: Record "VAT Entry")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCustUnrealizedVATOnBeforeInitGLEntryVAT(var GenJournalLine: Record "Gen. Journal Line"; var VATEntry: Record "VAT Entry"; var VATAmount: Decimal; var VATBase: Decimal; var VATAmountAddCurr: Decimal; var VATBaseAddCurr: Decimal; var IsHandled: Boolean)
+    local procedure OnCustUnrealizedVATOnBeforeInitGLEntryVAT(var GenJournalLine: Record "Gen. Journal Line"; var VATEntry: Record "VAT Entry"; var VATAmount: Decimal; var VATBase: Decimal; var VATAmountAddCurr: Decimal; var VATBaseAddCurr: Decimal; var IsHandled: Boolean; var SalesVATUnrealAccount: Code[20])
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnVendPostApplyVendLedgEntryOnBeforeCheckPostingGroup(var GenJournalLine: Record "Gen. Journal Line"; Vendor: Record Vendor)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnVendPostApplyVendLedgEntryOnBeforeFinishPosting(var GenJournalLine: Record "Gen. Journal Line"; VendorLedgerEntry: Record "Vendor Ledger Entry")
     begin
     end;
 
@@ -6642,5 +6878,14 @@ codeunit 12 "Gen. Jnl.-Post Line"
     local procedure OnAfterInitLastDocDate(var GenJournalLine: Record "Gen. Journal Line")
     begin
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateCustLedgEntry(DtldCustLedgEntry: Record "Detailed Cust. Ledg. Entry"; var TempGLEntryBuf: Record "G/L Entry" temporary; var GlobalGLEntry: Record "G/L Entry"; NextTransactionNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateVendLedgEntry(DtldVendLedgEntry: Record "Detailed Vendor Ledg. Entry"; var TempGLEntryBuf: Record "G/L Entry" temporary; var GlobalGLEntry: Record "G/L Entry"; NextTransactionNo: Integer)
+    begin
+    end;
+}

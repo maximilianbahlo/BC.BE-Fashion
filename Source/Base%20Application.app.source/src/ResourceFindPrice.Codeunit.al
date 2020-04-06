@@ -1,6 +1,9 @@
 codeunit 221 "Resource-Find Price"
 {
     TableNo = "Resource Price";
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '16.0';
 
     trigger OnRun()
     begin
@@ -25,11 +28,12 @@ codeunit 221 "Resource-Find Price"
     local procedure FindResPrice(): Boolean
     var
         IsHandled: Boolean;
+        Result: Boolean;
     begin
         IsHandled := false;
-        OnBeforeFindResPrice(ResPrice, IsHandled);
+        OnBeforeFindResPrice(ResPrice, IsHandled, Result, ResPrice2);
         if IsHandled then
-            exit;
+            exit(Result);
 
         with ResPrice do begin
             if ResPrice2.Get(Type::Resource, Code, "Work Type Code", "Currency Code") then
@@ -61,7 +65,7 @@ codeunit 221 "Resource-Find Price"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFindResPrice(var ResourcePrice: Record "Resource Price"; var IsHandled: Boolean)
+    local procedure OnBeforeFindResPrice(var ResourcePrice: Record "Resource Price"; var IsHandled: Boolean; var Result: Boolean; var ResourcePrice2: Record "Resource Price")
     begin
     end;
 }

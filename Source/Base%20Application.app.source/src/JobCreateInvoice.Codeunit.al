@@ -66,7 +66,7 @@ codeunit 1002 "Job Create-Invoice"
             CreateSalesInvoiceLines(
               JobPlanningLine."Job No.", JobPlanningLine, InvoiceNo, NewInvoice, PostingDate, CrMemo);
 
-            Commit;
+            Commit();
 
             if CrMemo then
                 Message(Text008)
@@ -150,10 +150,10 @@ codeunit 1002 "Job Create-Invoice"
                         JobPlanningLineInvoice.InitFromSales(SalesHeader, PostingDate, SalesLine."Line No.")
                     else
                         JobPlanningLineInvoice.InitFromSales(SalesHeader, SalesHeader."Posting Date", SalesLine."Line No.");
-                    JobPlanningLineInvoice.Insert;
+                    JobPlanningLineInvoice.Insert();
 
                     JobPlanningLine.UpdateQtyToTransfer;
-                    JobPlanningLine.Modify;
+                    JobPlanningLine.Modify();
                 end;
             until JobPlanningLine.Next = 0;
 
@@ -169,7 +169,7 @@ codeunit 1002 "Job Create-Invoice"
     procedure DeleteSalesInvoiceBuffer()
     begin
         ClearAll;
-        TempJobPlanningLine.DeleteAll;
+        TempJobPlanningLine.DeleteAll();
     end;
 
     procedure CreateSalesInvoiceJobTask(var JobTask2: Record "Job Task"; PostingDate: Date; InvoicePerTask: Boolean; var NoOfInvoices: Integer; var OldJobNo: Code[20]; var OldJobTaskNo: Code[20]; LastJobTask: Boolean)
@@ -247,12 +247,12 @@ codeunit 1002 "Job Create-Invoice"
                     JobPlanningLineInvoice."Line No." := SalesLine."Line No.";
                     JobPlanningLineInvoice."Quantity Transferred" := JobPlanningLine."Qty. to Transfer to Invoice";
                     JobPlanningLineInvoice."Transferred Date" := PostingDate;
-                    JobPlanningLineInvoice.Insert;
+                    JobPlanningLineInvoice.Insert();
 
                     JobPlanningLine.UpdateQtyToTransfer;
-                    JobPlanningLine.Modify;
+                    JobPlanningLine.Modify();
                 until TempJobPlanningLine.Next = 0;
-            TempJobPlanningLine.DeleteAll;
+            TempJobPlanningLine.DeleteAll();
         end;
 
         OnCreateSalesInvoiceJobTaskOnAfterLinesCreated(SalesHeader, Job);
@@ -263,7 +263,7 @@ codeunit 1002 "Job Create-Invoice"
             exit;
         end;
 
-        JobPlanningLine.Reset;
+        JobPlanningLine.Reset();
         JobPlanningLine.SetCurrentKey("Job No.", "Job Task No.");
         JobPlanningLine.SetRange("Job No.", JobTask2."Job No.");
         JobPlanningLine.SetRange("Job Task No.", JobTask2."Job Task No.");
@@ -272,7 +272,7 @@ codeunit 1002 "Job Create-Invoice"
             repeat
                 if TransferLine(JobPlanningLine) then begin
                     TempJobPlanningLine := JobPlanningLine;
-                    TempJobPlanningLine.Insert;
+                    TempJobPlanningLine.Insert();
                 end;
             until JobPlanningLine.Next = 0;
     end;
@@ -312,8 +312,8 @@ codeunit 1002 "Job Create-Invoice"
         Cust: Record Customer;
         IsHandled: Boolean;
     begin
-        SalesSetup.Get;
-        SalesHeader.Init;
+        SalesSetup.Get();
+        SalesHeader.Init();
         SalesHeader."Document Type" := SalesHeader2."Document Type";
         if SalesHeader."Document Type" = SalesHeader."Document Type"::Invoice then
             SalesSetup.TestField("Invoice Nos.");
@@ -363,7 +363,7 @@ codeunit 1002 "Job Create-Invoice"
             if (Job."Currency Code" <> '') and (JobPlanningLine."Currency Factor" <> SalesHeader."Currency Factor") then begin
                 if Confirm(Text011) then begin
                     JobPlanningLine.Validate("Currency Factor", SalesHeader."Currency Factor");
-                    JobPlanningLine.Modify;
+                    JobPlanningLine.Modify();
                 end else
                     Error(Text001);
             end;
@@ -405,7 +405,7 @@ codeunit 1002 "Job Create-Invoice"
         SalesLine."Job No." := JobPlanningLine."Job No.";
         SalesLine."Job Task No." := JobPlanningLine."Job Task No.";
         if SalesLine."Job Task No." <> '' then begin
-            SourceCodeSetup.Get;
+            SourceCodeSetup.Get();
             DimSetIDArr[1] := SalesLine."Dimension Set ID";
             DimSetIDArr[2] :=
               DimMgt.CreateDimSetFromJobTaskDim(
@@ -453,7 +453,7 @@ codeunit 1002 "Job Create-Invoice"
             end;
             SalesLine.Validate("Job Contract Entry No.", JobPlanningLine."Job Contract Entry No.");
             OnBeforeModifySalesLine(SalesLine, SalesHeader, Job, JobPlanningLine);
-            SalesLine.Modify;
+            SalesLine.Modify();
             JobPlanningLine."VAT Unit Price" := SalesLine."Unit Price";
             JobPlanningLine."VAT Line Discount Amount" := SalesLine."Line Discount Amount";
             JobPlanningLine."VAT Line Amount" := SalesLine."Line Amount";
@@ -473,7 +473,7 @@ codeunit 1002 "Job Create-Invoice"
         TotalSalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         TotalSalesHeader.CalcFields("Recalculate Invoice Disc.");
 
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
         if SalesReceivablesSetup."Calc. Inv. Discount" and
            (SalesLine."Document No." <> '') and
            (TotalSalesHeader."Customer Posting Group" <> '') and
@@ -513,7 +513,14 @@ codeunit 1002 "Job Create-Invoice"
     end;
 
     local procedure TestTransferred(JobPlanningLine: Record "Job Planning Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeTestTransferred(JobPlanningLine, SalesHeader2, IsHandled);
+        if IsHandled then
+            exit;
+
         with JobPlanningLine do begin
             CalcFields("Qty. Transferred to Invoice");
             if Quantity > 0 then begin
@@ -555,7 +562,8 @@ codeunit 1002 "Job Create-Invoice"
                     JobPlanningLine.Get("Job No.", "Job Task No.", "Job Planning Line No.");
                     Delete;
                     JobPlanningLine.UpdateQtyToTransfer;
-                    JobPlanningLine.Modify;
+                    OnDeleteSalesLineOnBeforeJobPlanningLineModify(JobPlanningLine);
+                    JobPlanningLine.Modify();
                 until Next = 0;
         end;
     end;
@@ -592,7 +600,7 @@ codeunit 1002 "Job Create-Invoice"
                 end;
         end;
 
-        TempJobPlanningLineInvoice.DeleteAll;
+        TempJobPlanningLineInvoice.DeleteAll();
         if JobPlanningLineInvoice.FindSet then begin
             repeat
                 RecordFound := false;
@@ -618,7 +626,7 @@ codeunit 1002 "Job Create-Invoice"
                     TempJobPlanningLineInvoice."Quantity Transferred" += JobPlanningLineInvoice."Quantity Transferred";
                     TempJobPlanningLineInvoice."Invoiced Amount (LCY)" += JobPlanningLineInvoice."Invoiced Amount (LCY)";
                     TempJobPlanningLineInvoice."Invoiced Cost Amount (LCY)" += JobPlanningLineInvoice."Invoiced Cost Amount (LCY)";
-                    TempJobPlanningLineInvoice.Modify;
+                    TempJobPlanningLineInvoice.Modify();
                 end else begin
                     case DetailLevel of
                         DetailLevel::"Per Job":
@@ -642,7 +650,7 @@ codeunit 1002 "Job Create-Invoice"
                     TempJobPlanningLineInvoice."Invoiced Cost Amount (LCY)" := JobPlanningLineInvoice."Invoiced Cost Amount (LCY)";
                     TempJobPlanningLineInvoice."Invoiced Date" := JobPlanningLineInvoice."Invoiced Date";
                     TempJobPlanningLineInvoice."Transferred Date" := JobPlanningLineInvoice."Transferred Date";
-                    TempJobPlanningLineInvoice.Insert;
+                    TempJobPlanningLineInvoice.Insert();
                 end;
             until JobPlanningLineInvoice.Next = 0;
         end;
@@ -834,7 +842,7 @@ codeunit 1002 "Job Create-Invoice"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateSalesLine(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; Job: Record Job; JobPlanningLine: Record "Job Planning Line")
+    local procedure OnAfterCreateSalesLine(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; Job: Record Job; var JobPlanningLine: Record "Job Planning Line")
     begin
     end;
 
@@ -859,12 +867,12 @@ codeunit 1002 "Job Create-Invoice"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetInvoiceNo(JobPlanningLine: Record "Job Planning Line"; Done: Boolean; NewInvoice: Boolean; PostingDate: Date; var InvoiceNo: Code[20]; var IsHandled: Boolean)
+    local procedure OnBeforeGetInvoiceNo(var JobPlanningLine: Record "Job Planning Line"; Done: Boolean; NewInvoice: Boolean; PostingDate: Date; var InvoiceNo: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetCrMemoNo(JobPlanningLine: Record "Job Planning Line"; Done: Boolean; NewInvoice: Boolean; PostingDate: Date; var InvoiceNo: Code[20]; var IsHandled: Boolean)
+    local procedure OnBeforeGetCrMemoNo(var JobPlanningLine: Record "Job Planning Line"; Done: Boolean; NewInvoice: Boolean; PostingDate: Date; var InvoiceNo: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
@@ -924,6 +932,11 @@ codeunit 1002 "Job Create-Invoice"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestTransferred(var JobPlanningLine: Record "Job Planning Line"; SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCreateSalesHeaderOnBeforeUpdateSalesHeader(var SalesHeader: Record "Sales Header"; var Job: Record Job; var IsHandled: Boolean)
     begin
     end;
@@ -955,6 +968,11 @@ codeunit 1002 "Job Create-Invoice"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateSalesInvoiceJobTaskTestJob(var Job: Record Job)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDeleteSalesLineOnBeforeJobPlanningLineModify(var JobPlanningLine: Record "Job Planning Line")
     begin
     end;
 }

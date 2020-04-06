@@ -19,20 +19,23 @@ report 291 "Delete Invd Blnkt Sales Orders"
                 ATOLink: Record "Assemble-to-Order Link";
                 ApprovalsMgmt: Codeunit "Approvals Mgmt.";
             begin
+                OnSalesHeaderOnBeforeOnAfterGetRecord("Sales Header");
+
                 Window.Update(1, "No.");
 
-                SalesLine.Reset;
+                SalesLine.Reset();
                 SalesLine.SetRange("Document Type", "Document Type");
                 SalesLine.SetRange("Document No.", "No.");
                 SalesLine.SetFilter("Quantity Invoiced", '<>0');
                 if SalesLine.FindFirst then begin
                     SalesLine.SetRange("Quantity Invoiced");
                     SalesLine.SetFilter("Outstanding Quantity", '<>0');
+                    OnAfterSetSalesLineFilters(SalesLine);
                     if not SalesLine.FindFirst then begin
                         SalesLine.SetRange("Outstanding Quantity");
                         SalesLine.SetFilter("Qty. Shipped Not Invoiced", '<>0');
                         if not SalesLine.FindFirst then begin
-                            SalesLine.LockTable;
+                            SalesLine.LockTable();
                             if not SalesLine.FindFirst then begin
                                 SalesLine.SetRange("Qty. Shipped Not Invoiced");
                                 SalesLine2.SetRange("Blanket Order No.", "No.");
@@ -45,18 +48,18 @@ report 291 "Delete Invd Blnkt Sales Orders"
                                         until SalesLine.Next = 0;
                                     SalesLine.SetRange("Qty. to Assemble to Order");
                                     OnBeforeDeleteSalesLines(SalesLine);
-                                    SalesLine.DeleteAll;
+                                    SalesLine.DeleteAll();
 
                                     SalesCommentLine.SetRange("Document Type", "Document Type");
                                     SalesCommentLine.SetRange("No.", "No.");
-                                    SalesCommentLine.DeleteAll;
+                                    SalesCommentLine.DeleteAll();
 
                                     ApprovalsMgmt.DeleteApprovalEntries(RecordId);
 
                                     OnBeforeDeleteSalesHeader("Sales Header");
                                     Delete;
 
-                                    Commit;
+                                    Commit();
                                 end;
                             end;
                         end;
@@ -96,12 +99,22 @@ report 291 "Delete Invd Blnkt Sales Orders"
         Window: Dialog;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterSetSalesLineFilters(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeDeleteSalesHeader(var SalesHeader: Record "Sales Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDeleteSalesLines(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSalesHeaderOnBeforeOnAfterGetRecord(var SalesHeader: Record "Sales Header")
     begin
     end;
 }

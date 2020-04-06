@@ -118,7 +118,7 @@ page 5758 "Posted Transfer Shipment Lines"
     var
         TransShptLine: Record "Transfer Shipment Line";
     begin
-        TempTransShptLine.Reset;
+        TempTransShptLine.Reset();
         TempTransShptLine.CopyFilters(Rec);
         TempTransShptLine.SetRange("Document No.", DocNo);
         if not TempTransShptLine.FindFirst then begin
@@ -126,7 +126,7 @@ page 5758 "Posted Transfer Shipment Lines"
             TransShptLine.SetRange("Document No.", DocNo);
             TransShptLine.FindFirst;
             TempTransShptLine := TransShptLine;
-            TempTransShptLine.Insert;
+            TempTransShptLine.Insert();
         end;
         if TempTransShptLine."Line No." = LineNo then
             exit(true);

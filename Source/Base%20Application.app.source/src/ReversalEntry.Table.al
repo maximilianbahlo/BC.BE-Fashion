@@ -50,11 +50,9 @@ table 179 "Reversal Entry"
         {
             Caption = 'Transaction No.';
         }
-        field(8; "Source Type"; Option)
+        field(8; "Source Type"; Enum "Gen. Journal Source Type")
         {
             Caption = 'Source Type';
-            OptionCaption = ' ,Customer,Vendor,Bank Account,Fixed Asset,Employee';
-            OptionMembers = " ",Customer,Vendor,"Bank Account","Fixed Asset",Employee;
         }
         field(9; "Source No."; Code[20])
         {
@@ -120,11 +118,9 @@ table 179 "Reversal Entry"
         {
             Caption = 'Posting Date';
         }
-        field(20; "Document Type"; Option)
+        field(20; "Document Type"; Enum "Gen. Journal Document Type")
         {
             Caption = 'Document Type';
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
         }
         field(21; "Document No."; Code[20])
         {
@@ -138,11 +134,9 @@ table 179 "Reversal Entry"
         {
             Caption = 'Account Name';
         }
-        field(25; "Bal. Account Type"; Option)
+        field(25; "Bal. Account Type"; Enum "Gen. Journal Account Type")
         {
             Caption = 'Bal. Account Type';
-            OptionCaption = 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner';
-            OptionMembers = "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset","IC Partner";
         }
         field(26; "Bal. Account No."; Code[20])
         {
@@ -164,12 +158,10 @@ table 179 "Reversal Entry"
             OptionCaption = ' ,Disposal,Bal. Disposal';
             OptionMembers = " ",Disposal,"Bal. Disposal";
         }
-        field(28; "FA Posting Type"; Option)
+        field(28; "FA Posting Type"; Enum "Reversal Entry FA Posting Type")
         {
             AccessByPermission = TableData "Fixed Asset" = R;
             Caption = 'FA Posting Type';
-            OptionCaption = ' ,Acquisition Cost,Depreciation,Write-Down,Appreciation,Custom 1,Custom 2,Proceeds on Disposal,Salvage Value,Gain/Loss,Book Value on Disposal';
-            OptionMembers = " ","Acquisition Cost",Depreciation,"Write-Down",Appreciation,"Custom 1","Custom 2","Proceeds on Disposal","Salvage Value","Gain/Loss","Book Value on Disposal";
         }
         field(30; "Reversal Type"; Option)
         {
@@ -268,7 +260,7 @@ table 179 "Reversal Entry"
             ReversalPost.SetHideDialog(HideWarningDialogs);
             ReversalPost.Run(TempReversalEntry);
         end;
-        TempReversalEntry.DeleteAll;
+        TempReversalEntry.DeleteAll();
     end;
 
     local procedure InsertReversalEntry(Number: Integer; RevType: Option Transaction,Register)
@@ -276,19 +268,19 @@ table 179 "Reversal Entry"
         TempRevertTransactionNo: Record "Integer" temporary;
         NextLineNo: Integer;
     begin
-        GLSetup.Get;
-        TempReversalEntry.DeleteAll;
+        GLSetup.Get();
+        TempReversalEntry.DeleteAll();
         NextLineNo := 1;
         TempRevertTransactionNo.Number := Number;
-        TempRevertTransactionNo.Insert;
+        TempRevertTransactionNo.Insert();
         SetReverseFilter(Number, RevType);
 
         InsertFromCustLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo);
         InsertFromVendLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo);
         InsertFromEmplLedgerEntry(TempRevertTransactionNo, Number, RevType, NextLineNo);
-        InsertFromBankAccLedgEntry(Number, RevType, NextLineNo);
-        InsertFromFALedgEntry(Number, RevType, NextLineNo);
-        InsertFromMaintenanceLedgEntry(Number, RevType, NextLineNo);
+        InsertFromBankAccLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo);
+        InsertFromFALedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo);
+        InsertFromMaintenanceLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo);
         InsertFromVATEntry(TempRevertTransactionNo, Number, RevType, NextLineNo);
         InsertFromGLEntry(TempRevertTransactionNo, Number, RevType, NextLineNo);
         OnAfterInsertReversalEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry);
@@ -306,20 +298,20 @@ table 179 "Reversal Entry"
         BalanceCheckAddCurrAmount: Decimal;
         SkipCheck: Boolean;
     begin
-        DtldCustLedgEntry.LockTable;
-        DtldVendLedgEntry.LockTable;
-        DetailedEmployeeLedgerEntry.LockTable;
-        GLEntry.LockTable;
-        CustLedgEntry.LockTable;
-        VendLedgEntry.LockTable;
-        EmployeeLedgerEntry.LockTable;
-        BankAccLedgEntry.LockTable;
-        FALedgEntry.LockTable;
-        MaintenanceLedgEntry.LockTable;
-        VATEntry.LockTable;
-        GLReg.LockTable;
-        FAReg.LockTable;
-        GLSetup.Get;
+        DtldCustLedgEntry.LockTable();
+        DtldVendLedgEntry.LockTable();
+        DetailedEmployeeLedgerEntry.LockTable();
+        GLEntry.LockTable();
+        CustLedgEntry.LockTable();
+        VendLedgEntry.LockTable();
+        EmployeeLedgerEntry.LockTable();
+        BankAccLedgEntry.LockTable();
+        FALedgEntry.LockTable();
+        MaintenanceLedgEntry.LockTable();
+        VATEntry.LockTable();
+        GLReg.LockTable();
+        FAReg.LockTable();
+        GLSetup.Get();
         MaxPostingDate := 0D;
 
         SkipCheck := false;
@@ -565,7 +557,7 @@ table 179 "Reversal Entry"
         if not DtldCustLedgEntry.IsEmpty then
             Error(ReversalErrorForChangedEntry(CustLedgEntry.TableCaption, CustLedgEntry."Entry No."));
 
-        DtldCustLedgEntry.Reset;
+        DtldCustLedgEntry.Reset();
         DtldCustLedgEntry.SetCurrentKey("Transaction No.", "Customer No.", "Entry Type");
         DtldCustLedgEntry.SetRange("Transaction No.", CustLedgEntry."Transaction No.");
         DtldCustLedgEntry.SetRange("Customer No.", CustLedgEntry."Customer No.");
@@ -588,7 +580,7 @@ table 179 "Reversal Entry"
         if not DtldVendLedgEntry.IsEmpty then
             Error(ReversalErrorForChangedEntry(VendLedgEntry.TableCaption, VendLedgEntry."Entry No."));
 
-        DtldVendLedgEntry.Reset;
+        DtldVendLedgEntry.Reset();
         DtldVendLedgEntry.SetCurrentKey("Transaction No.", "Vendor No.", "Entry Type");
         DtldVendLedgEntry.SetRange("Transaction No.", VendLedgEntry."Transaction No.");
         DtldVendLedgEntry.SetRange("Vendor No.", VendLedgEntry."Vendor No.");
@@ -804,7 +796,7 @@ table 179 "Reversal Entry"
                     AllowPostingto := UserSetup."Allow FA Posting To";
                 end;
             if (AllowPostingFrom = 0D) and (AllowPostingto = 0D) then begin
-                FASetup.Get;
+                FASetup.Get();
                 AllowPostingFrom := FASetup."Allow FA Posting From";
                 AllowPostingto := FASetup."Allow FA Posting To";
             end;
@@ -896,7 +888,8 @@ table 179 "Reversal Entry"
                 TempReversalEntry.CopyFromCustLedgEntry(CustLedgEntry);
                 TempReversalEntry."Line No." := NextLineNo;
                 NextLineNo := NextLineNo + 1;
-                TempReversalEntry.Insert;
+                OnInsertFromCustLedgEntryOnBeforeTempReversalEntryInsert(TempReversalEntry, CustLedgEntry);
+                TempReversalEntry.Insert();
 
                 DtldCustLedgEntry.SetRange(Unapplied, true);
                 if DtldCustLedgEntry.FindSet then
@@ -905,6 +898,8 @@ table 179 "Reversal Entry"
                     until DtldCustLedgEntry.Next = 0;
                 DtldCustLedgEntry.SetRange(Unapplied);
             until CustLedgEntry.Next = 0;
+
+        OnAfterInsertFromCustLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry, CustLedgEntry);
     end;
 
     local procedure InsertFromVendLedgEntry(var TempRevertTransactionNo: Record "Integer" temporary; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
@@ -933,7 +928,8 @@ table 179 "Reversal Entry"
                 TempReversalEntry.CopyFromVendLedgEntry(VendLedgEntry);
                 TempReversalEntry."Line No." := NextLineNo;
                 NextLineNo := NextLineNo + 1;
-                TempReversalEntry.Insert;
+                OnInsertFromVendLedgEntryOnBeforeTempReversalEntryInsert(TempReversalEntry, VendLedgEntry);
+                TempReversalEntry.Insert();
 
                 DtldVendLedgEntry.SetRange(Unapplied, true);
                 if DtldVendLedgEntry.FindSet then
@@ -942,6 +938,8 @@ table 179 "Reversal Entry"
                     until DtldVendLedgEntry.Next = 0;
                 DtldVendLedgEntry.SetRange(Unapplied);
             until VendLedgEntry.Next = 0;
+
+        OnAfterInsertFromVendLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry, VendLedgEntry);
     end;
 
     local procedure InsertFromEmplLedgerEntry(var TempRevertTransactionNo: Record "Integer" temporary; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
@@ -965,9 +963,11 @@ table 179 "Reversal Entry"
                 InsertTempRevertTransactionNoUnappliedEmployeeEntries(TempRevertTransactionNo, DetailedEmployeeLedgerEntry);
 
             until EmployeeLedgerEntry.Next = 0;
+
+        OnAfterInsertFromEmplLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry, EmployeeLedgerEntry);
     end;
 
-    local procedure InsertFromBankAccLedgEntry(Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
+    local procedure InsertFromBankAccLedgEntry(TempRevertTransactionNo: Record "Integer" temporary; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
     var
         BankAcc: Record "Bank Account";
     begin
@@ -984,11 +984,13 @@ table 179 "Reversal Entry"
                 TempReversalEntry.CopyFromBankAccLedgEntry(BankAccLedgEntry);
                 TempReversalEntry."Line No." := NextLineNo;
                 NextLineNo := NextLineNo + 1;
-                TempReversalEntry.Insert;
+                TempReversalEntry.Insert();
             until BankAccLedgEntry.Next = 0;
+
+        OnAfterInsertFromBankAccLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry, BankAccLedgEntry);
     end;
 
-    local procedure InsertFromFALedgEntry(Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
+    local procedure InsertFromFALedgEntry(TempRevertTransactionNo: Record "Integer" temporary; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
     var
         FA: Record "Fixed Asset";
     begin
@@ -1006,12 +1008,14 @@ table 179 "Reversal Entry"
                 if FALedgEntry."FA Posting Type" <> FALedgEntry."FA Posting Type"::"Salvage Value" then begin
                     TempReversalEntry."Line No." := NextLineNo;
                     NextLineNo := NextLineNo + 1;
-                    TempReversalEntry.Insert;
+                    TempReversalEntry.Insert();
                 end;
             until FALedgEntry.Next = 0;
+
+        OnAfterInsertFromFALedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry, FALedgEntry);
     end;
 
-    local procedure InsertFromMaintenanceLedgEntry(Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
+    local procedure InsertFromMaintenanceLedgEntry(TempRevertTransactionNo: Record "Integer" temporary; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
     var
         FA: Record "Fixed Asset";
     begin
@@ -1028,8 +1032,10 @@ table 179 "Reversal Entry"
                 TempReversalEntry.CopyFromMaintenanceEntry(MaintenanceLedgEntry);
                 TempReversalEntry."Line No." := NextLineNo;
                 NextLineNo := NextLineNo + 1;
-                TempReversalEntry.Insert;
+                TempReversalEntry.Insert();
             until MaintenanceLedgEntry.Next = 0;
+
+        OnAfterInsertFromMaintenanceLedgEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry, MaintenanceLedgEntry);
     end;
 
     local procedure InsertFromVATEntry(var TempRevertTransactionNo: Record "Integer" temporary; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
@@ -1048,9 +1054,11 @@ table 179 "Reversal Entry"
                     TempReversalEntry.CopyFromVATEntry(VATEntry);
                     TempReversalEntry."Line No." := NextLineNo;
                     NextLineNo := NextLineNo + 1;
-                    TempReversalEntry.Insert;
+                    TempReversalEntry.Insert();
                 until VATEntry.Next = 0;
         until TempRevertTransactionNo.Next = 0;
+
+        OnAfterInsertFromVATEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry, VATEntry);
     end;
 
     local procedure InsertFromGLEntry(var TempRevertTransactionNo: Record "Integer" temporary; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer)
@@ -1075,9 +1083,12 @@ table 179 "Reversal Entry"
                     TempReversalEntry.CopyFromGLEntry(GLEntry);
                     TempReversalEntry."Line No." := NextLineNo;
                     NextLineNo := NextLineNo + 1;
-                    TempReversalEntry.Insert;
+                    OnInsertFromGLEntryOnBeforeTempReversalEntryInsert(TempReversalEntry, GLEntry);
+                    TempReversalEntry.Insert();
                 until GLEntry.Next = 0;
         until TempRevertTransactionNo.Next = 0;
+
+        OnAfterInsertFromGLEntry(TempRevertTransactionNo, Number, RevType, NextLineNo, TempReversalEntry, GLEntry);
     end;
 
     local procedure InsertTempReversalEntryEmployee(Number: Integer; RevType: Option Transaction,Register; NextLineNo: Integer)
@@ -1094,7 +1105,7 @@ table 179 "Reversal Entry"
         TempReversalEntry."Account Name" := CopyStr(Employee.FullName, 1, MaxStrLen(TempReversalEntry."Account Name"));
         TempReversalEntry.CopyFromEmployeeLedgerEntry(EmployeeLedgerEntry);
         TempReversalEntry."Line No." := NextLineNo;
-        TempReversalEntry.Insert;
+        TempReversalEntry.Insert();
     end;
 
     procedure CopyFromCustLedgEntry(CustLedgEntry: Record "Cust. Ledger Entry")
@@ -1280,7 +1291,7 @@ table 179 "Reversal Entry"
         DtldCustLedgEntry.Get(CustLedgEntryNo);
         if DtldCustLedgEntry."Transaction No." <> 0 then begin
             TempRevertTransactionNo.Number := DtldCustLedgEntry."Transaction No.";
-            if TempRevertTransactionNo.Insert then;
+            if TempRevertTransactionNo.Insert() then;
         end;
     end;
 
@@ -1291,7 +1302,7 @@ table 179 "Reversal Entry"
         DtldVendLedgEntry.Get(VendLedgEntryNo);
         if DtldVendLedgEntry."Transaction No." <> 0 then begin
             TempRevertTransactionNo.Number := DtldVendLedgEntry."Transaction No.";
-            if TempRevertTransactionNo.Insert then;
+            if TempRevertTransactionNo.Insert() then;
         end;
     end;
 
@@ -1302,7 +1313,7 @@ table 179 "Reversal Entry"
         DetailedEmployeeLedgerEntry.Get(EmployeeLedgEntryNo);
         if DetailedEmployeeLedgerEntry."Transaction No." <> 0 then begin
             TempRevertTransactionNo.Number := DetailedEmployeeLedgerEntry."Transaction No.";
-            if TempRevertTransactionNo.Insert then;
+            if TempRevertTransactionNo.Insert() then;
         end;
     end;
 
@@ -1422,7 +1433,47 @@ table 179 "Reversal Entry"
     end;
 
     [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterInsertFromBankAccLedgEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary; var BankAccLedgEntry: Record "Bank Account Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterInsertFromCustLedgEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary; var CustLedgEntry: Record "Cust. Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterInsertFromEmplLedgEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary; var EmplLedgEntry: Record "Employee Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterInsertFromFALedgEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary; var FALedgerEntry: Record "FA Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterInsertFromGLEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary; var GLEntry: Record "G/L Entry")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterInsertFromMaintenanceLedgEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary; var MaintenanceLedgEntry: Record "Maintenance Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
     local procedure OnAfterInsertReversalEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterInsertFromVATEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary; var VATEntry: Record "VAT Entry")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterInsertFromVendLedgEntry(var TempRevertTransactionNo: Record "Integer"; Number: Integer; RevType: Option Transaction,Register; var NextLineNo: Integer; var TempReversalEntry: Record "Reversal Entry" temporary; var VendLedgEntry: Record "Vendor Ledger Entry")
     begin
     end;
 
@@ -1448,6 +1499,21 @@ table 179 "Reversal Entry"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReverseEntries(Number: Integer; RevType: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertFromCustLedgEntryOnBeforeTempReversalEntryInsert(var TempReversalEntry: Record "Reversal Entry" temporary; CustLedgEntry: Record "Cust. Ledger Entry");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertFromGLEntryOnBeforeTempReversalEntryInsert(var TempReversalEntry: Record "Reversal Entry" temporary; GLEntry: Record "G/L Entry");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertFromVendLedgEntryOnBeforeTempReversalEntryInsert(var TempReversalEntry: Record "Reversal Entry" temporary; VendorLedgerEntry: Record "Vendor Ledger Entry");
     begin
     end;
 }

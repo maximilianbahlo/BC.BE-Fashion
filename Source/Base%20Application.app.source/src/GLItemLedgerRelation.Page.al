@@ -387,7 +387,7 @@ page 5823 "G/L - Item Ledger Relation"
     trigger OnAfterGetRecord()
     begin
         if not ValueEntry.Get("Value Entry No.") then
-            ValueEntry.Init;
+            ValueEntry.Init();
     end;
 
     var

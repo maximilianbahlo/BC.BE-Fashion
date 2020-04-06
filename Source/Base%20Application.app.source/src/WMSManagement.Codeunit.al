@@ -38,7 +38,14 @@ codeunit 7302 "WMS Management"
         DefaultLocationNotDirectedPutawayPickErr: Label 'You must set up a location with the Directed Put-away and Pick setting and assign it to user %1.', Comment = '%1: USERID';
 
     procedure CreateWhseJnlLine(ItemJnlLine: Record "Item Journal Line"; ItemJnlTemplateType: Option; var WhseJnlLine: Record "Warehouse Journal Line"; ToTransfer: Boolean): Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateWhseJnlLine(ItemJnlLine, ItemJnlTemplateType, WhseJnlLine, ToTransfer, IsHandled);
+        if IsHandled then
+            exit;
+
         with ItemJnlLine do begin
             if ((not "Phys. Inventory") and (Quantity = 0) and ("Invoiced Quantity" = 0)) or
                ("Value Entry Type" in ["Value Entry Type"::Rounding, "Value Entry Type"::Revaluation]) or
@@ -122,8 +129,6 @@ codeunit 7302 "WMS Management"
         ItemTrackingCode: Record "Item Tracking Code";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         QtyAbsBase: Decimal;
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
     begin
         GetItem(WhseJnlLine."Item No.");
         with WhseJnlLine do begin
@@ -158,7 +163,7 @@ codeunit 7302 "WMS Management"
                 then
                     CheckLotNo(
                       "Item No.", "Variant Code", "Location Code", "From Bin Code",
-                      "Unit of Measure Code", "Lot No.", CalcReservEntryQuantity(WhseJnlLine))
+                      "Unit of Measure Code", "Lot No.", CalcReservEntryQuantity(WhseJnlLine));
             end;
 
             if "Entry Type" in ["Entry Type"::"Positive Adjmt.", "Entry Type"::Movement] then
@@ -271,8 +276,7 @@ codeunit 7302 "WMS Management"
                            ("From Bin Code" <> Location."Adjustment Bin Code") and
                            Location."Directed Put-away and Pick"
                         then begin
-                            ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.", WhseSNRequired, WhseLNRequired, false);
-                            if not (WhseSNRequired or WhseLNRequired) then begin
+                            if not ItemTrackingMgt.GetWhseItemTrkgSetup("Item No.") then begin
                                 BinContent.Get(
                                   "Location Code", "From Bin Code",
                                   "Item No.", "Variant Code", "Unit of Measure Code");
@@ -683,7 +687,7 @@ codeunit 7302 "WMS Management"
 
                         WhseActivLine3.SetRange("Item No.", "Item No.");
                         WhseActivLine3.SetRange("Variant Code", "Variant Code");
-                        WhseActivLine3.SetTrackingFilter("Serial No.", "Lot No.");
+                        WhseActivLine3.SetTrackingFilterFromWhseActivityLine(WhseActivLine);
                         OnCheckBalanceQtyToHandleOnAfterSetFilters(WhseActivLine3, WhseActivLine);
 
                         if (WhseActivLine2."Action Type" = WhseActivLine2."Action Type"::Take) or
@@ -694,7 +698,7 @@ codeunit 7302 "WMS Management"
                                 repeat
                                     QtyToPick := QtyToPick + WhseActivLine3."Qty. to Handle (Base)";
                                     TempWhseActivLine := WhseActivLine3;
-                                    TempWhseActivLine.Insert;
+                                    TempWhseActivLine.Insert();
                                 until WhseActivLine3.Next = 0;
                         end;
 
@@ -706,7 +710,7 @@ codeunit 7302 "WMS Management"
                                 repeat
                                     QtyToPutAway := QtyToPutAway + WhseActivLine3."Qty. to Handle (Base)";
                                     TempWhseActivLine := WhseActivLine3;
-                                    TempWhseActivLine.Insert;
+                                    TempWhseActivLine.Insert();
                                 until WhseActivLine3.Next = 0;
                         end;
 
@@ -795,7 +799,7 @@ codeunit 7302 "WMS Management"
     procedure InitErrorLog()
     begin
         LogErrors := true;
-        TempErrorLog.DeleteAll;
+        TempErrorLog.DeleteAll();
         NextLineNo := 1;
     end;
 
@@ -824,8 +828,58 @@ codeunit 7302 "WMS Management"
     begin
         TempErrorLog."Line No." := NextLineNo;
         TempErrorLog.Text := ErrorText;
-        TempErrorLog.Insert;
+        TempErrorLog.Insert();
         NextLineNo := NextLineNo + 1;
+    end;
+
+    procedure GetWarehouseEmployeeLocationFilter(UserName: code[50]): Text
+    var
+        WarehouseEmployee: Record "Warehouse Employee";
+        Location: Record Location;
+        AssignedLocations: List of [code[20]];
+        WhseEmplLocationBuffer: Codeunit WhseEmplLocationBuffer;
+        Filterstring: Text;
+        LocationAllowed: Boolean;
+        FilterTooLong: Boolean;
+        HasLocationSubscribers: Boolean;
+    begin
+        // buffered?
+        Filterstring := WhseEmplLocationBuffer.GetWarehouseEmployeeLocationFilter();
+        if Filterstring <> '' then
+            exit(Filterstring);
+        Filterstring := StrSubstNo('%1', ''''''); // All users can see the blank location
+        if UserName = '' then
+            exit(Filterstring);
+        WarehouseEmployee.SetRange("User ID", UserName);
+        WarehouseEmployee.SetFilter("Location Code", '<>%1', '');
+        IF WarehouseEmployee.Count > 1000 then  // if more, later filter length will exceed allowed length and it will use all values anyway
+            exit(''); // can't filter to that many locations. Then remove filter
+        IF WarehouseEmployee.FINDSET THEN
+            REPEAT
+                AssignedLocations.Add(WarehouseEmployee."Location Code");
+                LocationAllowed := true;
+                OnBeforeLocationIsAllowed(WarehouseEmployee."Location Code", LocationAllowed);
+                if LocationAllowed then
+                    Filterstring += '|' + StrSubstNo('''%1''', ConvertStr(WarehouseEmployee."Location Code", '''', '*'));
+            UNTIL WarehouseEmployee.Next = 0;
+        if WhseEmplLocationBuffer.NeedToCheckLocationSubscribers() then
+            if Location.FindSet() then
+                repeat
+                    if not AssignedLocations.Contains(Location.Code) then begin
+                        LocationAllowed := false;
+                        OnBeforeLocationIsAllowed(Location.Code, LocationAllowed);
+                        if LocationAllowed then begin
+                            Filterstring += '|' + StrSubstNo('''%1''', ConvertStr(Location.Code, '''', '*'));
+                            FilterTooLong := StrLen(Filterstring) > 2000; // platform limitation on length
+                            HasLocationSubscribers := true;
+                        end;
+                    end;
+                until (location.next = 0) or FilterTooLong;
+        WhseEmplLocationBuffer.SetHasLocationSubscribers(HasLocationSubscribers);
+        if FilterTooLong then
+            Filterstring := '*';
+        WhseEmplLocationBuffer.SetWarehouseEmployeeLocationFilter(Filterstring);
+        exit(Filterstring);
     end;
 
     procedure GetAllowedLocation(LocationCode: Code[10]): Code[10]
@@ -886,7 +940,7 @@ codeunit 7302 "WMS Management"
            (ItemUnitOfMeasure.Code <> UOMCode)
         then
             if not ItemUnitOfMeasure.Get(ItemNo, UOMCode) then
-                ItemUnitOfMeasure.Init;
+                ItemUnitOfMeasure.Init();
     end;
 
     procedure GetBaseUOM(ItemNo: Code[20]): Code[10]
@@ -936,46 +990,52 @@ codeunit 7302 "WMS Management"
         WhseInternalPutawayLine: Record "Whse. Internal Put-away Line";
         ProdOrderLine: Record "Prod. Order Line";
         AssemblyLine: Record "Assembly Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeShowWhseDocLine(WhseDocType, WhseDocNo, WhseDocLineNo, IsHandled);
+        if IsHandled then
+            exit;
+
         case WhseDocType of
             WhseDocType::Receipt:
                 begin
-                    WhseRcptLine.Reset;
+                    WhseRcptLine.Reset();
                     WhseRcptLine.SetRange("No.", WhseDocNo);
                     WhseRcptLine.SetRange("Line No.", WhseDocLineNo);
                     PAGE.RunModal(PAGE::"Whse. Receipt Lines", WhseRcptLine);
                 end;
             WhseDocType::"Posted Receipt":
                 begin
-                    PostedWhseRcptLine.Reset;
+                    PostedWhseRcptLine.Reset();
                     PostedWhseRcptLine.SetRange("No.", WhseDocNo);
                     PostedWhseRcptLine.SetRange("Line No.", WhseDocLineNo);
                     PAGE.RunModal(PAGE::"Posted Whse. Receipt Lines", PostedWhseRcptLine);
                 end;
             WhseDocType::Shipment:
                 begin
-                    WhseShptLine.Reset;
+                    WhseShptLine.Reset();
                     WhseShptLine.SetRange("No.", WhseDocNo);
                     WhseShptLine.SetRange("Line No.", WhseDocLineNo);
                     PAGE.RunModal(PAGE::"Whse. Shipment Lines", WhseShptLine);
                 end;
             WhseDocType::"Internal Put-away":
                 begin
-                    WhseInternalPutawayLine.Reset;
+                    WhseInternalPutawayLine.Reset();
                     WhseInternalPutawayLine.SetRange("No.", WhseDocNo);
                     WhseInternalPutawayLine.SetRange("Line No.", WhseDocLineNo);
                     PAGE.RunModal(PAGE::"Whse. Internal Put-away Lines", WhseInternalPutawayLine);
                 end;
             WhseDocType::"Internal Pick":
                 begin
-                    WhseInternalPickLine.Reset;
+                    WhseInternalPickLine.Reset();
                     WhseInternalPickLine.SetRange("No.", WhseDocNo);
                     WhseInternalPickLine.SetRange("Line No.", WhseDocLineNo);
                     PAGE.RunModal(PAGE::"Whse. Internal Pick Lines", WhseInternalPickLine);
                 end;
             WhseDocType::Production:
                 begin
-                    ProdOrderLine.Reset;
+                    ProdOrderLine.Reset();
                     ProdOrderLine.SetRange(Status, ProdOrderLine.Status::Released);
                     ProdOrderLine.SetRange("Prod. Order No.", WhseDocNo);
                     ProdOrderLine.SetRange("Line No.", WhseDocLineNo);
@@ -988,6 +1048,8 @@ codeunit 7302 "WMS Management"
                     AssemblyLine.SetRange("Line No.", WhseDocLineNo);
                     PAGE.RunModal(PAGE::"Assembly Lines", AssemblyLine);
                 end;
+            else
+                OnShowWhseDocLine(WhseDocType, WhseDocNo, WhseDocLineNo);
         end;
     end;
 
@@ -995,7 +1057,7 @@ codeunit 7302 "WMS Management"
     var
         PostedWhseShptLine: Record "Posted Whse. Shipment Line";
     begin
-        PostedWhseShptLine.Reset;
+        PostedWhseShptLine.Reset();
         PostedWhseShptLine.SetCurrentKey("Whse. Shipment No.", "Whse Shipment Line No.");
         PostedWhseShptLine.SetRange("Whse. Shipment No.", WhseDocNo);
         PostedWhseShptLine.SetRange("Whse Shipment Line No.", WhseDocLineNo);
@@ -1010,56 +1072,75 @@ codeunit 7302 "WMS Management"
         ProdOrderComp: Record "Prod. Order Component";
         AssemblyLine: Record "Assembly Line";
         ServiceLine: Record "Service Line";
+        IsHandled: Boolean;
     begin
         case SourceType of
             DATABASE::"Sales Line":
                 begin
-                    SalesLine.Reset;
+                    SalesLine.Reset();
                     SalesLine.SetRange("Document Type", SourceSubType);
                     SalesLine.SetRange("Document No.", SourceNo);
                     SalesLine.SetRange("Line No.", SourceLineNo);
-                    PAGE.RunModal(PAGE::"Sales Lines", SalesLine);
+                    IsHandled := false;
+                    OnShowSourceDocLineOnBeforeShowSalesLines(SalesLine, SourceSubType, SourceNo, SourceLineNo, IsHandled);
+                    if not IsHandled then
+                        PAGE.RunModal(PAGE::"Sales Lines", SalesLine);
                 end;
             DATABASE::"Purchase Line":
                 begin
-                    PurchLine.Reset;
+                    PurchLine.Reset();
                     PurchLine.SetRange("Document Type", SourceSubType);
                     PurchLine.SetRange("Document No.", SourceNo);
                     PurchLine.SetRange("Line No.", SourceLineNo);
-                    PAGE.RunModal(PAGE::"Purchase Lines", PurchLine);
+                    IsHandled := false;
+                    OnShowSourceDocLineOnBeforeShowPurchLines(PurchLine, SourceSubType, SourceNo, SourceLineNo, IsHandled);
+                    if not IsHandled then
+                        PAGE.RunModal(PAGE::"Purchase Lines", PurchLine);
                 end;
             DATABASE::"Transfer Line":
                 begin
-                    TransLine.Reset;
+                    TransLine.Reset();
                     TransLine.SetRange("Document No.", SourceNo);
                     TransLine.SetRange("Line No.", SourceLineNo);
-                    PAGE.RunModal(PAGE::"Transfer Lines", TransLine);
+                    IsHandled := false;
+                    OnShowSourceDocLineOnBeforeShowTransLines(TransLine, SourceNo, SourceLineNo, IsHandled);
+                    if not IsHandled then
+                        PAGE.RunModal(PAGE::"Transfer Lines", TransLine);
                 end;
             DATABASE::"Prod. Order Component":
                 begin
-                    ProdOrderComp.Reset;
+                    ProdOrderComp.Reset();
                     ProdOrderComp.SetRange(Status, SourceSubType);
                     ProdOrderComp.SetRange("Prod. Order No.", SourceNo);
                     ProdOrderComp.SetRange("Prod. Order Line No.", SourceLineNo);
                     ProdOrderComp.SetRange("Line No.", SourceSubLineNo);
-                    case SourceSubType of
-                        3: // Released
-                            PAGE.RunModal(PAGE::"Prod. Order Comp. Line List", ProdOrderComp);
-                    end;
+                    IsHandled := false;
+                    OnShowSourceDocLineOnBeforeShowProdOrderComp(ProdOrderComp, SourceSubType, SourceNo, SourceLineNo, SourceSubLineNo, IsHandled);
+                    if not IsHandled then
+                        case SourceSubType of
+                            3: // Released
+                                PAGE.RunModal(PAGE::"Prod. Order Comp. Line List", ProdOrderComp);
+                        end;
                 end;
             DATABASE::"Assembly Line":
                 begin
                     AssemblyLine.SetRange("Document Type", SourceSubType);
                     AssemblyLine.SetRange("Document No.", SourceNo);
                     AssemblyLine.SetRange("Line No.", SourceLineNo);
-                    PAGE.RunModal(PAGE::"Assembly Lines", AssemblyLine);
+                    IsHandled := false;
+                    OnShowSourceDocLineOnBeforeShowAssemblyLines(AssemblyLine, SourceSubType, SourceNo, SourceLineNo, IsHandled);
+                    if not IsHandled then
+                        PAGE.RunModal(PAGE::"Assembly Lines", AssemblyLine);
                 end;
             DATABASE::"Service Line":
                 begin
                     ServiceLine.SetRange("Document Type", SourceSubType);
                     ServiceLine.SetRange("Document No.", SourceNo);
                     ServiceLine.SetRange("Line No.", SourceLineNo);
-                    PAGE.Run(PAGE::"Service Line List", ServiceLine);
+                    IsHandled := false;
+                    OnShowSourceDocLineOnBeforeShowServiceLines(ServiceLine, SourceSubType, SourceNo, SourceLineNo, IsHandled);
+                    if not IsHandled then
+                        PAGE.Run(PAGE::"Service Line List", ServiceLine);
                 end;
             else
                 OnShowSourceDocLine(SourceType, SourceSubType, SourceNo, SourceLineNo, SourceSubLineNo);
@@ -1078,40 +1159,42 @@ codeunit 7302 "WMS Management"
         case PostedSourceDoc of
             PostedSourceDoc::"Posted Shipment":
                 begin
-                    SalesShipmentHeader.Reset;
+                    SalesShipmentHeader.Reset();
                     SalesShipmentHeader.SetRange("No.", PostedSourceNo);
                     PAGE.RunModal(PAGE::"Posted Sales Shipment", SalesShipmentHeader);
                 end;
             PostedSourceDoc::"Posted Receipt":
                 begin
-                    PurchRcptHeader.Reset;
+                    PurchRcptHeader.Reset();
                     PurchRcptHeader.SetRange("No.", PostedSourceNo);
                     PAGE.RunModal(PAGE::"Posted Purchase Receipt", PurchRcptHeader);
                 end;
             PostedSourceDoc::"Posted Return Shipment":
                 begin
-                    ReturnShipmentHeader.Reset;
+                    ReturnShipmentHeader.Reset();
                     ReturnShipmentHeader.SetRange("No.", PostedSourceNo);
                     PAGE.RunModal(PAGE::"Posted Return Shipment", ReturnShipmentHeader);
                 end;
             PostedSourceDoc::"Posted Return Receipt":
                 begin
-                    ReturnReceiptHeader.Reset;
+                    ReturnReceiptHeader.Reset();
                     ReturnReceiptHeader.SetRange("No.", PostedSourceNo);
                     PAGE.RunModal(PAGE::"Posted Return Receipt", ReturnReceiptHeader);
                 end;
             PostedSourceDoc::"Posted Transfer Shipment":
                 begin
-                    TransShipmentHeader.Reset;
+                    TransShipmentHeader.Reset();
                     TransShipmentHeader.SetRange("No.", PostedSourceNo);
                     PAGE.RunModal(PAGE::"Posted Transfer Shipment", TransShipmentHeader);
                 end;
             PostedSourceDoc::"Posted Transfer Receipt":
                 begin
-                    TransReceiptHeader.Reset;
+                    TransReceiptHeader.Reset();
                     TransReceiptHeader.SetRange("No.", PostedSourceNo);
                     PAGE.RunModal(PAGE::"Posted Transfer Receipt", TransReceiptHeader);
                 end;
+            else
+                OnShowPostedSourceDoc(PostedSourceDoc, PostedSourceNo);
         end;
     end;
 
@@ -1159,24 +1242,24 @@ codeunit 7302 "WMS Management"
                     if AssemblyHeader.Get(SourceSubType, SourceNo) then
                         PAGE.RunModal(PAGE::"Assembly Order", AssemblyHeader);
                 end;
+            else
+                OnShowSourceDocCard(SourceType, SourceSubType, SourceNo);
         end;
     end;
 
     local procedure TransferWhseItemTrkg(var WhseJnlLine: Record "Warehouse Journal Line"; ItemJnlLine: Record "Item Journal Line")
     var
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
     begin
-        ItemTrackingMgt.CheckWhseItemTrkgSetup(
-          ItemJnlLine."Item No.", WhseSNRequired, WhseLNRequired, false);
-        if not (WhseSNRequired or WhseLNRequired) then
+        ItemTrackingMgt.GetWhseItemTrkgSetup(ItemJnlLine."Item No.", WhseItemTrackingSetup);
+        if not WhseItemTrackingSetup.TrackingRequired() then
             exit;
-        if WhseSNRequired then begin
+        if WhseItemTrackingSetup."Serial No. Required" then begin
             WhseJnlLine.TestField("Qty. per Unit of Measure", 1);
             WhseJnlLine."Serial No." := ItemJnlLine."Serial No.";
         end;
-        if WhseLNRequired then
+        if WhseItemTrackingSetup."Lot No. Required" then
             WhseJnlLine."Lot No." := ItemJnlLine."Lot No.";
         WhseJnlLine."Warranty Date" := ItemJnlLine."Warranty Date";
         WhseJnlLine."Expiration Date" := ItemJnlLine."Item Expiration Date";
@@ -1585,7 +1668,7 @@ codeunit 7302 "WMS Management"
                 ReservEntry.SetSourceFilter("Source Type", "Source Subtype", "Journal Template Name", "Source Line No.", true);
                 ReservEntry.SetSourceFilter("Journal Batch Name", 0);
             end;
-            ReservEntry.SetTrackingFilter("Serial No.", "Lot No.");
+            ReservEntry.SetTrackingFilterFromWhseJnlLine(WhseJnlLine);
             if ReservEntry.FindFirst then
                 exit(ReservEntry."Quantity (Base)");
             exit("Qty. (Base)");
@@ -1689,7 +1772,7 @@ codeunit 7302 "WMS Management"
     begin
         if BinCode = '' then
             exit(AdjBinCode);
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         if SourceCode = SourceCodeSetup."Service Management" then
             exit(BinCode);
         exit(AdjBinCode);
@@ -1844,6 +1927,11 @@ codeunit 7302 "WMS Management"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateWhseJnlLine(var ItemJnlLine: Record "Item Journal Line"; ItemJnlTemplateType: Option; var WhseJnlLine: Record "Warehouse Journal Line"; ToTransfer: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeGetAllowedLocation(var LocationCode: Code[10]; var IsHandled: Boolean)
     begin
     end;
@@ -1859,6 +1947,11 @@ codeunit 7302 "WMS Management"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowWhseDocLine(WhseDocType: Option; WhseDocNo: Code[20]; WhseDocLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCheckBalanceQtyToHandleOnAfterSetFilters(var ToWarehouseActivityLine: Record "Warehouse Activity Line"; FromWarehouseActivityLine: Record "Warehouse Activity Line")
     begin
     end;
@@ -1869,7 +1962,52 @@ codeunit 7302 "WMS Management"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnShowPostedSourceDoc(PostedSourceDoc: Option; PostedSourceNo: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowSourceDocCard(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowSourceDocLineOnBeforeShowSalesLines(var SalesLine: Record "Sales Line"; SourceSubType: Integer; SourceNo: Code[20]; SourceLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowSourceDocLineOnBeforeShowPurchLines(var PurchLine: Record "Purchase Line"; SourceSubType: Integer; SourceNo: Code[20]; SourceLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowSourceDocLineOnBeforeShowServiceLines(var ServiceLine: Record "Service Line"; SourceSubType: Integer; SourceNo: Code[20]; SourceLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowSourceDocLineOnBeforeShowTransLines(var TransferLine: Record "Transfer Line"; SourceNo: Code[20]; SourceLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowSourceDocLineOnBeforeShowAssemblyLines(var AssemblyLine: Record "Assembly Line"; SourceSubType: Integer; SourceNo: Code[20]; SourceLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowSourceDocLineOnBeforeShowProdOrderComp(var ProdOrderComp: Record "Prod. Order Component"; SourceSubType: Integer; SourceNo: Code[20]; SourceLineNo: Integer; SourceSubLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnShowSourceDocLine(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; SourceLineNo: Integer; SourceSubLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnShowWhseDocLine(WhseDocType: Option Receipt,"Posted Receipt",Shipment,"Internal Put-away","Internal Pick",Production,,Assembly; WhseDocNo: Code[20]; WhseDocLineNo: Integer)
     begin
     end;
 }

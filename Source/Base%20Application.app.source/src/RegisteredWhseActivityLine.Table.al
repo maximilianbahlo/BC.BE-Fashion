@@ -113,11 +113,9 @@ table 5773 "Registered Whse. Activity Line"
         {
             Caption = 'Due Date';
         }
-        field(39; "Destination Type"; Option)
+        field(39; "Destination Type"; enum "Warehouse Destination Type")
         {
             Caption = 'Destination Type';
-            OptionCaption = ' ,Customer,Vendor,Location,Item,Family,Sales Order';
-            OptionMembers = " ",Customer,Vendor,Location,Item,Family,"Sales Order";
         }
         field(40; "Destination No."; Code[20])
         {
@@ -361,7 +359,13 @@ table 5773 "Registered Whse. Activity Line"
         WhseInternalPickCard: Page "Whse. Internal Pick";
         WhseInternalPutawayCard: Page "Whse. Internal Put-away";
         RelProdOrderCard: Page "Released Production Order";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeShowWhseDoc(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         case "Whse. Document Type" of
             "Whse. Document Type"::Shipment:
                 begin
@@ -476,10 +480,21 @@ table 5773 "Registered Whse. Activity Line"
         SetRange("Lot No.", TrackingSpecification."Lot No.");
     end;
 
+    procedure SetTrackingFilterFromWhseActivityLine(WhseActivLine: Record "Warehouse Activity Line")
+    begin
+        SetRange("Serial No.", WhseActivLine."Serial No.");
+        SetRange("Lot No.", WhseActivLine."Lot No.");
+    end;
+
     procedure SetTrackingFilterFromWhseSpec(WhseItemTrackingLine: Record "Whse. Item Tracking Line")
     begin
         SetRange("Serial No.", WhseItemTrackingLine."Serial No.");
         SetRange("Lot No.", WhseItemTrackingLine."Lot No.");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowWhseDoc(RegisteredWhseActivityLine: Record "Registered Whse. Activity Line"; var IsHandled: Boolean);
+    begin
     end;
 }
 

@@ -10,6 +10,7 @@ codeunit 9997 "Upgrade Tag Def - Country"
     begin
         PerCompanyUpgradeTags.Add(GetReportSelectionForGLVATReconciliationTag);
         PerCompanyUpgradeTags.Add(GetPhysInvntOrdersUpgradeTag);
+        PerCompanyUpgradeTags.Add(GetCleanupPhysOrders());
     end;
 
     procedure GetPhysInvntOrdersUpgradeTag(): Code[250]
@@ -20,6 +21,11 @@ codeunit 9997 "Upgrade Tag Def - Country"
     procedure GetReportSelectionForGLVATReconciliationTag(): Code[250]
     begin
         exit('MS-306584-GLVATReconciliation-20190403');
+    end;
+
+    procedure GetCleanupPhysOrders(): Code[250]
+    begin
+        exit('MS-327839-CleanupPhysOrders-20191007');
     end;
 }
 

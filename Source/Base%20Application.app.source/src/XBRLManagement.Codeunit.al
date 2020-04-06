@@ -70,7 +70,7 @@ codeunit 420 "XBRL Management"
             SetRange("XBRL Taxonomy Line No.", XBRLTaxonomyLine."Line No.");
             if Find('-') then
                 repeat
-                    GLEntry.Reset;
+                    GLEntry.Reset();
                     GLEntry.SetCurrentKey("G/L Account No.", "Posting Date");
                     GLEntry.SetFilter("G/L Account No.", "G/L Account Filter");
                     if ((XBRLTaxonomyLine.GetFilter("Business Unit Filter") <> '') or
@@ -137,6 +137,7 @@ codeunit 420 "XBRL Management"
                         GLEntry.CopyFilter("Global Dimension 1 Code", "Global Dimension 1 Filter");
                         GLEntry.CopyFilter("Global Dimension 2 Code", "Global Dimension 2 Filter");
                         GLEntry.CopyFilter("Business Unit Code", "Business Unit Filter");
+                        OnCalcAmountOnAfterGLEntrySetFilters(GLAcc, GLEntry);
                         if Find('-') then
                             repeat
                                 case "Amount Type" of
@@ -231,7 +232,7 @@ codeunit 420 "XBRL Management"
     begin
         // Setup all the parameters
         if CompanyInformation.Name = '' then
-            CompanyInformation.Get;
+            CompanyInformation.Get();
         Clear(Parameters);
         Parameters[1] := Format(PeriodEndDate, 0, '<Day>');
         Parameters[2] := Format(PeriodEndDate, 0, '<Day,2>');
@@ -303,6 +304,11 @@ codeunit 420 "XBRL Management"
         else
             PeriodStartDate := StartingDate;
         XBRLTaxonomyLine.SetRange("Date Filter", PeriodStartDate, PeriodEndDate);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcAmountOnAfterGLEntrySetFilters(var GLAccount: Record "G/L Account"; var GLEntry: Record "G/L Entry")
+    begin
     end;
 }
 

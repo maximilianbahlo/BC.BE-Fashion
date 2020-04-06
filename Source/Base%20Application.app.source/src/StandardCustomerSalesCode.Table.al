@@ -107,12 +107,20 @@ table 172 "Standard Customer Sales Code"
     {
     }
 
+    trigger OnRename()
+    begin
+        Error(RenameErr);
+    end;
+
+    var
+        RenameErr: Label 'You cannot rename the line.';
+
     procedure CreateSalesInvoice(OrderDate: Date; PostingDate: Date)
     var
         SalesHeader: Record "Sales Header";
     begin
         TestField(Blocked, false);
-        SalesHeader.Init;
+        SalesHeader.Init();
         SalesHeader."No." := '';
         SalesHeader."Document Type" := SalesHeader."Document Type"::Invoice;
         SalesHeader.Insert(true);
@@ -126,7 +134,7 @@ table 172 "Standard Customer Sales Code"
             SalesHeader.Validate("Payment Terms Code", "Payment Terms Code");
         if "Direct Debit Mandate ID" <> '' then
             SalesHeader.Validate("Direct Debit Mandate ID", "Direct Debit Mandate ID");
-        SalesHeader.Modify;
+        SalesHeader.Modify();
         ApplyStdCodesToSalesLines(SalesHeader, Rec);
 
         OnAfterCreateSalesInvoice(SalesHeader, Rec);
@@ -182,11 +190,11 @@ table 172 "Standard Customer Sales Code"
 
         OnBeforeApplyStdCodesToSalesLinesLoop(StdSalesLine, SalesLine, SalesHeader, StdSalesCode);
 
-        SalesLine.LockTable;
-        StdSalesLine.LockTable;
+        SalesLine.LockTable();
+        StdSalesLine.LockTable();
         if StdSalesLine.Find('-') then
             repeat
-                SalesLine.Init;
+                SalesLine.Init();
                 SalesLine."Line No." := 0;
                 SalesLine.Validate(Type, StdSalesLine.Type);
                 if StdSalesLine.Type = StdSalesLine.Type::" " then begin
@@ -201,7 +209,8 @@ table 172 "Standard Customer Sales Code"
                         SalesLine.Validate(Quantity, StdSalesLine.Quantity);
                         if StdSalesLine."Unit of Measure Code" <> '' then
                             SalesLine.Validate("Unit of Measure Code", StdSalesLine."Unit of Measure Code");
-                        SalesLine.Description := StdSalesLine.Description;
+                        if StdSalesLine.Description <> '' then
+                            SalesLine.Validate(Description, StdSalesLine.Description);
                         if (StdSalesLine.Type = StdSalesLine.Type::"G/L Account") or
                            (StdSalesLine.Type = StdSalesLine.Type::"Charge (Item)")
                         then
@@ -240,7 +249,7 @@ table 172 "Standard Customer Sales Code"
             DimensionSetIDArr, SalesLine."Shortcut Dimension 1 Code", SalesLine."Shortcut Dimension 2 Code");
     end;
 
-    local procedure InsertExtendedText(SalesLine: Record "Sales Line")
+    procedure InsertExtendedText(SalesLine: Record "Sales Line")
     var
         TransferExtendedText: Codeunit "Transfer Extended Text";
     begin
@@ -248,7 +257,7 @@ table 172 "Standard Customer Sales Code"
             TransferExtendedText.InsertSalesExtText(SalesLine);
     end;
 
-    local procedure GetNextLineNo(SalesLine: Record "Sales Line"): Integer
+    procedure GetNextLineNo(SalesLine: Record "Sales Line"): Integer
     begin
         SalesLine.SetRange("Document Type", SalesLine."Document Type");
         SalesLine.SetRange("Document No.", SalesLine."Document No.");
@@ -260,6 +269,8 @@ table 172 "Standard Customer Sales Code"
 
     procedure SetFilterByAutomaticAndAlwaysAskCodes(SalesHeader: Record "Sales Header")
     begin
+        SetRange("Customer No.", SalesHeader."Sell-to Customer No.");
+        SetRange("Currency Code", SalesHeader."Currency Code");
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Quote:
                 SetFilter("Insert Rec. Lines On Quotes", '<>%1', "Insert Rec. Lines On Quotes"::Manual);

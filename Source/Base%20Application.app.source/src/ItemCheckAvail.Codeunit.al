@@ -134,8 +134,14 @@ codeunit 311 "Item-Check Avail."
         OldSalesLine: Record "Sales Line";
         CompanyInfo: Record "Company Information";
         LookAheadDate: Date;
-        IsHandled_L: Boolean;
+        IsHandled: Boolean;
+        IsWarning: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesLineShowWarning(SalesLine, IsWarning, IsHandled);
+        if IsHandled then
+            exit(IsWarning);
+
         if SalesLine."Drop Shipment" then
             exit(false);
         if SalesLine.IsNonInventoriableItem then
@@ -150,7 +156,7 @@ codeunit 311 "Item-Check Avail."
         OldItemNetChange := 0;
         OldSalesLine := SalesLine;
         if OldSalesLine.Find then begin // Find previous quantity within Check-Avail. Period
-            CompanyInfo.Get;
+            CompanyInfo.Get();
             LookAheadDate :=
               AvailableToPromise.GetLookAheadPeriodEndDate(
                 CompanyInfo."Check-Avail. Period Calc.", CompanyInfo."Check-Avail. Time Bucket", SalesLine."Shipment Date");
@@ -175,14 +181,6 @@ codeunit 311 "Item-Check Avail."
 
         if SalesLine."Document Type" = SalesLine."Document Type"::Order then
             UseOrderPromise := true;
-
-        // Fahion beterna CLI 09.05.19...
-        IsHandled_L := false;
-        OnSalesLineShowWarning_FN(SalesLine, OldSalesLine, IsHandled_L);
-        if IsHandled_L then
-            exit(false);
-        // Fashion ...beterna CLI 09.05.19
-
         exit(
           ShowWarning(
             SalesLine."No.",
@@ -196,7 +194,7 @@ codeunit 311 "Item-Check Avail."
             OldSalesLine."Shipment Date"));
     end;
 
-    local procedure ShowWarning(ItemNoArg: Code[20]; ItemVariantCodeArg: Code[10]; ItemLocationCodeArg: Code[10]; UnitOfMeasureCodeArg: Code[10]; QtyPerUnitOfMeasureArg: Decimal; NewItemNetChangeArg: Decimal; OldItemNetChangeArg: Decimal; ShipmentDateArg: Date; OldShipmentDateArg: Date): Boolean
+    procedure ShowWarning(ItemNoArg: Code[20]; ItemVariantCodeArg: Code[10]; ItemLocationCodeArg: Code[10]; UnitOfMeasureCodeArg: Code[10]; QtyPerUnitOfMeasureArg: Decimal; NewItemNetChangeArg: Decimal; OldItemNetChangeArg: Decimal; ShipmentDateArg: Date; OldShipmentDateArg: Date): Boolean
     var
         Item: Record Item;
     begin
@@ -217,13 +215,16 @@ codeunit 311 "Item-Check Avail."
     end;
 
     local procedure SetFilterOnItem(var Item: Record Item; ItemNo: Code[20]; ItemVariantCode: Code[10]; ItemLocationCode: Code[10]; ShipmentDate: Date)
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeSetFilterOnItem(Item, ItemNo, ItemVariantCode, ItemLocationCode, ShipmentDate, UseOrderPromise, IsHandled);
+
         Item.Get(ItemNo);
         Item.SetRange("No.", ItemNo);
         Item.SetRange("Variant Filter", ItemVariantCode);
         Item.SetRange("Location Filter", ItemLocationCode);
         Item.SetRange("Drop Shipment Filter", false);
-
         if UseOrderPromise then
             Item.SetRange("Date Filter", 0D, ShipmentDate)
         else
@@ -234,7 +235,7 @@ codeunit 311 "Item-Check Avail."
     var
         CompanyInfo: Record "Company Information";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         QtyAvailToPromise(Item, CompanyInfo);
         EarliestAvailDate := EarliestAvailabilityDate(Item, CompanyInfo);
 
@@ -461,7 +462,7 @@ codeunit 311 "Item-Check Avail."
             if "Due Date" = 0D then
                 "Due Date" := WorkDate;
             SetFilterOnItem(Item, "Item No.", "Variant Code", "Location Code", "Due Date");
-            CompanyInfo.Get;
+            CompanyInfo.Get();
             QtyAvailToPromise(Item, CompanyInfo);
 
             OldAssemblyHeader := AssemblyHeader;
@@ -506,7 +507,7 @@ codeunit 311 "Item-Check Avail."
         Error(Text000);
     end;
 
-    local procedure ShowAndHandleAvailabilityPage(RecordId: RecordID) Rollback: Boolean
+    procedure ShowAndHandleAvailabilityPage(RecordId: RecordID) Rollback: Boolean
     var
         ItemNo2: Code[20];
         UnitOfMeasureCode2: Code[10];
@@ -562,9 +563,16 @@ codeunit 311 "Item-Check Avail."
     var
         Item: Record Item;
         SalesSetup: Record "Sales & Receivables Setup";
+        IsHandled: Boolean;
+        ShowWarning: Boolean;
     begin
         if not Item.Get(ItemNo) then
             exit(false);
+
+        IsHandled := false;
+        OnBeforeShowWarningForThisItem(Item, ShowWarning, IsHandled);
+        if IsHandled then
+            exit(ShowWarning);
 
         if Item.IsNonInventoriableType then
             exit(false);
@@ -579,7 +587,7 @@ codeunit 311 "Item-Check Avail."
                 exit(true);
             Item."Stockout Warning"::Default:
                 begin
-                    SalesSetup.Get;
+                    SalesSetup.Get();
                     if SalesSetup."Stockout Warning" then
                         exit(true);
                     exit(false);
@@ -609,6 +617,21 @@ codeunit 311 "Item-Check Avail."
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesLineShowWarning(SalesLine: Record "Sales Line"; var IsWarning: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetFilterOnItem(var Item: Record Item; ItemNo: Code[20]; ItemVariantCode: Code[10]; ItemLocationCode: Code[10]; ShipmentDate: Date; UseOrderPromise: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowWarningForThisItem(Item: Record Item; var ShowWarning: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
     [EventSubscriber(ObjectType::Page, 1518, 'OnInitializingNotificationWithDefaultState', '', false, false)]
     local procedure OnInitializingNotificationWithDefaultState()
     var
@@ -618,11 +641,6 @@ codeunit 311 "Item-Check Avail."
           ItemAvailabilityNotificationTxt,
           ItemAvailabilityNotificationDescriptionTxt,
           DATABASE::Item);
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnSalesLineShowWarning_FN(var SalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var IsHandled: Boolean)
-    begin
     end;
 }
 

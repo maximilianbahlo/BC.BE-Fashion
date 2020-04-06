@@ -25,82 +25,75 @@ report 99001025 "Refresh Production Order"
                 IsHandled: Boolean;
             begin
                 if Status = Status::Finished then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 TestField("Due Date");
 
                 if CalcLines and IsComponentPicked("Production Order") then
                     if not Confirm(StrSubstNo(DeletePickedLinesQst, "No.")) then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                 Window.Update(1, Status);
                 Window.Update(2, "No.");
 
-                RoutingNo := "Routing No.";
-                case "Source Type" of
-                    "Source Type"::Item:
-                        if Item.Get("Source No.") then
-                            RoutingNo := Item."Routing No.";
-                    "Source Type"::Family:
-                        if Family.Get("Source No.") then
-                            RoutingNo := Family."Routing No.";
-                end;
+                RoutingNo := GetRoutingNo("Production Order");
                 if RoutingNo <> "Routing No." then begin
                     "Routing No." := RoutingNo;
                     Modify;
                 end;
 
-                ProdOrderLine.LockTable;
-                OnBeforeCalcProdOrder("Production Order");
+                ProdOrderLine.LockTable();
+                OnBeforeCalcProdOrder("Production Order", Direction);
                 CheckReservationExist;
 
                 if CalcLines then begin
-                    OnBeforeCalcProdOrderLines("Production Order", Direction, CalcLines, CalcRoutings, CalcComponents, IsHandled);
+                    OnBeforeCalcProdOrderLines("Production Order", Direction, CalcLines, CalcRoutings, CalcComponents, IsHandled, ErrorOccured);
                     if not IsHandled then
                         if not CreateProdOrderLines.Copy("Production Order", Direction, '', false) then
                             ErrorOccured := true;
                 end else begin
                     ProdOrderLine.SetRange(Status, Status);
                     ProdOrderLine.SetRange("Prod. Order No.", "No.");
-                    if CalcRoutings or CalcComponents then begin
-                        if ProdOrderLine.Find('-') then
-                            repeat
-                                if CalcRoutings then begin
-                                    ProdOrderRtngLine.SetRange(Status, Status);
-                                    ProdOrderRtngLine.SetRange("Prod. Order No.", "No.");
-                                    ProdOrderRtngLine.SetRange("Routing Reference No.", ProdOrderLine."Routing Reference No.");
-                                    ProdOrderRtngLine.SetRange("Routing No.", ProdOrderLine."Routing No.");
-                                    if ProdOrderRtngLine.FindSet(true) then
-                                        repeat
-                                            ProdOrderRtngLine.SetSkipUpdateOfCompBinCodes(true);
-                                            ProdOrderRtngLine.Delete(true);
-                                        until ProdOrderRtngLine.Next = 0;
-                                end;
-                                if CalcComponents then begin
-                                    ProdOrderComp.SetRange(Status, Status);
-                                    ProdOrderComp.SetRange("Prod. Order No.", "No.");
-                                    ProdOrderComp.SetRange("Prod. Order Line No.", ProdOrderLine."Line No.");
-                                    ProdOrderComp.DeleteAll(true);
-                                end;
-                            until ProdOrderLine.Next = 0;
-                        if ProdOrderLine.Find('-') then
-                            repeat
-                                if CalcComponents then
-                                    CheckProductionBOMStatus(ProdOrderLine."Production BOM No.", ProdOrderLine."Production BOM Version Code");
-                                if CalcRoutings then
-                                    CheckRoutingStatus(ProdOrderLine."Routing No.", ProdOrderLine."Routing Version Code");
-                                ProdOrderLine."Due Date" := "Due Date";
-                                IsHandled := false;
-                                OnBeforeCalcProdOrderLine(ProdOrderLine, Direction, CalcLines, CalcRoutings, CalcComponents, IsHandled);
-                                if not IsHandled then
-                                    if not CalcProdOrder.Calculate(ProdOrderLine, Direction, CalcRoutings, CalcComponents, false, false) then
-                                        ErrorOccured := true;
-                            until ProdOrderLine.Next = 0;
-                    end;
+                    IsHandled := false;
+                    OnBeforeCalcRoutingsOrComponents("Production Order", ProdOrderLine, CalcComponents, CalcRoutings, IsHandled);
+                    if not IsHandled then
+                        if CalcRoutings or CalcComponents then begin
+                            if ProdOrderLine.Find('-') then
+                                repeat
+                                    if CalcRoutings then begin
+                                        ProdOrderRtngLine.SetRange(Status, Status);
+                                        ProdOrderRtngLine.SetRange("Prod. Order No.", "No.");
+                                        ProdOrderRtngLine.SetRange("Routing Reference No.", ProdOrderLine."Routing Reference No.");
+                                        ProdOrderRtngLine.SetRange("Routing No.", ProdOrderLine."Routing No.");
+                                        if ProdOrderRtngLine.FindSet(true) then
+                                            repeat
+                                                ProdOrderRtngLine.SetSkipUpdateOfCompBinCodes(true);
+                                                ProdOrderRtngLine.Delete(true);
+                                            until ProdOrderRtngLine.Next = 0;
+                                    end;
+                                    if CalcComponents then begin
+                                        ProdOrderComp.SetRange(Status, Status);
+                                        ProdOrderComp.SetRange("Prod. Order No.", "No.");
+                                        ProdOrderComp.SetRange("Prod. Order Line No.", ProdOrderLine."Line No.");
+                                        ProdOrderComp.DeleteAll(true);
+                                    end;
+                                until ProdOrderLine.Next = 0;
+                            if ProdOrderLine.Find('-') then
+                                repeat
+                                    if CalcComponents then
+                                        CheckProductionBOMStatus(ProdOrderLine."Production BOM No.", ProdOrderLine."Production BOM Version Code");
+                                    if CalcRoutings then
+                                        CheckRoutingStatus(ProdOrderLine."Routing No.", ProdOrderLine."Routing Version Code");
+                                    ProdOrderLine."Due Date" := "Due Date";
+                                    IsHandled := false;
+                                    OnBeforeCalcProdOrderLine(ProdOrderLine, Direction, CalcLines, CalcRoutings, CalcComponents, IsHandled, ErrorOccured);
+                                    if not IsHandled then
+                                        if not CalcProdOrder.Calculate(ProdOrderLine, Direction, CalcRoutings, CalcComponents, false, false) then
+                                            ErrorOccured := true;
+                                until ProdOrderLine.Next = 0;
+                        end;
                 end;
-                if (Direction = Direction::Backward) and
-                   ("Source Type" = "Source Type"::Family)
-                then begin
+                if (Direction = Direction::Backward) and ("Source Type" = "Source Type"::Family) then begin
                     SetUpdateEndDate;
                     Validate("Due Date", "Due Date");
                 end;
@@ -357,23 +350,51 @@ report 99001025 "Refresh Production Order"
         exit(not ProdOrderComp.IsEmpty);
     end;
 
+    local procedure GetRoutingNo(ProdOrder: Record "Production Order") RoutingNo: Code[20]
+    var
+        Item: Record Item;
+        Family: Record Family;
+    begin
+        RoutingNo := ProdOrder."Routing No.";
+        case ProdOrder."Source Type" of
+            ProdOrder."Source Type"::Item:
+                if Item.Get(ProdOrder."Source No.") then
+                    RoutingNo := Item."Routing No.";
+            ProdOrder."Source Type"::Family:
+                if Family.Get(ProdOrder."Source No.") then
+                    RoutingNo := Family."Routing No.";
+        end;
+
+        OnAfterGetRoutingNo(ProdOrder, RoutingNo);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetRoutingNo(var ProductionOrder: Record "Production Order"; var RoutingNo: Code[20])
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterRefreshProdOrder(var ProductionOrder: Record "Production Order"; ErrorOccured: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCalcProdOrder(var ProductionOrder: Record "Production Order")
+    local procedure OnBeforeCalcProdOrder(var ProductionOrder: Record "Production Order"; Direction: Option Forward,Backward)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCalcProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; Direction: Option Forward,Backward; CalcLines: Boolean; CalcRoutings: Boolean; CalcComponents: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCalcProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; Direction: Option Forward,Backward; CalcLines: Boolean; CalcRoutings: Boolean; CalcComponents: Boolean; var IsHandled: Boolean; var ErrorOccured: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCalcProdOrderLines(var ProductionOrder: Record "Production Order"; Direction: Option Forward,Backward; CalcLines: Boolean; CalcRoutings: Boolean; CalcComponents: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCalcProdOrderLines(var ProductionOrder: Record "Production Order"; Direction: Option Forward,Backward; CalcLines: Boolean; CalcRoutings: Boolean; CalcComponents: Boolean; var IsHandled: Boolean; var ErrorOccured: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcRoutingsOrComponents(var ProductionOrder: Record "Production Order"; var ProdOrderLine: Record "Prod. Order Line"; var CalcComponents: Boolean; var CalcRoutings: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

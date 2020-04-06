@@ -262,7 +262,7 @@ page 6640 "Purchase Return Order"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                 }
                 field("Payment Terms Code"; "Payment Terms Code")
@@ -453,6 +453,15 @@ page 6640 "Purchase Return Order"
                         Caption = 'Name';
                         Importance = Promoted;
                         ToolTip = 'Specifies the name of the vendor sending the order.';
+
+                        trigger OnValidate()
+                        begin
+                            if GetFilter("Pay-to Vendor No.") = xRec."Pay-to Vendor No." then
+                                if "Pay-to Vendor No." <> xRec."Pay-to Vendor No." then
+                                    SetRange("Pay-to Vendor No.");
+
+                            CurrPage.Update;
+                        end;
                     }
                     field("Pay-to Address"; "Pay-to Address")
                     {
@@ -883,6 +892,26 @@ page 6640 "Purchase Return Order"
                 trigger OnAction()
                 begin
                     DocPrint.PrintPurchHeader(Rec);
+                end;
+            }
+            action(AttachAsPDF)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Attach as PDF';
+                Image = PrintAttachment;
+                Promoted = true;
+                PromotedCategory = Category10;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                ToolTip = 'Create a PDF file and attach it to the document.';
+
+                trigger OnAction()
+                var
+                    PurchaseHeader: Record "Purchase Header";
+                begin
+                    PurchaseHeader := Rec;
+                    PurchaseHeader.SetRecFilter();
+                    DocPrint.PrintPurchaseHeaderToDocumentAttachment(PurchaseHeader);
                 end;
             }
             group(Release)
@@ -1323,7 +1352,6 @@ page 6640 "Purchase Return Order"
         PurchCalcDiscByType: Codeunit "Purch - Calc Disc. By Type";
         FormatAddress: Codeunit "Format Address";
         ChangeExchangeRate: Page "Change Exchange Rate";
-        ShipToOptions: Option "Default (Vendor Address)","Alternate Vendor Address","Custom Address";
         [InDataSet]
         JobQueueVisible: Boolean;
         [InDataSet]
@@ -1338,6 +1366,9 @@ page 6640 "Purchase Return Order"
         IsBuyFromCountyVisible: Boolean;
         IsPayToCountyVisible: Boolean;
         IsShipToCountyVisible: Boolean;
+
+    protected var
+        ShipToOptions: Option "Default (Vendor Address)","Alternate Vendor Address","Custom Address";
 
     local procedure ActivateFields()
     begin

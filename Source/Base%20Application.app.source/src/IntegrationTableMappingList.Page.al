@@ -42,7 +42,7 @@ page 5335 "Integration Table Mapping List"
                         if TableFilter <> '' then
                             FilterPageBuilder.SetView(TableCaptionValue, TableFilter);
                         if FilterPageBuilder.RunModal then begin
-                            TableFilter := FilterPageBuilder.GetView(TableCaptionValue, true);
+                            TableFilter := FilterPageBuilder.GetView(TableCaptionValue, false);
                             SetTableFilter(TableFilter);
                         end;
                     end;
@@ -50,7 +50,6 @@ page 5335 "Integration Table Mapping List"
                 field(Direction; Direction)
                 {
                     ApplicationArea = Suite;
-                    Editable = false;
                     ToolTip = 'Specifies the synchronization direction.';
                 }
                 field(IntegrationTableCaptionValue; IntegrationTableCaptionValue)
@@ -101,7 +100,7 @@ page 5335 "Integration Table Mapping List"
                         if IntegrationTableFilter <> '' then
                             FilterPageBuilder.SetView(IntegrationTableCaptionValue, IntegrationTableFilter);
                         if FilterPageBuilder.RunModal then begin
-                            IntegrationTableFilter := FilterPageBuilder.GetView(IntegrationTableCaptionValue, true);
+                            IntegrationTableFilter := FilterPageBuilder.GetView(IntegrationTableCaptionValue, false);
                             SetIntegrationTableFilter(IntegrationTableFilter);
                         end;
                     end;
@@ -233,7 +232,8 @@ page 5335 "Integration Table Mapping List"
 
     trigger OnOpenPage()
     begin
-        SetCRMIntegrationEnabledState;
+        SetCRMIntegrationEnabledState();
+        SetCDSIntegrationEnabledState();
     end;
 
     var
@@ -270,7 +270,14 @@ page 5335 "Integration Table Mapping List"
     var
         CRMIntegrationManagement: Codeunit "CRM Integration Management";
     begin
-        CRMIntegrationManagement.IsCRMIntegrationEnabled;
+        CRMIntegrationManagement.IsCRMIntegrationEnabled();
+    end;
+
+    local procedure SetCDSIntegrationEnabledState()
+    var
+        CRMIntegrationManagement: Codeunit "CRM Integration Management";
+    begin
+        CRMIntegrationManagement.IsCDSIntegrationEnabled();
     end;
 }
 

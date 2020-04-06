@@ -641,6 +641,7 @@ table 98 "General Ledger Setup"
             Caption = 'VAT Reg. No. Validation URL';
             ObsoleteReason = 'This field is obsolete, it has been replaced by Table 248 VAT Reg. No. Srv Config.';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
 
             trigger OnValidate()
             begin
@@ -661,6 +662,14 @@ table 98 "General Ledger Setup"
             OptionCaption = 'Amount Only,Debit/Credit Only,All Amounts';
             OptionMembers = "Amount Only","Debit/Credit Only","All Amounts";
         }
+        field(170; "SEPA Non-Euro Export"; Boolean)
+        {
+            Caption = 'SEPA Non-Euro Export';
+        }
+        field(171; "SEPA Export w/o Bank Acc. Data"; Boolean)
+        {
+            Caption = 'SEPA Export w/o Bank Acc. Data';
+        }
         field(11003; "Currency Code For EURO"; Code[10])
         {
             Caption = 'Currency Code For EURO';
@@ -671,6 +680,7 @@ table 98 "General Ledger Setup"
             ObsoleteReason = 'Moved to Elster extension, new field Sales VAT Adv. Notif. Nos.';
             ObsoleteState = Pending;
             TableRelation = "No. Series";
+            ObsoleteTag = '15.0';
         }
     }
 
@@ -827,7 +837,7 @@ table 98 "General Ledger Setup"
             repeat
                 IntrastatJnlLine.SetRange("Journal Template Name", IntrastatJnlBatch."Journal Template Name");
                 IntrastatJnlLine.SetRange("Journal Batch Name", IntrastatJnlBatch.Name);
-                IntrastatJnlLine.DeleteAll;
+                IntrastatJnlLine.DeleteAll();
             until IntrastatJnlBatch.Next = 0;
     end;
 
@@ -837,16 +847,16 @@ table 98 "General Ledger Setup"
             repeat
                 if AnalysisView.Blocked = false then begin
                     AnalysisViewEntry.SetRange("Analysis View Code", AnalysisView.Code);
-                    AnalysisViewEntry.DeleteAll;
+                    AnalysisViewEntry.DeleteAll();
                     AnalysisViewBudgetEntry.SetRange("Analysis View Code", AnalysisView.Code);
-                    AnalysisViewBudgetEntry.DeleteAll;
+                    AnalysisViewBudgetEntry.DeleteAll();
                     AnalysisView."Last Entry No." := 0;
                     AnalysisView."Last Budget Entry No." := 0;
                     AnalysisView."Last Date Updated" := 0D;
-                    AnalysisView.Modify;
+                    AnalysisView.Modify();
                 end else begin
                     AnalysisView."Refresh When Unblocked" := true;
-                    AnalysisView.Modify;
+                    AnalysisView.Modify();
                 end;
             until AnalysisView.Next = 0;
     end;

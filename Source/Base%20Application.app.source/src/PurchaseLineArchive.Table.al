@@ -5,11 +5,9 @@ table 5110 "Purchase Line Archive"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Purchase Document Type")
         {
             Caption = 'Document Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(2; "Buy-from Vendor No."; Code[20])
         {
@@ -26,11 +24,9 @@ table 5110 "Purchase Line Archive"
         {
             Caption = 'Line No.';
         }
-        field(5; Type; Option)
+        field(5; Type; Enum "Purchase Line Type")
         {
             Caption = 'Type';
-            OptionCaption = ' ,G/L Account,Item,,Fixed Asset,Charge (Item)';
-            OptionMembers = " ","G/L Account",Item,,"Fixed Asset","Charge (Item)";
         }
         field(6; "No."; Code[20])
         {
@@ -253,7 +249,7 @@ table 5110 "Purchase Line Archive"
             AutoFormatType = 1;
             Caption = 'Inv. Discount Amount';
         }
-        field(70; "Vendor Item No."; Text[20])
+        field(70; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
         }
@@ -283,11 +279,9 @@ table 5110 "Purchase Line Archive"
             Caption = 'Gen. Prod. Posting Group';
             TableRelation = "Gen. Product Posting Group";
         }
-        field(77; "VAT Calculation Type"; Option)
+        field(77; "VAT Calculation Type"; Enum "Tax Calculation Type")
         {
             Caption = 'VAT Calculation Type';
-            OptionCaption = 'Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax';
-            OptionMembers = "Normal VAT","Reverse Charge VAT","Full VAT","Sales Tax";
         }
         field(78; "Transaction Type"; Code[10])
         {
@@ -420,11 +414,9 @@ table 5110 "Purchase Line Archive"
         {
             Caption = 'VAT Identifier';
         }
-        field(107; "IC Partner Ref. Type"; Option)
+        field(107; "IC Partner Ref. Type"; Enum "IC Partner Reference Type")
         {
             Caption = 'IC Partner Ref. Type';
-            OptionCaption = ' ,G/L Account,Item,,,Charge (Item),Cross Reference,Common Item No.,Vendor Item No.';
-            OptionMembers = " ","G/L Account",Item,,,"Charge (Item)","Cross Reference","Common Item No.","Vendor Item No.";
         }
         field(108; "IC Partner Reference"; Code[20])
         {
@@ -481,12 +473,10 @@ table 5110 "Purchase Line Archive"
             Editable = false;
             MinValue = 0;
         }
-        field(116; "Prepmt. VAT Calc. Type"; Option)
+        field(116; "Prepmt. VAT Calc. Type"; Enum "Tax Calculation Type")
         {
             Caption = 'Prepmt. VAT Calc. Type';
             Editable = false;
-            OptionCaption = 'Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax';
-            OptionMembers = "Normal VAT","Reverse Charge VAT","Full VAT","Sales Tax";
         }
         field(117; "Prepayment VAT Identifier"; Code[20])
         {
@@ -556,6 +546,90 @@ table 5110 "Purchase Line Archive"
             begin
                 ShowDimensions;
             end;
+        }
+        field(1001; "Job Task No."; Code[20])
+        {
+            Caption = 'Job Task No.';
+            Editable = false;
+            TableRelation = "Job Task"."Job Task No." WHERE("Job No." = FIELD("Job No."));
+        }
+        field(1002; "Job Line Type"; Option)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Line Type';
+            OptionCaption = ' ,Budget,Billable,Both Budget and Billable';
+            OptionMembers = " ",Budget,Billable,"Both Budget and Billable";
+        }
+        field(1003; "Job Unit Price"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Unit Price';
+        }
+        field(1004; "Job Total Price"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Total Price';
+        }
+        field(1005; "Job Line Amount"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            AutoFormatExpression = "Job Currency Code";
+            Caption = 'Job Line Amount';
+        }
+        field(1006; "Job Line Discount Amount"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            AutoFormatExpression = "Job Currency Code";
+            Caption = 'Job Line Discount Amount';
+        }
+        field(1007; "Job Line Discount %"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Line Discount %';
+            DecimalPlaces = 0 : 5;
+        }
+        field(1008; "Job Unit Price (LCY)"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Unit Price (LCY)';
+        }
+        field(1009; "Job Total Price (LCY)"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Total Price (LCY)';
+        }
+        field(1010; "Job Line Amount (LCY)"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Line Amount (LCY)';
+        }
+        field(1011; "Job Line Disc. Amount (LCY)"; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Line Disc. Amount (LCY)';
+        }
+        field(1012; "Job Currency Factor"; Decimal)
+        {
+            Caption = 'Job Currency Factor';
+        }
+        field(1013; "Job Currency Code"; Code[20])
+        {
+            Caption = 'Job Currency Code';
+        }
+        field(1019; "Job Planning Line No."; Integer)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Planning Line No.';
+        }
+        field(1030; "Job Remaining Qty."; Decimal)
+        {
+            AccessByPermission = TableData Job = R;
+            Caption = 'Job Remaining Qty.';
+            DecimalPlaces = 0 : 5;
+        }
+        field(1031; "Job Remaining Qty. (Base)"; Decimal)
+        {
+            Caption = 'Job Remaining Qty. (Base)';
         }
         field(1700; "Deferral Code"; Code[10])
         {
@@ -738,6 +812,7 @@ table 5110 "Purchase Line Archive"
             ObsoleteState = Removed;
             TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
             ValidateTableRelation = false;
+            ObsoleteTag = '15.0';
         }
         field(5713; "Special Order"; Boolean)
         {
@@ -882,11 +957,9 @@ table 5110 "Purchase Line Archive"
         {
             Caption = 'MPS Order';
         }
-        field(99000757; "Planning Flexibility"; Option)
+        field(99000757; "Planning Flexibility"; Enum "Reservation Planning Flexibility")
         {
             Caption = 'Planning Flexibility';
-            OptionCaption = 'Unlimited,None';
-            OptionMembers = Unlimited,"None";
         }
         field(99000758; "Safety Lead Time"; DateFormula)
         {
@@ -916,6 +989,11 @@ table 5110 "Purchase Line Archive"
         key(Key5; "Document Type", "Blanket Order No.", "Blanket Order Line No.")
         {
         }
+        key(Key6; "Document No.", "Document Type", "Doc. No. Occurrence", "Version No.")
+        {
+            MaintainSqlIndex = false;
+            SumIndexFields = Amount, "Amount Including VAT";
+        }
     }
 
     fieldgroups
@@ -933,7 +1011,7 @@ table 5110 "Purchase Line Archive"
         PurchCommentLineArch.SetRange("Doc. No. Occurrence", "Doc. No. Occurrence");
         PurchCommentLineArch.SetRange("Version No.", "Version No.");
         if not PurchCommentLineArch.IsEmpty then
-            PurchCommentLineArch.DeleteAll;
+            PurchCommentLineArch.DeleteAll();
 
         if "Deferral Code" <> '' then
             DeferralHeaderArchive.DeleteHeader(DeferralUtilities.GetPurchDeferralDocType,
@@ -950,7 +1028,7 @@ table 5110 "Purchase Line Archive"
     begin
         if not PurchaseHeaderArchive.Get("Document Type", "Document No.", "Doc. No. Occurrence", "Version No.") then begin
             PurchaseHeaderArchive."No." := '';
-            PurchaseHeaderArchive.Init;
+            PurchaseHeaderArchive.Init();
         end;
         if PurchaseHeaderArchive."Prices Including VAT" then
             exit('2,1,' + GetFieldCaption(FieldNumber));

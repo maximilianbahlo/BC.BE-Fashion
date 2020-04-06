@@ -2,6 +2,9 @@ report 7052 "Suggest Sales Price on Wksh."
 {
     Caption = 'Suggest Sales Price on Wksh.';
     ProcessingOnly = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '16.0';
 
     dataset
     {
@@ -12,6 +15,7 @@ report 7052 "Suggest Sales Price on Wksh."
 
             trigger OnAfterGetRecord()
             var
+                IsHandled: Boolean;
                 SkipRecord: Boolean;
             begin
                 if Item."No." <> "Item No." then begin
@@ -27,7 +31,7 @@ report 7052 "Suggest Sales Price on Wksh."
                 SkipRecord := false;
                 OnSalesPriceOnAfterGetRecordOnAfterCheck("Sales Price", Item, SkipRecord);
                 if SkipRecord then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 Clear(SalesPriceWksh);
 
@@ -47,7 +51,7 @@ report 7052 "Suggest Sales Price on Wksh."
                     SalesPriceWksh."Unit of Measure Code" := ToUnitOfMeasure.Code;
                     if not (SalesPriceWksh."Unit of Measure Code" in ['', Item."Base Unit of Measure"]) then
                         if not ItemUnitOfMeasure.Get("Item No.", SalesPriceWksh."Unit of Measure Code") then
-                            CurrReport.Skip;
+                            CurrReport.Skip();
                     SalesPriceWksh."New Unit Price" :=
                       SalesPriceWksh."New Unit Price" *
                       UOMMgt.GetQtyPerUnitOfMeasure(Item, SalesPriceWksh."Unit of Measure Code") /
@@ -100,8 +104,12 @@ report 7052 "Suggest Sales Price on Wksh."
                 SalesPriceWksh."New Unit Price" :=
                   Round(SalesPriceWksh."New Unit Price", Currency2."Unit-Amount Rounding Precision");
 
-                if SalesPriceWksh."New Unit Price" > PriceLowerLimit then
-                    SalesPriceWksh."New Unit Price" := SalesPriceWksh."New Unit Price" * UnitPriceFactor;
+                IsHandled := false;
+                OnBeforeSetNewUnitPriceAbovePriceLimit(SalesPriceWksh, PriceLowerLimit, IsHandled);
+                if not IsHandled then
+                    if SalesPriceWksh."New Unit Price" > PriceLowerLimit then
+                        SalesPriceWksh."New Unit Price" := SalesPriceWksh."New Unit Price" * UnitPriceFactor;
+
                 if RoundingMethod.Code <> '' then begin
                     RoundingMethod."Minimum Amount" := SalesPriceWksh."New Unit Price";
                     if RoundingMethod.Find('=<') then begin
@@ -123,9 +131,14 @@ report 7052 "Suggest Sales Price on Wksh."
                 SalesPriceWksh."Allow Line Disc." := "Allow Line Disc.";
                 SalesPriceWksh.CalcCurrentPrice(PriceAlreadyExists);
 
-                OnBeforeModifyOrInsertSalesPriceWksh(SalesPriceWksh, "Sales Price");
+                OnBeforeModifyOrInsertSalesPriceWksh(
+                    SalesPriceWksh, "Sales Price", UnitPriceFactor, PriceLowerLimit, RoundingMethod, CreateNewPrices);
 
                 if PriceAlreadyExists or CreateNewPrices then begin
+                    TempSalesPriceWksh := SalesPriceWksh;
+                    if not TempSalesPriceWksh.Insert() then
+                        Error(SalesPriceWkshLineExistsErr, TempSalesPriceWksh.RecordId);
+
                     SalesPriceWksh2 := SalesPriceWksh;
                     if SalesPriceWksh2.Find('=') then
                         SalesPriceWksh.Modify(true)
@@ -359,7 +372,7 @@ report 7052 "Suggest Sales Price on Wksh."
                         ToCust.Find
                     else begin
                         if not ToCust.Find then
-                            ToCust.Init;
+                            ToCust.Init();
                         ToSalesCode := ToCust."No.";
                     end;
                 end;
@@ -370,7 +383,7 @@ report 7052 "Suggest Sales Price on Wksh."
                         ToCustPriceGr.Find
                     else begin
                         if not ToCustPriceGr.Find then
-                            ToCustPriceGr.Init;
+                            ToCustPriceGr.Init();
                         ToSalesCode := ToCustPriceGr.Code;
                     end;
                 end;
@@ -381,7 +394,7 @@ report 7052 "Suggest Sales Price on Wksh."
                         ToCampaign.Find
                     else begin
                         if not ToCampaign.Find then
-                            ToCampaign.Init;
+                            ToCampaign.Init();
                         ToSalesCode := ToCampaign."No.";
                     end;
                     ToStartDate := ToCampaign."Starting Date";
@@ -400,10 +413,16 @@ report 7052 "Suggest Sales Price on Wksh."
         RoundingMethod.SetRange(Code, RoundingMethod.Code);
     end;
 
+    trigger OnPostReport()
+    begin
+        OnAfterPostReport();
+    end;
+
     var
         Text001: Label 'Processing items  #1##########';
         SalesPriceWksh2: Record "Sales Price Worksheet";
         SalesPriceWksh: Record "Sales Price Worksheet";
+        TempSalesPriceWksh: Record "Sales Price Worksheet" temporary;
         ToCust: Record Customer;
         ToCustPriceGr: Record "Customer Price Group";
         ToCampaign: Record Campaign;
@@ -437,6 +456,7 @@ report 7052 "Suggest Sales Price on Wksh."
         ToStartDateCtrlEnable: Boolean;
         [InDataSet]
         ToEndDateCtrlEnable: Boolean;
+        SalesPriceWkshLineExistsErr: Label 'There are multiple source lines for the record: %1.', Comment = '%1 = RecordId';
 
     procedure InitializeRequest(NewToSalesType: Option Customer,"Customer Price Group",Campaign,"All CUstomers"; NewToSalesCode: Code[20]; NewToStartDate: Date; NewToEndDate: Date; NewToCurrCode: Code[10]; NewToUOMCode: Code[10]; NewCreateNewPrices: Boolean)
     begin
@@ -458,7 +478,17 @@ report 7052 "Suggest Sales Price on Wksh."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifyOrInsertSalesPriceWksh(var SalesPriceWorksheet: Record "Sales Price Worksheet"; var SalesPrice: Record "Sales Price")
+    local procedure OnAfterPostReport()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyOrInsertSalesPriceWksh(var SalesPriceWorksheet: Record "Sales Price Worksheet"; var SalesPrice: Record "Sales Price"; UnitPriceFactor: Decimal; PriceLowerLimit: Decimal; RoundingMethod: Record "Rounding Method"; CreateNewPrices: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetNewUnitPriceAbovePriceLimit(var SalesPriceWorksheet: Record "Sales Price Worksheet"; PriceLowerLimit: Decimal; var IsHandled: Boolean)
     begin
     end;
 

@@ -81,7 +81,7 @@ table 5510 "Employee Time Reg Buffer"
                 if not Resource.Get(Employee."Resource No.") then begin
                     GraphMgtTimeRegistration.CreateResourceToUseTimeSheet(Resource);
                     Employee.Validate("Resource No.", Resource."No.");
-                    Employee.Modify;
+                    Employee.Modify();
                 end else
                     GraphMgtTimeRegistration.ModifyResourceToUseTimeSheet(Resource);
             end;
@@ -136,7 +136,7 @@ table 5510 "Employee Time Reg Buffer"
         DateFilterIsInvalidErr: Label 'The date filter is invalid. The date filter must be a valid range with maximum %1 days.', Locked = true;
         EmployeeFilterOneEmployeeOnlyErr: Label 'You can only search for one employee using the employee filter.';
 
-    [Scope('OnPrem')]
+    [Scope('Cloud')]
     procedure PropagateInsert()
     var
         Employee: Record Employee;
@@ -155,7 +155,7 @@ table 5510 "Employee Time Reg Buffer"
 
         GraphMgtTimeRegistration.GetTimeSheetLineWithEmptyDate(TimeSheetLine, TimeSheetHeaderNo, Date);
 
-        GraphMgtTimeRegistration.AddTimeSheetDetail(TimeSheetDetail, TimeSheetLine, Date, Quantity);
+        GraphMgtTimeRegistration.AddTimeSheetDetailWithDimensionSetAndJob(TimeSheetDetail, TimeSheetLine, Date, Quantity, "Dimension Set ID", "Job Id");
 
         TransferFields(TimeSheetDetail, true);
 
@@ -167,21 +167,42 @@ table 5510 "Employee Time Reg Buffer"
             "Unit of Measure Id" := UnitOfMeasure.Id;
     end;
 
-    [Scope('OnPrem')]
+    [Scope('Cloud')]
     procedure PropagateModify()
     var
         TimeSheetDetail: Record "Time Sheet Detail";
+        RecordModified: Boolean;
     begin
         if Quantity <> xRec.Quantity then begin
             TimeSheetDetail.SetRange(Id, Id);
             TimeSheetDetail.FindFirst;
             TimeSheetDetail.Validate(Quantity, Quantity);
+            RecordModified := true;
+        end;
+        if "Dimension Set ID" <> xRec."Dimension Set ID" then begin
+            if not RecordModified then begin
+                TimeSheetDetail.SetRange(Id, Id);
+                TimeSheetDetail.FindFirst();
+                RecordModified := true;
+            end;
+            TimeSheetDetail.Validate("Dimension Set ID", "Dimension Set ID");
+        end;
+        if "Job Id" <> xRec."Job Id" then begin
+            if not RecordModified then begin
+                TimeSheetDetail.SetRange(Id, Id);
+                TimeSheetDetail.FindFirst();
+                RecordModified := true;
+            end;
+            TimeSheetDetail.Validate("Job Id", "Job Id");
+            TimeSheetDetail.Validate("Job No.", "Job No.");
+        end;
+        if RecordModified then begin
             TimeSheetDetail.Modify(true);
             TransferFields(TimeSheetDetail);
         end;
     end;
 
-    [Scope('OnPrem')]
+    [Scope('Cloud')]
     procedure PropagateDelete()
     var
         TimeSheetDetail: Record "Time Sheet Detail";
@@ -191,7 +212,7 @@ table 5510 "Employee Time Reg Buffer"
         TimeSheetDetail.Delete(true);
     end;
 
-    [Scope('OnPrem')]
+    [Scope('Cloud')]
     procedure LoadRecords(IdFilter: Text; DateFilter: Text; EmployeeIdFilter: Text)
     var
         Employee: Record Employee;

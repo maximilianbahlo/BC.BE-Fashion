@@ -32,6 +32,8 @@ codeunit 212 "Res. Jnl.-Post Line"
     end;
 
     local procedure "Code"()
+    var
+        IsHandled: Boolean;
     begin
         OnBeforePostResJnlLine(ResJnlLine);
 
@@ -42,19 +44,17 @@ codeunit 212 "Res. Jnl.-Post Line"
             ResJnlCheckLine.RunCheck(ResJnlLine);
 
             if NextEntryNo = 0 then begin
-                ResLedgEntry.LockTable;
-                if ResLedgEntry.FindLast then
-                    NextEntryNo := ResLedgEntry."Entry No.";
-                NextEntryNo := NextEntryNo + 1;
+                ResLedgEntry.LockTable();
+                NextEntryNo := ResLedgEntry.GetLastEntryNo() + 1;
             end;
 
             if "Document Date" = 0D then
                 "Document Date" := "Posting Date";
 
             if ResReg."No." = 0 then begin
-                ResReg.LockTable;
+                ResReg.LockTable();
                 if (not ResReg.FindLast) or (ResReg."To Entry No." <> 0) then begin
-                    ResReg.Init;
+                    ResReg.Init();
                     ResReg."No." := ResReg."No." + 1;
                     ResReg."From Entry No." := NextEntryNo;
                     ResReg."To Entry No." := NextEntryNo;
@@ -63,24 +63,31 @@ codeunit 212 "Res. Jnl.-Post Line"
                     ResReg."Source Code" := "Source Code";
                     ResReg."Journal Batch Name" := "Journal Batch Name";
                     ResReg."User ID" := UserId;
-                    ResReg.Insert;
+                    ResReg.Insert();
                 end;
             end;
             ResReg."To Entry No." := NextEntryNo;
-            ResReg.Modify;
+            ResReg.Modify();
 
             Res.Get("Resource No.");
             Res.CheckResourcePrivacyBlocked(true);
-            Res.TestField(Blocked, false);
 
-            if (GenPostingSetup."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group") or
-               (GenPostingSetup."Gen. Prod. Posting Group" <> "Gen. Prod. Posting Group")
-            then
-                GenPostingSetup.Get("Gen. Bus. Posting Group", "Gen. Prod. Posting Group");
+            IsHandled := false;
+            OnBeforeCheckResourceBlocked(Res, IsHandled);
+            if not IsHandled then
+                Res.TestField(Blocked, false);
+
+            IsHandled := false;
+            OnBeforeGenPostingSetupGet(ResJnlLine, IsHandled);
+            if not IsHandled then
+                if (GenPostingSetup."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group") or
+                    (GenPostingSetup."Gen. Prod. Posting Group" <> "Gen. Prod. Posting Group")
+                then
+                    GenPostingSetup.Get("Gen. Bus. Posting Group", "Gen. Prod. Posting Group");
 
             "Resource Group No." := Res."Resource Group No.";
 
-            ResLedgEntry.Init;
+            ResLedgEntry.Init();
             ResLedgEntry.CopyFromResJnlLine(ResJnlLine);
 
             GetGLSetup;
@@ -116,7 +123,7 @@ codeunit 212 "Res. Jnl.-Post Line"
     local procedure GetGLSetup()
     begin
         if not GLSetupRead then
-            GLSetup.Get;
+            GLSetup.Get();
         GLSetupRead := true;
     end;
 
@@ -131,7 +138,7 @@ codeunit 212 "Res. Jnl.-Post Line"
                 TimeSheetDetail.Get("Time Sheet No.", "Time Sheet Line No.", "Time Sheet Date");
                 TimeSheetDetail."Posted Quantity" += QtyToPost;
                 TimeSheetDetail.Posted := TimeSheetDetail.Quantity = TimeSheetDetail."Posted Quantity";
-                TimeSheetDetail.Modify;
+                TimeSheetDetail.Modify();
                 TimeSheetLine.Get("Time Sheet No.", "Time Sheet Line No.");
                 TimeSheetMgt.CreateTSPostingEntry(TimeSheetDetail, Quantity, "Posting Date", "Document No.", TimeSheetLine.Description);
 
@@ -140,7 +147,7 @@ codeunit 212 "Res. Jnl.-Post Line"
                 TimeSheetDetail.SetRange(Posted, false);
                 if TimeSheetDetail.IsEmpty then begin
                     TimeSheetLine.Posted := true;
-                    TimeSheetLine.Modify;
+                    TimeSheetLine.Modify();
                 end;
             end;
     end;
@@ -157,12 +164,22 @@ codeunit 212 "Res. Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckResourceBlocked(Resource: Record Resource; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterPostResJnlLine(var ResJournalLine: Record "Res. Journal Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostResJnlLine(var ResJournalLine: Record "Res. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGenPostingSetupGet(var ResJournalLine: Record "Res. Journal Line"; var IsHandled: Boolean)
     begin
     end;
 

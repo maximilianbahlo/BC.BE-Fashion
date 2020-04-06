@@ -40,6 +40,7 @@ table 5964 "Service Contract Line"
                 LastInvoiceDate: Date;
                 NewLastInvoiceDate: Date;
                 InvoicePeriod: DateFormula;
+                IsHandled: Boolean;
             begin
                 TestStatusOpen;
                 GetServContractHeader;
@@ -60,19 +61,27 @@ table 5964 "Service Contract Line"
                 if "Service Item No." <> '' then begin
                     GetServItem;
                     TestField("Customer No.");
-                    if ServItem."Customer No." <> ServContractHeader."Customer No." then
-                        Error(Text000, "Customer No.");
 
-                    ServContractLine.Reset;
-                    ServContractLine.SetRange("Contract No.", "Contract No.");
-                    ServContractLine.SetRange("Contract Type", "Contract Type");
-                    ServContractLine.SetRange("Service Item No.", "Service Item No.");
-                    ServContractLine.SetFilter("Line No.", '<>%1', "Line No.");
-                    if not ServContractLine.IsEmpty then
-                        Error(Text003);
+                    IsHandled := false;
+                    OnValidateServiceItemNoOnBeforeCheckSameCustomer(ServItem, ServContractHeader, IsHandled);
+                    if not IsHandled then
+                        if ServItem."Customer No." <> ServContractHeader."Customer No." then
+                            Error(Text000, "Customer No.");
+
+                    IsHandled := false;
+                    OnValidateServiceItemNoOnBeforeCheckSameItemExist(Rec, IsHandled);
+                    if not IsHandled then begin
+                        ServContractLine.Reset();
+                        ServContractLine.SetRange("Contract No.", "Contract No.");
+                        ServContractLine.SetRange("Contract Type", "Contract Type");
+                        ServContractLine.SetRange("Service Item No.", "Service Item No.");
+                        ServContractLine.SetFilter("Line No.", '<>%1', "Line No.");
+                        if not ServContractLine.IsEmpty then
+                            Error(Text003);
+                    end;
 
                     if not HideDialog then begin
-                        ServContractLine.Reset;
+                        ServContractLine.Reset();
                         ServContractLine.SetCurrentKey("Service Item No.", "Contract Status");
                         ServContractLine.SetRange("Service Item No.", "Service Item No.");
                         ServContractLine.SetFilter("Contract Status", '<>%1', ServContractLine."Contract Status"::Cancelled);
@@ -83,10 +92,10 @@ table 5964 "Service Contract Line"
                                  StrSubstNo(Text019, "Service Item No."), true)
                             then begin
                                 "Service Item No." := xRec."Service Item No.";
-                                exit
+                                exit;
                             end;
                         end else begin
-                            ServContractLine.Reset;
+                            ServContractLine.Reset();
                             ServContractLine.SetCurrentKey("Service Item No.");
                             ServContractLine.SetRange("Service Item No.", "Service Item No.");
                             ServContractLine.SetRange("Contract Type", ServContractLine."Contract Type"::Quote);
@@ -96,7 +105,7 @@ table 5964 "Service Contract Line"
                                      StrSubstNo(Text019, "Service Item No."), true)
                                 then begin
                                     "Service Item No." := xRec."Service Item No.";
-                                    exit
+                                    exit;
                                 end;
                         end;
                     end;
@@ -143,7 +152,7 @@ table 5964 "Service Contract Line"
                         "Response Time (Hours)" := ServItem."Response Time (Hours)"
                     else
                         "Response Time (Hours)" := ServContractHeader."Response Time (Hours)";
-                ServMgtSetup.Get;
+                ServMgtSetup.Get();
                 Validate("Line Cost", ServItem."Default Contract Cost");
                 Validate("Line Value", ServItem."Default Contract Value");
                 Validate("Line Discount %", ServItem."Default Contract Discount %");
@@ -213,7 +222,7 @@ table 5964 "Service Contract Line"
                     "Unit of Measure Code" := Item."Sales Unit of Measure";
                     GetServContractHeader;
                     "Response Time (Hours)" := ServContractHeader."Response Time (Hours)";
-                    ServMgtSetup.Get;
+                    ServMgtSetup.Get();
                     "Line Cost" :=
                       Round(Item."Unit Cost" * ServMgtSetup."Contract Value %" / 100,
                         Currency."Amount Rounding Precision");
@@ -376,7 +385,7 @@ table 5964 "Service Contract Line"
                     "Credit Memo Date" := "Contract Expiration Date";
 
                 if not ServContractHeader."Automatic Credit Memos" then begin
-                    ServLedgEntry.Reset;
+                    ServLedgEntry.Reset();
                     ServLedgEntry.SetCurrentKey(Type, "No.", "Entry Type", "Moved from Prepaid Acc.", "Posting Date", Open);
                     ServLedgEntry.SetRange(Type, ServLedgEntry.Type::"Service Contract");
                     ServLedgEntry.SetRange("No.", "Contract No.");
@@ -447,8 +456,15 @@ table 5964 "Service Contract Line"
             Caption = 'Line Amount';
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 TestStatusOpen;
+                IsHandled := false;
+                OnBeforeValidateLineAmount(Rec, xRec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
+
                 TestField("Line Value");
                 Currency.InitRoundingPrecision;
                 "Line Discount Amount" := Round("Line Value" - "Line Amount", Currency."Amount Rounding Precision");
@@ -590,7 +606,7 @@ table 5964 "Service Contract Line"
                 then
                     if not ConfirmManagement.GetResponseOrDefault(Text022, true) then
                         Error(Text023);
-            ServMgtSetup.Get;
+            ServMgtSetup.Get();
             if "Service Item No." <> '' then begin
                 if ServMgtSetup."Register Contract Changes" then
                     ContractChangeLog.LogContractChange(
@@ -614,7 +630,7 @@ table 5964 "Service Contract Line"
         ServCommentLine.SetRange("No.", "Contract No.");
         ServCommentLine.SetRange(Type, ServCommentLine.Type::General);
         ServCommentLine.SetRange("Table Line No.", "Line No.");
-        ServCommentLine.DeleteAll;
+        ServCommentLine.DeleteAll();
 
         UpdateContractAnnualAmount(true);
     end;
@@ -631,7 +647,7 @@ table 5964 "Service Contract Line"
             ServContractHeader.TestField("First Service Date");
         end;
 
-        ServMgtSetup.Get;
+        ServMgtSetup.Get();
 
         UpdateContractAnnualAmount(false);
 
@@ -665,7 +681,7 @@ table 5964 "Service Contract Line"
         then
             Error(Text016, FieldCaption(Description));
 
-        ServMgtSetup.Get;
+        ServMgtSetup.Get();
         if ServMgtSetup."Register Contract Changes" then
             if "Contract Type" = "Contract Type"::Contract then
                 LogContractLineChanges(xRec);
@@ -749,7 +765,7 @@ table 5964 "Service Contract Line"
 
     procedure CalculateNextServiceVisit()
     begin
-        ServMgtSetup.Get;
+        ServMgtSetup.Get();
         if (Format("Service Period") <> '') and
            ("Next Planned Service Date" <> 0D)
         then begin
@@ -768,19 +784,17 @@ table 5964 "Service Contract Line"
     var
         OldServContractHeader: Record "Service Contract Header";
         ServContractLine2: Record "Service Contract Line";
+        LineAmount: Decimal;
     begin
         GetServContractHeader;
         if not ServContractHeader."Allow Unbalanced Amounts" then begin
-            ServContractLine.Reset;
-            ServContractLine.SetRange("Contract Type", "Contract Type");
-            ServContractLine.SetRange("Contract No.", "Contract No.");
-            ServContractLine.SetFilter("Line No.", '<>%1', "Line No.");
-            ServContractLine.CalcSums("Line Amount");
+            LineAmount := CalculateOtherLineAmounts(ServContractHeader);
+
             OldServContractHeader := ServContractHeader;
             if Deleting then
-                ServContractHeader."Annual Amount" := ServContractLine."Line Amount"
+                ServContractHeader."Annual Amount" := LineAmount
             else begin
-                ServContractHeader."Annual Amount" := ServContractLine."Line Amount" + "Line Amount";
+                ServContractHeader."Annual Amount" := LineAmount + "Line Amount";
                 if not "New Line" then
                     ContractGainLossEntry.AddEntry(4, "Contract Type", "Contract No.", "Line Amount" - xRec."Line Amount", '')
                 else
@@ -800,12 +814,25 @@ table 5964 "Service Contract Line"
         end;
     end;
 
+    local procedure CalculateOtherLineAmounts(ServContractHeader: Record "Service Contract Header") LineAmount: Decimal
+    var
+        ServContractLine2: Record "Service Contract Line";
+    begin
+        ServContractLine2.Reset();
+        ServContractLine2.SetRange("Contract Type", "Contract Type");
+        ServContractLine2.SetRange("Contract No.", "Contract No.");
+        ServContractLine2.SetFilter("Line No.", '<>%1', "Line No.");
+        OnCalculateOtherLineAmountsOnAfterSetFilters(ServContractLine2);
+        ServContractLine2.CalcSums("Line Amount");
+        exit(ServContractLine2."Line Amount");
+    end;
+
     procedure HideDialogBox(Hide: Boolean)
     begin
         HideDialog := Hide;
     end;
 
-    local procedure TestStatusOpen()
+    procedure TestStatusOpen()
     begin
         if StatusCheckSuspended then
             exit;
@@ -839,7 +866,7 @@ table 5964 "Service Contract Line"
         ServContractHeader.Get("Contract Type", "Contract No.");
         ServContractHeader.TestField("Customer No.");
         TestField("Line No.");
-        ServCommentLine.Reset;
+        ServCommentLine.Reset();
         ServCommentLine.SetRange("Table Name", ServCommentLine."Table Name"::"Service Contract");
         ServCommentLine.SetRange("Table Subtype", "Contract Type");
         ServCommentLine.SetRange("No.", "Contract No.");
@@ -967,7 +994,27 @@ table 5964 "Service Contract Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateLineAmount(var ServiceContractLine: Record "Service Contract Line"; var xServiceContractLine: Record "Service Contract Line"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateLineDiscountPercent(var ServiceContractLine: Record "Service Contract Line"; var xServiceContractLine: Record "Service Contract Line"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateOtherLineAmountsOnAfterSetFilters(var ServiceContractLine: Record "Service Contract Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateServiceItemNoOnBeforeCheckSameItemExist(var ServiceContractLine: Record "Service Contract Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateServiceItemNoOnBeforeCheckSameCustomer(ServItem: Record "Service Item"; ServContractHeader: Record "Service Contract Header"; var IsHandled: Boolean)
     begin
     end;
 }

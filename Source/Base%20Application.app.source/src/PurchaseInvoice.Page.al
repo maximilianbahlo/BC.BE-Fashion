@@ -285,7 +285,7 @@ page 51 "Purchase Invoice"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
 
                     trigger OnValidate()
@@ -532,10 +532,11 @@ page 51 "Purchase Invoice"
                                     if "Pay-to Vendor No." <> xRec."Pay-to Vendor No." then
                                         SetRange("Pay-to Vendor No.");
 
+                                CurrPage.SaveRecord;
                                 if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                                     PurchCalcDiscByType.ApplyDefaultInvoiceDiscount(0, Rec);
 
-                                CurrPage.Update;
+                                CurrPage.Update(false);
                             end;
                         }
                         field("Pay-to Address"; "Pay-to Address")
@@ -761,7 +762,7 @@ page 51 "Purchase Invoice"
                     trigger OnAction()
                     begin
                         CalcInvDiscForHeader;
-                        Commit;
+                        Commit();
                         PAGE.RunModal(PAGE::"Purchase Statistics", Rec);
                         PurchCalcDiscByType.ResetRecalculateInvoiceDisc(Rec);
                     end;
@@ -775,7 +776,8 @@ page 51 "Purchase Invoice"
                     Promoted = true;
                     PromotedCategory = Category11;
                     RunObject = Page "Vendor Card";
-                    RunPageLink = "No." = FIELD("Buy-from Vendor No.");
+                    RunPageLink = "No." = FIELD("Buy-from Vendor No."),
+                                  "Date Filter" = FIELD("Date Filter");
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'View or edit detailed information about the vendor on the purchase document.';
                 }
@@ -1245,7 +1247,7 @@ page 51 "Purchase Invoice"
                     trigger OnAction()
                     begin
                         VerifyTotal;
-                        PostDocument(CODEUNIT::"Purch.-Post (Yes/No)");
+                        PostDocument(CODEUNIT::"Purch.-Post (Yes/No)", NavigateAfterPost::"Posted Document");
                     end;
                 }
                 action(Preview)
@@ -1292,7 +1294,23 @@ page 51 "Purchase Invoice"
                     trigger OnAction()
                     begin
                         VerifyTotal;
-                        PostDocument(CODEUNIT::"Purch.-Post + Print");
+                        PostDocument(CODEUNIT::"Purch.-Post + Print", NavigateAfterPost::"Do Nothing");
+                    end;
+                }
+                action(PostAndNew)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Post and New';
+                    Ellipsis = true;
+                    Image = PostOrder;
+                    Promoted = true;
+                    PromotedCategory = Category6;
+                    ShortCutKey = 'Alt+F9';
+                    ToolTip = 'Post the purchase document and create a new, empty one.';
+
+                    trigger OnAction()
+                    begin
+                        PostDocument(CODEUNIT::"Purch.-Post (Yes/No)", NavigateAfterPost::"New Document");
                     end;
                 }
                 action(PostBatch)
@@ -1384,6 +1402,8 @@ page 51 "Purchase Invoice"
         if ("No." <> '') and ("Buy-from Vendor No." = '') then
             DocumentIsPosted := (not Get("Document Type", "No."));
 
+        SetRange("Date Filter", 0D, WorkDate());
+
         ActivateFields;
     end;
 
@@ -1403,8 +1423,7 @@ page 51 "Purchase Invoice"
         OfficeMgt: Codeunit "Office Management";
         FormatAddress: Codeunit "Format Address";
         ChangeExchangeRate: Page "Change Exchange Rate";
-        ShipToOptions: Option "Default (Company Address)",Location,"Custom Address";
-        PayToOptions: Option "Default (Vendor)","Another Vendor","Custom Address";
+        NavigateAfterPost: Option "Posted Document","New Document","Do Nothing";
         HasIncomingDocument: Boolean;
         DocNoVisible: Boolean;
         VendorInvoiceNoMandatory: Boolean;
@@ -1428,6 +1447,10 @@ page 51 "Purchase Invoice"
         IsPayToCountyVisible: Boolean;
         IsShipToCountyVisible: Boolean;
 
+    protected var
+        ShipToOptions: Option "Default (Company Address)",Location,"Custom Address";
+        PayToOptions: Option "Default (Vendor)","Another Vendor","Custom Address";
+
     local procedure ActivateFields()
     begin
         IsBuyFromCountyVisible := FormatAddress.UseCounty("Buy-from Country/Region Code");
@@ -1439,7 +1462,7 @@ page 51 "Purchase Invoice"
     begin
     end;
 
-    local procedure PostDocument(PostingCodeunitID: Integer)
+    local procedure PostDocument(PostingCodeunitID: Integer; Navigate: Option)
     var
         PurchaseHeader: Record "Purchase Header";
         PurchInvHeader: Record "Purch. Inv. Header";
@@ -1462,14 +1485,30 @@ page 51 "Purchase Invoice"
         if PostingCodeunitID <> CODEUNIT::"Purch.-Post (Yes/No)" then
             exit;
 
-        if IsOfficeAddin then begin
-            PurchInvHeader.SetRange("Pre-Assigned No.", "No.");
-            PurchInvHeader.SetRange("Order No.", '');
-            if PurchInvHeader.FindFirst then
-                PAGE.Run(PAGE::"Posted Purchase Invoice", PurchInvHeader);
-        end else
-            if InstructionMgt.IsEnabled(InstructionMgt.ShowPostedConfirmationMessageCode) then
-                ShowPostedConfirmationMessage;
+        case Navigate of
+            NavigateAfterPost::"Posted Document":
+                begin
+                    if IsOfficeAddin then begin
+                        PurchInvHeader.SetRange("Pre-Assigned No.", "No.");
+                        PurchInvHeader.SetRange("Order No.", '');
+                        if PurchInvHeader.FindFirst then
+                            PAGE.Run(PAGE::"Posted Purchase Invoice", PurchInvHeader);
+                    end else
+                        if InstructionMgt.IsEnabled(InstructionMgt.ShowPostedConfirmationMessageCode) then
+                            ShowPostedConfirmationMessage;
+                end;
+            NavigateAfterPost::"New Document":
+                if DocumentIsPosted then begin
+                    Clear(PurchaseHeader);
+                    PurchaseHeader.Init();
+                    PurchaseHeader.Validate("Document Type", PurchaseHeader."Document Type"::Invoice);
+                    OnPostDocumentOnBeforePurchaseHeaderInsert(PurchaseHeader);
+                    PurchaseHeader.Insert(true);
+                    PAGE.Run(PAGE::"Purchase Invoice", PurchaseHeader);
+                end;
+        end;
+
+
     end;
 
     local procedure VerifyTotal()
@@ -1525,7 +1564,7 @@ page 51 "Purchase Invoice"
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
-        PurchasesPayablesSetup.Get;
+        PurchasesPayablesSetup.Get();
         VendorInvoiceNoMandatory := PurchasesPayablesSetup."Ext. Doc. No. Mandatory"
     end;
 
@@ -1595,6 +1634,11 @@ page 51 "Purchase Invoice"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalculateCurrentShippingAndPayToOption(var ShipToOptions: Option "Default (Company Address)",Location,"Custom Address"; var PayToOptions: Option "Default (Vendor)","Another Vendor","Custom Address"; PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostDocumentOnBeforePurchaseHeaderInsert(var PurchaseHeader: Record "Purchase Header")
     begin
     end;
 }

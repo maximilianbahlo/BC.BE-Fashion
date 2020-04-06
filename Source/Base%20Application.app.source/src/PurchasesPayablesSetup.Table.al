@@ -154,11 +154,9 @@ table 312 "Purchases & Payables Setup"
                 PrepaymentMgt.CreateAndStartJobQueueEntryPurchase("Prepmt. Auto Update Frequency");
             end;
         }
-        field(35; "Default Posting Date"; Option)
+        field(35; "Default Posting Date"; Enum "Default Posting Date")
         {
             Caption = 'Default Posting Date';
-            OptionCaption = 'Work Date,No Date';
-            OptionMembers = "Work Date","No Date";
         }
         field(36; "Default Qty. to Receive"; Option)
         {
@@ -172,6 +170,7 @@ table 312 "Purchases & Payables Setup"
             Caption = 'Archive Quotes and Orders';
             ObsoleteReason = 'Replaced by new fields Archive Quotes and Archive Orders';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(38; "Post with Job Queue"; Boolean)
         {
@@ -292,6 +291,7 @@ table 312 "Purchases & Payables Setup"
             ObsoleteState = Pending;
             OptionCaption = 'Manual,Automatic,Always Ask';
             OptionMembers = Manual,Automatic,"Always Ask";
+            ObsoleteTag = '15.0';
         }
         field(171; "Insert Std. Lines on Quotes"; Boolean)
         {
@@ -299,6 +299,7 @@ table 312 "Purchases & Payables Setup"
             DataClassification = SystemMetadata;
             ObsoleteReason = 'Not needed after refactoring';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(172; "Insert Std. Lines on Orders"; Boolean)
         {
@@ -306,6 +307,7 @@ table 312 "Purchases & Payables Setup"
             DataClassification = SystemMetadata;
             ObsoleteReason = 'Not needed after refactoring';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(173; "Insert Std. Lines on Invoices"; Boolean)
         {
@@ -313,6 +315,7 @@ table 312 "Purchases & Payables Setup"
             DataClassification = SystemMetadata;
             ObsoleteReason = 'Not needed after refactoring';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(174; "Insert Std. Lines on Cr. Memos"; Boolean)
         {
@@ -320,6 +323,7 @@ table 312 "Purchases & Payables Setup"
             DataClassification = SystemMetadata;
             ObsoleteReason = 'Not needed after refactoring';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(210; "Copy Line Descr. to G/L Entry"; Boolean)
         {
@@ -373,11 +377,25 @@ table 312 "Purchases & Payables Setup"
         {
             Caption = 'Exact Cost Reversing Mandatory';
         }
+        field(7000; "Price Calculation Method"; Enum "Price Calculation Method")
+        {
+            Caption = 'Price Calculation Method';
+            InitValue = "Lowest Price";
+
+            trigger OnValidate()
+            var
+                PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+                PriceType: Enum "Price Type";
+            begin
+                PriceCalculationMgt.VerifyMethodImplemented("Price Calculation Method", PriceType::Purchase);
+            end;
+        }
         field(5005230; "Arch. Orders and Ret. Orders"; Boolean)
         {
             Caption = 'Arch. Orders and Ret. Orders';
             ObsoleteReason = 'Merged to W1';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(5005232; "Archiving Purchase Quote"; Option)
         {
@@ -386,12 +404,14 @@ table 312 "Purchases & Payables Setup"
             ObsoleteState = Pending;
             OptionCaption = 'Never,Question,Always';
             OptionMembers = Never,Question,Always;
+            ObsoleteTag = '15.0';
         }
         field(5005233; "Archiving Blanket Purch. Order"; Boolean)
         {
             Caption = 'Archiving Blanket Purch. Order';
             ObsoleteReason = 'Merged to W1';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(5005270; "Delivery Reminder Nos."; Code[20])
         {

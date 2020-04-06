@@ -15,10 +15,10 @@ report 99001020 "Carry Out Action Msg. - Plan."
                 WindowUpdate;
 
                 if not "Accept Action Message" then
-                    CurrReport.Skip;
-                LockTable;
+                    CurrReport.Skip();
+                LockTable();
 
-                Commit;
+                Commit();
                 case "Ref. Order Type" of
                     "Ref. Order Type"::"Prod. Order":
                         if ProdOrderChoice <> ProdOrderChoice::" " then
@@ -35,9 +35,9 @@ report 99001020 "Carry Out Action Msg. - Plan."
                         if AsmOrderChoice <> AsmOrderChoice::" " then
                             CarryOutActions(3, AsmOrderChoice, '', '');
                     else
-                        CurrReport.Skip;
+                        CurrReport.Skip();
                 end;
-                Commit;
+                Commit();
             end;
 
             trigger OnPostDataItem()
@@ -82,7 +82,7 @@ report 99001020 "Carry Out Action Msg. - Plan."
 
             trigger OnPreDataItem()
             begin
-                LockTable;
+                LockTable();
 
                 SetReqLineFilters;
                 if not Find('-') then
@@ -404,6 +404,8 @@ report 99001020 "Carry Out Action Msg. - Plan."
                         Copy(ReqLine);
                     end;
             end;
+
+        OnAfterSetDemandOrder(ReqLine, MfgUserTempl, ReqLineFilters);
     end;
 
     procedure InitializeRequest(NewProdOrderChoice: Option; NewPurchOrderChoice: Option; NewTransOrderChoice: Option; NewAsmOrderChoice: Option)
@@ -618,6 +620,11 @@ report 99001020 "Carry Out Action Msg. - Plan."
                 SetRange("Ref. Order Type", "Ref. Order Type"::Purchase);
         end;
         exit(PurchaseExists);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetDemandOrder(var RequisitionLine: Record "Requisition Line"; MfgUserTempl: Record "Manufacturing User Template"; var ReqLineFilters: Record "Requisition Line")
+    begin
     end;
 
     [IntegrationEvent(false, false)]

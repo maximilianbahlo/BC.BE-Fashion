@@ -19,12 +19,12 @@ report 594 "Get Item Ledger Entries"
                 begin
                     IntrastatJnlLine2.SetRange("Source Entry No.", "Entry No.");
                     if IntrastatJnlLine2.FindFirst then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                     if not HasCrossedBorder("Item Ledger Entry") or IsService("Item Ledger Entry") or IsServiceItem("Item No.") then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
                     if "Entry Type" in ["Entry Type"::Sale, "Entry Type"::Purchase] then begin
-                        ItemLedgEntry.Reset;
+                        ItemLedgEntry.Reset();
                         ItemLedgEntry.SetCurrentKey("Document No.", "Document Type");
                         ItemLedgEntry.SetRange("Document No.", "Document No.");
                         ItemLedgEntry.SetRange("Item No.", "Item No.");
@@ -36,7 +36,7 @@ report 594 "Get Item Ledger Entries"
                             if ItemLedgEntry.FindSet then
                                 repeat
                                     if IsItemLedgerEntryCorrected(ItemLedgEntry, "Entry No.") then
-                                        CurrReport.Skip;
+                                        CurrReport.Skip();
                                 until ItemLedgEntry.Next = 0;
                         end;
                     end;
@@ -44,7 +44,7 @@ report 594 "Get Item Ledger Entries"
                     CalculateTotals("Item Ledger Entry");
 
                     if (TotalAmt = 0) and SkipZeroAmounts then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                     InsertItemJnlLine;
                 end;
@@ -84,10 +84,10 @@ report 594 "Get Item Ledger Entries"
                 begin
                     IntrastatJnlLine2.SetRange("Source Entry No.", "Entry No.");
                     if IntrastatJnlLine2.FindFirst or (CompanyInfo."Country/Region Code" = "Country/Region Code") then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                     if IsJobService("Job Ledger Entry") then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                     InsertJobLedgerLine;
                 end;
@@ -109,17 +109,17 @@ report 594 "Get Item Ledger Entries"
                 if ShowItemCharges then begin
                     IntrastatJnlLine2.SetRange("Source Entry No.", "Item Ledger Entry No.");
                     if IntrastatJnlLine2.FindFirst then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                     if "Item Ledger Entry".Get("Item Ledger Entry No.")
                     then begin
                         if "Item Ledger Entry"."Posting Date" in [StartDate .. EndDate] then
-                            CurrReport.Skip;
+                            CurrReport.Skip();
                         if "Country/Region".Get("Item Ledger Entry"."Country/Region Code") then
                             if "Country/Region"."EU Country/Region Code" = '' then
-                                CurrReport.Skip;
+                                CurrReport.Skip();
                         if not HasCrossedBorder("Item Ledger Entry") then
-                            CurrReport.Skip;
+                            CurrReport.Skip();
                         InsertValueEntryLine;
                     end;
                 end;
@@ -170,10 +170,10 @@ report 594 "Get Item Ledger Entries"
                         trigger OnValidate()
                         begin
                             if AmountInclItemCharges then
-                                "Cost Regulation %Enable" := true
+                                CostRegulationEnable := true
                             else begin
                                 Clear(IndirectCostPctReq);
-                                "Cost Regulation %Enable" := false;
+                                CostRegulationEnable := false;
                             end;
                         end;
                     }
@@ -182,7 +182,7 @@ report 594 "Get Item Ledger Entries"
                         ApplicationArea = CostAccounting;
                         Caption = 'Cost Regulation %';
                         DecimalPlaces = 0 : 5;
-                        Enabled = "Cost Regulation %Enable";
+                        Enabled = CostRegulationEnable;
                         ToolTip = 'Specifies any indirect costs, as a percentage. Do not enter the percent sign (for example, if the indirect cost % is 10%, enter 10). The indirect cost includes the costs connected with freight and insurance.';
                     }
                 }
@@ -217,7 +217,7 @@ report 594 "Get Item Ledger Entries"
 
         trigger OnInit()
         begin
-            "Cost Regulation %Enable" := true;
+            CostRegulationEnable := true;
         end;
 
         trigger OnOpenPage()
@@ -227,10 +227,10 @@ report 594 "Get Item Ledger Entries"
             StartDate := IntrastatJnlBatch.GetStatisticsStartDate;
             EndDate := CalcDate('<+1M-1D>', StartDate);
             if AmountInclItemCharges then
-                "Cost Regulation %Enable" := true
+                CostRegulationEnable := true
             else begin
                 Clear(IndirectCostPctReq);
-                "Cost Regulation %Enable" := false;
+                CostRegulationEnable := false;
             end;
         end;
     }
@@ -248,13 +248,13 @@ report 594 "Get Item Ledger Entries"
     begin
         IntrastatJnlLine.SetRange("Journal Template Name", IntrastatJnlLine."Journal Template Name");
         IntrastatJnlLine.SetRange("Journal Batch Name", IntrastatJnlLine."Journal Batch Name");
-        IntrastatJnlLine.LockTable;
+        IntrastatJnlLine.LockTable();
         if IntrastatJnlLine.FindLast then;
 
         IntrastatJnlBatch.Get(IntrastatJnlLine."Journal Template Name", IntrastatJnlLine."Journal Batch Name");
         IntrastatJnlBatch.TestField(Reported, false);
 
-        GetGLSetup;
+        GetGLSetup();
         if IntrastatJnlBatch."Amounts in Add. Currency" then begin
             GLSetup.TestField("Additional Reporting Currency");
             AddCurrencyFactor :=
@@ -290,7 +290,7 @@ report 594 "Get Item Ledger Entries"
         ShowBlank: Boolean;
         AmountInclItemCharges: Boolean;
         [InDataSet]
-        "Cost Regulation %Enable": Boolean;
+        CostRegulationEnable: Boolean;
         SkipRecalcZeroAmounts: Boolean;
         SkipZeroAmounts: Boolean;
         ShowItemCharges: Boolean;
@@ -301,8 +301,10 @@ report 594 "Get Item Ledger Entries"
     end;
 
     local procedure InsertItemJnlLine()
+    var
+        IsHandled: Boolean;
     begin
-        GetGLSetup;
+        GetGLSetup();
         with IntrastatJnlLine do begin
             Init;
             "Line No." := "Line No." + 10000;
@@ -341,12 +343,16 @@ report 594 "Get Item Ledger Entries"
             else
                 Validate("Indirect Cost");
 
-            OnBeforeInsertItemJnlLine(IntrastatJnlLine, "Item Ledger Entry");
-            Insert;
+            IsHandled := false;
+            OnBeforeInsertItemJnlLine(IntrastatJnlLine, "Item Ledger Entry", IsHandled);
+            if not IsHandled then
+                Insert();
         end;
     end;
 
     local procedure InsertJobLedgerLine()
+    var
+        IsHandled: Boolean;
     begin
         with IntrastatJnlLine do begin
             Init;
@@ -385,15 +391,17 @@ report 594 "Get Item Ledger Entries"
             if AmountInclItemCharges then
                 Validate("Cost Regulation %", IndirectCostPctReq);
 
-            OnBeforeInsertJobLedgerLine(IntrastatJnlLine, "Job Ledger Entry");
-            Insert;
+            IsHandled := false;
+            OnBeforeInsertJobLedgerLine(IntrastatJnlLine, "Job Ledger Entry", IsHandled);
+            if not IsHandled then
+                Insert();
         end;
     end;
 
     local procedure GetGLSetup()
     begin
         if not GLSetupRead then begin
-            GLSetup.Get;
+            GLSetup.Get();
             if GLSetup."Additional Reporting Currency" <> '' then
                 Currency.Get(GLSetup."Additional Reporting Currency");
         end;
@@ -538,8 +546,9 @@ report 594 "Get Item Ledger Entries"
     local procedure InsertValueEntryLine()
     var
         Location: Record Location;
+        IsHandled: Boolean;
     begin
-        GetGLSetup;
+        GetGLSetup();
         with IntrastatJnlLine do begin
             Init;
             "Line No." := "Line No." + 10000;
@@ -573,8 +582,10 @@ report 594 "Get Item Ledger Entries"
             Validate(Quantity, Round(Abs(Quantity), 0.00001));
             Validate("Cost Regulation %", IndirectCostPctReq);
 
-            OnBeforeInsertValueEntryLine(IntrastatJnlLine, "Item Ledger Entry");
-            Insert;
+            IsHandled := false;
+            OnBeforeInsertValueEntryLine(IntrastatJnlLine, "Item Ledger Entry", IsHandled);
+            if not IsHandled then
+                Insert();
         end;
     end;
 
@@ -629,12 +640,11 @@ report 594 "Get Item Ledger Entries"
                     if ServiceInvLine.Get("Document No.", "Document Line No.") then
                         if VATPostingSetup.Get(ServiceInvLine."VAT Bus. Posting Group", ServiceInvLine."VAT Prod. Posting Group") then;
             end;
-            if VATPostingSetup."EU Service" then
-                CurrReport.Skip;
+            exit(VATPostingSetup."EU Service");
         end;
     end;
 
-    local procedure CalculateTotals(ItemLedgEntry: Record "Item Ledger Entry"): Boolean
+    local procedure CalculateTotals(ItemLedgerEntry: Record "Item Ledger Entry")
     var
         VATPostingSetup: Record "VAT Posting Setup";
         TotalInvoicedQty: Decimal;
@@ -642,132 +652,137 @@ report 594 "Get Item Ledger Entries"
         TotalAmtExpected: Decimal;
         TotalCostAmtExpected: Decimal;
     begin
-        TotalInvoicedQty := 0;
-        TotalAmt := 0;
-        TotalAmtExpected := 0;
-        TotalCostAmt := 0;
-        TotalCostAmtExpected := 0;
-        TotalIndirectCost := 0;
-        TotalIndirectCostExpected := 0;
-        TotalIndirectCostAmt := 0;
-        TotalIndirectCostAmtExpected := 0;
+        with ItemLedgerEntry do begin
+            TotalInvoicedQty := 0;
+            TotalAmt := 0;
+            TotalAmtExpected := 0;
+            TotalCostAmt := 0;
+            TotalCostAmtExpected := 0;
+            TotalIndirectCost := 0;
+            TotalIndirectCostExpected := 0;
+            TotalIndirectCostAmt := 0;
+            TotalIndirectCostAmtExpected := 0;
 
-        ValueEntry.SetRange("Item Ledger Entry No.", ItemLedgEntry."Entry No.");
-        if ValueEntry.Find('-') then
-            repeat
-                if not ((ValueEntry."Item Charge No." <> '') and
-                        ((ValueEntry."Posting Date" > EndDate) or (ValueEntry."Posting Date" < StartDate)))
-                then begin
-                    TotalInvoicedQty := TotalInvoicedQty + ValueEntry."Invoiced Quantity";
-                    if not IntrastatJnlBatch."Amounts in Add. Currency" then begin
-                        if ValueEntry."Item Charge No." = '' then begin
-                            TotalAmt := TotalAmt + ValueEntry."Sales Amount (Actual)";
-                            TotalCostAmt := TotalCostAmt + ValueEntry."Cost Amount (Actual)";
-                            TotalAmtExpected := TotalAmtExpected + ValueEntry."Sales Amount (Expected)";
-                            TotalCostAmtExpected := TotalCostAmtExpected + ValueEntry."Cost Amount (Expected)";
-                        end else begin
-                            TotalIndirectCost := TotalIndirectCost + ValueEntry."Sales Amount (Actual)";
-                            TotalIndirectCostAmt := TotalIndirectCostAmt + ValueEntry."Cost Amount (Actual)";
-                            TotalIndirectCostExpected := TotalIndirectCostExpected + ValueEntry."Sales Amount (Expected)";
-                            TotalIndirectCostAmtExpected := TotalIndirectCostAmtExpected + ValueEntry."Cost Amount (Expected)";
-                        end;
-                    end else begin
-                        if ValueEntry."Item Charge No." = '' then begin
-                            TotalCostAmt := TotalCostAmt + ValueEntry."Cost Amount (Actual) (ACY)";
-                            TotalCostAmtExpected := TotalCostAmtExpected + ValueEntry."Cost Amount (Expected) (ACY)";
-                        end else begin
-                            TotalIndirectCostAmt := TotalIndirectCostAmt + ValueEntry."Cost Amount (Actual) (ACY)";
-                            TotalIndirectCostAmtExpected := TotalIndirectCostAmtExpected + ValueEntry."Cost Amount (Expected) (ACY)";
-                        end;
-                        if ValueEntry."Cost per Unit" <> 0 then begin
+            ValueEntry.SetRange("Item Ledger Entry No.", "Entry No.");
+            if ValueEntry.Find('-') then
+                repeat
+                    if not ((ValueEntry."Item Charge No." <> '') and
+                            ((ValueEntry."Posting Date" > EndDate) or (ValueEntry."Posting Date" < StartDate)))
+                    then begin
+                        TotalInvoicedQty := TotalInvoicedQty + ValueEntry."Invoiced Quantity";
+                        if not IntrastatJnlBatch."Amounts in Add. Currency" then begin
                             if ValueEntry."Item Charge No." = '' then begin
-                                TotalAmt :=
-                                  TotalAmt +
-                                  ValueEntry."Sales Amount (Actual)" * ValueEntry."Cost per Unit (ACY)" / ValueEntry."Cost per Unit";
-                                TotalAmtExpected :=
-                                  TotalAmtExpected +
-                                  ValueEntry."Sales Amount (Expected)" * ValueEntry."Cost per Unit (ACY)" / ValueEntry."Cost per Unit";
+                                TotalAmt := TotalAmt + ValueEntry."Sales Amount (Actual)";
+                                TotalCostAmt := TotalCostAmt + ValueEntry."Cost Amount (Actual)";
+                                TotalAmtExpected := TotalAmtExpected + ValueEntry."Sales Amount (Expected)";
+                                TotalCostAmtExpected := TotalCostAmtExpected + ValueEntry."Cost Amount (Expected)";
                             end else begin
-                                TotalIndirectCost :=
-                                  TotalIndirectCost +
-                                  ValueEntry."Sales Amount (Actual)" * ValueEntry."Cost per Unit (ACY)" / ValueEntry."Cost per Unit";
-                                TotalIndirectCostExpected :=
-                                  TotalIndirectCostExpected +
-                                  ValueEntry."Sales Amount (Expected)" * ValueEntry."Cost per Unit (ACY)" / ValueEntry."Cost per Unit";
+                                TotalIndirectCost := TotalIndirectCost + ValueEntry."Sales Amount (Actual)";
+                                TotalIndirectCostAmt := TotalIndirectCostAmt + ValueEntry."Cost Amount (Actual)";
+                                TotalIndirectCostExpected := TotalIndirectCostExpected + ValueEntry."Sales Amount (Expected)";
+                                TotalIndirectCostAmtExpected := TotalIndirectCostAmtExpected + ValueEntry."Cost Amount (Expected)";
                             end;
-                        end else
+                        end else begin
                             if ValueEntry."Item Charge No." = '' then begin
-                                TotalAmt :=
-                                  TotalAmt +
-                                  CurrExchRate.ExchangeAmtLCYToFCY(
-                                    ValueEntry."Posting Date", GLSetup."Additional Reporting Currency",
-                                    ValueEntry."Sales Amount (Actual)", AddCurrencyFactor);
-                                TotalAmtExpected :=
-                                  TotalAmtExpected +
-                                  CurrExchRate.ExchangeAmtLCYToFCY(
-                                    ValueEntry."Posting Date", GLSetup."Additional Reporting Currency",
-                                    ValueEntry."Sales Amount (Expected)", AddCurrencyFactor);
+                                TotalCostAmt := TotalCostAmt + ValueEntry."Cost Amount (Actual) (ACY)";
+                                TotalCostAmtExpected := TotalCostAmtExpected + ValueEntry."Cost Amount (Expected) (ACY)";
                             end else begin
-                                TotalIndirectCost :=
-                                  TotalIndirectCost +
-                                  CurrExchRate.ExchangeAmtLCYToFCY(
-                                    ValueEntry."Posting Date", GLSetup."Additional Reporting Currency",
-                                    ValueEntry."Sales Amount (Actual)", AddCurrencyFactor);
-                                TotalIndirectCostExpected :=
-                                  TotalIndirectCostExpected +
-                                  CurrExchRate.ExchangeAmtLCYToFCY(
-                                    ValueEntry."Posting Date", GLSetup."Additional Reporting Currency",
-                                    ValueEntry."Sales Amount (Expected)", AddCurrencyFactor);
+                                TotalIndirectCostAmt := TotalIndirectCostAmt + ValueEntry."Cost Amount (Actual) (ACY)";
+                                TotalIndirectCostAmtExpected := TotalIndirectCostAmtExpected + ValueEntry."Cost Amount (Expected) (ACY)";
                             end;
+                            if ValueEntry."Cost per Unit" <> 0 then begin
+                                if ValueEntry."Item Charge No." = '' then begin
+                                    TotalAmt :=
+                                      TotalAmt +
+                                      ValueEntry."Sales Amount (Actual)" * ValueEntry."Cost per Unit (ACY)" / ValueEntry."Cost per Unit";
+                                    TotalAmtExpected :=
+                                      TotalAmtExpected +
+                                      ValueEntry."Sales Amount (Expected)" * ValueEntry."Cost per Unit (ACY)" / ValueEntry."Cost per Unit";
+                                end else begin
+                                    TotalIndirectCost :=
+                                      TotalIndirectCost +
+                                      ValueEntry."Sales Amount (Actual)" * ValueEntry."Cost per Unit (ACY)" / ValueEntry."Cost per Unit";
+                                    TotalIndirectCostExpected :=
+                                      TotalIndirectCostExpected +
+                                      ValueEntry."Sales Amount (Expected)" * ValueEntry."Cost per Unit (ACY)" / ValueEntry."Cost per Unit";
+                                end;
+                            end else
+                                if ValueEntry."Item Charge No." = '' then begin
+                                    TotalAmt :=
+                                      TotalAmt +
+                                      CurrExchRate.ExchangeAmtLCYToFCY(
+                                        ValueEntry."Posting Date", GLSetup."Additional Reporting Currency",
+                                        ValueEntry."Sales Amount (Actual)", AddCurrencyFactor);
+                                    TotalAmtExpected :=
+                                      TotalAmtExpected +
+                                      CurrExchRate.ExchangeAmtLCYToFCY(
+                                        ValueEntry."Posting Date", GLSetup."Additional Reporting Currency",
+                                        ValueEntry."Sales Amount (Expected)", AddCurrencyFactor);
+                                end else begin
+                                    TotalIndirectCost :=
+                                      TotalIndirectCost +
+                                      CurrExchRate.ExchangeAmtLCYToFCY(
+                                        ValueEntry."Posting Date", GLSetup."Additional Reporting Currency",
+                                        ValueEntry."Sales Amount (Actual)", AddCurrencyFactor);
+                                    TotalIndirectCostExpected :=
+                                      TotalIndirectCostExpected +
+                                      CurrExchRate.ExchangeAmtLCYToFCY(
+                                        ValueEntry."Posting Date", GLSetup."Additional Reporting Currency",
+                                        ValueEntry."Sales Amount (Expected)", AddCurrencyFactor);
+                                end;
+                        end;
                     end;
-                end;
-            until ValueEntry.Next = 0;
+                until ValueEntry.Next = 0;
 
-        if ItemLedgEntry.Quantity <> TotalInvoicedQty then begin
-            TotalAmt := TotalAmt + TotalAmtExpected;
-            TotalCostAmt := TotalCostAmt + TotalCostAmtExpected;
-        end;
-
-        if ItemLedgEntry."Entry Type" in [ItemLedgEntry."Entry Type"::Purchase, ItemLedgEntry."Entry Type"::Transfer] then begin
-            if TotalCostAmt = 0 then begin
-                CalculateAverageCost(AverageCost, AverageCostACY);
-                if IntrastatJnlBatch."Amounts in Add. Currency" then
-                    TotalCostAmt :=
-                      TotalCostAmt + ItemLedgEntry.Quantity * AverageCostACY
-                else
-                    TotalCostAmt :=
-                      TotalCostAmt + ItemLedgEntry.Quantity * AverageCost;
+            if Quantity <> TotalInvoicedQty then begin
+                TotalAmt := TotalAmt + TotalAmtExpected;
+                TotalCostAmt := TotalCostAmt + TotalCostAmtExpected;
             end;
 
-            TotalAmt := TotalCostAmt;
-            TotalIndirectCost := TotalIndirectCostAmt;
+            OnCalculateTotalsOnAfterSumTotals(ItemLedgerEntry, IntrastatJnlBatch, TotalAmt, TotalCostAmt);
+
+            if "Entry Type" in ["Entry Type"::Purchase, "Entry Type"::Transfer] then begin
+                if TotalCostAmt = 0 then begin
+                    CalculateAverageCost(AverageCost, AverageCostACY);
+                    if IntrastatJnlBatch."Amounts in Add. Currency" then
+                        TotalCostAmt :=
+                          TotalCostAmt + Quantity * AverageCostACY
+                    else
+                        TotalCostAmt :=
+                          TotalCostAmt + Quantity * AverageCost;
+                end;
+                TotalAmt := TotalCostAmt;
+                TotalIndirectCost := TotalIndirectCostAmt;
+            end;
+
+            if (TotalAmt = 0) and ("Entry Type" = "Entry Type"::Sale) and (not SkipRecalcZeroAmounts) then begin
+                if Item."No." <> "Item No." then
+                    Item.Get("Item No.");
+                if IntrastatJnlBatch."Amounts in Add. Currency" then
+                    Item."Unit Price" :=
+                      CurrExchRate.ExchangeAmtLCYToFCY(
+                        EndDate, GLSetup."Additional Reporting Currency",
+                        Item."Unit Price", AddCurrencyFactor);
+                if Item."Price Includes VAT" then begin
+                    VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group");
+                    case VATPostingSetup."VAT Calculation Type" of
+                        VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT":
+                            VATPostingSetup."VAT %" := 0;
+                        VATPostingSetup."VAT Calculation Type"::"Sales Tax":
+                            Error(
+                              Text000,
+                              VATPostingSetup.FieldCaption("VAT Calculation Type"),
+                              VATPostingSetup."VAT Calculation Type");
+                    end;
+                    TotalAmt :=
+                      TotalAmt + Quantity *
+                      (Item."Unit Price" / (1 + (VATPostingSetup."VAT %" / 100)));
+                end else
+                    TotalAmt := TotalAmt + Quantity * Item."Unit Price";
+            end;
         end;
 
-        if (TotalAmt = 0) and (ItemLedgEntry."Entry Type" = ItemLedgEntry."Entry Type"::Sale) and (not SkipRecalcZeroAmounts) then begin
-            if Item."No." <> ItemLedgEntry."Item No." then
-                Item.Get(ItemLedgEntry."Item No.");
-            if IntrastatJnlBatch."Amounts in Add. Currency" then
-                Item."Unit Price" :=
-                  CurrExchRate.ExchangeAmtLCYToFCY(
-                    EndDate, GLSetup."Additional Reporting Currency",
-                    Item."Unit Price", AddCurrencyFactor);
-            if Item."Price Includes VAT" then begin
-                VATPostingSetup.Get(Item."VAT Bus. Posting Gr. (Price)", Item."VAT Prod. Posting Group");
-                case VATPostingSetup."VAT Calculation Type" of
-                    VATPostingSetup."VAT Calculation Type"::"Reverse Charge VAT":
-                        VATPostingSetup."VAT %" := 0;
-                    VATPostingSetup."VAT Calculation Type"::"Sales Tax":
-                        Error(
-                          Text000,
-                          VATPostingSetup.FieldCaption("VAT Calculation Type"),
-                          VATPostingSetup."VAT Calculation Type");
-                end;
-                TotalAmt :=
-                  TotalAmt + ItemLedgEntry.Quantity *
-                  (Item."Unit Price" / (1 + (VATPostingSetup."VAT %" / 100)));
-            end else
-                TotalAmt := TotalAmt + ItemLedgEntry.Quantity * Item."Unit Price";
-        end;
+        OnAfterCalculateTotals(ItemLedgerEntry, IntrastatJnlBatch, TotalAmt, TotalCostAmt);
     end;
 
     local procedure IsJobService(JobLedgEntry: Record "Job Ledger Entry"): Boolean
@@ -848,17 +863,27 @@ report 594 "Get Item Ledger Entries"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertItemJnlLine(var IntrastatJnlLine: Record "Intrastat Jnl. Line"; ItemLedgerEntry: Record "Item Ledger Entry")
+    local procedure OnAfterCalculateTotals(var ItemLedgerEntry: Record "Item Ledger Entry"; IntrastatJnlBatch: Record "Intrastat Jnl. Batch"; var TotalAmt: Decimal; var TotalCostAmt: Decimal)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertJobLedgerLine(var IntrastatJnlLine: Record "Intrastat Jnl. Line"; JobLedgerEntry: Record "Job Ledger Entry")
+    local procedure OnBeforeInsertItemJnlLine(var IntrastatJnlLine: Record "Intrastat Jnl. Line"; ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertValueEntryLine(var IntrastatJnlLine: Record "Intrastat Jnl. Line"; ItemLedgerEntry: Record "Item Ledger Entry")
+    local procedure OnBeforeInsertJobLedgerLine(var IntrastatJnlLine: Record "Intrastat Jnl. Line"; JobLedgerEntry: Record "Job Ledger Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertValueEntryLine(var IntrastatJnlLine: Record "Intrastat Jnl. Line"; ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateTotalsOnAfterSumTotals(var ItemLedgerEntry: Record "Item Ledger Entry"; IntrastatJnlBatch: Record "Intrastat Jnl. Batch"; var TotalAmt: Decimal; var TotalCostAmt: Decimal)
     begin
     end;
 }

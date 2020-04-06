@@ -190,7 +190,7 @@ report 11005 "VAT Statement Germany"
 
             trigger OnPreDataItem()
             begin
-                GLSetup.Get;
+                GLSetup.Get();
 
                 PageGroupNo := 1;
                 NewPage := false;
@@ -359,7 +359,7 @@ report 11005 "VAT Statement Germany"
                 end;
             VATStmtLine2.Type::"VAT Entry Totaling":
                 begin
-                    VATEntry.Reset;
+                    VATEntry.Reset();
                     VATEntry.SetCurrentKey(
                       Type, Closed, "VAT Bus. Posting Group", "VAT Prod. Posting Group",
                       "Tax Jurisdiction Code", "Use Tax", "Posting Date");
@@ -500,7 +500,7 @@ report 11005 "VAT Statement Germany"
         exit('');
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnBeforeCalcAmountVATEntryTotaling(var VATEntry: Record "VAT Entry"; var VATStatementLine: Record "VAT Statement Line")
     begin
     end;

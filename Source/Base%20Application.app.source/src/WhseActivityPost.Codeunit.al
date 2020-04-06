@@ -24,10 +24,6 @@ codeunit 7324 "Whse.-Activity-Post"
         WhseActivHeader: Record "Warehouse Activity Header";
         WhseActivLine: Record "Warehouse Activity Line";
         TempWhseActivLine: Record "Warehouse Activity Line" temporary;
-        PostedInvtPutAwayHdr: Record "Posted Invt. Put-away Header";
-        PostedInvtPutAwayLine: Record "Posted Invt. Put-away Line";
-        PostedInvtPickHdr: Record "Posted Invt. Pick Header";
-        PostedInvtPickLine: Record "Posted Invt. Pick Line";
         WhseSetup: Record "Warehouse Setup";
         WhseRequest: Record "Warehouse Request";
         PurchHeader: Record "Purchase Header";
@@ -35,9 +31,6 @@ codeunit 7324 "Whse.-Activity-Post"
         SalesHeader: Record "Sales Header";
         TransHeader: Record "Transfer Header";
         TransLine: Record "Transfer Line";
-        ProdOrder: Record "Production Order";
-        ProdOrderLine: Record "Prod. Order Line";
-        ProdOrderComp: Record "Prod. Order Component";
         SourceCodeSetup: Record "Source Code Setup";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
@@ -55,17 +48,17 @@ codeunit 7324 "Whse.-Activity-Post"
         Text005: Label 'The source document %1 %2 is not released.';
         InvoiceSourceDoc: Boolean;
         PrintDoc: Boolean;
+        SuppressCommit: Boolean;
+        PostingDateErr: Label 'is before the posting date';
 
     local procedure "Code"()
     var
-        WhseProdRelease: Codeunit "Whse.-Production Release";
-        WhseOutputRelease: Codeunit "Whse.-Output Prod. Release";
         TransferOrderPostPrint: Codeunit "TransferOrder-Post + Print";
         ItemTrackingRequired: Boolean;
         Selection: Option " ",Shipment,Receipt;
         ForceDelete: Boolean;
     begin
-        OnBeforeCode(WhseActivLine);
+        OnBeforeCode(WhseActivLine, SuppressCommit);
 
         PostingReference := WhseSetup.GetNextReference;
 
@@ -120,47 +113,19 @@ codeunit 7324 "Whse.-Activity-Post"
             NoOfRecords := LineCount;
 
             // Posting lines
-            SourceCodeSetup.Get;
+            SourceCodeSetup.Get();
             LineCount := 0;
-            WhseActivLine.LockTable;
+            WhseActivLine.LockTable();
             if WhseActivLine.Find('-') then begin
-                if Type = Type::"Invt. Put-away" then begin
-                    PostedInvtPutAwayHdr.LockTable;
-                    PostedInvtPutAwayLine.LockTable;
-                end else begin
-                    PostedInvtPickHdr.LockTable;
-                    PostedInvtPickLine.LockTable;
-                end;
+                LockPostedTables(WhseActivHeader);
 
-                if "Source Document" = "Source Document"::"Prod. Consumption" then begin
-                    PostConsumption;
-                    WhseProdRelease.Release(ProdOrder);
-                end else
-                    if (Type = Type::"Invt. Put-away") and
-                       ("Source Document" = "Source Document"::"Prod. Output")
-                    then begin
-                        PostOutput;
-                        WhseOutputRelease.Release(ProdOrder);
-                    end else
-                        PostSourceDoc;
+                PostWhseActivityLine(WhseActivHeader, WhseActivLine);
 
-                CreatePostedActivHeader(WhseActivHeader);
-                repeat
-                    LineCount := LineCount + 1;
-                    if not HideDialog then begin
-                        Window.Update(3, LineCount);
-                        Window.Update(4, Round(LineCount / NoOfRecords * 10000, 1));
-                    end;
-
-                    if Location."Bin Mandatory" then
-                        PostWhseJnlLine(WhseActivLine);
-                    CreatePostedActivLine(WhseActivLine);
-                until WhseActivLine.Next = 0;
                 OnCodeOnAfterCreatePostedWhseActivDocument(WhseActivHeader);
             end;
 
             // Modify/delete activity header and activity lines
-            TempWhseActivLine.DeleteAll;
+            TempWhseActivLine.DeleteAll();
 
             WhseActivLine.SetCurrentKey(
               "Activity Type", "No.", "Whse. Document Type", "Whse. Document No.");
@@ -177,12 +142,12 @@ codeunit 7324 "Whse.-Activity-Post"
                             WhseActivLine.Validate("Qty. to Handle", 0);
                         WhseActivLine.Validate(
                           "Qty. Handled", WhseActivLine.Quantity - WhseActivLine."Qty. Outstanding");
-                        WhseActivLine.Modify;
+                        WhseActivLine.Modify();
                         OnAfterWhseActivLineModify(WhseActivLine);
                     end;
                 until WhseActivLine.Next = 0;
 
-            WhseActivLine.Reset;
+            WhseActivLine.Reset();
             WhseActivLine.SetRange("Activity Type", Type);
             WhseActivLine.SetRange("No.", "No.");
             WhseActivLine.SetFilter("Qty. Outstanding", '<>%1', 0);
@@ -206,9 +171,9 @@ codeunit 7324 "Whse.-Activity-Post"
                         TransferOrderPostPrint.PrintReport(TransHeader, Selection::Shipment);
                 end;
 
-            OnAfterCode(WhseActivLine);
-
-            Commit;
+            OnAfterCode(WhseActivLine, SuppressCommit, PrintDoc);
+            if not SuppressCommit then
+                Commit();
             OnAfterPostWhseActivHeader(WhseActivHeader);
 
             Clear(WhseJnlRegisterLine);
@@ -225,12 +190,13 @@ codeunit 7324 "Whse.-Activity-Post"
             if TempWhseActivLine.Find('-') then begin
                 TempWhseActivLine."Qty. to Handle" += "Qty. to Handle";
                 TempWhseActivLine."Qty. to Handle (Base)" += "Qty. to Handle (Base)";
-                TempWhseActivLine.Modify;
+                OnBeforeTempWhseActivLineModify(TempWhseActivLine, WhseActivLine);
+                TempWhseActivLine.Modify();
             end else begin
-                TempWhseActivLine.Init;
+                TempWhseActivLine.Init();
                 TempWhseActivLine := WhseActivLine;
                 OnBeforeTempWhseActivLineInsert(TempWhseActivLine, WhseActivLine);
-                TempWhseActivLine.Insert;
+                TempWhseActivLine.Insert();
                 if ItemTrackingRequired and
                    ("Activity Type" in ["Activity Type"::"Invt. Pick", "Activity Type"::"Invt. Put-away"])
                 then
@@ -262,7 +228,7 @@ codeunit 7324 "Whse.-Activity-Post"
                                 else
                                     PurchLine.Validate("Return Qty. to Ship", 0);
                                 PurchLine.Validate("Qty. to Invoice", 0);
-                                PurchLine.Modify;
+                                PurchLine.Modify();
                                 OnAfterPurchLineModify(PurchLine);
                             until PurchLine.Next = 0;
 
@@ -286,7 +252,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             ModifyHeader := true;
                         end;
                         if ModifyHeader then
-                            PurchHeader.Modify;
+                            PurchHeader.Modify();
                     end;
                 DATABASE::"Sales Line":
                     begin
@@ -302,7 +268,7 @@ codeunit 7324 "Whse.-Activity-Post"
                                 else
                                     SalesLine.Validate("Return Qty. to Receive", 0);
                                 SalesLine.Validate("Qty. to Invoice", 0);
-                                SalesLine.Modify;
+                                SalesLine.Modify();
                                 OnAfterSalesLineModify(SalesLine);
                             until SalesLine.Next = 0;
 
@@ -319,7 +285,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             ModifyHeader := true;
                         end;
                         if ModifyHeader then
-                            SalesHeader.Modify;
+                            SalesHeader.Modify();
                     end;
                 DATABASE::"Transfer Line":
                     begin
@@ -331,7 +297,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             repeat
                                 TransLine.Validate("Qty. to Ship", 0);
                                 TransLine.Validate("Qty. to Receive", 0);
-                                TransLine.Modify;
+                                TransLine.Modify();
                                 OnAfterTransLineModify(TransLine);
                             until TransLine.Next = 0;
 
@@ -345,7 +311,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             ModifyHeader := true;
                         end;
                         if ModifyHeader then
-                            TransHeader.Modify;
+                            TransHeader.Modify();
                     end;
             end;
 
@@ -368,6 +334,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             "Qty. to Handle (Base)" := -"Qty. to Handle (Base)";
                         end;
                         PurchLine.Get("Source Subtype", "Source No.", "Source Line No.");
+                        OnUpdateSourceDocumentOnAfterGetPurchLine(PurchLine, TempWhseActivLine);
                         if "Source Document" = "Source Document"::"Purchase Order" then begin
                             PurchLine.Validate("Qty. to Receive", "Qty. to Handle");
                             PurchLine."Qty. to Receive (Base)" := "Qty. to Handle (Base)";
@@ -380,7 +347,7 @@ codeunit 7324 "Whse.-Activity-Post"
                                 PurchLine.Validate("Qty. to Invoice", -"Qty. to Handle");
                         end;
                         PurchLine."Bin Code" := "Bin Code";
-                        PurchLine.Modify;
+                        PurchLine.Modify();
                         OnAfterPurchLineModify(PurchLine);
                         OnUpdateSourceDocumentOnAfterPurchLineModify(PurchLine, TempWhseActivLine);
                     end;
@@ -403,7 +370,7 @@ codeunit 7324 "Whse.-Activity-Post"
                                 SalesLine.Validate("Qty. to Invoice", "Qty. to Handle");
                         end;
                         SalesLine."Bin Code" := "Bin Code";
-                        SalesLine.Modify;
+                        SalesLine.Modify();
                         if "Assemble to Order" then begin
                             ATOLink.UpdateQtyToAsmFromInvtPickLine(TempWhseActivLine);
                             ATOLink.UpdateAsmBinCodeFromInvtPickLine(TempWhseActivLine);
@@ -423,7 +390,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             TransLine.Validate("Qty. to Ship", "Qty. to Handle");
                             TransLine."Qty. to Ship (Base)" := "Qty. to Handle (Base)";
                         end;
-                        TransLine.Modify;
+                        TransLine.Modify();
                         OnUpdateSourceDocumentOnAfterTransLineModify(TransLine, TempWhseActivLine);
                     end;
             end;
@@ -457,12 +424,15 @@ codeunit 7324 "Whse.-Activity-Post"
         TransferPostReceipt: Codeunit "TransferOrder-Post Receipt";
         TransferPostShip: Codeunit "TransferOrder-Post Shipment";
     begin
+        OnBeforePostSourceDocument(WhseActivHeader, PostedSourceType, PostedSourceNo, PostedSourceSubType);
+
         with WhseActivHeader do
             case "Source Type" of
                 DATABASE::"Purchase Line":
                     begin
                         Clear(PurchPost);
-                        Commit;
+                        if not SuppressCommit then
+                            Commit();
                         if "Source Document" = "Source Document"::"Purchase Order" then
                             PurchHeader.Receive := true
                         else
@@ -482,7 +452,8 @@ codeunit 7324 "Whse.-Activity-Post"
                 DATABASE::"Sales Line":
                     begin
                         Clear(SalesPost);
-                        Commit;
+                        if not SuppressCommit then
+                            Commit();
                         if "Source Document" = "Source Document"::"Sales Order" then
                             SalesHeader.Ship := true
                         else
@@ -503,7 +474,8 @@ codeunit 7324 "Whse.-Activity-Post"
                 DATABASE::"Transfer Line":
                     begin
                         Clear(TransferPostReceipt);
-                        Commit;
+                        if not SuppressCommit then
+                            Commit();
                         if Type = Type::"Invt. Put-away" then begin
                             if HideDialog then
                                 TransferPostReceipt.SetHideValidationDialog(HideDialog);
@@ -523,6 +495,65 @@ codeunit 7324 "Whse.-Activity-Post"
                         PostedSourceSubType := 0;
                     end;
             end;
+    end;
+
+    local procedure PostWhseActivityLine(WhseActivHeader: Record "Warehouse Activity Header"; var WhseActivLine: Record "Warehouse Activity Line")
+    var
+        ProdOrder: Record "Production Order";
+        PostedInvtPutAwayHeader: Record "Posted Invt. Put-away Header";
+        PostedInvtPickHeader: Record "Posted Invt. Pick Header";
+        WhseProdRelease: Codeunit "Whse.-Production Release";
+        WhseOutputProdRelease: Codeunit "Whse.-Output Prod. Release";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforePostWhseActivLine(WhseActivHeader, WhseActivLine, PostedSourceNo, PostedSourceType, PostedSourceSubType, IsHandled);
+        if IsHandled then
+            exit;
+
+        with WhseActivHeader do begin
+            IsHandled := false;
+            OnPostWhseActivityLineOnBeforePosting(WhseActivHeader, WhseActivLine, PostedSourceNo, PostedSourceType, PostedSourceSubType, IsHandled);
+            if not IsHandled then
+                if "Source Document" = "Source Document"::"Prod. Consumption" then begin
+                    PostConsumption(ProdOrder);
+                    WhseProdRelease.Release(ProdOrder);
+                end else
+                    if (Type = Type::"Invt. Put-away") and ("Source Document" = "Source Document"::"Prod. Output") then begin
+                        PostOutput(ProdOrder);
+                        WhseOutputProdRelease.Release(ProdOrder);
+                    end else
+                        PostSourceDoc;
+
+            CreatePostedActivHeader(WhseActivHeader, PostedInvtPutAwayHeader, PostedInvtPickHeader);
+
+            repeat
+                LineCount := LineCount + 1;
+                if not HideDialog then begin
+                    Window.Update(3, LineCount);
+                    Window.Update(4, Round(LineCount / NoOfRecords * 10000, 1));
+                end;
+
+                UpdateWhseActivityLine(WhseActivLine);
+
+                if Location."Bin Mandatory" then
+                    PostWhseJnlLine(WhseActivLine);
+
+                CreatePostedActivLine(WhseActivLine, PostedInvtPutAwayHeader, PostedInvtPickHeader);
+            until WhseActivLine.Next = 0;
+        end;
+    end;
+
+    local procedure UpdateWhseActivityLine(var WhseActivLine: Record "Warehouse Activity Line")
+    var
+        EntriesExist: Boolean;
+    begin
+        with WhseActivLine do
+            if CheckItemTracking(WhseActivLine) and
+                ("Activity Type" = "Activity Type"::"Invt. Put-away")
+            then
+                "Expiration Date" := ItemTrackingMgt.ExistingExpirationDate(
+                    "Item No.", "Variant Code", "Lot No.", "Serial No.", false, EntriesExist);
     end;
 
     local procedure PostWhseJnlLine(WhseActivLine: Record "Warehouse Activity Line")
@@ -546,7 +577,7 @@ codeunit 7324 "Whse.-Activity-Post"
         WMSMgt: Codeunit "WMS Management";
     begin
         with WhseActivLine do begin
-            WhseJnlLine.Init;
+            WhseJnlLine.Init();
             WhseJnlLine."Location Code" := "Location Code";
             WhseJnlLine."Item No." := "Item No.";
             WhseJnlLine."Registering Date" := WhseActivHeader."Posting Date";
@@ -619,8 +650,7 @@ codeunit 7324 "Whse.-Activity-Post"
             then
                 WhseJnlLine."Whse. Document Type" := WhseJnlLine."Whse. Document Type"::" ";
 
-            WhseJnlLine."Serial No." := "Serial No.";
-            WhseJnlLine."Lot No." := "Lot No.";
+            WhseJnlLine.CopyTrackingFromWhseActivityLine(WhseActivLine);
             WhseJnlLine."Warranty Date" := "Warranty Date";
             WhseJnlLine."Expiration Date" := "Expiration Date";
         end;
@@ -628,71 +658,78 @@ codeunit 7324 "Whse.-Activity-Post"
         OnAfterCreateWhseJnlLine(WhseJnlLine, WhseActivLine);
     end;
 
-    local procedure CreatePostedActivHeader(WhseActivHeader: Record "Warehouse Activity Header")
+    local procedure CreatePostedActivHeader(WhseActivHeader: Record "Warehouse Activity Header"; var PostedInvtPutAwayHeader: Record "Posted Invt. Put-away Header"; var PostedInvtPickHeader: Record "Posted Invt. Pick Header")
     var
         WhseComment: Record "Warehouse Comment Line";
         WhseComment2: Record "Warehouse Comment Line";
     begin
         if WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Put-away" then begin
-            PostedInvtPutAwayHdr.Init;
-            PostedInvtPutAwayHdr.TransferFields(WhseActivHeader);
-            PostedInvtPutAwayHdr."No." := '';
-            PostedInvtPutAwayHdr."Invt. Put-away No." := WhseActivHeader."No.";
-            PostedInvtPutAwayHdr."Source No." := PostedSourceNo;
-            PostedInvtPutAwayHdr."Source Type" := PostedSourceType;
-            PostedInvtPutAwayHdr.Insert(true);
+            PostedInvtPutAwayHeader.Init();
+            PostedInvtPutAwayHeader.TransferFields(WhseActivHeader);
+            PostedInvtPutAwayHeader."No." := '';
+            PostedInvtPutAwayHeader."Invt. Put-away No." := WhseActivHeader."No.";
+            PostedInvtPutAwayHeader."Source No." := PostedSourceNo;
+            PostedInvtPutAwayHeader."Source Type" := PostedSourceType;
+            OnBeforePostedInvtPutAwayHeaderInsert(PostedInvtPutAwayHeader, WhseActivHeader);
+            PostedInvtPutAwayHeader.Insert(true);
+            OnAfterPostedInvtPutAwayHeaderInsert(PostedInvtPutAwayHeader, WhseActivHeader);
         end else begin
-            PostedInvtPickHdr.Init;
-            PostedInvtPickHdr.TransferFields(WhseActivHeader);
-            PostedInvtPickHdr."No." := '';
-            PostedInvtPickHdr."Invt Pick No." := WhseActivHeader."No.";
-            PostedInvtPickHdr."Source No." := PostedSourceNo;
-            PostedInvtPickHdr."Source Type" := PostedSourceType;
-            PostedInvtPickHdr.Insert(true);
+            PostedInvtPickHeader.Init();
+            PostedInvtPickHeader.TransferFields(WhseActivHeader);
+            PostedInvtPickHeader."No." := '';
+            PostedInvtPickHeader."Invt Pick No." := WhseActivHeader."No.";
+            PostedInvtPickHeader."Source No." := PostedSourceNo;
+            PostedInvtPickHeader."Source Type" := PostedSourceType;
+            OnBeforePostedInvtPickHeaderInsert(PostedInvtPickHeader, WhseActivHeader);
+            PostedInvtPickHeader.Insert(true);
+            OnAfterPostedInvtPickHeaderInsert(PostedInvtPickHeader, WhseActivHeader);
         end;
 
         WhseComment.SetRange("Table Name", WhseComment."Table Name"::"Whse. Activity Header");
         WhseComment.SetRange(Type, WhseActivHeader.Type);
         WhseComment.SetRange("No.", WhseActivHeader."No.");
-        WhseComment.LockTable;
+        WhseComment.LockTable();
         if WhseComment.Find('-') then
             repeat
-                WhseComment2.Init;
+                WhseComment2.Init();
                 WhseComment2 := WhseComment;
                 if WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Put-away" then begin
                     WhseComment2."Table Name" := WhseComment2."Table Name"::"Posted Invt. Put-Away";
-                    WhseComment2."No." := PostedInvtPutAwayHdr."No.";
+                    WhseComment2."No." := PostedInvtPutAwayHeader."No.";
                 end else begin
                     WhseComment2."Table Name" := WhseComment2."Table Name"::"Posted Invt. Pick";
-                    WhseComment2."No." := PostedInvtPickHdr."No.";
+                    WhseComment2."No." := PostedInvtPickHeader."No.";
                 end;
                 WhseComment2.Type := WhseComment2.Type::" ";
-                WhseComment2.Insert;
+                WhseComment2.Insert();
             until WhseComment.Next = 0;
     end;
 
-    local procedure CreatePostedActivLine(WhseActivLine: Record "Warehouse Activity Line")
+    local procedure CreatePostedActivLine(WhseActivLine: Record "Warehouse Activity Line"; PostedInvtPutAwayHdr: Record "Posted Invt. Put-away Header"; PostedInvtPickHeader: Record "Posted Invt. Pick Header")
+    var
+        PostedInvtPutAwayLine: Record "Posted Invt. Put-away Line";
+        PostedInvtPickLine: Record "Posted Invt. Pick Line";
     begin
         if WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Put-away" then begin
-            PostedInvtPutAwayLine.Init;
+            PostedInvtPutAwayLine.Init();
             PostedInvtPutAwayLine.TransferFields(WhseActivLine);
             PostedInvtPutAwayLine."No." := PostedInvtPutAwayHdr."No.";
             PostedInvtPutAwayLine.Validate(Quantity, WhseActivLine."Qty. to Handle");
             OnBeforePostedInvtPutAwayLineInsert(PostedInvtPutAwayLine, WhseActivLine);
-            PostedInvtPutAwayLine.Insert;
+            PostedInvtPutAwayLine.Insert();
         end else begin
-            PostedInvtPickLine.Init;
+            PostedInvtPickLine.Init();
             PostedInvtPickLine.TransferFields(WhseActivLine);
-            PostedInvtPickLine."No." := PostedInvtPickHdr."No.";
+            PostedInvtPickLine."No." := PostedInvtPickHeader."No.";
             PostedInvtPickLine.Validate(Quantity, WhseActivLine."Qty. to Handle");
             OnBeforePostedInvtPickLineInsert(PostedInvtPickLine, WhseActivLine);
-            PostedInvtPickLine.Insert;
+            PostedInvtPickLine.Insert();
         end;
     end;
 
     local procedure PostSourceDoc()
     begin
-        TempWhseActivLine.Reset;
+        TempWhseActivLine.Reset();
         TempWhseActivLine.Find('-');
         InitSourceDocument;
         repeat
@@ -702,7 +739,9 @@ codeunit 7324 "Whse.-Activity-Post"
         PostSourceDocument(WhseActivHeader);
     end;
 
-    local procedure PostConsumption()
+    local procedure PostConsumption(var ProdOrder: Record "Production Order")
+    var
+        ProdOrderComp: Record "Prod. Order Component";
     begin
         with TempWhseActivLine do begin
             Reset;
@@ -710,7 +749,7 @@ codeunit 7324 "Whse.-Activity-Post"
             ProdOrder.Get("Source Subtype", "Source No.");
             repeat
                 ProdOrderComp.Get("Source Subtype", "Source No.", "Source Line No.", "Source Subline No.");
-                PostConsumptionLine;
+                PostConsumptionLine(ProdOrder, ProdOrderComp);
             until Next = 0;
 
             PostedSourceType := "Source Type";
@@ -719,15 +758,16 @@ codeunit 7324 "Whse.-Activity-Post"
         end;
     end;
 
-    local procedure PostConsumptionLine()
+    local procedure PostConsumptionLine(ProdOrder: Record "Production Order"; ProdOrderComp: Record "Prod. Order Component")
     var
         ItemJnlLine: Record "Item Journal Line";
+        ProdOrderLine: Record "Prod. Order Line";
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         ReserveProdOrderComp: Codeunit "Prod. Order Comp.-Reserve";
     begin
         with TempWhseActivLine do begin
             ProdOrderLine.Get("Source Subtype", "Source No.", "Source Line No.");
-            ItemJnlLine.Init;
+            ItemJnlLine.Init();
             ItemJnlLine.Validate("Entry Type", ItemJnlLine."Entry Type"::Consumption);
             ItemJnlLine.Validate("Posting Date", WhseActivHeader."Posting Date");
             ItemJnlLine."Source No." := ProdOrderLine."Item No.";
@@ -762,7 +802,9 @@ codeunit 7324 "Whse.-Activity-Post"
         end;
     end;
 
-    local procedure PostOutput()
+    local procedure PostOutput(var ProdOrder: Record "Production Order")
+    var
+        ProdOrderLine: Record "Prod. Order Line";
     begin
         with TempWhseActivLine do begin
             Reset;
@@ -770,7 +812,7 @@ codeunit 7324 "Whse.-Activity-Post"
             ProdOrder.Get("Source Subtype", "Source No.");
             repeat
                 ProdOrderLine.Get("Source Subtype", "Source No.", "Source Line No.");
-                PostOutputLine;
+                PostOutputLine(ProdOrder, ProdOrderLine);
             until Next = 0;
             PostedSourceType := "Source Type";
             PostedSourceSubType := "Source Subtype";
@@ -778,14 +820,14 @@ codeunit 7324 "Whse.-Activity-Post"
         end;
     end;
 
-    local procedure PostOutputLine()
+    local procedure PostOutputLine(ProdOrder: Record "Production Order"; ProdOrderLine: Record "Prod. Order Line")
     var
         ItemJnlLine: Record "Item Journal Line";
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         ReservProdOrderLine: Codeunit "Prod. Order Line-Reserve";
     begin
         with TempWhseActivLine do begin
-            ItemJnlLine.Init;
+            ItemJnlLine.Init();
             ItemJnlLine.Validate("Entry Type", ItemJnlLine."Entry Type"::Output);
             ItemJnlLine.Validate("Posting Date", WhseActivHeader."Posting Date");
             ItemJnlLine."Document No." := ProdOrder."No.";
@@ -803,7 +845,7 @@ codeunit 7324 "Whse.-Activity-Post"
             ItemJnlLine."Variant Code" := "Variant Code";
             ItemJnlLine.Description := Description;
             if ProdOrderLine."Routing No." <> '' then
-                ItemJnlLine.Validate("Operation No.", CalcLastOperationNo);
+                ItemJnlLine.Validate("Operation No.", CalcLastOperationNo(ProdOrderLine));
             ItemJnlLine.Validate("Output Quantity", "Qty. to Handle");
             ItemJnlLine."Source Code" := SourceCodeSetup."Output Journal";
             ItemJnlLine."Dimension Set ID" := ProdOrderLine."Dimension Set ID";
@@ -816,7 +858,7 @@ codeunit 7324 "Whse.-Activity-Post"
         end;
     end;
 
-    local procedure CalcLastOperationNo(): Code[10]
+    local procedure CalcLastOperationNo(ProdOrderLine: Record "Prod. Order Line"): Code[10]
     var
         ProdOrderRtngLine: Record "Prod. Order Routing Line";
         ProdOrderRouteManagement: Codeunit "Prod. Order Route Management";
@@ -852,6 +894,22 @@ codeunit 7324 "Whse.-Activity-Post"
             Item.Get(ItemNo);
     end;
 
+    local procedure LockPostedTables(WarehouseActivityHeader: Record "Warehouse Activity Header")
+    var
+        PostedInvtPutAwayHeader: Record "Posted Invt. Put-away Header";
+        PostedInvtPutAwayLine: Record "Posted Invt. Put-away Line";
+        PostedInvtPickHeader: Record "Posted Invt. Pick Header";
+        PostedInvtPickLine: Record "Posted Invt. Pick Line";
+    begin
+        if WarehouseActivityHeader.Type = WarehouseActivityHeader.Type::"Invt. Put-away" then begin
+            PostedInvtPutAwayHeader.LockTable();
+            PostedInvtPutAwayLine.LockTable();
+        end else begin
+            PostedInvtPickHeader.LockTable();
+            PostedInvtPickLine.LockTable();
+        end;
+    end;
+
     procedure ShowHideDialog(HideDialog2: Boolean)
     begin
         HideDialog := HideDialog2;
@@ -869,8 +927,7 @@ codeunit 7324 "Whse.-Activity-Post"
 
     local procedure CheckItemTracking(WhseActivLine2: Record "Warehouse Activity Line"): Boolean
     var
-        SNRequired: Boolean;
-        LNRequired: Boolean;
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
         Result: Boolean;
         IsHandled: Boolean;
     begin
@@ -879,18 +936,26 @@ codeunit 7324 "Whse.-Activity-Post"
             exit(Result);
 
         with WhseActivLine2 do begin
-            ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.", SNRequired, LNRequired, false);
-            if SNRequired then
+            ItemTrackingMgt.GetWhseItemTrkgSetup("Item No.", WhseItemTrackingSetup);
+            if WhseItemTrackingSetup."Serial No. Required" then
                 TestField("Serial No.");
-            if LNRequired then
+            if WhseItemTrackingSetup."Lot No. Required" then
                 TestField("Lot No.");
+            if ("Expiration Date" <> 0D) and ItemTrackingMgt.StrictExpirationPosting("Item No.") then
+                if WhseActivHeader."Posting Date" > "Expiration Date" then
+                    FieldError("Expiration Date", PostingDateErr);
         end;
 
-        exit(SNRequired or LNRequired);
+        exit(WhseItemTrackingSetup.TrackingRequired());
+    end;
+
+    procedure SetSuppressCommit(NewSuppressCommit: Boolean)
+    begin
+        SuppressCommit := NewSuppressCommit;
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCode(var WarehouseActivityLine: Record "Warehouse Activity Line")
+    local procedure OnAfterCode(var WarehouseActivityLine: Record "Warehouse Activity Line"; var SuppressCommit: Boolean; PrintDoc: Boolean)
     begin
     end;
 
@@ -915,6 +980,16 @@ codeunit 7324 "Whse.-Activity-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterPostedInvtPickHeaderInsert(var PostedInvtPickHeader: Record "Posted Invt. Pick Header"; WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostedInvtPutAwayHeaderInsert(var PostedInvtPutAwayHeader: Record "Posted Invt. Put-Away Header"; WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterPurchLineModify(var PurchaseLine: Record "Purchase Line")
     begin
     end;
@@ -935,7 +1010,7 @@ codeunit 7324 "Whse.-Activity-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCode(var WarehouseActivityLine: Record "Warehouse Activity Line")
+    local procedure OnBeforeCode(var WarehouseActivityLine: Record "Warehouse Activity Line"; var SuppressCommit: Boolean)
     begin
     end;
 
@@ -960,12 +1035,32 @@ codeunit 7324 "Whse.-Activity-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePostedInvtPickHeaderInsert(var PostedInvtPickHeader: Record "Posted Invt. Pick Header"; WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforePostedInvtPickLineInsert(var PostedInvtPickLine: Record "Posted Invt. Pick Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePostedInvtPutAwayHeaderInsert(var PostedInvtPutAwayHeader: Record "Posted Invt. Put-away Header"; WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforePostedInvtPutAwayLineInsert(var PostedInvtPutAwayLine: Record "Posted Invt. Put-away Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostSourceDocument(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var PostedSourceType: Integer; var PostedSourceNo: Code[20]; var PostedSourceSubType: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostWhseActivLine(WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var PostedSourceNo: Code[20]; var PostedSourceType: Integer; var PostedSourceSubType: Integer; var IsHandled: Boolean)
     begin
     end;
 
@@ -981,6 +1076,11 @@ codeunit 7324 "Whse.-Activity-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTempWhseActivLineInsert(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; WarehouseActivityLine: Record "Warehouse Activity Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTempWhseActivLineModify(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; WarehouseActivityLine: Record "Warehouse Activity Line")
     begin
     end;
 
@@ -1001,6 +1101,16 @@ codeunit 7324 "Whse.-Activity-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostOutputLineOnAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; ProdOrderLine: Record "Prod. Order Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostWhseActivityLineOnBeforePosting(var WhseActivityHeader: Record "Warehouse Activity Header"; var WhseActivityLine: Record "Warehouse Activity Line"; var PostedSourceNo: Code[20]; var PostedSourceType: Integer; var PostedSourceSubType: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateSourceDocumentOnAfterGetPurchLine(var PurchaseLine: Record "Purchase Line"; TempWhseActivLine: Record "Warehouse Activity Line" temporary)
     begin
     end;
 

@@ -27,7 +27,7 @@ report 11012 "Intrastat - Form DE"
                 column(FORMAT_TODAY_0_4_; Format(Today, 0, 4))
                 {
                 }
-                column(DataItem1140002; StrSubstNo(Text1140002, CopyStr("Intrastat Jnl. Batch"."Statistics Period", 3, 2) + CopyStr("Intrastat Jnl. Batch"."Statistics Period", 1, 2)))
+                column(STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period; StrSubstNo(Text1140002, CopyStr("Intrastat Jnl. Batch"."Statistics Period", 3, 2) + CopyStr("Intrastat Jnl. Batch"."Statistics Period", 1, 2)))
                 {
                 }
                 column(COMPANYNAME; COMPANYPROPERTY.DisplayName)
@@ -72,9 +72,12 @@ report 11012 "Intrastat - Form DE"
                 column(Intrastat_Jnl__Line__Transport_Method_; "Transport Method")
                 {
                 }
-                column(Intrastat_Jnl__Line__Total_Weight_; Transctotal)
+                column(Intrastat_Jnl__Line__Total_Weight_; Transtotal)
                 {
                     DecimalPlaces = 0 : 0;
+                }
+                column(Intrastat_Jnl__Line__Total_Weight_Rounded_; TranstotalRounded)
+                {
                 }
                 column(Intrastat_Jnl__Line_Quantity; Quantity)
                 {
@@ -94,6 +97,9 @@ report 11012 "Intrastat - Form DE"
                 column(SumTotalWeight; SumTotalWeight)
                 {
                     DecimalPlaces = 0 : 0;
+                }
+                column(SumTotalWeightRounded; SumTotalWeightRounded)
+                {
                 }
                 column(Intrastat_Jnl__Line__Statistical_Value__Control1140038; "Statistical Value")
                 {
@@ -167,7 +173,7 @@ report 11012 "Intrastat - Form DE"
 
                 trigger OnAfterGetRecord()
                 var
-                    OldTariffNo: Code[10];
+                    OldTariffNo: Code[20];
                 begin
                     if ("Tariff No." = '') and
                        ("Country/Region Code" = '') and
@@ -177,7 +183,7 @@ report 11012 "Intrastat - Form DE"
                        ("Transaction Specification" = '') and
                        ("Total Weight" = 0)
                     then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                     OldTariffNo := "Tariff No.";
                     "Tariff No." := DelChr("Tariff No.");
@@ -196,7 +202,8 @@ report 11012 "Intrastat - Form DE"
                     else
                         Quantity := 0;
                     "Tariff No." := OldTariffNo;
-                    SumTotalWeight := SumTotalWeight + Round("Total Weight", 1);
+                    SumTotalWeight := SumTotalWeight + "Total Weight";
+                    SumTotalWeightRounded := Round(SumTotalWeight, 1);
 
                     Country.Get("Country/Region Code");
                     Country.TestField("Intrastat Code");
@@ -217,17 +224,18 @@ report 11012 "Intrastat - Form DE"
                        ("Intrastat Jnl. Line"."Country/Region of Origin Code" <> IntrastatJnlLine1."Country/Region of Origin Code")
                     then begin
                         NoOfRecords := NoOfRecords + 1;
-                        Transctotal := 0;
+                        Transtotal := 0;
                     end;
                     IntrastatJnlLine1 := "Intrastat Jnl. Line";
-                    Transctotal := Transctotal + Round("Total Weight", 1);
+                    Transtotal := Transtotal + "Total Weight";
+                    TranstotalRounded := Round(Transtotal, 1);
                 end;
             }
 
             trigger OnAfterGetRecord()
             begin
                 // Code moved from Section
-                GLSetup.Get;
+                GLSetup.Get();
                 if "Intrastat Jnl. Batch"."Amounts in Add. Currency" then begin
                     GLSetup.TestField("Additional Reporting Currency");
                     HeaderText := StrSubstNo(Text1140003, GLSetup."Additional Reporting Currency");
@@ -263,7 +271,7 @@ report 11012 "Intrastat - Form DE"
         if not ("Intrastat Jnl. Line".GetRangeMin(Type) = "Intrastat Jnl. Line".GetRangeMax(Type)) then
             "Intrastat Jnl. Line".FieldError(Type, Text1140000);
 
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         VATIDNo := CopyStr(DelChr(UpperCase(CompanyInfo."Registration No."), '=', Text1140000), 1, 11);
     end;
 
@@ -282,7 +290,8 @@ report 11012 "Intrastat - Form DE"
         VATIDNo: Code[11];
         OriginCountryIntrastatCode: Code[10];
         SumTotalWeight: Decimal;
-        Transctotal: Decimal;
+        SumTotalWeightRounded: Integer;
+        Transtotal: Decimal;
         Intrastat___FormCaptionLbl: Label 'Intrastat - Form';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         VATIDNoCaptionLbl: Label 'VAT Reg. No.';
@@ -295,5 +304,6 @@ report 11012 "Intrastat - Form DE"
         OriginCountry__Intrastat_Code_CaptionLbl: Label 'Country of Origin Code';
         Intrastat_Jnl__Line__Total__Caption_Control1140036Lbl: Label 'Total';
         NoOfRecordsCaptionLbl: Label 'No. of Entries';
+        TranstotalRounded: Integer;
 }
 

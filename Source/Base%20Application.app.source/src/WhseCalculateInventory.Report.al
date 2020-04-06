@@ -13,7 +13,7 @@ report 7390 "Whse. Calculate Inventory"
             trigger OnAfterGetRecord()
             begin
                 if SkipCycleSKU("Location Code", "Item No.", "Variant Code") then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 if not HideValidationDialog then
                     Window.Update;
@@ -38,6 +38,8 @@ report 7390 "Whse. Calculate Inventory"
 
                 SetRange("Location Code", WhseJnlLine."Location Code");
 
+                OnBinContentOnBeforePreDataItem("Bin Content", WhseJnlLine);
+
                 WhseJnlTemplate.Get(WhseJnlLine."Journal Template Name");
                 WhseJnlBatch.Get(
                   WhseJnlLine."Journal Template Name",
@@ -50,7 +52,7 @@ report 7390 "Whse. Calculate Inventory"
                         if not WhseJnlLine.FindFirst then
                             NextDocNo :=
                               NoSeriesMgt.GetNextNo(WhseJnlBatch."No. Series", RegisteringDate, false);
-                        WhseJnlLine.Init;
+                        WhseJnlLine.Init();
                     end;
                     if NextDocNo = '' then
                         Error(Text001, WhseJnlLine.FieldCaption("Whse. Document No."));
@@ -73,7 +75,7 @@ report 7390 "Whse. Calculate Inventory"
                 if ("Bin Code" = Location."Adjustment Bin Code") or
                    SkipCycleSKU("Location Code", "Item No.", "Variant Code")
                 then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 BinContent.CopyFilters("Bin Content");
                 BinContent.SetRange("Location Code", "Location Code");
@@ -81,9 +83,9 @@ report 7390 "Whse. Calculate Inventory"
                 BinContent.SetRange("Variant Code", "Variant Code");
                 BinContent.SetRange("Unit of Measure Code", "Unit of Measure Code");
                 if not BinContent.IsEmpty then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
-                TempBinContent.Init;
+                TempBinContent.Init();
                 TempBinContent."Location Code" := "Location Code";
                 TempBinContent."Item No." := "Item No.";
                 TempBinContent."Zone Code" := "Zone Code";
@@ -92,12 +94,12 @@ report 7390 "Whse. Calculate Inventory"
                 TempBinContent."Unit of Measure Code" := "Unit of Measure Code";
                 TempBinContent."Quantity (Base)" := 0;
                 if not TempBinContent.Find then
-                    TempBinContent.Insert;
+                    TempBinContent.Insert();
             end;
 
             trigger OnPostDataItem()
             begin
-                TempBinContent.Reset;
+                TempBinContent.Reset();
                 if TempBinContent.FindSet then
                     repeat
                         InsertWhseJnlLine(TempBinContent);
@@ -109,7 +111,7 @@ report 7390 "Whse. Calculate Inventory"
                 if ("Bin Content".GetFilter("Zone Code") = '') and
                    ("Bin Content".GetFilter("Bin Code") = '')
                 then
-                    CurrReport.Break;
+                    CurrReport.Break();
 
                 "Bin Content".CopyFilter("Location Code", "Location Code");
                 "Bin Content".CopyFilter("Zone Code", "Zone Code");
@@ -120,8 +122,8 @@ report 7390 "Whse. Calculate Inventory"
                 "Bin Content".CopyFilter("Bin Type Code", "Bin Type Code");
                 "Bin Content".CopyFilter("Lot No. Filter", "Lot No.");
                 "Bin Content".CopyFilter("Serial No. Filter", "Serial No.");
-                TempBinContent.Reset;
-                TempBinContent.DeleteAll;
+                TempBinContent.Reset();
+                TempBinContent.DeleteAll();
             end;
         }
     }
@@ -180,6 +182,11 @@ report 7390 "Whse. Calculate Inventory"
     {
     }
 
+    trigger OnPostReport()
+    begin
+        OnAfterOnPostReport(WhseJnlLine);
+    end;
+
     var
         Text001: Label 'Enter the %1.';
         Text002: Label 'Processing bins    #1##########';
@@ -230,14 +237,14 @@ report 7390 "Whse. Calculate Inventory"
     begin
         with WhseJnlLine do begin
             if NextLineNo = 0 then begin
-                LockTable;
+                LockTable();
                 SetRange("Journal Template Name", "Journal Template Name");
                 SetRange("Journal Batch Name", "Journal Batch Name");
                 SetRange("Location Code", "Location Code");
                 if FindLast then
                     NextLineNo := "Line No.";
 
-                SourceCodeSetup.Get;
+                SourceCodeSetup.Get();
             end;
 
             GetLocation(BinContent."Location Code");
@@ -252,8 +259,7 @@ report 7390 "Whse. Calculate Inventory"
             WhseEntry.SetRange("Unit of Measure Code", BinContent."Unit of Measure Code");
             if WhseEntry.Find('-') then;
             repeat
-                WhseEntry.SetRange("Lot No.", WhseEntry."Lot No.");
-                WhseEntry.SetRange("Serial No.", WhseEntry."Serial No.");
+                WhseEntry.SetTrackingFilterFromWhseEntry(WhseEntry);
                 WhseEntry.CalcSums("Qty. (Base)");
                 if (WhseEntry."Qty. (Base)" <> 0) or ZeroQty then begin
                     ItemUOM.Get(BinContent."Item No.", BinContent."Unit of Measure Code");
@@ -276,8 +282,7 @@ report 7390 "Whse. Calculate Inventory"
                     Validate("Bin Code", BinContent."Bin Code");
                     Validate("Source Code", SourceCodeSetup."Whse. Phys. Invt. Journal");
                     Validate("Unit of Measure Code", BinContent."Unit of Measure Code");
-                    "Serial No." := WhseEntry."Serial No.";
-                    "Lot No." := WhseEntry."Lot No.";
+                    CopyTrackingFromWhseEntry(WhseEntry);
                     "Warranty Date" := WhseEntry."Warranty Date";
                     ExpDate := ItemTrackingMgt.ExistingExpirationDate("Item No.", "Variant Code", "Lot No.", "Serial No.", false, EntriesExist);
                     if EntriesExist then
@@ -302,13 +307,12 @@ report 7390 "Whse. Calculate Inventory"
                     "Phys Invt Counting Period Code" := PhysInvtCountCode;
                     "Phys Invt Counting Period Type" := CycleSourceType;
 
-                    OnBeforeWhseJnlLineInsert(WhseJnlLine, WhseEntry);
+                    OnBeforeWhseJnlLineInsert(WhseJnlLine, WhseEntry, NextLineNo);
                     Insert(true);
                     OnAfterWhseJnlLineInsert(WhseJnlLine);
                 end;
                 if WhseEntry.Find('+') then;
-                WhseEntry.SetRange("Lot No.");
-                WhseEntry.SetRange("Serial No.");
+                WhseEntry.ClearTrackingFilter;
             until WhseEntry.Next = 0;
         end;
     end;
@@ -358,12 +362,22 @@ report 7390 "Whse. Calculate Inventory"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterOnPostReport(var WarehouseJournalLine: Record "Warehouse Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterWhseJnlLineInsert(var WarehouseJournalLine: Record "Warehouse Journal Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeWhseJnlLineInsert(var WarehouseJournalLine: Record "Warehouse Journal Line"; WarehouseEntry: Record "Warehouse Entry")
+    local procedure OnBeforeWhseJnlLineInsert(var WarehouseJournalLine: Record "Warehouse Journal Line"; var WarehouseEntry: Record "Warehouse Entry"; var NextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBinContentOnBeforePreDataItem(var BinContent: Record "Bin Content"; var WarehouseJournalLine: Record "Warehouse Journal Line")
     begin
     end;
 }

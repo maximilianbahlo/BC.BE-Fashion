@@ -67,13 +67,13 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period__3_2____COPYSTR__Intrastat_Jnl__Batch___Statistics_Period__1_2__">
+                        <Textbox Name="STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period">
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period__3_2____COPYSTR__Intrastat_Jnl__Batch___Statistics_Period__1_2__.Value</Value>
+                                  <Value>=Fields!STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period.Value</Value>
                                   <Style>
                                     <Color>#ff0000</Color>
                                   </Style>
@@ -1098,7 +1098,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!Intrastat_Jnl__Line__Total_Weight_.Value)</Value>
+                                  <Value>=Last(Fields!Intrastat_Jnl__Line__Total_Weight_Rounded_.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!Intrastat_Jnl__Line__Total_Weight_Format.Value</Format>
@@ -1342,7 +1342,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!SumTotalWeight.Value)</Value>
+                                  <Value>=Last(Fields!SumTotalWeightRounded.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -1771,13 +1771,13 @@
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
-            <Textbox Name="STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period__3_2____COPYSTR__Intrastat_Jnl__Batch___Statistics_Period__1_2__1">
+            <Textbox Name="STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period1">
               <KeepTogether>true</KeepTogether>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=ReportItems!STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period__3_2____COPYSTR__Intrastat_Jnl__Batch___Statistics_Period__1_2__.Value</Value>
+                      <Value>=ReportItems!STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period.Value</Value>
                       <Style>
                         <FontSize>7pt</FontSize>
                       </Style>
@@ -2034,8 +2034,8 @@ End Function
         <Field Name="FORMAT_TODAY_0_4_">
           <DataField>FORMAT_TODAY_0_4_</DataField>
         </Field>
-        <Field Name="DataItem1140002">
-          <DataField>DataItem1140002</DataField>
+        <Field Name="STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period">
+          <DataField>STRSUBSTNO_Text1140002_COPYSTR__Intrastat_Jnl__Batch___Statistics_Period</DataField>
         </Field>
         <Field Name="COMPANYNAME">
           <DataField>COMPANYNAME</DataField>
@@ -2085,6 +2085,9 @@ End Function
         <Field Name="Intrastat_Jnl__Line__Total_Weight_Format">
           <DataField>Intrastat_Jnl__Line__Total_Weight_Format</DataField>
         </Field>
+        <Field Name="Intrastat_Jnl__Line__Total_Weight_Rounded_">
+          <DataField>Intrastat_Jnl__Line__Total_Weight_Rounded_</DataField>
+        </Field>
         <Field Name="Intrastat_Jnl__Line_Quantity">
           <DataField>Intrastat_Jnl__Line_Quantity</DataField>
         </Field>
@@ -2111,6 +2114,9 @@ End Function
         </Field>
         <Field Name="SumTotalWeightFormat">
           <DataField>SumTotalWeightFormat</DataField>
+        </Field>
+        <Field Name="SumTotalWeightRounded">
+          <DataField>SumTotalWeightRounded</DataField>
         </Field>
         <Field Name="Intrastat_Jnl__Line__Statistical_Value__Control1140038">
           <DataField>Intrastat_Jnl__Line__Statistical_Value__Control1140038</DataField>

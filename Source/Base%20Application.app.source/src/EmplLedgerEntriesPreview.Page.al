@@ -220,7 +220,7 @@ page 5239 "Empl. Ledger Entries Preview"
         if TempDetailedEmplLedgEntry2.FindSet then
             repeat
                 TempDetailedEmplLedgEntry := TempDetailedEmplLedgEntry2;
-                TempDetailedEmplLedgEntry.Insert;
+                TempDetailedEmplLedgEntry.Insert();
             until TempDetailedEmplLedgEntry2.Next = 0;
     end;
 

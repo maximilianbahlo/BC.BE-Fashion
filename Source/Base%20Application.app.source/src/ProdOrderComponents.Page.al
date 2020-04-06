@@ -593,7 +593,7 @@ page 99000818 "Prod. Order Components"
     var
         ReserveProdOrderComp: Codeunit "Prod. Order Comp.-Reserve";
     begin
-        Commit;
+        Commit();
         if not ReserveProdOrderComp.DeleteLineConfirm(Rec) then
             exit(false);
         ReserveProdOrderComp.DeleteLine(Rec);

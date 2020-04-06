@@ -28,10 +28,11 @@ codeunit 443 "Sales-Post Prepayment (Yes/No)"
 
             PostPrepmtDocument(SalesHeader, "Document Type"::Invoice);
 
-            if Print then
+            if Print then begin
+                Commit();
                 GetReport(SalesHeader, 0);
+            end;
 
-            Commit;
             OnAfterPostPrepmtInvoiceYN(SalesHeader);
 
             SalesHeader2 := SalesHeader;
@@ -55,7 +56,7 @@ codeunit 443 "Sales-Post Prepayment (Yes/No)"
             if Print then
                 GetReport(SalesHeader, 1);
 
-            Commit;
+            Commit();
             OnAfterPostPrepmtCrMemoYN(SalesHeader);
 
             SalesHeader2 := SalesHeader;
@@ -72,7 +73,7 @@ codeunit 443 "Sales-Post Prepayment (Yes/No)"
 
         ErrorMessageMgt.Activate(ErrorMessageHandler);
         SalesPostPrepayments.SetDocumentType(PrepmtDocumentType);
-        Commit;
+        Commit();
         if not SalesPostPrepayments.Run(SalesHeader) then
             ErrorMessageHandler.ShowErrors;
     end;

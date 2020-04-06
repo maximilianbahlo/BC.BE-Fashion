@@ -1,5 +1,8 @@
 codeunit 7000 "Sales Price Calc. Mgt."
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+    ObsoleteTag = '16.0';
 
     trigger OnRun()
     begin
@@ -60,7 +63,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                         Item.Get("No.");
                         SalesLinePriceExists(SalesHeader, SalesLine, false);
                         CalcBestUnitPrice(TempSalesPrice);
-                        OnAfterFindSalesLineItemPrice(SalesLine, TempSalesPrice, FoundSalesPrice);
+                        OnAfterFindSalesLineItemPrice(SalesLine, TempSalesPrice, FoundSalesPrice, CalledByFieldNo);
                         if FoundSalesPrice or
                            not ((CalledByFieldNo = FieldNo(Quantity)) or
                                 (CalledByFieldNo = FieldNo("Variant Code")))
@@ -111,7 +114,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                     (CalledByFieldNo = FieldNo("Variant Code")))
             then
                 Validate("Unit Amount", TempSalesPrice."Unit Price");
-            OnAfterFindItemJnlLinePrice(ItemJnlLine, TempSalesPrice, CalledByFieldNo);
+            OnAfterFindItemJnlLinePrice(ItemJnlLine, TempSalesPrice, CalledByFieldNo, FoundSalesPrice);
         end;
     end;
 
@@ -315,8 +318,11 @@ codeunit 7000 "Sales Price Calc. Mgt."
     var
         BestSalesPrice: Record "Sales Price";
         BestSalesPriceFound: Boolean;
+        IsHandled: Boolean;
     begin
-        OnBeforeCalcBestUnitPrice(SalesPrice);
+        OnBeforeCalcBestUnitPrice(SalesPrice, IsHandled);
+        if IsHandled then
+            exit;
 
         with SalesPrice do begin
             FoundSalesPrice := FindSet;
@@ -372,7 +378,13 @@ codeunit 7000 "Sales Price Calc. Mgt."
     procedure CalcBestLineDisc(var SalesLineDisc: Record "Sales Line Discount")
     var
         BestSalesLineDisc: Record "Sales Line Discount";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcBestLineDisc(SalesLineDisc, Item, IsHandled);
+        if IsHandled then
+            exit;
+
         with SalesLineDisc do begin
             if FindSet then
                 repeat
@@ -400,8 +412,8 @@ codeunit 7000 "Sales Price Calc. Mgt."
         if not ToSalesPrice.IsTemporary then
             Error(TempTableErr);
 
-        ToSalesPrice.Reset;
-        ToSalesPrice.DeleteAll;
+        ToSalesPrice.Reset();
+        ToSalesPrice.DeleteAll();
 
         OnBeforeFindSalesPrice(
           ToSalesPrice, FromSalesPrice, QtyPerUOM, Qty, CustNo, ContNo, CustPriceGrCode, CampaignNo,
@@ -470,8 +482,8 @@ codeunit 7000 "Sales Price Calc. Mgt."
                     SetFilter("Unit of Measure Code", '%1|%2', UOM, '');
             end;
 
-            ToSalesLineDisc.Reset;
-            ToSalesLineDisc.DeleteAll;
+            ToSalesLineDisc.Reset();
+            ToSalesLineDisc.DeleteAll();
             for "Sales Type" := "Sales Type"::Customer to "Sales Type"::Campaign do
                 if ("Sales Type" = "Sales Type"::"All Customers") or
                    (("Sales Type" = "Sales Type"::Customer) and (CustNo <> '')) or
@@ -522,30 +534,28 @@ codeunit 7000 "Sales Price Calc. Mgt."
 
     procedure CopySalesPrice(var SalesPrice: Record "Sales Price")
     begin
-        SalesPrice.DeleteAll;
+        SalesPrice.DeleteAll();
         CopySalesPriceToSalesPrice(TempSalesPrice, SalesPrice);
     end;
 
     local procedure CopySalesPriceToSalesPrice(var FromSalesPrice: Record "Sales Price"; var ToSalesPrice: Record "Sales Price")
     begin
-        with ToSalesPrice do begin
+        with ToSalesPrice do
             if FromSalesPrice.FindSet then
                 repeat
                     ToSalesPrice := FromSalesPrice;
                     Insert;
                 until FromSalesPrice.Next = 0;
-        end;
     end;
 
     local procedure CopySalesDiscToSalesDisc(var FromSalesLineDisc: Record "Sales Line Discount"; var ToSalesLineDisc: Record "Sales Line Discount")
     begin
-        with ToSalesLineDisc do begin
+        with ToSalesLineDisc do
             if FromSalesLineDisc.FindSet then
                 repeat
                     ToSalesLineDisc := FromSalesLineDisc;
                     Insert;
                 until FromSalesLineDisc.Next = 0;
-        end;
     end;
 
     procedure SetItem(ItemNo: Code[20])
@@ -572,7 +582,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
             CurrencyFactor := CurrencyFactor2;
             ExchRateDate := ExchRateDate2;
         end else
-            GLSetup.Get;
+            GLSetup.Get();
     end;
 
     procedure SetVAT(PriceInclVAT2: Boolean; VATPerCent2: Decimal; VATCalcType2: Option; VATBusPostingGr2: Code[20])
@@ -589,7 +599,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
         QtyPerUOM := QtyPerUoM2;
     end;
 
-    local procedure SetLineDisc(LineDiscPerCent2: Decimal; AllowLineDisc2: Boolean; AllowInvDisc2: Boolean)
+    procedure SetLineDisc(LineDiscPerCent2: Decimal; AllowLineDisc2: Boolean; AllowInvDisc2: Boolean)
     begin
         LineDiscPerCent := LineDiscPerCent2;
         AllowLineDisc := AllowLineDisc2;
@@ -603,7 +613,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
         exit(MinQty <= Qty);
     end;
 
-    local procedure ConvertPriceToVAT(FromPricesInclVAT: Boolean; FromVATProdPostingGr: Code[20]; FromVATBusPostingGr: Code[20]; var UnitPrice: Decimal)
+    procedure ConvertPriceToVAT(FromPricesInclVAT: Boolean; FromVATProdPostingGr: Code[20]; FromVATBusPostingGr: Code[20]; var UnitPrice: Decimal)
     var
         VATPostingSetup: Record "VAT Posting Setup";
     begin
@@ -646,7 +656,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
             UnitPrice := UnitPrice * QtyPerUOM;
     end;
 
-    local procedure ConvertPriceLCYToFCY(CurrencyCode: Code[10]; var UnitPrice: Decimal)
+    procedure ConvertPriceLCYToFCY(CurrencyCode: Code[10]; var UnitPrice: Decimal)
     var
         CurrExchRate: Record "Currency Exchange Rate";
     begin
@@ -659,17 +669,25 @@ codeunit 7000 "Sales Price Calc. Mgt."
             UnitPrice := Round(UnitPrice, GLSetup."Unit-Amount Rounding Precision");
     end;
 
-    local procedure CalcLineAmount(SalesPrice: Record "Sales Price"): Decimal
+    local procedure CalcLineAmount(SalesPrice: Record "Sales Price") LineAmount: Decimal
     begin
-        with SalesPrice do begin
+        with SalesPrice do
             if "Allow Line Disc." then
-                exit("Unit Price" * (1 - LineDiscPerCent / 100));
-            exit("Unit Price");
-        end;
+                LineAmount := "Unit Price" * (1 - LineDiscPerCent / 100)
+            else
+                LineAmount := "Unit Price";
+        OnAfterCalcLineAmount(SalesPrice, LineAmount);
     end;
 
     procedure GetSalesLinePrice(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetSalesLinePrice(SalesHeader, SalesLine, IsHandled);
+        if IsHandled then
+            exit;
+
         SalesLinePriceExists(SalesHeader, SalesLine, true);
 
         with SalesLine do
@@ -723,8 +741,13 @@ codeunit 7000 "Sales Price Calc. Mgt."
     end;
 
     procedure GetSalesLineLineDisc(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    var
+        IsHandled: Boolean;
     begin
-        OnBeforeGetSalesLineLineDisc(SalesHeader, SalesLine);
+        IsHandled := false;
+        OnBeforeGetSalesLineLineDisc(SalesHeader, SalesLine, IsHandled);
+        if IsHandled then
+            exit;
 
         SalesLineLineDiscExists(SalesHeader, SalesLine, true);
 
@@ -912,7 +935,8 @@ codeunit 7000 "Sales Price Calc. Mgt."
         exit(CustNo);
     end;
 
-    local procedure ServLinePriceExists(ServHeader: Record "Service Header"; var ServLine: Record "Service Line"; ShowAll: Boolean): Boolean
+    [Scope('OnPrem')]
+    procedure ServLinePriceExists(ServHeader: Record "Service Header"; var ServLine: Record "Service Line"; ShowAll: Boolean): Boolean
     var
         IsHandled: Boolean;
     begin
@@ -931,7 +955,8 @@ codeunit 7000 "Sales Price Calc. Mgt."
         exit(false);
     end;
 
-    local procedure ServLineLineDiscExists(ServHeader: Record "Service Header"; var ServLine: Record "Service Line"; ShowAll: Boolean): Boolean
+    [Scope('OnPrem')]
+    procedure ServLineLineDiscExists(ServHeader: Record "Service Header"; var ServLine: Record "Service Line"; ShowAll: Boolean): Boolean
     begin
         with ServLine do
             if (Type = Type::Item) and Item.Get("No.") then begin
@@ -950,24 +975,30 @@ codeunit 7000 "Sales Price Calc. Mgt."
     var
         FromCampaignTargetGr: Record "Campaign Target Group";
         Cont: Record Contact;
+        IsHandled: Boolean;
     begin
         if not ToCampaignTargetGr.IsTemporary then
             Error(TempTableErr);
 
+        IsHandled := false;
+        OnBeforeActivatedCampaignExists(ToCampaignTargetGr, CustNo, ContNo, CampaignNo, IsHandled);
+        IF IsHandled then
+            exit;
+
         with FromCampaignTargetGr do begin
-            ToCampaignTargetGr.Reset;
-            ToCampaignTargetGr.DeleteAll;
+            ToCampaignTargetGr.Reset();
+            ToCampaignTargetGr.DeleteAll();
 
             if CampaignNo <> '' then begin
                 ToCampaignTargetGr."Campaign No." := CampaignNo;
-                ToCampaignTargetGr.Insert;
+                ToCampaignTargetGr.Insert();
             end else begin
                 SetRange(Type, Type::Customer);
                 SetRange("No.", CustNo);
                 if FindSet then
                     repeat
                         ToCampaignTargetGr := FromCampaignTargetGr;
-                        ToCampaignTargetGr.Insert;
+                        ToCampaignTargetGr.Insert();
                     until Next = 0
                 else
                     if Cont.Get(ContNo) then begin
@@ -976,7 +1007,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                         if FindSet then
                             repeat
                                 ToCampaignTargetGr := FromCampaignTargetGr;
-                                ToCampaignTargetGr.Insert;
+                                ToCampaignTargetGr.Insert();
                             until Next = 0;
                     end;
             end;
@@ -1124,6 +1155,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                         JobItemPrice.SetRange("Unit of Measure Code", "Unit of Measure Code");
                         JobItemPrice.SetRange("Currency Code", "Currency Code");
                         JobItemPrice.SetRange("Job Task No.", "Job Task No.");
+                        OnJobPlanningLineFindJTPriceOnAfterSetJobItemPriceFilters(JobItemPrice, JobPlanningLine);
                         if JobItemPrice.FindFirst then
                             CopyJobItemPriceToJobPlanLine(JobPlanningLine, JobItemPrice)
                         else begin
@@ -1141,6 +1173,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                         JobResPrice.SetRange("Job No.", "Job No.");
                         JobResPrice.SetRange("Currency Code", "Currency Code");
                         JobResPrice.SetRange("Job Task No.", "Job Task No.");
+                        OnJobPlanningLineFindJTPriceOnAfterSetJobResPriceFilters(JobResPrice, JobPlanningLine);
                         case true of
                             JobPlanningLineFindJobResPrice(JobPlanningLine, JobResPrice, JobResPrice.Type::Resource):
                                 CopyJobResPriceToJobPlanLine(JobPlanningLine, JobResPrice);
@@ -1167,6 +1200,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                         JobGLAccPrice.SetRange("G/L Account No.", "No.");
                         JobGLAccPrice.SetRange("Currency Code", "Currency Code");
                         JobGLAccPrice.SetRange("Job Task No.", "Job Task No.");
+                        OnJobPlanningLineFindJTPriceOnAfterSetJobGLAccPriceFilters(JobGLAccPrice, JobPlanningLine);
                         if JobGLAccPrice.FindFirst then
                             CopyJobGLAccPriceToJobPlanLine(JobPlanningLine, JobGLAccPrice)
                         else begin
@@ -1347,6 +1381,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                         JobItemPrice.SetRange("Unit of Measure Code", "Unit of Measure Code");
                         JobItemPrice.SetRange("Currency Code", "Currency Code");
                         JobItemPrice.SetRange("Job Task No.", "Job Task No.");
+                        OnJobJnlLineFindJTPriceOnAfterSetJobItemPriceFilters(JobItemPrice, JobJnlLine);
                         if JobItemPrice.FindFirst then
                             CopyJobItemPriceToJobJnlLine(JobJnlLine, JobItemPrice)
                         else begin
@@ -1518,7 +1553,12 @@ codeunit 7000 "Sales Price Calc. Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFindItemJnlLinePrice(var ItemJournalLine: Record "Item Journal Line"; var SalesPrice: Record "Sales Price"; CalledByFieldNo: Integer)
+    local procedure OnAfterCalcLineAmount(SalesPrice: Record "Sales Price"; var LineAmount: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFindItemJnlLinePrice(var ItemJournalLine: Record "Item Journal Line"; var SalesPrice: Record "Sales Price"; CalledByFieldNo: Integer; FoundSalesPrice: Boolean)
     begin
     end;
 
@@ -1563,7 +1603,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFindSalesLineItemPrice(var SalesLine: Record "Sales Line"; var TempSalesPrice: Record "Sales Price" temporary; var FoundSalesPrice: Boolean)
+    local procedure OnAfterFindSalesLineItemPrice(var SalesLine: Record "Sales Line"; var TempSalesPrice: Record "Sales Price" temporary; var FoundSalesPrice: Boolean; CalledByFieldNo: Integer)
     begin
     end;
 
@@ -1648,7 +1688,17 @@ codeunit 7000 "Sales Price Calc. Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCalcBestUnitPrice(var SalesPrice: Record "Sales Price")
+    local procedure OnBeforeActivatedCampaignExists(var ToCampaignTargetGr: Record "Campaign Target Group"; CustNo: Code[20]; ContNo: Code[20]; CampaignNo: Code[20]; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcBestLineDisc(var SalesLineDisc: Record "Sales Line Discount"; Item: Record Item; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcBestUnitPrice(var SalesPrice: Record "Sales Price"; var IsHandled: Boolean)
     begin
     end;
 
@@ -1713,7 +1763,12 @@ codeunit 7000 "Sales Price Calc. Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetSalesLineLineDisc(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    local procedure OnBeforeGetSalesLinePrice(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetSalesLineLineDisc(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -1764,6 +1819,26 @@ codeunit 7000 "Sales Price Calc. Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnFindSalesLineLineDiscOnBeforeCalcLineDisc(var SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var TempSalesLineDiscount: Record "Sales Line Discount" temporary; Qty: Decimal; QtyPerUOM: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnJobJnlLineFindJTPriceOnAfterSetJobItemPriceFilters(var JobItemPrice: Record "Job Item Price"; JobJnlLine: Record "Job Journal Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnJobPlanningLineFindJTPriceOnAfterSetJobGLAccPriceFilters(var JobItemPrice: Record "Job G/L Account Price"; JobPlanningLine: Record "Job Planning Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnJobPlanningLineFindJTPriceOnAfterSetJobItemPriceFilters(var JobItemPrice: Record "Job Item Price"; JobPlanningLine: Record "Job Planning Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnJobPlanningLineFindJTPriceOnAfterSetJobResPriceFilters(var JobResPrice: Record "Job Resource Price"; JobPlanningLine: Record "Job Planning Line")
     begin
     end;
 }

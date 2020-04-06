@@ -215,6 +215,8 @@ table 1706 "Deferral Posting Buffer"
         "Deferral Code" := SalesLine."Deferral Code";
         "Deferral Doc. Type" := DeferralUtilities.GetSalesDeferralDocType;
         "Document No." := DocumentNo;
+
+        OnAfterPrepareSales(Rec, SalesLine);
     end;
 
     procedure ReverseAmounts()
@@ -246,6 +248,8 @@ table 1706 "Deferral Posting Buffer"
         "Deferral Code" := PurchLine."Deferral Code";
         "Deferral Doc. Type" := DeferralUtilities.GetPurchDeferralDocType;
         "Document No." := DocumentNo;
+
+        OnAfterPreparePurch(Rec, PurchLine);
     end;
 
     local procedure PrepareRemainderAmounts(NewAmountLCY: Decimal; NewAmount: Decimal; GLAccount: Code[20]; DeferralAccount: Code[20])
@@ -339,7 +343,7 @@ table 1706 "Deferral Posting Buffer"
             else
                 Modify;
         end else begin
-            "Entry No." := GetLastEntryNo + 1;
+            "Entry No." := GetLastEntryNo() + 1;
             "Dimension Set ID" := InvoicePostBuffer."Dimension Set ID";
             "Global Dimension 1 Code" := InvoicePostBuffer."Global Dimension 1 Code";
             "Global Dimension 2 Code" := InvoicePostBuffer."Global Dimension 2 Code";
@@ -358,13 +362,21 @@ table 1706 "Deferral Posting Buffer"
         exit(false);
     end;
 
-    local procedure GetLastEntryNo(): Integer
+    procedure GetLastEntryNo(): Integer;
     var
-        DeferralPostingBuffer: Record "Deferral Posting Buffer";
+        FindRecordManagement: Codeunit "Find Record Management";
     begin
-        if DeferralPostingBuffer.FindLast then
-            exit(DeferralPostingBuffer."Entry No.");
-        exit(0);
+        exit(FindRecordManagement.GetLastEntryIntFieldValue(Rec, FieldNo("Entry No.")))
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPrepareSales(var DeferralPostingBuffer: Record "Deferral Posting Buffer"; SalesLine: Record "Sales Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPreparePurch(var DeferralPostingBuffer: Record "Deferral Posting Buffer"; PurchaseLine: Record "Purchase Line");
+    begin
     end;
 
     [IntegrationEvent(false, false)]

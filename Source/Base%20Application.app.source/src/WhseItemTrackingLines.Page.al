@@ -549,16 +549,12 @@ page 6550 "Whse. Item Tracking Lines"
     end;
 
     procedure SetSource(WhseWrkshLine: Record "Whse. Worksheet Line"; SourceType: Integer)
-    var
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
     begin
         FormUpdated := false;
         FormSourceType := SourceType;
         WhseWorksheetLine := WhseWrkshLine;
         GetItem(WhseWorksheetLine."Item No.");
-        ItemTrackingMgt.CheckWhseItemTrkgSetup(
-          WhseWorksheetLine."Item No.", WhseSNRequired, WhseLNRequired, true);
+        ItemTrackingMgt.CheckWhseItemTrkgSetup(WhseWorksheetLine."Item No.");
 
         SetControlsAsHandle;
         Reclass := IsReclass(FormSourceType, WhseWorksheetLine."Worksheet Template Name");
@@ -699,12 +695,12 @@ page 6550 "Whse. Item Tracking Lines"
         WhseItemTrkgLine2: Record "Whse. Item Tracking Line";
     begin
         SetFilters(WhseItemTrkgLine2, FormSourceType);
-        TempWhseItemTrkgLine.Reset;
-        TempWhseItemTrkgLine.DeleteAll;
+        TempWhseItemTrkgLine.Reset();
+        TempWhseItemTrkgLine.DeleteAll();
         if WhseItemTrkgLine2.Find('-') then
             repeat
                 TempWhseItemTrkgLine := WhseItemTrkgLine2;
-                TempWhseItemTrkgLine.Insert;
+                TempWhseItemTrkgLine.Insert();
             until WhseItemTrkgLine2.Next = 0;
     end;
 
@@ -713,11 +709,11 @@ page 6550 "Whse. Item Tracking Lines"
         WhseItemTrkgLine2: Record "Whse. Item Tracking Line";
     begin
         SetFilters(WhseItemTrkgLine2, FormSourceType);
-        WhseItemTrkgLine2.DeleteAll;
+        WhseItemTrkgLine2.DeleteAll();
         if TempInitialTrkgLine.Find('-') then
             repeat
                 WhseItemTrkgLine2 := TempInitialTrkgLine;
-                WhseItemTrkgLine2.Insert;
+                WhseItemTrkgLine2.Insert();
             until TempInitialTrkgLine.Next = 0;
     end;
 
@@ -788,7 +784,7 @@ page 6550 "Whse. Item Tracking Lines"
                 TempTrkgSpec.TransferFields(TempInitialTrkgLine);
                 TempTrkgSpec."Quantity (Base)" *= -1;
                 TempTrkgSpec."Entry No." := LastEntryNo + 1;
-                TempTrkgSpec.Insert;
+                TempTrkgSpec.Insert();
                 LastEntryNo := TempTrkgSpec."Entry No.";
             until TempInitialTrkgLine.Next = 0;
 
@@ -797,7 +793,7 @@ page 6550 "Whse. Item Tracking Lines"
             repeat
                 TempTrkgSpec.TransferFields(WhseItemTrkgLine2);
                 TempTrkgSpec."Entry No." := LastEntryNo + 1;
-                TempTrkgSpec.Insert;
+                TempTrkgSpec.Insert();
                 LastEntryNo := TempTrkgSpec."Entry No.";
             until WhseItemTrkgLine2.Next = 0;
 
@@ -820,8 +816,14 @@ page 6550 "Whse. Item Tracking Lines"
     procedure InsertItemTrackingLine(WhseWrkshLine: Record "Whse. Worksheet Line"; WhseEntry: Record 7312; QtyToEmpty: Decimal)
     var
         WhseItemTrackingLine2: Record "Whse. Item Tracking Line";
+        IsHandled: Boolean;
     begin
-        UpdateUndefinedQty;
+        IsHandled := false;
+        OnBeforeInsertItemTrackingLine(Rec, WhseWrkshLine, WhseEntry, QtyToEmpty, IsHandled);
+        if IsHandled then
+            exit;
+
+        UpdateUndefinedQty();
         SaveItemTrkgLine(TempInitialTrkgLine);
         "Lot No." := WhseEntry."Lot No.";
         "Serial No." := WhseEntry."Serial No.";
@@ -836,40 +838,40 @@ page 6550 "Whse. Item Tracking Lines"
         "Item No." := WhseWorksheetLine."Item No.";
         "Variant Code" := WhseWrkshLine."Variant Code";
         if ("Expiration Date" <> 0D) and (FormSourceType = DATABASE::"Internal Movement Line") then
-            InitExpirationDate;
+            InitExpirationDate();
         if WhseItemTrackingLine2.FindLast then;
         "Entry No." := WhseItemTrackingLine2."Entry No." + 1;
         OnBeforeItemTrackingLineInsert(Rec, WhseWrkshLine);
-        Insert;
+        Insert();
     end;
 
     local procedure SerialNoOnAfterValidate()
     begin
-        UpdateExpDateEditable;
-        CurrPage.Update;
+        UpdateExpDateEditable();
+        CurrPage.Update();
     end;
 
     local procedure LotNoOnAfterValidate()
     begin
-        UpdateExpDateEditable;
-        CurrPage.Update;
+        UpdateExpDateEditable();
+        CurrPage.Update();
     end;
 
     local procedure QuantityBaseOnAfterValidate()
     begin
-        CurrPage.Update;
-        CalculateSums;
+        CurrPage.Update();
+        CalculateSums();
     end;
 
     local procedure QtytoHandleBaseOnAfterValidate()
     begin
-        CurrPage.Update;
-        CalculateSums;
+        CurrPage.Update();
+        CalculateSums();
     end;
 
     local procedure ExpirationDateOnFormat()
     begin
-        UpdateExpDateColor;
+        UpdateExpDateColor();
     end;
 
     [IntegrationEvent(false, false)]
@@ -879,6 +881,11 @@ page 6550 "Whse. Item Tracking Lines"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeItemTrackingLineInsert(var WhseItemTrackingLine: Record "Whse. Item Tracking Line"; WhseWorksheetLine: Record "Whse. Worksheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertItemTrackingLine(var WhseItemTrackingLine: Record "Whse. Item Tracking Line"; WhseWorksheetLine: Record "Whse. Worksheet Line"; WarehouseEntry: Record "Warehouse Entry"; QtyToEmpty: Decimal; var IsHandled: Boolean)
     begin
     end;
 }

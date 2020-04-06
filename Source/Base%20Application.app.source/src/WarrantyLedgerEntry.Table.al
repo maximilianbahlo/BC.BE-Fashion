@@ -172,7 +172,7 @@ table 5908 "Warranty Ledger Entry"
             Caption = 'Vendor No.';
             TableRelation = Vendor."No.";
         }
-        field(36; "Vendor Item No."; Text[20])
+        field(36; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
         }
@@ -228,6 +228,13 @@ table 5908 "Warranty Ledger Entry"
     var
         ServOrderMgt: Codeunit ServOrderManagement;
         DimMgt: Codeunit DimensionManagement;
+
+    procedure GetLastEntryNo(): Integer;
+    var
+        FindRecordManagement: Codeunit "Find Record Management";
+    begin
+        exit(FindRecordManagement.GetLastEntryIntFieldValue(Rec, FieldNo("Entry No.")))
+    end;
 
     procedure ShowDimensions()
     begin

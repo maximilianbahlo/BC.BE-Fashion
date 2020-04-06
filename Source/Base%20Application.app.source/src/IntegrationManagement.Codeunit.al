@@ -2,7 +2,8 @@ codeunit 5150 "Integration Management"
 {
     Permissions = TableData "Sales Invoice Header" = rm,
                   TableData "Sales Invoice Line" = rm,
-                  TableData "Marketing Setup" = r;
+                  TableData "Marketing Setup" = r,
+                  TableData "Integration Table Mapping" = r;
     SingleInstance = true;
 
     trigger OnRun()
@@ -91,7 +92,7 @@ codeunit 5150 "Integration Management"
 
                 // Archive
                 IntegrationRecordArchive.TransferFields(IntegrationRecord);
-                if IntegrationRecordArchive.Insert then;
+                if IntegrationRecordArchive.Insert() then;
 
                 if not SkipDeletion then begin
                     OnDeleteIntegrationRecord(RecRef);
@@ -100,7 +101,7 @@ codeunit 5150 "Integration Management"
 
                 Clear(IntegrationRecord."Record ID");
                 IntegrationRecord."Modified On" := TimeStamp;
-                IntegrationRecord.Modify;
+                IntegrationRecord.Modify();
             end;
     end;
 
@@ -117,7 +118,7 @@ codeunit 5150 "Integration Management"
         if IsIntegrationRecord(RecRef.Number) then
             if IntegrationRecord.FindByRecordId(XRecRef.RecordId) then begin
                 IntegrationRecord."Record ID" := RecRef.RecordId;
-                IntegrationRecord.Modify;
+                IntegrationRecord.Modify();
             end;
 
         InsertUpdateIntegrationRecord(RecRef, TimeStamp);
@@ -263,7 +264,7 @@ codeunit 5150 "Integration Management"
         NextId: Integer;
     begin
         with TempNameValueBuffer do begin
-            DeleteAll;
+            DeleteAll();
             NextId := 1;
 
             AddToIntegrationPageList(PAGE::"Resource List", DATABASE::Resource, TempNameValueBuffer, NextId);
@@ -281,7 +282,6 @@ codeunit 5150 "Integration Management"
             AddToIntegrationPageList(PAGE::"Sales Invoice", DATABASE::"Sales Header", TempNameValueBuffer, NextId);
             AddToIntegrationPageList(PAGE::"Sales Credit Memo", DATABASE::"Sales Header", TempNameValueBuffer, NextId);
             AddToIntegrationPageList(PAGE::"General Journal Batches", DATABASE::"Gen. Journal Batch", TempNameValueBuffer, NextId);
-            AddToIntegrationPageList(PAGE::"General Journal", DATABASE::"Gen. Journal Line", TempNameValueBuffer, NextId);
             AddToIntegrationPageList(
               PAGE::"VAT Business Posting Groups", DATABASE::"VAT Business Posting Group", TempNameValueBuffer, NextId);
             AddToIntegrationPageList(PAGE::"VAT Product Posting Groups", DATABASE::"VAT Product Posting Group", TempNameValueBuffer, NextId);
@@ -306,6 +306,7 @@ codeunit 5150 "Integration Management"
             AddToIntegrationPageList(PAGE::"Unlinked Attachments", DATABASE::"Unlinked Attachment", TempNameValueBuffer, NextId);
             AddToIntegrationPageList(PAGE::"Time Registration Entity", DATABASE::"Time Sheet Detail", TempNameValueBuffer, NextId);
         end;
+        OnAfterAddToIntegrationPageList(TempNameValueBuffer, NextId);
     end;
 
     procedure IsIntegrationServicesEnabled(): Boolean
@@ -369,7 +370,6 @@ codeunit 5150 "Integration Management"
            DATABASE::"Sales Invoice Header",
            DATABASE::"Gen. Journal Batch",
            DATABASE::"Sales Cr.Memo Header",
-           DATABASE::"Gen. Journal Line",
            DATABASE::"VAT Business Posting Group",
            DATABASE::"VAT Product Posting Group",
            DATABASE::"VAT Clause",
@@ -492,7 +492,7 @@ codeunit 5150 "Integration Management"
         WebService: Record "Web Service";
     begin
         if WebService.Get(WebService."Object Type"::Codeunit, 'Integration Service') then
-            WebService.Delete;
+            WebService.Delete();
     end;
 
     local procedure SetupIntegrationServices()
@@ -537,12 +537,13 @@ codeunit 5150 "Integration Management"
             if Objects.FindFirst then begin
                 WebService.SetRange("Service Name", StrSubstNo(PageServiceNameTok, Objects."Object Name"));
                 if WebService.FindFirst then
-                    WebService.Delete;
+                    WebService.Delete();
             end;
         until TempNameValueBuffer.Next = 0;
     end;
 
-    local procedure InitializeIntegrationRecords(TableID: Integer)
+    [Scope('Cloud')]
+    procedure InitializeIntegrationRecords(TableID: Integer)
     var
         RecRef: RecordRef;
     begin
@@ -656,7 +657,6 @@ codeunit 5150 "Integration Management"
 
     local procedure UpdateReferencedIdField(var Id: Guid; var RecRef: RecordRef; var Handled: Boolean)
     var
-        DummyGenJnlLine: Record "Gen. Journal Line";
         DummyGLAccount: Record "G/L Account";
         DummyTaxGroup: Record "Tax Group";
         DummyVATProductPostingGroup: Record "VAT Product Posting Group";
@@ -688,9 +688,6 @@ codeunit 5150 "Integration Management"
         GraphMgtSalesHeader: Codeunit "Graph Mgt - Sales Header";
     begin
         case RecRef.Number of
-            DATABASE::"Gen. Journal Line":
-                GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
-                  RecRef, Id, Handled, DATABASE::"Gen. Journal Line", DummyGenJnlLine.FieldNo(Id));
             DATABASE::"G/L Account":
                 GraphMgtGeneralTools.HandleUpdateReferencedIdFieldOnItem(
                   RecRef, Id, Handled, DATABASE::"G/L Account", DummyGLAccount.FieldNo(Id));
@@ -793,6 +790,11 @@ codeunit 5150 "Integration Management"
 
     [IntegrationEvent(false, false)]
     local procedure OnUpdateRelatedRecordIdFields(var RecRef: RecordRef)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAddToIntegrationPageList(var TempNameValueBuffer: Record "Name/Value Buffer" temporary; var NextId: Integer)
     begin
     end;
 }

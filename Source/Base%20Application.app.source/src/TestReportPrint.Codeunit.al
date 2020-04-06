@@ -28,7 +28,7 @@ codeunit 228 "Test Report-Print"
 
     procedure PrintGenJnlBatch(GenJnlBatch: Record "Gen. Journal Batch")
     begin
-        GenJnlBatch.SetRecFilter;
+        GenJnlBatch.SetRecFilter();
         GenJnlTemplate.Get(GenJnlBatch."Journal Template Name");
         GenJnlTemplate.TestField("Test Report ID");
         REPORT.Run(GenJnlTemplate."Test Report ID", true, false, GenJnlBatch);
@@ -46,7 +46,7 @@ codeunit 228 "Test Report-Print"
 
     procedure PrintVATStmtName(VATStmtName: Record "VAT Statement Name")
     begin
-        VATStmtName.SetRecFilter;
+        VATStmtName.SetRecFilter();
         VATStmtTmpl.Get(VATStmtName."Statement Template Name");
         VATStmtTmpl.TestField("VAT Statement Report ID");
         REPORT.Run(VATStmtTmpl."VAT Statement Report ID", true, false, VATStmtName);
@@ -64,7 +64,7 @@ codeunit 228 "Test Report-Print"
 
     procedure PrintItemJnlBatch(ItemJnlBatch: Record "Item Journal Batch")
     begin
-        ItemJnlBatch.SetRecFilter;
+        ItemJnlBatch.SetRecFilter();
         ItemJnlTemplate.Get(ItemJnlBatch."Journal Template Name");
         ItemJnlTemplate.TestField("Test Report ID");
         REPORT.Run(ItemJnlTemplate."Test Report ID", true, false, ItemJnlBatch);
@@ -94,7 +94,7 @@ codeunit 228 "Test Report-Print"
 
     procedure PrintResJnlBatch(ResJnlBatch: Record "Res. Journal Batch")
     begin
-        ResJnlBatch.SetRecFilter;
+        ResJnlBatch.SetRecFilter();
         ResJnlTemplate.Get(ResJnlBatch."Journal Template Name");
         ResJnlTemplate.TestField("Test Report ID");
         REPORT.Run(ResJnlTemplate."Test Report ID", true, false, ResJnlBatch);
@@ -115,8 +115,8 @@ codeunit 228 "Test Report-Print"
         SalesHeader: Record "Sales Header";
     begin
         SalesHeader := NewSalesHeader;
-        SalesHeader.SetRecFilter;
-        CalcSalesDisc(SalesHeader);
+        SalesHeader.SetRecFilter();
+        CalcSalesDiscount(SalesHeader);
         ReportSelection.PrintWithCheck(ReportSelection.Usage::"S.Test", SalesHeader, SalesHeader.FieldNo("Bill-to Customer No."));
     end;
 
@@ -125,7 +125,7 @@ codeunit 228 "Test Report-Print"
         SalesHeader: Record "Sales Header";
     begin
         SalesHeader := NewSalesHeader;
-        SalesHeader.SetRecFilter;
+        SalesHeader.SetRecFilter();
         ReportSelection.PrintWithCheck(ReportSelection.Usage::"S.Test Prepmt.", SalesHeader, SalesHeader.FieldNo("Bill-to Customer No."));
     end;
 
@@ -134,8 +134,8 @@ codeunit 228 "Test Report-Print"
         PurchHeader: Record "Purchase Header";
     begin
         PurchHeader := NewPurchHeader;
-        PurchHeader.SetRecFilter;
-        CalcPurchDisc(PurchHeader);
+        PurchHeader.SetRecFilter();
+        CalcPurchDiscount(PurchHeader);
         ReportSelection.PrintWithGUIYesNoWithCheckVendor(
           ReportSelection.Usage::"P.Test", PurchHeader, true, PurchHeader.FieldNo("Buy-from Vendor No."));
     end;
@@ -145,7 +145,7 @@ codeunit 228 "Test Report-Print"
         PurchHeader: Record "Purchase Header";
     begin
         PurchHeader := NewPurchHeader;
-        PurchHeader.SetRecFilter;
+        PurchHeader.SetRecFilter();
         ReportSelection.PrintWithGUIYesNoWithCheckVendor(
           ReportSelection.Usage::"P.Test Prepmt.", PurchHeader, true, PurchHeader.FieldNo("Buy-from Vendor No."));
     end;
@@ -155,13 +155,13 @@ codeunit 228 "Test Report-Print"
         BankAccRecon: Record "Bank Acc. Reconciliation";
     begin
         BankAccRecon := NewBankAccRecon;
-        BankAccRecon.SetRecFilter;
+        BankAccRecon.SetRecFilter();
         ReportSelection.PrintWithCheck(ReportSelection.Usage::"B.Recon.Test", BankAccRecon, 0);
     end;
 
     procedure PrintFAJnlBatch(FAJnlBatch: Record "FA Journal Batch")
     begin
-        FAJnlBatch.SetRecFilter;
+        FAJnlBatch.SetRecFilter();
         FAJnlTemplate.Get(FAJnlBatch."Journal Template Name");
         FAJnlTemplate.TestField("Test Report ID");
         REPORT.Run(FAJnlTemplate."Test Report ID", true, false, FAJnlBatch);
@@ -179,7 +179,7 @@ codeunit 228 "Test Report-Print"
 
     procedure PrintInsuranceJnlBatch(InsuranceJnlBatch: Record "Insurance Journal Batch")
     begin
-        InsuranceJnlBatch.SetRecFilter;
+        InsuranceJnlBatch.SetRecFilter();
         InsuranceJnlTempl.Get(InsuranceJnlBatch."Journal Template Name");
         InsuranceJnlTempl.TestField("Test Report ID");
         REPORT.Run(InsuranceJnlTempl."Test Report ID", true, false, InsuranceJnlBatch);
@@ -200,14 +200,14 @@ codeunit 228 "Test Report-Print"
         ServiceHeader: Record "Service Header";
     begin
         ServiceHeader := NewServiceHeader;
-        ServiceHeader.SetRecFilter;
+        ServiceHeader.SetRecFilter();
         CalcServDisc(ServiceHeader);
         ReportSelection.PrintWithCheck(ReportSelection.Usage::"SM.Test", ServiceHeader, ServiceHeader.FieldNo("Bill-to Customer No."));
     end;
 
     procedure PrintWhseJnlBatch(WhseJnlBatch: Record "Warehouse Journal Batch")
     begin
-        WhseJnlBatch.SetRecFilter;
+        WhseJnlBatch.SetRecFilter();
         WhseJnlTemplate.Get(WhseJnlBatch."Journal Template Name");
         WhseJnlTemplate.TestField("Test Report ID");
         REPORT.Run(WhseJnlTemplate."Test Report ID", true, false, WhseJnlBatch);
@@ -228,14 +228,14 @@ codeunit 228 "Test Report-Print"
         InvtPeriod: Record "Inventory Period";
     begin
         InvtPeriod := NewInvtPeriod;
-        InvtPeriod.SetRecFilter;
+        InvtPeriod.SetRecFilter();
 
         ReportSelection.PrintWithCheck(ReportSelection.Usage::"Invt.Period Test", InvtPeriod, 0);
     end;
 
     procedure PrintJobJnlBatch(JobJnlBatch: Record "Job Journal Batch")
     begin
-        JobJnlBatch.SetRecFilter;
+        JobJnlBatch.SetRecFilter();
         JobJnlTemplate.Get(JobJnlBatch."Journal Template Name");
         JobJnlTemplate.TestField("Test Report ID");
         REPORT.Run(JobJnlTemplate."Test Report ID", true, false, JobJnlBatch);
@@ -251,38 +251,46 @@ codeunit 228 "Test Report-Print"
         REPORT.Run(JobJnlTemplate."Test Report ID", true, false, JobJnlLine);
     end;
 
-    local procedure CalcSalesDisc(var SalesHeader: Record "Sales Header")
+    local procedure CalcSalesDiscount(var SalesHeader: Record "Sales Header")
     var
         SalesLine: Record "Sales Line";
         SalesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         if SalesSetup."Calc. Inv. Discount" then begin
-            SalesLine.Reset;
+            SalesLine.Reset();
             SalesLine.SetRange("Document Type", SalesHeader."Document Type");
             SalesLine.SetRange("Document No.", SalesHeader."No.");
+            OnCalcSalesDiscOnAfterSetFilters(SalesLine, SalesHeader);
             SalesLine.FindFirst;
+            OnCalcSalesDiscOnBeforeRun(SalesHeader, SalesLine);
             CODEUNIT.Run(CODEUNIT::"Sales-Calc. Discount", SalesLine);
             SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
-            Commit;
+            Commit();
         end;
+
+        OnAfterCalcSalesDiscount(SalesHeader, SalesLine);
     end;
 
-    local procedure CalcPurchDisc(var PurchHeader: Record "Purchase Header")
+    local procedure CalcPurchDiscount(var PurchHeader: Record "Purchase Header")
     var
         PurchLine: Record "Purchase Line";
         PurchSetup: Record "Purchases & Payables Setup";
     begin
-        PurchSetup.Get;
+        PurchSetup.Get();
         if PurchSetup."Calc. Inv. Discount" then begin
-            PurchLine.Reset;
+            PurchLine.Reset();
             PurchLine.SetRange("Document Type", PurchHeader."Document Type");
             PurchLine.SetRange("Document No.", PurchHeader."No.");
+            OnCalcPurchDiscOnAfterSetFilters(PurchLine, PurchHeader);
             PurchLine.FindFirst;
+            OnCalcPurchDiscOnBeforeRun(PurchHeader, PurchLine);
             CODEUNIT.Run(CODEUNIT::"Purch.-Calc.Discount", PurchLine);
             PurchHeader.Get(PurchHeader."Document Type", PurchHeader."No.");
-            Commit;
+            Commit();
         end;
+
+        OnAfterCalcPurchDiscount(PurchHeader, PurchLine);
     end;
 
     local procedure CalcServDisc(var ServHeader: Record "Service Header")
@@ -290,16 +298,52 @@ codeunit 228 "Test Report-Print"
         ServLine: Record "Service Line";
         SalesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         if SalesSetup."Calc. Inv. Discount" then begin
-            ServLine.Reset;
+            ServLine.Reset();
             ServLine.SetRange("Document Type", ServHeader."Document Type");
             ServLine.SetRange("Document No.", ServHeader."No.");
             ServLine.FindFirst;
+            OnCalcServDiscOnBeforeRun(ServHeader, ServLine);
             CODEUNIT.Run(CODEUNIT::"Service-Calc. Discount", ServLine);
             ServHeader.Get(ServHeader."Document Type", ServHeader."No.");
-            Commit;
+            Commit();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcSalesDiscount(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcPurchDiscount(var PurchHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcSalesDiscOnAfterSetFilters(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcPurchDiscOnAfterSetFilters(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcSalesDiscOnBeforeRun(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcPurchDiscOnBeforeRun(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcServDiscOnBeforeRun(ServiceHeader: Record "Service Header"; var ServiceLine: Record "Service Line")
+    begin
     end;
 }
 

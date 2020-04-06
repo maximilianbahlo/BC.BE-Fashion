@@ -9,6 +9,8 @@ codeunit 5751 "Get Source Doc. Inbound"
         GetSourceDocuments: Report "Get Source Documents";
 
     local procedure CreateWhseReceiptHeaderFromWhseRequest(var WarehouseRequest: Record "Warehouse Request"): Boolean
+    var
+        WhseReceiptHeader: Record "Warehouse Receipt Header";
     begin
         if WarehouseRequest.IsEmpty then
             exit(false);
@@ -19,6 +21,9 @@ codeunit 5751 "Get Source Doc. Inbound"
         GetSourceDocuments.SetHideDialog(true);
         GetSourceDocuments.RunModal;
 
+        OnBeforeGetSourceDocumentsRun(GetSourceDocuments, WarehouseRequest);
+        GetSourceDocuments.GetLastReceiptHeader(WhseReceiptHeader);
+        OnAfterCreateWhseReceiptHeaderFromWhseRequest(WhseReceiptHeader);
         exit(true);
     end;
 
@@ -35,9 +40,7 @@ codeunit 5751 "Get Source Doc. Inbound"
         WhseSourceFilterSelection.SetTableView(WhseGetSourceFilterRec);
         WhseSourceFilterSelection.RunModal;
 
-        WhseReceiptHeader.Find;
-        WhseReceiptHeader."Document Status" := WhseReceiptHeader.GetHeaderStatus(0);
-        WhseReceiptHeader.Modify;
+        UpdateReceiptHeaderStatus(WhseReceiptHeader);
 
         OnAfterGetInboundDocs(WhseReceiptHeader);
     end;
@@ -73,9 +76,7 @@ codeunit 5751 "Get Source Doc. Inbound"
         GetSourceDocuments.SetTableView(WhseRqst);
         GetSourceDocuments.RunModal;
 
-        WhseReceiptHeader.Find;
-        WhseReceiptHeader."Document Status" := WhseReceiptHeader.GetHeaderStatus(0);
-        WhseReceiptHeader.Modify;
+        UpdateReceiptHeaderStatus(WhseReceiptHeader);
 
         OnAfterGetSingleInboundDoc(WhseReceiptHeader);
     end;
@@ -220,11 +221,25 @@ codeunit 5751 "Get Source Doc. Inbound"
         PAGE.Run(PAGE::"Warehouse Receipt", WarehouseReceiptHeader);
     end;
 
+    local procedure UpdateReceiptHeaderStatus(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+        with WarehouseReceiptHeader do begin
+            Find;
+            "Document Status" := GetHeaderStatus(0);
+            Modify;
+        end;
+    end;
+
     local procedure ShowDialog(WhseReceiptCreated: Boolean)
     begin
         GetSourceDocuments.ShowReceiptDialog;
         if WhseReceiptCreated then
             OpenWarehouseReceiptPage;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateWhseReceiptHeaderFromWhseRequest(var WhseReceiptHeader: Record "Warehouse Receipt Header");
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -269,6 +284,11 @@ codeunit 5751 "Get Source Doc. Inbound"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSingleInboundDoc(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetSourceDocumentsRun(var GetSourceDocuments: Report "Get Source Documents"; WarehouseRequest: Record "Warehouse Request")
     begin
     end;
 }

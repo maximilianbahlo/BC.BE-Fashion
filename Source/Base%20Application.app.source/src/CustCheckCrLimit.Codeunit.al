@@ -26,7 +26,7 @@ codeunit 312 "Cust-Check Cr. Limit"
             exit;
 
         if not SalesHeader.Get(GenJnlLine."Document Type", GenJnlLine."Document No.") then
-            SalesHeader.Init;
+            SalesHeader.Init();
         OnNewCheckRemoveCustomerNotifications(SalesHeader.RecordId, true);
 
         if CustCheckCreditLimit.GenJnlLineShowWarningAndGetCause(GenJnlLine, AdditionalContextId) then
@@ -36,7 +36,13 @@ codeunit 312 "Cust-Check Cr. Limit"
     procedure SalesHeaderCheck(var SalesHeader: Record "Sales Header") CreditLimitExceeded: Boolean
     var
         AdditionalContextId: Guid;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesHeaderCheck(SalesHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         if GuiAllowed then
             OnNewCheckRemoveCustomerNotifications(SalesHeader.RecordId, true);
 
@@ -59,7 +65,7 @@ codeunit 312 "Cust-Check Cr. Limit"
         AdditionalContextId: Guid;
     begin
         if not SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.") then
-            SalesHeader.Init;
+            SalesHeader.Init();
 
         if GuiAllowed then
             OnNewCheckRemoveCustomerNotifications(SalesHeader.RecordId, false);
@@ -97,7 +103,7 @@ codeunit 312 "Cust-Check Cr. Limit"
             exit;
 
         if not ServiceHeader.Get(ServiceLine."Document Type", ServiceLine."Document No.") then
-            ServiceHeader.Init;
+            ServiceHeader.Init();
         OnNewCheckRemoveCustomerNotifications(ServiceHeader.RecordId, false);
 
         if CustCheckCreditLimit.ServiceLineShowWarningAndGetCause(ServiceLine, AdditionalContextId) then
@@ -230,6 +236,11 @@ codeunit 312 "Cust-Check Cr. Limit"
     procedure GetOverdueBalanceNotificationMsg(): Text
     begin
         exit(OverdueBalanceNotificationMsg);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesHeaderCheck(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean);
+    begin
     end;
 }
 

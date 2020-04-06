@@ -256,7 +256,7 @@ page 2310 "BC O365 Sales Invoice"
                             exit;
 
                         CurrPage.SaveRecord;
-                        Commit;
+                        Commit();
                         TempStandardAddress.CopyFromSalesHeaderSellTo(Rec);
                         if PAGE.RunModal(PAGE::"O365 Address", TempStandardAddress) = ACTION::LookupOK then begin
                             Find;
@@ -580,7 +580,7 @@ page 2310 "BC O365 Sales Invoice"
                     DocumentPath: Text[250];
                 begin
                     SetRecFilter;
-                    LockTable;
+                    LockTable();
                     Find;
                     ReportSelections.GetPdfReport(DocumentPath, ReportSelections.Usage::"S.Invoice Draft", Rec, "Sell-to Customer No.");
                     Download(DocumentPath, '', '', '', DocumentPath);
@@ -683,7 +683,7 @@ page 2310 "BC O365 Sales Invoice"
         end;
 
         if CustInvoiceDisc.Get("Invoice Disc. Code", "Currency Code", 0) then
-            CustInvoiceDisc.Delete;
+            CustInvoiceDisc.Delete();
     end;
 
     trigger OnInit()
@@ -768,8 +768,8 @@ page 2310 "BC O365 Sales Invoice"
         TestInvTypeTxt: Label 'Test Invoice';
         DraftInvTypeTxt: Label 'Draft Invoice';
         IsCustomerBlocked: Boolean;
-        PaymentInstrCategoryLbl: Label 'AL Payment Instructions', Comment = '{LOCKED}';
-        PaymentInstrChangedTelemetryTxt: Label 'Payment instructions were changed for an invoice.', Comment = '{LOCKED}';
+        PaymentInstrCategoryLbl: Label 'AL Payment Instructions', Locked = true;
+        PaymentInstrChangedTelemetryTxt: Label 'Payment instructions were changed for an invoice.', Locked = true;
         DocumentDatePastWorkdateNotificationGuidTok: Label 'cfa9edd9-03d7-4bbb-ba07-a90660c28772', Locked = true;
         FieldsVisible: Boolean;
 

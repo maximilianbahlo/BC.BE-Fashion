@@ -136,7 +136,7 @@ page 5759 "Posted Transfer Receipt Lines"
     var
         TransRcptLine: Record "Transfer Receipt Line";
     begin
-        TempTransRcptLine.Reset;
+        TempTransRcptLine.Reset();
         TempTransRcptLine.CopyFilters(Rec);
         TempTransRcptLine.SetRange("Document No.", DocNo);
         if not TempTransRcptLine.FindFirst then begin
@@ -144,7 +144,7 @@ page 5759 "Posted Transfer Receipt Lines"
             TransRcptLine.SetRange("Document No.", DocNo);
             TransRcptLine.FindFirst;
             TempTransRcptLine := TransRcptLine;
-            TempTransRcptLine.Insert;
+            TempTransRcptLine.Insert();
         end;
         if TempTransRcptLine."Line No." = LineNo then
             exit(true);

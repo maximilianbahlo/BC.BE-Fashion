@@ -38,6 +38,8 @@ report 5405 "Calc. Consumption"
                 trigger OnPreDataItem()
                 begin
                     SetFilter("Flushing Method", '<>%1&<>%2', "Flushing Method"::Backward, "Flushing Method"::"Pick + Backward");
+
+                    OnAfterPreDataItemProdOrderComp("Prod. Order Component");
                 end;
             }
 
@@ -131,6 +133,7 @@ report 5405 "Calc. Consumption"
         ProdOrderLine: Record "Prod. Order Line";
         ItemJnlLine: Record "Item Journal Line";
         LastItemJnlLine: Record "Item Journal Line";
+        UOMMgt: Codeunit "Unit of Measure Management";
         Window: Dialog;
         PostingDate: Date;
         CalcBasedOn: Option "Actual Output","Expected Output";
@@ -161,12 +164,13 @@ report 5405 "Calc. Consumption"
            (BinCode = ItemJnlLine."Bin Code")
         then begin
             if Item."Rounding Precision" > 0 then
-                ItemJnlLine.Validate(Quantity, ItemJnlLine.Quantity + Round(QtyToPost, Item."Rounding Precision", '>'))
+                ItemJnlLine.Validate(Quantity, ItemJnlLine.Quantity + UOMMgt.RoundToItemRndPrecision(QtyToPost, Item."Rounding Precision"))
             else
-                ItemJnlLine.Validate(Quantity, ItemJnlLine.Quantity + Round(QtyToPost, 0.00001));
-            ItemJnlLine.Modify;
+                ItemJnlLine.Validate(Quantity, ItemJnlLine.Quantity + UOMMgt.RoundQty(QtyToPost));
+            OnBeforeItemJnlLineModify(ItemJnlLine, "Prod. Order Component");
+            ItemJnlLine.Modify();
         end else begin
-            ItemJnlLine.Init;
+            ItemJnlLine.Init();
             ItemJnlLine."Journal Template Name" := ToTemplateName;
             ItemJnlLine."Journal Batch Name" := ToBatchName;
             ItemJnlLine.SetUpNewLine(LastItemJnlLine);
@@ -181,9 +185,9 @@ report 5405 "Calc. Consumption"
             ItemJnlLine.Validate("Unit of Measure Code", "Prod. Order Component"."Unit of Measure Code");
             ItemJnlLine.Description := "Prod. Order Component".Description;
             if Item."Rounding Precision" > 0 then
-                ItemJnlLine.Validate(Quantity, Round(QtyToPost, Item."Rounding Precision", '>'))
+                ItemJnlLine.Validate(Quantity, UOMMgt.RoundToItemRndPrecision(QtyToPost, Item."Rounding Precision"))
             else
-                ItemJnlLine.Validate(Quantity, Round(QtyToPost, 0.00001));
+                ItemJnlLine.Validate(Quantity, UOMMgt.RoundQty(QtyToPost));
             ItemJnlLine."Variant Code" := "Prod. Order Component"."Variant Code";
             ItemJnlLine.Validate("Location Code", LocationCode);
             if BinCode <> '' then
@@ -192,7 +196,7 @@ report 5405 "Calc. Consumption"
             ItemJnlLine.Validate("Prod. Order Comp. Line No.", "Prod. Order Component"."Line No.");
 
             OnBeforeInsertItemJnlLine(ItemJnlLine, "Prod. Order Component");
-            ItemJnlLine.Insert;
+            ItemJnlLine.Insert();
             OnAfterInsertItemJnlLine(ItemJnlLine);
 
             if Item."Item Tracking Code" <> '' then
@@ -233,19 +237,21 @@ report 5405 "Calc. Consumption"
 
             ItemLedgerEntry.FindSet;
             repeat
-                TempReservEntry.SetTrackingFilter(ItemLedgerEntry."Serial No.", ItemLedgerEntry."Lot No.");
+                TempReservEntry.SetTrackingFilterFromItemLedgEntry(ItemLedgerEntry);
                 if TempReservEntry.FindFirst then begin
                     TempReservEntry."Quantity (Base)" += ItemLedgerEntry.Quantity;
-                    TempReservEntry.Modify;
+                    OnAssignItemTrackingOnBeforeTempReservEntryModify(TempReservEntry, ItemLedgerEntry);
+                    TempReservEntry.Modify();
                 end else begin
                     TempReservEntry."Entry No." := ItemLedgerEntry."Entry No.";
                     TempReservEntry.CopyTrackingFromItemLedgEntry(ItemLedgerEntry);
                     TempReservEntry."Quantity (Base)" := ItemLedgerEntry.Quantity;
-                    TempReservEntry.Insert;
+                    OnAssignItemTrackingOnBeforeTempReservEntryInsert(TempReservEntry, ItemLedgerEntry);
+                    TempReservEntry.Insert();
                 end;
             until ItemLedgerEntry.Next = 0;
 
-            TempReservEntry.Reset;
+            TempReservEntry.Reset();
             ItemTrackingMgt.SumUpItemTracking(TempReservEntry, TempTrackingSpecification, false, true);
 
             SourceTrackingSpecification.InitFromItemJnlLine(ItemJournalLine);
@@ -270,7 +276,27 @@ report 5405 "Calc. Consumption"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeItemJnlLineModify(var ItemJournalLine: Record "Item Journal Line"; ProdOrderComponent: Record "Prod. Order Component")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCreateConsumpJnlLine(LocationCode: Code[10]; BinCode: Code[20]; QtyToPost: Decimal; var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAssignItemTrackingOnBeforeTempReservEntryInsert(var TempReservationEntry: Record "Reservation Entry" temporary; ItemLedgerEntry: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAssignItemTrackingOnBeforeTempReservEntryModify(var TempReservationEntry: Record "Reservation Entry" temporary; ItemLedgerEntry: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPreDataItemProdOrderComp(var ProdOrderComponent: Record "Prod. Order Component");
     begin
     end;
 }

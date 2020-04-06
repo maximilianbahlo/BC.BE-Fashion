@@ -93,7 +93,7 @@ report 208 "Sales - Shipment"
                     column(SelltoCustNo_SalesShptHeader; "Sales Shipment Header"."Sell-to Customer No.")
                     {
                     }
-                    column(DocDate_SalesShptHeader; Format("Sales Shipment Header"."Document Date", 0, 4))
+                    column(DocDate_SalesShptHeader; Format("Sales Shipment Header"."Document Date"))
                     {
                     }
                     column(SalesPersonText; SalesPersonText)
@@ -162,13 +162,13 @@ report 208 "Sales - Shipment"
                     column(SelltoCustNo_SalesShptHeaderCaption; "Sales Shipment Header".FieldCaption("Sell-to Customer No."))
                     {
                     }
-                    column(OrderNoCaption_SalesShptHeader; 'Our Document No.')
+                    column(OrderNoCaption_SalesShptHeader; OurDocumentNoLbl)
                     {
                     }
                     column(OrderNo_SalesShptHeader; "Sales Shipment Header"."Order No.")
                     {
                     }
-                    column(ExternalDocumentNoCaption_SalesShptHeader; 'Purchase Order No.')
+                    column(ExternalDocumentNoCaption_SalesShptHeader; PurchaseOrderNoLbl)
                     {
                     }
                     column(ExternalDocumentNo_SalesShptHeader; "Sales Shipment Header"."External Document No.")
@@ -189,10 +189,10 @@ report 208 "Sales - Shipment"
                         begin
                             if Number = 1 then begin
                                 if not DimSetEntry1.FindSet then
-                                    CurrReport.Break;
+                                    CurrReport.Break();
                             end else
                                 if not Continue then
-                                    CurrReport.Break;
+                                    CurrReport.Break();
 
                             Clear(DimText);
                             Continue := false;
@@ -216,7 +216,7 @@ report 208 "Sales - Shipment"
                         trigger OnPreDataItem()
                         begin
                             if not ShowInternalInfo then
-                                CurrReport.Break;
+                                CurrReport.Break();
                         end;
                     }
                     dataitem("Sales Shipment Line"; "Sales Shipment Line")
@@ -283,10 +283,10 @@ report 208 "Sales - Shipment"
                             begin
                                 if Number = 1 then begin
                                     if not DimSetEntry2.FindSet then
-                                        CurrReport.Break;
+                                        CurrReport.Break();
                                 end else
                                     if not Continue then
-                                        CurrReport.Break;
+                                        CurrReport.Break();
 
                                 Clear(DimText);
                                 Continue := false;
@@ -310,7 +310,7 @@ report 208 "Sales - Shipment"
                             trigger OnPreDataItem()
                             begin
                                 if not ShowInternalInfo then
-                                    CurrReport.Break;
+                                    CurrReport.Break();
                             end;
                         }
                         dataitem(DisplayAsmInfo; "Integer")
@@ -349,9 +349,9 @@ report 208 "Sales - Shipment"
                             trigger OnPreDataItem()
                             begin
                                 if not DisplayAssemblyInformation then
-                                    CurrReport.Break;
+                                    CurrReport.Break();
                                 if not AsmHeaderExists then
-                                    CurrReport.Break;
+                                    CurrReport.Break();
 
                                 PostedAsmLine.SetRange("Document No.", PostedAsmHeader."No.");
                                 SetRange(Number, 1, PostedAsmLine.Count);
@@ -362,7 +362,7 @@ report 208 "Sales - Shipment"
                         begin
                             LinNo := "Line No.";
                             if not ShowCorrectionLines and Correction then
-                                CurrReport.Skip;
+                                CurrReport.Skip();
 
                             DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
                             if DisplayAssemblyInformation then
@@ -386,7 +386,7 @@ report 208 "Sales - Shipment"
                             while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) do
                                 MoreLines := Next(-1) <> 0;
                             if not MoreLines then
-                                CurrReport.Break;
+                                CurrReport.Break();
                             SetRange("Line No.", 0, "Line No.");
                         end;
                     }
@@ -434,7 +434,7 @@ report 208 "Sales - Shipment"
                         trigger OnPreDataItem()
                         begin
                             if not ShowCustAddr then
-                                CurrReport.Break;
+                                CurrReport.Break();
                         end;
                     }
                     dataitem(ItemTrackingLine; "Integer")
@@ -492,7 +492,7 @@ report 208 "Sales - Shipment"
                                 TrackingSpecBuffer.Next;
 
                             if not ShowCorrectionLines and TrackingSpecBuffer.Correction then
-                                CurrReport.Skip;
+                                CurrReport.Skip();
                             if TrackingSpecBuffer.Correction then
                                 TrackingSpecBuffer."Quantity (Base)" := -TrackingSpecBuffer."Quantity (Base)";
 
@@ -515,7 +515,7 @@ report 208 "Sales - Shipment"
                         trigger OnPreDataItem()
                         begin
                             if TrackingSpecCount = 0 then
-                                CurrReport.Break;
+                                CurrReport.Break();
                             SetRange(Number, 1, TrackingSpecCount);
                             TrackingSpecBuffer.SetCurrentKey("Source ID", "Source Type", "Source Subtype", "Source Batch Name",
                               "Source Prod. Order Line", "Source Ref. No.");
@@ -648,8 +648,8 @@ report 208 "Sales - Shipment"
 
     trigger OnInitReport()
     begin
-        CompanyInfo.Get;
-        SalesSetup.Get;
+        CompanyInfo.Get();
+        SalesSetup.Get();
         FormatDocument.SetLogoPosition(SalesSetup."Logo Position on Documents", CompanyInfo1, CompanyInfo2, CompanyInfo3);
 
         OnAfterInitReport;
@@ -743,6 +743,8 @@ report 208 "Sales - Shipment"
         DescriptionCaptionLbl: Label 'Description';
         NoCaptionLbl: Label 'No.';
         PageCaptionCap: Label 'Page %1 of %2';
+        OurDocumentNoLbl: Label 'Our Document No.';
+        PurchaseOrderNoLbl: Label 'Purchase Order No.';
 
     procedure InitLogInteraction()
     begin

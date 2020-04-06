@@ -19,11 +19,9 @@ table 25 "Vendor Ledger Entry"
         {
             Caption = 'Posting Date';
         }
-        field(5; "Document Type"; Option)
+        field(5; "Document Type"; Enum "Gen. Journal Document Type")
         {
             Caption = 'Document Type';
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
         }
         field(6; "Document No."; Code[20])
         {
@@ -153,11 +151,9 @@ table 25 "Vendor Ledger Entry"
         {
             Caption = 'On Hold';
         }
-        field(34; "Applies-to Doc. Type"; Option)
+        field(34; "Applies-to Doc. Type"; Enum "Gen. Journal Document Type")
         {
             Caption = 'Applies-to Doc. Type';
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
         }
         field(35; "Applies-to Doc. No."; Code[20])
         {
@@ -236,11 +232,9 @@ table 25 "Vendor Ledger Entry"
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
         }
-        field(51; "Bal. Account Type"; Option)
+        field(51; "Bal. Account Type"; enum "Gen. Journal Account Type")
         {
             Caption = 'Bal. Account Type';
-            OptionCaption = 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset';
-            OptionMembers = "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset";
         }
         field(52; "Bal. Account No."; Code[20])
         {
@@ -623,6 +617,13 @@ table 25 "Vendor Ledger Entry"
         MustHaveSameSignErr: Label 'must have the same sign as %1';
         MustNotBeLargerErr: Label 'must not be larger than %1';
 
+    procedure GetLastEntryNo(): Integer;
+    var
+        FindRecordManagement: Codeunit "Find Record Management";
+    begin
+        exit(FindRecordManagement.GetLastEntryIntFieldValue(Rec, FieldNo("Entry No.")))
+    end;
+
     procedure ShowDoc(): Boolean
     var
         PurchInvHeader: Record "Purch. Inv. Header";
@@ -688,8 +689,9 @@ table 25 "Vendor Ledger Entry"
     procedure DrillDownOnEntries(var DtldVendLedgEntry: Record "Detailed Vendor Ledg. Entry")
     var
         VendLedgEntry: Record "Vendor Ledger Entry";
+        DrillDownPageID: Integer;
     begin
-        VendLedgEntry.Reset;
+        VendLedgEntry.Reset();
         DtldVendLedgEntry.CopyFilter("Vendor No.", VendLedgEntry."Vendor No.");
         DtldVendLedgEntry.CopyFilter("Currency Code", VendLedgEntry."Currency Code");
         DtldVendLedgEntry.CopyFilter("Initial Entry Global Dim. 1", VendLedgEntry."Global Dimension 1 Code");
@@ -697,15 +699,16 @@ table 25 "Vendor Ledger Entry"
         DtldVendLedgEntry.CopyFilter("Initial Entry Due Date", VendLedgEntry."Due Date");
         VendLedgEntry.SetCurrentKey("Vendor No.", "Posting Date");
         VendLedgEntry.SetRange(Open, true);
-        OnBeforeDrillDownEntries(VendLedgEntry, DtldVendLedgEntry);
-        PAGE.Run(0, VendLedgEntry);
+        OnBeforeDrillDownEntries(VendLedgEntry, DtldVendLedgEntry, DrillDownPageID);
+        PAGE.Run(DrillDownPageID, VendLedgEntry);
     end;
 
     procedure DrillDownOnOverdueEntries(var DtldVendLedgEntry: Record "Detailed Vendor Ledg. Entry")
     var
         VendLedgEntry: Record "Vendor Ledger Entry";
+        DrillDownPageID: Integer;
     begin
-        VendLedgEntry.Reset;
+        VendLedgEntry.Reset();
         DtldVendLedgEntry.CopyFilter("Vendor No.", VendLedgEntry."Vendor No.");
         DtldVendLedgEntry.CopyFilter("Currency Code", VendLedgEntry."Currency Code");
         DtldVendLedgEntry.CopyFilter("Initial Entry Global Dim. 1", VendLedgEntry."Global Dimension 1 Code");
@@ -714,8 +717,8 @@ table 25 "Vendor Ledger Entry"
         VendLedgEntry.SetFilter("Date Filter", '..%1', WorkDate);
         VendLedgEntry.SetFilter("Due Date", '<%1', WorkDate);
         VendLedgEntry.SetFilter("Remaining Amount", '<>%1', 0);
-        OnBeforeDrillDownOnOverdueEntries(VendLedgEntry, DtldVendLedgEntry);
-        PAGE.Run(0, VendLedgEntry);
+        OnBeforeDrillDownOnOverdueEntries(VendLedgEntry, DtldVendLedgEntry, DrillDownPageID);
+        PAGE.Run(DrillDownPageID, VendLedgEntry);
     end;
 
     procedure GetOriginalCurrencyFactor(): Decimal
@@ -876,6 +879,8 @@ table 25 "Vendor Ledger Entry"
           CurrExchRate.ExchangeAmount("Accepted Payment Tolerance", FromCurrencyCode, ToCurrencyCode, PostingDate);
         "Amount to Apply" :=
           CurrExchRate.ExchangeAmount("Amount to Apply", FromCurrencyCode, ToCurrencyCode, PostingDate);
+
+        OnAfterRecalculateAmounts(Rec, FromCurrencyCode, ToCurrencyCode, PostingDate);
     end;
 
     [IntegrationEvent(false, false)]
@@ -889,17 +894,22 @@ table 25 "Vendor Ledger Entry"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterRecalculateAmounts(var VendorLedgerEntry: Record "Vendor Ledger Entry"; FromCurrencyCode: Code[10]; ToCurrencyCode: Code[10]; PostingDate: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterShowDoc(var VendorLedgerEntry: Record "Vendor Ledger Entry")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeDrillDownEntries(var VendorLedgerEntry: Record "Vendor Ledger Entry"; var DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry")
+    local procedure OnBeforeDrillDownEntries(var VendorLedgerEntry: Record "Vendor Ledger Entry"; var DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry"; var DrillDownPageID: Integer)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeDrillDownOnOverdueEntries(var VendorLedgerEntry: Record "Vendor Ledger Entry"; var DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry")
+    local procedure OnBeforeDrillDownOnOverdueEntries(var VendorLedgerEntry: Record "Vendor Ledger Entry"; var DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry"; var DrillDownPageID: Integer)
     begin
     end;
 }

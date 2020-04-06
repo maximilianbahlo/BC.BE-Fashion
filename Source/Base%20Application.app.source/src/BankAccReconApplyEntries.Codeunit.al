@@ -19,7 +19,7 @@ codeunit 374 "Bank Acc. Recon. Apply Entries"
             case Type of
                 Type::"Check Ledger Entry":
                     begin
-                        CheckLedgEntry.Reset;
+                        CheckLedgEntry.Reset();
                         CheckLedgEntry.SetCurrentKey("Bank Account No.", Open);
                         CheckLedgEntry.SetRange("Bank Account No.", "Bank Account No.");
                         CheckLedgEntry.SetRange(Open, true);
@@ -41,10 +41,17 @@ codeunit 374 "Bank Acc. Recon. Apply Entries"
                         OnAfterApplyCheckLedgEntry(BankAccReconLine);
                     end;
             end;
+
+        OnAfterApplyEntries(BankAccReconLine);
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterApplyCheckLedgEntry(var BankAccReconciliationLine: Record "Bank Acc. Reconciliation Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterApplyEntries(var BankAccReconciliationLine: Record "Bank Acc. Reconciliation Line")
     begin
     end;
 }

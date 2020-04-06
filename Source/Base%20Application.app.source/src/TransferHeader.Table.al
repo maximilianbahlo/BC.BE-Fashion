@@ -28,12 +28,16 @@ table 5740 "Transfer Header"
             var
                 Location: Record Location;
                 Confirmed: Boolean;
+                IsHandled: Boolean;
             begin
                 TestStatusOpen;
 
-                if ("Transfer-from Code" = "Transfer-to Code") and
-                   ("Transfer-from Code" <> '')
-                then
+                IsHandled := false;
+                OnBeforeValidateTransferFromCode(Rec, xRec, IsHandled);
+                if IsHandled then
+                    exit;
+
+                if ("Transfer-from Code" = "Transfer-to Code") and ("Transfer-from Code" <> '') then
                     Error(
                       Text001,
                       FieldCaption("Transfer-from Code"), FieldCaption("Transfer-to Code"),
@@ -65,6 +69,7 @@ table 5740 "Transfer Header"
                                 TransferRoute.GetTransferRoute(
                                   "Transfer-from Code", "Transfer-to Code", "In-Transit Code",
                                   "Shipping Agent Code", "Shipping Agent Service Code");
+                                OnAfterGetTransferRoute(Rec, TransferRoute);
                                 TransferRoute.GetShippingTime(
                                   "Transfer-from Code", "Transfer-to Code",
                                   "Shipping Agent Code", "Shipping Agent Service Code",
@@ -80,7 +85,7 @@ table 5740 "Transfer Header"
                                   "Shipping Agent Code",
                                   "Shipping Agent Service Code");
                             end;
-                            TransLine.LockTable;
+                            TransLine.LockTable();
                             TransLine.SetRange("Document No.", "No.");
                         end;
                         UpdateTransLines(Rec, FieldNo("Transfer-from Code"));
@@ -212,6 +217,7 @@ table 5740 "Transfer Header"
                                 TransferRoute.GetTransferRoute(
                                   "Transfer-from Code", "Transfer-to Code", "In-Transit Code",
                                   "Shipping Agent Code", "Shipping Agent Service Code");
+                                OnAfterGetTransferRoute(Rec, TransferRoute);
                                 TransferRoute.GetShippingTime(
                                   "Transfer-from Code", "Transfer-to Code",
                                   "Shipping Agent Code", "Shipping Agent Service Code",
@@ -227,7 +233,7 @@ table 5740 "Transfer Header"
                                   "Shipping Agent Code",
                                   "Shipping Agent Service Code");
                             end;
-                            TransLine.LockTable;
+                            TransLine.LockTable();
                             TransLine.SetRange("Document No.", "No.");
                         end;
                         UpdateTransLines(Rec, FieldNo("Transfer-to Code"));
@@ -438,6 +444,14 @@ table 5740 "Transfer Header"
         field(33; "External Document No."; Code[35])
         {
             Caption = 'External Document No.';
+
+            trigger OnValidate()
+            var
+                WhseTransferRelease: Codeunit "Whse.-Transfer Release";
+            begin
+                if (xRec."External Document No." <> "External Document No.") and (Status = Status::Released) then
+                    WhseTransferRelease.UpdateExternalDocNoForReleasedOrder(Rec);
+            end;
         }
         field(34; "Shipping Agent Code"; Code[10])
         {
@@ -563,11 +577,9 @@ table 5740 "Transfer Header"
                 DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
             end;
         }
-        field(5750; "Shipping Advice"; Option)
+        field(5750; "Shipping Advice"; Enum "Sales Header Shipping Advice")
         {
             Caption = 'Shipping Advice';
-            OptionCaption = 'Partial,Complete';
-            OptionMembers = Partial,Complete;
 
             trigger OnValidate()
             begin
@@ -704,7 +716,7 @@ table 5740 "Transfer Header"
 
         InvtCommentLine.SetRange("Document Type", InvtCommentLine."Document Type"::"Transfer Order");
         InvtCommentLine.SetRange("No.", "No.");
-        InvtCommentLine.DeleteAll;
+        InvtCommentLine.DeleteAll();
     end;
 
     trigger OnInsert()
@@ -774,7 +786,7 @@ table 5740 "Transfer Header"
         NoSeriesCode: Code[20];
         IsHandled: Boolean;
     begin
-        InvtSetup.Get;
+        InvtSetup.Get();
         IsHandled := false;
         OnBeforeGetNoSeriesCode(Rec, InvtSetup, NoSeriesCode, IsHandled);
         if IsHandled then
@@ -811,7 +823,7 @@ table 5740 "Transfer Header"
     local procedure GetInventorySetup()
     begin
         if not HasInventorySetup then begin
-            InvtSetup.Get;
+            InvtSetup.Get();
             HasInventorySetup := true;
         end;
     end;
@@ -823,7 +835,7 @@ table 5740 "Transfer Header"
         TransferLine.SetRange("Document No.", "No.");
         TransferLine.SetFilter("Item No.", '<>%1', '');
         if TransferLine.FindSet then begin
-            TransferLine.LockTable;
+            TransferLine.LockTable();
             repeat
                 case FieldID of
                     FieldNo("In-Transit Code"):
@@ -908,11 +920,10 @@ table 5740 "Transfer Header"
         IsHandled: Boolean;
         ShouldDelete: Boolean;
     begin
-        // beterna KWE 28.01.2020 ...
+        IsHandled := false;
         OnBeforeShouldDeleteOneTransferOrder(TransLine2, ShouldDelete, IsHandled);
         if IsHandled then
             exit(ShouldDelete);
-        // ... beterna KWE 28.01.2020
 
         if TransLine2.Find('-') then
             repeat
@@ -945,20 +956,20 @@ table 5740 "Transfer Header"
 
         InvtCommentLine.SetRange("Document Type", InvtCommentLine."Document Type"::"Transfer Order");
         InvtCommentLine.SetRange("No.", No);
-        InvtCommentLine.DeleteAll;
+        InvtCommentLine.DeleteAll();
 
         ItemChargeAssgntPurch.SetCurrentKey(
           "Applies-to Doc. Type", "Applies-to Doc. No.", "Applies-to Doc. Line No.");
         ItemChargeAssgntPurch.SetRange("Applies-to Doc. Type", ItemChargeAssgntPurch."Applies-to Doc. Type"::"Transfer Receipt");
         ItemChargeAssgntPurch.SetRange("Applies-to Doc. No.", TransLine2."Document No.");
-        ItemChargeAssgntPurch.DeleteAll;
+        ItemChargeAssgntPurch.DeleteAll();
 
         OnBeforeTransLineDeleteAll(TransHeader2, TransLine2);
 
         if TransLine2.Find('-') then
-            TransLine2.DeleteAll;
+            TransLine2.DeleteAll();
 
-        TransHeader2.Delete;
+        TransHeader2.Delete();
         if not HideValidationDialog then
             Message(TransferOrderPostedMsg1, No);
     end;
@@ -980,7 +991,7 @@ table 5740 "Transfer Header"
     begin
         TestField(Status, Status::Released);
 
-        WhseRequest.Reset;
+        WhseRequest.Reset();
         WhseRequest.SetCurrentKey("Source Document", "Source No.");
         WhseRequest.SetFilter(
           "Source Document", '%1|%2',
@@ -1009,7 +1020,7 @@ table 5740 "Transfer Header"
 
     local procedure TransferLinesExist(): Boolean
     begin
-        TransLine.Reset;
+        TransLine.Reset();
         TransLine.SetRange("Document No.", "No.");
         exit(TransLine.FindFirst);
     end;
@@ -1018,17 +1029,18 @@ table 5740 "Transfer Header"
     var
         NewDimSetID: Integer;
         ShippedLineDimChangeConfirmed: Boolean;
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         // Update all lines with changed dimensions.
 
         if NewParentDimSetID = OldParentDimSetID then
             exit;
-        if not Confirm(Text007) then
+        if not (HideValidationDialog or ConfirmManagement.GetResponseOrDefault(Text007, true)) then
             exit;
 
-        TransLine.Reset;
+        TransLine.Reset();
         TransLine.SetRange("Document No.", "No.");
-        TransLine.LockTable;
+        TransLine.LockTable();
         if TransLine.Find('-') then
             repeat
                 NewDimSetID := DimMgt.GetDeltaDimSetID(TransLine."Dimension Set ID", NewParentDimSetID, OldParentDimSetID);
@@ -1039,7 +1051,7 @@ table 5740 "Transfer Header"
 
                     DimMgt.UpdateGlobalDimFromDimSetID(
                       TransLine."Dimension Set ID", TransLine."Shortcut Dimension 1 Code", TransLine."Shortcut Dimension 2 Code");
-                    TransLine.Modify;
+                    TransLine.Modify();
                 end;
             until TransLine.Next = 0;
     end;
@@ -1158,16 +1170,28 @@ table 5740 "Transfer Header"
     local procedure AddTransferLineFromReceiptLine(PurchRcptLine: Record "Purch. Rcpt. Line"; LineNo: Integer)
     var
         TransferLine: Record "Transfer Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
+        ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
+        ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
         TransferLine."Document No." := "No.";
         TransferLine."Line No." := LineNo;
         TransferLine.Validate("Item No.", PurchRcptLine."No.");
+        TransferLine.Validate("Variant Code", PurchRcptLine."Variant Code");
         TransferLine.Validate(Quantity, PurchRcptLine.Quantity);
-        TransferLine.Validate("Unit of Measure", PurchRcptLine."Unit of Measure");
+        TransferLine.Validate("Unit of Measure Code", PurchRcptLine."Unit of Measure Code");
         TransferLine."Shortcut Dimension 1 Code" := PurchRcptLine."Shortcut Dimension 1 Code";
         TransferLine."Shortcut Dimension 2 Code" := PurchRcptLine."Shortcut Dimension 2 Code";
         TransferLine."Dimension Set ID" := PurchRcptLine."Dimension Set ID";
+        OnAddTransferLineFromReceiptLineOnBeforeTransferLineInsert(TransferLine, PurchRcptLine);
         TransferLine.Insert(true);
+
+        PurchRcptLine.FilterPstdDocLnItemLedgEntries(ItemLedgerEntry);
+        ItemTrackingDocMgt.CopyItemLedgerEntriesToTemp(TempItemLedgerEntry, ItemLedgerEntry);
+        ItemTrackingMgt.CopyItemLedgEntryTrkgToTransferLine(TempItemLedgerEntry, TransferLine);
+
+        OnAfterAddTransferLineFromReceiptLine(TransferLine, PurchRcptLine, TempItemLedgerEntry);
     end;
 
     [IntegrationEvent(false, false)]
@@ -1198,12 +1222,27 @@ table 5740 "Transfer Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAddTransferLineFromReceiptLineOnBeforeTransferLineInsert(var TransferLine: Record "Transfer Line"; PurchRcptLine: Record "Purch. Rcpt. Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAddTransferLineFromReceiptLine(var TransferLine: Record "Transfer Line"; var PurchRcptLine: Record "Purch. Rcpt. Line"; var TempItemLedgerEntry: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCheckBeforePost(var TransferHeader: Record "Transfer Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetNoSeriesCode(var TransferHeader: Record "Transfer Header"; var NoSeriesCode: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetTransferRoute(var TransferHeader: Record "Transfer Header"; TransferRoute: Record "Transfer Route");
     begin
     end;
 
@@ -1223,6 +1262,11 @@ table 5740 "Transfer Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeShouldDeleteOneTransferOrder(var TransferLine: record "Transfer Line"; var ShouldDelete: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeTransLineDeleteAll(TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line")
     begin
     end;
@@ -1233,9 +1277,13 @@ table 5740 "Transfer Header"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeShouldDeleteOneTransferOrder(var TransferLine: Record "Transfer Line"; var ShouldDelete: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeValidateTransferFromCode(var TransferHeader: Record "Transfer Header"; var xTransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
     begin
-        // beterna KWE 28.01.2020 - Event angelegt
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateTransferToCode(var TransferHeader: Record "Transfer Header"; var xTransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
     end;
 }
 

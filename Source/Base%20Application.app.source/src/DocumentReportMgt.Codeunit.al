@@ -15,15 +15,28 @@ codeunit 9651 "Document Report Mgt."
         UpgradeMessageMsg: Label 'The report upgrade process returned the following log messages:\%1.';
         NoReportLayoutUpgradeRequiredMsg: Label 'The layout upgrade process completed without detecting any required changes in the current application.';
         CompanyInformationPicErr: Label 'The document contains elements that cannot be converted to PDF. This may be caused by missing image data in the document.';
-        UnexpectedHexCharacterRegexErr: Label 'hexadecimal value 0x[0-9a-fA-F]*, is an invalid character', Comment = '{LOCKED}';
+        UnexpectedHexCharacterRegexErr: Label 'hexadecimal value 0x[0-9a-fA-F]*, is an invalid character', Locked = true;
         UnexpectedCharInDataErr: Label 'Cannot create the document because it includes garbled text. Make sure the text is readable and then try again.';
+        UnableToRenderPdfDocument: Label 'The Word document cannot be converted to a PDF document.';
         FileTypeWordTxt: Label 'docx', Locked = true;
         FileTypePdfTxt: Label 'pdf', Locked = true;
         FileTypeHtmlTxt: Label 'html', Locked = true;
         ClientTypeMgt: Codeunit "Client Type Management";
+        EnableLegacyPrint: Boolean;
 
     [Scope('OnPrem')]
+    [Obsolete('Update calling code to use the function with an OutStream parameter','15.3')]
     procedure MergeWordLayout(ReportID: Integer; ReportAction: Option SaveAsPdf,SaveAsWord,SaveAsExcel,Preview,Print,SaveAsHtml; InStrXmlData: InStream; FileName: Text)
+    var
+        DocumentStream: OutStream;
+    begin
+        EnableLegacyPrint := true;
+        MergeWordLayout(ReportID, ReportAction, InStrXmlData, FileName, DocumentStream);
+        EnableLegacyPrint := false;
+    end;
+
+    [Scope('OnPrem')]
+    procedure MergeWordLayout(ReportID: Integer; ReportAction: Option SaveAsPdf,SaveAsWord,SaveAsExcel,Preview,Print,SaveAsHtml; InStrXmlData: InStream; FileName: Text; var DocumentStream: OutStream)
     var
         ReportLayoutSelection: Record "Report Layout Selection";
         CustomReportLayout: Record "Custom Report Layout";
@@ -94,17 +107,17 @@ codeunit 9651 "Document Report Mgt."
             Error(GetLastErrorText);
         end;
 
-        Commit;
+        Commit();
         OnAfterMergeWordDocument(ReportID, InStrXmlData, TempBlobOut);
 
         CurrentFileType := '';
         case ReportAction of
             ReportAction::SaveAsWord:
                 CurrentFileType := FileTypeWordTxt;
-            ReportAction::SaveAsPdf:
+            ReportAction::SaveAsPdf, ReportAction::Preview:
                 begin
                     CurrentFileType := FileTypePdfTxt;
-                    ConvertToPdf(TempBlobOut);
+                    ConvertToPdf(TempBlobOut, ReportID);
                 end;
             ReportAction::SaveAsHtml:
                 begin
@@ -115,9 +128,7 @@ codeunit 9651 "Document Report Mgt."
                 Error(NotImplementedErr);
             ReportAction::Print:
                 if IsStreamHasDataset(InStrXmlData) then
-                    PrintWordDoc(ReportID, TempBlobOut, PrinterName, true);
-            ReportAction::Preview:
-                FileMgt.BLOBExport(TempBlobOut, UserFileName(ReportID, CurrentFileType), true);
+                    PrintWordDoc(ReportID, TempBlobOut, PrinterName, true, DocumentStream);
         end;
 
         // Export the file to the client of the action generates an output object in which case currentFileType is non-empty.
@@ -140,7 +151,7 @@ codeunit 9651 "Document Report Mgt."
     end;
 
     [TryFunction]
-    local procedure TryXmlMergeWordDocument(var InStrWordDoc: InStream; var InStrXmlData: InStream; var OutStrWordDoc: OutStream)
+    procedure TryXmlMergeWordDocument(var InStrWordDoc: InStream; var InStrXmlData: InStream; var OutStrWordDoc: OutStream)
     var
         NAVWordXMLMerger: DotNet WordReportManager;
     begin
@@ -202,7 +213,7 @@ codeunit 9651 "Document Report Mgt."
         if ValidationErrors <> '' then begin
             if Confirm(TemplateValidationUpdateQst, false, ValidationErrors) then begin
                 ValidationErrors := CustomReportLayout.TryUpdateLayout(false);
-                Commit;
+                Commit();
                 exit(true);
             end;
             Error(TemplateValidationErr, ValidationErrors);
@@ -234,10 +245,12 @@ codeunit 9651 "Document Report Mgt."
         NAVWordXmlMerger.NewWordDocumentLayout(DocumentStream, REPORT.WordXmlPart(ReportId));
     end;
 
-    local procedure ConvertToPdf(var TempBlob: Codeunit "Temp Blob")
+    local procedure ConvertToPdf(var TempBlob: Codeunit "Temp Blob"; ReportID: Integer)
     begin
         if not TryConvertWordBlobToPdf(TempBlob) then
             Error(CompanyInformationPicErr);
+
+        OnAfterConvertToPdf(TempBlob, ReportID);
     end;
 
     [TryFunction]
@@ -252,6 +265,17 @@ codeunit 9651 "Document Report Mgt."
         TempBlobPdf.CreateOutStream(OutStreamPdfDoc);
         PdfWriter.ConvertToPdf(InStreamWordDoc, OutStreamPdfDoc);
         TempBlobWord := TempBlobPdf;
+    end;
+
+    [TryFunction]
+    local procedure TryConvertWordBlobToPdfOnStream(var TempBlobWord: Codeunit "Temp Blob"; var OutStreamPdfDoc: OutStream)
+    var
+        TempBlobPdf: Codeunit "Temp Blob";
+        InStreamWordDoc: InStream;
+        PdfWriter: DotNet WordToPdf;
+    begin
+        TempBlobWord.CreateInStream(InStreamWordDoc);
+        PdfWriter.ConvertToPdf(InStreamWordDoc, OutStreamPdfDoc);
     end;
 
     local procedure ConvertToHtml(var TempBlob: Codeunit "Temp Blob")
@@ -269,18 +293,25 @@ codeunit 9651 "Document Report Mgt."
         TempBlob := TempBlobHtml
     end;
 
-    local procedure PrintWordDoc(ReportID: Integer; var TempBlob: Codeunit "Temp Blob"; PrinterName: Text; Collate: Boolean)
+    local procedure PrintWordDoc(ReportID: Integer; var TempBlob: Codeunit "Temp Blob"; PrinterName: Text; Collate: Boolean; var pdfStream: OutStream)
     var
         FileMgt: Codeunit "File Management";
     begin
         if ClientTypeMgt.GetCurrentClientType = CLIENTTYPE::Windows then
             PrintWordDocInWord(ReportID, TempBlob, PrinterName, Collate, 1)
-        else
-            if ClientTypeMgt.GetCurrentClientType in [CLIENTTYPE::Web, CLIENTTYPE::Phone, CLIENTTYPE::Tablet, CLIENTTYPE::Desktop] then begin
-                ConvertToPdf(TempBlob);
-                FileMgt.BLOBExport(TempBlob, UserFileName(ReportID, FileTypePdfTxt), true);
-            end else
-                PrintWordDocOnServer(TempBlob, PrinterName, Collate);
+        else begin
+            if EnableLegacyPrint then begin
+                if ClientTypeMgt.GetCurrentClientType in [CLIENTTYPE::Web, CLIENTTYPE::Phone, CLIENTTYPE::Tablet, CLIENTTYPE::Desktop] then begin
+                    ConvertToPdf(TempBlob, ReportID);
+                    FileMgt.BLOBExport(TempBlob, UserFileName(ReportID, FileTypePdfTxt), true);
+                end else
+                    PrintWordDocOnServer(TempBlob, PrinterName, Collate);
+                clear(pdfStream); // Nothing is written to the stream when called using the legacy signature
+            end else begin
+                if not TryConvertWordBlobToPdfOnStream(TempBlob, pdfStream) then
+                    Error(UnableToRenderPdfDocument);
+            end;
+        end;
     end;
 
     local procedure PrintWordDocInWord(ReportID: Integer; TempBlob: Codeunit "Temp Blob"; PrinterName: Text; Collate: Boolean; Copies: Integer)
@@ -476,6 +507,11 @@ codeunit 9651 "Document Report Mgt."
         ReportUpgradeCollection := ReportUpgradeCollection.ReportUpgradeCollection;
         CalculateUpgradeChangeSet(ReportUpgradeCollection);
         ApplyUpgradeToReports(ReportUpgradeCollection, testMode);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterConvertToPdf(var TempBlob: Codeunit "Temp Blob"; ReportID: Integer);
+    begin
     end;
 
     [IntegrationEvent(false, false)]

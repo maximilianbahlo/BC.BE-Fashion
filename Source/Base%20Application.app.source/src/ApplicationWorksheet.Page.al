@@ -523,11 +523,11 @@ page 521 "Application Worksheet"
                     Item.Get("No.");
                     if Item."Application Wksh. User ID" = UpperCase(UserId) then begin
                         Item."Application Wksh. User ID" := '';
-                        Item.Modify;
+                        Item.Modify();
                     end;
                 until Next = 0;
 
-            DeleteAll;
+            DeleteAll();
         end;
     end;
 

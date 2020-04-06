@@ -137,8 +137,9 @@ table 1504 "Workflow Step Instance"
         WorkflowTableRelationValue.SetRange("Workflow Step Instance ID", ID);
         WorkflowTableRelationValue.SetRange("Workflow Code", "Workflow Code");
         if not WorkflowTableRelationValue.IsEmpty then
-            WorkflowTableRelationValue.DeleteAll;
+            WorkflowTableRelationValue.DeleteAll();
         DeleteStepInstanceRules;
+        RemoveRecordRestrictions();
     end;
 
     trigger OnInsert()
@@ -266,7 +267,30 @@ table 1504 "Workflow Step Instance"
         WorkflowRule: Record "Workflow Rule";
     begin
         if FindWorkflowRules(WorkflowRule) then
-            WorkflowRule.DeleteAll;
+            WorkflowRule.DeleteAll();
+    end;
+
+    local procedure RemoveRecordRestrictions()
+    var
+        WorkflowStepInstance: Record "Workflow Step Instance";
+        Workflow: Record "Workflow";
+        RecordRestrictionMgt: Codeunit "Record Restriction Mgt.";
+        EmptyRecordID: RecordId;
+        RecRef: RecordRef;
+    begin
+        if "Record ID" = EmptyRecordID then
+            exit;
+        if not Workflow.Get("Workflow Code") then
+            exit;
+        if Workflow.Enabled then
+            exit;
+        WorkflowStepInstance.SetRange("Record ID", "Record ID");
+        WorkflowStepInstance.SetFilter(SystemId, '<>%1', SystemId);
+        if not WorkflowStepInstance.IsEmpty() then
+            exit;
+        if not RecRef.Get("Record ID") then
+            exit;
+        RecordRestrictionMgt.AllowRecordUsage(RecRef);
     end;
 
     procedure FindWorkflowRules(var WorkflowRule: Record "Workflow Rule"): Boolean
@@ -318,10 +342,10 @@ table 1504 "Workflow Step Instance"
         SrcWorkflowStepInstance.FindFirst;
 
         Clear(TempWorkflowStepInstance);
-        TempWorkflowStepInstance.Init;
+        TempWorkflowStepInstance.Init();
         TempWorkflowStepInstance.Copy(SrcWorkflowStepInstance);
         TempWorkflowStepInstance."Workflow Step ID" := NewStepId;
-        TempWorkflowStepInstance.Insert;
+        TempWorkflowStepInstance.Insert();
     end;
 }
 

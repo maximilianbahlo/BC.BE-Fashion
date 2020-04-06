@@ -37,6 +37,7 @@ page 39 "General Journal"
                     begin
                         CurrPage.SaveRecord;
                         GenJnlManagement.LookupName(CurrentJnlBatchName, Rec);
+                        SetControlAppearanceFromBatch;
                         // Set simple view when batch is changed
                         SetDataForSimpleModeOnBatchChange;
                         CurrPage.Update(false);
@@ -276,13 +277,13 @@ page 39 "General Journal"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT business posting group code that will be used when you post the entry on the journal line.';
                     Visible = false;
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.';
                     Visible = false;
                 }
@@ -624,6 +625,18 @@ page 39 "General Journal"
                 fixed(Control1901776101)
                 {
                     ShowCaption = false;
+                    group("Number of Lines")
+                    {
+                        Caption = 'Number of Lines';
+                        field(NumberOfJournalRecords; NumberOfRecords)
+                        {
+                            ApplicationArea = All;
+                            AutoFormatType = 1;
+                            ShowCaption = false;
+                            Editable = false;
+                            ToolTip = 'Specifies the number of lines in the current journal batch.';
+                        }
+                    }
                     group("Account Name")
                     {
                         Caption = 'Account Name';
@@ -1444,7 +1457,7 @@ page 39 "General Journal"
                             CreateGLAccJournalLines.InitializeRequest(DocumentTypes, Today, "Journal Template Name", "Journal Batch Name", '');
                             CreateGLAccJournalLines.UseRequestPage(false);
                             CreateGLAccJournalLines.SetDefaultDocumentNo(CurrentDocNo);
-                            Commit;  // Commit is required for Create Lines.
+                            Commit();  // Commit is required for Create Lines.
                             CreateGLAccJournalLines.Run;
                         end;
                     }
@@ -1467,7 +1480,7 @@ page 39 "General Journal"
                             CreateCustomerJournalLines.InitializeRequestTemplate("Journal Template Name", "Journal Batch Name", '');
                             CreateCustomerJournalLines.UseRequestPage(false);
                             CreateCustomerJournalLines.SetDefaultDocumentNo(CurrentDocNo);
-                            Commit;  // Commit is required for Create Lines.
+                            Commit();  // Commit is required for Create Lines.
                             CreateCustomerJournalLines.Run;
                         end;
                     }
@@ -1490,7 +1503,7 @@ page 39 "General Journal"
                             CreateVendorJournalLines.InitializeRequestTemplate("Journal Template Name", "Journal Batch Name", '');
                             CreateVendorJournalLines.UseRequestPage(false);
                             CreateVendorJournalLines.SetDefaultDocumentNo(CurrentDocNo);
-                            Commit;  // Commit is required for Create Lines.
+                            Commit();  // Commit is required for Create Lines.
                             CreateVendorJournalLines.Run;
                         end;
                     }
@@ -1509,7 +1522,8 @@ page 39 "General Journal"
                     PromotedIsBig = true;
                     PromotedOnly = true;
                     ToolTip = 'Send the data in the journal to an Excel file for analysis or editing.';
-                    Visible = IsSaasExcelAddinEnabled;
+                    Visible = IsSaaSExcelAddinEnabled;
+                    AccessByPermission = System "Allow Action Export To Excel" = X;
 
                     trigger OnAction()
                     var
@@ -1638,6 +1652,7 @@ page 39 "General Journal"
         GenJnlManagement.GetAccounts(Rec, AccName, BalAccName);
         ShowShortcutDimCode(ShortcutDimCode);
         HasIncomingDocument := "Incoming Document Entry No." <> 0;
+        CurrPage.IncomingDocAttachFactBox.PAGE.SetCurrentRecordID(RecordId);
         SetUserInteractions;
     end;
 
@@ -1657,6 +1672,11 @@ page 39 "General Journal"
 
         GeneralLedgerSetup.Get();
         SetJobQueueVisibility();
+    end;
+
+    trigger OnInsertRecord(BelowxRec: Boolean): Boolean
+    begin
+        CurrPage.IncomingDocAttachFactBox.PAGE.SetCurrentRecordID(RecordId);
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -1687,7 +1707,7 @@ page 39 "General Journal"
         JnlSelected: Boolean;
         LastGenJnlBatch: Code[10];
     begin
-        IsSaasExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled;
+        IsSaaSExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
         if ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 then
             exit;
 
@@ -1714,7 +1734,7 @@ page 39 "General Journal"
         IsSaaS := EnvironmentInfo.IsSaaS;
         SetDataForSimpleModeOnOpen;
 
-        if IsSimplePage and (CurrentDocNo = '') then
+        if IsSimplePage and (CurrentDocNo = '') and GenJnlManagement.IsBatchNoSeriesEmpty(CurrentJnlBatchName, Rec) then
             Message(DocumentNumberMsg);
     end;
 
@@ -1732,6 +1752,7 @@ page 39 "General Journal"
         BalAccName: Text[100];
         Balance: Decimal;
         TotalBalance: Decimal;
+        NumberOfRecords: Integer;
         ShowBalance: Boolean;
         ShowTotalBalance: Boolean;
         ShortcutDimCode: array[8] of Code[20];
@@ -1754,7 +1775,7 @@ page 39 "General Journal"
         CanCancelApprovalForJnlBatch: Boolean;
         CanCancelApprovalForJnlLine: Boolean;
         ImportPayrollTransactionsAvailable: Boolean;
-        IsSaasExcelAddinEnabled: Boolean;
+        IsSaaSExcelAddinEnabled: Boolean;
         CanRequestFlowApprovalForBatch: Boolean;
         CanRequestFlowApprovalForBatchAndAllLines: Boolean;
         CanRequestFlowApprovalForBatchAndCurrentLine: Boolean;
@@ -1787,6 +1808,8 @@ page 39 "General Journal"
         GenJnlManagement.CalcBalance(Rec, xRec, Balance, TotalBalance, ShowBalance, ShowTotalBalance);
         BalanceVisible := ShowBalance;
         TotalBalanceVisible := ShowTotalBalance;
+        if ShowTotalBalance then
+            NumberOfRecords := Count();
     end;
 
     local procedure EnableApplyEntriesAction()
@@ -1846,7 +1869,7 @@ page 39 "General Journal"
     begin
         if Count = 0 then
             NoLines := true;
-        GenJournalLine.Reset;
+        GenJournalLine.Reset();
         GenJournalLine.SetCurrentKey("Document No.", "Line No.");
         GenJournalLine.SetRange("Journal Template Name", "Journal Template Name");
         GenJournalLine.SetRange("Journal Batch Name", "Journal Batch Name");
@@ -1876,7 +1899,7 @@ page 39 "General Journal"
         if Count = 0 then
             exit;
         GenJnlBatch.Get("Journal Template Name", CurrentJnlBatchName);
-        GenJournalLine.Reset;
+        GenJournalLine.Reset();
         GenJournalLine.SetCurrentKey("Document No.");
         GenJournalLine.SetRange("Journal Template Name", "Journal Template Name");
         GenJournalLine.SetRange("Journal Batch Name", "Journal Batch Name");
@@ -1930,7 +1953,7 @@ page 39 "General Journal"
     var
         GLSetup: Record "General Ledger Setup";
     begin
-        GLSetup.Get;
+        GLSetup.Get();
         if IsSimplePage then begin
             AmountVisible := false;
             DebitCreditVisible := true;
@@ -1973,38 +1996,26 @@ page 39 "General Journal"
     local procedure GetTotalDebitAmt(): Decimal
     var
         GenJournalLine: Record "Gen. Journal Line";
-        TotalDebitAmt: Decimal;
     begin
         if IsSimplePage then begin
-            Clear(TotalDebitAmt);
-            GenJournalLine.Reset;
             GenJournalLine.SetRange("Journal Template Name", "Journal Template Name");
             GenJournalLine.SetRange("Journal Batch Name", "Journal Batch Name");
             GenJournalLine.SetRange("Document No.", CurrentDocNo);
-            if GenJournalLine.Find('-') then
-                repeat
-                    TotalDebitAmt := TotalDebitAmt + GenJournalLine."Debit Amount";
-                until GenJournalLine.Next = 0;
-            exit(TotalDebitAmt);
+            GenJournalLine.CalcSums("Debit Amount");
+            exit(GenJournalLine."Debit Amount");
         end
     end;
 
     local procedure GetTotalCreditAmt(): Decimal
     var
         GenJournalLine: Record "Gen. Journal Line";
-        TotalCreditAmt: Decimal;
     begin
         if IsSimplePage then begin
-            Clear(TotalCreditAmt);
-            GenJournalLine.Reset;
             GenJournalLine.SetRange("Journal Template Name", "Journal Template Name");
             GenJournalLine.SetRange("Journal Batch Name", "Journal Batch Name");
             GenJournalLine.SetRange("Document No.", CurrentDocNo);
-            if GenJournalLine.Find('-') then
-                repeat
-                    TotalCreditAmt := TotalCreditAmt + GenJournalLine."Credit Amount";
-                until GenJournalLine.Next = 0;
-            exit(TotalCreditAmt);
+            GenJournalLine.CalcSums("Credit Amount");
+            exit(GenJournalLine."Credit Amount");
         end
     end;
 
@@ -2038,7 +2049,7 @@ page 39 "General Journal"
         GenJnlManagement.SetLastViewedJournalBatchName(PAGE::"General Journal", CurrentJnlBatchName);
         // Need to set up simple page mode properties on batch change
         if IsSimplePage then begin
-            GenJournalLine.Reset;
+            GenJournalLine.Reset();
             GenJournalLine.SetRange("Journal Template Name", "Journal Template Name");
             GenJournalLine.SetRange("Journal Batch Name", CurrentJnlBatchName);
             IsChangingDocNo := false;
@@ -2077,7 +2088,7 @@ page 39 "General Journal"
         GenJournalLine: Record "Gen. Journal Line";
     begin
         if IsSimplePage and (Count > 0) then begin
-            GenJournalLine.Reset;
+            GenJournalLine.Reset();
             GenJournalLine.SetRange("Journal Template Name", "Journal Template Name");
             GenJournalLine.SetRange("Journal Batch Name", "Journal Batch Name");
             GenJournalLine.SetRange("Document No.", CurrentDocNo);
@@ -2089,7 +2100,7 @@ page 39 "General Journal"
                         GenJournalLine.FieldNo("Posting Date"):
                             GenJournalLine.Validate("Posting Date", CurrentPostingDate);
                     end;
-                    GenJournalLine.Modify;
+                    GenJournalLine.Modify();
                 until GenJournalLine.Next = 0;
         end;
         CurrPage.Update(false);

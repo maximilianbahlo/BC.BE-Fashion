@@ -78,6 +78,7 @@ table 348 Dimension
             Caption = 'Id';
             ObsoleteState = Pending;
             ObsoleteReason = 'This functionality will be replaced by the systemID field';
+            ObsoleteTag = '15.0';
         }
         field(8001; "Last Modified Date Time"; DateTime)
         {
@@ -129,52 +130,52 @@ table 348 Dimension
         DimVal.DeleteAll(true);
 
         DimComb.SetRange("Dimension 1 Code", Code);
-        DimComb.DeleteAll;
+        DimComb.DeleteAll();
 
-        DimComb.Reset;
+        DimComb.Reset();
         DimComb.SetRange("Dimension 2 Code", Code);
-        DimComb.DeleteAll;
+        DimComb.DeleteAll();
 
         SelectedDim.SetRange("Dimension Code", Code);
-        SelectedDim.DeleteAll;
+        SelectedDim.DeleteAll();
 
         AnalysisSelectedDim.SetRange("Dimension Code", Code);
-        AnalysisSelectedDim.DeleteAll;
+        AnalysisSelectedDim.DeleteAll();
 
         DimTrans.SetRange(Code, Code);
-        DimTrans.DeleteAll;
+        DimTrans.DeleteAll();
 
-        GLSetup.Get;
+        GLSetup.Get();
         case Code of
             GLSetup."Shortcut Dimension 3 Code":
                 begin
                     GLSetup."Shortcut Dimension 3 Code" := '';
-                    GLSetup.Modify;
+                    GLSetup.Modify();
                 end;
             GLSetup."Shortcut Dimension 4 Code":
                 begin
                     GLSetup."Shortcut Dimension 4 Code" := '';
-                    GLSetup.Modify;
+                    GLSetup.Modify();
                 end;
             GLSetup."Shortcut Dimension 5 Code":
                 begin
                     GLSetup."Shortcut Dimension 5 Code" := '';
-                    GLSetup.Modify;
+                    GLSetup.Modify();
                 end;
             GLSetup."Shortcut Dimension 6 Code":
                 begin
                     GLSetup."Shortcut Dimension 6 Code" := '';
-                    GLSetup.Modify;
+                    GLSetup.Modify();
                 end;
             GLSetup."Shortcut Dimension 7 Code":
                 begin
                     GLSetup."Shortcut Dimension 7 Code" := '';
-                    GLSetup.Modify;
+                    GLSetup.Modify();
                 end;
             GLSetup."Shortcut Dimension 8 Code":
                 begin
                     GLSetup."Shortcut Dimension 8 Code" := '';
-                    GLSetup.Modify;
+                    GLSetup.Modify();
                 end;
         end;
     end;
@@ -252,7 +253,7 @@ table 348 Dimension
         if DimChecked = '' then
             exit;
 
-        OnBeforeCheckIfDimUsed(DimChecked, DimTypeChecked, UsedAsCustomDim, CustomDimErr);
+        OnBeforeCheckIfDimUsed(DimChecked, DimTypeChecked, UsedAsCustomDim, CustomDimErr, AnalysisViewChecked, AnalysisAreaChecked);
 
         CheckAllDim := DimTypeChecked in [DimTypeChecked::" "];
         CheckGlobalDim := DimTypeChecked in [DimTypeChecked::Global1, DimTypeChecked::Global2];
@@ -275,7 +276,7 @@ table 348 Dimension
         UsedAsItemAnalysisViewDim := false;
 
         if CheckAllDim or CheckGlobalDim or CheckShortcutDim or CheckBudgetDim or CheckItemBudgetDim then begin
-            GLSetup.Get;
+            GLSetup.Get();
             if (DimTypeChecked <> DimTypeChecked::Global1) and
                (DimChecked = GLSetup."Global Dimension 1 Code")
             then
@@ -471,7 +472,7 @@ table 348 Dimension
             InsertDimTrans(LanguageID);
             if DimTrans.Name <> NewMLName then begin
                 DimTrans.Name := NewMLName;
-                DimTrans.Modify;
+                DimTrans.Modify();
             end;
         end;
     end;
@@ -487,7 +488,7 @@ table 348 Dimension
             InsertDimTrans(LanguageID);
             if DimTrans."Code Caption" <> NewMLCodeCaption then begin
                 DimTrans."Code Caption" := NewMLCodeCaption;
-                DimTrans.Modify;
+                DimTrans.Modify();
             end;
         end;
     end;
@@ -503,7 +504,7 @@ table 348 Dimension
             InsertDimTrans(LanguageID);
             if DimTrans."Filter Caption" <> NewMLFilterCaption then begin
                 DimTrans."Filter Caption" := NewMLFilterCaption;
-                DimTrans.Modify;
+                DimTrans.Modify();
             end;
         end;
     end;
@@ -523,7 +524,7 @@ table 348 Dimension
     begin
         if (DimTrans.Code <> Code) or (DimTrans."Language ID" <> LanguageID) then
             if not DimTrans.Get(Code, LanguageID) then begin
-                DimTrans.Init;
+                DimTrans.Init();
                 DimTrans.Code := Code;
                 DimTrans."Language ID" := LanguageID;
                 DimTrans.Name := Name;
@@ -535,10 +536,10 @@ table 348 Dimension
     local procedure InsertDimTrans(LanguageID: Integer)
     begin
         if not DimTrans.Get(Code, LanguageID) then begin
-            DimTrans.Init;
+            DimTrans.Init();
             DimTrans.Code := Code;
             DimTrans."Language ID" := LanguageID;
-            DimTrans.Insert;
+            DimTrans.Insert();
         end;
     end;
 
@@ -555,7 +556,7 @@ table 348 Dimension
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckIfDimUsed(DimChecked: Code[20]; DimTypeChecked: Option " ",Global1,Global2,Shortcut3,Shortcut4,Shortcut5,Shortcut6,Shortcut7,Shortcut8,Budget1,Budget2,Budget3,Budget4,Analysis1,Analysis2,Analysis3,Analysis4,ItemBudget1,ItemBudget2,ItemBudget3,ItemAnalysis1,ItemAnalysis2,ItemAnalysis3; var UsedAsCustomDim: Boolean; var CustomDimErr: Text)
+    local procedure OnBeforeCheckIfDimUsed(DimChecked: Code[20]; DimTypeChecked: Option " ",Global1,Global2,Shortcut3,Shortcut4,Shortcut5,Shortcut6,Shortcut7,Shortcut8,Budget1,Budget2,Budget3,Budget4,Analysis1,Analysis2,Analysis3,Analysis4,ItemBudget1,ItemBudget2,ItemBudget3,ItemAnalysis1,ItemAnalysis2,ItemAnalysis3; var UsedAsCustomDim: Boolean; var CustomDimErr: Text; AnalysisViewChecked: Code[10]; AnalysisAreaChecked: Integer)
     begin
     end;
 }

@@ -18,9 +18,15 @@ report 950 "Create Time Sheets"
                 trigger OnAfterGetRecord()
                 var
                     TimeSheetMgt: Codeunit "Time Sheet Management";
+                    IsHandled: Boolean;
                 begin
+                    IsHandled := false;
+                    OnBeforeResourceOnAfterGerRecord(Resource, IsHandled);
+                    if IsHandled then
+                        CurrReport.Skip();
+
                     if CheckExistingPeriods then begin
-                        TimeSheetHeader.Init;
+                        TimeSheetHeader.Init();
                         TimeSheetHeader."No." := NoSeriesMgt.GetNextNo(ResourcesSetup."Time Sheet Nos.", Today, true);
                         TimeSheetHeader."Starting Date" := StartingDate;
                         TimeSheetHeader."Ending Date" := EndingDate;
@@ -120,7 +126,7 @@ report 950 "Create Time Sheets"
 
     trigger OnInitReport()
     begin
-        ResourcesSetup.Get;
+        ResourcesSetup.Get();
     end;
 
     trigger OnPostReport()
@@ -203,7 +209,7 @@ report 950 "Create Time Sheets"
     procedure InitParameters(NewStartingDate: Date; NewNoOfPeriods: Integer; NewResourceFilter: Code[250]; NewCreateLinesFromJobPlanning: Boolean; NewHideDialog: Boolean)
     begin
         ClearAll;
-        ResourcesSetup.Get;
+        ResourcesSetup.Get();
         StartingDate := NewStartingDate;
         NoOfPeriods := NewNoOfPeriods;
         HidResourceFilter := NewResourceFilter;
@@ -226,6 +232,11 @@ report 950 "Create Time Sheets"
     begin
         if Date2DWY(StartingDate, 1) <> ResourcesSetup."Time Sheet First Weekday" + 1 then
             Error(Text010, ResourcesSetup."Time Sheet First Weekday");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeResourceOnAfterGerRecord(var Resource: Record Resource; var IsHandled: Boolean)
+    begin
     end;
 }
 

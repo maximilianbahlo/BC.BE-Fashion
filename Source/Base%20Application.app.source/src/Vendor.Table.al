@@ -18,7 +18,7 @@ table 23 Vendor
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
-                    PurchSetup.Get;
+                    PurchSetup.Get();
                     NoSeriesMgt.TestManual(PurchSetup."Vendor Nos.");
                     "No. Series" := '';
                 end;
@@ -64,11 +64,15 @@ table 23 Vendor
 
             trigger OnLookup()
             begin
+                OnBeforeLookupCity(Rec, PostCode);
+
                 PostCode.LookupPostCode(City, "Post Code", County, "Country/Region Code");
             end;
 
             trigger OnValidate()
             begin
+                OnBeforeValidateCity(Rec, PostCode);
+
                 PostCode.ValidateCity(City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
 
                 OnAfterValidateCity(Rec, xRec);
@@ -611,6 +615,7 @@ table 23 Vendor
                                (Item."VAT Prod. Posting Group" <> VATPostingSetup."VAT Prod. Posting Group")
                             then
                                 VATPostingSetup.Get("VAT Bus. Posting Group", Item."VAT Prod. Posting Group");
+                            OnValidatePricesIncludingVATOnAfterGetVATPostingSetup(VATPostingSetup);
                             if PurchPrice."Currency Code" = '' then
                                 Currency.InitRoundingPrecision
                             else
@@ -627,7 +632,7 @@ table 23 Vendor
                                       Round(
                                         PurchPrice."Direct Unit Cost" / (1 + VATPostingSetup."VAT %" / 100),
                                         Currency."Unit-Amount Rounding Precision");
-                                PurchPrice.Modify;
+                                PurchPrice.Modify();
                             end;
                         until PurchPrice.Next = 0;
                 end;
@@ -670,6 +675,7 @@ table 23 Vendor
             ObsoleteReason = 'Replaced by Image field';
             ObsoleteState = Pending;
             SubType = Bitmap;
+            ObsoleteTag = '15.0';
         }
         field(90; GLN; Code[13])
         {
@@ -696,11 +702,15 @@ table 23 Vendor
 
             trigger OnLookup()
             begin
+                OnBeforeLookupPostCode(Rec, PostCode);
+
                 PostCode.LookupPostCode(City, "Post Code", County, "Country/Region Code");
             end;
 
             trigger OnValidate()
             begin
+                OnBeforeValidatePostCode(Rec, PostCode);
+
                 PostCode.ValidatePostCode(City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
 
                 OnAfterValidatePostCode(Rec, xRec);
@@ -778,7 +788,9 @@ table 23 Vendor
             var
                 MailManagement: Codeunit "Mail Management";
             begin
-                MailManagement.ValidateEmailAddressField("E-Mail");
+                if "E-Mail" = '' then
+                    exit;
+                MailManagement.CheckValidEmailAddresses("E-Mail");
             end;
         }
         field(103; "Home Page"; Text[80])
@@ -917,7 +929,7 @@ table 23 Vendor
                     if VendLedgEntry.FindLast then
                         Error(Text010, FieldCaption("IC Partner Code"), TableCaption);
 
-                    VendLedgEntry.Reset;
+                    VendLedgEntry.Reset();
                     VendLedgEntry.SetCurrentKey("Vendor No.", "Posting Date");
                     VendLedgEntry.SetRange("Vendor No.", "No.");
                     AccountingPeriod.SetRange(Closed, false);
@@ -934,12 +946,12 @@ table 23 Vendor
                     if (ICPartner."Vendor No." <> '') and (ICPartner."Vendor No." <> "No.") then
                         Error(Text008, FieldCaption("IC Partner Code"), "IC Partner Code", TableCaption, ICPartner."Vendor No.");
                     ICPartner."Vendor No." := "No.";
-                    ICPartner.Modify;
+                    ICPartner.Modify();
                 end;
 
                 if (xRec."IC Partner Code" <> "IC Partner Code") and ICPartner.Get(xRec."IC Partner Code") then begin
                     ICPartner."Vendor No." := '';
-                    ICPartner.Modify;
+                    ICPartner.Modify();
                 end;
             end;
         }
@@ -1154,6 +1166,18 @@ table 23 Vendor
                 LeadTimeMgt.CheckLeadTimeIsNotNegative("Lead Time Calculation");
             end;
         }
+        field(7000; "Price Calculation Method"; Enum "Price Calculation Method")
+        {
+            Caption = 'Price Calculation Method';
+
+            trigger OnValidate()
+            var
+                PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+                PriceType: Enum "Price Type";
+            begin
+                PriceCalculationMgt.VerifyMethodImplemented("Price Calculation Method", PriceType::Purchase);
+            end;
+        }
         field(7177; "No. of Pstd. Receipts"; Integer)
         {
             CalcFormula = Count ("Purch. Rcpt. Header" WHERE("Buy-from Vendor No." = FIELD("No.")));
@@ -1343,6 +1367,7 @@ table 23 Vendor
             Caption = 'Id';
             ObsoleteState = Pending;
             ObsoleteReason = 'This functionality will be replaced by the systemID field';
+            ObsoleteTag = '15.0';
         }
         field(8001; "Currency Id"; Guid)
         {
@@ -1373,6 +1398,11 @@ table 23 Vendor
             begin
                 UpdatePaymentMethodCode;
             end;
+        }
+        field(8510; "Over-Receipt Code"; Code[20])
+        {
+            Caption = 'Over-Receipt Code';
+            TableRelation = "Over-Receipt Code";
         }
         field(11000; "Registration No."; Text[20])
         {
@@ -1461,21 +1491,21 @@ table 23 Vendor
         CommentLine.SetRange("Table Name", CommentLine."Table Name"::Vendor);
         CommentLine.SetRange("No.", "No.");
         if not CommentLine.IsEmpty then
-            CommentLine.DeleteAll;
+            CommentLine.DeleteAll();
 
         VendBankAcc.SetRange("Vendor No.", "No.");
         if not VendBankAcc.IsEmpty then
-            VendBankAcc.DeleteAll;
+            VendBankAcc.DeleteAll();
 
         OrderAddr.SetRange("Vendor No.", "No.");
         if not OrderAddr.IsEmpty then
-            OrderAddr.DeleteAll;
+            OrderAddr.DeleteAll();
 
         ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference Type No.");
         ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
         ItemCrossReference.SetRange("Cross-Reference Type No.", "No.");
         if not ItemCrossReference.IsEmpty then
-            ItemCrossReference.DeleteAll;
+            ItemCrossReference.DeleteAll();
 
         PurchOrderLine.SetCurrentKey("Document Type", "Pay-to Vendor No.");
         PurchOrderLine.SetRange("Pay-to Vendor No.", "No.");
@@ -1496,17 +1526,13 @@ table 23 Vendor
 
         DimMgt.DeleteDefaultDim(DATABASE::Vendor, "No.");
 
-        ServiceItem.SetRange("Vendor No.", "No.");
-        if not ServiceItem.IsEmpty then
-            ServiceItem.ModifyAll("Vendor No.", '');
-
         ItemVendor.SetRange("Vendor No.", "No.");
         if not ItemVendor.IsEmpty then
             ItemVendor.DeleteAll(true);
 
         if not SocialListeningSearchTopic.IsEmpty then begin
             SocialListeningSearchTopic.FindSearchTopic(SocialListeningSearchTopic."Source Type"::Vendor, "No.");
-            SocialListeningSearchTopic.DeleteAll;
+            SocialListeningSearchTopic.DeleteAll();
         end;
 
         PurchPrice.SetCurrentKey("Vendor No.");
@@ -1522,7 +1548,7 @@ table 23 Vendor
         CustomReportSelection.SetRange("Source Type", DATABASE::Vendor);
         CustomReportSelection.SetRange("Source No.", "No.");
         if not CustomReportSelection.IsEmpty then
-            CustomReportSelection.DeleteAll;
+            CustomReportSelection.DeleteAll();
 
         PurchPrepmtPct.SetCurrentKey("Vendor No.");
         PurchPrepmtPct.SetRange("Vendor No.", "No.");
@@ -1537,9 +1563,16 @@ table 23 Vendor
     end;
 
     trigger OnInsert()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeOnInsert(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         if "No." = '' then begin
-            PurchSetup.Get;
+            PurchSetup.Get();
             PurchSetup.TestField("Vendor Nos.");
             NoSeriesMgt.InitSeries(PurchSetup."Vendor Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
@@ -1635,10 +1668,10 @@ table 23 Vendor
     begin
         with Vend do begin
             Vend := Rec;
-            PurchSetup.Get;
+            PurchSetup.Get();
             PurchSetup.TestField("Vendor Nos.");
             if NoSeriesMgt.SelectSeries(PurchSetup."Vendor Nos.", OldVend."No. Series", "No. Series") then begin
-                PurchSetup.Get;
+                PurchSetup.Get();
                 PurchSetup.TestField("Vendor Nos.");
                 NoSeriesMgt.SetSeries("No.");
                 Rec := Vend;
@@ -1657,8 +1690,10 @@ table 23 Vendor
             exit;
 
         DimMgt.ValidateDimValueCode(FieldNumber, ShortcutDimCode);
-        DimMgt.SaveDefaultDim(DATABASE::Vendor, "No.", FieldNumber, ShortcutDimCode);
-        Modify;
+        if not IsTemporary then begin
+            DimMgt.SaveDefaultDim(DATABASE::Vendor, "No.", FieldNumber, ShortcutDimCode);
+            Modify;
+        end;
 
         OnAfterValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
     end;
@@ -1686,7 +1721,7 @@ table 23 Vendor
                 UpdateContFromVend.InsertNewContact(Rec, false);
                 ContBusRel.FindFirst;
             end;
-            Commit;
+            Commit();
 
             Cont.FilterGroup(2);
             Cont.SetRange("Company No.", ContBusRel."Contact No.");
@@ -1738,7 +1773,7 @@ table 23 Vendor
         PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Invoice;
         PurchaseHeader.SetRange("Buy-from Vendor No.", "No.");
         PurchaseHeader.Insert(true);
-        Commit;
+        Commit();
         PAGE.Run(PAGE::"Purchase Invoice", PurchaseHeader)
     end;
 
@@ -1749,7 +1784,7 @@ table 23 Vendor
         PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::"Credit Memo";
         PurchaseHeader.SetRange("Buy-from Vendor No.", "No.");
         PurchaseHeader.Insert(true);
-        Commit;
+        Commit();
         PAGE.Run(PAGE::"Purchase Credit Memo", PurchaseHeader)
     end;
 
@@ -1760,7 +1795,7 @@ table 23 Vendor
         PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
         PurchaseHeader.SetRange("Buy-from Vendor No.", "No.");
         PurchaseHeader.Insert(true);
-        Commit;
+        Commit();
         PAGE.Run(PAGE::"Purchase Order", PurchaseHeader);
     end;
 
@@ -1807,7 +1842,13 @@ table 23 Vendor
     var
         [SecurityFiltering(SecurityFilter::Filtered)]
         VendLedgEntryRemainAmtQuery: Query "Vend. Ledg. Entry Remain. Amt.";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcOverdueBalance(Rec, OverDueBalance, IsHandled);
+        if IsHandled then
+            exit(OverDueBalance);
+
         VendLedgEntryRemainAmtQuery.SetRange(Vendor_No, "No.");
         VendLedgEntryRemainAmtQuery.SetRange(IsOpen, true);
         VendLedgEntryRemainAmtQuery.SetFilter(Due_Date, '<%1', WorkDate);
@@ -1817,10 +1858,16 @@ table 23 Vendor
             OverDueBalance := -VendLedgEntryRemainAmtQuery.Sum_Remaining_Amt_LCY;
     end;
 
-    procedure GetInvoicedPrepmtAmountLCY(): Decimal
+    procedure GetInvoicedPrepmtAmountLCY() InvoicedPrepmtAmountLCY: Decimal
     var
         PurchLine: Record "Purchase Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetInvoicedPrepmtAmountLCY(Rec, InvoicedPrepmtAmountLCY, IsHandled);
+        if IsHandled then
+            exit(InvoicedPrepmtAmountLCY);
+
         PurchLine.SetCurrentKey("Document Type", "Pay-to Vendor No.");
         PurchLine.SetRange("Document Type", PurchLine."Document Type"::Order);
         PurchLine.SetRange("Pay-to Vendor No.", "No.");
@@ -1828,8 +1875,25 @@ table 23 Vendor
         exit(PurchLine."Prepmt. Amount Inv. (LCY)" + PurchLine."Prepmt. VAT Amount Inv. (LCY)");
     end;
 
-    procedure GetTotalAmountLCY(): Decimal
+    procedure GetPriceCalculationMethod() Method: Enum "Price Calculation Method";
     begin
+        if "Price Calculation Method" <> Method::" " then
+            Method := "Price Calculation Method"
+        else begin
+            PurchSetup.Get();
+            Method := PurchSetup."Price Calculation Method";
+        end;
+    end;
+
+    procedure GetTotalAmountLCY() TotalAmountLCY: Decimal
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeGetTotalAmountLCY(Rec, TotalAmountLCY, IsHandled);
+        if IsHandled then
+            exit(TotalAmountLCY);
+
         CalcFields(
           "Balance (LCY)", "Outstanding Orders (LCY)", "Amt. Rcd. Not Invoiced (LCY)", "Outstanding Invoices (LCY)");
 
@@ -1873,13 +1937,25 @@ table 23 Vendor
         VendorWithoutQuote: Text;
         VendorFilterFromStart: Text;
         VendorFilterContains: Text;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetVendorNoOpenCard(VendorText, ShowVendorCard, VendorNo, IsHandled);
+        if IsHandled then
+            exit(VendorNo);
+
         if VendorText = '' then
             exit('');
 
         if StrLen(VendorText) <= MaxStrLen(Vendor."No.") then
             if Vendor.Get(VendorText) then
                 exit(Vendor."No.");
+
+        Vendor.SetRange(Blocked, Vendor.Blocked::" ");
+        Vendor.SetRange(Name, VendorText);
+        OnGetVendorNoOpenCardOnBeforeVendorFindSet(Vendor);
+        if Vendor.FindFirst then
+            exit(Vendor."No.");
 
         VendorWithoutQuote := ConvertStr(VendorText, '''', '?');
 
@@ -1904,6 +1980,7 @@ table 23 Vendor
         Vendor.SetFilter(Contact, VendorFilterContains);
         Vendor.SetFilter("Phone No.", VendorFilterContains);
         Vendor.SetFilter("Post Code", VendorFilterContains);
+        OnGetVendorNoOpenCardonAfterSetvendorFilters(Vendor, VendorFilterContains);
 
         if Vendor.Count = 0 then
             MarkVendorsWithSimilarName(Vendor, VendorText);
@@ -1924,7 +2001,7 @@ table 23 Vendor
                     1:
                         exit(CreateNewVendor(CopyStr(VendorText, 1, MaxStrLen(Vendor.Name)), ShowVendorCard));
                 end;
-            Vendor.Reset;
+            Vendor.Reset();
             NoFiltersApplied := true;
         end;
 
@@ -1954,8 +2031,9 @@ table 23 Vendor
         Treshold := VendorTextLenght div 5;
         if Treshold = 0 then
             exit;
-        Vendor.Reset;
+        Vendor.Reset();
         Vendor.Ascending(false); // most likely to search for newest Vendors
+        OnMarkVendorsWithSimilarNameOnBeforeVendorFindSet(Vendor);
         if Vendor.FindSet then
             repeat
                 VendorCount += 1;
@@ -1977,7 +2055,7 @@ table 23 Vendor
 
         Vendor.Name := VendorName;
         Vendor.Modify(true);
-        Commit;
+        Commit();
         if not ShowVendorCard then
             exit(Vendor."No.");
         Vendor.SetRange("No.", Vendor."No.");
@@ -2004,6 +2082,24 @@ table 23 Vendor
             Clear(Vendor);
 
         exit(Vendor."No.");
+    end;
+
+    [Scope('OnPrem')]
+    procedure LookupVendor(var Vendor: Record Vendor): Boolean
+    var
+        VendorLookup: Page "Vendor Lookup";
+        Result: Boolean;
+    begin
+        VendorLookup.SetTableView(Vendor);
+        VendorLookup.SetRecord(Vendor);
+        VendorLookup.LookupMode := true;
+        Result := VendorLookup.RunModal = ACTION::LookupOK;
+        if Result then
+            VendorLookup.GetRecord(Vendor)
+        else
+            Clear(Vendor);
+
+        exit(Result);
     end;
 
     local procedure MarkVendorsByFilters(var Vendor: Record Vendor)
@@ -2286,12 +2382,77 @@ table 23 Vendor
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetVendorNoOpenCard(VendorText: Text; ShowVendorCard: Boolean; var VendorNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcOverdueBalance(var Vendor: Record Vendor; var OverdueBalance: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetInvoicedPrepmtAmountLCY(var Vendor: Record Vendor; var InvoicedPrepmtAmountLCY: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetTotalAmountLCY(var Vendor: Record Vendor; var TotalAmountLCY: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnInsert(var Vendor: Record Vendor; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupCity(var Vendor: Record Vendor; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupPostCode(var Vendor: Record Vendor; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateCity(var Vendor: Record Vendor; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidatePostCode(var Vendor: Record Vendor; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShortcutDimCode(var Vendor: Record Vendor; var xVendor: Record Vendor; FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeVATRegistrationValidation(var Vendor: Record Vendor; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetVendorNoOpenCardOnBeforeVendorFindSet(var Vendor: Record Vendor)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetVendorNoOpenCardonAfterSetvendorFilters(var Vendor: Record Vendor; var VendorFilterContains: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMarkVendorsWithSimilarNameOnBeforeVendorFindSet(var Vendor: Record Vendor)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidatePricesIncludingVATOnAfterGetVATPostingSetup(var VATPostingSetup: Record "VAT Posting Setup")
     begin
     end;
 }

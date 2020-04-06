@@ -64,12 +64,19 @@ codeunit 227 "VendEntry-Apply Posted Entries"
     procedure GetApplicationDate(VendLedgEntry: Record "Vendor Ledger Entry") ApplicationDate: Date
     var
         ApplyToVendLedgEntry: Record "Vendor Ledger Entry";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetApplicationDate(VendLedgEntry, ApplicationDate, IsHandled);
+        if IsHandled then
+            exit(ApplicationDate);
+
         with VendLedgEntry do begin
             ApplicationDate := 0D;
             ApplyToVendLedgEntry.SetCurrentKey("Vendor No.", "Applies-to ID");
             ApplyToVendLedgEntry.SetRange("Vendor No.", "Vendor No.");
             ApplyToVendLedgEntry.SetRange("Applies-to ID", "Applies-to ID");
+            OnGetApplicationDateOnAfterSetFilters(ApplyToVendLedgEntry, VendLedgEntry);
             ApplyToVendLedgEntry.Find('-');
             repeat
                 if ApplyToVendLedgEntry."Posting Date" > ApplicationDate then
@@ -92,9 +99,9 @@ codeunit 227 "VendEntry-Apply Posted Entries"
         with VendLedgEntry do begin
             Window.Open(PostingApplicationMsg);
 
-            SourceCodeSetup.Get;
+            SourceCodeSetup.Get();
 
-            GenJnlLine.Init;
+            GenJnlLine.Init();
             GenJnlLine."Document No." := DocumentNo;
             GenJnlLine."Posting Date" := ApplicationDate;
             GenJnlLine."Document Date" := GenJnlLine."Posting Date";
@@ -117,7 +124,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
 
             EntryNoBeforeApplication := FindLastApplDtldVendLedgEntry;
 
-            OnBeforePostApplyVendLedgEntry(GenJnlLine, VendLedgEntry);
+            OnBeforePostApplyVendLedgEntry(GenJnlLine, VendLedgEntry, GenJnlPostLine);
             GenJnlPostLine.VendPostApplyVendLedgEntry(GenJnlLine, VendLedgEntry);
             OnAfterPostApplyVendLedgEntry(GenJnlLine, VendLedgEntry, GenJnlPostLine);
 
@@ -128,7 +135,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
             if PreviewMode then
                 GenJnlPostPreview.ThrowError;
 
-            Commit;
+            Commit();
             Window.Close;
             UpdateAnalysisView.UpdateAll(0, true);
         end;
@@ -138,11 +145,8 @@ codeunit 227 "VendEntry-Apply Posted Entries"
     var
         DtldVendLedgEntry: Record "Detailed Vendor Ledg. Entry";
     begin
-        DtldVendLedgEntry.LockTable;
-        if DtldVendLedgEntry.FindLast then
-            exit(DtldVendLedgEntry."Entry No.");
-
-        exit(0);
+        DtldVendLedgEntry.LockTable();
+        exit(DtldVendLedgEntry.GetLastEntryNo());
     end;
 
     procedure FindLastApplEntry(VendLedgEntryNo: Integer): Integer
@@ -243,9 +247,9 @@ codeunit 227 "VendEntry-Apply Posted Entries"
         MaxPostingDate: Date;
     begin
         MaxPostingDate := 0D;
-        GLEntry.LockTable;
-        DtldVendLedgEntry.LockTable;
-        VendLedgEntry.LockTable;
+        GLEntry.LockTable();
+        DtldVendLedgEntry.LockTable();
+        VendLedgEntry.LockTable();
         VendLedgEntry.Get(DtldVendLedgEntry2."Vendor Ledger Entry No.");
         CheckPostingDate(PostingDate, MaxPostingDate);
         if PostingDate < DtldVendLedgEntry2."Posting Date" then
@@ -283,7 +287,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
         DateComprReg.CheckMaxDateCompressed(MaxPostingDate, 0);
 
         with DtldVendLedgEntry2 do begin
-            SourceCodeSetup.Get;
+            SourceCodeSetup.Get();
             VendLedgEntry.Get("Vendor Ledger Entry No.");
             GenJnlLine."Document No." := DocNo;
             GenJnlLine."Posting Date" := PostingDate;
@@ -302,7 +306,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
             GenJnlLine."Source Currency Code" := "Currency Code";
             GenJnlLine."System-Created Entry" := true;
             Window.Open(UnapplyingMsg);
-            OnBeforePostUnapplyVendLedgEntry(GenJnlLine, VendLedgEntry, DtldVendLedgEntry2);
+            OnBeforePostUnapplyVendLedgEntry(GenJnlLine, VendLedgEntry, DtldVendLedgEntry2, GenJnlPostLine);
             CollectAffectedLedgerEntries(TempVendorLedgerEntry, DtldVendLedgEntry2);
             GenJnlPostLine.UnapplyVendLedgEntry(GenJnlLine, DtldVendLedgEntry2);
             AdjustExchangeRates.AdjustExchRateVend(GenJnlLine, TempVendorLedgerEntry);
@@ -311,7 +315,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
             if PreviewMode then
                 GenJnlPostPreview.ThrowError;
 
-            Commit;
+            Commit();
             Window.Close;
         end;
     end;
@@ -334,7 +338,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
     begin
         if OldPostingDate = NewPostingDate then
             exit;
-        GLSetup.Get;
+        GLSetup.Get();
         if GLSetup."Additional Reporting Currency" <> '' then
             if CurrExchRate.ExchangeRate(OldPostingDate, GLSetup."Additional Reporting Currency") <>
                CurrExchRate.ExchangeRate(NewPostingDate, GLSetup."Additional Reporting Currency")
@@ -371,7 +375,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
             ApplyingVendLedgEntry."Applies-to ID" := VendEntryApplID;
         ApplyingVendLedgEntry."Amount to Apply" := ApplyingVendLedgEntry."Remaining Amount";
         CODEUNIT.Run(CODEUNIT::"Vend. Entry-Edit", ApplyingVendLedgEntry);
-        Commit;
+        Commit();
 
         VendLedgEntry.SetCurrentKey("Vendor No.", Open, Positive);
         VendLedgEntry.SetRange("Vendor No.", ApplyingVendLedgEntry."Vendor No.");
@@ -394,7 +398,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
     var
         DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry";
     begin
-        TempVendorLedgerEntry.DeleteAll;
+        TempVendorLedgerEntry.DeleteAll();
         with DetailedVendorLedgEntry do begin
             if DetailedVendorLedgEntry2."Transaction No." = 0 then begin
                 SetCurrentKey("Application No.", "Vendor No.", "Entry Type");
@@ -409,7 +413,7 @@ codeunit 227 "VendEntry-Apply Posted Entries"
             if FindSet then
                 repeat
                     TempVendorLedgerEntry."Entry No." := "Vendor Ledger Entry No.";
-                    if TempVendorLedgerEntry.Insert then;
+                    if TempVendorLedgerEntry.Insert() then;
                 until Next = 0;
         end;
     end;
@@ -492,12 +496,22 @@ codeunit 227 "VendEntry-Apply Posted Entries"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostApplyVendLedgEntry(var GenJournalLine: Record "Gen. Journal Line"; VendorLedgerEntry: Record "Vendor Ledger Entry")
+    local procedure OnBeforeGetApplicationDate(VendorLedgEntry: Record "Vendor Ledger Entry"; var ApplicationDate: Date; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostUnapplyVendLedgEntry(var GenJournalLine: Record "Gen. Journal Line"; VendorLedgerEntry: Record "Vendor Ledger Entry"; DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry")
+    local procedure OnBeforePostApplyVendLedgEntry(var GenJournalLine: Record "Gen. Journal Line"; VendorLedgerEntry: Record "Vendor Ledger Entry"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostUnapplyVendLedgEntry(var GenJournalLine: Record "Gen. Journal Line"; VendorLedgerEntry: Record "Vendor Ledger Entry"; DetailedVendorLedgEntry: Record "Detailed Vendor Ledg. Entry"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetApplicationDateOnAfterSetFilters(var ApplyToVendLedgEntry: Record "Vendor Ledger Entry"; VendorLedgEntry: Record "Vendor Ledger Entry");
     begin
     end;
 }

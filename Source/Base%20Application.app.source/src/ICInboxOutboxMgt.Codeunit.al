@@ -29,16 +29,16 @@ codeunit 427 ICInboxOutboxMgt
         if ICPartner."Inbox Type" = ICPartner."Inbox Type"::"No IC Transfer" then
             exit(0);
 
-        GLSetup.LockTable;
+        GLSetup.LockTable();
         GetGLSetup;
         if GLSetup."Last IC Transaction No." < 0 then
             GLSetup."Last IC Transaction No." := 0;
         ICTransactionNo := GLSetup."Last IC Transaction No." + 1;
         GLSetup."Last IC Transaction No." := ICTransactionNo;
-        GLSetup.Modify;
+        GLSetup.Modify();
 
         with TempGenJnlLine do begin
-            OutboxJnlTransaction.Init;
+            OutboxJnlTransaction.Init();
             OutboxJnlTransaction."Transaction No." := ICTransactionNo;
             OutboxJnlTransaction."IC Partner Code" := "IC Partner Code";
             OutboxJnlTransaction."Source Type" := OutboxJnlTransaction."Source Type"::"Journal Line";
@@ -52,7 +52,7 @@ codeunit 427 ICInboxOutboxMgt
                 OutboxJnlTransaction."Transaction Source" := OutboxJnlTransaction."Transaction Source"::"Rejected by Current Company"
             else
                 OutboxJnlTransaction."Transaction Source" := OutboxJnlTransaction."Transaction Source"::"Created by Current Company";
-            OutboxJnlTransaction.Insert;
+            OutboxJnlTransaction.Insert();
         end;
         OnInsertICOutboxTransaction(OutboxJnlTransaction);
         exit(ICTransactionNo);
@@ -61,8 +61,13 @@ codeunit 427 ICInboxOutboxMgt
     procedure SendSalesDoc(var SalesHeader: Record "Sales Header"; Post: Boolean)
     var
         ICPartner: Record "IC Partner";
+        IsHandled: Boolean;
     begin
-        SalesHeader.TestField("Send IC Document");
+        IsHandled := false;
+        OnSendSalesDocOnbeforeTestSendICDocument(SalesHeader, IsHandled);
+        if not IsHandled then
+            SalesHeader.TestField("Send IC Document");
+
         if SalesHeader."Sell-to IC Partner Code" <> '' then
             ICPartner.Get(SalesHeader."Sell-to IC Partner Code")
         else
@@ -73,6 +78,7 @@ codeunit 427 ICInboxOutboxMgt
             else
                 Error(Text002, ICPartner.TableCaption, ICPartner.Code, ICPartner.FieldCaption("Inbox Type"), ICPartner."Inbox Type");
         ICPartner.TestField(Blocked, false);
+        OnSendSalesDocOnBeforeReleaseSalesDocument(SalesHeader, Post);
         if not Post then
             CODEUNIT.Run(CODEUNIT::"Release Sales Document", SalesHeader);
         if SalesHeader."Sell-to IC Partner Code" <> '' then
@@ -91,6 +97,8 @@ codeunit 427 ICInboxOutboxMgt
             else
                 Error(Text002, ICPartner.TableCaption, ICPartner.Code, ICPartner.FieldCaption("Inbox Type"), ICPartner."Inbox Type");
         ICPartner.TestField(Blocked, false);
+
+        OnSendPurchDocOnBeforeReleasePurchDocument(PurchHeader, Post);
         if not Post then
             CODEUNIT.Run(CODEUNIT::"Release Purchase Document", PurchHeader);
         CreateOutboxPurchDocTrans(PurchHeader, false, Post);
@@ -105,15 +113,21 @@ codeunit 427 ICInboxOutboxMgt
         ICOutBoxSalesLine: Record "IC Outbox Sales Line";
         TransactionNo: Integer;
         LinesCreated: Boolean;
+        IsHandled: Boolean;
     begin
-        GLSetup.LockTable;
+        IsHandled := false;
+        OnBeforeCreateOutboxSalesDocTrans(SalesHeader, IsHandled);
+        if IsHandled then
+            exit;
+
+        GLSetup.LockTable();
         GetGLSetup;
         TransactionNo := GLSetup."Last IC Transaction No." + 1;
         GLSetup."Last IC Transaction No." := TransactionNo;
-        GLSetup.Modify;
+        GLSetup.Modify();
         Customer.Get(SalesHeader."Sell-to Customer No.");
         with SalesHeader do begin
-            OutboxTransaction.Init;
+            OutboxTransaction.Init();
             OutboxTransaction."Transaction No." := TransactionNo;
             OutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
             OutboxTransaction."Source Type" := OutboxTransaction."Source Type"::"Sales Document";
@@ -135,7 +149,7 @@ codeunit 427 ICInboxOutboxMgt
             else
                 OutboxTransaction."Transaction Source" := OutboxTransaction."Transaction Source"::"Created by Current Company";
             OnBeforeOutBoxTransactionInsert(OutboxTransaction, SalesHeader);
-            OutboxTransaction.Insert;
+            OutboxTransaction.Insert();
         end;
         ICOutBoxSalesHeader.TransferFields(SalesHeader);
         OnAfterICOutBoxSalesHeaderTransferFields(ICOutBoxSalesHeader, SalesHeader);
@@ -149,7 +163,7 @@ codeunit 427 ICInboxOutboxMgt
           ICOutBoxSalesHeader."IC Partner Code", ICOutBoxSalesHeader."Transaction Source", 0, SalesHeader."Dimension Set ID");
 
         with ICOutBoxSalesLine do begin
-            SalesLine.Reset;
+            SalesLine.Reset();
             SalesLine.SetRange("Document Type", SalesHeader."Document Type");
             SalesLine.SetRange("Document No.", SalesHeader."No.");
             if SalesLine.Find('-') then
@@ -184,10 +198,10 @@ codeunit 427 ICInboxOutboxMgt
         end;
 
         if LinesCreated then begin
-            ICOutBoxSalesHeader.Insert;
+            ICOutBoxSalesHeader.Insert();
             if not Post then begin
                 SalesHeader."IC Status" := SalesHeader."IC Status"::Pending;
-                SalesHeader.Modify;
+                SalesHeader.Modify();
             end;
         end;
         OnBeforeICOutboxTransactionCreatedSalesDocTrans(SalesHeader, SalesLine, ICOutBoxSalesHeader, OutboxTransaction, LinesCreated);
@@ -219,13 +233,13 @@ codeunit 427 ICInboxOutboxMgt
         if ICPartner."Inbox Type" = ICPartner."Inbox Type"::"No IC Transfer" then
             exit;
 
-        GLSetup.LockTable;
+        GLSetup.LockTable();
         GetGLSetup;
         TransactionNo := GLSetup."Last IC Transaction No." + 1;
         GLSetup."Last IC Transaction No." := TransactionNo;
-        GLSetup.Modify;
+        GLSetup.Modify();
         with SalesInvHdr do begin
-            OutboxTransaction.Init;
+            OutboxTransaction.Init();
             OutboxTransaction."Transaction No." := TransactionNo;
             OutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
             OutboxTransaction."Source Type" := OutboxTransaction."Source Type"::"Sales Document";
@@ -234,7 +248,7 @@ codeunit 427 ICInboxOutboxMgt
             OutboxTransaction."Posting Date" := "Posting Date";
             OutboxTransaction."Document Date" := "Document Date";
             OutboxTransaction."Transaction Source" := OutboxTransaction."Transaction Source"::"Created by Current Company";
-            OutboxTransaction.Insert;
+            OutboxTransaction.Insert();
         end;
         ICOutBoxSalesHeader.TransferFields(SalesInvHdr);
         ICOutBoxSalesHeader."Document Type" := ICOutBoxSalesHeader."Document Type"::Invoice;
@@ -242,9 +256,10 @@ codeunit 427 ICInboxOutboxMgt
         ICOutBoxSalesHeader."IC Transaction No." := OutboxTransaction."Transaction No.";
         ICOutBoxSalesHeader."Transaction Source" := OutboxTransaction."Transaction Source";
         AssignCurrencyCodeInOutBoxDoc(ICOutBoxSalesHeader."Currency Code", OutboxTransaction."IC Partner Code");
-        ICOutBoxSalesHeader.Insert;
+        OnCreateOutboxSalesInvTransOnAfterTransferFieldsFromSalesInvHeader(ICOutBoxSalesHeader, SalesInvHdr, OutboxTransaction);
+        ICOutBoxSalesHeader.Insert();
 
-        ICDocDim.Init;
+        ICDocDim.Init();
         ICDocDim."Transaction No." := OutboxTransaction."Transaction No.";
         ICDocDim."IC Partner Code" := OutboxTransaction."IC Partner Code";
         ICDocDim."Transaction Source" := OutboxTransaction."Transaction Source";
@@ -253,7 +268,7 @@ codeunit 427 ICInboxOutboxMgt
 
         RoundingLineNo := FindRoundingSalesInvLine(SalesInvHdr."No.");
         with ICOutBoxSalesLine do begin
-            SalesInvLine.Reset;
+            SalesInvLine.Reset();
             SalesInvLine.SetRange("Document No.", SalesInvHdr."No.");
             if RoundingLineNo <> 0 then
                 SalesInvLine.SetRange("Line No.", 0, RoundingLineNo - 1);
@@ -295,7 +310,7 @@ codeunit 427 ICInboxOutboxMgt
                                     end;
                             end;
                         UpdateICOutboxSalesLineReceiptShipment(ICOutBoxSalesLine, ICOutBoxSalesHeader);
-                        OnCreateOutboxSalesInvTransOnBeforeICOutBoxSalesLineInsert(ICOutBoxSalesLine, SalesInvLine);
+                        OnCreateOutboxSalesInvTransOnBeforeICOutBoxSalesLineInsert(ICOutBoxSalesLine, SalesInvLine, ICOutBoxSalesHeader);
                         Insert(true);
 
                         ICDocDim."Line No." := SalesInvLine."Line No.";
@@ -331,13 +346,13 @@ codeunit 427 ICInboxOutboxMgt
         if ICPartner."Inbox Type" = ICPartner."Inbox Type"::"No IC Transfer" then
             exit;
 
-        GLSetup.LockTable;
+        GLSetup.LockTable();
         GetGLSetup;
         TransactionNo := GLSetup."Last IC Transaction No." + 1;
         GLSetup."Last IC Transaction No." := TransactionNo;
-        GLSetup.Modify;
+        GLSetup.Modify();
         with SalesCrMemoHdr do begin
-            OutboxTransaction.Init;
+            OutboxTransaction.Init();
             OutboxTransaction."Transaction No." := TransactionNo;
             OutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
             OutboxTransaction."Source Type" := OutboxTransaction."Source Type"::"Sales Document";
@@ -346,7 +361,7 @@ codeunit 427 ICInboxOutboxMgt
             OutboxTransaction."Posting Date" := "Posting Date";
             OutboxTransaction."Document Date" := "Document Date";
             OutboxTransaction."Transaction Source" := OutboxTransaction."Transaction Source"::"Created by Current Company";
-            OutboxTransaction.Insert;
+            OutboxTransaction.Insert();
         end;
         ICOutBoxSalesHeader.TransferFields(SalesCrMemoHdr);
         ICOutBoxSalesHeader."Document Type" := ICOutBoxSalesHeader."Document Type"::"Credit Memo";
@@ -354,9 +369,10 @@ codeunit 427 ICInboxOutboxMgt
         ICOutBoxSalesHeader."IC Transaction No." := OutboxTransaction."Transaction No.";
         ICOutBoxSalesHeader."Transaction Source" := OutboxTransaction."Transaction Source";
         AssignCurrencyCodeInOutBoxDoc(ICOutBoxSalesHeader."Currency Code", OutboxTransaction."IC Partner Code");
-        ICOutBoxSalesHeader.Insert;
+        OnCreateOutboxSalesCrMemoTransOnAfterTransferFieldsFromSalesCrMemoHeader(ICOutBoxSalesHeader, SalesCrMemoHdr, OutboxTransaction);
+        ICOutBoxSalesHeader.Insert();
 
-        ICDocDim.Init;
+        ICDocDim.Init();
         ICDocDim."Transaction No." := OutboxTransaction."Transaction No.";
         ICDocDim."IC Partner Code" := OutboxTransaction."IC Partner Code";
         ICDocDim."Transaction Source" := OutboxTransaction."Transaction Source";
@@ -365,7 +381,7 @@ codeunit 427 ICInboxOutboxMgt
 
         RoundingLineNo := FindRoundingSalesCrMemoLine(SalesCrMemoHdr."No.");
         with ICOutBoxSalesLine do begin
-            SalesCrMemoLine.Reset;
+            SalesCrMemoLine.Reset();
             SalesCrMemoLine.SetRange("Document No.", SalesCrMemoHdr."No.");
             if RoundingLineNo <> 0 then
                 SalesCrMemoLine.SetRange("Line No.", 0, RoundingLineNo - 1);
@@ -406,15 +422,15 @@ codeunit 427 ICInboxOutboxMgt
     begin
         OnBeforeCreateOutboxPurchDocTrans(PurchHeader, Rejection, Post);
 
-        GLSetup.LockTable;
+        GLSetup.LockTable();
         GetGLSetup;
         TransactionNo := GLSetup."Last IC Transaction No." + 1;
         GLSetup."Last IC Transaction No." := TransactionNo;
-        GLSetup.Modify;
+        GLSetup.Modify();
         Vendor.Get(PurchHeader."Buy-from Vendor No.");
         Vendor.CheckBlockedVendOnDocs(Vendor, false);
         with PurchHeader do begin
-            OutboxTransaction.Init;
+            OutboxTransaction.Init();
             OutboxTransaction."Transaction No." := TransactionNo;
             OutboxTransaction."IC Partner Code" := Vendor."IC Partner Code";
             OutboxTransaction."Source Type" := OutboxTransaction."Source Type"::"Purchase Document";
@@ -435,19 +451,21 @@ codeunit 427 ICInboxOutboxMgt
                 OutboxTransaction."Transaction Source" := OutboxTransaction."Transaction Source"::"Rejected by Current Company"
             else
                 OutboxTransaction."Transaction Source" := OutboxTransaction."Transaction Source"::"Created by Current Company";
-            OutboxTransaction.Insert;
+            OnCreateOutboxPurchDocTransOnBeforeOutboxTransactionInsert(OutboxTransaction, PurchHeader);
+            OutboxTransaction.Insert();
         end;
         ICOutBoxPurchHeader.TransferFields(PurchHeader);
         ICOutBoxPurchHeader."IC Transaction No." := OutboxTransaction."Transaction No.";
         ICOutBoxPurchHeader."IC Partner Code" := OutboxTransaction."IC Partner Code";
         ICOutBoxPurchHeader."Transaction Source" := OutboxTransaction."Transaction Source";
+        OnCreateOutboxPurchDocTransOnAfterTransferFieldsFromPurchHeader(ICOutboxPurchHeader, PurchHeader);
 
         GetCompanyInfo;
         AssignCurrencyCodeInOutBoxDoc(ICOutBoxPurchHeader."Currency Code", OutboxTransaction."IC Partner Code");
         DimMgt.CopyDocDimtoICDocDim(DATABASE::"IC Outbox Purchase Header", ICOutBoxPurchHeader."IC Transaction No.",
           ICOutBoxPurchHeader."IC Partner Code", ICOutBoxPurchHeader."Transaction Source", 0, PurchHeader."Dimension Set ID");
         with ICOutBoxPurchLine do begin
-            PurchLine.Reset;
+            PurchLine.Reset();
             PurchLine.SetRange("Document Type", PurchHeader."Document Type");
             PurchLine.SetRange("Document No.", PurchHeader."No.");
             if PurchLine.Find('-') then
@@ -481,10 +499,10 @@ codeunit 427 ICInboxOutboxMgt
         end;
 
         if LinesCreated then begin
-            ICOutBoxPurchHeader.Insert;
+            ICOutBoxPurchHeader.Insert();
             if not Post then begin
                 PurchHeader."IC Status" := PurchHeader."IC Status"::Pending;
-                PurchHeader.Modify;
+                PurchHeader.Modify();
             end;
         end;
         OnBeforeICOutboxTransactionCreatedPurchDocTrans(PurchHeader, PurchLine, ICOutBoxPurchHeader, OutboxTransaction, LinesCreated);
@@ -518,7 +536,7 @@ codeunit 427 ICInboxOutboxMgt
     begin
         GetGLSetup;
         with TempGenJnlLine do begin
-            ICOutboxJnlLine.Init;
+            ICOutboxJnlLine.Init();
             ICOutboxJnlLine."Transaction No." := TransactionNo;
             ICOutboxJnlLine."IC Partner Code" := "IC Partner Code";
             ICOutboxJnlLine."Transaction Source" := TransactionSource;
@@ -552,7 +570,7 @@ codeunit 427 ICInboxOutboxMgt
             DimMgt.CopyJnlLineDimToICJnlDim(
               DATABASE::"IC Outbox Jnl. Line", TransactionNo, "IC Partner Code",
               ICOutboxJnlLine."Transaction Source", ICOutboxJnlLine."Line No.", "Dimension Set ID");
-            ICOutboxJnlLine.Insert;
+            ICOutboxJnlLine.Insert();
             OnInsertICOutboxJnlLine(ICOutboxJnlLine);
         end;
     end;
@@ -648,14 +666,14 @@ codeunit 427 ICInboxOutboxMgt
                 InOutBoxJnlLineDim.SetRange("Transaction No.", InboxTransaction."Transaction No.");
                 InOutBoxJnlLineDim.SetRange("Line No.", InboxJnlLine."Line No.");
                 InOutBoxJnlLineDim.SetRange("IC Partner Code", InboxTransaction."IC Partner Code");
-                TempInOutBoxJnlLineDim.DeleteAll;
+                TempInOutBoxJnlLineDim.DeleteAll();
                 DimMgt.CopyICJnlDimToICJnlDim(InOutBoxJnlLineDim, TempInOutBoxJnlLineDim);
                 "Dimension Set ID" := DimMgt.CreateDimSetIDFromICJnlLineDim(TempInOutBoxJnlLineDim);
                 DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code",
                   "Shortcut Dimension 2 Code");
                 Modify;
                 HandledInboxJnlLine.TransferFields(InboxJnlLine);
-                HandledInboxJnlLine.Insert;
+                HandledInboxJnlLine.Insert();
                 TempGenJnlLine."Line No." := "Line No.";
             end;
     end;
@@ -677,7 +695,7 @@ codeunit 427 ICInboxOutboxMgt
             exit;
 
         with ICInboxSalesHeader do begin
-            SalesHeader.Init;
+            SalesHeader.Init();
             SalesHeader."No." := '';
             SalesHeader."Document Type" := "Document Type";
             OnCreateSalesDocumentOnBeforeSalesHeaderInsert(SalesHeader, ICInboxSalesHeader);
@@ -702,7 +720,7 @@ codeunit 427 ICInboxOutboxMgt
             SalesHeader.Validate("Currency Code", "Currency Code");
             SalesHeader.Validate("Document Date", "Document Date");
             SalesHeader.Validate("Prices Including VAT", "Prices Including VAT");
-            SalesHeader.Modify;
+            SalesHeader.Modify();
             SalesHeader.Validate("Due Date", "Due Date");
             SalesHeader.Validate("Payment Discount %", "Payment Discount %");
             SalesHeader.Validate("Pmt. Discount Date", "Pmt. Discount Date");
@@ -712,19 +730,20 @@ codeunit 427 ICInboxOutboxMgt
             SalesHeader."Shortcut Dimension 2 Code" := '';
 
             DimMgt.SetICDocDimFilters(
-              ICDocDim, DATABASE::"IC Inbox Sales Header", "IC Transaction No.",
-              "IC Partner Code", "Transaction Source", 0);
+              ICDocDim, DATABASE::"IC Inbox Sales Header", "IC Transaction No.", "IC Partner Code", "Transaction Source", 0);
+
             DimensionSetIDArr[1] := SalesHeader."Dimension Set ID";
             DimensionSetIDArr[2] := DimMgt.CreateDimSetIDFromICDocDim(ICDocDim);
             SalesHeader."Dimension Set ID" :=
-              DimMgt.GetCombinedDimensionSetID(DimensionSetIDArr,
-                SalesHeader."Shortcut Dimension 1 Code", SalesHeader."Shortcut Dimension 2 Code");
-            DimMgt.UpdateGlobalDimFromDimSetID(SalesHeader."Dimension Set ID", SalesHeader."Shortcut Dimension 1 Code",
-              SalesHeader."Shortcut Dimension 2 Code");
-            SalesHeader.Modify;
+              DimMgt.GetCombinedDimensionSetID(
+                DimensionSetIDArr, SalesHeader."Shortcut Dimension 1 Code", SalesHeader."Shortcut Dimension 2 Code");
+            DimMgt.UpdateGlobalDimFromDimSetID(
+                SalesHeader."Dimension Set ID", SalesHeader."Shortcut Dimension 1 Code", SalesHeader."Shortcut Dimension 2 Code");
+            OnCreateSalesDocumentOnBeforeSalesHeaderModify(SalesHeader, ICInboxSalesHeader);
+            SalesHeader.Modify();
 
             HandledICInboxSalesHeader.TransferFields(ICInboxSalesHeader);
-            HandledICInboxSalesHeader.Insert;
+            HandledICInboxSalesHeader.Insert();
             if ICDocDim.Find('-') then
                 DimMgt.MoveICDocDimtoICDocDim(ICDocDim, ICDocDim2, DATABASE::"Handled IC Inbox Sales Header", "Transaction Source");
         end;
@@ -738,7 +757,7 @@ codeunit 427 ICInboxOutboxMgt
                     CreateSalesLines(SalesHeader, ICInboxSalesLine);
                     HandledICInboxSalesLine.TransferFields(ICInboxSalesLine);
                     OnBeforeHandledICInboxSalesLineInsert(HandledICInboxSalesLine, ICInboxSalesLine);
-                    HandledICInboxSalesLine.Insert;
+                    HandledICInboxSalesLine.Insert();
                     DimMgt.SetICDocDimFilters(
                       ICDocDim, DATABASE::"IC Inbox Sales Line", "IC Transaction No.", "IC Partner Code", "Transaction Source", "Line No.");
                     if ICDocDim.Find('-') then
@@ -756,15 +775,16 @@ codeunit 427 ICInboxOutboxMgt
         ItemCrossReference: Record "Item Cross Reference";
         Currency: Record Currency;
         Precision: Decimal;
-        Precision2: Decimal;
         DimensionSetIDArr: array[10] of Integer;
     begin
         with ICInboxSalesLine do begin
-            SalesLine.Init;
+            SalesLine.Init();
             SalesLine.TransferFields(ICInboxSalesLine);
             SalesLine."Document Type" := SalesHeader."Document Type";
             SalesLine."Document No." := SalesHeader."No.";
             SalesLine."Line No." := "Line No.";
+
+            OnCreateSalesLinesOnBeforefterAssignTypeAndNo(SalesLine, ICInboxSalesLine);
             case "IC Partner Ref. Type" of
                 "IC Partner Ref. Type"::"Common Item No.":
                     begin
@@ -801,24 +821,22 @@ codeunit 427 ICInboxOutboxMgt
                         SalesLine.Type := SalesLine.Type::"Charge (Item)";
                         SalesLine.Validate("No.", "IC Partner Reference");
                     end;
+                else
+                    OnCreateSalesLinesOnICPartnerRefTypeCaseElse(SalesLine, SalesHeader, ICInboxSalesLine);
             end;
+
             SalesLine."Currency Code" := SalesHeader."Currency Code";
             SalesLine.Description := Description;
             SalesLine."Description 2" := "Description 2";
             if (SalesLine.Type <> SalesLine.Type::" ") and (Quantity <> 0) then begin
-                if Currency.Get(SalesHeader."Currency Code") then begin
-                    Precision := Currency."Unit-Amount Rounding Precision";
-                    Precision2 := Currency."Amount Rounding Precision";
-                end else begin
-                    GLSetup.Get;
+                if Currency.Get(SalesHeader."Currency Code") then
+                    Precision := Currency."Unit-Amount Rounding Precision"
+                else begin
+                    GLSetup.Get();
                     if GLSetup."Unit-Amount Rounding Precision" <> 0 then
                         Precision := GLSetup."Unit-Amount Rounding Precision"
                     else
                         Precision := 0.01;
-                    if GLSetup."Amount Rounding Precision" <> 0 then
-                        Precision2 := GLSetup."Amount Rounding Precision"
-                    else
-                        Precision2 := 0.01;
                 end;
                 SalesLine.Validate(Quantity, Quantity);
                 SalesLine.Validate("Unit of Measure Code", "Unit of Measure Code");
@@ -828,12 +846,8 @@ codeunit 427 ICInboxOutboxMgt
                     SalesLine.Validate("Unit Price", "Unit Price");
                 SalesLine.Validate("Line Discount Amount", "Line Discount Amount");
                 SalesLine."Amount Including VAT" := "Amount Including VAT";
-                SalesLine."VAT Base Amount" := Round("Amount Including VAT" / (1 + (SalesLine."VAT %" / 100)), Precision2);
-                if SalesHeader."Prices Including VAT" then
-                    SalesLine."Line Amount" := "Amount Including VAT"
-                else
-                    SalesLine."Line Amount" := Round("Amount Including VAT" / (1 + (SalesLine."VAT %" / 100)), Precision2);
                 SalesLine."Line Discount %" := "Line Discount %";
+                SalesLine.UpdateAmounts;
                 SalesLine.Validate("Requested Delivery Date", "Requested Delivery Date");
                 SalesLine.Validate("Promised Delivery Date", "Promised Delivery Date");
                 UpdateSalesLineICPartnerReference(SalesLine, SalesHeader, ICInboxSalesLine);
@@ -841,7 +855,7 @@ codeunit 427 ICInboxOutboxMgt
             SalesLine."Shortcut Dimension 1 Code" := '';
             SalesLine."Shortcut Dimension 2 Code" := '';
             SalesLine.Insert(true);
-            SalesLine.Validate(Quantity);
+            SalesLine.Validate("Qty. to Assemble to Order");
 
             DimMgt.SetICDocDimFilters(
               ICDocDim, DATABASE::"IC Inbox Sales Line", "IC Transaction No.", "IC Partner Code", "Transaction Source", "Line No.");
@@ -849,12 +863,12 @@ codeunit 427 ICInboxOutboxMgt
             DimensionSetIDArr[2] := DimMgt.CreateDimSetIDFromICDocDim(ICDocDim);
 
             SalesLine."Dimension Set ID" :=
-              DimMgt.GetCombinedDimensionSetID(DimensionSetIDArr,
-                SalesLine."Shortcut Dimension 1 Code", SalesLine."Shortcut Dimension 2 Code");
-            DimMgt.UpdateGlobalDimFromDimSetID(SalesLine."Dimension Set ID", SalesLine."Shortcut Dimension 1 Code",
-              SalesLine."Shortcut Dimension 2 Code");
+              DimMgt.GetCombinedDimensionSetID(
+                DimensionSetIDArr, SalesLine."Shortcut Dimension 1 Code", SalesLine."Shortcut Dimension 2 Code");
+            DimMgt.UpdateGlobalDimFromDimSetID(
+              SalesLine."Dimension Set ID", SalesLine."Shortcut Dimension 1 Code", SalesLine."Shortcut Dimension 2 Code");
             OnAfterCreateSalesLines(ICInboxSalesLine, SalesLine);
-            SalesLine.Modify;
+            SalesLine.Modify();
         end;
     end;
 
@@ -869,7 +883,7 @@ codeunit 427 ICInboxOutboxMgt
         DimensionSetIDArr: array[10] of Integer;
     begin
         with ICInboxPurchHeader do begin
-            PurchHeader.Init;
+            PurchHeader.Init();
             PurchHeader."No." := '';
             PurchHeader."Document Type" := "Document Type";
             OnCreatePurchDocumentOnBeforePurchHeaderInsert(PurchHeader, ICInboxPurchHeader);
@@ -910,23 +924,22 @@ codeunit 427 ICInboxOutboxMgt
             PurchHeader.Validate("Pmt. Discount Date", "Pmt. Discount Date");
             PurchHeader."Shortcut Dimension 1 Code" := '';
             PurchHeader."Shortcut Dimension 2 Code" := '';
-            PurchHeader.Modify;
 
             DimMgt.SetICDocDimFilters(
               ICDocDim, DATABASE::"IC Inbox Purchase Header", "IC Transaction No.", "IC Partner Code", "Transaction Source", 0);
-            GLSetup.Get;
 
             DimensionSetIDArr[1] := PurchHeader."Dimension Set ID";
             DimensionSetIDArr[2] := DimMgt.CreateDimSetIDFromICDocDim(ICDocDim);
             PurchHeader."Dimension Set ID" :=
-              DimMgt.GetCombinedDimensionSetID(DimensionSetIDArr,
-                PurchHeader."Shortcut Dimension 1 Code", PurchHeader."Shortcut Dimension 2 Code");
-            DimMgt.UpdateGlobalDimFromDimSetID(PurchHeader."Dimension Set ID", PurchHeader."Shortcut Dimension 1 Code",
-              PurchHeader."Shortcut Dimension 2 Code");
-            PurchHeader.Modify;
+              DimMgt.GetCombinedDimensionSetID(
+                DimensionSetIDArr, PurchHeader."Shortcut Dimension 1 Code", PurchHeader."Shortcut Dimension 2 Code");
+            DimMgt.UpdateGlobalDimFromDimSetID(
+              PurchHeader."Dimension Set ID", PurchHeader."Shortcut Dimension 1 Code", PurchHeader."Shortcut Dimension 2 Code");
+            OnCreatePurchDocumentOnBeforePurchHeaderModify(PurchHeader, ICInboxPurchHeader);
+            PurchHeader.Modify();
 
             HandledICInboxPurchHeader.TransferFields(ICInboxPurchHeader);
-            HandledICInboxPurchHeader.Insert;
+            HandledICInboxPurchHeader.Insert();
             if ICDocDim.Find('-') then
                 DimMgt.MoveICDocDimtoICDocDim(ICDocDim, ICDocDim2, DATABASE::"Handled IC Inbox Purch. Header", "Transaction Source");
         end;
@@ -940,7 +953,7 @@ codeunit 427 ICInboxOutboxMgt
                     CreatePurchLines(PurchHeader, ICInboxPurchLine);
                     HandledICInboxPurchLine.TransferFields(ICInboxPurchLine);
                     OnCreatePurchDocumentOnBeforeHandledICInboxPurchLineInsert(ICInboxPurchLine, HandledICInboxPurchLine);
-                    HandledICInboxPurchLine.Insert;
+                    HandledICInboxPurchLine.Insert();
 
                     DimMgt.SetICDocDimFilters(
                       ICDocDim, DATABASE::"IC Inbox Purchase Line", "IC Transaction No.", "IC Partner Code", "Transaction Source", "Line No.");
@@ -962,14 +975,18 @@ codeunit 427 ICInboxOutboxMgt
         DimensionSetIDArr: array[10] of Integer;
     begin
         with ICInboxPurchLine do begin
-            PurchLine.Init;
+            PurchLine.Init();
             PurchLine.TransferFields(ICInboxPurchLine);
+            OnCreatePurchLinesOnAfterTransferFields(PurchLine, ICInboxPurchLine);
+
             PurchLine."Document Type" := PurchHeader."Document Type";
             PurchLine."Document No." := PurchHeader."No.";
             PurchLine."Line No." := "Line No.";
             PurchLine.Insert(true);
             PurchLine."Receipt No." := '';
             PurchLine."Return Shipment No." := '';
+
+            OnCreatePurchLinesOnBeforeAssignTypeAndNo(PurchLine, ICInboxPurchLine);
             case "IC Partner Ref. Type" of
                 "IC Partner Ref. Type"::"Common Item No.":
                     begin
@@ -1006,6 +1023,8 @@ codeunit 427 ICInboxOutboxMgt
                         PurchLine.Validate(Type, PurchLine.Type::Item);
                         PurchLine.Validate("Cross-Reference No.", "IC Partner Reference");
                     end;
+                else
+                    OnCreatePurchLinesOnICPartnerRefTypeCaseElse(PurchLine, PurchHeader, ICInboxPurchLine);
             end;
             PurchLine."Currency Code" := PurchHeader."Currency Code";
             PurchLine.Description := Description;
@@ -1015,7 +1034,7 @@ codeunit 427 ICInboxOutboxMgt
                     Precision := Currency."Unit-Amount Rounding Precision";
                     Precision2 := Currency."Amount Rounding Precision"
                 end else begin
-                    GLSetup.Get;
+                    GLSetup.Get();
                     if GLSetup."Unit-Amount Rounding Precision" <> 0 then
                         Precision := GLSetup."Unit-Amount Rounding Precision"
                     else
@@ -1037,7 +1056,7 @@ codeunit 427 ICInboxOutboxMgt
                 if PurchHeader."Prices Including VAT" then
                     PurchLine."Line Amount" := "Amount Including VAT"
                 else
-                    PurchLine."Line Amount" := Round("Amount Including VAT" / (1 + (PurchLine."VAT %" / 100)), Precision2);
+                    PurchLine."Line Amount" := "Line Amount";
                 PurchLine.Validate("Requested Receipt Date", "Requested Receipt Date");
                 PurchLine.Validate("Promised Receipt Date", "Promised Receipt Date");
                 PurchLine."Line Discount %" := "Line Discount %";
@@ -1051,26 +1070,31 @@ codeunit 427 ICInboxOutboxMgt
             PurchLine."Shortcut Dimension 1 Code" := '';
             PurchLine."Shortcut Dimension 2 Code" := '';
 
+            OnCreatePurchLinesOnAfterAssignPurchLineFields(PurchLine, ICInboxPurchLine);
+
             DimMgt.SetICDocDimFilters(
               ICDocDim, DATABASE::"IC Inbox Purchase Line", "IC Transaction No.", "IC Partner Code", "Transaction Source", "Line No.");
             DimensionSetIDArr[1] := PurchLine."Dimension Set ID";
             DimensionSetIDArr[2] := DimMgt.CreateDimSetIDFromICDocDim(ICDocDim);
             PurchLine."Dimension Set ID" :=
-              DimMgt.GetCombinedDimensionSetID(DimensionSetIDArr,
-                PurchLine."Shortcut Dimension 1 Code", PurchLine."Shortcut Dimension 2 Code");
-            DimMgt.UpdateGlobalDimFromDimSetID(PurchLine."Dimension Set ID", PurchLine."Shortcut Dimension 1 Code",
-              PurchLine."Shortcut Dimension 2 Code");
+              DimMgt.GetCombinedDimensionSetID(
+                DimensionSetIDArr, PurchLine."Shortcut Dimension 1 Code", PurchLine."Shortcut Dimension 2 Code");
+            DimMgt.UpdateGlobalDimFromDimSetID(
+              PurchLine."Dimension Set ID", PurchLine."Shortcut Dimension 1 Code", PurchLine."Shortcut Dimension 2 Code");
 
-            OnAfterCreatePurchLines(ICInboxPurchLine, PurchLine);
-            PurchLine.Modify;
+            OnCreatePurchLinesOnBeforeModify(PurchLine, ICInboxPurchLine);
+            PurchLine.Modify();
+            OnCreatePurchLinesOnAfterModify(PurchLine, ICInboxPurchLine);
         end;
+
+        OnAfterCreatePurchLines(ICInboxPurchLine, PurchLine);
     end;
 
     procedure CreateHandledInbox(InboxTransaction: Record "IC Inbox Transaction")
     var
         HandledInboxTransaction: Record "Handled IC Inbox Trans.";
     begin
-        HandledInboxTransaction.Init;
+        HandledInboxTransaction.Init();
         HandledInboxTransaction."Transaction No." := InboxTransaction."Transaction No.";
         HandledInboxTransaction."IC Partner Code" := InboxTransaction."IC Partner Code";
         HandledInboxTransaction."Source Type" := InboxTransaction."Source Type";
@@ -1090,7 +1114,7 @@ codeunit 427 ICInboxOutboxMgt
                     HandledInboxTransaction."Transaction Source" := HandledInboxTransaction."Transaction Source"::"Returned by Partner";
         end;
         OnBeforeHandledInboxTransactionInsert(HandledInboxTransaction, InboxTransaction);
-        HandledInboxTransaction.Insert;
+        HandledInboxTransaction.Insert();
     end;
 
     procedure RecreateInboxTransaction(var HandledInboxTransaction: Record "Handled IC Inbox Trans.")
@@ -1119,9 +1143,9 @@ codeunit 427 ICInboxOutboxMgt
 
         if ConfirmManagement.GetResponseOrDefault(Text000, true) then begin
             HandledInboxTransaction2 := HandledInboxTransaction;
-            HandledInboxTransaction2.LockTable;
-            InboxTransaction.LockTable;
-            InboxTransaction.Init;
+            HandledInboxTransaction2.LockTable();
+            InboxTransaction.LockTable();
+            InboxTransaction.Init();
             InboxTransaction."Transaction No." := HandledInboxTransaction2."Transaction No.";
             InboxTransaction."IC Partner Code" := HandledInboxTransaction2."IC Partner Code";
             InboxTransaction."Source Type" := HandledInboxTransaction2."Source Type";
@@ -1134,19 +1158,19 @@ codeunit 427 ICInboxOutboxMgt
             InboxTransaction."IC Partner G/L Acc. No." := HandledInboxTransaction2."IC Partner G/L Acc. No.";
             InboxTransaction."Source Line No." := HandledInboxTransaction2."Source Line No.";
             OnRecreateInboxTransactionOnBeforeInboxTransactionInsert(InboxTransaction, HandledInboxTransaction2);
-            InboxTransaction.Insert;
+            InboxTransaction.Insert();
             case InboxTransaction."Source Type" of
                 InboxTransaction."Source Type"::Journal:
                     begin
-                        HandledInboxJnlLine.LockTable;
-                        InboxJnlLine.LockTable;
+                        HandledInboxJnlLine.LockTable();
+                        InboxJnlLine.LockTable();
                         HandledInboxJnlLine.SetRange("Transaction No.", HandledInboxTransaction2."Transaction No.");
                         HandledInboxJnlLine.SetRange("IC Partner Code", HandledInboxTransaction2."IC Partner Code");
                         if HandledInboxJnlLine.Find('-') then
                             repeat
-                                InboxJnlLine.Init;
+                                InboxJnlLine.Init();
                                 InboxJnlLine.TransferFields(HandledInboxJnlLine);
-                                InboxJnlLine.Insert;
+                                InboxJnlLine.Insert();
                                 ICIOMgt.MoveICJnlDimToHandled(DATABASE::"Handled IC Inbox Jnl. Line", DATABASE::"IC Inbox Jnl. Line",
                                   HandledInboxTransaction."Transaction No.", HandledInboxTransaction."IC Partner Code",
                                   false, 0);
@@ -1155,7 +1179,7 @@ codeunit 427 ICInboxOutboxMgt
                           ICCommentLine."Table Name"::"IC Inbox Transaction", HandledInboxTransaction2."Transaction No.",
                           HandledInboxTransaction2."IC Partner Code", HandledInboxTransaction2."Transaction Source");
                         HandledInboxTransaction.Delete(true);
-                        Commit;
+                        Commit();
                     end;
                 InboxTransaction."Source Type"::"Sales Document":
                     begin
@@ -1164,9 +1188,9 @@ codeunit 427 ICInboxOutboxMgt
                         then begin
                             InboxSalesHdr.TransferFields(HandledInboxSalesHdr);
                             OnRecreateInboxTransactionOnBeforeInboxSalesHdrInsert(InboxSalesHdr, HandledInboxSalesHdr);
-                            InboxSalesHdr.Insert;
+                            InboxSalesHdr.Insert();
 
-                            ICDocDim.Reset;
+                            ICDocDim.Reset();
                             DimMgt.SetICDocDimFilters(
                               ICDocDim, DATABASE::"Handled IC Inbox Sales Header", HandledInboxTransaction2."Transaction No.",
                               HandledInboxTransaction2."IC Partner Code", HandledInboxTransaction2."Transaction Source", 0);
@@ -1180,9 +1204,9 @@ codeunit 427 ICInboxOutboxMgt
                                 repeat
                                     InboxSalesLine.TransferFields(HandledInboxSalesLine);
                                     OnBeforeInboxSalesLineInsert(InboxSalesLine, HandledInboxSalesLine);
-                                    InboxSalesLine.Insert;
+                                    InboxSalesLine.Insert();
 
-                                    ICDocDim.Reset;
+                                    ICDocDim.Reset();
                                     DimMgt.SetICDocDimFilters(
                                       ICDocDim, DATABASE::"Handled IC Inbox Sales Line", HandledInboxTransaction2."Transaction No.",
                                       HandledInboxTransaction2."IC Partner Code", HandledInboxTransaction2."Transaction Source",
@@ -1199,7 +1223,7 @@ codeunit 427 ICInboxOutboxMgt
                         OnRecreateInboxTransactionOnBeforeDeleteSalesHeader(HandledInboxSalesHdr, HandledInboxTransaction2);
                         HandledInboxSalesHdr.Delete(true);
                         HandledInboxTransaction.Delete(true);
-                        Commit;
+                        Commit();
                     end;
                 InboxTransaction."Source Type"::"Purchase Document":
                     begin
@@ -1208,9 +1232,9 @@ codeunit 427 ICInboxOutboxMgt
                         then begin
                             InboxPurchHdr.TransferFields(HandledInboxPurchHdr);
                             OnRecreateInboxTransactionOnBeforeInboxPurchHdrInsert(InboxPurchHdr, HandledInboxPurchHdr);
-                            InboxPurchHdr.Insert;
+                            InboxPurchHdr.Insert();
 
-                            ICDocDim.Reset;
+                            ICDocDim.Reset();
                             DimMgt.SetICDocDimFilters(
                               ICDocDim, DATABASE::"Handled IC Inbox Purch. Header", HandledInboxTransaction2."Transaction No.",
                               HandledInboxTransaction2."IC Partner Code", HandledInboxTransaction2."Transaction Source", 0);
@@ -1224,9 +1248,9 @@ codeunit 427 ICInboxOutboxMgt
                                 repeat
                                     InboxPurchLine.TransferFields(HandledInboxPurchLine);
                                     OnRecreateInboxTransactionOnBeforeInboxPurchLineInsert(InboxPurchLine, HandledInboxPurchLine);
-                                    InboxPurchLine.Insert;
+                                    InboxPurchLine.Insert();
 
-                                    ICDocDim.Reset;
+                                    ICDocDim.Reset();
                                     DimMgt.SetICDocDimFilters(
                                       ICDocDim, DATABASE::"Handled IC Inbox Purch. Line", HandledInboxTransaction2."Transaction No.",
                                       HandledInboxTransaction2."IC Partner Code", HandledInboxTransaction2."Transaction Source",
@@ -1274,9 +1298,9 @@ codeunit 427 ICInboxOutboxMgt
 
         if ConfirmManagement.GetResponseOrDefault(Text000, true) then begin
             HandledOutboxTransaction2 := HandledOutboxTransaction;
-            HandledOutboxTransaction2.LockTable;
-            OutboxTransaction.LockTable;
-            OutboxTransaction.Init;
+            HandledOutboxTransaction2.LockTable();
+            OutboxTransaction.LockTable();
+            OutboxTransaction.Init();
             OutboxTransaction."Transaction No." := HandledOutboxTransaction2."Transaction No.";
             OutboxTransaction."IC Partner Code" := HandledOutboxTransaction2."IC Partner Code";
             OutboxTransaction."Source Type" := HandledOutboxTransaction2."Source Type";
@@ -1289,19 +1313,19 @@ codeunit 427 ICInboxOutboxMgt
             OutboxTransaction."IC Partner G/L Acc. No." := HandledOutboxTransaction2."IC Partner G/L Acc. No.";
             OutboxTransaction."Source Line No." := HandledOutboxTransaction2."Source Line No.";
             OnRecreateOutboxTransactionOnBeforeOutboxTransactionInsert(OutboxTransaction, HandledOutboxTransaction2);
-            OutboxTransaction.Insert;
+            OutboxTransaction.Insert();
             case OutboxTransaction."Source Type" of
                 OutboxTransaction."Source Type"::"Journal Line":
                     begin
-                        HandledOutboxJnlLine.LockTable;
-                        OutboxJnlLine.LockTable;
+                        HandledOutboxJnlLine.LockTable();
+                        OutboxJnlLine.LockTable();
                         HandledOutboxJnlLine.SetRange("Transaction No.", HandledOutboxTransaction2."Transaction No.");
                         HandledOutboxJnlLine.SetRange("IC Partner Code", HandledOutboxTransaction2."IC Partner Code");
                         if HandledOutboxJnlLine.Find('-') then
                             repeat
-                                OutboxJnlLine.Init;
+                                OutboxJnlLine.Init();
                                 OutboxJnlLine.TransferFields(HandledOutboxJnlLine);
-                                OutboxJnlLine.Insert;
+                                OutboxJnlLine.Insert();
                                 ICIOMgt.MoveICJnlDimToHandled(DATABASE::"Handled IC Outbox Jnl. Line", DATABASE::"IC Outbox Jnl. Line",
                                   HandledOutboxTransaction."Transaction No.", HandledOutboxTransaction."IC Partner Code",
                                   false, 0);
@@ -1310,7 +1334,7 @@ codeunit 427 ICInboxOutboxMgt
                           ICCommentLine."Table Name"::"IC Outbox Transaction", HandledOutboxTransaction2."Transaction No.",
                           HandledOutboxTransaction2."IC Partner Code", HandledOutboxTransaction2."Transaction Source");
                         HandledOutboxTransaction.Delete(true);
-                        Commit;
+                        Commit();
                     end;
                 OutboxTransaction."Source Type"::"Sales Document":
                     begin
@@ -1318,8 +1342,8 @@ codeunit 427 ICInboxOutboxMgt
                              HandledOutboxTransaction2."IC Partner Code", HandledOutboxTransaction2."Transaction Source")
                         then begin
                             OutboxSalesHdr.TransferFields(HandledOutboxSalesHdr);
-                            OutboxSalesHdr.Insert;
-                            ICDocDim.Reset;
+                            OutboxSalesHdr.Insert();
+                            ICDocDim.Reset();
                             DimMgt.SetICDocDimFilters(
                               ICDocDim, DATABASE::"Handled IC Outbox Sales Header", HandledOutboxTransaction2."Transaction No.",
                               HandledOutboxTransaction2."IC Partner Code", HandledOutboxTransaction2."Transaction Source", 0);
@@ -1332,8 +1356,8 @@ codeunit 427 ICInboxOutboxMgt
                             if HandledOutboxSalesLine.Find('-') then
                                 repeat
                                     OutboxSalesLine.TransferFields(HandledOutboxSalesLine);
-                                    OutboxSalesLine.Insert;
-                                    ICDocDim.Reset;
+                                    OutboxSalesLine.Insert();
+                                    ICDocDim.Reset();
                                     DimMgt.SetICDocDimFilters(
                                       ICDocDim, DATABASE::"Handled IC Outbox Sales Line", HandledOutboxTransaction2."Transaction No.",
                                       HandledOutboxTransaction2."IC Partner Code", HandledOutboxTransaction2."Transaction Source",
@@ -1358,9 +1382,9 @@ codeunit 427 ICInboxOutboxMgt
                         then begin
                             OutboxPurchHdr.TransferFields(HandledOutboxPurchHdr);
                             OnRecreateOutboxTransactionOnBeforeOutboxPurchHdrInsert(OutboxPurchHdr, HandledOutboxPurchHdr);
-                            OutboxPurchHdr.Insert;
+                            OutboxPurchHdr.Insert();
 
-                            ICDocDim.Reset;
+                            ICDocDim.Reset();
                             DimMgt.SetICDocDimFilters(
                               ICDocDim, DATABASE::"Handled IC Outbox Purch. Hdr", HandledOutboxTransaction2."Transaction No.",
                               HandledOutboxTransaction2."IC Partner Code", HandledOutboxTransaction2."Transaction Source", 0);
@@ -1374,9 +1398,9 @@ codeunit 427 ICInboxOutboxMgt
                                 repeat
                                     OutboxPurchLine.TransferFields(HandledOutboxPurchLine);
                                     OnRecreateOutboxTransactionOnBeforeOutboxPurchLineInsert(OutboxPurchLine, HandledOutboxPurchLine);
-                                    OutboxPurchLine.Insert;
+                                    OutboxPurchLine.Insert();
 
-                                    ICDocDim.Reset;
+                                    ICDocDim.Reset();
                                     DimMgt.SetICDocDimFilters(
                                       ICDocDim, DATABASE::"Handled IC Outbox Purch. Line", HandledOutboxTransaction2."Transaction No.",
                                       HandledOutboxTransaction2."IC Partner Code", HandledOutboxTransaction2."Transaction Source",
@@ -1422,7 +1446,7 @@ codeunit 427 ICInboxOutboxMgt
         ICJnlLineDim2: Record "IC Inbox/Outbox Jnl. Line Dim.";
     begin
         with InboxTransaction do begin
-            OutboxTransaction.Init;
+            OutboxTransaction.Init();
             OutboxTransaction."Transaction No." := "Transaction No.";
             OutboxTransaction."IC Partner Code" := "IC Partner Code";
             OutboxTransaction."Source Type" := "Source Type";
@@ -1432,7 +1456,7 @@ codeunit 427 ICInboxOutboxMgt
             OutboxTransaction."Transaction Source" := OutboxTransaction."Transaction Source"::"Rejected by Current Company";
             OutboxTransaction."Document Date" := "Document Date";
             OnForwardToOutBoxOnBeforeOutboxTransactionInsert(OutboxTransaction, InboxTransaction);
-            OutboxTransaction.Insert;
+            OutboxTransaction.Insert();
             case "Source Type" of
                 "Source Type"::Journal:
                     begin
@@ -1443,9 +1467,9 @@ codeunit 427 ICInboxOutboxMgt
                             repeat
                                 OutboxJnlLine.TransferFields(InboxJnlLine);
                                 OutboxJnlLine."Transaction Source" := OutboxTransaction."Transaction Source";
-                                OutboxJnlLine.Insert;
+                                OutboxJnlLine.Insert();
                                 HndlInboxJnlLine.TransferFields(InboxJnlLine);
-                                HndlInboxJnlLine.Insert;
+                                HndlInboxJnlLine.Insert();
 
                                 ICJnlLineDim.SetRange("Table ID", DATABASE::"IC Inbox Jnl. Line");
                                 ICJnlLineDim.SetRange("Transaction No.", InboxJnlLine."Transaction No.");
@@ -1456,7 +1480,7 @@ codeunit 427 ICInboxOutboxMgt
                                         ICJnlLineDim2 := ICJnlLineDim;
                                         ICJnlLineDim2."Table ID" := DATABASE::"IC Outbox Jnl. Line";
                                         ICJnlLineDim2."Transaction Source" := OutboxJnlLine."Transaction Source";
-                                        ICJnlLineDim2.Insert;
+                                        ICJnlLineDim2.Insert();
                                     until ICJnlLineDim.Next = 0;
 
                             until InboxJnlLine.Next = 0;
@@ -1466,15 +1490,15 @@ codeunit 427 ICInboxOutboxMgt
                         if InboxSalesHdr.Get("Transaction No.", "IC Partner Code", "Transaction Source") then begin
                             OutboxSalesHdr.TransferFields(InboxSalesHdr);
                             OutboxSalesHdr."Transaction Source" := OutboxTransaction."Transaction Source";
-                            OutboxSalesHdr.Insert;
-                            ICDocDim.Reset;
+                            OutboxSalesHdr.Insert();
+                            ICDocDim.Reset();
                             DimMgt.SetICDocDimFilters(
                               ICDocDim, DATABASE::"IC Inbox Sales Header", "Transaction No.", "IC Partner Code", "Transaction Source", 0);
                             if ICDocDim.Find('-') then
                                 DimMgt.CopyICDocDimtoICDocDim(
                                   ICDocDim, ICDocDim2, DATABASE::"IC Outbox Sales Header", OutboxSalesHdr."Transaction Source");
                             HndlInboxSalesHdr.TransferFields(InboxSalesHdr);
-                            HndlInboxSalesHdr.Insert;
+                            HndlInboxSalesHdr.Insert();
                             if ICDocDim.Find('-') then
                                 DimMgt.MoveICDocDimtoICDocDim(
                                   ICDocDim, ICDocDim2, DATABASE::"Handled IC Inbox Sales Header", InboxSalesHdr."Transaction Source");
@@ -1485,8 +1509,8 @@ codeunit 427 ICInboxOutboxMgt
                                 repeat
                                     OutboxSalesLine.TransferFields(InboxSalesLine);
                                     OutboxSalesLine."Transaction Source" := OutboxTransaction."Transaction Source";
-                                    OutboxSalesLine.Insert;
-                                    ICDocDim.Reset;
+                                    OutboxSalesLine.Insert();
+                                    ICDocDim.Reset();
                                     DimMgt.SetICDocDimFilters(
                                       ICDocDim, DATABASE::"IC Inbox Sales Line", "Transaction No.", "IC Partner Code", "Transaction Source",
                                       OutboxSalesLine."Line No.");
@@ -1495,7 +1519,7 @@ codeunit 427 ICInboxOutboxMgt
                                           ICDocDim, ICDocDim2, DATABASE::"IC Outbox Sales Line", OutboxSalesLine."Transaction Source");
                                     HndlInboxSalesLine.TransferFields(InboxSalesLine);
                                     OnForwardToOutBoxOnBeforeHndlInboxSalesLineInsert(HndlInboxSalesLine, InboxSalesLine);
-                                    HndlInboxSalesLine.Insert;
+                                    HndlInboxSalesLine.Insert();
 
                                     if ICDocDim.Find('-') then
                                         DimMgt.MoveICDocDimtoICDocDim(
@@ -1509,15 +1533,15 @@ codeunit 427 ICInboxOutboxMgt
                         if InboxPurchHdr.Get("Transaction No.", "IC Partner Code", "Transaction Source") then begin
                             OutboxPurchHdr.TransferFields(InboxPurchHdr);
                             OutboxPurchHdr."Transaction Source" := OutboxTransaction."Transaction Source";
-                            OutboxPurchHdr.Insert;
-                            ICDocDim.Reset;
+                            OutboxPurchHdr.Insert();
+                            ICDocDim.Reset();
                             DimMgt.SetICDocDimFilters(
                               ICDocDim, DATABASE::"IC Inbox Purchase Header", "Transaction No.", "IC Partner Code", "Transaction Source", 0);
                             if ICDocDim.Find('-') then
                                 DimMgt.CopyICDocDimtoICDocDim(
                                   ICDocDim, ICDocDim2, DATABASE::"IC Outbox Purchase Header", OutboxPurchHdr."Transaction Source");
                             HndlInboxPurchHdr.TransferFields(InboxPurchHdr);
-                            HndlInboxPurchHdr.Insert;
+                            HndlInboxPurchHdr.Insert();
                             if ICDocDim.Find('-') then
                                 DimMgt.MoveICDocDimtoICDocDim(
                                   ICDocDim, ICDocDim2, DATABASE::"Handled IC Inbox Purch. Header", InboxPurchHdr."Transaction Source");
@@ -1528,8 +1552,8 @@ codeunit 427 ICInboxOutboxMgt
                                 repeat
                                     OutboxPurchLine.TransferFields(InboxPurchLine);
                                     OutboxPurchLine."Transaction Source" := OutboxTransaction."Transaction Source";
-                                    OutboxPurchLine.Insert;
-                                    ICDocDim.Reset;
+                                    OutboxPurchLine.Insert();
+                                    ICDocDim.Reset();
                                     DimMgt.SetICDocDimFilters(
                                       ICDocDim, DATABASE::"IC Inbox Purchase Line", "Transaction No.", "IC Partner Code", "Transaction Source",
                                       OutboxPurchLine."Line No.");
@@ -1537,7 +1561,7 @@ codeunit 427 ICInboxOutboxMgt
                                         DimMgt.CopyICDocDimtoICDocDim(
                                           ICDocDim, ICDocDim2, DATABASE::"IC Outbox Purchase Line", OutboxPurchLine."Transaction Source");
                                     HndlInboxPurchLine.TransferFields(InboxPurchLine);
-                                    HndlInboxPurchLine.Insert;
+                                    HndlInboxPurchLine.Insert();
                                     if ICDocDim.Find('-') then
                                         DimMgt.MoveICDocDimtoICDocDim(
                                           ICDocDim, ICDocDim2, DATABASE::"Handled IC Inbox Purch. Line", InboxPurchLine."Transaction Source");
@@ -1564,7 +1588,7 @@ codeunit 427 ICInboxOutboxMgt
                     ICCommentLine2 := ICCommentLine;
                     ICCommentLine2."Table Name" := ICCommentLine."Table Name"::"IC Outbox Transaction";
                     ICCommentLine2."Transaction Source" := ICCommentLine."Transaction Source"::Rejected;
-                    ICCommentLine2.Insert;
+                    ICCommentLine2.Insert();
                 until ICCommentLine.Next = 0;
         end;
     end;
@@ -1572,14 +1596,14 @@ codeunit 427 ICInboxOutboxMgt
     procedure GetCompanyInfo()
     begin
         if not CompanyInfoFound then
-            CompanyInfo.Get;
+            CompanyInfo.Get();
         CompanyInfoFound := true;
     end;
 
     procedure GetGLSetup()
     begin
         if not GLSetupFound then
-            GLSetup.Get;
+            GLSetup.Get();
         GLSetupFound := true;
     end;
 
@@ -1647,15 +1671,15 @@ codeunit 427 ICInboxOutboxMgt
         if ICCommentLine.Find('-') then begin
             repeat
                 TempICCommentLine := ICCommentLine;
-                ICCommentLine.Delete;
+                ICCommentLine.Delete();
                 TempICCommentLine."Table Name" := NewTableName;
                 TempICCommentLine."Transaction Source" := TransactionSource;
-                TempICCommentLine.Insert;
+                TempICCommentLine.Insert();
             until ICCommentLine.Next = 0;
             if TempICCommentLine.Find('-') then
                 repeat
                     ICCommentLine := TempICCommentLine;
-                    ICCommentLine.Insert;
+                    ICCommentLine.Insert();
                 until TempICCommentLine.Next = 0;
         end;
     end;
@@ -1713,7 +1737,7 @@ codeunit 427 ICInboxOutboxMgt
               ICInboxTrans."IC Partner Code", PartnerHandledICInboxTrans.TableCaption);
 
         OnBeforeICInboxTransInsert(ICInboxTrans, ICOutboxTrans);
-        ICInboxTrans.Insert;
+        ICInboxTrans.Insert();
         OnAfterICInboxTransInsert(ICInboxTrans, ICOutboxTrans);
     end;
 
@@ -1778,7 +1802,7 @@ codeunit 427 ICInboxOutboxMgt
         ICInboxJnlLine."Payment Discount Date" := ICOutboxJnlLine."Payment Discount Date";
         ICInboxJnlLine.Quantity := -ICOutboxJnlLine.Quantity;
         ICInboxJnlLine."Document No." := ICOutboxJnlLine."Document No.";
-        ICInboxJnlLine.Insert;
+        ICInboxJnlLine.Insert();
     end;
 
     procedure OutboxSalesHdrToInbox(var ICInboxTrans: Record "IC Inbox Transaction"; var ICOutboxSalesHeader: Record "IC Outbox Sales Header"; var ICInboxPurchHeader: Record "IC Inbox Purchase Header")
@@ -1874,17 +1898,21 @@ codeunit 427 ICInboxOutboxMgt
     var
         ICPartner: Record "IC Partner";
         Customer: Record Customer;
+        IsHandled: Boolean;
     begin
         GetCompanyInfo;
-        if ICOutboxPurchHeader."IC Partner Code" = CompanyInfo."IC Partner Code" then
-            ICPartner.Get(ICInboxTrans."IC Partner Code")
-        else begin
-            ICPartner.Get(ICOutboxPurchHeader."IC Partner Code");
-            ICPartner.TestField("Inbox Type", ICPartner."Inbox Type"::Database);
-            ICPartner.TestField("Inbox Details");
-            ICPartner.ChangeCompany(ICPartner."Inbox Details");
-            ICPartner.Get(ICInboxTrans."IC Partner Code");
-        end;
+        IsHandled := false;
+        OnBeforeOutboxPurchHdrToInbox(ICInboxTrans, ICOutboxPurchHeader, ICInboxSalesHeader, CompanyInfo, IsHandled, ICPartner);
+        if not IsHandled then
+            if ICOutboxPurchHeader."IC Partner Code" = CompanyInfo."IC Partner Code" then
+                ICPartner.Get(ICInboxTrans."IC Partner Code")
+            else begin
+                ICPartner.Get(ICOutboxPurchHeader."IC Partner Code");
+                ICPartner.TestField("Inbox Type", ICPartner."Inbox Type"::Database);
+                ICPartner.TestField("Inbox Details");
+                ICPartner.ChangeCompany(ICPartner."Inbox Details");
+                ICPartner.Get(ICInboxTrans."IC Partner Code");
+            end;
         if ICPartner."Customer No." = '' then
             Error(Text001, ICPartner.TableCaption, ICPartner.Code, Customer.TableCaption);
 
@@ -1957,7 +1985,7 @@ codeunit 427 ICInboxOutboxMgt
         ICInboxJnlLineDim."Table ID" := ICInboxTableID;
         ICInboxJnlLineDim."IC Partner Code" := ICInboxJnlLine."IC Partner Code";
         ICInboxJnlLineDim."Transaction Source" := ICInboxJnlLine."Transaction Source";
-        ICInboxJnlLineDim.Insert;
+        ICInboxJnlLineDim.Insert();
     end;
 
     procedure OutboxDocDimToInbox(var ICOutboxDocDim: Record "IC Document Dimension"; var ICInboxDocDim: Record "IC Document Dimension"; InboxTableID: Integer; InboxICPartnerCode: Code[20]; InboxTransSource: Integer)
@@ -1966,7 +1994,7 @@ codeunit 427 ICInboxOutboxMgt
         ICInboxDocDim."Table ID" := InboxTableID;
         ICInboxDocDim."IC Partner Code" := InboxICPartnerCode;
         ICInboxDocDim."Transaction Source" := InboxTransSource;
-        ICInboxDocDim.Insert;
+        ICInboxDocDim.Insert();
     end;
 
     procedure MoveICJnlDimToHandled(TableID: Integer; NewTableID: Integer; TransactionNo: Integer; ICPartner: Code[20]; LineNoFilter: Boolean; LineNo: Integer)
@@ -1982,14 +2010,14 @@ codeunit 427 ICInboxOutboxMgt
         if InOutboxJnlLineDim.Find('-') then begin
             repeat
                 TempInOutboxJnlLineDim := InOutboxJnlLineDim;
-                InOutboxJnlLineDim.Delete;
+                InOutboxJnlLineDim.Delete();
                 TempInOutboxJnlLineDim."Table ID" := NewTableID;
-                TempInOutboxJnlLineDim.Insert;
+                TempInOutboxJnlLineDim.Insert();
             until InOutboxJnlLineDim.Next = 0;
             if TempInOutboxJnlLineDim.Find('-') then
                 repeat
                     InOutboxJnlLineDim := TempInOutboxJnlLineDim;
-                    InOutboxJnlLineDim.Insert;
+                    InOutboxJnlLineDim.Insert();
                 until TempInOutboxJnlLineDim.Next = 0;
         end;
     end;
@@ -2008,8 +2036,8 @@ codeunit 427 ICInboxOutboxMgt
             repeat
                 HandledICDocDim.TransferFields(ICDocDim, true);
                 HandledICDocDim."Table ID" := ToTableID;
-                HandledICDocDim.Insert;
-                ICDocDim.Delete;
+                HandledICDocDim.Insert();
+                ICDocDim.Delete();
             until ICDocDim.Next = 0;
     end;
 
@@ -2035,7 +2063,7 @@ codeunit 427 ICInboxOutboxMgt
         if ICOutboxJnlLine.Find('-') then
             repeat
                 HandledICOutboxJnlLine.TransferFields(ICOutboxJnlLine, true);
-                HandledICOutboxJnlLine.Insert;
+                HandledICOutboxJnlLine.Insert();
                 ICInOutJnlLineDim.SetRange("Table ID", DATABASE::"IC Outbox Jnl. Line");
                 ICInOutJnlLineDim.SetRange("Transaction No.", ICOutboxJnlLine."Transaction No.");
                 ICInOutJnlLineDim.SetRange("IC Partner Code", ICOutboxJnlLine."IC Partner Code");
@@ -2045,18 +2073,18 @@ codeunit 427 ICInboxOutboxMgt
                     repeat
                         HandledICInOutJnlLineDim := ICInOutJnlLineDim;
                         HandledICInOutJnlLineDim."Table ID" := DATABASE::"Handled IC Outbox Jnl. Line";
-                        HandledICInOutJnlLineDim.Insert;
-                        ICInOutJnlLineDim.Delete;
+                        HandledICInOutJnlLineDim.Insert();
+                        ICInOutJnlLineDim.Delete();
                     until ICInOutJnlLineDim.Next = 0;
-                ICOutboxJnlLine.Delete;
+                ICOutboxJnlLine.Delete();
             until ICOutboxJnlLine.Next = 0;
 
         ICOutboxSalesHdr.SetRange("IC Transaction No.", ICOutboxTrans."Transaction No.");
         if ICOutboxSalesHdr.Find('-') then
             repeat
-                HandledICOutboxSalesHdr.Init;
+                HandledICOutboxSalesHdr.Init();
                 HandledICOutboxSalesHdr.TransferFields(ICOutboxSalesHdr, true);
-                HandledICOutboxSalesHdr.Insert;
+                HandledICOutboxSalesHdr.Insert();
                 OnAfterHandledICOutboxSalesHdrInsert(HandledICOutboxSalesHdr, ICOutboxSalesHdr);
                 MoveICDocDimToHandled(
                   DATABASE::"IC Outbox Sales Header", DATABASE::"Handled IC Outbox Sales Header", ICOutboxSalesHdr."IC Transaction No.",
@@ -2069,22 +2097,23 @@ codeunit 427 ICInboxOutboxMgt
                     repeat
                         HandledICOutboxSalesLine.TransferFields(ICOutboxSalesLine, true);
                         OnBeforeHandledICOutboxSalesLineInsert(HandledICOutboxSalesLine, ICOutboxSalesLine);
-                        HandledICOutboxSalesLine.Insert;
+                        HandledICOutboxSalesLine.Insert();
 
                         MoveICDocDimToHandled(
-                          DATABASE::"IC Outbox Sales Line", DATABASE::"Handled IC Outbox Sales Line", ICOutboxSalesHdr."IC Transaction No.",
-                          ICOutboxSalesHdr."IC Partner Code", ICOutboxSalesHdr."Transaction Source", ICOutboxSalesLine."Line No.");
-                        ICOutboxSalesLine.Delete;
+                            DATABASE::"IC Outbox Sales Line", DATABASE::"Handled IC Outbox Sales Line", ICOutboxSalesHdr."IC Transaction No.",
+                            ICOutboxSalesHdr."IC Partner Code", ICOutboxSalesHdr."Transaction Source", ICOutboxSalesLine."Line No.");
+                        OnMoveOutboxTransToHandledOutboxOnBeforeICOutboxSalesLineDelete(ICOutboxSalesLine, HandledICOutboxSalesLine);
+                        ICOutboxSalesLine.Delete();
                     until ICOutboxSalesLine.Next = 0;
-                ICOutboxSalesHdr.Delete;
+                ICOutboxSalesHdr.Delete();
             until ICOutboxSalesHdr.Next = 0;
 
         ICOutboxPurchHdr.SetRange("IC Transaction No.", ICOutboxTrans."Transaction No.");
         if ICOutboxPurchHdr.Find('-') then
             repeat
-                HandledICOutboxPurchHdr.Init;
+                HandledICOutboxPurchHdr.Init();
                 HandledICOutboxPurchHdr.TransferFields(ICOutboxPurchHdr, true);
-                HandledICOutboxPurchHdr.Insert;
+                HandledICOutboxPurchHdr.Insert();
                 OnAfterHandledICOutboxPurchHdrInsert(HandledICOutboxPurchHdr, ICOutboxPurchHdr);
 
                 MoveICDocDimToHandled(
@@ -2098,17 +2127,20 @@ codeunit 427 ICInboxOutboxMgt
                     repeat
                         HandledICOutboxPurchLine.TransferFields(ICOutboxPurchLine, true);
                         OnBeforeHandledICOutboxPurchLineInsert(HandledICOutboxPurchLine, ICOutboxPurchLine);
-                        HandledICOutboxPurchLine.Insert;
+                        HandledICOutboxPurchLine.Insert();
 
                         MoveICDocDimToHandled(
                           DATABASE::"IC Outbox Purchase Line", DATABASE::"Handled IC Outbox Purch. Line", ICOutboxPurchHdr."IC Transaction No.",
                           ICOutboxPurchHdr."IC Partner Code", ICOutboxPurchHdr."Transaction Source", ICOutboxPurchLine."Line No.");
-                        ICOutboxPurchLine.Delete;
+                        ICOutboxPurchLine.Delete();
                     until ICOutboxPurchLine.Next = 0;
-                ICOutboxPurchHdr.Delete;
+                ICOutboxPurchHdr.Delete();
             until ICOutboxPurchHdr.Next = 0;
 
+        OnMoveOutboxTransToHandledOutboxOnBeforeHandledICOutboxTransTransferFields(HandledICOutboxTrans, ICOutboxTrans);
         HandledICOutboxTrans.TransferFields(ICOutboxTrans, true);
+        OnMoveOutboxTransToHandledOutboxOnAfterHandledICOutboxTransTransferFields(HandledICOutboxTrans, ICOutboxTrans);
+
         case ICOutboxTrans."Line Action" of
             ICOutboxTrans."Line Action"::"Send to IC Partner":
                 if ICOutboxTrans."Transaction Source" = ICOutboxTrans."Transaction Source"::"Created by Current Company" then
@@ -2118,8 +2150,8 @@ codeunit 427 ICInboxOutboxMgt
             ICOutboxTrans."Line Action"::Cancel:
                 HandledICOutboxTrans.Status := HandledICOutboxTrans.Status::Cancelled;
         end;
-        HandledICOutboxTrans.Insert;
-        ICOutboxTrans.Delete;
+        HandledICOutboxTrans.Insert();
+        ICOutboxTrans.Delete();
 
         ICCommentLine.SetRange("Table Name", ICCommentLine."Table Name"::"IC Outbox Transaction");
         ICCommentLine.SetRange("Transaction No.", ICOutboxTrans."Transaction No.");
@@ -2129,8 +2161,8 @@ codeunit 427 ICInboxOutboxMgt
             repeat
                 HandledICCommentLine := ICCommentLine;
                 HandledICCommentLine."Table Name" := HandledICCommentLine."Table Name"::"Handled IC Outbox Transaction";
-                HandledICCommentLine.Insert;
-                ICCommentLine.Delete;
+                HandledICCommentLine.Insert();
+                ICCommentLine.Delete();
             until ICCommentLine.Next = 0;
     end;
 
@@ -2138,7 +2170,7 @@ codeunit 427 ICInboxOutboxMgt
     var
         DimSetEntry: Record "Dimension Set Entry";
     begin
-        DimSetEntry.Reset;
+        DimSetEntry.Reset();
         DimSetEntry.SetRange("Dimension Set ID", DimSetID);
         if DimSetEntry.FindSet then
             repeat
@@ -2147,7 +2179,7 @@ codeunit 427 ICInboxOutboxMgt
                 ICDocDim."Dimension Value Code" :=
                   DimMgt.ConvertDimValuetoICDimVal(DimSetEntry."Dimension Code", DimSetEntry."Dimension Value Code");
                 if (ICDocDim."Dimension Code" <> '') and (ICDocDim."Dimension Value Code" <> '') then
-                    ICDocDim.Insert;
+                    ICDocDim.Insert();
             until DimSetEntry.Next = 0;
     end;
 
@@ -2400,7 +2432,7 @@ codeunit 427 ICInboxOutboxMgt
             if ICPartner."Inbox Type" = ICPartner."Inbox Type"::Database then begin
                 GetGLSetup;
                 AnotherCompGLSetup.ChangeCompany(ICPartner."Inbox Details");
-                AnotherCompGLSetup.Get;
+                AnotherCompGLSetup.Get();
                 if GLSetup."LCY Code" <> AnotherCompGLSetup."LCY Code" then
                     CurrencyCode := GLSetup."LCY Code";
             end;
@@ -2503,6 +2535,11 @@ codeunit 427 ICInboxOutboxMgt
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCreateOutboxPurchDocTransOnAfterTransferFieldsFromPurchHeader(var ICOutboxPurchHeader: Record "IC Outbox Purchase Header"; PurchHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateOutboxPurchDocTrans(PurchaseHeader: Record "Purchase Header"; Rejection: Boolean; Post: Boolean)
     begin
     end;
@@ -2539,6 +2576,16 @@ codeunit 427 ICInboxOutboxMgt
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeICInboxTransInsert(var ICInboxTransaction: Record "IC Inbox Transaction"; ICOutboxTransaction: Record "IC Outbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateOutboxSalesInvTransOnAfterTransferFieldsFromSalesInvHeader(var ICOutboxSalesHeader: Record "IC Outbox Sales Header"; SalesInvHdr: Record "Sales Invoice Header"; ICOutboxTransaction: Record "IC Outbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateOutboxSalesCrMemoTransOnAfterTransferFieldsFromSalesCrMemoHeader(var ICOutboxSalesHeader: Record "IC Outbox Sales Header"; SalesCrMemoHdr: Record "Sales Cr.Memo Header"; ICOutboxTransaction: Record "IC Outbox Transaction")
     begin
     end;
 
@@ -2598,7 +2645,7 @@ codeunit 427 ICInboxOutboxMgt
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreateOutboxSalesInvTransOnBeforeICOutBoxSalesLineInsert(var ICOutboxSalesLine: Record "IC Outbox Sales Line"; SalesInvLine: Record "Sales Invoice Line")
+    local procedure OnCreateOutboxSalesInvTransOnBeforeICOutBoxSalesLineInsert(var ICOutboxSalesLine: Record "IC Outbox Sales Line"; SalesInvLine: Record "Sales Invoice Line"; ICOutBoxSalesHeader: Record "IC Outbox Sales Header")
     begin
     end;
 
@@ -2683,7 +2730,7 @@ codeunit 427 ICInboxOutboxMgt
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterICOutBoxSalesLineInsert(var SalesLine: Record "Sales Line"; ICOutboxSalesLine: Record "IC Outbox Sales Line")
+    local procedure OnAfterICOutBoxSalesLineInsert(var SalesLine: Record "Sales Line"; var ICOutboxSalesLine: Record "IC Outbox Sales Line")
     begin
     end;
 
@@ -2694,6 +2741,11 @@ codeunit 427 ICInboxOutboxMgt
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesDocument(ICInboxSalesHeader: Record "IC Inbox Sales Header"; ReplacePostingDate: Boolean; PostingDate: Date; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateOutboxSalesDocTrans(SalesHeader: Record "Sales Header"; var IsHandled: Boolean);
     begin
     end;
 
@@ -2709,6 +2761,96 @@ codeunit 427 ICInboxOutboxMgt
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeHandledInboxTransactionInsert(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOutboxPurchHdrToInbox(var ICInboxTrans: Record "IC Inbox Transaction"; var ICOutboxPurchHeader: Record "IC Outbox Purchase Header"; var ICInboxSalesHeader: Record "IC Inbox Sales Header"; CompanyInfo: Record "Company Information"; var IsHandled: Boolean; var ICPartner: Record "IC Partner")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesDocumentOnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header"; ICInboxSalesHeader: Record "IC Inbox Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchDocumentOnBeforePurchHeaderModify(var PurchHeader: Record "Purchase Header"; ICInboxPurchHeader: Record "IC Inbox Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesLinesOnBeforefterAssignTypeAndNo(var SalesLine: Record "Sales Line"; ICInboxSalesLine: Record "IC Inbox Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLinesOnBeforeAssignTypeAndNo(var PurchaseLine: Record "Purchase Line"; ICInboxPurchLine: Record "IC Inbox Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLinesOnAfterTransferFields(var PurchaseLine: Record "Purchase Line"; ICInboxPurchLine: Record "IC Inbox Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLinesOnAfterAssignPurchLineFields(var PurchaseLine: Record "Purchase Line"; ICInboxPurchLine: Record "IC Inbox Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLinesOnAfterModify(var PurchaseLine: Record "Purchase Line"; ICInboxPurchLine: Record "IC Inbox Purchase Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLinesOnBeforeModify(var PurchaseLine: Record "Purchase Line"; ICInboxPurchLine: Record "IC Inbox Purchase Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchLinesOnICPartnerRefTypeCaseElse(var PurchaseLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; ICInboxPurchLine: Record "IC Inbox Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesLinesOnICPartnerRefTypeCaseElse(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; ICInboxSalesLine: Record "IC Inbox Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMoveOutboxTransToHandledOutboxOnAfterHandledICOutboxTransTransferFields(var HandledICOutboxTrans: Record "Handled IC Outbox Trans."; var ICOutboxTrans: Record "IC Outbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateOutboxPurchDocTransOnBeforeOutboxTransactionInsert(var OutboxTransaction: Record "IC Outbox Transaction"; PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMoveOutboxTransToHandledOutboxOnBeforeHandledICOutboxTransTransferFields(var HandledICOutboxTrans: Record "Handled IC Outbox Trans."; var ICOutboxTrans: Record "IC Outbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMoveOutboxTransToHandledOutboxOnBeforeICOutboxSalesLineDelete(ICOutboxSalesLine: Record "IC Outbox Sales Line"; HandledICOutboxSalesLine: Record "Handled IC Outbox Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSendPurchDocOnBeforeReleasePurchDocument(var PurchaseHeader: Record "Purchase Header"; var Post: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSendSalesDocOnBeforeReleaseSalesDocument(var SalesHeader: Record "Sales Header"; var Post: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSendSalesDocOnbeforeTestSendICDocument(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean);
     begin
     end;
 }

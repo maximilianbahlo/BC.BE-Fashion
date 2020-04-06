@@ -59,13 +59,13 @@ page 46 "Sales Order Subform"
 
                     trigger OnValidate()
                     begin
-                        NoOnAfterValidate;
-                        UpdateEditableOnRow;
+                        NoOnAfterValidate();
+                        UpdateEditableOnRow();
                         ShowShortcutDimCode(ShortcutDimCode);
 
-                        QuantityOnAfterValidate;
-                        UpdateTypeText;
-                        DeltaUpdateTotals;
+                        QuantityOnAfterValidate();
+                        UpdateTypeText();
+                        DeltaUpdateTotals();
                     end;
                 }
                 field("Cross-Reference No."; "Cross-Reference No.")
@@ -139,7 +139,7 @@ page 46 "Sales Order Subform"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.';
                     Visible = false;
 
@@ -223,8 +223,8 @@ page 46 "Sales Order Subform"
                 {
                     ApplicationArea = Basic, Suite;
                     BlankZero = true;
-                    Editable = NOT IsBlankNumber;
-                    Enabled = NOT IsBlankNumber;
+                    Editable = NOT IsCommentLine;
+                    Enabled = NOT IsCommentLine;
                     ShowMandatory = (NOT IsCommentLine) AND ("No." <> '');
                     ToolTip = 'Specifies how many units are being sold.';
 
@@ -1069,6 +1069,18 @@ page 46 "Sales Order Subform"
                             ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec, ItemAvailFormsMgt.ByBOM)
                         end;
                     }
+                    action(ItemAvailabilityByUnitOfMeasure)
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Unit of Measure';
+                        Image = UnitOfMeasure;
+                        ToolTip = 'View the item''s availability by a unit of measure.';
+
+                        trigger OnAction()
+                        begin
+                            ItemAvailFormsMgt.ShowItemAvailFromSalesLine(Rec, ItemAvailFormsMgt.ByUOM);
+                        end;
+                    }
                 }
                 group("Related Information")
                 {
@@ -1331,8 +1343,9 @@ page 46 "Sales Order Subform"
                     PromotedCategory = Category8;
                     PromotedIsBig = true;
                     PromotedOnly = true;
+                    Visible = IsSaaSExcelAddinEnabled;
                     ToolTip = 'Send the data in the sub page to an Excel file for analysis or editing';
-                    Visible = IsSaasExcelAddinEnabled;
+                    AccessByPermission = System "Allow Action Export To Excel" = X;
 
                     trigger OnAction()
                     var
@@ -1368,9 +1381,11 @@ page 46 "Sales Order Subform"
         ReserveSalesLine: Codeunit "Sales Line-Reserve";
     begin
         if (Quantity <> 0) and ItemExists("No.") then begin
-            Commit;
+            Commit();
             if not ReserveSalesLine.DeleteLineConfirm(Rec) then
                 exit(false);
+
+            OnBeforeDeleteReservationEntries(Rec);
             ReserveSalesLine.DeleteLine(Rec);
         end;
         DocumentTotals.SalesDocTotalsNotUpToDate;
@@ -1386,8 +1401,8 @@ page 46 "Sales Order Subform"
     var
         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
     begin
-        SalesSetup.Get;
-        InventorySetup.Get;
+        SalesSetup.Get();
+        InventorySetup.Get();
         Currency.InitRoundingPrecision;
         TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Sales);
         IsFoundation := ApplicationAreaMgmtFacade.IsFoundationEnabled;
@@ -1418,7 +1433,8 @@ page 46 "Sales Order Subform"
         if Location.ReadPermission then
             LocationCodeVisible := not Location.IsEmpty;
 
-        IsSaasExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
+        IsSaaSExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
+        SuppressTotals := CurrentClientType() = ClientType::ODataV4;
 
         SetDimensionsVisibility;
     end;
@@ -1427,12 +1443,10 @@ page 46 "Sales Order Subform"
         Currency: Record Currency;
         TotalSalesHeader: Record "Sales Header";
         TotalSalesLine: Record "Sales Line";
-        SalesHeader: Record "Sales Header";
         SalesSetup: Record "Sales & Receivables Setup";
         InventorySetup: Record "Inventory Setup";
         TempOptionLookupBuffer: Record "Option Lookup Buffer" temporary;
         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
-        SalesPriceCalcMgt: Codeunit "Sales Price Calc. Mgt.";
         TransferExtendedText: Codeunit "Transfer Extended Text";
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         SalesCalcDiscountByType: Codeunit "Sales - Calc Discount By Type";
@@ -1446,10 +1460,8 @@ page 46 "Sales Order Subform"
         UnitofMeasureCodeIsChangeable: Boolean;
         LocationCodeVisible: Boolean;
         IsFoundation: Boolean;
-        IsCommentLine: Boolean;
         CurrPageIsEditable: Boolean;
-        IsBlankNumber: Boolean;
-        IsSaasExcelAddinEnabled: Boolean;
+        IsSaaSExcelAddinEnabled: Boolean;
         InvoiceDiscountAmount: Decimal;
         InvoiceDiscountPct: Decimal;
         UpdateInvDiscountQst: Label 'One or more lines have been invoiced. The discount distributed to invoiced lines will not be taken into account.\\Do you want to update the invoice discount?';
@@ -1463,6 +1475,11 @@ page 46 "Sales Order Subform"
         DimVisible6: Boolean;
         DimVisible7: Boolean;
         DimVisible8: Boolean;
+        SuppressTotals: Boolean;
+
+    protected var
+        IsCommentLine: Boolean;
+        IsBlankNumber: Boolean;
 
     procedure ApproveCalcInvDisc()
     begin
@@ -1475,6 +1492,9 @@ page 46 "Sales Order Subform"
         SalesHeader: Record "Sales Header";
         ConfirmManagement: Codeunit "Confirm Management";
     begin
+        if SuppressTotals then
+            exit;
+            
         SalesHeader.Get("Document Type", "Document No.");
         if SalesHeader.InvoicedLineExists then
             if not ConfirmManagement.GetResponseOrDefault(UpdateInvDiscountQst, true) then
@@ -1539,7 +1559,7 @@ page 46 "Sales Order Subform"
         OnBeforeInsertExtendedText(Rec);
         if TransferExtendedText.SalesCheckIfAnyExtText(Rec, Unconditionally) then begin
             CurrPage.SaveRecord;
-            Commit;
+            Commit();
             TransferExtendedText.InsertSalesExtText(Rec);
         end;
         if TransferExtendedText.MakeUpdate then
@@ -1571,16 +1591,12 @@ page 46 "Sales Order Subform"
 
     procedure ShowPrices()
     begin
-        SalesHeader.Get("Document Type", "Document No.");
-        Clear(SalesPriceCalcMgt);
-        SalesPriceCalcMgt.GetSalesLinePrice(SalesHeader, Rec);
+        PickPrice();
     end;
 
     procedure ShowLineDisc()
     begin
-        SalesHeader.Get("Document Type", "Document No.");
-        Clear(SalesPriceCalcMgt);
-        SalesPriceCalcMgt.GetSalesLineLineDisc(SalesHeader, Rec);
+        PickDiscount();
     end;
 
     procedure OrderPromisingLine()
@@ -1603,9 +1619,11 @@ page 46 "Sales Order Subform"
         if (Type = Type::"Charge (Item)") and ("No." <> xRec."No.") and
            (xRec."No." <> '')
         then
-            CurrPage.SaveRecord;
+            CurrPage.SaveRecord();
 
-        SaveAndAutoAsmToOrder;
+        OnNoOnAfterValidateOnBeforeSaveAndAutoAsmToOrder();
+
+        SaveAndAutoAsmToOrder();
 
         if Reserve = Reserve::Always then begin
             CurrPage.SaveRecord;
@@ -1614,6 +1632,8 @@ page 46 "Sales Order Subform"
                 CurrPage.Update(false);
             end;
         end;
+
+        OnAfterNoOnAfterValidate(Rec, xRec);
     end;
 
     local procedure VariantCodeOnAfterValidate()
@@ -1645,14 +1665,13 @@ page 46 "Sales Order Subform"
 
     local procedure QuantityOnAfterValidate()
     begin
-        if Type = Type::Item then
+        if Type = Type::Item then begin
+            CurrPage.SaveRecord;
             case Reserve of
                 Reserve::Always:
-                    begin
-                        CurrPage.SaveRecord;
-                        AutoReserve;
-                    end;
+                    AutoReserve;
             end;
+        end;
 
         OnAfterQuantityOnAfterValidate(Rec, xRec);
     end;
@@ -1718,6 +1737,9 @@ page 46 "Sales Order Subform"
 
     local procedure CalculateTotals()
     begin
+        if SuppressTotals then
+            exit;
+
         DocumentTotals.SalesCheckIfDocumentChanged(Rec, xRec);
         DocumentTotals.CalculateSalesSubPageTotals(TotalSalesHeader, TotalSalesLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
         DocumentTotals.RefreshSalesLine(Rec);
@@ -1725,15 +1747,21 @@ page 46 "Sales Order Subform"
 
     procedure DeltaUpdateTotals()
     begin
+        if SuppressTotals then
+            exit;
+
         DocumentTotals.SalesDeltaUpdateTotals(Rec, xRec, TotalSalesLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
-        CurrPage.SaveRecord;
-        SendLineInvoiceDiscountResetNotification;
+        if "Line Amount" <> xRec."Line Amount" then
+            SendLineInvoiceDiscountResetNotification;
     end;
 
     procedure RedistributeTotalsOnAfterValidate()
     var
         SalesHeader: Record "Sales Header";
     begin
+        if SuppressTotals then
+            exit;
+
         CurrPage.SaveRecord;
 
         SalesHeader.Get("Document Type", "Document No.");
@@ -1744,11 +1772,13 @@ page 46 "Sales Order Subform"
     procedure UpdateEditableOnRow()
     begin
         IsCommentLine := not HasTypeToFillMandatoryFields;
+        IsBlankNumber := IsCommentLine;
         UnitofMeasureCodeIsChangeable := not IsCommentLine;
 
         CurrPageIsEditable := CurrPage.Editable;
-        IsBlankNumber := ("No." = '') or IsCommentLine;
         InvDiscAmountEditable := CurrPageIsEditable and not SalesSetup."Calc. Inv. Discount";
+
+        OnAfterUpdateEditableOnRow(Rec, IsCommentLine, IsBlankNumber);
     end;
 
     procedure UpdateTypeText()
@@ -1813,12 +1843,27 @@ page 46 "Sales Order Subform"
     end;
 
     [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterNoOnAfterValidate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
     local procedure OnAfterQuantityOnAfterValidate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateEditableOnRow(SalesLine: Record "Sales Line"; var IsCommentLine: Boolean; var IsBlankNumber: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterValidateShortcutDimCode(var SalesLine: Record "Sales Line"; var ShortcutDimCode: array[8] of Code[20]; DimIndex: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteReservationEntries(var SalesLine: Record "Sales Line");
     begin
     end;
 
@@ -1839,6 +1884,11 @@ page 46 "Sales Order Subform"
 
     [IntegrationEvent(false, false)]
     local procedure OnCrossReferenceNoOnLookup(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnNoOnAfterValidateOnBeforeSaveAndAutoAsmToOrder()
     begin
     end;
 }

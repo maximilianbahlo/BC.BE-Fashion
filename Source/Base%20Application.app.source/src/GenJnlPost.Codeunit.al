@@ -35,6 +35,7 @@ codeunit 231 "Gen. Jnl.-Post"
         ConfirmManagement: Codeunit "Confirm Management";
         TempJnlBatchName: Code[10];
         HideDialog: Boolean;
+        IsHandled: Boolean;
     begin
         HideDialog := false;
         OnBeforeCode(GenJnlLine, HideDialog);
@@ -42,7 +43,7 @@ codeunit 231 "Gen. Jnl.-Post"
         with GenJnlLine do begin
             GenJnlTemplate.Get("Journal Template Name");
             if GenJnlTemplate.Type = GenJnlTemplate.Type::Jobs then begin
-                SourceCodeSetup.Get;
+                SourceCodeSetup.Get();
                 if GenJnlTemplate."Source Code" = SourceCodeSetup."Job G/L WIP" then
                     Error(Text006, GenJnlTemplate.FieldCaption("Source Code"), GenJnlTemplate.TableCaption,
                       SourceCodeSetup.FieldCaption("Job G/L WIP"), SourceCodeSetup.TableCaption);
@@ -57,7 +58,7 @@ codeunit 231 "Gen. Jnl.-Post"
 
             if "Account Type" = "Account Type"::"Fixed Asset" then begin
                 FALedgEntry.SetRange("FA No.", "Account No.");
-                FALedgEntry.SetRange("FA Posting Type", "FA Posting Type"::"Acquisition Cost");
+                FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::Depreciation);
                 if FALedgEntry.FindFirst and "Depr. Acquisition Cost" and not HideDialog then
                     if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(Text005, FieldCaption("Depr. Acquisition Cost")), true) then
                         exit;
@@ -79,6 +80,11 @@ codeunit 231 "Gen. Jnl.-Post"
                 if GenJnlsScheduled then
                     Message(JournalsScheduledMsg);
             end else begin
+                IsHandled := false;
+                OnBeforeGenJnlPostBatchRun(GenJnlLine, IsHandled);
+                if IsHandled then
+                    exit;
+
                 GenJnlPostBatch.Run(GenJnlLine);
 
                 if PreviewMode then
@@ -118,6 +124,11 @@ codeunit 231 "Gen. Jnl.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCode(var GenJournalLine: Record "Gen. Journal Line"; var HideDialog: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGenJnlPostBatchRun(var GenJnlLine: Record "Gen. Journal Line"; var IsHandled: Boolean)
     begin
     end;
 

@@ -22,12 +22,16 @@ report 790 "Calculate Inventory"
                     InsertTempSKU: Boolean;
                 begin
                     if not GetLocation("Location Code") then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                     if ColumnDim <> '' then
                         TransferDim("Dimension Set ID");
+
                     if not "Drop Shipment" then
                         ByBin := Location."Bin Mandatory" and not Location."Directed Put-away and Pick";
+
+                    OnAfterGetRecordItemLedgEntryOnBeforeUpdateBuffer(Item, "Item Ledger Entry", ByBin);
+
                     if not SkipCycleSKU("Location Code", "Item No.", "Variant Code") then
                         if ByBin then begin
                             if not TempSKU.Get("Location Code", "Item No.", "Variant Code") then begin
@@ -41,7 +45,7 @@ report 790 "Calculate Inventory"
                                     TempSKU."Item No." := "Item No.";
                                     TempSKU."Variant Code" := "Variant Code";
                                     TempSKU."Location Code" := "Location Code";
-                                    TempSKU.Insert;
+                                    TempSKU.Insert();
                                     ExecuteLoop := true;
                                 end;
                             end;
@@ -77,8 +81,9 @@ report 790 "Calculate Inventory"
                     else
                         TempDimBufIn.SetRange("Table ID", DATABASE::"Item Ledger Entry");
                     TempDimBufIn.SetRange("Entry No.");
-                    TempDimBufIn.DeleteAll;
+                    TempDimBufIn.DeleteAll();
 
+                    OnItemLedgerEntryOnPreDataItemOnBeforeClearQuantityOnHandBuffer("Item Ledger Entry", Item);
                     if IncludeItemWithNoTransaction then
                         if not "Item Ledger Entry".Find('-') then begin
                             WhseEntry.SetRange("Item No.", Item."No.");
@@ -88,9 +93,11 @@ report 790 "Calculate Inventory"
                             then begin
                                 Clear(QuantityOnHandBuffer);
                                 QuantityOnHandBuffer."Item No." := Item."No.";
-                                QuantityOnHandBuffer.Insert;
+                                QuantityOnHandBuffer.Insert();
                             end;
                         end;
+
+                    OnItemLedgerEntryOnAfterPreDataItem("Item Ledger Entry", Item);
                 end;
             }
             dataitem("Warehouse Entry"; "Warehouse Entry")
@@ -100,7 +107,8 @@ report 790 "Calculate Inventory"
                 trigger OnAfterGetRecord()
                 begin
                     if not "Item Ledger Entry".IsEmpty then
-                        CurrReport.Skip;   // Skip if item has any record in Item Ledger Entry.
+                        CurrReport.Skip();   // Skip if item has any record in Item Ledger Entry.
+
                     Clear(QuantityOnHandBuffer);
                     QuantityOnHandBuffer."Item No." := "Item No.";
                     QuantityOnHandBuffer."Location Code" := "Location Code";
@@ -109,8 +117,10 @@ report 790 "Calculate Inventory"
                     GetLocation("Location Code");
                     if Location."Bin Mandatory" and not Location."Directed Put-away and Pick" then
                         QuantityOnHandBuffer."Bin Code" := "Bin Code";
+
+                    OnBeforeQuantityOnHandBufferFindAndInsert(QuantityOnHandBuffer, "Warehouse Entry");
                     if not QuantityOnHandBuffer.Find then
-                        QuantityOnHandBuffer.Insert;   // Insert a zero quantity line.
+                        QuantityOnHandBuffer.Insert();   // Insert a zero quantity line.
                 end;
             }
             dataitem(ItemWithNoTransaction; "Integer")
@@ -128,7 +138,7 @@ report 790 "Calculate Inventory"
             begin
                 if not HideValidationDialog then
                     Window.Update;
-                TempSKU.DeleteAll;
+                TempSKU.DeleteAll();
             end;
 
             trigger OnPostDataItem()
@@ -141,19 +151,21 @@ report 790 "Calculate Inventory"
                 ItemJnlTemplate: Record "Item Journal Template";
                 ItemJnlBatch: Record "Item Journal Batch";
             begin
-                OnItemOnPreDataItemOnBeforeGetItemJnlTemplate_FN(ItemJnlTemplate, ItemJnlBatch);  // beterna CLI 04.11.19
                 if PostingDate = 0D then
                     Error(Text000);
 
                 ItemJnlTemplate.Get(ItemJnlLine."Journal Template Name");
                 ItemJnlBatch.Get(ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name");
+
+                OnPreDataItemOnAfterGetItemJnlTemplateAndBatch(ItemJnlTemplate, ItemJnlBatch);
+
                 if NextDocNo = '' then begin
                     if ItemJnlBatch."No. Series" <> '' then begin
                         ItemJnlLine.SetRange("Journal Template Name", ItemJnlLine."Journal Template Name");
                         ItemJnlLine.SetRange("Journal Batch Name", ItemJnlLine."Journal Batch Name");
                         if not ItemJnlLine.FindFirst then
                             NextDocNo := NoSeriesMgt.GetNextNo(ItemJnlBatch."No. Series", PostingDate, false);
-                        ItemJnlLine.Init;
+                        ItemJnlLine.Init();
                     end;
                     if NextDocNo = '' then
                         Error(Text001);
@@ -167,8 +179,8 @@ report 790 "Calculate Inventory"
                 if not SkipDim then
                     SelectedDim.GetSelectedDim(UserId, 3, REPORT::"Calculate Inventory", '', TempSelectedDim);
 
-                QuantityOnHandBuffer.Reset;
-                QuantityOnHandBuffer.DeleteAll;
+                QuantityOnHandBuffer.Reset();
+                QuantityOnHandBuffer.DeleteAll();
 
                 OnAfterItemOnPreDataItem(Item, ZeroQty, IncludeItemWithNoTransaction);
             end;
@@ -331,28 +343,22 @@ report 790 "Calculate Inventory"
     procedure InsertItemJnlLine(ItemNo: Code[20]; VariantCode2: Code[10]; DimEntryNo2: Integer; BinCode2: Code[20]; Quantity2: Decimal; PhysInvQuantity: Decimal)
     var
         ItemLedgEntry: Record "Item Ledger Entry";
-        ReservEntry: Record "Reservation Entry";
-        WhseEntry: Record "Warehouse Entry";
-        WhseEntry2: Record "Warehouse Entry";
         Bin: Record Bin;
         DimValue: Record "Dimension Value";
-        CreateReservEntry: Codeunit "Create Reserv. Entry";
         DimMgt: Codeunit DimensionManagement;
-        EntryType: Option "Negative Adjmt.","Positive Adjmt.";
         NoBinExist: Boolean;
-        OrderLineNo: Integer;
     begin
         OnBeforeFunctionInsertItemJnlLine(ItemNo, VariantCode2, DimEntryNo2, BinCode2, Quantity2, PhysInvQuantity);
 
         with ItemJnlLine do begin
             if NextLineNo = 0 then begin
-                LockTable;
+                LockTable();
                 SetRange("Journal Template Name", "Journal Template Name");
                 SetRange("Journal Batch Name", "Journal Batch Name");
                 if FindLast then
                     NextLineNo := "Line No.";
 
-                SourceCodeSetup.Get;
+                SourceCodeSetup.Get();
             end;
             NextLineNo := NextLineNo + 10000;
 
@@ -361,6 +367,8 @@ report 790 "Calculate Inventory"
                 then
                     if not Bin.Get(Location.Code, BinCode2) then
                         NoBinExist := true;
+
+                OnInsertItemJnlLineOnBeforeInit(ItemJnlLine);
 
                 Init;
                 "Line No." := NextLineNo;
@@ -392,7 +400,7 @@ report 790 "Calculate Inventory"
                 "Shortcut Dimension 1 Code" := '';
                 "Shortcut Dimension 2 Code" := '';
 
-                ItemLedgEntry.Reset;
+                ItemLedgEntry.Reset();
                 ItemLedgEntry.SetCurrentKey("Item No.");
                 ItemLedgEntry.SetRange("Item No.", ItemNo);
                 if ItemLedgEntry.FindLast then
@@ -400,101 +408,38 @@ report 790 "Calculate Inventory"
                 else
                     "Last Item Ledger Entry No." := 0;
 
+                OnBeforeInsertItemJnlLine(ItemJnlLine, QuantityOnHandBuffer);
                 Insert(true);
                 OnAfterInsertItemJnlLine(ItemJnlLine);
 
                 if Location.Code <> '' then
-                    if Location."Directed Put-away and Pick" then begin
-                        WhseEntry.SetCurrentKey(
-                          "Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code",
-                          "Lot No.", "Serial No.", "Entry Type");
-                        WhseEntry.SetRange("Item No.", "Item No.");
-                        WhseEntry.SetRange("Bin Code", Location."Adjustment Bin Code");
-                        WhseEntry.SetRange("Location Code", "Location Code");
-                        WhseEntry.SetRange("Variant Code", "Variant Code");
-                        if "Entry Type" = "Entry Type"::"Positive Adjmt." then
-                            EntryType := EntryType::"Negative Adjmt.";
-                        if "Entry Type" = "Entry Type"::"Negative Adjmt." then
-                            EntryType := EntryType::"Positive Adjmt.";
-                        WhseEntry.SetRange("Entry Type", EntryType);
-                        if WhseEntry.Find('-') then
-                            repeat
-                                WhseEntry.SetRange("Lot No.", WhseEntry."Lot No.");
-                                WhseEntry.SetRange("Serial No.", WhseEntry."Serial No.");
-                                WhseEntry.CalcSums("Qty. (Base)");
-
-                                WhseEntry2.SetCurrentKey(
-                                  "Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code",
-                                  "Lot No.", "Serial No.", "Entry Type");
-                                WhseEntry2.CopyFilters(WhseEntry);
-                                case EntryType of
-                                    EntryType::"Positive Adjmt.":
-                                        WhseEntry2.SetRange("Entry Type", WhseEntry2."Entry Type"::"Negative Adjmt.");
-                                    EntryType::"Negative Adjmt.":
-                                        WhseEntry2.SetRange("Entry Type", WhseEntry2."Entry Type"::"Positive Adjmt.");
-                                end;
-                                WhseEntry2.CalcSums("Qty. (Base)");
-                                if Abs(WhseEntry2."Qty. (Base)") > Abs(WhseEntry."Qty. (Base)") then
-                                    WhseEntry."Qty. (Base)" := 0
-                                else
-                                    WhseEntry."Qty. (Base)" := WhseEntry."Qty. (Base)" + WhseEntry2."Qty. (Base)";
-
-                                if WhseEntry."Qty. (Base)" <> 0 then begin
-                                    if "Order Type" = "Order Type"::Production then
-                                        OrderLineNo := "Order Line No.";
-                                    CreateReservEntry.CreateReservEntryFor(
-                                      DATABASE::"Item Journal Line",
-                                      "Entry Type",
-                                      "Journal Template Name",
-                                      "Journal Batch Name",
-                                      OrderLineNo,
-                                      "Line No.",
-                                      "Qty. per Unit of Measure",
-                                      Abs(WhseEntry.Quantity),
-                                      Abs(WhseEntry."Qty. (Base)"),
-                                      WhseEntry."Serial No.",
-                                      WhseEntry."Lot No.");
-                                    if WhseEntry."Qty. (Base)" < 0 then             // only Date on positive adjustments
-                                        CreateReservEntry.SetDates(WhseEntry."Warranty Date", WhseEntry."Expiration Date");
-                                    CreateReservEntry.CreateEntry(
-                                      "Item No.",
-                                      "Variant Code",
-                                      "Location Code",
-                                      Description,
-                                      0D,
-                                      0D,
-                                      0,
-                                      ReservEntry."Reservation Status"::Prospect);
-                                end;
-                                WhseEntry.Find('+');
-                                WhseEntry.SetRange("Lot No.");
-                                WhseEntry.SetRange("Serial No.");
-                            until WhseEntry.Next = 0;
-                    end;
+                    if Location."Directed Put-away and Pick" then
+                        ReserveWarehouse(ItemJnlLine);
 
                 if ColumnDim = '' then
                     DimEntryNo2 := CreateDimFromItemDefault;
 
                 if DimBufMgt.GetDimensions(DimEntryNo2, TempDimBufOut) then begin
-                    TempDimSetEntry.Reset;
-                    TempDimSetEntry.DeleteAll;
+                    TempDimSetEntry.Reset();
+                    TempDimSetEntry.DeleteAll();
                     if TempDimBufOut.Find('-') then begin
                         repeat
                             DimValue.Get(TempDimBufOut."Dimension Code", TempDimBufOut."Dimension Value Code");
                             TempDimSetEntry."Dimension Code" := TempDimBufOut."Dimension Code";
                             TempDimSetEntry."Dimension Value Code" := TempDimBufOut."Dimension Value Code";
                             TempDimSetEntry."Dimension Value ID" := DimValue."Dimension Value ID";
-                            if TempDimSetEntry.Insert then;
+                            if TempDimSetEntry.Insert() then;
                             "Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
                             DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID",
                               "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
                             Modify;
                         until TempDimBufOut.Next = 0;
-                        TempDimBufOut.DeleteAll;
+                        TempDimBufOut.DeleteAll();
                     end;
                 end;
             end;
         end;
+
         OnAfterFunctionInsertItemJnlLine(ItemNo, VariantCode2, DimEntryNo2, BinCode2, Quantity2, PhysInvQuantity, ItemJnlLine);
     end;
 
@@ -515,6 +460,69 @@ report 790 "Calculate Inventory"
                 "Dimension Entry No." := 0;
                 Insert(true);
             end;
+        end;
+    end;
+
+    local procedure ReserveWarehouse(ItemJnlLine: Record "Item Journal Line")
+    var
+        ReservEntry: Record "Reservation Entry";
+        WhseEntry: Record "Warehouse Entry";
+        WhseEntry2: Record "Warehouse Entry";
+        CreateReservEntry: Codeunit "Create Reserv. Entry";
+        EntryType: Option "Negative Adjmt.","Positive Adjmt.";
+        OrderLineNo: Integer;
+    begin
+        with ItemJnlLine do begin
+            WhseEntry.SetCurrentKey(
+                "Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code",
+                "Lot No.", "Serial No.", "Entry Type");
+            WhseEntry.SetRange("Item No.", "Item No.");
+            WhseEntry.SetRange("Bin Code", Location."Adjustment Bin Code");
+            WhseEntry.SetRange("Location Code", "Location Code");
+            WhseEntry.SetRange("Variant Code", "Variant Code");
+            if "Entry Type" = "Entry Type"::"Positive Adjmt." then
+                EntryType := EntryType::"Negative Adjmt.";
+            if "Entry Type" = "Entry Type"::"Negative Adjmt." then
+                EntryType := EntryType::"Positive Adjmt.";
+            OnAfterWhseEntrySetFilters(WhseEntry, ItemJnlLine);
+            WhseEntry.SetRange("Entry Type", EntryType);
+            if WhseEntry.Find('-') then
+                repeat
+                    WhseEntry.SetTrackingFilterFromWhseEntry(WhseEntry);
+                    WhseEntry.CalcSums("Qty. (Base)");
+
+                    WhseEntry2.SetCurrentKey(
+                        "Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code",
+                        "Lot No.", "Serial No.", "Entry Type");
+                    WhseEntry2.CopyFilters(WhseEntry);
+                    case EntryType of
+                        EntryType::"Positive Adjmt.":
+                            WhseEntry2.SetRange("Entry Type", WhseEntry2."Entry Type"::"Negative Adjmt.");
+                        EntryType::"Negative Adjmt.":
+                            WhseEntry2.SetRange("Entry Type", WhseEntry2."Entry Type"::"Positive Adjmt.");
+                    end;
+                    WhseEntry2.CalcSums("Qty. (Base)");
+                    if Abs(WhseEntry2."Qty. (Base)") > Abs(WhseEntry."Qty. (Base)") then
+                        WhseEntry."Qty. (Base)" := 0
+                    else
+                        WhseEntry."Qty. (Base)" := WhseEntry."Qty. (Base)" + WhseEntry2."Qty. (Base)";
+
+                    if WhseEntry."Qty. (Base)" <> 0 then begin
+                        if "Order Type" = "Order Type"::Production then
+                            OrderLineNo := "Order Line No.";
+                        CreateReservEntry.CreateReservEntryFor(
+                            DATABASE::"Item Journal Line", "Entry Type", "Journal Template Name", "Journal Batch Name", OrderLineNo,
+                            "Line No.", "Qty. per Unit of Measure",
+                            Abs(WhseEntry.Quantity), Abs(WhseEntry."Qty. (Base)"),
+                            WhseEntry."Serial No.", WhseEntry."Lot No.");
+                        if WhseEntry."Qty. (Base)" < 0 then             // only Date on positive adjustments
+                            CreateReservEntry.SetDates(WhseEntry."Warranty Date", WhseEntry."Expiration Date");
+                        CreateReservEntry.CreateEntry(
+                            "Item No.", "Variant Code", "Location Code", Description, 0D, 0D, 0, ReservEntry."Reservation Status"::Prospect);
+                    end;
+                    WhseEntry.Find('+');
+                    WhseEntry.ClearTrackingFilter;
+                until WhseEntry.Next = 0;
         end;
     end;
 
@@ -545,17 +553,16 @@ report 790 "Calculate Inventory"
     var
         WhseEntry: Record "Warehouse Entry";
         WhseEntry2: Record "Warehouse Entry";
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         WhseQuantity: Decimal;
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
         NoWhseEntry: Boolean;
         NoWhseEntry2: Boolean;
     begin
         AdjustPosQty := false;
         with QuantityOnHandBuffer do begin
-            ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.", WhseSNRequired, WhseLNRequired, false);
-            ItemTrackingSplit := WhseSNRequired or WhseLNRequired;
+            ItemTrackingMgt.GetWhseItemTrkgSetup("Item No.", WhseItemTrackingSetup);
+            ItemTrackingSplit := WhseItemTrackingSetup.TrackingRequired();
             WhseEntry.SetCurrentKey(
               "Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code",
               "Lot No.", "Serial No.", "Entry Type");
@@ -567,7 +574,7 @@ report 790 "Calculate Inventory"
             WhseQuantity := WhseEntry."Qty. (Base)";
             WhseEntry.SetRange("Bin Code", AdjmtBin);
 
-            if WhseSNRequired then begin
+            if WhseItemTrackingSetup."Serial No. Required" then begin
                 WhseEntry.SetRange("Entry Type", WhseEntry."Entry Type"::"Positive Adjmt.");
                 WhseEntry.CalcSums("Qty. (Base)");
                 PosQuantity := WhseQuantity - WhseEntry."Qty. (Base)";
@@ -588,7 +595,7 @@ report 790 "Calculate Inventory"
                     repeat
                         WhseEntry.SetRange("Serial No.", WhseEntry."Serial No.");
 
-                        WhseEntry2.Reset;
+                        WhseEntry2.Reset();
                         WhseEntry2.SetCurrentKey(
                           "Item No.", "Bin Code", "Location Code", "Variant Code",
                           "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type");
@@ -704,6 +711,7 @@ report 790 "Calculate Inventory"
             "Location Code" := "Item Ledger Entry"."Location Code";
             "Dimension Entry No." := DimEntryNo;
             "Bin Code" := BinCode;
+            OnRetrieveBufferOnBeforeFind(QuantityOnHandBuffer, "Item Ledger Entry");
             exit(Find);
         end;
     end;
@@ -742,7 +750,7 @@ report 790 "Calculate Inventory"
         Item.CopyFilter("Location Filter", SKU."Location Code");
 
         if SKU.Find('-') then begin
-            QuantityOnHandBuffer.Reset;
+            QuantityOnHandBuffer.Reset();
             QuantityOnHandBuffer.SetRange("Item No.", Item."No.");
             repeat
                 QuantityOnHandBuffer.SetRange("Variant Code", SKU."Variant Code");
@@ -752,7 +760,7 @@ report 790 "Calculate Inventory"
                     QuantityOnHandBuffer."Item No." := SKU."Item No.";
                     QuantityOnHandBuffer."Variant Code" := SKU."Variant Code";
                     QuantityOnHandBuffer."Location Code" := SKU."Location Code";
-                    QuantityOnHandBuffer.Insert;
+                    QuantityOnHandBuffer.Insert();
                 end;
             until SKU.Next = 0;
         end;
@@ -837,7 +845,7 @@ report 790 "Calculate Inventory"
                           "Item No.", "Variant Code", "Dimension Entry No.",
                           "Bin Code", Quantity, Quantity);
                 until Next = 0;
-                DeleteAll;
+                DeleteAll();
             end;
         end;
     end;
@@ -858,7 +866,7 @@ report 790 "Calculate Inventory"
 
         DimEntryNo := DimBufMgt.InsertDimensions(TempDimBufIn);
         TempDimBufIn.SetRange("Table ID", DATABASE::Item);
-        TempDimBufIn.DeleteAll;
+        TempDimBufIn.DeleteAll();
     end;
 
     local procedure InsertDim(TableID: Integer; EntryNo: Integer; DimCode: Code[20]; DimValueCode: Code[20])
@@ -869,8 +877,13 @@ report 790 "Calculate Inventory"
             "Entry No." := EntryNo;
             "Dimension Code" := DimCode;
             "Dimension Value Code" := DimValueCode;
-            if Insert then;
+            if Insert() then;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetRecordItemLedgEntryOnBeforeUpdateBuffer(var Item: Record Item; ItemLedgEntry: Record "Item Ledger Entry"; var ByBin: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -884,7 +897,32 @@ report 790 "Calculate Inventory"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterWhseEntrySetFilters(var WarehouseEntry: Record "Warehouse Entry"; var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnItemLedgerEntryOnAfterPreDataItem(var ItemLedgerEntry: Record "Item Ledger Entry"; var Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertItemJnlLineOnBeforeInit(var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeFunctionInsertItemJnlLine(ItemNo: Code[20]; VariantCode2: Code[10]; DimEntryNo2: Integer; BinCode2: Code[20]; Quantity2: Decimal; PhysInvQuantity: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var InventoryBuffer: Record "Inventory Buffer");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeQuantityOnHandBufferFindAndInsert(var InventoryBuffer: Record "Inventory Buffer"; WarehouseEntry: Record "Warehouse Entry")
     begin
     end;
 
@@ -894,10 +932,18 @@ report 790 "Calculate Inventory"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnItemOnPreDataItemOnBeforeGetItemJnlTemplate_FN(var ItemJournalTemplate: Record "Item Journal Template"; var ItemJournalBatch: Record "Item Journal Batch")
+    local procedure OnItemLedgerEntryOnPreDataItemOnBeforeClearQuantityOnHandBuffer(var ItemLedgerEntry: Record "Item Ledger Entry"; Item: Record Item)
     begin
-        // beterna CLI 04.11.19 Event added
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnPreDataItemOnAfterGetItemJnlTemplateAndBatch(var ItemJnlTemplate: Record "Item Journal Template"; var ItemJnlBatch: Record "Item Journal Batch")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRetrieveBufferOnBeforeFind(var InventoryBuffer: Record "Inventory Buffer"; ItemLedgerEntry: Record "Item Ledger Entry")
+    begin
+    end;
 }
 

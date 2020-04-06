@@ -190,7 +190,7 @@ table 911 "Posted Assembly Line"
         AssemblyCommentLine.SetRange("Document No.", "Document No.");
         AssemblyCommentLine.SetRange("Document Line No.", "Line No.");
         if not AssemblyCommentLine.IsEmpty then
-            AssemblyCommentLine.DeleteAll;
+            AssemblyCommentLine.DeleteAll();
     end;
 
     procedure ShowDimensions()
@@ -222,8 +222,8 @@ table 911 "Posted Assembly Line"
         PostedAsmLine: Record "Posted Assembly Line";
         SalesShipmentLine: Record "Sales Shipment Line";
     begin
-        TempPostedAssemblyLine.Reset;
-        TempPostedAssemblyLine.DeleteAll;
+        TempPostedAssemblyLine.Reset();
+        TempPostedAssemblyLine.DeleteAll();
         ValueEntry.SetRange("Document Type", ValueEntryDocType);
         ValueEntry.SetRange("Document No.", DocNo);
         ValueEntry.SetRange("Document Line No.", DocLineNo);
@@ -244,16 +244,16 @@ table 911 "Posted Assembly Line"
                                 TempPostedAssemblyLine.SetRange("Unit of Measure Code", PostedAsmLine."Unit of Measure Code");
                                 if TempPostedAssemblyLine.FindFirst then begin
                                     TempPostedAssemblyLine.Quantity += PostedAsmLine.Quantity;
-                                    TempPostedAssemblyLine.Modify;
+                                    TempPostedAssemblyLine.Modify();
                                 end else begin
                                     TempPostedAssemblyLine := PostedAsmLine;
-                                    TempPostedAssemblyLine.Insert;
+                                    TempPostedAssemblyLine.Insert();
                                 end;
                             until PostedAsmLine.Next = 0;
                     end;
                 end;
         until ValueEntry.Next = 0;
-        TempPostedAssemblyLine.Reset;
+        TempPostedAssemblyLine.Reset();
     end;
 }
 

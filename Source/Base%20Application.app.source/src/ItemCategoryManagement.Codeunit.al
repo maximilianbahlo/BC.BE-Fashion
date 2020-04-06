@@ -27,7 +27,7 @@ codeunit 5722 "Item Category Management"
                     Rec.Validate(Indentation, NewParentItemCategory.Indentation + 1)
                 else
                     Rec.Validate(Indentation, 0);
-                Rec.Modify;
+                Rec.Modify();
             end;
     end;
 
@@ -40,7 +40,7 @@ codeunit 5722 "Item Category Management"
             UpdatePresentationOrder;
             if NewParentItemCategory.Get(Rec."Parent Category") then begin
                 Rec.Validate(Indentation, NewParentItemCategory.Indentation + 1);
-                Rec.Modify;
+                Rec.Modify();
             end;
         end;
     end;
@@ -49,17 +49,17 @@ codeunit 5722 "Item Category Management"
     var
         ItemCategory: Record "Item Category";
     begin
-        TempItemCategory.Reset;
-        TempItemCategory.DeleteAll;
+        TempItemCategory.Reset();
+        TempItemCategory.DeleteAll();
 
         // This is to cleanup wrong created blank entries created by an import mistake
         if ItemCategory.Get('') then
-            ItemCategory.Delete;
+            ItemCategory.Delete();
 
         if ItemCategory.FindSet(false, false) then
             repeat
                 TempItemCategory.TransferFields(ItemCategory);
-                TempItemCategory.Insert;
+                TempItemCategory.Insert();
             until ItemCategory.Next = 0;
         UpdatePresentationOrderIterative;
     end;
@@ -111,19 +111,19 @@ codeunit 5722 "Item Category Management"
                 ItemCategory.Validate("Presentation Order", PresentationOrder);
                 ItemCategory.Validate(Indentation, Indentation);
                 ItemCategory.Validate("Has Children", HasChildren);
-                ItemCategory.Modify;
+                ItemCategory.Modify();
                 TempItemCategory.Get(TempCurItemCategory.Code);
                 TempItemCategory.Validate("Presentation Order", PresentationOrder);
                 TempItemCategory.Validate(Indentation, Indentation);
                 TempItemCategory.Validate("Has Children", HasChildren);
-                TempItemCategory.Modify;
+                TempItemCategory.Modify();
             end;
         end;
     end;
 
     procedure DoesValueExistInItemCategories(Text: Code[20]; var ItemCategory: Record "Item Category"): Boolean
     begin
-        ItemCategory.Reset;
+        ItemCategory.Reset();
         ItemCategory.SetFilter(Code, '@' + Text);
         exit(ItemCategory.FindSet);
     end;

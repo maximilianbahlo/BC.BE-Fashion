@@ -7,6 +7,9 @@ page 1342 "Item Template Card"
     PromotedActionCategories = 'New,Process,Reports,Master Data';
     SourceTable = "Item Template";
     SourceTableTemporary = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This functionality will be replaced by other templates.';
+    ObsoleteTag = '16.0';
 
     layout
     {
@@ -132,7 +135,7 @@ page 1342 "Item Template Card"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.';
                 }
                 field("Inventory Posting Group"; "Inventory Posting Group")

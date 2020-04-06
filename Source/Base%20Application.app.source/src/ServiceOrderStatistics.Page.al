@@ -1105,7 +1105,7 @@ page 5914 "Service Order Statistics"
         Clear(ServAmtsMgt);
 
         for i := 1 to 7 do begin
-            TempServLine.DeleteAll;
+            TempServLine.DeleteAll();
             Clear(TempServLine);
             ServAmtsMgt.GetServiceLines(Rec, TempServLine, i - 1);
 
@@ -1171,7 +1171,7 @@ page 5914 "Service Order Statistics"
 
     trigger OnOpenPage()
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         AllowInvDisc := not (SalesSetup."Calc. Inv. Discount" and CustInvDiscRecExists("Invoice Disc. Code"));
         AllowVATDifference :=
           SalesSetup."Allow VAT Difference" and
@@ -1269,6 +1269,8 @@ page 5914 "Service Order Statistics"
             AdjProfitPct[IndexNo] := 0
         else
             AdjProfitPct[IndexNo] := Round(100 * AdjProfitLCY[IndexNo] / TotalServLineLCY[IndexNo].Amount, 0.1);
+
+        OnAfterUpdateHeaderInfo();
     end;
 
     local procedure GetVATSpecification(QtyType: Option General,Details,Shipping)
@@ -1465,6 +1467,11 @@ page 5914 "Service Order Statistics"
         end;
         ActiveTab := ActiveTab::General;
         UpdateInvDiscAmount(1);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateHeaderInfo()
+    begin
     end;
 }
 

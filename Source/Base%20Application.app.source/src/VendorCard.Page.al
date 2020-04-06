@@ -38,6 +38,13 @@ page 26 "Vendor Card"
                         CurrPage.SaveRecord;
                     end;
                 }
+                field("Name 2"; "Name 2")
+                {
+                    ApplicationArea = All;
+                    Importance = Additional;
+                    ToolTip = 'Specifies an additional part of the name.';
+                    Visible = false;
+                }
                 field(Blocked; Blocked)
                 {
                     ApplicationArea = Basic, Suite;
@@ -282,6 +289,14 @@ page 26 "Vendor Card"
                     ApplicationArea = VAT;
                     ToolTip = 'Specifies if the Unit Price and Line Amount fields on document lines should be shown with or without VAT.';
                 }
+                field("Price Calculation Method"; "Price Calculation Method")
+                {
+                    // Visibility should be turned on by an extension for Price Calculation
+                    Visible = false;
+                    ApplicationArea = Basic, Suite;
+                    Importance = Promoted;
+                    ToolTip = 'Specifies the default price calculation method.';
+                }
                 field("Registration No."; "Registration No.")
                 {
                     ApplicationArea = Basic, Suite;
@@ -299,7 +314,7 @@ page 26 "Vendor Card"
                     }
                     field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                     {
-                        ApplicationArea = VAT;
+                        ApplicationArea = Basic, Suite;
                         Importance = Additional;
                         ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     }
@@ -432,6 +447,12 @@ page 26 "Vendor Card"
                         TestField("Base Calendar Code");
                         CalendarMgmt.ShowCustomizedCalendar(Rec);
                     end;
+                }
+                field("Over-Receipt Code"; "Over-Receipt Code")
+                {
+                    ApplicationArea = All;
+                    Visible = OverReceiptAllowed;
+                    ToolTip = 'Specifies the policy that will be used for the vendor if more items than ordered are received.';
                 }
                 field("Delivery Reminder Terms"; "Delivery Reminder Terms")
                 {
@@ -868,6 +889,92 @@ page 26 "Vendor Card"
                     end;
                 }
             }
+            group(ActionGroupCDS)
+            {
+                Caption = 'Common Data Service';
+                Image = Administration;
+                Visible = CRMIntegrationEnabled or CDSIntegrationEnabled;
+                action(CDSGotoAccount)
+                {
+                    ApplicationArea = Suite;
+                    Caption = 'Account';
+                    Image = CoupledCustomer;
+                    ToolTip = 'Open the coupled Common Data Service account.';
+
+                    trigger OnAction()
+                    var
+                        CRMIntegrationManagement: Codeunit "CRM Integration Management";
+                    begin
+                        CRMIntegrationManagement.ShowCRMEntityFromRecordID(RecordId);
+                    end;
+                }
+                action(CDSSynchronizeNow)
+                {
+                    AccessByPermission = TableData "CRM Integration Record" = IM;
+                    ApplicationArea = Suite;
+                    Caption = 'Synchronize';
+                    Image = Refresh;
+                    ToolTip = 'Send or get updated data to or from Common Data Service.';
+
+                    trigger OnAction()
+                    var
+                        CRMIntegrationManagement: Codeunit "CRM Integration Management";
+                    begin
+                        CRMIntegrationManagement.UpdateOneNow(RecordId);
+                    end;
+                }
+                group(Coupling)
+                {
+                    Caption = 'Coupling', Comment = 'Coupling is a noun';
+                    Image = LinkAccount;
+                    ToolTip = 'Create, change, or delete a coupling between the Business Central record and a Common Data Service record.';
+                    action(ManageCDSCoupling)
+                    {
+                        AccessByPermission = TableData "CRM Integration Record" = IM;
+                        ApplicationArea = Suite;
+                        Caption = 'Set Up Coupling';
+                        Image = LinkAccount;
+                        ToolTip = 'Create or modify the coupling to a Common Data Service account.';
+
+                        trigger OnAction()
+                        var
+                            CRMIntegrationManagement: Codeunit "CRM Integration Management";
+                        begin
+                            CRMIntegrationManagement.DefineCoupling(RecordId);
+                        end;
+                    }
+                    action(DeleteCDSCoupling)
+                    {
+                        AccessByPermission = TableData "CRM Integration Record" = IM;
+                        ApplicationArea = Suite;
+                        Caption = 'Delete Coupling';
+                        Enabled = CRMIsCoupledToRecord;
+                        Image = UnLinkAccount;
+                        ToolTip = 'Delete the coupling to a Common Data Service account.';
+
+                        trigger OnAction()
+                        var
+                            CRMCouplingManagement: Codeunit "CRM Coupling Management";
+                        begin
+                            CRMCouplingManagement.RemoveCoupling(RecordId);
+                        end;
+                    }
+                }
+                action(ShowLog)
+                {
+                    ApplicationArea = Suite;
+                    Caption = 'Synchronization Log';
+                    Image = Log;
+                    ToolTip = 'View integration synchronization jobs for vendors.';
+
+                    trigger OnAction()
+                    var
+                        CRMIntegrationManagement: Codeunit "CRM Integration Management";
+                    begin
+                        CRMIntegrationManagement.ShowLog(RecordId);
+                    end;
+                }
+            }
         }
         area(creation)
         {
@@ -1176,6 +1283,9 @@ page 26 "Vendor Card"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ToolTip = 'Apply a template to update the entity with your standard settings for a certain type of entity.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'This functionality will be replaced by other templates.';
+                    ObsoleteTag = '16.0';
 
                     trigger OnAction()
                     var
@@ -1191,6 +1301,9 @@ page 26 "Vendor Card"
                     Ellipsis = true;
                     Image = Save;
                     ToolTip = 'Save the vendor card as a template that can be reused to create new vendor cards. Vendor templates contain preset information to help you fill fields on vendor cards.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'This functionality will be replaced by other templates.';
+                    ObsoleteTag = '16.0';
 
                     trigger OnAction()
                     var
@@ -1360,6 +1473,8 @@ page 26 "Vendor Card"
     }
 
     trigger OnAfterGetCurrRecord()
+    var
+        CRMCouplingManagement: Codeunit "CRM Coupling Management";
     begin
         CreateVendorFromTemplate;
         ActivateFields;
@@ -1371,6 +1486,10 @@ page 26 "Vendor Card"
 
         if "No." <> '' then
             CurrPage.AgedAccPayableChart.PAGE.UpdateChartForVendor("No.");
+
+        CRMIsCoupledToRecord := CRMIntegrationEnabled or CDSIntegrationEnabled;
+        if CRMIsCoupledToRecord then
+            CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RecordId);
     end;
 
     trigger OnAfterGetRecord()
@@ -1398,11 +1517,15 @@ page 26 "Vendor Card"
     trigger OnOpenPage()
     var
         EnvironmentInfo: Codeunit "Environment Information";
+        CRMIntegrationManagement: Codeunit "CRM Integration Management";
     begin
         ActivateFields;
         IsOfficeAddin := OfficeMgt.IsAvailable;
         SetNoFieldVisible;
         IsSaaS := EnvironmentInfo.IsSaaS;
+        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+        CDSIntegrationEnabled := CRMIntegrationManagement.IsCDSIntegrationEnabled;
+        SetOverReceiptControlsVisibility();
     end;
 
     var
@@ -1437,6 +1560,10 @@ page 26 "Vendor Card"
         CanCancelApprovalForFlow: Boolean;
         IsSaaS: Boolean;
         IsCountyVisible: Boolean;
+        CRMIntegrationEnabled: Boolean;
+        CDSIntegrationEnabled: Boolean;
+        CRMIsCoupledToRecord: Boolean;
+        OverReceiptAllowed: Boolean;
 
     local procedure ActivateFields()
     begin
@@ -1520,7 +1647,7 @@ page 26 "Vendor Card"
                 if VATRegNoSrvConfig.VATRegNoSrvIsEnabled then
                     if Vendor."Validate EU Vat Reg. No." then begin
                         EUVATRegistrationNoCheck.SetRecordRef(Vendor);
-                        Commit;
+                        Commit();
                         EUVATRegistrationNoCheck.RunModal;
                         EUVATRegistrationNoCheck.GetRecordRef(VendorRecRef);
                         VendorRecRef.SetTable(Vendor);
@@ -1542,6 +1669,13 @@ page 26 "Vendor Card"
         DocumentNoVisibility: Codeunit DocumentNoVisibility;
     begin
         NoFieldVisible := DocumentNoVisibility.VendorNoIsVisible;
+    end;
+
+    local procedure SetOverReceiptControlsVisibility()
+    var
+        OverReceiptMgt: Codeunit "Over-Receipt Mgt.";
+    begin
+        OverReceiptAllowed := OverReceiptMgt.IsOverReceiptAllowed();
     end;
 
     [IntegrationEvent(false, false)]

@@ -33,6 +33,11 @@ table 414 "IC Outbox Transaction"
         {
             Caption = 'Document No.';
             Editable = false;
+
+            trigger OnLookup()
+            begin
+                OnBeforeLookupDocumentNo(Rec);
+            end;
         }
         field(7; "Posting Date"; Date)
         {
@@ -124,6 +129,8 @@ table 414 "IC Outbox Transaction"
                     if ICOutboxPurchHdr.FindFirst then
                         ICOutboxPurchHdr.Delete(true);
                 end;
+            else
+                OnDeleteOnSourceTypeCase(Rec);
         end;
 
         ICCommentLine.SetRange("Table Name", ICCommentLine."Table Name"::"IC Outbox Transaction");
@@ -212,7 +219,17 @@ table 414 "IC Outbox Transaction"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupDocumentNo(ICOutboxTransaction: Record "IC Outbox Transaction");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeOutboxCheckSend(var ICOutboxTransaction: Record "IC Outbox Transaction"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDeleteOnSourceTypeCase(var ICOutboxTransaction: Record "IC Outbox Transaction")
     begin
     end;
 }

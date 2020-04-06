@@ -94,7 +94,7 @@ codeunit 5763 "Whse.-Post Shipment"
             GetLocation("Location Code");
             WhseShptHeader.Get("No.");
             WhseShptHeader.TestField("Posting Date");
-            OnAfterCheckWhseShptLines(WhseShptHeader, WhseShptLine, Invoice);
+            OnAfterCheckWhseShptLines(WhseShptHeader, WhseShptLine, Invoice, SuppressCommit);
             if WhseShptHeader."Shipping No." = '' then begin
                 WhseShptHeader.TestField("Shipping No. Series");
                 WhseShptHeader."Shipping No." :=
@@ -103,22 +103,24 @@ codeunit 5763 "Whse.-Post Shipment"
             end;
 
             if not SuppressCommit then
-                Commit;
+                Commit();
 
             WhseShptHeader."Create Posted Header" := true;
-            WhseShptHeader.Modify;
+            WhseShptHeader.Modify();
 
             SetCurrentKey("No.", "Source Type", "Source Subtype", "Source No.", "Source Line No.");
+            OnAfterSetCurrentKeyForWhseShptLine(WhseShptLine);
             FindSet(true, true);
             repeat
                 SetSourceFilter("Source Type", "Source Subtype", "Source No.", -1, false);
+                OnAfterSetSourceFilterForWhseShptLine(WhseShptLine);
                 GetSourceDocument;
                 MakePreliminaryChecks;
 
                 InitSourceDocumentLines(WhseShptLine);
                 InitSourceDocumentHeader;
                 if not SuppressCommit then
-                    Commit;
+                    Commit();
 
                 CounterSourceDocTotal := CounterSourceDocTotal + 1;
 
@@ -129,6 +131,7 @@ codeunit 5763 "Whse.-Post Shipment"
                 SetRange("Source Type");
                 SetRange("Source Subtype");
                 SetRange("Source No.");
+                OnAfterReleaseSourceForFilterWhseShptLine(WhseShptLine);
             until Next = 0;
         end;
 
@@ -137,7 +140,7 @@ codeunit 5763 "Whse.-Post Shipment"
         Clear(WMSMgt);
         Clear(WhseJnlRegisterLine);
 
-        WhseShptLine.Reset;
+        WhseShptLine.Reset();
     end;
 
     local procedure GetSourceDocument()
@@ -171,6 +174,7 @@ codeunit 5763 "Whse.-Post Shipment"
         PurchRelease: Codeunit "Release Purchase Document";
         ReleaseServiceDocument: Codeunit "Release Service Document";
         ModifyHeader: Boolean;
+        ValidatePostingDate: Boolean;
     begin
         OnBeforeInitSourceDocumentHeader(WhseShptLine);
 
@@ -178,8 +182,9 @@ codeunit 5763 "Whse.-Post Shipment"
             case "Source Type" of
                 DATABASE::"Sales Line":
                     begin
+                        OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(SalesHeader, WhseShptLine, ValidatePostingDate);
                         if (SalesHeader."Posting Date" = 0D) or
-                           (SalesHeader."Posting Date" <> WhseShptHeader."Posting Date")
+                           (SalesHeader."Posting Date" <> WhseShptHeader."Posting Date") or ValidatePostingDate
                         then begin
                             OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(SalesHeader, Invoice);
                             SalesRelease.Reopen(SalesHeader);
@@ -222,9 +227,9 @@ codeunit 5763 "Whse.-Post Shipment"
                             SalesHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
                             ModifyHeader := true;
                         end;
-                        OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WhseShptHeader, ModifyHeader, Invoice);
+                        OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WhseShptHeader, ModifyHeader, Invoice, WhseShptLine);
                         if ModifyHeader then
-                            SalesHeader.Modify;
+                            SalesHeader.Modify();
                     end;
                 DATABASE::"Purchase Line": // Return Order
                     begin
@@ -256,7 +261,7 @@ codeunit 5763 "Whse.-Post Shipment"
                         end;
                         OnInitSourceDocumentHeaderOnBeforePurchHeaderModify(PurchHeader, WhseShptHeader, ModifyHeader);
                         if ModifyHeader then
-                            PurchHeader.Modify;
+                            PurchHeader.Modify();
                     end;
                 DATABASE::"Transfer Line":
                     begin
@@ -300,7 +305,7 @@ codeunit 5763 "Whse.-Post Shipment"
                         end;
                         OnInitSourceDocumentHeaderOnBeforeTransHeaderModify(TransHeader, WhseShptHeader, ModifyHeader);
                         if ModifyHeader then
-                            TransHeader.Modify;
+                            TransHeader.Modify();
                     end;
                 DATABASE::"Service Line":
                     begin
@@ -309,7 +314,7 @@ codeunit 5763 "Whse.-Post Shipment"
                             ServiceHeader.SetHideValidationDialog(true);
                             ServiceHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
                             ReleaseServiceDocument.Run(ServiceHeader);
-                            ServiceHeader.Modify;
+                            ServiceHeader.Modify();
                         end;
                         if (WhseShptHeader."Shipping Agent Code" <> '') and
                            (WhseShptHeader."Shipping Agent Code" <> ServiceHeader."Shipping Agent Code")
@@ -332,7 +337,7 @@ codeunit 5763 "Whse.-Post Shipment"
                         end;
                         OnInitSourceDocumentHeaderOnBeforeServiceHeaderModify(ServiceHeader, WhseShptHeader, ModifyHeader);
                         if ModifyHeader then
-                            ServiceHeader.Modify;
+                            ServiceHeader.Modify();
                     end;
                 else
                     OnInitSourceDocumentHeader(WhseShptHeader, WhseShptLine);
@@ -369,7 +374,7 @@ codeunit 5763 "Whse.-Post Shipment"
         ServicePost: Codeunit "Service-Post";
         IsHandled: Boolean;
     begin
-        WhseSetup.Get;
+        WhseSetup.Get();
         with WhseShptLine do begin
             WhseShptHeader.Get("No.");
             case "Source Type" of
@@ -476,9 +481,13 @@ codeunit 5763 "Whse.-Post Shipment"
                         end;
 
                         if Print then begin
-                            TransShptHeader."No." := TransHeader."Last Shipment No.";
-                            TransShptHeader.SetRecFilter;
-                            TransShptHeader.PrintRecords(false);
+                            IsHandled := false;
+                            OnPostSourceDocumentOnBeforePrintTransferShipment(TransShptHeader, IsHandled);
+                            if not IsHandled then begin
+                                TransShptHeader."No." := TransHeader."Last Shipment No.";
+                                TransShptHeader.SetRecFilter;
+                                TransShptHeader.PrintRecords(false);
+                            end;
                         end;
 
                         OnAfterTransferPostShipment(WhseShptLine, TransHeader);
@@ -541,7 +550,7 @@ codeunit 5763 "Whse.-Post Shipment"
                         ItemTrackingMgt.SetDeleteReservationEntries(true);
                         ItemTrackingMgt.DeleteWhseItemTrkgLines(
                           DATABASE::"Warehouse Shipment Line", 0, "No.", '', 0, "Line No.", "Location Code", true);
-                        WhseShptLine2.Delete;
+                        WhseShptLine2.Delete();
                     end else begin
                         OnBeforePostUpdateWhseShptLine(WhseShptLine2);
                         WhseShptLine2."Qty. Shipped" := "Qty. Shipped" + "Qty. to Ship";
@@ -550,17 +559,17 @@ codeunit 5763 "Whse.-Post Shipment"
                         WhseShptLine2."Qty. Outstanding (Base)" := "Qty. Outstanding (Base)" - "Qty. to Ship (Base)";
                         WhseShptLine2.Status := WhseShptLine2.CalcStatusShptLine;
                         OnBeforePostUpdateWhseShptLineModify(WhseShptLine2);
-                        WhseShptLine2.Modify;
+                        WhseShptLine2.Modify();
                         OnAfterPostUpdateWhseShptLine(WhseShptLine2);
                     end;
                 until Next = 0;
-                DeleteAll;
+                DeleteAll();
             end;
 
         WhseShptLine2.SetRange("No.", WhseShptHeaderParam."No.");
         if not WhseShptLine2.FindFirst then begin
             WhseShptHeaderParam.DeleteRelatedLines;
-            WhseShptHeaderParam.Delete;
+            WhseShptHeaderParam.Delete();
         end else begin
             WhseShptHeaderParam."Document Status" := WhseShptHeaderParam.GetDocumentStatus(0);
             if WhseShptHeaderParam."Create Posted Header" then begin
@@ -568,8 +577,10 @@ codeunit 5763 "Whse.-Post Shipment"
                 WhseShptHeaderParam."Shipping No." := '';
                 WhseShptHeaderParam."Create Posted Header" := false;
             end;
-            WhseShptHeaderParam.Modify;
+            WhseShptHeaderParam.Modify();
         end;
+
+        OnAfterPostUpdateWhseDocuments(WhseShptHeaderParam);
     end;
 
     procedure GetResultMessage()
@@ -603,7 +614,7 @@ codeunit 5763 "Whse.-Post Shipment"
             exit;
         end;
 
-        PostedWhseShptHeader.Init;
+        PostedWhseShptHeader.Init();
         PostedWhseShptHeader."No." := WhseShptHeader."Shipping No.";
         PostedWhseShptHeader."Location Code" := WhseShptHeader."Location Code";
         PostedWhseShptHeader."Assigned User ID" := WhseShptHeader."Assigned User ID";
@@ -621,7 +632,7 @@ codeunit 5763 "Whse.-Post Shipment"
         PostedWhseShptHeader."Whse. Shipment No." := WhseShptHeader."No.";
         PostedWhseShptHeader."External Document No." := WhseShptHeader."External Document No.";
         OnBeforePostedWhseShptHeaderInsert(PostedWhseShptHeader, WhseShptHeader);
-        PostedWhseShptHeader.Insert;
+        PostedWhseShptHeader.Insert();
         OnAfterPostedWhseShptHeaderInsert(PostedWhseShptHeader, LastShptNo);
 
         WhseComment.SetRange("Table Name", WhseComment."Table Name"::"Whse. Shipment");
@@ -629,12 +640,14 @@ codeunit 5763 "Whse.-Post Shipment"
         WhseComment.SetRange("No.", WhseShptHeader."No.");
         if WhseComment.Find('-') then
             repeat
-                WhseComment2.Init;
+                WhseComment2.Init();
                 WhseComment2 := WhseComment;
                 WhseComment2."Table Name" := WhseComment2."Table Name"::"Posted Whse. Shipment";
                 WhseComment2."No." := PostedWhseShptHeader."No.";
-                WhseComment2.Insert;
+                WhseComment2.Insert();
             until WhseComment.Next = 0;
+
+        OnAfterCreatePostedShptHeader(PostedWhseShptHeader, WhseShptHeader);
     end;
 
     procedure CreatePostedShptLine(var WhseShptLine: Record "Warehouse Shipment Line"; var PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var PostedWhseShptLine: Record "Posted Whse. Shipment Line"; var TempHandlingSpecification: Record "Tracking Specification")
@@ -644,6 +657,7 @@ codeunit 5763 "Whse.-Post Shipment"
             Init;
             TransferFields(WhseShptLine);
             "No." := PostedWhseShptHeader."No.";
+            OnAfterInitPostedShptLine(WhseShptLine, PostedWhseShptLine);
             Quantity := WhseShptLine."Qty. to Ship";
             "Qty. (Base)" := WhseShptLine."Qty. to Ship (Base)";
             if WhseShptHeader."Shipment Date" <> 0D then
@@ -684,9 +698,9 @@ codeunit 5763 "Whse.-Post Shipment"
             WhseShptLineBuf."No." := "No.";
             WhseShptLineBuf."Line No." := "Line No.";
             if not WhseShptLineBuf.Find then begin
-                WhseShptLineBuf.Init;
+                WhseShptLineBuf.Init();
                 WhseShptLineBuf := WhseShptLine2;
-                WhseShptLineBuf.Insert;
+                WhseShptLineBuf.Insert();
             end;
         end;
     end;
@@ -706,7 +720,7 @@ codeunit 5763 "Whse.-Post Shipment"
         if Location."Bin Mandatory" then begin
             CreateWhseJnlLine(TempWhseJnlLine, PostedWhseShptLine);
             WMSMgt.CheckWhseJnlLine(TempWhseJnlLine, 0, 0, false);
-
+            OnBeforeRegisterWhseJnlLines(TempWhseJnlLine, PostedWhseShptLine);
             ItemTrackingMgt.SplitWhseJnlLine(TempWhseJnlLine, TempWhseJnlLine2, TempHandlingSpecification, false);
             if TempWhseJnlLine2.Find('-') then
                 repeat
@@ -720,7 +734,7 @@ codeunit 5763 "Whse.-Post Shipment"
         SourceCodeSetup: Record "Source Code Setup";
     begin
         with PostedWhseShptLine do begin
-            WhseJnlLine.Init;
+            WhseJnlLine.Init();
             WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
             WhseJnlLine."Location Code" := "Location Code";
             WhseJnlLine."From Zone Code" := "Zone Code";
@@ -742,7 +756,7 @@ codeunit 5763 "Whse.-Post Shipment"
             WhseJnlLine."Reference No." := LastShptNo;
             WhseJnlLine."Registering Date" := PostingDate;
             WhseJnlLine."Registering No. Series" := WhseShptHeader."Shipping No. Series";
-            SourceCodeSetup.Get;
+            SourceCodeSetup.Get();
             case "Source Document" of
                 "Source Document"::"Purchase Order":
                     begin
@@ -786,7 +800,7 @@ codeunit 5763 "Whse.-Post Shipment"
            (ItemUnitOfMeasure.Code <> UOMCode)
         then
             if not ItemUnitOfMeasure.Get(ItemNo, UOMCode) then
-                ItemUnitOfMeasure.Init;
+                ItemUnitOfMeasure.Init();
     end;
 
     local procedure GetLocation(LocationCode: Code[10])
@@ -803,13 +817,10 @@ codeunit 5763 "Whse.-Post Shipment"
         ReservationEntry: Record "Reservation Entry";
         WhseItemTrkgLine: Record "Whse. Item Tracking Line";
         QtyPickedBase: Decimal;
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
     begin
         if WhseShptLine."Assemble to Order" then
             exit;
-        ItemTrackingMgt.CheckWhseItemTrkgSetup(WhseShptLine."Item No.", WhseSNRequired, WhseLNRequired, false);
-        if not (WhseSNRequired or WhseLNRequired) then
+        if not ItemTrackingMgt.GetWhseItemTrkgSetup(WhseShptLine."Item No.") then
             exit;
 
         ReservationEntry.SetSourceFilter(
@@ -819,7 +830,7 @@ codeunit 5763 "Whse.-Post Shipment"
                 if ReservationEntry.TrackingExists then begin
                     QtyPickedBase := 0;
                     WhseItemTrkgLine.SetCurrentKey("Serial No.", "Lot No.");
-                    WhseItemTrkgLine.SetTrackingFilter(ReservationEntry."Serial No.", ReservationEntry."Lot No.");
+                    WhseItemTrkgLine.SetTrackingFilterFromReservEntry(ReservationEntry);
                     WhseItemTrkgLine.SetSourceFilter(DATABASE::"Warehouse Shipment Line", -1, WhseShptLine."No.", WhseShptLine."Line No.", false);
                     if WhseItemTrkgLine.Find('-') then
                         repeat
@@ -907,7 +918,7 @@ codeunit 5763 "Whse.-Post Shipment"
                         end;
                     end else begin
                         ModifyLine :=
-                          ((SalesHeader."Shipping Advice" <> SalesHeader."Shipping Advice"::Complete) or
+                          ((SalesHeader."Shipping Advice" = SalesHeader."Shipping Advice"::Partial) or
                            (SalesLine.Type = SalesLine.Type::Item)) and
                           ((SalesLine."Qty. to Ship" <> 0) or
                            (SalesLine."Return Qty. to Receive" <> 0) or
@@ -923,7 +934,7 @@ codeunit 5763 "Whse.-Post Shipment"
                     end;
                     OnBeforeSalesLineModify(SalesLine, WhseShptLine, ModifyLine, Invoice);
                     if ModifyLine then
-                        SalesLine.Modify;
+                        SalesLine.Modify();
                 until SalesLine.Next = 0;
         end;
     end;
@@ -984,9 +995,9 @@ codeunit 5763 "Whse.-Post Shipment"
                             PurchLine.Validate("Qty. to Invoice", 0);
                         end;
                     end;
-                    OnBeforePurchLineModify(PurchLine, WhseShptLine, ModifyLine);
+                    OnBeforePurchLineModify(PurchLine, WhseShptLine, ModifyLine, Invoice);
                     if ModifyLine then
-                        PurchLine.Modify;
+                        PurchLine.Modify();
                 until PurchLine.Next = 0;
         end;
     end;
@@ -1027,7 +1038,7 @@ codeunit 5763 "Whse.-Post Shipment"
                     end;
                     OnBeforeTransLineModify(TransLine, WhseShptLine, ModifyLine);
                     if ModifyLine then
-                        TransLine.Modify;
+                        TransLine.Modify();
                 until TransLine.Next = 0;
         end;
     end;
@@ -1064,7 +1075,7 @@ codeunit 5763 "Whse.-Post Shipment"
                         end;
                     end else begin
                         ModifyLine :=
-                          ((ServiceHeader."Shipping Advice" <> ServiceHeader."Shipping Advice"::Complete) or
+                          ((ServiceHeader."Shipping Advice" = ServiceHeader."Shipping Advice"::Partial) or
                            (ServLine.Type = ServLine.Type::Item)) and
                           ((ServLine."Qty. to Ship" <> 0) or
                            (ServLine."Qty. to Consume" <> 0) or
@@ -1078,7 +1089,7 @@ codeunit 5763 "Whse.-Post Shipment"
                         end;
                     end;
                     if ModifyLine then
-                        ServLine.Modify;
+                        ServLine.Modify();
                 until ServLine.Next = 0;
         end;
     end;
@@ -1109,7 +1120,12 @@ codeunit 5763 "Whse.-Post Shipment"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCheckWhseShptLines(var WhseShptHeader: Record "Warehouse Shipment Header"; var WhseShptLine: Record "Warehouse Shipment Line"; Invoice: Boolean)
+    local procedure OnAfterCheckWhseShptLines(var WhseShptHeader: Record "Warehouse Shipment Header"; var WhseShptLine: Record "Warehouse Shipment Line"; Invoice: Boolean; SuppressCommit: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreatePostedShptHeader(var PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header");
     begin
     end;
 
@@ -1139,6 +1155,11 @@ codeunit 5763 "Whse.-Post Shipment"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterInitPostedShptLine(var WhseShipmentLine: Record "Warehouse Shipment Line"; var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterPostWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
@@ -1160,6 +1181,11 @@ codeunit 5763 "Whse.-Post Shipment"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostUpdateWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostUpdateWhseDocuments(var WhseShptHeader: Record "Warehouse Shipment Header")
     begin
     end;
 
@@ -1189,7 +1215,7 @@ codeunit 5763 "Whse.-Post Shipment"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePurchLineModify(var PurchaseLine: Record "Purchase Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; var ModifyLine: Boolean)
+    local procedure OnBeforePurchLineModify(var PurchaseLine: Record "Purchase Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; var ModifyLine: Boolean; Invoice: Boolean)
     begin
     end;
 
@@ -1214,7 +1240,7 @@ codeunit 5763 "Whse.-Post Shipment"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var ModifyHeader: Boolean; Invoice: Boolean)
+    local procedure OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var ModifyHeader: Boolean; Invoice: Boolean; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     begin
     end;
 
@@ -1269,12 +1295,22 @@ codeunit 5763 "Whse.-Post Shipment"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeRegisterWhseJnlLines(var TempWhseJnlLine: Record "Warehouse Journal Line"; var PostedWhseShptLine: Record "Posted Whse. Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCreatePostedShptLineOnBeforePostWhseJnlLine(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; WarehouseShipmentLine: Record "Warehouse Shipment Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(var SalesHeader: Record "Sales Header"; Invoice: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(var SalesHeader: Record "Sales Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var ValidatePostingDate: Boolean);
     begin
     end;
 
@@ -1290,6 +1326,26 @@ codeunit 5763 "Whse.-Post Shipment"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostSourceDocumentOnBeforePrintPurchReturnShipment(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostSourceDocumentOnBeforePrintTransferShipment(var Transfer: Record "Transfer Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetCurrentKeyForWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetSourceFilterForWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterReleaseSourceForFilterWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line");
     begin
     end;
 }

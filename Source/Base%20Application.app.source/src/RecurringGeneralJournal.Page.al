@@ -158,13 +158,13 @@ page 283 "Recurring General Journal"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
@@ -254,8 +254,8 @@ page 283 "Recurring General Journal"
                     trigger OnDrillDown()
                     begin
                         CurrPage.SaveRecord;
-                        Commit;
-                        GenJnlAlloc.Reset;
+                        Commit();
+                        GenJnlAlloc.Reset();
                         GenJnlAlloc.SetRange("Journal Template Name", "Journal Template Name");
                         GenJnlAlloc.SetRange("Journal Batch Name", "Journal Batch Name");
                         GenJnlAlloc.SetRange("Journal Line No.", "Line No.");
@@ -729,7 +729,7 @@ page 283 "Recurring General Journal"
     var
         GLSetup: Record "General Ledger Setup";
     begin
-        GLSetup.Get;
+        GLSetup.Get();
         AmountVisible := not (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
         DebitCreditVisible := not (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
     end;

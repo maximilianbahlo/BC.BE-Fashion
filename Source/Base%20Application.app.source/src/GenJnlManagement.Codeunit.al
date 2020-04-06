@@ -20,43 +20,18 @@ codeunit 230 GenJnlManagement
     procedure TemplateSelection(PageID: Integer; PageTemplate: Option General,Sales,Purchases,"Cash Receipts",Payments,Assets,Intercompany,Jobs; RecurringJnl: Boolean; var GenJnlLine: Record "Gen. Journal Line"; var JnlSelected: Boolean)
     var
         GenJnlTemplate: Record "Gen. Journal Template";
-        GenJnlTemplateName: Code[10];
     begin
         JnlSelected := true;
 
-        GenJnlTemplate.Reset;
+        GenJnlTemplate.Reset();
         GenJnlTemplate.SetRange("Page ID", PageID);
         GenJnlTemplate.SetRange(Recurring, RecurringJnl);
         if not RecurringJnl then
             GenJnlTemplate.SetRange(Type, PageTemplate);
-        OnTemplateSelectionSetFilter(GenJnlTemplate, PageTemplate);
+        OnTemplateSelectionSetFilter(GenJnlTemplate, PageTemplate, RecurringJnl);
 
-        case GenJnlTemplate.Count of
-            0:
-                begin
-                    GenJnlTemplate.Init;
-                    GenJnlTemplate.Type := PageTemplate;
-                    GenJnlTemplate.Recurring := RecurringJnl;
-                    if not RecurringJnl then begin
-                        GenJnlTemplateName := Format(GenJnlTemplate.Type, MaxStrLen(GenJnlTemplate.Name));
-                        GenJnlTemplate.Name := GetAvailableGeneralJournalTemplateName(GenJnlTemplateName);
-                        if PageTemplate = PageTemplate::Assets then
-                            GenJnlTemplate.Description := Text000
-                        else
-                            GenJnlTemplate.Description := StrSubstNo(Text001, GenJnlTemplate.Type);
-                    end else begin
-                        GenJnlTemplate.Name := Text002;
-                        GenJnlTemplate.Description := Text003;
-                    end;
-                    GenJnlTemplate.Validate(Type);
-                    GenJnlTemplate.Insert;
-                    Commit;
-                end;
-            1:
-                GenJnlTemplate.FindFirst;
-            else
-                JnlSelected := PAGE.RunModal(0, GenJnlTemplate) = ACTION::LookupOK;
-        end;
+        JnlSelected := FindTemplateFromSelection(GenJnlTemplate, PageTemplate, RecurringJnl);
+
         if JnlSelected then begin
             GenJnlLine.FilterGroup := 2;
             GenJnlLine.SetRange("Journal Template Name", GenJnlTemplate.Name);
@@ -66,6 +41,8 @@ codeunit 230 GenJnlManagement
                 PAGE.Run(GenJnlTemplate."Page ID", GenJnlLine);
             end;
         end;
+
+        OnAfterTemplateSelection(GenJnlTemplate, GenJnlLine, JnlSelected, OpenFromBatch, RecurringJnl);
     end;
 
     procedure TemplateSelectionFromBatch(var GenJnlBatch: Record "Gen. Journal Batch")
@@ -152,20 +129,32 @@ codeunit 230 GenJnlManagement
         GenJnlBatch.FilterGroup(2);
     end;
 
-    local procedure CheckTemplateName(CurrentJnlTemplateName: Code[10]; var CurrentJnlBatchName: Code[10])
+    procedure IsBatchNoSeriesEmpty(var CurrentJnlBatchName: Code[10]; var GenJnlLine: Record "Gen. Journal Line"): Boolean
+    var
+        GenJnlBatch: Record "Gen. Journal Batch";
+    begin
+        if (GenJnlLine."Journal Template Name" <> '') and (GenJnlLine.GetFilter("Journal Template Name") = '') then
+            GenJnlBatch.get(GenJnlLine."Journal Template Name", CurrentJnlBatchName)
+        else
+            if GenJnlBatch.get(GenJnlLine.GetRangeMax("Journal Template Name"), CurrentJnlBatchName) then;
+        exit(GenJnlBatch."No. Series" = '');
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckTemplateName(CurrentJnlTemplateName: Code[10]; var CurrentJnlBatchName: Code[10])
     var
         GenJnlBatch: Record "Gen. Journal Batch";
     begin
         GenJnlBatch.SetRange("Journal Template Name", CurrentJnlTemplateName);
         if not GenJnlBatch.Get(CurrentJnlTemplateName, CurrentJnlBatchName) then begin
             if not GenJnlBatch.FindFirst then begin
-                GenJnlBatch.Init;
+                GenJnlBatch.Init();
                 GenJnlBatch."Journal Template Name" := CurrentJnlTemplateName;
                 GenJnlBatch.SetupNewBatch;
                 GenJnlBatch.Name := Text004;
                 GenJnlBatch.Description := Text005;
                 GenJnlBatch.Insert(true);
-                Commit;
+                Commit();
             end;
             CurrentJnlBatchName := GenJnlBatch.Name
         end;
@@ -208,18 +197,18 @@ codeunit 230 GenJnlManagement
         if IsHandled then
             exit;
 
-        JournalUserPreferences.Reset;
+        JournalUserPreferences.Reset();
         JournalUserPreferences.SetFilter("User ID", '%1', UserSecurityId);
         JournalUserPreferences.SetFilter("Page ID", '%1', PageIdToSet);
         if JournalUserPreferences.FindFirst then begin
             JournalUserPreferences."Is Simple View" := SetToSimpleMode;
-            JournalUserPreferences.Modify;
+            JournalUserPreferences.Modify();
         end else begin
             Clear(JournalUserPreferences);
             JournalUserPreferences."Page ID" := PageIdToSet;
             JournalUserPreferences."Is Simple View" := SetToSimpleMode;
             JournalUserPreferences."User ID" := UserSecurityId;
-            JournalUserPreferences.Insert;
+            JournalUserPreferences.Insert();
         end;
     end;
 
@@ -227,21 +216,21 @@ codeunit 230 GenJnlManagement
     var
         JournalUserPreferences: Record "Journal User Preferences";
     begin
-        // Get journal page mode preference for a page; By defaults this returns TRUE unless a preference
+        // Get journal page mode preference for a page; By defaults this returns FALSE unless a preference
         // is set
-        JournalUserPreferences.Reset;
+        JournalUserPreferences.Reset();
         JournalUserPreferences.SetFilter("User ID", '%1', UserSecurityId);
         JournalUserPreferences.SetFilter("Page ID", '%1', PageIdToCheck);
         if JournalUserPreferences.FindFirst then
             exit(JournalUserPreferences."Is Simple View");
-        exit(true);
+        exit(false);
     end;
 
     procedure GetLastViewedJournalBatchName(PageIdToCheck: Integer): Code[10]
     var
         JournalUserPreferences: Record "Journal User Preferences";
     begin
-        JournalUserPreferences.Reset;
+        JournalUserPreferences.Reset();
         JournalUserPreferences.SetFilter("User ID", '%1', UserSecurityId);
         JournalUserPreferences.SetFilter("Page ID", '%1', PageIdToCheck);
         if JournalUserPreferences.FindFirst then
@@ -253,12 +242,12 @@ codeunit 230 GenJnlManagement
     var
         JournalUserPreferences: Record "Journal User Preferences";
     begin
-        JournalUserPreferences.Reset;
+        JournalUserPreferences.Reset();
         JournalUserPreferences.SetFilter("User ID", '%1', UserSecurityId);
         JournalUserPreferences.SetFilter("Page ID", '%1', PageIdToCheck);
         if JournalUserPreferences.FindFirst then begin
             JournalUserPreferences."Journal Batch Name" := GenJnlBatch;
-            JournalUserPreferences.Modify;
+            JournalUserPreferences.Modify();
         end;
     end;
 
@@ -266,7 +255,7 @@ codeunit 230 GenJnlManagement
     var
         GenJnlBatch: Record "Gen. Journal Batch";
     begin
-        Commit;
+        Commit();
         GenJnlBatch."Journal Template Name" := GenJnlLine.GetRangeMax("Journal Template Name");
         GenJnlBatch.Name := GenJnlLine.GetRangeMax("Journal Batch Name");
         GenJnlBatch.FilterGroup(2);
@@ -346,6 +335,8 @@ codeunit 230 GenJnlManagement
                 end;
         end;
 
+        OnAfterGetAccounts(GenJnlLine, AccName, BalAccName);
+
         LastGenJnlLine := GenJnlLine;
     end;
 
@@ -354,7 +345,11 @@ codeunit 230 GenJnlManagement
         TempGenJnlLine: Record "Gen. Journal Line";
     begin
         TempGenJnlLine.CopyFilters(GenJnlLine);
-        ShowTotalBalance := TempGenJnlLine.CalcSums("Balance (LCY)");
+        if CurrentClientType in [CLIENTTYPE::SOAP, CLIENTTYPE::OData, CLIENTTYPE::ODataV4, CLIENTTYPE::Api] then
+            ShowTotalBalance := false
+        else
+            ShowTotalBalance := TempGenJnlLine.CalcSums("Balance (LCY)");
+
         if ShowTotalBalance then begin
             TotalBalance := TempGenJnlLine."Balance (LCY)";
             if GenJnlLine."Line No." = 0 then
@@ -379,7 +374,7 @@ codeunit 230 GenJnlManagement
         end;
     end;
 
-    local procedure GetAvailableGeneralJournalTemplateName(TemplateName: Code[10]): Code[10]
+    procedure GetAvailableGeneralJournalTemplateName(TemplateName: Code[10]): Code[10]
     var
         GenJnlTemplate: Record "Gen. Journal Template";
         PotentialTemplateName: Code[10];
@@ -389,7 +384,7 @@ codeunit 230 GenJnlManagement
         if StrLen(TemplateName) > 9 then
             TemplateName := Format(TemplateName, 9);
 
-        GenJnlTemplate.Init;
+        GenJnlTemplate.Init();
         PotentialTemplateName := TemplateName;
         PotentialTemplateNameIncrement := 0;
 
@@ -404,8 +399,58 @@ codeunit 230 GenJnlManagement
         end;
     end;
 
+    local procedure FindTemplateFromSelection(var GenJnlTemplate: Record "Gen. Journal Template"; TemplateType: Option; RecurringJnl: Boolean) TemplateSelected: Boolean
+    begin
+        TemplateSelected := true;
+        case GenJnlTemplate.Count of
+            0:
+                begin
+                    GenJnlTemplate.Init();
+                    GenJnlTemplate.Type := TemplateType;
+                    GenJnlTemplate.Recurring := RecurringJnl;
+                    if not RecurringJnl then begin
+                        GenJnlTemplate.Name :=
+                          GetAvailableGeneralJournalTemplateName(Format(GenJnlTemplate.Type, MaxStrLen(GenJnlTemplate.Name)));
+                        if TemplateType = GenJnlTemplate.Type::Assets then
+                            GenJnlTemplate.Description := Text000
+                        else
+                            GenJnlTemplate.Description := StrSubstNo(Text001, GenJnlTemplate.Type);
+                    end else begin
+                        GenJnlTemplate.Name := Text002;
+                        GenJnlTemplate.Description := Text003;
+                    end;
+                    GenJnlTemplate.Validate(Type);
+                    GenJnlTemplate.Insert();
+                    Commit();
+                end;
+            1:
+                GenJnlTemplate.FindFirst;
+            else
+                TemplateSelected := PAGE.RunModal(0, GenJnlTemplate) = ACTION::LookupOK;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure TemplateSelectionSimple(var GenJnlTemplate: Record "Gen. Journal Template"; TemplateType: Option; RecurringJnl: Boolean): Boolean
+    begin
+        GenJnlTemplate.Reset();
+        GenJnlTemplate.SetRange(Type, TemplateType);
+        GenJnlTemplate.SetRange(Recurring, RecurringJnl);
+        exit(FindTemplateFromSelection(GenJnlTemplate, TemplateType, RecurringJnl));
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetAccounts(var GenJournalLine: Record "Gen. Journal Line"; var AccName: Text[100]; var BalAccName: Text[100])
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetName(var GenJournalLine: Record "Gen. Journal Line"; CurrentJnlBatchName: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTemplateSelection(var GenJnlTemplate: Record "Gen. Journal Template"; var GenJnlLine: Record "Gen. Journal Line"; var JnlSelected: Boolean; var OpenFromBatch: Boolean; RecurringJnl: Boolean)
     begin
     end;
 
@@ -420,7 +465,7 @@ codeunit 230 GenJnlManagement
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnTemplateSelectionSetFilter(var GenJnlTemplate: Record "Gen. Journal Template"; var PageTemplate: Option)
+    local procedure OnTemplateSelectionSetFilter(var GenJnlTemplate: Record "Gen. Journal Template"; var PageTemplate: Option; var RecurringJnl: Boolean)
     begin
     end;
 }

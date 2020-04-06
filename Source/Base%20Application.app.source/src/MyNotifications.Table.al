@@ -85,8 +85,12 @@ table 1518 "My Notifications"
     end;
 
     local procedure IsFilterEnabled(): Boolean
+    var
+        AllObj: Record AllObj;
     begin
-        exit(("Apply to Table Id" <> 0) and Enabled);
+        AllObj.SETRANGE("Object Type", AllObj."Object Type"::Table);
+        AllObj.SETRANGE("Object ID", "Apply to Table Id");
+        exit(("Apply to Table Id" <> 0) and Enabled and (not AllObj.IsEmpty()));
     end;
 
     local procedure InitRecord(NotificationId: Guid; NotificationName: Text[128]; DescriptionText: Text) Result: Boolean
@@ -162,7 +166,7 @@ table 1518 "My Notifications"
         RequestPageParametersHelper.ConvertParametersToFilters(RecordRef, TempBlob);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Function scope will be changed to OnPrem','15.1')]
     procedure GetFiltersAsDisplayText(): Text
     var
         RecordRef: RecordRef;
@@ -212,7 +216,7 @@ table 1518 "My Notifications"
         exit(XmlDoc.InnerXml);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Function scope will be changed to OnPrem','15.1')]
     procedure OpenFilterSettings() Changed: Boolean
     var
         DummyMyNotifications: Record "My Notifications";

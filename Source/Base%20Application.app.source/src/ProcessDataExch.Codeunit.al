@@ -28,6 +28,8 @@ codeunit 1201 "Process Data Exch."
 
         DataExchMapping.Get(DataExch."Data Exch. Def Code", DataExchLineDef.Code, RecRefTemplate.Number);
 
+        OnBeforeDataExchFieldMappingSetFilters(DataExchFieldMapping);
+
         DataExchFieldMapping.SetRange("Data Exch. Def Code", DataExch."Data Exch. Def Code");
         DataExchFieldMapping.SetRange("Data Exch. Line Def Code", DataExchLineDef.Code);
         DataExchFieldMapping.SetRange("Table ID", RecRefTemplate.Number);
@@ -68,7 +70,7 @@ codeunit 1201 "Process Data Exch."
 
                 NegateAmounts(RecRef, TempFieldIdsToNegate);
 
-                RecRef.Insert;
+                RecRef.Insert();
             end;
         until DataExchFieldGroupByLineNo.Next = 0;
     end;
@@ -92,6 +94,7 @@ codeunit 1201 "Process Data Exch."
         OutStream: OutStream;
         FieldRef: FieldRef;
         TransformedValue: Text;
+        NegativeSignIdentifier: Text;
         IsHandled: Boolean;
     begin
         DataExchColumnDef.Get(
@@ -108,22 +111,24 @@ codeunit 1201 "Process Data Exch."
         IsHandled := false;
         OnBeforeFormatFieldValue(TransformedValue, DataExchField, DataExchFieldMapping, FieldRef, DataExchColumnDef, IsHandled);
         if not IsHandled then
-            case Format(FieldRef.Type) of
-                'Text',
-            'Code':
+            case FieldRef.Type of
+                FieldType::Text,
+                FieldType::Code:
                     SetAndMergeTextCodeField(TransformedValue, FieldRef, DataExchFieldMapping."Overwrite Value");
-                'Date':
+                FieldType::Date:
                     SetDateDecimalField(TransformedValue, DataExchField, FieldRef, DataExchColumnDef);
-                'Decimal':
+                FieldType::Decimal:
                     if DataExchColumnDef."Negative-Sign Identifier" = '' then begin
                         SetDateDecimalField(TransformedValue, DataExchField, FieldRef, DataExchColumnDef);
                         AdjustDecimalWithMultiplier(FieldRef, DataExchFieldMapping.Multiplier, FieldRef.Value);
-                    end else
-                        if DataExchColumnDef."Negative-Sign Identifier" = DataExchField.Value then
+                    end else begin
+                        NegativeSignIdentifier := DataExchField.Value;
+                        if UpperCase(DataExchColumnDef."Negative-Sign Identifier") = Uppercase(NegativeSignIdentifier) then
                             SaveNegativeSignForField(DataExchFieldMapping."Field ID", TempFieldIdsToNegate);
-                'Option':
+                    end;
+                FieldType::Option:
                     SetOptionField(TransformedValue, FieldRef);
-                'BLOB':
+                FieldType::BLOB:
                     begin
                         TempBlob.CreateOutStream(OutStream, TEXTENCODING::Windows);
                         OutStream.WriteText(TransformedValue);
@@ -195,7 +200,7 @@ codeunit 1201 "Process Data Exch."
     begin
         KeyRef := RecRef.KeyIndex(1);
         FieldRef := KeyRef.FieldIndex(KeyRef.FieldCount);
-        if Format(FieldRef.Type) <> 'Integer' then
+        if FieldRef.Type <> FieldType::Integer then
             exit(0);
 
         exit(FieldRef.Number);
@@ -257,7 +262,7 @@ codeunit 1201 "Process Data Exch."
     local procedure SaveNegativeSignForField(FieldId: Integer; var TempFieldIdsToNegate: Record "Integer" temporary)
     begin
         TempFieldIdsToNegate.Number := FieldId;
-        TempFieldIdsToNegate.Insert;
+        TempFieldIdsToNegate.Insert();
     end;
 
     procedure NegateAmounts(RecRef: RecordRef; var TempFieldIdsToNegate: Record "Integer" temporary)
@@ -272,12 +277,17 @@ codeunit 1201 "Process Data Exch."
                 FieldRef.Value := -Amount;
                 FieldRef.Validate;
             until TempFieldIdsToNegate.Next = 0;
-            TempFieldIdsToNegate.DeleteAll;
+            TempFieldIdsToNegate.DeleteAll();
         end;
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFormatFieldValue(var TransformedValue: Text; DataExchField: Record "Data Exch. Field"; var DataExchFieldMapping: Record "Data Exch. Field Mapping"; FieldRef: FieldRef; DataExchColumnDef: Record "Data Exch. Column Def"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDataExchFieldMappingSetFilters(var DataExchFieldMapping: Record "Data Exch. Field Mapping");
     begin
     end;
 }

@@ -49,6 +49,7 @@ table 1235 "XML Buffer"
             DataClassification = SystemMetadata;
             ObsoleteReason = 'Is not used anomore';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(9; "Data Type"; Option)
         {
@@ -63,6 +64,7 @@ table 1235 "XML Buffer"
             DataClassification = SystemMetadata;
             ObsoleteReason = 'Is not used anymore';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(11; "Node Name"; Text[250])
         {
@@ -70,6 +72,7 @@ table 1235 "XML Buffer"
             DataClassification = SystemMetadata;
             ObsoleteReason = 'Is not used anymore';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(12; "Has Attributes"; Boolean)
         {
@@ -78,6 +81,7 @@ table 1235 "XML Buffer"
             Editable = false;
             ObsoleteReason = 'Is not used anymore';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
         field(13; "Node Number"; Integer)
         {
@@ -356,6 +360,18 @@ table 1235 "XML Buffer"
     begin
         if FindChildNodes(TempXMLBuffer, Type::Attribute, AttributeName) then
             exit(TempXMLBuffer.Value);
+    end;
+
+    procedure GetNamespaceUriByPrefix(NamespacePrefix: Text): Text[250]
+    var
+        TempResultXMLBuffer: Record "XML Buffer" temporary;
+    begin
+        TempResultXMLBuffer.CopyImportFrom(Rec);
+
+        TempResultXMLBuffer.SetRange(Type, TempResultXMLBuffer.Type::Attribute);
+        TempResultXMLBuffer.SetRange(Name, 'xmlns:' + NamespacePrefix);
+        if TempResultXMLBuffer.FindFirst then
+            exit(TempResultXMLBuffer.Value);
     end;
 
     procedure GetElementName(): Text

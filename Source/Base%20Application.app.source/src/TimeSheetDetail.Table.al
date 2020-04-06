@@ -70,11 +70,9 @@ table 952 "Time Sheet Detail"
         {
             Caption = 'Assembly Order Line No.';
         }
-        field(20; Status; Option)
+        field(20; Status; Enum "Time Sheet Status")
         {
             Caption = 'Status';
-            OptionCaption = 'Open,Submitted,Rejected,Approved';
-            OptionMembers = Open,Submitted,Rejected,Approved;
         }
         field(23; Posted; Boolean)
         {
@@ -91,6 +89,7 @@ table 952 "Time Sheet Detail"
             Caption = 'Id';
             ObsoleteState = Pending;
             ObsoleteReason = 'This functionality will be replaced by the systemID field';
+            ObsoleteTag = '15.0';
         }
         field(8001; "Last Modified DateTime"; DateTime)
         {

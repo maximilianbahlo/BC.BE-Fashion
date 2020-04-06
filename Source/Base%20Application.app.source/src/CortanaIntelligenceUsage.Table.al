@@ -7,6 +7,7 @@ table 2003 "Cortana Intelligence Usage"
     Permissions = TableData "Cortana Intelligence Usage" = rimd;
     ObsoleteState = Removed;
     ObsoleteReason = 'Renamed to Azure AI Usage';
+    ObsoleteTag = '15.0';
 
     fields
     {
@@ -56,8 +57,8 @@ table 2003 "Cortana Intelligence Usage"
 
     var
         ProcessingTimeLessThanZeroErr: Label 'The available Azure Machine Learning processing time is less than or equal to zero.';
-        AzureMLCategoryTxt: Label 'AzureMLCategory', Comment = 'Locked';
-        AzureMLLimitReachedTxt: Label 'The Azure ML usage limit has been reached', Comment = 'Locked';
+        AzureMLCategoryTxt: Label 'AzureMLCategory', Locked = true;
+        AzureMLLimitReachedTxt: Label 'The Azure ML usage limit has been reached', Locked = true;
         TestMode: Boolean;
         TestTime: Time;
         TestDate: Date;
@@ -126,8 +127,8 @@ table 2003 "Cortana Intelligence Usage"
                     end;
 
                     if not ImageAnalysisSetup.Get then begin
-                        ImageAnalysisSetup.Init;
-                        ImageAnalysisSetup.Insert;
+                        ImageAnalysisSetup.Init();
+                        ImageAnalysisSetup.Insert();
                     end;
 
                     if (not ImageAnalysisIsSetup) and

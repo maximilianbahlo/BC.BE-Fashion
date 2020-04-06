@@ -267,7 +267,7 @@ page 5806 "Purch. Receipt Lines"
     var
         PurchRcptLine: Record "Purch. Rcpt. Line";
     begin
-        TempPurchRcptLine.Reset;
+        TempPurchRcptLine.Reset();
         TempPurchRcptLine.CopyFilters(Rec);
         TempPurchRcptLine.SetRange("Document No.", "Document No.");
         if not TempPurchRcptLine.FindFirst then begin
@@ -278,7 +278,7 @@ page 5806 "Purch. Receipt Lines"
             if not PurchRcptLine.FindFirst then
                 exit(false);
             TempPurchRcptLine := PurchRcptLine;
-            TempPurchRcptLine.Insert;
+            TempPurchRcptLine.Insert();
         end;
         if "Line No." = TempPurchRcptLine."Line No." then
             exit(true);

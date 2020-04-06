@@ -793,7 +793,8 @@ page 1290 "Payment Reconciliation Journal"
                     PromotedIsBig = true;
                     PromotedOnly = true;
                     ToolTip = 'Send the data in the journal to an Excel file for analysis or editing.';
-                    Visible = IsSaasExcelAddinEnabled;
+                    Visible = IsSaaSExcelAddinEnabled;
+                    AccessByPermission = System "Allow Action Export To Excel" = X;
 
                     trigger OnAction()
                     var
@@ -840,7 +841,7 @@ page 1290 "Payment Reconciliation Journal"
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         SetUpNewLine;
-        AppliedPmtEntry.Init;
+        AppliedPmtEntry.Init();
         StatementToRemAmtDifference := 0;
         RemainingAmountAfterPosting := 0;
     end;
@@ -849,10 +850,23 @@ page 1290 "Payment Reconciliation Journal"
     var
         ServerSetting: Codeunit "Server Setting";
     begin
-        IsSaasExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled;
+        IsSaaSExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
         PageClosedByPosting := false;
 
         SetDimensionsVisibility;
+
+        if BankStatementLinesListIsEmpty("Statement No.", "Statement Type", "Bank Account No.") then
+            CreateEmptyListNotification();
+    end;
+
+    local procedure CreateEmptyListNotification()
+    var
+        Notification: Notification;
+    begin
+        Notification.Id := CreateGuid();
+        Notification.Message := ListEmptyMsg;
+        Notification.Scope := NotificationScope::LocalScope;
+        Notification.Send;
     end;
 
     var
@@ -872,7 +886,7 @@ page 1290 "Payment Reconciliation Journal"
         OutstandingTransactions: Decimal;
         OutstandingPayments: Decimal;
         ShortcutDimCode: array[8] of Code[20];
-        IsSaasExcelAddinEnabled: Boolean;
+        IsSaaSExcelAddinEnabled: Boolean;
         DimVisible1: Boolean;
         DimVisible2: Boolean;
         DimVisible3: Boolean;
@@ -881,6 +895,7 @@ page 1290 "Payment Reconciliation Journal"
         DimVisible6: Boolean;
         DimVisible7: Boolean;
         DimVisible8: Boolean;
+        ListEmptyMsg: Label 'No bank transaction lines exist. Choose the Import Bank Transactions action to fill in the lines from a file, or enter lines manually.';
 
     local procedure UpdateSorting(IsAscending: Boolean)
     var
@@ -916,7 +931,7 @@ page 1290 "Payment Reconciliation Journal"
                 if PaymentMatchingDetails.MergeMessages(Rec) <> '' then
                     BankAccReconciliationLine."Sorting Order" -= ScoreRange;
 
-                BankAccReconciliationLine.Modify;
+                BankAccReconciliationLine.Modify();
             until BankAccReconciliationLine.Next = 0;
 
             OnUpdateSorting(BankAccReconciliation, SubscriberInvoked);
@@ -937,6 +952,7 @@ page 1290 "Payment Reconciliation Journal"
         BankAccReconciliation.Get("Statement Type", "Bank Account No.", "Statement No.");
         BankAccReconciliation."Post Payments Only" := OnlyPayments;
 
+        OnBeforeInvokePost(BankAccReconciliation);
         if BankAccReconPostYesNo.BankAccReconPostYesNo(BankAccReconciliation) then begin
             Reset;
             PageClosedByPosting := true;
@@ -1003,6 +1019,11 @@ page 1290 "Payment Reconciliation Journal"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterValidateShortcutDimCode(var BankAccReconciliationLine: Record "Bank Acc. Reconciliation Line"; var ShortcutDimCode: array[8] of Code[20]; DimIndex: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInvokePost(BankAccReconciliation: Record "Bank Acc. Reconciliation")
     begin
     end;
 }

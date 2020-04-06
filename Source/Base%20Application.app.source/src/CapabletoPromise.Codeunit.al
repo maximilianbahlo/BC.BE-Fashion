@@ -136,7 +136,7 @@ codeunit 99000886 "Capable to Promise"
         LeadTimeMgt: Codeunit "Lead-Time Management";
         PlngLnMgt: Codeunit "Planning Line Management";
     begin
-        ReqLine.Init;
+        ReqLine.Init();
         ReqLine."Order Promising ID" := OrderPromisingID;
         ReqLine."Order Promising Line ID" := SourceLineNo;
         ReqLine."Order Promising Line No." := OrderPromisingLineNo;
@@ -166,7 +166,8 @@ codeunit 99000886 "Capable to Promise"
                 ReqLine."Sell-to Customer No." := SalesLine."Sell-to Customer No.";
                 ReqLine."Purchasing Code" := SalesLine."Purchasing Code";
             end;
-        ReqLine.Modify;
+        OnBeforeReqLineModify(ReqLine);
+        ReqLine.Modify();
     end;
 
     local procedure CheckDerivedDemandCTP(ReqLine: Record "Requisition Line"; PeriodType: Option Day,Week,Month,Quarter,Year): Boolean
@@ -248,8 +249,8 @@ codeunit 99000886 "Capable to Promise"
     var
         NoSeriesMgt: Codeunit NoSeriesManagement;
     begin
-        CompanyInfo.Get;
-        OrderPromisingSetup.Get;
+        CompanyInfo.Get();
+        OrderPromisingSetup.Get();
         OrderPromisingSetup.TestField("Order Promising Template");
         OrderPromisingSetup.TestField("Order Promising Worksheet");
         if LocOrderPromisingID = '' then begin
@@ -338,7 +339,7 @@ codeunit 99000886 "Capable to Promise"
                 exit;
             LastRefOrderNo := "Ref. Order No.";
 
-            MfgSetup.Get;
+            MfgSetup.Get();
             MfgSetup.TestField("Planned Order Nos.");
 
             SetFilter("Ref. Order No.", '<>%1&<=%2', '', LastRefOrderNo);
@@ -357,6 +358,11 @@ codeunit 99000886 "Capable to Promise"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeReqLineInsert(var RequisitionLine: Record "Requisition Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReqLineModify(var RequisitionLine: Record "Requisition Line")
     begin
     end;
 }

@@ -109,6 +109,12 @@ page 134 "Posted Sales Credit Memo"
                     Importance = Promoted;
                     ToolTip = 'Specifies the date on which the credit memo was posted.';
                 }
+                field("Your Reference"; "Your Reference")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Importance = Additional;
+                    ToolTip = 'Specifies the customer''s reference. The contents will be printed on sales documents.';
+                }
                 field("Document Date"; "Document Date")
                 {
                     ApplicationArea = Basic, Suite;
@@ -626,6 +632,24 @@ page 134 "Posted Sales Credit Memo"
                     SalesCrMemoHeader := Rec;
                     CurrPage.SetSelectionFilter(SalesCrMemoHeader);
                     SalesCrMemoHeader.EmailRecords(true);
+                end;
+            }
+            action(AttachAsPDF)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Attach as PDF';
+                Image = PrintAttachment;
+                Promoted = true;
+                PromotedCategory = Category7;
+                ToolTip = 'Create a PDF file and attach it to the document.';
+
+                trigger OnAction()
+                var
+                    SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+                begin
+                    SalesCrMemoHeader := Rec;
+                    SalesCrMemoHeader.SetRecFilter();
+                    PrintToDocumentAttachment(SalesCrMemoHeader);
                 end;
             }
             action("&Navigate")

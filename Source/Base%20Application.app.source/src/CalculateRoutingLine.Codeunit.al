@@ -35,6 +35,7 @@ codeunit 99000774 "Calculate Routing Line"
         CalendarEntry: Record "Calendar Entry";
         CalendarMgt: Codeunit "Shop Calendar Management";
         UOMMgt: Codeunit "Unit of Measure Management";
+        RoutingTimeType: Enum "Routing Time Type";
         NextCapNeedLineNo: Integer;
         ProdStartingTime: Time;
         ProdEndingTime: Time;
@@ -69,9 +70,9 @@ codeunit 99000774 "Calculate Routing Line"
               ProdOrderRoutingLine."No.");
     end;
 
-    local procedure CreateCapNeed(NeedDate: Date; StartingTime: Time; EndingTime: Time; NeedQty: Decimal; TimeType: Option "Setup Time","Run Time"; Direction: Option Forward,Backward)
+    local procedure CreateCapNeed(NeedDate: Date; StartingTime: Time; EndingTime: Time; NeedQty: Decimal; TimeType: Enum "Routing Time Type"; Direction: Option Forward,Backward)
     begin
-        ProdOrderCapNeed.Init;
+        ProdOrderCapNeed.Init();
         ProdOrderCapNeed.Status := ProdOrder.Status;
         ProdOrderCapNeed."Prod. Order No." := ProdOrder."No.";
         ProdOrderCapNeed."Routing No." := ProdOrderRoutingLine."Routing No.";
@@ -96,6 +97,7 @@ codeunit 99000774 "Calculate Routing Line"
             ProdOrderRoutingLine."Expected Capacity Need" :=
               ProdOrderRoutingLine."Expected Capacity Need" + ProdOrderCapNeed."Needed Time (ms)";
         end;
+
 
         ProdOrderCapNeed."Time Type" := TimeType;
         if TimeType = TimeType::"Run Time" then
@@ -123,12 +125,48 @@ codeunit 99000774 "Calculate Routing Line"
 
         ProdOrderCapNeed.UpdateDatetime;
 
-        ProdOrderCapNeed.Insert;
+        OnBeforeProdOrderCapNeedInsert(ProdOrderCapNeed, ProdOrderRoutingLine, ProdOrder);
+        ProdOrderCapNeed.Insert();
 
         NextCapNeedLineNo := NextCapNeedLineNo + 1;
+
+        OnAfterCreateCapNeeded(
+            ProdOrderRoutingLine, NeedDate, NeedQty, RemainNeedQty, CalendarEntry, StartingTime, EndingTime, TimeType,
+            NextCapNeedLineNo, ConCurrCap, LotSize, FirstInBatch, Direction);
     end;
 
-    local procedure CreateLoadBack(TimeType: Option "Setup Time","Run Time","Wait Time","Move Time","Queue Time"; Write: Boolean)
+    local procedure InitProdOrderCapNeed(ProdOrder: Record "Production Order"; var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; var ProdOrderCapNeed: Record "Prod. Order Capacity Need"; NeedDate: Date; StartingTime: Time; EndingTime: Time; NeedQty: Decimal)
+    begin
+        ProdOrderCapNeed.Init();
+        ProdOrderCapNeed.Status := ProdOrder.Status;
+        ProdOrderCapNeed."Prod. Order No." := ProdOrder."No.";
+        ProdOrderCapNeed."Routing No." := ProdOrderRoutingLine."Routing No.";
+        ProdOrderCapNeed."Routing Reference No." := ProdOrderRoutingLine."Routing Reference No.";
+        ProdOrderCapNeed."Line No." := NextCapNeedLineNo;
+        ProdOrderCapNeed.Type := ProdOrderRoutingLine.Type;
+        ProdOrderCapNeed."No." := ProdOrderRoutingLine."No.";
+        ProdOrderCapNeed."Work Center No." := ProdOrderRoutingLine."Work Center No.";
+        ProdOrderCapNeed."Operation No." := ProdOrderRoutingLine."Operation No.";
+        ProdOrderCapNeed."Work Center Group Code" := ProdOrderRoutingLine."Work Center Group Code";
+        ProdOrderCapNeed.Date := NeedDate;
+        ProdOrderCapNeed."Starting Time" := StartingTime;
+        ProdOrderCapNeed."Ending Time" := EndingTime;
+        ProdOrderCapNeed."Needed Time" := NeedQty;
+        ProdOrderCapNeed."Needed Time (ms)" := NeedQty * CalendarMgt.TimeFactor(Workcenter."Unit of Measure Code");
+        ProdOrderCapNeed."Concurrent Capacities" := ConCurrCap;
+        ProdOrderCapNeed.Efficiency := CalendarEntry.Efficiency;
+        ProdOrderCapNeed."Requested Only" := false;
+        ProdOrderCapNeed.Active := true;
+        if ProdOrder.Status <> ProdOrder.Status::Simulated then begin
+            ProdOrderCapNeed."Allocated Time" := NeedQty;
+            ProdOrderRoutingLine."Expected Capacity Need" :=
+              ProdOrderRoutingLine."Expected Capacity Need" + ProdOrderCapNeed."Needed Time (ms)";
+        end;
+
+        OnAfterInitProdOrderCapNeed(ProdOrder, ProdOrderRoutingLine, ProdOrderCapNeed, NeedQty);
+    end;
+
+    local procedure CreateLoadBack(TimeType: Enum "Routing Time Type"; Write: Boolean)
     var
         OldCalendarEntry: Record "Calendar Entry";
         AvQtyBase: Decimal;
@@ -206,7 +244,7 @@ codeunit 99000774 "Calculate Routing Line"
         end;
     end;
 
-    local procedure CreateLoadForward(TimeType: Option "Setup Time","Run Time","Wait Time","Move Time","Queue Time"; Write: Boolean; LoadFactor: Decimal)
+    local procedure CreateLoadForward(TimeType: Enum "Routing Time Type"; Write: Boolean; LoadFactor: Decimal)
     var
         OldCalendarEntry: Record "Calendar Entry";
         AvQtyBase: Decimal;
@@ -215,6 +253,7 @@ codeunit 99000774 "Calculate Routing Line"
         RemainNeedQtyBase: Decimal;
         EndingTime: Time;
         StopLoop: Boolean;
+        IsHandled: Boolean;
     begin
         xConCurrCap := 1;
         if (RemainNeedQty = 0) and ((not FirstEntry) or (not Write) or WaitTimeOnly) then
@@ -252,8 +291,11 @@ codeunit 99000774 "Calculate Routing Line"
                     RelevantEfficiency := CalendarEntry.Efficiency
                 else
                     RelevantEfficiency := 100;
-                EndingTime :=
-                  CalendarEntry."Starting Time" + Round(AvQtyBase * 100 / RelevantEfficiency / ConCurrCap, 1, '>');
+
+                IsHandled := false;
+                OnCreateLoadForwardOnBeforeCalcEndingTime(EndingTime, CalendarEntry, AvQtyBase, RelevantEfficiency, ConCurrCap, IsHandled);
+                if not IsHandled then
+                    EndingTime := CalendarEntry."Starting Time" + Round(AvQtyBase * 100 / RelevantEfficiency / ConCurrCap, 1, '>');
 
                 if AvQtyBase * LoadFactor >= 0 then
                     RemainNeedQtyBase := RemainNeedQtyBase - AvQtyBase * LoadFactor;
@@ -302,7 +344,7 @@ codeunit 99000774 "Calculate Routing Line"
         end;
     end;
 
-    local procedure AvailableCapacity(CapType: Option "Work Center","Machine Center"; CapNo: Code[20]; StartingDateTime: DateTime; EndingDateTime: DateTime) AvQty: Decimal
+    local procedure AvailableCapacity(CapType: Enum "Capacity Type"; CapNo: Code[20]; StartingDateTime: DateTime; EndingDateTime: DateTime) AvQty: Decimal
     var
         CalendarEntry2: Record "Calendar Entry";
         ConCurrCapacity: Decimal;
@@ -336,7 +378,7 @@ codeunit 99000774 "Calculate Routing Line"
         exit(AvQty);
     end;
 
-    local procedure LoadCapBack(CapType: Option "Work Center","Machine Center"; CapNo: Code[20]; TimeType: Option "Setup Time","Run Time","Wait Time","Move Time","Queue Time"; Write: Boolean)
+    local procedure LoadCapBack(CapType: Enum "Capacity Type"; CapNo: Code[20]; TimeType: Enum "Routing Time Type"; Write: Boolean)
     begin
         ProdOrderRoutingLine."Starting Date" := ProdEndingDate;
         ProdOrderRoutingLine."Starting Time" := ProdEndingTime;
@@ -353,11 +395,18 @@ codeunit 99000774 "Calculate Routing Line"
         TestForError(Text001, Text002, ProdOrderRoutingLine."Starting Date");
     end;
 
-    local procedure LoadCapForward(CapType: Option "Work Center","Machine Center"; CapNo: Code[20]; TimeType: Option "Setup Time","Run Time","Wait Time","Move Time","Queue Time"; Write: Boolean)
+    local procedure LoadCapForward(CapType: Enum "Capacity Type"; CapNo: Code[20]; TimeType: Enum "Routing Time Type"; Write: Boolean)
     var
         TotalAvailCapacity: Decimal;
         LoadFactor: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeLoadCapForward(ProdOrderRoutingLine, CapType, CapNo, TimeType, ProdStartingDate, ProdStartingTime, IsHandled);
+        if IsHandled then
+            exit;
+
+
         ProdOrderRoutingLine."Ending Date" := ProdStartingDate;
         ProdOrderRoutingLine."Ending Time" := ProdStartingTime;
 
@@ -393,9 +442,14 @@ codeunit 99000774 "Calculate Routing Line"
         TestForError(Text003, Text004, ProdOrderRoutingLine."Ending Date");
     end;
 
-    local procedure CalcMoveAndWaitBack()
+    local procedure CalcMove()
+    var
+        IsHandled: Boolean;
     begin
-        UpdateDates := true;
+        IsHandled := false;
+        OnBeforeCalcMove(ProdOrderRoutingLine, WorkCenter, ProdEndingDate, ProdEndingTime, UpdateDates, IsHandled);
+        if IsHandled then
+            exit;
 
         RemainNeedQty :=
           Round(
@@ -404,14 +458,26 @@ codeunit 99000774 "Calculate Routing Line"
             CalendarMgt.TimeFactor(Workcenter."Unit of Measure Code"),
             Workcenter."Calendar Rounding Precision");
 
-        LoadCapBack(ProdOrderRoutingLine.Type, ProdOrderRoutingLine."No.", 3, false);
+        LoadCapBack(ProdOrderRoutingLine.Type, ProdOrderRoutingLine."No.", RoutingTimeType::"Move Time", false);
+    end;
+
+    local procedure CalcWaitBack()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCalcWaitBack(ProdOrderRoutingLine, WorkCenter, ProdEndingDate, ProdEndingTime, UpdateDates, IsHandled);
+        if IsHandled then
+            exit;
+
         RemainNeedQty :=
           Round(
             ProdOrderRoutingLine."Wait Time" *
             CalendarMgt.TimeFactor(ProdOrderRoutingLine."Wait Time Unit of Meas. Code") /
-            CalendarMgt.TimeFactor(Workcenter."Unit of Measure Code"),
+            CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code"),
             Workcenter."Calendar Rounding Precision");
-        LoadCapBack(ProdOrderRoutingLine.Type, ProdOrderRoutingLine."No.", 2, false);
+
+        LoadCapBack(ProdOrderRoutingLine.Type, ProdOrderRoutingLine."No.", RoutingTimeType::"Wait Time", false);
     end;
 
     local procedure GetSendAheadStartingTime(ProdOrderRoutingLine2: Record "Prod. Order Routing Line"; var SendAheadLotSize: Decimal): Boolean
@@ -447,7 +513,7 @@ codeunit 99000774 "Calculate Routing Line"
                 TotalLotSize := TotalLotSize + SendAheadLotSize;
             end;
 
-            ProdOrderCapNeed2.Reset;
+            ProdOrderCapNeed2.Reset();
             ProdOrderCapNeed2.SetCurrentKey(Status, "Prod. Order No.", "Routing Reference No.", "Operation No.", Date, "Starting Time");
             ProdOrderCapNeed2.SetRange(Status, Status);
             ProdOrderCapNeed2.SetRange("Prod. Order No.", "Prod. Order No.");
@@ -525,8 +591,8 @@ codeunit 99000774 "Calculate Routing Line"
         then begin
             Clear(ProdOrderRoutingLine3);
 
-            TmpProdOrderRtngLine.Reset;
-            TmpProdOrderRtngLine.DeleteAll;
+            TmpProdOrderRtngLine.Reset();
+            TmpProdOrderRtngLine.DeleteAll();
 
             SetRoutingLineFilters(ProdOrderRoutingLine, ProdOrderRoutingLine2);
             ProdOrderRoutingLine2.SetFilter("Operation No.", ProdOrderRoutingLine."Next Operation No.");
@@ -536,7 +602,7 @@ codeunit 99000774 "Calculate Routing Line"
                     GetSendAheadStartingTime(ProdOrderRoutingLine2, SendAheadLotSize);
 
                     TmpProdOrderRtngLine.Copy(ProdOrderRoutingLine2);
-                    TmpProdOrderRtngLine.Insert;
+                    TmpProdOrderRtngLine.Insert();
 
                     SetMinDateTime(ProdEndingDate, ProdEndingTime, ProdStartingDate, ProdStartingTime);
                     ProdOrderRoutingLine3 := ProdOrderRoutingLine2;
@@ -545,7 +611,7 @@ codeunit 99000774 "Calculate Routing Line"
                 Workcenter2.Get(ProdOrderRoutingLine3."Work Center No.");
                 ProdOrderRoutingLine3."Critical Path" := true;
                 ProdOrderRoutingLine3.UpdateDatetime;
-                ProdOrderRoutingLine3.Modify;
+                ProdOrderRoutingLine3.Modify();
                 if ProdOrderRoutingLine3.Type = ProdOrderRoutingLine3.Type::"Machine Center" then begin
                     MachineCenter.Get(ProdOrderRoutingLine3."No.");
                     Workcenter2."Queue Time" := MachineCenter."Queue Time";
@@ -584,7 +650,9 @@ codeunit 99000774 "Calculate Routing Line"
 
         UpdateDates := true;
 
-        CalcMoveAndWaitBack;
+        CalcMove();
+
+        CalcWaitBack();
 
         if ProdOrderRoutingLine."Schedule Manually" then // Move and wait time has been calculated
             exit;
@@ -646,6 +714,8 @@ codeunit 99000774 "Calculate Routing Line"
             UpdateDatetime;
             Modify;
         end;
+
+        OnAfterCalcRoutingLineBack(ProdOrderRoutingLine, ProdOrderLine);
     end;
 
     local procedure GetSendAheadEndingTime(ProdOrderRoutingLine2: Record "Prod. Order Routing Line"; var SendAheadLotSize: Decimal): Boolean
@@ -685,7 +755,7 @@ codeunit 99000774 "Calculate Routing Line"
                 TotalLotSize += SendAheadLotSize;
             end;
 
-            ProdOrderCapNeed2.Reset;
+            ProdOrderCapNeed2.Reset();
             ProdOrderCapNeed2.SetCurrentKey(Status, "Prod. Order No.", "Routing Reference No.", "Operation No.", Date, "Starting Time");
             ProdOrderCapNeed2.SetRange(Status, Status);
             ProdOrderCapNeed2.SetRange("Prod. Order No.", "Prod. Order No.");
@@ -727,13 +797,13 @@ codeunit 99000774 "Calculate Routing Line"
             ProdStartingDate := "Starting Date";
             ProdStartingTime := "Starting Time";
             RemainNeedQty := SetupTime;
-            LoadCapForward(Type, "No.", 0, false);
+            LoadCapForward(Type, "No.", RoutingTimeType::"Setup Time", false);
             RemainNeedQty := RunTime;
-            LoadCapForward(Type, "No.", 1, false);
+            LoadCapForward(Type, "No.", RoutingTimeType::"Run Time", false);
             RemainNeedQty := WaitTime;
-            LoadCapForward(Type, "No.", 2, false);
+            LoadCapForward(Type, "No.", RoutingTimeType::"Wait Time", false);
             RemainNeedQty := MoveTime;
-            LoadCapForward(Type, "No.", 3, false);
+            LoadCapForward(Type, "No.", RoutingTimeType::"Move Time", false);
             ProdOrderRoutingLine := xProdOrderRoutingLine;
 
             "Starting Date" := ProdStartingDate;
@@ -829,8 +899,8 @@ codeunit 99000774 "Calculate Routing Line"
         then begin
             Clear(ProdOrderRoutingLine3);
 
-            TmpProdOrderRtngLine.Reset;
-            TmpProdOrderRtngLine.DeleteAll;
+            TmpProdOrderRtngLine.Reset();
+            TmpProdOrderRtngLine.DeleteAll();
 
             SetRoutingLineFilters(ProdOrderRoutingLine, ProdOrderRoutingLine2);
             ProdOrderRoutingLine2.SetFilter("Operation No.", ProdOrderRoutingLine."Previous Operation No.");
@@ -840,7 +910,7 @@ codeunit 99000774 "Calculate Routing Line"
                     GetSendAheadEndingTime(ProdOrderRoutingLine2, SendAheadLotSize);
 
                     TmpProdOrderRtngLine.Copy(ProdOrderRoutingLine2);
-                    TmpProdOrderRtngLine.Insert;
+                    TmpProdOrderRtngLine.Insert();
 
                     SetMaxDateTime(ProdStartingDate, ProdStartingTime, ProdEndingDate, ProdEndingTime);
                     ProdOrderRoutingLine3 := ProdOrderRoutingLine2;
@@ -872,7 +942,7 @@ codeunit 99000774 "Calculate Routing Line"
             if ProdOrderRoutingLine3."Prod. Order No." <> '' then begin
                 ProdOrderRoutingLine3."Critical Path" := true;
                 ProdOrderRoutingLine3.UpdateDatetime;
-                ProdOrderRoutingLine3.Modify;
+                ProdOrderRoutingLine3.Modify();
             end;
         end else begin
             TotalLotSize := MaxLotSize;
@@ -959,6 +1029,8 @@ codeunit 99000774 "Calculate Routing Line"
             UpdateDatetime;
             Modify;
         end;
+
+        OnAfterCalcRoutingLineForward(ProdOrderRoutingLine, ProdOrderLine);
     end;
 
     local procedure CalculateRoutingLineFixed()
@@ -983,7 +1055,7 @@ codeunit 99000774 "Calculate Routing Line"
         ProdOrderRoutingLine."Ending Time" := FixedProdOrderRoutingLine."Ending Time";
         ProdOrderRoutingLine."Ending Date" := FixedProdOrderRoutingLine."Ending Date";
         ProdOrderRoutingLine.UpdateDatetime;
-        ProdOrderRoutingLine.Modify;
+        ProdOrderRoutingLine.Modify();
     end;
 
     procedure CalculateRoutingLine(var ProdOrderRoutingLine2: Record "Prod. Order Routing Line"; Direction: Option Forward,Backward; CalcStartEndDate: Boolean)
@@ -997,7 +1069,7 @@ codeunit 99000774 "Calculate Routing Line"
         ConCurrCapacity: Decimal;
         IsHandled: Boolean;
     begin
-        MfgSetup.Get;
+        MfgSetup.Get();
 
         ProdOrderRoutingLine := ProdOrderRoutingLine2;
 
@@ -1015,14 +1087,14 @@ codeunit 99000774 "Calculate Routing Line"
         ProdOrderRoutingLine."Expected Capacity Ovhd. Cost" := 0;
         ProdOrderRoutingLine."Expected Capacity Need" := 0;
 
-        ProdOrderCapNeed.Reset;
+        ProdOrderCapNeed.Reset();
         ProdOrderCapNeed.SetRange(Status, ProdOrderRoutingLine.Status);
         ProdOrderCapNeed.SetRange("Prod. Order No.", ProdOrderRoutingLine."Prod. Order No.");
         ProdOrderCapNeed.SetRange("Requested Only", false);
         ProdOrderCapNeed.SetRange("Routing No.", ProdOrderRoutingLine."Routing No.");
         ProdOrderCapNeed.SetRange("Routing Reference No.", ProdOrderRoutingLine."Routing Reference No.");
         ProdOrderCapNeed.SetRange("Operation No.", ProdOrderRoutingLine."Operation No.");
-        ProdOrderCapNeed.DeleteAll;
+        ProdOrderCapNeed.DeleteAll();
 
         NextCapNeedLineNo := 1;
 
@@ -1094,23 +1166,24 @@ codeunit 99000774 "Calculate Routing Line"
 
         CalcExpectedCost(ProdOrderRoutingLine, TotalQtyPerOperation, TotalCapacityPerOperation);
 
-        OnBeforeScheduleRoutingLine(ProdOrderRoutingLine);
+        IsHandled := false;
+        OnBeforeScheduleRoutingLine(ProdOrderRoutingLine, CalcStartEndDate, IsHandled);
+        if not IsHandled then
+            if ProdOrderRoutingLine."Schedule Manually" then
+                CalculateRoutingLineFixed()
+            else begin
+                if Direction = Direction::Backward then
+                    CalcRoutingLineBack(CalcStartEndDate)
+                else
+                    CalcRoutingLineForward(CalcStartEndDate);
+            end;
 
-        if ProdOrderRoutingLine."Schedule Manually" then
-            CalculateRoutingLineFixed
-        else begin
-            if Direction = Direction::Backward then
-                CalcRoutingLineBack(CalcStartEndDate)
-            else
-                CalcRoutingLineForward(CalcStartEndDate);
-        end;
-
-        OnAfterCalculateRoutingLine(ProdOrderRoutingLine);
+        OnAfterCalculateRoutingLine(ProdOrderRoutingLine, Direction);
 
         ProdOrderRoutingLine2 := ProdOrderRoutingLine;
     end;
 
-    local procedure FinitelyLoadCapBack(TimeType: Option "Setup Time","Run Time"; ConstrainedCapacity: Record "Capacity Constrained Resource"; ResourceIsConstrained: Boolean; ParentWorkCenter: Record "Capacity Constrained Resource"; ParentIsConstrained: Boolean)
+    local procedure FinitelyLoadCapBack(TimeType: Enum "Routing Time Type"; ConstrainedCapacity: Record "Capacity Constrained Resource"; ResourceIsConstrained: Boolean; ParentWorkCenter: Record "Capacity Constrained Resource"; ParentIsConstrained: Boolean)
     var
         LastProdOrderCapNeed: Record "Prod. Order Capacity Need";
         AvailTime: Decimal;
@@ -1235,7 +1308,7 @@ codeunit 99000774 "Calculate Routing Line"
             until false;
     end;
 
-    local procedure FinitelyLoadCapForward(TimeType: Option "Setup Time","Run Time"; ConstrainedCapacity: Record "Capacity Constrained Resource"; ResourceIsConstrained: Boolean; ParentWorkCenter: Record "Capacity Constrained Resource"; ParentIsConstrained: Boolean)
+    local procedure FinitelyLoadCapForward(TimeType: Enum "Routing Time Type"; ConstrainedCapacity: Record "Capacity Constrained Resource"; ResourceIsConstrained: Boolean; ParentWorkCenter: Record "Capacity Constrained Resource"; ParentIsConstrained: Boolean)
     var
         NextProdOrderCapNeed: Record "Prod. Order Capacity Need";
         AvailTime: Decimal;
@@ -1653,7 +1726,7 @@ codeunit 99000774 "Calculate Routing Line"
         DampTime := Round(Max(0, DampTime), 1);
     end;
 
-    procedure CalcAvailQtyBase(var CalendarEntry: Record "Calendar Entry"; ProdStartDate: Date; ProdStartTime: Time; TimeType: Option "Setup Time","Run Time","Wait Time","Move Time","Queue Time"; ConCurrCap: Decimal; IsForward: Boolean; TimeFactor: Decimal; Rounding: Decimal) AvQtyBase: Decimal
+    procedure CalcAvailQtyBase(var CalendarEntry: Record "Calendar Entry"; ProdStartDate: Date; ProdStartTime: Time; TimeType: Enum "Routing Time Type"; ConCurrCap: Decimal; IsForward: Boolean; TimeFactor: Decimal; Rounding: Decimal) AvQtyBase: Decimal
     var
         CalendarStartTime: Time;
         CalendarEndTime: Time;
@@ -1775,7 +1848,12 @@ codeunit 99000774 "Calculate Routing Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCalculateRoutingLine(var ProdOrderRoutingLine: Record "Prod. Order Routing Line")
+    local procedure OnAfterCalculateRoutingLine(var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; Direction: Enum "Transfer Direction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitProdOrderCapNeed(ProdOrder: Record "Production Order"; var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; var ProdOrderCapNeed: Record "Prod. Order Capacity Need"; var NeedQty: Decimal)
     begin
     end;
 
@@ -1790,7 +1868,42 @@ codeunit 99000774 "Calculate Routing Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeScheduleRoutingLine(var ProdOrderRoutingLine: Record "Prod. Order Routing Line")
+    local procedure OnAfterCalcRoutingLineBack(var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcRoutingLineForward(var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateCapNeeded(ProdOrderRoutingLine: Record "Prod. Order Routing Line"; NeedDate: Date; NeedQty: Decimal; RemainNeedQty: Decimal; CalendarEntry: Record "Calendar Entry"; StartingTime: Time; EndingTime: Time; TimeType: Integer; var NextCapNeedLineNo: Integer; ConCurrCap: Decimal; LotSize: Decimal; FirstInBatch: Boolean; Direction: Integer);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLoadCapForward(var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; CapType: Enum "Capacity Type"; CapNo: Code[20]; TimeType: Enum "Routing Time Type"; var ProdStartingDate: Date; var ProdStartingTime: Time; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProdOrderCapNeedInsert(var ProdOrderCapNeed: Record "Prod. Order Capacity Need"; ProdOrderRoutingLine: Record "Prod. Order Routing Line"; ProdOrder: Record "Production Order");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeScheduleRoutingLine(var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; var CalcStartEndDate: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcMove(var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; WorkCenter: Record "Work Center"; var ProdEndingDate: Date; var ProdEndingTime: Time; var UpdateDates: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcWaitBack(var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; WorkCenter: Record "Work Center"; var ProdEndingDate: Date; var ProdEndingTime: Time; var UpdateDates: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -1801,6 +1914,11 @@ codeunit 99000774 "Calculate Routing Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalculateRoutingLineOnBeforeCalcExpectedOperOutput(var ProdOrderLine: Record "Prod. Order Line"; var ExpectedOperOutput: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateLoadForwardOnBeforeCalcEndingTime(var EndingTime: Time; CalendarEntry: Record "Calendar Entry"; AvQtyBase: Decimal; RelevantEfficiency: Decimal; ConCurrCap: Decimal; var IsHandled: Boolean)
     begin
     end;
 }

@@ -104,7 +104,7 @@ page 5741 "Transfer Order Subform"
                         TestField("Item No.");
                         TransShptLine.SetCurrentKey("Transfer Order No.", "Item No.", "Shipment Date");
                         TransShptLine.SetRange("Transfer Order No.", "Document No.");
-                        TransShptLine.SetRange("Item No.", "Item No.");
+                        TransShptLine.SetRange("Line No.", "Line No.");
                         PAGE.RunModal(0, TransShptLine);
                     end;
                 }
@@ -129,7 +129,7 @@ page 5741 "Transfer Order Subform"
                         TestField("Item No.");
                         TransRcptLine.SetCurrentKey("Transfer Order No.", "Item No.", "Receipt Date");
                         TransRcptLine.SetRange("Transfer Order No.", "Document No.");
-                        TransRcptLine.SetRange("Item No.", "Item No.");
+                        TransRcptLine.SetRange("Line No.", "Line No.");
                         PAGE.RunModal(0, TransRcptLine);
                     end;
                 }
@@ -427,7 +427,7 @@ page 5741 "Transfer Order Subform"
     var
         ReserveTransferLine: Codeunit "Transfer Line-Reserve";
     begin
-        Commit;
+        Commit();
         if not ReserveTransferLine.DeleteLineConfirm(Rec) then
             exit(false);
         ReserveTransferLine.DeleteLine(Rec);

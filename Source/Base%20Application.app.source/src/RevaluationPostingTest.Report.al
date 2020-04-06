@@ -128,10 +128,10 @@ report 5812 "Revaluation Posting - Test"
                     begin
                         if Number = 1 then begin
                             if not DimSetEntry.FindSet then
-                                CurrReport.Break;
+                                CurrReport.Break();
                         end else
                             if not Continue then
-                                CurrReport.Break;
+                                CurrReport.Break();
 
                         Clear(DimText);
                         Continue := false;
@@ -154,7 +154,7 @@ report 5812 "Revaluation Posting - Test"
                     trigger OnPreDataItem()
                     begin
                         if not ShowDim then
-                            CurrReport.Break;
+                            CurrReport.Break();
                         DimSetEntry.SetRange("Dimension Set ID", "Item Journal Line"."Dimension Set ID");
                     end;
                 }
@@ -185,6 +185,8 @@ report 5812 "Revaluation Posting - Test"
                     InvtPeriodEndDate: Date;
                     TempErrorText: Text[250];
                 begin
+                    OnBeforeItemJournalLineOnAfterGetRecord("Item Journal Line", ErrorCounter, ErrorText);
+
                     if ("Item No." = '') and (Quantity = 0) then
                         exit;
 
@@ -259,6 +261,8 @@ report 5812 "Revaluation Posting - Test"
                     No[2] := "Salespers./Purch. Code";
                     if not DimMgt.CheckDimValuePosting(TableID, No, "Dimension Set ID") then
                         AddError(DimMgt.GetDimValuePostingErr);
+
+                    OnAfterItemJournalLineOnAfterGetRecord("Item Journal Line", ErrorCounter, ErrorText);
                 end;
 
                 trigger OnPreDataItem()
@@ -277,7 +281,7 @@ report 5812 "Revaluation Posting - Test"
             begin
                 ItemJnlTemplate.Get("Journal Template Name");
                 if ItemJnlTemplate.Type <> ItemJnlTemplate.Type::Revaluation then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
             end;
         }
     }
@@ -315,8 +319,8 @@ report 5812 "Revaluation Posting - Test"
     trigger OnPreReport()
     begin
         ItemJnlLineFilter := "Item Journal Line".GetFilters;
-        GLSetup.Get;
-        InvtSetup.Get;
+        GLSetup.Get();
+        InvtSetup.Get();
     end;
 
     var
@@ -356,7 +360,7 @@ report 5812 "Revaluation Posting - Test"
         DimensionsCaptionLbl: Label 'Dimensions';
         ErrorText_Number_CaptionLbl: Label 'Warning!';
 
-    local procedure AddError(Text: Text[250])
+    procedure AddError(Text: Text[250])
     begin
         ErrorCounter := ErrorCounter + 1;
         ErrorText[ErrorCounter] := Text;
@@ -365,6 +369,16 @@ report 5812 "Revaluation Posting - Test"
     procedure InitializeRequest(NewShowDim: Boolean)
     begin
         ShowDim := NewShowDim;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterItemJournalLineOnAfterGetRecord(var ItemJournalLine: Record "Item Journal Line"; var ErrorCounter: Integer; ErrorText: array[30] of Text[250])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeItemJournalLineOnAfterGetRecord(var ItemJournalLine: Record "Item Journal Line"; var ErrorCounter: Integer; ErrorText: array[30] of Text[250])
+    begin
     end;
 }
 

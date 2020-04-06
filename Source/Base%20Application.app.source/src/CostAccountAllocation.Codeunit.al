@@ -44,7 +44,7 @@ codeunit 1104 "Cost Account Allocation"
             repeat
                 Window.Update(2, CostAllocationSource.ID);
 
-                CostAllocationTarget.Reset;
+                CostAllocationTarget.Reset();
                 CostAllocationTarget.SetRange(ID, CostAllocationSource.ID);
                 CostAllocationTarget.SetFilter(Base, '<>%1', CostAllocationTarget.Base::Static);
                 if CostAllocationTarget.FindSet then
@@ -64,7 +64,7 @@ codeunit 1104 "Cost Account Allocation"
     var
         CostAllocationTarget: Record "Cost Allocation Target";
     begin
-        CostAllocationTarget.Reset;
+        CostAllocationTarget.Reset();
         CostAllocationTarget.SetRange(ID, CostAllocationSource.ID);
         CostAllocationTarget.SetFilter(Base, '<>%1', CostAllocationTarget.Base::Static);
         if CostAllocationTarget.FindSet then
@@ -76,7 +76,14 @@ codeunit 1104 "Cost Account Allocation"
     end;
 
     procedure CalcLineShare(var CostAllocationTarget: Record "Cost Allocation Target")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcLineShare(CostAllocationTarget, IsHandled);
+        if IsHandled then
+            exit;
+
         with CostAllocationTarget do begin
             TotalShare := 0;
             CalcDateFilter(CostAllocationTarget);
@@ -177,7 +184,7 @@ codeunit 1104 "Cost Account Allocation"
         Employee.SetRange(Status, Employee.Status::Active);
         Employee.SetFilter("Cost Center Code", CostAllocationTarget."Cost Center Filter");
         Employee.SetFilter("Cost Object Code", CostAllocationTarget."Cost Object Filter");
-        TotalShare := Employee.Count;
+        TotalShare := Employee.Count();
     end;
 
     local procedure CalcItemSoldQtyShare(CostAllocationTarget: Record "Cost Allocation Target")
@@ -256,8 +263,14 @@ codeunit 1104 "Cost Account Allocation"
         YearStart: Date;
         NextYearStart: Date;
         LastYearStart: Date;
+        IsHandled: Boolean;
     begin
-        AccPeriod.Reset;
+        IsHandled := FALSE;
+        OnBeforeCalcDateFilter(CostAllocationTarget, StartDate, EndDate, IsHandled);
+        if IsHandled then
+            exit;
+
+        AccPeriod.Reset();
         StartDate := 0D;
         EndDate := DMY2Date(31, 12, 9999);
 
@@ -378,7 +391,7 @@ codeunit 1104 "Cost Account Allocation"
     var
         CostAccSetup: Record "Cost Accounting Setup";
     begin
-        CostAccSetup.Get;
+        CostAccSetup.Get();
         DimensionManagement.ClearDimSetFilter;
         FilterSet :=
           SetDimFilter(CostAccSetup."Cost Center Dimension", CostAllocationTarget."Cost Center Filter") or
@@ -397,5 +410,16 @@ codeunit 1104 "Cost Account Allocation"
     begin
         ControlTotalShare := TotalShare;
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcDateFilter(CostAllocationTarget: Record "Cost Allocation Target"; var StartDate: Date; var EndDate: Date; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcLineShare(CostAllocationTarget: Record "Cost Allocation Target"; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 

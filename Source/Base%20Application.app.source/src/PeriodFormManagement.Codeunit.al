@@ -6,10 +6,10 @@ codeunit 359 PeriodFormManagement
     end;
 
     var
-        Text000: Label '<Week>.<Year4>';
-        Text001: Label '<Month Text,3> <Year4>';
-        Text002: Label '<Quarter>/<Year4>';
-        Text003: Label '<Year4>';
+        Text000: Label '<Week>.<Year4>', Locked = true;
+        Text001: Label '<Month Text,3> <Year4>', Locked = true;
+        Text002: Label '<Quarter>/<Year4>', Locked = true;
+        Text003: Label '<Year4>', Locked = true;
         AccountingPeriod: Record "Accounting Period";
         AccountingPeriodMgt: Codeunit "Accounting Period Mgt.";
 
@@ -135,7 +135,7 @@ codeunit 359 PeriodFormManagement
 
     local procedure CopyAccountingPeriod(var Calendar: Record Date)
     begin
-        Calendar.Init;
+        Calendar.Init();
         Calendar."Period Start" := AccountingPeriod."Starting Date";
         Calendar."Period Name" := AccountingPeriod.Name;
         if AccountingPeriod.IsEmpty then
@@ -187,6 +187,27 @@ codeunit 359 PeriodFormManagement
         end;
         Period.SetRange("Period Start", StartDate, EndDate);
         exit(Period.GetFilter("Period Start"));
+    end;
+
+    procedure FindPeriod(var Item: Record Item; SearchText: Text[3]; PeriodType: Option Day,Week,Month,Quarter,Year,"Accounting Period"; AmountType: Option "Net Change","Balance at Date")
+    var
+        Calendar: Record Date;
+    begin
+        with Item do begin
+            if GetFilter("Date Filter") <> '' then begin
+                Calendar.SetFilter("Period Start", GetFilter("Date Filter"));
+                if not FindDate('+', Calendar, PeriodType) then
+                    FindDate('+', Calendar, PeriodType::Day);
+                Calendar.SetRange("Period Start");
+            end;
+            FindDate(SearchText, Calendar, PeriodType);
+            if AmountType = AmountType::"Net Change" then begin
+                SetRange("Date Filter", Calendar."Period Start", Calendar."Period End");
+                if GetRangeMin("Date Filter") = GetRangeMax("Date Filter") then
+                    SetRange("Date Filter", GetRangeMin("Date Filter"));
+            end else
+                SetRange("Date Filter", 0D, Calendar."Period End");
+        end;
     end;
 
     procedure FindPeriodOnMatrixPage(var DateFilter: Text; var InternalDateFilter: Text; SearchText: Text[3]; PeriodType: Option Day,Week,Month,Quarter,Year,"Accounting Period"; UpdateDateFilter: Boolean)

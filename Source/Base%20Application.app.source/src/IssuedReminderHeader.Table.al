@@ -310,12 +310,12 @@ table 297 "Issued Reminder Header"
     trigger OnDelete()
     begin
         TestField("No. Printed");
-        LockTable;
+        LockTable();
         ReminderIssue.DeleteIssuedReminderLines(Rec);
 
         ReminderCommentLine.SetRange(Type, ReminderCommentLine.Type::"Issued Reminder");
         ReminderCommentLine.SetRange("No.", "No.");
-        ReminderCommentLine.DeleteAll;
+        ReminderCommentLine.DeleteAll();
     end;
 
     var
@@ -355,14 +355,17 @@ table 297 "Issued Reminder Header"
             DocumentSendingProfile.TrySendToPrinter(
               DummyReportSelections.Usage::Reminder, Rec,
               IssuedReminderHeaderToSend.FieldNo("Customer No."), ShowRequestForm);
+
+        OnAfterPrintRecords(Rec, ShowRequestForm, SendAsEmail, HideDialog);
     end;
 
     procedure Navigate()
     var
-        NavigateForm: Page Navigate;
+        NavigatePage: Page Navigate;
     begin
-        NavigateForm.SetDoc("Posting Date", "No.");
-        NavigateForm.Run;
+        NavigatePage.SetDoc("Posting Date", "No.");
+        NavigatePage.SetRec(Rec);
+        NavigatePage.Run;
     end;
 
     procedure IncrNoPrinted()
@@ -384,7 +387,7 @@ table 297 "Issued Reminder Header"
     begin
         exit(FieldCaption("VAT Registration No."));
     end;
-    
+
     procedure CalculateLineFeeVATAmount(): Decimal
     var
         IssuedReminderLine: Record "Issued Reminder Line";
@@ -394,6 +397,11 @@ table 297 "Issued Reminder Header"
         IssuedReminderLine.SetRange(Type, IssuedReminderLine.Type::"Line Fee");
         IssuedReminderLine.CalcSums("VAT Amount");
         exit(IssuedReminderLine."VAT Amount");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPrintRecords(var IssuedReminderHeader: Record "Issued Reminder Header"; ShowRequestForm: Boolean; SendAsEmail: Boolean; HideDialog: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]

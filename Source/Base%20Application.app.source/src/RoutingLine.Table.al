@@ -236,7 +236,7 @@ table 99000764 "Routing Line"
                         RtngTool."Line No." := StdTaskTool."Line No.";
                         RtngTool."No." := StdTaskTool."No.";
                         RtngTool.Description := StdTaskTool.Description;
-                        RtngTool.Insert;
+                        RtngTool.Insert();
                     until StdTaskTool.Next = 0;
 
                 StdTaskPersonnel.SetRange("Standard Task Code", "Standard Task Code");
@@ -248,7 +248,7 @@ table 99000764 "Routing Line"
                         RtngPersonnel."Line No." := StdTaskPersonnel."Line No.";
                         RtngPersonnel."No." := StdTaskPersonnel."No.";
                         RtngPersonnel.Description := StdTaskPersonnel.Description;
-                        RtngPersonnel.Insert;
+                        RtngPersonnel.Insert();
                     until StdTaskPersonnel.Next = 0;
 
                 StdTaskQltyMeasure.SetRange("Standard Task Code", "Standard Task Code");
@@ -263,7 +263,7 @@ table 99000764 "Routing Line"
                         RtngQltyMeasure."Min. Value" := StdTaskQltyMeasure."Min. Value";
                         RtngQltyMeasure."Max. Value" := StdTaskQltyMeasure."Max. Value";
                         RtngQltyMeasure."Mean Tolerance" := StdTaskQltyMeasure."Mean Tolerance";
-                        RtngQltyMeasure.Insert;
+                        RtngQltyMeasure.Insert();
                     until StdTaskQltyMeasure.Next = 0;
 
                 StdTaskComment.SetRange("Standard Task Code", "Standard Task Code");
@@ -274,7 +274,7 @@ table 99000764 "Routing Line"
                         RtngComment."Operation No." := "Operation No.";
                         RtngComment."Line No." := StdTaskComment."Line No.";
                         RtngComment.Comment := StdTaskComment.Text;
-                        RtngComment.Insert;
+                        RtngComment.Insert();
                     until StdTaskComment.Next = 0;
             end;
         }
@@ -384,6 +384,8 @@ table 99000764 "Routing Line"
         StdTaskPersonnel: Record "Standard Task Personnel";
         StdTaskQltyMeasure: Record "Standard Task Quality Measure";
         StdTaskComment: Record "Standard Task Description";
+        CannotDeleteCertifiedRoutingExistsErr: Label 'You cannot delete %1 %2 because there is at least one certified routing associated with it.', Comment = '%1 = Routing Line Type option; %2 = No.';
+        CannotDeleteCertifiedRoutingVersionExistsErr: Label 'You cannot delete %1 %2 because there is at least one certified routing version associated with it.', Comment = '%1 = Routing Line Type option; %2 = No.';
 
     procedure TestStatus()
     var
@@ -415,22 +417,22 @@ table 99000764 "Routing Line"
         RtngTool.SetRange("Routing No.", "Routing No.");
         RtngTool.SetRange("Version Code", "Version Code");
         RtngTool.SetRange("Operation No.", "Operation No.");
-        RtngTool.DeleteAll;
+        RtngTool.DeleteAll();
 
         RtngPersonnel.SetRange("Routing No.", "Routing No.");
         RtngPersonnel.SetRange("Version Code", "Version Code");
         RtngPersonnel.SetRange("Operation No.", "Operation No.");
-        RtngPersonnel.DeleteAll;
+        RtngPersonnel.DeleteAll();
 
         RtngQltyMeasure.SetRange("Routing No.", "Routing No.");
         RtngQltyMeasure.SetRange("Version Code", "Version Code");
         RtngQltyMeasure.SetRange("Operation No.", "Operation No.");
-        RtngQltyMeasure.DeleteAll;
+        RtngQltyMeasure.DeleteAll();
 
         RtngComment.SetRange("Routing No.", "Routing No.");
         RtngComment.SetRange("Version Code", "Version Code");
         RtngComment.SetRange("Operation No.", "Operation No.");
-        RtngComment.DeleteAll;
+        RtngComment.DeleteAll();
 
         OnAfterDeleteRelations(Rec);
     end;
@@ -503,6 +505,27 @@ table 99000764 "Routing Line"
         SetRange("Routing No.", RtngHeaderNo);
         SetRange("Version Code", RtngVersionCode);
         exit(FindSet);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckCertifiedRouting(RoutingLineType: Option; No: Code[20])
+    var
+        RoutingHeader: Record "Routing Header";
+        RoutingVersion: Record "Routing Version";
+    begin
+        SetRange(Type, RoutingLineType);
+        SetRange("No.", No);
+        if Find('-') then
+            repeat
+                if RoutingHeader.Get("Routing No.") and
+                   (RoutingHeader.Status = RoutingHeader.Status::Certified)
+                then
+                    Error(CannotDeleteCertifiedRoutingExistsErr, Type, "No.");
+                if RoutingVersion.Get("Routing No.", "Version Code") and
+                   (RoutingVersion.Status = RoutingVersion.Status::Certified)
+                then
+                    Error(CannotDeleteCertifiedRoutingVersionExistsErr, Type, "No.");
+            until Next() = 0;
     end;
 
     [IntegrationEvent(false, false)]

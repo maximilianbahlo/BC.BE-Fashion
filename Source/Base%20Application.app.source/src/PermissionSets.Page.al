@@ -102,9 +102,11 @@ page 9802 "Permission Sets"
 
                     trigger OnAction()
                     var
+                        AggregatePermissionSet: Record "Aggregate Permission Set";
                         PermissionPagesMgt: Codeunit "Permission Pages Mgt.";
                     begin
-                        PermissionPagesMgt.ShowPermissions(Scope, "App ID", "Role ID", false);
+                        GetSelectionFilter(AggregatePermissionSet);
+                        PermissionPagesMgt.ShowPermissions(AggregatePermissionSet, false)
                     end;
                 }
                 action("Permission Set by User")
@@ -126,6 +128,31 @@ page 9802 "Permission Sets"
                     PromotedCategory = Process;
                     RunObject = Page "Permission Set by User Group";
                     ToolTip = 'View or edit the available permission sets and apply permission sets to existing user groups.';
+                }
+                action("Show Permission Conflicts Overview")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Show Permission Conflicts Overview';
+                    Image = Permission;
+                    RunObject = Page "Permission Conflicts Overview";
+                    ToolTip = 'View the permission sets that provide more permissions than product licenses allow.';
+                    Visible = IsSaaS;
+                }
+                action("Show Permission Conflicts")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Show Permission Conflicts';
+                    Image = Permission;
+                    ToolTip = 'View details about the permission set that provides more permissions than the license allows.';
+                    Visible = IsSaas;
+
+                    trigger OnAction()
+                    var
+                        PermissionConflict: Page "Permission Conflicts";
+                    begin
+                        PermissionConflict.SetPermissionSetId("Role ID");
+                        PermissionConflict.Run();
+                    end;
                 }
             }
             group("User Groups")
@@ -207,9 +234,13 @@ page 9802 "Permission Sets"
                     ToolTip = 'Import a file with permissions.';
 
                     trigger OnAction()
+                    var
+                        PermissionSetBuffer: Record "Permission Set Buffer";
                     begin
-                        XMLPORT.Run(XMLPORT::"Import Tenant Permission Sets", false, true);
+                        PermissionSetBuffer := Rec;
+                        XMLPORT.Run(XMLPORT::"Import Tenant Permission Sets", true, true);
                         FillRecordBuffer;
+                        if Get(PermissionSetBuffer.Type, PermissionSetBuffer."Role ID") then;
                     end;
                 }
                 action(ExportPermissionSets)
@@ -232,15 +263,8 @@ page 9802 "Permission Sets"
                         ExportPermissionSets: XMLport "Export Permission Sets";
                         OutStr: OutStream;
                     begin
-                        CurrPage.SetSelectionFilter(Rec);
-                        if FindSet then
-                            repeat
-                                if AggregatePermissionSet.Get(Scope, "App ID", "Role ID") then
-                                    AggregatePermissionSet.Mark(true);
-                            until Next = 0;
-                        Reset;
+                        GetSelectionFilter(AggregatePermissionSet);
 
-                        AggregatePermissionSet.MarkedOnly(true);
                         if EnvironmentInfo.IsSandbox then
                             if Confirm(ExportExtensionSchemaQst) then begin
                                 TempBlob.CreateOutStream(OutStr);
@@ -254,6 +278,40 @@ page 9802 "Permission Sets"
                             end;
 
                         XMLPORT.Run(XMLPORT::"Export Permission Sets", false, false, AggregatePermissionSet);
+                    end;
+                }
+                action(RemoveObsoletePermissions)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Remove Obsolete Permissions';
+                    Enabled = CanManageUsersOnTenant;
+                    Image = Delete;
+                    ToolTip = 'Remove all permissions related to the tables which are obsolete.';
+
+                    trigger OnAction()
+                    var
+                        TableMetadata: Record "Table Metadata";
+                        AllObj: Record AllObj;
+                        Permission: Record Permission;
+                        TenantPermission: Record "Tenant Permission";
+                        PermissionsCount: Integer;
+                    begin
+                        TableMetadata.SetRange(ObsoleteState, TableMetadata.ObsoleteState::Removed);
+                        if TableMetadata.FindSet() then begin
+                            Permission.SetRange("Object Type", Permission."Object Type"::"Table Data");
+                            TenantPermission.SetRange("Object Type", Permission."Object Type"::"Table Data");
+                            repeat
+                                Permission.SetRange("Object ID", TableMetadata.ID);
+                                TenantPermission.SetRange("Object ID", TableMetadata.ID);
+                                PermissionsCount += Permission.Count + TenantPermission.Count();
+                                Permission.DeleteAll();
+                                TenantPermission.DeleteAll();
+                            until TableMetadata.Next() = 0;
+                        end;
+                        if PermissionsCount > 0 then
+                            Message(StrSubstNo(ObsoletePermissionsMsg, PermissionsCount))
+                        else
+                            Message(NothingToRemoveMsg);
                     end;
                 }
             }
@@ -283,21 +341,23 @@ page 9802 "Permission Sets"
             Error(CannotDeletePermissionSetErr);
 
         PermissionSetLink.SetRange("Linked Permission Set ID", "Role ID");
-        PermissionSetLink.DeleteAll;
+        PermissionSetLink.DeleteAll();
 
         UserGroupPermissionSet.SetRange("Role ID", "Role ID");
-        UserGroupPermissionSet.DeleteAll;
+        UserGroupPermissionSet.DeleteAll();
 
         TenantPermissionSet.Get("App ID", "Role ID");
-        TenantPermissionSet.Delete;
+        TenantPermissionSet.Delete();
 
         CurrPage.Update;
         exit(true);
     end;
 
     trigger OnInit()
+    var
+        UserPermissions: Codeunit "User Permissions";
     begin
-        CanManageUsersOnTenant := PermissionManager.CanManageUsersOnTenant(UserSecurityId);
+        CanManageUsersOnTenant := UserPermissions.CanManageUsersOnTenant(UserSecurityId);
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
@@ -308,11 +368,11 @@ page 9802 "Permission Sets"
     begin
         PermissionPagesMgt.DisallowEditingPermissionSetsForNonAdminUsers;
 
-        TenantPermissionSet.Init;
+        TenantPermissionSet.Init();
         TenantPermissionSet."App ID" := ZeroGUID;
         TenantPermissionSet."Role ID" := "Role ID";
         TenantPermissionSet.Name := Name;
-        TenantPermissionSet.Insert;
+        TenantPermissionSet.Insert();
 
         Insert;
         Get(Type::"User-Defined", "Role ID");
@@ -333,7 +393,7 @@ page 9802 "Permission Sets"
                 TenantPermissionSet.Get(xRec."App ID", "Role ID");
             end;
             TenantPermissionSet.Name := Name;
-            TenantPermissionSet.Modify;
+            TenantPermissionSet.Modify();
             CurrPage.Update(false);
             exit(true);
         end;
@@ -350,12 +410,32 @@ page 9802 "Permission Sets"
     trigger OnOpenPage()
     var
         PermissionPagesMgt: Codeunit "Permission Pages Mgt.";
+        EnvironmentInfo: Codeunit "Environment Information";
     begin
-        PermissionPagesMgt.CheckAndRaiseNotificationIfAppDBPermissionSetsChanged;
-        FillRecordBuffer;
+        IsSaas := EnvironmentInfo.IsSaaS();
 
-        if PermissionManager.IsIntelligentCloud then
+        PermissionPagesMgt.CheckAndRaiseNotificationIfAppDBPermissionSetsChanged();
+        FillRecordBuffer();
+
+        if PermissionManager.IsIntelligentCloud() then
             SetRange("Role ID", IntelligentCloudTok);
+    end;
+
+    local procedure GetSelectionFilter(var AggregatePermissionSet: Record "Aggregate Permission Set")
+    var
+        PermissionSetBuffer: Record "Permission Set Buffer";
+    begin
+        AggregatePermissionSet.Reset();
+        PermissionSetBuffer.CopyFilters(Rec);
+        CurrPage.SetSelectionFilter(Rec);
+        if FindSet() then
+            repeat
+                if AggregatePermissionSet.Get(Scope, "App ID", "Role ID") then
+                    AggregatePermissionSet.Mark(true);
+            until Next() = 0;
+        AggregatePermissionSet.MarkedOnly(true);
+        Reset();
+        CopyFilters(PermissionSetBuffer);
     end;
 
     var
@@ -363,8 +443,11 @@ page 9802 "Permission Sets"
         CanManageUsersOnTenant: Boolean;
         [InDataSet]
         IsPermissionSetEditable: Boolean;
+        IsSaas: Boolean;
         CannotDeletePermissionSetErr: Label 'You can only delete user-created or copied permission sets.';
         ExportExtensionSchemaQst: Label 'Do you want to export permission sets in a schema that is supported by the extension package?';
         IntelligentCloudTok: Label 'INTELLIGENT CLOUD', Locked = true;
+        ObsoletePermissionsMsg: Label '%1 obsolete permissions were removed.', Comment = '%1 = number of deleted records.';
+        NothingToRemoveMsg: Label 'There is nothing to remove.';
 }
 

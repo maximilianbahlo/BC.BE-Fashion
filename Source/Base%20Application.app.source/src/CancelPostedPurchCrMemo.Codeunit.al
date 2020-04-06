@@ -14,7 +14,7 @@ codeunit 1402 "Cancel Posted Purch. Cr. Memo"
         CODEUNIT.Run(CODEUNIT::"Purch.-Post", PurchHeader);
         SetTrackInfoForCancellation(Rec);
 
-        Commit;
+        Commit();
     end;
 
     var
@@ -244,7 +244,7 @@ codeunit 1402 "Cancel Posted Purch. Cr. Memo"
         PostingDate: Date;
     begin
         PostingDate := WorkDate;
-        PurchasesPayablesSetup.Get;
+        PurchasesPayablesSetup.Get();
 
         if NoSeriesManagement.TryGetNextNo(PurchasesPayablesSetup."Invoice Nos.", PostingDate) = '' then
             ErrorHelperHeader(ErrorType::SerieNumInv, PurchCrMemoHdr);
@@ -257,7 +257,7 @@ codeunit 1402 "Cancel Posted Purch. Cr. Memo"
     var
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
-        PurchasesPayablesSetup.Get;
+        PurchasesPayablesSetup.Get();
         if (PurchCrMemoHdr."Vendor Cr. Memo No." = '') and PurchasesPayablesSetup."Ext. Doc. No. Mandatory" then
             ErrorHelperHeader(ErrorType::ExtDocErr, PurchCrMemoHdr);
     end;
@@ -275,6 +275,7 @@ codeunit 1402 "Cancel Posted Purch. Cr. Memo"
     local procedure TestGenPostingSetup(PurchCrMemoLine: Record "Purch. Cr. Memo Line")
     var
         GenPostingSetup: Record "General Posting Setup";
+        Item: Record Item;
     begin
         with GenPostingSetup do begin
             Get(PurchCrMemoLine."Gen. Bus. Posting Group", PurchCrMemoLine."Gen. Prod. Posting Group");
@@ -285,8 +286,9 @@ codeunit 1402 "Cancel Posted Purch. Cr. Memo"
             TestField("Purch. Line Disc. Account");
             TestGLAccount("Purch. Line Disc. Account", PurchCrMemoLine);
             if PurchCrMemoLine.Type = PurchCrMemoLine.Type::Item then begin
-                TestField("COGS Account");
-                TestGLAccount("COGS Account", PurchCrMemoLine);
+                Item.Get(PurchCrMemoLine."No.");
+                if Item.IsInventoriableType then
+                    TestGLAccount(GetCOGSAccount, PurchCrMemoLine);
             end;
         end;
     end;

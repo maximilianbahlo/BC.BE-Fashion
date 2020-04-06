@@ -232,13 +232,13 @@ page 5907 "Service Item Worksheet Subform"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
@@ -596,7 +596,7 @@ page 5907 "Service Item Worksheet Subform"
         ReserveServLine: Codeunit "Service Line-Reserve";
     begin
         if (Quantity <> 0) and ItemExists("No.") then begin
-            Commit;
+            Commit();
             if not ReserveServLine.DeleteLineConfirm(Rec) then
                 exit(false);
             ReserveServLine.DeleteLine(Rec);
@@ -605,7 +605,7 @@ page 5907 "Service Item Worksheet Subform"
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
-        "Line No." := GetNextLineNo(xRec, BelowxRec);
+        "Line No." := GetLineNo();
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
@@ -646,7 +646,7 @@ page 5907 "Service Item Worksheet Subform"
             CurrPage.Update;
     end;
 
-    local procedure InsertExtendedText(Unconditionally: Boolean)
+    procedure InsertExtendedText(Unconditionally: Boolean)
     var
         TransferExtendedText: Codeunit "Transfer Extended Text";
     begin
@@ -669,7 +669,7 @@ page 5907 "Service Item Worksheet Subform"
         ServItemLine: Record "Service Item Line";
         FaultResolutionRelation: Page "Fault/Resol. Cod. Relationship";
     begin
-        ServMgtSetup.Get;
+        ServMgtSetup.Get();
         case ServMgtSetup."Fault Reporting Level" of
             ServMgtSetup."Fault Reporting Level"::None:
                 Error(

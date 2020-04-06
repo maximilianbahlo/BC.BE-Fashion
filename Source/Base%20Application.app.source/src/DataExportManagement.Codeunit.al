@@ -93,22 +93,22 @@ codeunit 11000 "Data Export Management"
                             if RelDataExportRecordSource.Indentation > OldIndentation then begin
                                 RelDataExportRecordSource.Indentation := RelDataExportRecordSource.Indentation + Indentation - OldIndentation;
                                 Indented := true;
-                                RelDataExportRecordSource.Modify;
+                                RelDataExportRecordSource.Modify();
                             end;
                         until (not Indented) or (RelDataExportRecordSource.Next = 0);
                     end else
                         // unindent:
                         repeat
-                    Indented := false;
-                    if RelDataExportRecordSource.Indentation >= OldIndentation then begin
-                        RelDataExportRecordSource.Indentation := RelDataExportRecordSource.Indentation + Indentation - OldIndentation;
-                        if RelDataExportRecordSource.Indentation = Indentation then begin
-                            RelDataExportRecordSource."Relation To Table No." := "Relation To Table No.";
-                            RelDataExportRecordSource."Relation To Line No." := "Relation To Line No.";
-                        end;
-                        RelDataExportRecordSource.Modify;
-                        Indented := true;
-                    end;
+                            Indented := false;
+                            if RelDataExportRecordSource.Indentation >= OldIndentation then begin
+                                RelDataExportRecordSource.Indentation := RelDataExportRecordSource.Indentation + Indentation - OldIndentation;
+                                if RelDataExportRecordSource.Indentation = Indentation then begin
+                                    RelDataExportRecordSource."Relation To Table No." := "Relation To Table No.";
+                                    RelDataExportRecordSource."Relation To Line No." := "Relation To Line No.";
+                                end;
+                                RelDataExportRecordSource.Modify();
+                                Indented := true;
+                            end;
                         until (not Indented) or (RelDataExportRecordSource.Next = 0);
                 end;
             end;
@@ -124,15 +124,35 @@ codeunit 11000 "Data Export Management"
     var
         DataExportTableRelation: Record "Data Export Table Relation";
     begin
-        DataExportTableRelation.Reset;
+        DataExportTableRelation.Reset();
         DataExportTableRelation.SetRange("Data Export Code", DataExportCode);
         DataExportTableRelation.SetRange("Data Exp. Rec. Type Code", RecordCode);
         DataExportTableRelation.SetRange("To Table No.", TableNo);
-        DataExportTableRelation.DeleteAll;
+        DataExportTableRelation.DeleteAll();
     end;
 
     [Scope('OnPrem')]
     procedure CreateIndexXML(var TempDataExportRecordSource: Record "Data Export Record Source" temporary; ExportPath: Text; Description: Text; StartDate: Date; EndDate: Date; DTDFileName: Text)
+    var
+        DataExportRecordDefinition: Record "Data Export Record Definition";
+        OutStr: OutStream;
+        IndexFile: File;
+    begin
+        if DataExportRecordDefinition.Get(
+             TempDataExportRecordSource."Data Export Code", TempDataExportRecordSource."Data Exp. Rec. Type Code")
+        then
+            ;
+
+        IndexFile.Create(ExportPath + '\' + IndexFileName);
+        IndexFile.CreateOutStream(OutStr);
+        CreateIndexXmlStream(
+          TempDataExportRecordSource, OutStr, Description, StartDate, EndDate,
+          DTDFileName, Format(DataExportRecordDefinition."File Encoding"));
+        IndexFile.Close;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateIndexXmlStream(var TempDataExportRecordSource: Record "Data Export Record Source" temporary; OutStr: OutStream; Description: Text; StartDate: Date; EndDate: Date; DTDFileName: Text; FileEncoding: Text)
     var
         DataExportRecField: Record "Data Export Record Field";
         CompanyInfo: Record "Company Information";
@@ -142,11 +162,9 @@ codeunit 11000 "Data Export Management"
         XMLDocOut: DotNet XmlDocument;
         XMLCurrNode: DotNet XmlElement;
         XMLMediaNode: DotNet XmlElement;
-        OutStr: OutStream;
-        IndexFile: File;
         Symbol: array[2] of Text[1];
     begin
-        GLSetup.Get;
+        GLSetup.Get();
 
         if IsNull(XMLDocOut) then
             XMLDocOut := XMLDocOut.XmlDocument;
@@ -156,7 +174,7 @@ codeunit 11000 "Data Export Management"
         if XMLDocOut.OuterXml = '' then
             Error(IndexNotCreatedErr);
 
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         XMLCurrNode := XMLDocOut.DocumentElement;
         XMLDOMManagement.AddNode(XMLCurrNode, 'Version', '');
         XMLDOMManagement.AddGroupNode(XMLCurrNode, 'DataSupplier');
@@ -183,6 +201,7 @@ codeunit 11000 "Data Export Management"
                     XMLDOMManagement.AddLastNode(XMLCurrNode, 'To', Format(EndDate, 0, '<Day,2>.<Month,2>.<Year4>'));
                     XMLCurrNode := XMLCurrNode.ParentNode;
                 end;
+                XMLDOMManagement.AddNode(XMLCurrNode, FileEncoding, '');
 
                 GetDelimiterSymbols(Symbol);
                 XMLDOMManagement.AddNode(XMLCurrNode, 'DecimalSymbol', Symbol[1]);
@@ -196,10 +215,7 @@ codeunit 11000 "Data Export Management"
             until TempDataExportRecordSource.Next = 0;
         end;
 
-        IndexFile.Create(ExportPath + '\' + IndexFileName);
-        IndexFile.CreateOutStream(OutStr);
         XMLDocOut.Save(OutStr);
-        IndexFile.Close;
         Clear(XMLDocOut);
     end;
 
@@ -223,6 +239,7 @@ codeunit 11000 "Data Export Management"
             SetRange("Data Export Code", DataExportRecordSource."Data Export Code");
             SetRange("Data Exp. Rec. Type Code", DataExportRecordSource."Data Exp. Rec. Type Code");
             SetRange("Table No.", DataExportRecordSource."Table No.");
+            SetRange("Source Line No.", DataExportRecordSource."Line No.");
         end;
     end;
 
@@ -231,8 +248,8 @@ codeunit 11000 "Data Export Management"
         RecRef: RecordRef;
         KeyRef: KeyRef;
     begin
-        TempPKDataExportRecordField.DeleteAll;
-        TempNonPKDataExportRecordField.DeleteAll;
+        TempPKDataExportRecordField.DeleteAll();
+        TempNonPKDataExportRecordField.DeleteAll();
         with DataExportRecField do
             if FindSet then begin
                 RecRef.Open("Table No.");
@@ -299,17 +316,17 @@ codeunit 11000 "Data Export Management"
                 DataExportRecordField2.CalcFields("Field Name");
                 XMLDOMManagement.AddNode(XMLCurrNode, 'Description', ConvertString(DataExportRecordField2."Field Name"));
 
-                case Format(FieldRef.Type) of
-                    'Integer', 'BigInteger':
+                case FieldRef.Type of
+                    FieldType::Integer, FieldType::BigInteger:
                         XMLDOMManagement.AddLastNode(XMLCurrNode, 'Numeric', '');
-                    'Decimal':
+                    FieldType::Decimal:
                         begin
                             XMLDOMManagement.AddGroupNode(XMLCurrNode, 'Numeric');
                             XMLDOMManagement.AddLastNode(XMLCurrNode, 'Accuracy',
                               CopyStr(GLSetup."Amount Decimal Places", StrLen(GLSetup."Amount Decimal Places")));
                             XMLCurrNode := XMLCurrNode.ParentNode;
                         end;
-                    'Date':
+                    FieldType::Date:
                         XMLDOMManagement.AddLastNode(XMLCurrNode, 'Date', '');
                     else
                         XMLDOMManagement.AddLastNode(XMLCurrNode, 'AlphaNumeric', '');

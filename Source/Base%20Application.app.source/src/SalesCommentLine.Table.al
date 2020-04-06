@@ -6,11 +6,9 @@ table 44 "Sales Comment Line"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Sales Comment Document Type")
         {
             Caption = 'Document Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment,Posted Invoice,Posted Credit Memo,Posted Return Receipt';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order",Shipment,"Posted Invoice","Posted Credit Memo","Posted Return Receipt";
         }
         field(2; "No."; Code[20])
         {
@@ -77,13 +75,61 @@ table 44 "Sales Comment Line"
 
         SalesCommentLine.SetRange("Document Type", FromDocumentType);
         SalesCommentLine.SetRange("No.", FromNumber);
-        if SalesCommentLine.FindSet then
+        if SalesCommentLine.FindSet() then
             repeat
                 SalesCommentLine2 := SalesCommentLine;
                 SalesCommentLine2."Document Type" := ToDocumentType;
                 SalesCommentLine2."No." := ToNumber;
-                SalesCommentLine2.Insert;
-            until SalesCommentLine.Next = 0;
+                SalesCommentLine2.Insert();
+            until SalesCommentLine.Next() = 0;
+    end;
+
+    procedure CopyLineComments(FromDocumentType: Integer; ToDocumentType: Integer; FromNumber: Code[20]; ToNumber: Code[20]; FromDocumentLineNo: Integer; ToDocumentLineNo: Integer)
+    var
+        SalesCommentLineSource: Record "Sales Comment Line";
+        SalesCommentLineTarget: Record "Sales Comment Line";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCopyLineComments(
+          SalesCommentLineTarget, IsHandled, FromDocumentType, ToDocumentType, FromNumber, ToNumber, FromDocumentLineNo, ToDocumentLineNo);
+        if IsHandled then
+            exit;
+
+        SalesCommentLineSource.SetRange("Document Type", FromDocumentType);
+        SalesCommentLineSource.SetRange("No.", FromNumber);
+        SalesCommentLineSource.SetRange("Document Line No.", FromDocumentLineNo);
+        if SalesCommentLineSource.FindSet() then
+            repeat
+                SalesCommentLineTarget := SalesCommentLineSource;
+                SalesCommentLineTarget."Document Type" := ToDocumentType;
+                SalesCommentLineTarget."No." := ToNumber;
+                SalesCommentLineTarget."Document Line No." := ToDocumentLineNo;
+                SalesCommentLineTarget.Insert();
+            until SalesCommentLineSource.Next() = 0;
+    end;
+
+    procedure CopyHeaderComments(FromDocumentType: Integer; ToDocumentType: Integer; FromNumber: Code[20]; ToNumber: Code[20])
+    var
+        SalesCommentLineSource: Record "Sales Comment Line";
+        SalesCommentLineTarget: Record "Sales Comment Line";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCopyHeaderComments(SalesCommentLineTarget, IsHandled, FromDocumentType, ToDocumentType, FromNumber, ToNumber);
+        if IsHandled then
+            exit;
+
+        SalesCommentLineSource.SetRange("Document Type", FromDocumentType);
+        SalesCommentLineSource.SetRange("No.", FromNumber);
+        SalesCommentLineSource.SetRange("Document Line No.", 0);
+        if SalesCommentLineSource.FindSet() then
+            repeat
+                SalesCommentLineTarget := SalesCommentLineSource;
+                SalesCommentLineTarget."Document Type" := ToDocumentType;
+                SalesCommentLineTarget."No." := ToNumber;
+                SalesCommentLineTarget.Insert();
+            until SalesCommentLineSource.Next() = 0;
     end;
 
     procedure DeleteComments(DocType: Option; DocNo: Code[20])
@@ -91,7 +137,7 @@ table 44 "Sales Comment Line"
         SetRange("Document Type", DocType);
         SetRange("No.", DocNo);
         if not IsEmpty then
-            DeleteAll;
+            DeleteAll();
     end;
 
     procedure ShowComments(DocType: Option; DocNo: Code[20]; DocLineNo: Integer)
@@ -113,6 +159,16 @@ table 44 "Sales Comment Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCopyComments(var SalesCommentLine: Record "Sales Comment Line"; ToDocumentType: Integer; var IsHandled: Boolean; FromDocumentType: Integer; FromNumber: Code[20]; ToNumber: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyLineComments(var SalesCommentLine: Record "Sales Comment Line"; var IsHandled: Boolean; FromDocumentType: Integer; ToDocumentType: Integer; FromNumber: Code[20]; ToNumber: Code[20]; FromDocumentLineNo: Integer; ToDocumentLine: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyHeaderComments(var SalesCommentLine: Record "Sales Comment Line"; var IsHandled: Boolean; FromDocumentType: Integer; ToDocumentType: Integer; FromNumber: Code[20]; ToNumber: Code[20])
     begin
     end;
 }

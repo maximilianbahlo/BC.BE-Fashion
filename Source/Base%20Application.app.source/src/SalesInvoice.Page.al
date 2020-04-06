@@ -24,7 +24,7 @@ page 43 "Sales Invoice"
                     trigger OnAssistEdit()
                     begin
                         if AssistEdit(xRec) then
-                            CurrPage.Update;
+                            CurrPage.Update();
                     end;
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
@@ -34,12 +34,11 @@ page 43 "Sales Invoice"
                     Importance = Additional;
                     NotBlank = true;
                     ToolTip = 'Specifies the number of the customer who will receive the products and be billed by default.';
-                    Visible = NOT IsSaaS;
 
                     trigger OnValidate()
                     begin
                         SelltoCustomerNoOnAfterValidate(Rec, xRec);
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Sell-to Customer Name"; "Sell-to Customer Name")
@@ -60,7 +59,7 @@ page 43 "Sales Invoice"
                         if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                             SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0, Rec);
 
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Posting Description"; "Posting Description")
@@ -316,12 +315,12 @@ page 43 "Sales Invoice"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
 
                     trigger OnValidate()
@@ -331,7 +330,7 @@ page 43 "Sales Invoice"
                         if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                             SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0, Rec);
 
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Payment Terms Code"; "Payment Terms Code")
@@ -382,7 +381,7 @@ page 43 "Sales Invoice"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
@@ -392,7 +391,7 @@ page 43 "Sales Invoice"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update;
+                        CurrPage.Update();
                     end;
                 }
                 field("Payment Discount %"; "Payment Discount %")
@@ -640,10 +639,11 @@ page 43 "Sales Invoice"
                                     if "Bill-to Customer No." <> xRec."Bill-to Customer No." then
                                         SetRange("Bill-to Customer No.");
 
+                                CurrPage.SaveRecord;
                                 if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                                     SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0, Rec);
 
-                                CurrPage.Update;
+                                CurrPage.Update(false);
                             end;
                         }
                         field("Bill-to Address"; "Bill-to Address")
@@ -886,7 +886,7 @@ page 43 "Sales Invoice"
                         OnBeforeStatisticsAction(Rec, Handled);
                         if not Handled then begin
                             CalcInvDiscForHeader;
-                            Commit;
+                            Commit();
                             PAGE.RunModal(PAGE::"Sales Statistics", Rec);
                             SalesCalcDiscountByType.ResetRecalculateInvoiceDisc(Rec);
                         end
@@ -931,7 +931,8 @@ page 43 "Sales Invoice"
                     Promoted = true;
                     PromotedCategory = Category11;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No."),
+                                  "Date Filter" = FIELD("Date Filter");
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'View or edit detailed information about the customer on the sales document.';
                 }
@@ -1359,7 +1360,7 @@ page 43 "Sales Invoice"
                     Image = PostOrder;
                     Promoted = true;
                     PromotedCategory = Category5;
-                    ShortCutKey = 'Shift+F9';
+                    ShortCutKey = 'Alt+F9';
                     ToolTip = 'Post the sales document and create a new, empty one.';
 
                     trigger OnAction()
@@ -1379,7 +1380,7 @@ page 43 "Sales Invoice"
 
                     trigger OnAction()
                     begin
-                        PostDocument(CODEUNIT::"Sales-Post and Send", NavigateAfterPost::Nowhere);
+                        PostDocument(CODEUNIT::"Sales-Post and Send", NavigateAfterPost::"Do Nothing");
                     end;
                 }
                 action(Preview)
@@ -1457,6 +1458,24 @@ page 43 "Sales Invoice"
                         CancelBackgroundPosting;
                     end;
                 }
+                action(PrintToAttachment)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Attach as PDF';
+                    Ellipsis = true;
+                    Image = PrintAttachment;
+                    ToolTip = 'Create a PDF file and attach it to the document.';
+
+                    trigger OnAction()
+                    var
+                        SalesHeader: Record "Sales Header";
+                        DocumentPrint: Codeunit "Document-Print";
+                    begin
+                        SalesHeader := Rec;
+                        SalesHeader.SetRecFilter();
+                        DocumentPrint.PrintSalesInvoiceToDocumentAttachment(SalesHeader, DocumentPrint.GetSalesInvoicePrintToAttachmentOption(Rec));
+                    end;
+                }
             }
         }
     }
@@ -1468,13 +1487,11 @@ page 43 "Sales Invoice"
         ShowWorkflowStatus := CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RecordId);
 
         UpdatePaymentService;
+        SetControlAppearance;
     end;
 
     trigger OnAfterGetRecord()
     begin
-        ShowQuoteNo := "Quote No." <> '';
-
-        SetControlAppearance;
         WorkDescription := GetWorkDescription;
         UpdateShipToBillToGroupVisibility
     end;
@@ -1504,7 +1521,7 @@ page 43 "Sales Invoice"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        xRec.Init;
+        xRec.Init();
         "Responsibility Center" := UserMgt.GetSalesFilter;
         if (not DocNoVisible) and ("No." = '') then
             SetSellToCustomerFromFilter;
@@ -1525,13 +1542,11 @@ page 43 "Sales Invoice"
             FilterGroup(0);
         end;
 
+        SetRange("Date Filter", 0D, WorkDate());
+
         ActivateFields;
 
         SetDocNoVisible;
-        SetControlAppearance;
-
-        if "Quote No." <> '' then
-            ShowQuoteNo := true;
 
         if "No." = '' then
             if OfficeMgt.CheckForExistingInvoice("Sell-to Customer No.") then
@@ -1560,7 +1575,7 @@ page 43 "Sales Invoice"
         CustomerMgt: Codeunit "Customer Mgt.";
         FormatAddress: Codeunit "Format Address";
         ChangeExchangeRate: Page "Change Exchange Rate";
-        NavigateAfterPost: Option "Posted Document","New Document",Nowhere;
+        NavigateAfterPost: Option "Posted Document","New Document","Do Nothing";
         WorkDescription: Text;
         HasIncomingDocument: Boolean;
         DocNoVisible: Boolean;
@@ -1576,8 +1591,6 @@ page 43 "Sales Invoice"
         JobQueuesUsed: Boolean;
         CanCancelApprovalForRecord: Boolean;
         DocumentIsPosted: Boolean;
-        ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address";
-        BillToOptions: Option "Default (Customer)","Another Customer","Custom Address";
         EmptyShipToCodeErr: Label 'The Code field can only be empty if you select Custom Address in the Ship-to field.';
         IsSaaS: Boolean;
         IsBillToCountyVisible: Boolean;
@@ -1586,6 +1599,10 @@ page 43 "Sales Invoice"
         CanRequestApprovalForFlow: Boolean;
         CanCancelApprovalForFlow: Boolean;
         SkipConfirmationDialogOnClosing: Boolean;
+
+    protected var
+        ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address";
+        BillToOptions: Option "Default (Customer)","Another Customer","Custom Address";
 
     local procedure ActivateFields()
     begin
@@ -1632,7 +1649,7 @@ page 43 "Sales Invoice"
                         ShowPostedConfirmationMessage(PreAssignedNo);
                 NavigateAfterPost::"New Document":
                     if DocumentIsPosted then begin
-                        SalesHeader.Init;
+                        SalesHeader.Init();
                         SalesHeader.Validate("Document Type", SalesHeader."Document Type"::Invoice);
                         OnPostOnBeforeSalesHeaderInsert(SalesHeader);
                         SalesHeader.Insert(true);
@@ -1686,7 +1703,7 @@ page 43 "Sales Invoice"
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
         ExternalDocNoMandatory := SalesReceivablesSetup."Ext. Doc. No. Mandatory"
     end;
 
@@ -1703,6 +1720,7 @@ page 43 "Sales Invoice"
         WorkflowWebhookMgt: Codeunit "Workflow Webhook Management";
     begin
         HasIncomingDocument := "Incoming Document Entry No." <> 0;
+        ShowQuoteNo := "Quote No." <> '';
         SetExtDocNoMandatoryCondition;
 
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(RecordId);

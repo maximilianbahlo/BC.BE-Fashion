@@ -25,6 +25,7 @@ table 10 "Shipment Method"
             Caption = 'Id';
             ObsoleteState = Pending;
             ObsoleteReason = 'This functionality will be replaced by the systemID field';
+            ObsoleteTag = '15.0';
         }
     }
 
@@ -38,6 +39,9 @@ table 10 "Shipment Method"
 
     fieldgroups
     {
+        fieldgroup(DropDown; "Code", Description)
+        {
+        }
     }
 
     trigger OnDelete()
@@ -61,8 +65,11 @@ table 10 "Shipment Method"
     end;
 
     trigger OnRename()
+    var
+        CRMSyncHelper: Codeunit "CRM Synch. Helper";
     begin
         SetLastModifiedDateTime;
+        CRMSyncHelper.UpdateCDSOptionMapping(xRec.RecordId(), RecordId());
     end;
 
     procedure TranslateDescription(var ShipmentMethod: Record "Shipment Method"; Language: Code[10])

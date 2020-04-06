@@ -55,7 +55,6 @@ table 5876 "Phys. Invt. Order Line"
                 end else
                     "Unit of Measure" := '';
 
-                "Shelf No." := Item."Shelf No.";
                 "Item Category Code" := Item."Item Category Code";
 
                 Validate("Gen. Bus. Posting Group", PhysInvtOrderHeader."Gen. Bus. Posting Group");
@@ -69,7 +68,7 @@ table 5876 "Phys. Invt. Order Line"
 
                 "Use Item Tracking" := PhysInvtTrackingMgt.SuggestUseTrackingLines(Item);
 
-                GetFieldsFromSKU;
+                GetShelfNo();
             end;
         }
         field(21; "Variant Code"; Code[10])
@@ -84,7 +83,7 @@ table 5876 "Phys. Invt. Order Line"
 
                 if "Variant Code" <> xRec."Variant Code" then begin
                     ResetQtyExpected;
-                    GetFieldsFromSKU;
+                    GetShelfNo();
                 end;
 
                 if "Variant Code" = '' then
@@ -110,7 +109,7 @@ table 5876 "Phys. Invt. Order Line"
                 if "Location Code" <> xRec."Location Code" then
                     ResetQtyExpected;
 
-                GetFieldsFromSKU;
+                GetShelfNo();
             end;
         }
         field(23; "Bin Code"; Code[20])
@@ -359,10 +358,10 @@ table 5876 "Phys. Invt. Order Line"
 
         ExpPhysInvtTracking.DeleteLine("Document No.", "Line No.", true);
 
-        ReservEntry.Reset;
+        ReservEntry.Reset();
         ReservEntry.SetSourceFilter(DATABASE::"Phys. Invt. Order Line", 0, "Document No.", "Line No.", false);
         ReservEntry.SetSourceFilter('', 0);
-        ReservEntry.DeleteAll;
+        ReservEntry.DeleteAll();
     end;
 
     trigger OnInsert()
@@ -408,7 +407,7 @@ table 5876 "Phys. Invt. Order Line"
             Item.Get("Item No.");
     end;
 
-    local procedure TestStatusOpen()
+    procedure TestStatusOpen()
     begin
         GetPhysInvtOrderHeader;
         PhysInvtOrderHeader.TestField(Status, PhysInvtOrderHeader.Status::Open);
@@ -435,13 +434,13 @@ table 5876 "Phys. Invt. Order Line"
 
         // Create Expected Phys. Invt. Tracking Lines:
         if "Use Item Tracking" then begin
-            ExpPhysInvtTracking.Reset;
+            ExpPhysInvtTracking.Reset();
             ExpPhysInvtTracking.SetRange("Order No", "Document No.");
             ExpPhysInvtTracking.SetRange("Order Line No.", "Line No.");
-            ExpPhysInvtTracking.DeleteAll;
+            ExpPhysInvtTracking.DeleteAll();
 
             if not PhysInvtTrackingMgt.LocationIsBinMandatory("Location Code") then begin
-                ItemLedgEntry.Reset;
+                ItemLedgEntry.Reset();
                 ItemLedgEntry.SetCurrentKey(
                   "Item No.", "Entry Type", "Variant Code", "Drop Shipment", "Location Code", "Posting Date");
                 ItemLedgEntry.SetRange("Item No.", "Item No.");
@@ -461,32 +460,34 @@ table 5876 "Phys. Invt. Order Line"
                         end else begin
                             ExpPhysInvtTracking."Quantity (Base)" += ItemLedgEntry.Quantity;
                             OnCalcQtyAndTrackLinesExpectedOnBeforeModifyFromItemLedgEntry(ExpPhysInvtTracking, ItemLedgEntry);
-                            ExpPhysInvtTracking.Modify;
+                            ExpPhysInvtTracking.Modify();
                         end;
                     until ItemLedgEntry.Next = 0;
                 ExpPhysInvtTracking.DeleteLine("Document No.", "Line No.", false);
                 TestQtyExpected;
             end else begin
                 if PhysInvtTrackingMgt.GetTrackingNosFromWhse(Item) then begin
-                    WhseEntry.Reset;
+                    WhseEntry.Reset();
                     WhseEntry.SetCurrentKey("Location Code", "Bin Code", "Item No.", "Variant Code");
                     WhseEntry.SetRange("Location Code", "Location Code");
                     WhseEntry.SetRange("Bin Code", "Bin Code");
                     WhseEntry.SetRange("Item No.", "Item No.");
                     WhseEntry.SetRange("Variant Code", "Variant Code");
                     WhseEntry.SetRange("Registering Date", 0D, PhysInvtOrderHeader."Posting Date");
+                    OnCalcQtyAndTrackLinesExpectedOnAfterSetWhseEntryFilters(WhseEntry, Rec);
                     if WhseEntry.FindSet then
                         repeat
                             if not
                                ExpPhysInvtTracking.Get(
                                  "Document No.", "Line No.", WhseEntry."Serial No.", WhseEntry."Lot No.")
-                            then
+                            then begin
                                 ExpPhysInvtTracking.InsertLine(
-                                  "Document No.", "Line No.", WhseEntry."Serial No.", WhseEntry."Lot No.", WhseEntry."Qty. (Base)")
-                            else begin
+                                  "Document No.", "Line No.", WhseEntry."Serial No.", WhseEntry."Lot No.", WhseEntry."Qty. (Base)");
+                                OnCalcQtyAndTrackLinesExpectedOnAfterExpPhysInvtTrackingInsertLineFromWhseEntry(ExpPhysInvtTracking, WhseEntry);
+                            end else begin
                                 ExpPhysInvtTracking."Quantity (Base)" += WhseEntry."Qty. (Base)";
                                 OnCalcQtyAndTrackLinesExpectedOnBeforeInsertFromWhseEntry(ExpPhysInvtTracking, WhseEntry);
-                                ExpPhysInvtTracking.Modify;
+                                ExpPhysInvtTracking.Modify();
                             end;
                         until WhseEntry.Next = 0;
                     ExpPhysInvtTracking.DeleteLine("Document No.", "Line No.", false);
@@ -515,7 +516,7 @@ table 5876 "Phys. Invt. Order Line"
 
         TestStatusOpen;
 
-        ItemLedgEntry.Reset;
+        ItemLedgEntry.Reset();
         ItemLedgEntry.SetCurrentKey("Item No.");
         ItemLedgEntry.SetRange("Item No.", "Item No.");
         if ItemLedgEntry.FindLast then
@@ -525,19 +526,19 @@ table 5876 "Phys. Invt. Order Line"
 
         if PhysInvtTrackingMgt.LocationIsBinMandatory("Location Code") then begin
             TestField("Bin Code");
-            WhseEntry.Reset;
+            WhseEntry.Reset();
             WhseEntry.SetCurrentKey("Location Code", "Bin Code", "Item No.", "Variant Code");
             WhseEntry.SetRange("Location Code", "Location Code");
             WhseEntry.SetRange("Bin Code", "Bin Code");
             WhseEntry.SetRange("Item No.", "Item No.");
             WhseEntry.SetRange("Variant Code", "Variant Code");
             WhseEntry.SetRange("Registering Date", 0D, PhysInvtOrderHeader."Posting Date");
-            WhseEntry.CalcSums("Qty. (Base)");
             OnCalcQtyAndLastItemLedgExpectedSetWhseEntryFilters(WhseEntry, Rec);
+            WhseEntry.CalcSums("Qty. (Base)");
             QtyExpected := WhseEntry."Qty. (Base)";
         end else begin
             TestField("Bin Code", '');
-            ItemLedgEntry.Reset;
+            ItemLedgEntry.Reset();
 
             ItemLedgEntry.SetCurrentKey(
               "Item No.", "Entry Type", "Variant Code", "Drop Shipment", "Location Code", "Posting Date");
@@ -559,6 +560,8 @@ table 5876 "Phys. Invt. Order Line"
         CalcFields("Qty. Exp. Item Tracking (Base)");
 
         "Qty. Exp. Calculated" := false;
+
+        OnAfterResetQtyExpected(Rec);
     end;
 
     procedure TestQtyExpected()
@@ -586,7 +589,7 @@ table 5876 "Phys. Invt. Order Line"
     begin
         Sum := 0;
 
-        PhysInvtRecordLine.Reset;
+        PhysInvtRecordLine.Reset();
         PhysInvtRecordLine.SetCurrentKey("Order No.", "Order Line No.");
         PhysInvtRecordLine.SetRange("Order No.", "Document No.");
         PhysInvtRecordLine.SetRange("Order Line No.", "Line No.");
@@ -629,7 +632,9 @@ table 5876 "Phys. Invt. Order Line"
 
         GetPhysInvtOrderHeader;
 
-        ItemJnlLine.Init;
+        ItemJnlLine.Init();
+        OnCalcCostsOnAfterInitItemJnlLine(Rec, ItemJnlLine);
+
         ItemJnlLine."Posting Date" := PhysInvtOrderHeader."Posting Date";
         case "Entry Type" of
             "Entry Type"::"Positive Adjmt.":
@@ -696,7 +701,7 @@ table 5876 "Phys. Invt. Order Line"
         TableID: array[10] of Integer;
         No: array[10] of Code[20];
     begin
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         TableID[1] := Type1;
         No[1] := No1;
         OnAfterCreateDimTableIDs(Rec, CurrFieldNo, TableID, No);
@@ -740,7 +745,7 @@ table 5876 "Phys. Invt. Order Line"
         TestField("Item No.");
         TestField("On Recording Lines", true);
 
-        PhysInvtRecordLine.Reset;
+        PhysInvtRecordLine.Reset();
         PhysInvtRecordLine.SetCurrentKey("Order No.", "Order Line No.");
         PhysInvtRecordLine.SetRange("Order No.", "Document No.");
         PhysInvtRecordLine.SetRange("Order Line No.", "Line No.");
@@ -755,7 +760,7 @@ table 5876 "Phys. Invt. Order Line"
         TestField("Item No.");
         TestField("Qty. Exp. Calculated", true);
 
-        ExpPhysInvtTracking.Reset;
+        ExpPhysInvtTracking.Reset();
         ExpPhysInvtTracking.SetRange("Order No", "Document No.");
         ExpPhysInvtTracking.SetRange("Order Line No.", "Line No.");
         PAGE.RunModal(0, ExpPhysInvtTracking);
@@ -770,7 +775,7 @@ table 5876 "Phys. Invt. Order Line"
         PhysInvtOrderHeader.Get("Document No.");
         PhysInvtOrderHeader.TestField(Status, PhysInvtOrderHeader.Status::Finished);
 
-        ReservEntry.Reset;
+        ReservEntry.Reset();
         ReservEntry.SetSourceFilter(DATABASE::"Phys. Invt. Order Line", 0, "Document No.", "Line No.", true);
         ReservEntry.SetSourceFilter('', 0);
         case Which of
@@ -813,7 +818,7 @@ table 5876 "Phys. Invt. Order Line"
         GetPhysInvtOrderHeader;
         PhysInvtOrderHeader.TestField("Posting Date");
 
-        PhysInvtLedgEntry.Reset;
+        PhysInvtLedgEntry.Reset();
         PhysInvtLedgEntry.SetCurrentKey("Item No.", "Variant Code", "Location Code", "Posting Date");
         PhysInvtLedgEntry.SetRange("Item No.", "Item No.");
         PhysInvtLedgEntry.SetRange("Variant Code", "Variant Code");
@@ -821,6 +826,13 @@ table 5876 "Phys. Invt. Order Line"
         PhysInvtLedgEntry.SetRange("Posting Date", 0D, PhysInvtOrderHeader."Posting Date");
         OnBeforeShowPhysInvtLedgerEntries(PhysInvtLedgEntry, Rec);
         PAGE.RunModal(0, PhysInvtLedgEntry);
+    end;
+
+    local procedure GetShelfNo()
+    begin
+        GetItem();
+        "Shelf No." := Item."Shelf No.";
+        GetFieldsFromSKU();
     end;
 
     procedure GetFieldsFromSKU()
@@ -831,7 +843,7 @@ table 5876 "Phys. Invt. Order Line"
 
     procedure ShowBinContentItem()
     begin
-        BinContent.Reset;
+        BinContent.Reset();
         BinContent.SetCurrentKey("Item No.");
         BinContent.SetRange("Item No.", "Item No.");
 
@@ -840,7 +852,7 @@ table 5876 "Phys. Invt. Order Line"
 
     procedure ShowBinContentBin()
     begin
-        BinContent.Reset;
+        BinContent.Reset();
         BinContent.SetCurrentKey("Location Code", "Bin Code");
         BinContent.SetRange("Location Code", "Location Code");
         BinContent.SetRange("Bin Code", "Bin Code");
@@ -853,7 +865,12 @@ table 5876 "Phys. Invt. Order Line"
     begin
     end;
 
-[IntegrationEvent(false, false)]
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterResetQtyExpected(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterValidateShortcutDimCode(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var xPhysInvtOrderLine: Record "Phys. Invt. Order Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
     begin
     end;
@@ -864,42 +881,57 @@ table 5876 "Phys. Invt. Order Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeShowItemLedgerEntries(var ItemLedgerEntry: Record "Item Ledger Entry"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure OnBeforeShowItemLedgerEntries(var ItemLedgerEntry: Record "Item Ledger Entry"; var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeShowPhysInvtLedgerEntries(var PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure OnBeforeShowPhysInvtLedgerEntries(var PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry"; var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCalcQtyAndLastItemLedgExpectedSetItemLedgEntryFilters(var ItemLedgerEntry: Record "Item Ledger Entry"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure OnCalcCostsOnAfterInitItemJnlLine(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var ItemJnlLine: Record "Item Journal Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCalcQtyAndLastItemLedgExpectedSetWhseEntryFilters(var WarehouseEntry: Record "Warehouse Entry"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure OnCalcQtyAndLastItemLedgExpectedSetItemLedgEntryFilters(var ItemLedgerEntry: Record "Item Ledger Entry"; var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCalcQtyAndTrackLinesExpectedSetItemLedgEntryFilters(var ItemLedgerEntry: Record "Item Ledger Entry"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    local procedure OnCalcQtyAndLastItemLedgExpectedSetWhseEntryFilters(var WarehouseEntry: Record "Warehouse Entry"; var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCalcQtyAndTrackLinesExpectedOnAfterExpPhysInvtTrackingInsertLine(var ExpPhysInvtTracking: Record "Exp. Phys. Invt. Tracking"; ItemLedgerEntry: Record "Item Ledger Entry")
+    local procedure OnCalcQtyAndTrackLinesExpectedSetItemLedgEntryFilters(var ItemLedgerEntry: Record "Item Ledger Entry"; var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCalcQtyAndTrackLinesExpectedOnBeforeModifyFromItemLedgEntry(var ExpPhysInvtTracking: Record "Exp. Phys. Invt. Tracking"; ItemLedgerEntry: Record "Item Ledger Entry")
+    local procedure OnCalcQtyAndTrackLinesExpectedOnAfterExpPhysInvtTrackingInsertLine(var ExpPhysInvtTracking: Record "Exp. Phys. Invt. Tracking"; var ItemLedgerEntry: Record "Item Ledger Entry")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCalcQtyAndTrackLinesExpectedOnBeforeInsertFromWhseEntry(var ExpPhysInvtTracking: Record "Exp. Phys. Invt. Tracking"; WarehouseEntry: Record "Warehouse Entry")
+    local procedure OnCalcQtyAndTrackLinesExpectedOnAfterExpPhysInvtTrackingInsertLineFromWhseEntry(var ExpPhysInvtTracking: Record "Exp. Phys. Invt. Tracking"; WarehouseEntry: Record "Warehouse Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcQtyAndTrackLinesExpectedOnAfterSetWhseEntryFilters(var WarehouseEntry: Record "Warehouse Entry"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcQtyAndTrackLinesExpectedOnBeforeModifyFromItemLedgEntry(var ExpPhysInvtTracking: Record "Exp. Phys. Invt. Tracking"; var ItemLedgerEntry: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcQtyAndTrackLinesExpectedOnBeforeInsertFromWhseEntry(var ExpPhysInvtTracking: Record "Exp. Phys. Invt. Tracking"; var WarehouseEntry: Record "Warehouse Entry")
     begin
     end;
 }

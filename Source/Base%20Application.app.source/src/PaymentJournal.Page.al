@@ -27,6 +27,7 @@ page 256 "Payment Journal"
                 begin
                     CurrPage.SaveRecord;
                     GenJnlManagement.LookupName(CurrentJnlBatchName, Rec);
+                    SetControlAppearanceFromBatch;
                     CurrPage.Update(false);
                 end;
 
@@ -100,6 +101,7 @@ page 256 "Payment Journal"
                     begin
                         GenJnlManagement.GetAccounts(Rec, AccName, BalAccName);
                         EnableApplyEntriesAction;
+                        CurrPage.SaveRecord;
                     end;
                 }
                 field("Account No."; "Account No.")
@@ -114,6 +116,7 @@ page 256 "Payment Journal"
                     begin
                         GenJnlManagement.GetAccounts(Rec, AccName, BalAccName);
                         ShowShortcutDimCode(ShortcutDimCode);
+                        CurrPage.SaveRecord;
                     end;
                 }
                 field("Recipient Bank Account"; "Recipient Bank Account")
@@ -181,13 +184,13 @@ page 256 "Payment Journal"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
                 }
@@ -521,6 +524,10 @@ page 256 "Payment Journal"
                 fixed(Control80)
                 {
                     ShowCaption = false;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'This control is no longer consider needed';
+                    ObsoleteTag = '16.0';
                     group(Control82)
                     {
                         ShowCaption = false;
@@ -536,6 +543,18 @@ page 256 "Payment Journal"
                 fixed(Control1903561801)
                 {
                     ShowCaption = false;
+                    group("Number of Lines")
+                    {
+                        Caption = 'Number of Lines';
+                        field(NumberOfJournalRecords; NumberOfRecords)
+                        {
+                            ApplicationArea = All;
+                            AutoFormatType = 1;
+                            ShowCaption = false;
+                            Editable = false;
+                            ToolTip = 'Specifies the number of lines in the current journal batch.';
+                        }
+                    }
                     group("Account Name")
                     {
                         Caption = 'Account Name';
@@ -788,7 +807,7 @@ page 256 "Payment Journal"
 
                     trigger OnAction()
                     begin
-                        GenJnlLine.Reset;
+                        GenJnlLine.Reset();
                         GenJnlLine.Copy(Rec);
                         GenJnlLine.SetRange("Journal Template Name", "Journal Template Name");
                         GenJnlLine.SetRange("Journal Batch Name", "Journal Batch Name");
@@ -895,7 +914,7 @@ page 256 "Payment Journal"
                         ConfirmManagement: Codeunit "Confirm Management";
                     begin
                         if ConfirmManagement.GetResponseOrDefault(Text001, true) then begin
-                            GenJnlLine.Reset;
+                            GenJnlLine.Reset();
                             GenJnlLine.Copy(Rec);
                             GenJnlLine.SetRange("Bank Payment Type", "Bank Payment Type"::"Computer Check");
                             GenJnlLine.SetRange("Check Printed", true);
@@ -1053,7 +1072,7 @@ page 256 "Payment Journal"
                     var
                         GenJournalBatch: Record "Gen. Journal Batch";
                     begin
-                        GenJournalBatch.Init;
+                        GenJournalBatch.Init();
                         GenJournalBatch.SetRange("Journal Template Name", "Journal Template Name");
                         GenJournalBatch.SetRange(Name, "Journal Batch Name");
                         REPORT.Run(REPORT::"Vendor Pre-Payment Journal", true, false, GenJournalBatch);
@@ -1271,7 +1290,7 @@ page 256 "Payment Journal"
                         TempApprovalWorkflowWizard."Journal Batch Name" := "Journal Batch Name";
                         TempApprovalWorkflowWizard."Journal Template Name" := "Journal Template Name";
                         TempApprovalWorkflowWizard."For All Batches" := false;
-                        TempApprovalWorkflowWizard.Insert;
+                        TempApprovalWorkflowWizard.Insert();
 
                         PAGE.RunModal(PAGE::"Pmt. App. Workflow Setup Wzrd.", TempApprovalWorkflowWizard);
                     end;
@@ -1389,7 +1408,8 @@ page 256 "Payment Journal"
                     PromotedIsBig = true;
                     PromotedOnly = true;
                     ToolTip = 'Send the data in the journal to an Excel file for analysis or editing.';
-                    Visible = IsSaasExcelAddinEnabled;
+                    Visible = IsSaaSExcelAddinEnabled;
+                    AccessByPermission = System "Allow Action Export To Excel" = X;
 
                     trigger OnAction()
                     var
@@ -1434,6 +1454,7 @@ page 256 "Payment Journal"
         HasPmtFileErr := HasPaymentFileErrors;
         RecipientBankAccountMandatory := IsAllowPaymentExport and
           (("Bal. Account Type" = "Bal. Account Type"::Vendor) or ("Bal. Account Type" = "Bal. Account Type"::Customer));
+        CurrPage.IncomingDocAttachFactBox.PAGE.SetCurrentRecordID(RecordId);
     end;
 
     trigger OnInit()
@@ -1443,6 +1464,11 @@ page 256 "Payment Journal"
         AmountVisible := true;
         GeneralLedgerSetup.Get();
         SetJobQueueVisibility();
+    end;
+
+    trigger OnInsertRecord(BelowxRec: Boolean): Boolean
+    begin
+        CurrPage.IncomingDocAttachFactBox.PAGE.SetCurrentRecordID(RecordId);
     end;
 
     trigger OnModifyRecord(): Boolean
@@ -1471,7 +1497,7 @@ page 256 "Payment Journal"
         EnvironmentInfo: Codeunit "Environment Information";
         JnlSelected: Boolean;
     begin
-        IsSaasExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled;
+        IsSaaSExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
         IsSaaS := EnvironmentInfo.IsSaaS;
         if ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 then
             exit;
@@ -1511,11 +1537,11 @@ page 256 "Payment Journal"
         BalAccName: Text[100];
         Balance: Decimal;
         TotalBalance: Decimal;
+        NumberOfRecords: Integer;
         ShowBalance: Boolean;
         ShowTotalBalance: Boolean;
         HasPmtFileErr: Boolean;
         ShortcutDimCode: array[8] of Code[20];
-        ApplyEntriesActionEnabled: Boolean;
         [InDataSet]
         BalanceVisible: Boolean;
         [InDataSet]
@@ -1535,7 +1561,7 @@ page 256 "Payment Journal"
         CanCancelApprovalForJnlLine: Boolean;
         EnabledApprovalWorkflowsExist: Boolean;
         IsAllowPaymentExport: Boolean;
-        IsSaasExcelAddinEnabled: Boolean;
+        IsSaaSExcelAddinEnabled: Boolean;
         RecipientBankAccountMandatory: Boolean;
         CanRequestFlowApprovalForBatch: Boolean;
         CanRequestFlowApprovalForBatchAndAllLines: Boolean;
@@ -1556,6 +1582,9 @@ page 256 "Payment Journal"
         DimVisible7: Boolean;
         DimVisible8: Boolean;
 
+    protected var
+        ApplyEntriesActionEnabled: Boolean;
+
     local procedure CheckForPmtJnlErrors()
     var
         BankAccount: Record "Bank Account";
@@ -1574,6 +1603,8 @@ page 256 "Payment Journal"
           Rec, xRec, Balance, TotalBalance, ShowBalance, ShowTotalBalance);
         BalanceVisible := ShowBalance;
         TotalBalanceVisible := ShowTotalBalance;
+        if ShowTotalBalance then
+            NumberOfRecords := Count();
     end;
 
     local procedure EnableApplyEntriesAction()
@@ -1654,7 +1685,7 @@ page 256 "Payment Journal"
     var
         GLSetup: Record "General Ledger Setup";
     begin
-        GLSetup.Get;
+        GLSetup.Get();
         AmountVisible := not (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
         DebitCreditVisible := not (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
     end;

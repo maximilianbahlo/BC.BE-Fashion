@@ -480,6 +480,11 @@ codeunit 5817 "Undo Posting Management"
     end;
 
     procedure CheckItemLedgEntries(var TempItemLedgEntry: Record "Item Ledger Entry" temporary; LineRef: Integer)
+    begin
+        CheckItemLedgEntries(TempItemLedgEntry, LineRef, false);
+    end;
+
+    procedure CheckItemLedgEntries(var TempItemLedgEntry: Record "Item Ledger Entry" temporary; LineRef: Integer; InvoicedEntry: Boolean)
     var
         ValueEntry: Record "Value Entry";
         ItemRec: Record Item;
@@ -493,14 +498,22 @@ codeunit 5817 "Undo Posting Management"
                 exit;
 
             repeat
+                OnCheckItemLedgEntriesOnBeforeCheckTempItemLedgEntry(TempItemLedgEntry);
                 if Positive then begin
                     if ("Job No." = '') and
                        not (("Order Type" = "Order Type"::Assembly) and
                             PostedATOLink.Get(PostedATOLink."Assembly Document Type"::Assembly, "Document No."))
                     then
-                        TestField("Remaining Quantity", Quantity);
+                        if InvoicedEntry then
+                            TestField("Remaining Quantity", Quantity - "Invoiced Quantity")
+                        else
+                            TestField("Remaining Quantity", Quantity);
                 end else
-                    TestField("Shipped Qty. Not Returned", Quantity);
+                    if InvoicedEntry then
+                        TestField("Shipped Qty. Not Returned", Quantity - "Invoiced Quantity")
+                    else
+                        TestField("Shipped Qty. Not Returned", Quantity);
+
                 CalcFields("Reserved Quantity");
                 TestField("Reserved Quantity", 0);
 
@@ -520,12 +533,24 @@ codeunit 5817 "Undo Posting Management"
     end;
 
     procedure PostItemJnlLineAppliedToList(ItemJnlLine: Record "Item Journal Line"; var TempApplyToItemLedgEntry: Record "Item Ledger Entry" temporary; UndoQty: Decimal; UndoQtyBase: Decimal; var TempItemLedgEntry: Record "Item Ledger Entry" temporary; var TempItemEntryRelation: Record "Item Entry Relation" temporary)
+    begin
+        PostItemJnlLineAppliedToList(ItemJnlLine, TempApplyToItemLedgEntry, UndoQty, UndoQtyBase, TempItemLedgEntry, TempItemEntryRelation, false);
+    end;
+
+    procedure PostItemJnlLineAppliedToList(ItemJnlLine: Record "Item Journal Line"; var TempApplyToItemLedgEntry: Record "Item Ledger Entry" temporary; UndoQty: Decimal; UndoQtyBase: Decimal; var TempItemLedgEntry: Record "Item Ledger Entry" temporary; var TempItemEntryRelation: Record "Item Entry Relation" temporary; InvoicedEntry: Boolean)
     var
         ItemApplicationEntry: Record "Item Application Entry";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         NonDistrQuantity: Decimal;
         NonDistrQuantityBase: Decimal;
     begin
+        if InvoicedEntry then begin
+            TempApplyToItemLedgEntry.SetRange("Completely Invoiced", false);
+            if TempApplyToItemLedgEntry.IsEmpty then begin
+                TempApplyToItemLedgEntry.SetRange("Completely Invoiced");
+                exit;
+            end;
+        end;
         TempApplyToItemLedgEntry.Find('-'); // Assertion: will fail if not found.
         if ItemJnlLine."Job No." = '' then
             ItemJnlLine.TestField(Correction, true);
@@ -539,8 +564,7 @@ codeunit 5817 "Undo Posting Management"
 
             ItemJnlLine."Item Shpt. Entry No." := 0;
             ItemJnlLine."Quantity (Base)" := -TempApplyToItemLedgEntry.Quantity;
-            ItemJnlLine."Serial No." := TempApplyToItemLedgEntry."Serial No.";
-            ItemJnlLine."Lot No." := TempApplyToItemLedgEntry."Lot No.";
+            ItemJnlLine.CopyTrackingFromItemLedgEntry(TempApplyToItemLedgEntry);
 
             // Quantity is filled in according to UOM:
             ItemTrackingMgt.AdjustQuantityRounding(
@@ -553,22 +577,14 @@ codeunit 5817 "Undo Posting Management"
             OnBeforePostItemJnlLine(ItemJnlLine, TempApplyToItemLedgEntry);
             PostItemJnlLine(ItemJnlLine);
 
-            if ItemJnlLine."Job No." <> '' then begin
-                Clear(ItemJnlPostLine);
-                FindItemReceiptApplication(ItemApplicationEntry, TempApplyToItemLedgEntry."Entry No.");
-                ItemJnlPostLine.UndoValuePostingWithJob(TempApplyToItemLedgEntry."Entry No.", ItemApplicationEntry."Outbound Item Entry No.");
-
-                FindItemShipmentApplication(ItemApplicationEntry, ItemJnlLine."Item Shpt. Entry No.");
-                ItemJnlPostLine.UndoValuePostingWithJob(ItemApplicationEntry."Inbound Item Entry No.", ItemJnlLine."Item Shpt. Entry No.");
-            end;
+            UndoValuePostingFromJob(ItemJnlLine, ItemApplicationEntry, TempApplyToItemLedgEntry);
 
             TempItemEntryRelation."Item Entry No." := ItemJnlLine."Item Shpt. Entry No.";
-            TempItemEntryRelation."Serial No." := ItemJnlLine."Serial No.";
-            TempItemEntryRelation."Lot No." := ItemJnlLine."Lot No.";
+            TempItemEntryRelation.CopyTrackingFromItemJnlLine(ItemJnlLine);
             OnPostItemJnlLineAppliedToListOnBeforeTempItemEntryRelationInsert(TempItemEntryRelation, ItemJnlLine);
-            TempItemEntryRelation.Insert;
+            TempItemEntryRelation.Insert();
             TempItemLedgEntry := TempApplyToItemLedgEntry;
-            TempItemLedgEntry.Insert;
+            TempItemLedgEntry.Insert();
         until TempApplyToItemLedgEntry.Next = 0;
     end;
 
@@ -577,13 +593,13 @@ codeunit 5817 "Undo Posting Management"
         ItemLedgEntry: Record "Item Ledger Entry";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
-        TempItemLedgEntry.Reset;
+        TempItemLedgEntry.Reset();
         if not TempItemLedgEntry.IsEmpty then
-            TempItemLedgEntry.DeleteAll;
+            TempItemLedgEntry.DeleteAll();
         if EntryRef <> 0 then begin
             ItemLedgEntry.Get(EntryRef); // Assertion: will fail if no entry exists.
             TempItemLedgEntry := ItemLedgEntry;
-            TempItemLedgEntry.Insert;
+            TempItemLedgEntry.Insert();
         end else begin
             if SourceType in [DATABASE::"Sales Shipment Line",
                               DATABASE::"Return Shipment Line",
@@ -599,13 +615,31 @@ codeunit 5817 "Undo Posting Management"
         end;
     end;
 
+    local procedure UndoValuePostingFromJob(ItemJnlLine: Record "Item Journal Line"; ItemApplicationEntry: Record "Item Application Entry"; var TempApplyToItemLedgEntry: Record "Item Ledger Entry" temporary)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeUndoValuePostingFromJob(ItemJnlLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if ItemJnlLine."Job No." <> '' then begin
+            Clear(ItemJnlPostLine);
+            FindItemReceiptApplication(ItemApplicationEntry, TempApplyToItemLedgEntry."Entry No.");
+            ItemJnlPostLine.UndoValuePostingWithJob(TempApplyToItemLedgEntry."Entry No.", ItemApplicationEntry."Outbound Item Entry No.");
+            FindItemShipmentApplication(ItemApplicationEntry, ItemJnlLine."Item Shpt. Entry No.");
+            ItemJnlPostLine.UndoValuePostingWithJob(ItemApplicationEntry."Inbound Item Entry No.", ItemJnlLine."Item Shpt. Entry No.");
+        end;
+    end;
+
     procedure UpdatePurchLine(PurchLine: Record "Purchase Line"; UndoQty: Decimal; UndoQtyBase: Decimal; var TempUndoneItemLedgEntry: Record "Item Ledger Entry" temporary)
     var
         xPurchLine: Record "Purchase Line";
         PurchSetup: Record "Purchases & Payables Setup";
         ReservePurchLine: Codeunit "Purch. Line-Reserve";
     begin
-        PurchSetup.Get;
+        PurchSetup.Get();
         with PurchLine do begin
             xPurchLine := PurchLine;
             case "Document Type" of
@@ -649,7 +683,7 @@ codeunit 5817 "Undo Posting Management"
         SalesSetup: Record "Sales & Receivables Setup";
         ReserveSalesLine: Codeunit "Sales Line-Reserve";
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         with SalesLine do begin
             xSalesLine := SalesLine;
             case "Document Type" of
@@ -743,7 +777,7 @@ codeunit 5817 "Undo Posting Management"
                         ConfirmAdjPriceLineChange;
                         Modify;
 
-                        SalesSetup.Get;
+                        SalesSetup.Get();
                         if SalesSetup."Calc. Inv. Discount" then begin
                             ServHeader.Get("Document Type", "Document No.");
                             ServCalcDiscount.CalculateWithServHeader(ServHeader, ServLine, ServLine);
@@ -771,7 +805,7 @@ codeunit 5817 "Undo Posting Management"
                 repeat
                     TrackingSpecification.Get("Entry No.");
                     if not TrackingIsATO(TrackingSpecification) then begin
-                        ReservEntry.Init;
+                        ReservEntry.Init();
                         ReservEntry.TransferFields(TrackingSpecification);
                         ReservEntry.Validate("Quantity (Base)");
                         ReservEntry."Reservation Status" := ReservEntry."Reservation Status"::Surplus;
@@ -781,12 +815,12 @@ codeunit 5817 "Undo Posting Management"
                             ReservEntry."Shipment Date" := AvailabilityDate;
                         ReservEntry."Entry No." := 0;
                         ReservEntry.UpdateItemTracking;
-                        ReservEntry.Insert;
+                        ReservEntry.Insert();
 
                         TempReservEntry := ReservEntry;
-                        TempReservEntry.Insert;
+                        TempReservEntry.Insert();
                     end;
-                    TrackingSpecification.Delete;
+                    TrackingSpecification.Delete();
                 until Next = 0;
                 ReservEngineMgt.UpdateOrderTracking(TempReservEntry);
             end;
@@ -794,30 +828,45 @@ codeunit 5817 "Undo Posting Management"
 
     procedure PostItemJnlLine(var ItemJnlLine: Record "Item Journal Line")
     var
-        Job: Record Job;
         ItemJnlLine2: Record "Item Journal Line";
         PostJobConsumptionBeforePurch: Boolean;
     begin
         Clear(ItemJnlLine2);
         ItemJnlLine2 := ItemJnlLine;
-        if ItemJnlLine2."Job No." <> '' then begin
-            ItemJnlLine2."Entry Type" := ItemJnlLine2."Entry Type"::"Negative Adjmt.";
-            Job.Get(ItemJnlLine2."Job No.");
-            ItemJnlLine2."Source No." := Job."Bill-to Customer No.";
-            ItemJnlLine2."Source Type" := ItemJnlLine2."Source Type"::Customer;
-            ItemJnlLine2."Discount Amount" := 0;
-            PostJobConsumptionBeforePurch := ItemJnlLine2.IsPurchaseReturn;
-            if PostJobConsumptionBeforePurch then begin
-                ItemJnlPostLine.Run(ItemJnlLine2);
-                SetItemJnlLineAppliesToEntry(ItemJnlLine, ItemJnlLine2."Item Shpt. Entry No.");
-            end;
-        end;
+
+        if ItemJnlLine2."Job No." <> '' then
+            PostJobConsumptionBeforePurch := PostItemJnlLineForJob(ItemJnlLine, ItemJnlLine2);
+
         ItemJnlPostLine.Run(ItemJnlLine);
+
         if ItemJnlLine2."Job No." <> '' then
             if not PostJobConsumptionBeforePurch then begin
                 SetItemJnlLineAppliesToEntry(ItemJnlLine2, ItemJnlLine."Item Shpt. Entry No.");
                 ItemJnlPostLine.Run(ItemJnlLine2);
             end;
+    end;
+
+    local procedure PostItemJnlLineForJob(var ItemJnlLine: Record "Item Journal Line"; var ItemJnlLine2: Record "Item Journal Line"): Boolean
+    var
+        Job: Record Job;
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforePostItemJnlLineForJob(ItemJnlLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        ItemJnlLine2."Entry Type" := ItemJnlLine2."Entry Type"::"Negative Adjmt.";
+        Job.Get(ItemJnlLine2."Job No.");
+        ItemJnlLine2."Source No." := Job."Bill-to Customer No.";
+        ItemJnlLine2."Source Type" := ItemJnlLine2."Source Type"::Customer;
+        ItemJnlLine2."Discount Amount" := 0;
+        if ItemJnlLine2.IsPurchaseReturn then begin
+            ItemJnlPostLine.Run(ItemJnlLine2);
+            SetItemJnlLineAppliesToEntry(ItemJnlLine, ItemJnlLine2."Item Shpt. Entry No.");
+            exit(true);
+        end;
+        exit(false);
     end;
 
     local procedure SetItemJnlLineAppliesToEntry(var ItemJnlLine: Record "Item Journal Line"; AppliesToEntry: Integer)
@@ -872,7 +921,13 @@ codeunit 5817 "Undo Posting Management"
     var
         ItemApplnEntry: Record "Item Application Entry";
         ItemLedgEntry: Record "Item Ledger Entry";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeReapplyJobConsumption(ItemRcptEntryNo, IsHandled);
+        if IsHandled then
+            exit;
+
         // Purchase receipt and job consumption are reapplied with with fixed cost application
         FindItemReceiptApplication(ItemApplnEntry, ItemRcptEntryNo);
         ItemJnlPostLine.UnApply(ItemApplnEntry);
@@ -882,7 +937,7 @@ codeunit 5817 "Undo Posting Management"
 
     procedure FindItemReceiptApplication(var ItemApplnEntry: Record "Item Application Entry"; ItemRcptEntryNo: Integer)
     begin
-        ItemApplnEntry.Reset;
+        ItemApplnEntry.Reset();
         ItemApplnEntry.SetRange("Inbound Item Entry No.", ItemRcptEntryNo);
         ItemApplnEntry.SetFilter("Item Ledger Entry No.", '<>%1', ItemRcptEntryNo);
         ItemApplnEntry.FindFirst;
@@ -890,9 +945,17 @@ codeunit 5817 "Undo Posting Management"
 
     procedure FindItemShipmentApplication(var ItemApplnEntry: Record "Item Application Entry"; ItemShipmentEntryNo: Integer)
     begin
-        ItemApplnEntry.Reset;
+        ItemApplnEntry.Reset();
         ItemApplnEntry.SetRange("Item Ledger Entry No.", ItemShipmentEntryNo);
         ItemApplnEntry.FindFirst;
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdatePurchaseLineOverRcptQty(PurchaseLine: Record "Purchase Line"; OverRcptQty: Decimal)
+    begin
+        PurchaseLine.Get(PurchaseLine."Document Type"::Order, PurchaseLine."Document No.", PurchaseLine."Line No.");
+        PurchaseLine."Over-Receipt Quantity" += OverRcptQty;
+        PurchaseLine.Modify();
     end;
 
     [IntegrationEvent(false, false)]
@@ -912,6 +975,16 @@ codeunit 5817 "Undo Posting Management"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; TempApplyToItemLedgEntry: Record "Item Ledger Entry" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostItemJnlLineForJob(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReapplyJobConsumption(ItemRcptEntryNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
@@ -962,6 +1035,16 @@ codeunit 5817 "Undo Posting Management"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTestWhseWorksheetLine(UndoLineNo: Integer; SourceType: Integer; SourceSubtype: Integer; SourceID: Code[20]; SourceRefNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUndoValuePostingFromJob(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckItemLedgEntriesOnBeforeCheckTempItemLedgEntry(var TempItemLedgEntry: Record "Item Ledger Entry" temporary)
     begin
     end;
 

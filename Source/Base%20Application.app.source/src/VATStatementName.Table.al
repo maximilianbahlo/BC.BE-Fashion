@@ -30,6 +30,7 @@ table 257 "VAT Statement Name"
             Caption = 'Sales VAT Adv. Notification';
             ObsoleteReason = 'Moved to Elster extension, new field Sales VAT Adv. Notif.';
             ObsoleteState = Pending;
+            ObsoleteTag = '15.0';
         }
     }
 
@@ -49,7 +50,7 @@ table 257 "VAT Statement Name"
     begin
         VATStmtLine.SetRange("Statement Template Name", "Statement Template Name");
         VATStmtLine.SetRange("Statement Name", Name);
-        VATStmtLine.DeleteAll;
+        VATStmtLine.DeleteAll();
     end;
 
     trigger OnRename()

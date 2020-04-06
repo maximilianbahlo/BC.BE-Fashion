@@ -442,15 +442,9 @@ codeunit 1535 "Approvals Mgmt."
                 ApprovalEntryToUpdate := ApprovalEntry;
                 ApprovalEntryToUpdate.Validate(Status, ApprovalEntry.Status::Rejected);
                 ApprovalEntryToUpdate.Modify(true);
-                if (OldStatus in [ApprovalEntry.Status::Open, ApprovalEntry.Status::Approved]) and
-                   (ApprovalEntryToUpdate."Approver ID" <> UserId)
-                then
+                if OldStatus in [ApprovalEntry.Status::Open, ApprovalEntry.Status::Approved] then
                     CreateApprovalEntryNotification(ApprovalEntryToUpdate, WorkflowStepInstance);
             until ApprovalEntry.Next = 0;
-            if ApprovalEntry."Approver ID" <> ApprovalEntry."Sender ID" then begin
-                ApprovalEntry."Approver ID" := ApprovalEntry."Sender ID";
-                CreateApprovalEntryNotification(ApprovalEntry, WorkflowStepInstance);
-            end;
         end;
     end;
 
@@ -543,7 +537,7 @@ codeunit 1535 "Approvals Mgmt."
     begin
         PopulateApprovalEntryArgument(RecRef, WorkflowStepInstance, ApprovalEntryArgument);
         if not WorkflowStepArgument.Get(WorkflowStepInstance.Argument) then
-            WorkflowStepArgument.Init;
+            WorkflowStepArgument.Init();
 
         CreateApprovalRequestForUser(WorkflowStepArgument, ApprovalEntryArgument);
 
@@ -666,8 +660,8 @@ codeunit 1535 "Approvals Mgmt."
                 end;
         end;
 
-        UserSetup.Reset;
-        MaxCount := UserSetup.Count;
+        UserSetup.Reset();
+        MaxCount := UserSetup.Count();
 
         if not UserSetup.Get(ApproverId) then
             Error(ApproverUserIdNotInSetupErr, ApprovalEntry."Sender ID");
@@ -856,10 +850,11 @@ codeunit 1535 "Approvals Mgmt."
         PurchaseHeader: Record "Purchase Header";
         SalesHeader: Record "Sales Header";
         IncomingDocument: Record "Incoming Document";
+        EnumAssignmentMgt: Codeunit "Enum Assignment Management";
         ApprovalAmount: Decimal;
         ApprovalAmountLCY: Decimal;
     begin
-        ApprovalEntryArgument.Init;
+        ApprovalEntryArgument.Init();
         ApprovalEntryArgument."Table ID" := RecRef.Number;
         ApprovalEntryArgument."Record ID to Approve" := RecRef.RecordId;
         ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::" ";
@@ -871,7 +866,7 @@ codeunit 1535 "Approvals Mgmt."
                 begin
                     RecRef.SetTable(PurchaseHeader);
                     CalcPurchaseDocAmount(PurchaseHeader, ApprovalAmount, ApprovalAmountLCY);
-                    ApprovalEntryArgument."Document Type" := PurchaseHeader."Document Type";
+                    ApprovalEntryArgument."Document Type" := EnumAssignmentMgt.GetPurchApprovalDocumentType(PurchaseHeader."Document Type");
                     ApprovalEntryArgument."Document No." := PurchaseHeader."No.";
                     ApprovalEntryArgument."Salespers./Purch. Code" := PurchaseHeader."Purchaser Code";
                     ApprovalEntryArgument.Amount := ApprovalAmount;
@@ -882,7 +877,7 @@ codeunit 1535 "Approvals Mgmt."
                 begin
                     RecRef.SetTable(SalesHeader);
                     CalcSalesDocAmount(SalesHeader, ApprovalAmount, ApprovalAmountLCY);
-                    ApprovalEntryArgument."Document Type" := SalesHeader."Document Type";
+                    ApprovalEntryArgument."Document Type" := EnumAssignmentMgt.GetSalesApprovalDocumentType(SalesHeader."Document Type");
                     ApprovalEntryArgument."Document No." := SalesHeader."No.";
                     ApprovalEntryArgument."Salespers./Purch. Code" := SalesHeader."Salesperson Code";
                     ApprovalEntryArgument.Amount := ApprovalAmount;
@@ -902,7 +897,14 @@ codeunit 1535 "Approvals Mgmt."
             DATABASE::"Gen. Journal Line":
                 begin
                     RecRef.SetTable(GenJournalLine);
-                    ApprovalEntryArgument."Document Type" := GenJournalLine."Document Type";
+                    case GenJournalLine."Document Type" of
+                        GenJournalLine."Document Type"::Invoice:
+                            ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::Invoice;
+                        GenJournalLine."Document Type"::"Credit Memo":
+                            ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Credit Memo";
+                        else
+                            ApprovalEntryArgument."Document Type" := GenJournalLine."Document Type".AsInteger();
+                    end;
                     ApprovalEntryArgument."Document No." := GenJournalLine."Document No.";
                     ApprovalEntryArgument."Salespers./Purch. Code" := GenJournalLine."Salespers./Purch. Code";
                     ApprovalEntryArgument.Amount := GenJournalLine.Amount;
@@ -923,21 +925,19 @@ codeunit 1535 "Approvals Mgmt."
     var
         WorkflowStepArgument: Record "Workflow Step Argument";
         NotificationEntry: Record "Notification Entry";
-        UserSetup: Record "User Setup";
     begin
         if not WorkflowStepArgument.Get(WorkflowStepInstance.Argument) then
             exit;
 
-        if WorkflowStepArgument."Notification User ID" = '' then begin
-            if not UserSetup.Get(ApprovalEntry."Approver ID") then
-                exit;
-            WorkflowStepArgument.Validate("Notification User ID", ApprovalEntry."Approver ID");
-        end;
-
-        ApprovalEntry.Reset;
-        NotificationEntry.CreateNewEntry(
-          NotificationEntry.Type::Approval, WorkflowStepArgument."Notification User ID",
-          ApprovalEntry, WorkflowStepArgument."Link Target Page", WorkflowStepArgument."Custom Link", ApprovalEntry."Sender ID");
+        ApprovalEntry.Reset();
+        if (ApprovalEntry."Approver ID" <> UserId) and (ApprovalEntry.Status <> ApprovalEntry.Status::Rejected) then
+            NotificationEntry.CreateNewEntry(
+                NotificationEntry.Type::Approval, ApprovalEntry."Approver ID",
+                ApprovalEntry, WorkflowStepArgument."Link Target Page", WorkflowStepArgument."Custom Link", UserId);
+        if WorkflowStepArgument."Notify Sender" and not (ApprovalEntry."Sender ID" in [UserId, ApprovalEntry."Approver ID"]) then
+            NotificationEntry.CreateNew(
+                NotificationEntry.Type::Approval, ApprovalEntry."Sender ID",
+                ApprovalEntry, WorkflowStepArgument."Link Target Page", WorkflowStepArgument."Custom Link");
     end;
 
     local procedure SetApproverType(WorkflowStepArgument: Record "Workflow Step Argument"; var ApprovalEntry: Record "Approval Entry")
@@ -1097,7 +1097,7 @@ codeunit 1535 "Approvals Mgmt."
     var
         ApprovalEntry: Record "Approval Entry";
     begin
-        ApprovalEntry.Init;
+        ApprovalEntry.Init();
         exit(WorkflowManagement.WorkflowExists(ApprovalEntry, ApprovalEntry,
             WorkflowEventHandling.RunWorkflowOnSendOverdueNotificationsCode));
     end;
@@ -1272,7 +1272,7 @@ codeunit 1535 "Approvals Mgmt."
             exit(false);
 
         repeat
-            PostedApprovalEntry.Init;
+            PostedApprovalEntry.Init();
             PostedApprovalEntry.TransferFields(ApprovalEntry);
             PostedApprovalEntry."Number of Approved Requests" := ApprovalEntry."Number of Approved Requests";
             PostedApprovalEntry."Number of Rejected Requests" := ApprovalEntry."Number of Rejected Requests";
@@ -1296,7 +1296,7 @@ codeunit 1535 "Approvals Mgmt."
         ApprovalCommentLine.SetRange("Record ID to Approve", ApprovedRecordID);
         if ApprovalCommentLine.FindSet then
             repeat
-                PostedApprovalCommentLine.Init;
+                PostedApprovalCommentLine.Init();
                 PostedApprovalCommentLine.TransferFields(ApprovalCommentLine);
                 PostedApprovalCommentLine."Entry No." := 0;
                 PostedApprovalCommentLine."Table ID" := PostedRecordID.TableNo;
@@ -1323,7 +1323,7 @@ codeunit 1535 "Approvals Mgmt."
         PostedApprovalEntry.SetRange("Table ID", PostedRecordID.TableNo);
         PostedApprovalEntry.SetRange("Posted Record ID", PostedRecordID);
         if not PostedApprovalEntry.IsEmpty then
-            PostedApprovalEntry.DeleteAll;
+            PostedApprovalEntry.DeleteAll();
         DeletePostedApprovalCommentLines(PostedRecordID);
     end;
 
@@ -1334,7 +1334,7 @@ codeunit 1535 "Approvals Mgmt."
         PostedApprovalCommentLine.SetRange("Table ID", PostedRecordID.TableNo);
         PostedApprovalCommentLine.SetRange("Posted Record ID", PostedRecordID);
         if not PostedApprovalCommentLine.IsEmpty then
-            PostedApprovalCommentLine.DeleteAll;
+            PostedApprovalCommentLine.DeleteAll();
     end;
 
     procedure SetStatusToPendingApproval(var Variant: Variant)
@@ -1668,36 +1668,34 @@ codeunit 1535 "Approvals Mgmt."
         ToApprovalEntry: Record "Approval Entry";
         FromApprovalCommentLine: Record "Approval Comment Line";
         ToApprovalCommentLine: Record "Approval Comment Line";
-        LastEntryNo: Integer;
+        NextEntryNo: Integer;
     begin
         FromApprovalEntry.SetRange("Table ID", FromRecID.TableNo);
         FromApprovalEntry.SetRange("Record ID to Approve", FromRecID);
         if FromApprovalEntry.FindSet then begin
-            ToApprovalEntry.FindLast;
-            LastEntryNo := ToApprovalEntry."Entry No.";
+            NextEntryNo := ToApprovalEntry.GetLastEntryNo() + 1;
             repeat
                 ToApprovalEntry := FromApprovalEntry;
-                ToApprovalEntry."Entry No." := LastEntryNo + 1;
+                ToApprovalEntry."Entry No." := NextEntryNo;
                 ToApprovalEntry."Document Type" := ToApprovalEntry."Document Type"::Order;
                 ToApprovalEntry."Document No." := ToDocNo;
                 ToApprovalEntry."Record ID to Approve" := ToRecID;
-                LastEntryNo += 1;
-                ToApprovalEntry.Insert;
+                NextEntryNo += 1;
+                ToApprovalEntry.Insert();
             until FromApprovalEntry.Next = 0;
 
             FromApprovalCommentLine.SetRange("Table ID", FromRecID.TableNo);
             FromApprovalCommentLine.SetRange("Record ID to Approve", FromRecID);
             if FromApprovalCommentLine.FindSet then begin
-                ToApprovalCommentLine.FindLast;
-                LastEntryNo := ToApprovalCommentLine."Entry No.";
+                NextEntryNo := ToApprovalCommentLine.GetLastEntryNo() + 1;
                 repeat
                     ToApprovalCommentLine := FromApprovalCommentLine;
-                    ToApprovalCommentLine."Entry No." := LastEntryNo + 1;
+                    ToApprovalCommentLine."Entry No." := NextEntryNo;
                     ToApprovalCommentLine."Document Type" := ToApprovalCommentLine."Document Type"::Order;
                     ToApprovalCommentLine."Document No." := ToDocNo;
                     ToApprovalCommentLine."Record ID to Approve" := ToRecID;
-                    ToApprovalCommentLine.Insert;
-                    LastEntryNo += 1;
+                    ToApprovalCommentLine.Insert();
+                    NextEntryNo += 1;
                 until FromApprovalCommentLine.Next = 0;
             end;
         end;

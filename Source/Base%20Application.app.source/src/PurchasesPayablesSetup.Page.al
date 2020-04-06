@@ -58,6 +58,13 @@ page 460 "Purchases & Payables Setup"
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies whether to allow the manual adjustment of VAT amounts in purchase documents.';
                 }
+                field("Price Calculation Method"; "Price Calculation Method")
+                {
+                    // Visibility should be turned on by an extension for Price Calculation
+                    Visible = false;
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the price calculation method that will be default for purchase transactions.';
+                }
                 field("Calc. Inv. Discount"; "Calc. Inv. Discount")
                 {
                     ApplicationArea = Basic, Suite;
@@ -113,6 +120,11 @@ page 460 "Purchases & Payables Setup"
                     ApplicationArea = Prepayments;
                     Importance = Additional;
                     ToolTip = 'Specifies that you cannot receive or invoice an order that has an unpaid prepayment amount.';
+                }
+                field("Default Del. Rem. Date Field"; "Default Del. Rem. Date Field")
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the date field of the purchase order line corresponding to the creation of delivery reminders.';
                 }
                 field("Prepmt. Auto Update Frequency"; "Prepmt. Auto Update Frequency")
                 {

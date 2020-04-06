@@ -15,7 +15,7 @@ table 5600 "Fixed Asset"
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
-                    FASetup.Get;
+                    FASetup.Get();
                     NoSeriesMgt.TestManual(FASetup."Fixed Asset Nos.");
                     "No. Series" := '';
                 end;
@@ -84,6 +84,8 @@ table 5600 "Fixed Asset"
                 end;
 
                 Validate("FA Class Code", FASubclass."FA Class Code");
+                if "FA Posting Group" = '' then
+                    Validate("FA Posting Group", FASubclass."Default FA Posting Group");
             end;
         }
         field(7; "Global Dimension 1 Code"; Code[20])
@@ -189,6 +191,7 @@ table 5600 "Fixed Asset"
             ObsoleteReason = 'Replaced by Image field';
             ObsoleteState = Pending;
             SubType = Bitmap;
+            ObsoleteTag = '15.0';
         }
         field(23; "Maintenance Vendor No."; Code[20])
         {
@@ -299,10 +302,16 @@ table 5600 "Fixed Asset"
     trigger OnDelete()
     var
         FADeprBook: Record "FA Depreciation Book";
+        IsHandled: Boolean;
     begin
-        LockTable;
-        MainAssetComp.LockTable;
-        InsCoverageLedgEntry.LockTable;
+        IsHandled := false;
+        OnBeforeOnDelete(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
+        LockTable();
+        MainAssetComp.LockTable();
+        InsCoverageLedgEntry.LockTable();
         if "Main Asset/Component" = "Main Asset/Component"::"Main Asset" then
             Error(Text000);
         FAMoveEntries.MoveFAInsuranceEntries("No.");
@@ -313,27 +322,27 @@ table 5600 "Fixed Asset"
 
         MainAssetComp.SetCurrentKey("FA No.");
         MainAssetComp.SetRange("FA No.", "No.");
-        MainAssetComp.DeleteAll;
+        MainAssetComp.DeleteAll();
         if "Main Asset/Component" = "Main Asset/Component"::Component then begin
-            MainAssetComp.Reset;
+            MainAssetComp.Reset();
             MainAssetComp.SetRange("Main Asset No.", "Component of Main Asset");
             MainAssetComp.SetRange("FA No.", '');
-            MainAssetComp.DeleteAll;
+            MainAssetComp.DeleteAll();
             MainAssetComp.SetRange("FA No.");
             if not MainAssetComp.FindFirst then begin
                 FA.Get("Component of Main Asset");
                 FA."Main Asset/Component" := FA."Main Asset/Component"::" ";
                 FA."Component of Main Asset" := '';
-                FA.Modify;
+                FA.Modify();
             end;
         end;
 
         MaintenanceRegistration.SetRange("FA No.", "No.");
-        MaintenanceRegistration.DeleteAll;
+        MaintenanceRegistration.DeleteAll();
 
         CommentLine.SetRange("Table Name", CommentLine."Table Name"::"Fixed Asset");
         CommentLine.SetRange("No.", "No.");
-        CommentLine.DeleteAll;
+        CommentLine.DeleteAll();
 
         DimMgt.DeleteDefaultDim(DATABASE::"Fixed Asset", "No.");
     end;
@@ -341,7 +350,7 @@ table 5600 "Fixed Asset"
     trigger OnInsert()
     begin
         if "No." = '' then begin
-            FASetup.Get;
+            FASetup.Get();
             FASetup.TestField("Fixed Asset Nos.");
             NoSeriesMgt.InitSeries(FASetup."Fixed Asset Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
@@ -394,7 +403,7 @@ table 5600 "Fixed Asset"
     begin
         with FA do begin
             FA := Rec;
-            FASetup.Get;
+            FASetup.Get();
             FASetup.TestField("Fixed Asset Nos.");
             if NoSeriesMgt.SelectSeries(FASetup."Fixed Asset Nos.", OldFA."No. Series", "No. Series") then begin
                 NoSeriesMgt.SetSeries("No.");
@@ -409,8 +418,10 @@ table 5600 "Fixed Asset"
         OnBeforeValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
 
         DimMgt.ValidateDimValueCode(FieldNumber, ShortcutDimCode);
-        DimMgt.SaveDefaultDim(DATABASE::"Fixed Asset", "No.", FieldNumber, ShortcutDimCode);
-        Modify(true);
+        if not IsTemporary then begin
+            DimMgt.SaveDefaultDim(DATABASE::"Fixed Asset", "No.", FieldNumber, ShortcutDimCode);
+            Modify(true);
+        end;
 
         OnAfterValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
     end;
@@ -475,6 +486,11 @@ table 5600 "Fixed Asset"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterValidateShortcutDimCode(var FixedAsset: Record "Fixed Asset"; var xFixedAsset: Record "Fixed Asset"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnDelete(var FixedAsset: Record "Fixed Asset"; var IsHandled: Boolean)
     begin
     end;
 

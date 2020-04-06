@@ -68,7 +68,7 @@ codeunit 8 AccSchedManagement
         CheckTemplateAndSetFilter(CurrentSchedName, AccSchedLine);
         if AccSchedLine.IsEmpty then
             exit;
-        GeneralLedgerSetup.Get;
+        GeneralLedgerSetup.Get();
         if CurrentSchedName in
            [GeneralLedgerSetup."Acc. Sched. for Balance Sheet", GeneralLedgerSetup."Acc. Sched. for Cash Flow Stmt",
             GeneralLedgerSetup."Acc. Sched. for Income Stmt.", GeneralLedgerSetup."Acc. Sched. for Retained Earn."]
@@ -95,11 +95,11 @@ codeunit 8 AccSchedManagement
     begin
         if not AccSchedName.Get(CurrentSchedName) then begin
             if not AccSchedName.FindFirst then begin
-                AccSchedName.Init;
+                AccSchedName.Init();
                 AccSchedName.Name := Text000;
                 AccSchedName.Description := Text001;
-                AccSchedName.Insert;
-                Commit;
+                AccSchedName.Insert();
+                Commit();
             end;
             CurrentSchedName := AccSchedName.Name;
         end;
@@ -146,11 +146,11 @@ codeunit 8 AccSchedManagement
     begin
         if not ColumnLayoutName.Get(CurrentColumnName) then begin
             if not ColumnLayoutName.FindFirst then begin
-                ColumnLayoutName.Init;
+                ColumnLayoutName.Init();
                 ColumnLayoutName.Name := Text000;
                 ColumnLayoutName.Description := Text002;
-                ColumnLayoutName.Insert;
-                Commit;
+                ColumnLayoutName.Insert();
+                Commit();
             end;
             CurrentColumnName := ColumnLayoutName.Name;
         end;
@@ -165,7 +165,7 @@ codeunit 8 AccSchedManagement
 
     procedure SetColumnName(CurrentColumnName: Code[10]; var ColumnLayout: Record "Column Layout")
     begin
-        ColumnLayout.Reset;
+        ColumnLayout.Reset();
         ColumnLayout.FilterGroup(2);
         ColumnLayout.SetRange("Column Layout Name", CurrentColumnName);
         ColumnLayout.FilterGroup(0);
@@ -175,12 +175,12 @@ codeunit 8 AccSchedManagement
     var
         ColumnLayout: Record "Column Layout";
     begin
-        TempColumnLayout.DeleteAll;
+        TempColumnLayout.DeleteAll();
         ColumnLayout.SetRange("Column Layout Name", NewColumnName);
         if ColumnLayout.Find('-') then
             repeat
                 TempColumnLayout := ColumnLayout;
-                TempColumnLayout.Insert;
+                TempColumnLayout.Insert();
             until ColumnLayout.Next = 0;
         if TempColumnLayout.Find('-') then;
     end;
@@ -215,7 +215,7 @@ codeunit 8 AccSchedManagement
                 end;
             if AccSchedName."Analysis View Name" = '' then begin
                 GetGLSetup;
-                AnalysisView.Init;
+                AnalysisView.Init();
                 AnalysisView."Dimension 1 Code" := GLSetup."Global Dimension 1 Code";
                 AnalysisView."Dimension 2 Code" := GLSetup."Global Dimension 2 Code";
             end else
@@ -317,7 +317,7 @@ codeunit 8 AccSchedManagement
     local procedure GetGLSetup() Result: Boolean
     begin
         if not GLSetupRead then
-            Result := GLSetup.Get;
+            Result := GLSetup.Get();
         GLSetupRead := true;
     end;
 
@@ -325,6 +325,8 @@ codeunit 8 AccSchedManagement
     var
         Result: Decimal;
     begin
+        OnBeforeCalcCell(AccSchedLine, ColumnLayout, CalcAddCurr);
+
         AccountScheduleLine.CopyFilters(AccSchedLine);
         StartDate := AccountScheduleLine.GetRangeMin("Date Filter");
         if EndDate <> AccountScheduleLine.GetRangeMax("Date Filter") then begin
@@ -344,8 +346,8 @@ codeunit 8 AccSchedManagement
            (OldCalcAddCurr <> CalcAddCurr) or
            Recalculate
         then begin
-            AccSchedCellValue.Reset;
-            AccSchedCellValue.DeleteAll;
+            AccSchedCellValue.Reset();
+            AccSchedCellValue.DeleteAll();
             Clear(BasePercentLine);
             OldAccSchedLineFilters := AccSchedLine.GetFilters;
             OldColumnLayoutFilters := ColumnLayout.GetFilters;
@@ -390,6 +392,8 @@ codeunit 8 AccSchedManagement
         Result: Decimal;
     begin
         Result := 0;
+        OnBeforeCalcCellValue(AccSchedLine, ColumnLayout, CalcAddCurr, Result);
+
         if AccSchedLine.Totaling = '' then
             exit(Result);
 
@@ -478,7 +482,7 @@ codeunit 8 AccSchedManagement
             AccSchedCellValue.Value := Result;
             AccSchedCellValue."Has Error" := DivisionError;
             AccSchedCellValue."Period Error" := PeriodError;
-            AccSchedCellValue.Insert;
+            AccSchedCellValue.Insert();
         end;
 
         OnCalcCellValueOnBeforeExit(AccSchedLine, ColumnLayout, CalcAddCurr, StartDate, EndDate, Result);
@@ -752,7 +756,7 @@ codeunit 8 AccSchedManagement
                 if AccSchedLine."Line No." <> SourceAccSchedLine."Line No." then begin
                     IsHandled := false;
                     OnEvaluateExpressionOnBeforeCalcAccSchedLineCellValue(
-                      SourceAccSchedLine, AccSchedLine, ColumnLayout, CalcAddCurr, IsHandled, CellValue);
+                        SourceAccSchedLine, AccSchedLine, ColumnLayout, CalcAddCurr, IsHandled, CellValue);
                     if IsHandled then
                         Result += CellValue
                     else
@@ -1319,17 +1323,23 @@ codeunit 8 AccSchedManagement
         GLAccList: Page "G/L Account List";
         AccCounter: Integer;
         AccSchedLineNo: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInsertGLAccounts(AccSchedLine, IsHandled);
+        if IsHandled then
+            exit;
+
         GLAccList.LookupMode(true);
         if GLAccList.RunModal = ACTION::LookupOK then begin
             GLAccList.SetSelection(GLAcc);
-            AccCounter := GLAcc.Count;
+            AccCounter := GLAcc.Count();
             if AccCounter > 0 then begin
                 AccSchedLineNo := AccSchedLine."Line No.";
                 MoveAccSchedLines(AccSchedLine, AccCounter);
                 if GLAcc.FindSet then
                     repeat
-                        AccSchedLine.Init;
+                        AccSchedLine.Init();
                         AccSchedLineNo := AccSchedLineNo + 10000;
                         AccSchedLine."Line No." := AccSchedLineNo;
                         AccSchedLine.Description := GLAcc.Name;
@@ -1347,10 +1357,13 @@ codeunit 8 AccSchedManagement
                             AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Total Accounts"
                         else
                             AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Posting Accounts";
-                        AccSchedLine.Insert;
+                        OnInsertGLAccountsOnBeforeAccSchedLineInsert(AccSchedLine, GLAcc);
+                        AccSchedLine.Insert();
                     until GLAcc.Next = 0;
             end;
         end;
+
+        OnAfterInsertGLAccounts(AccSchedLine);
     end;
 
     procedure InsertCFAccounts(var AccSchedLine: Record "Acc. Schedule Line")
@@ -1363,13 +1376,13 @@ codeunit 8 AccSchedManagement
         CashFlowAccList.LookupMode(true);
         if CashFlowAccList.RunModal = ACTION::LookupOK then begin
             CashFlowAccList.SetSelection(CashFlowAcc);
-            AccCounter := CashFlowAcc.Count;
+            AccCounter := CashFlowAcc.Count();
             if AccCounter > 0 then begin
                 AccSchedLineNo := AccSchedLine."Line No.";
                 MoveAccSchedLines(AccSchedLine, AccCounter);
                 if CashFlowAcc.FindSet then
                     repeat
-                        AccSchedLine.Init;
+                        AccSchedLine.Init();
                         AccSchedLineNo := AccSchedLineNo + 10000;
                         AccSchedLine."Line No." := AccSchedLineNo;
                         AccSchedLine.Description := CashFlowAcc.Name;
@@ -1385,7 +1398,7 @@ codeunit 8 AccSchedManagement
                             AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Cash Flow Total Accounts"
                         else
                             AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Cash Flow Entry Accounts";
-                        AccSchedLine.Insert;
+                        AccSchedLine.Insert();
                     until CashFlowAcc.Next = 0;
             end;
         end;
@@ -1401,13 +1414,13 @@ codeunit 8 AccSchedManagement
         CostTypeList.LookupMode(true);
         if CostTypeList.RunModal = ACTION::LookupOK then begin
             CostTypeList.SetSelection(CostType);
-            AccCounter := CostType.Count;
+            AccCounter := CostType.Count();
             if AccCounter > 0 then begin
                 AccSchedLineNo := AccSchedLine."Line No.";
                 MoveAccSchedLines(AccSchedLine, AccCounter);
                 if CostType.FindSet then
                     repeat
-                        AccSchedLine.Init;
+                        AccSchedLine.Init();
                         AccSchedLineNo := AccSchedLineNo + 10000;
                         AccSchedLine."Line No." := AccSchedLineNo;
                         AccSchedLine.Description := CostType.Name;
@@ -1423,7 +1436,7 @@ codeunit 8 AccSchedManagement
                             AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Cost Type Total"
                         else
                             AccSchedLine."Totaling Type" := AccSchedLine."Totaling Type"::"Cost Type";
-                        AccSchedLine.Insert;
+                        AccSchedLine.Insert();
                     until CostType.Next = 0;
             end;
         end;
@@ -1570,26 +1583,8 @@ codeunit 8 AccSchedManagement
             case ColumnLayout."Ledger Entry Type" of
                 ColumnLayout."Ledger Entry Type"::Entries:
                     begin
-                        with CostEntry do begin
-                            if UseDimFilter then
-                                SetCurrentKey("Cost Type No.", "Cost Center Code", "Cost Object Code")
-                            else
-                                SetCurrentKey("Cost Type No.", "Posting Date");
-                            if CostType.Totaling = '' then
-                                SetRange("Cost Type No.", CostType."No.")
-                            else
-                                SetFilter("Cost Type No.", CostType.Totaling);
-                            CostType.CopyFilter("Date Filter", "Posting Date");
-                            AccSchedLine.CopyFilter("Cost Center Filter", "Cost Center Code");
-                            AccSchedLine.CopyFilter("Cost Object Filter", "Cost Object Code");
-                            FilterGroup(2);
-                            SetFilter("Cost Center Code", GetDimTotalingFilter(5, AccSchedLine."Cost Center Totaling"));
-                            SetFilter("Cost Object Code", GetDimTotalingFilter(6, AccSchedLine."Cost Object Totaling"));
-                            FilterGroup(8);
-                            SetFilter("Cost Center Code", GetDimTotalingFilter(5, ColumnLayout."Cost Center Totaling"));
-                            SetFilter("Cost Object Code", GetDimTotalingFilter(6, ColumnLayout."Cost Object Totaling"));
-                            FilterGroup(0);
-                        end;
+                        SetCostEntryFilters(CostType, CostEntry, AccSchedLine, ColumnLayout, UseDimFilter);
+
                         case AmountType of
                             AmountType::"Net Amount":
                                 begin
@@ -1634,24 +1629,7 @@ codeunit 8 AccSchedManagement
                     end;
                 ColumnLayout."Ledger Entry Type"::"Budget Entries":
                     begin
-                        with CostBudgEntry do begin
-                            SetCurrentKey("Budget Name", "Cost Type No.", "Cost Center Code", "Cost Object Code", Date);
-                            if CostType.Totaling = '' then
-                                SetRange("Cost Type No.", CostType."No.")
-                            else
-                                SetFilter("Cost Type No.", CostType.Totaling);
-                            CostType.CopyFilter("Date Filter", Date);
-                            AccSchedLine.CopyFilter("Cost Budget Filter", "Budget Name");
-                            AccSchedLine.CopyFilter("Cost Center Filter", "Cost Center Code");
-                            AccSchedLine.CopyFilter("Cost Object Filter", "Cost Object Code");
-                            FilterGroup(2);
-                            SetFilter("Cost Center Code", GetDimTotalingFilter(5, AccSchedLine."Cost Center Totaling"));
-                            SetFilter("Cost Object Code", GetDimTotalingFilter(6, AccSchedLine."Cost Object Totaling"));
-                            FilterGroup(8);
-                            SetFilter("Cost Center Code", GetDimTotalingFilter(5, ColumnLayout."Cost Center Totaling"));
-                            SetFilter("Cost Object Code", GetDimTotalingFilter(6, ColumnLayout."Cost Object Totaling"));
-                            FilterGroup(0);
-                        end;
+                        SetCostBudgetEntryFilters(CostType, CostBudgEntry, AccSchedLine, ColumnLayout);
 
                         CostBudgEntry.CalcSums(Amount);
 
@@ -1681,6 +1659,56 @@ codeunit 8 AccSchedManagement
             end;
         end;
         exit(ColValue);
+    end;
+
+    local procedure SetCostEntryFilters(var CostType: Record "Cost Type"; var CostEntry: Record "Cost Entry"; var AccSchedLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout"; UseDimFilter: Boolean)
+    begin
+        with CostEntry do begin
+            if UseDimFilter then
+                SetCurrentKey("Cost Type No.", "Cost Center Code", "Cost Object Code")
+            else
+                SetCurrentKey("Cost Type No.", "Posting Date");
+            if CostType.Totaling = '' then
+                SetRange("Cost Type No.", CostType."No.")
+            else
+                SetFilter("Cost Type No.", CostType.Totaling);
+            CostType.CopyFilter("Date Filter", "Posting Date");
+            AccSchedLine.CopyFilter("Cost Center Filter", "Cost Center Code");
+            AccSchedLine.CopyFilter("Cost Object Filter", "Cost Object Code");
+            FilterGroup(2);
+            SetFilter("Cost Center Code", GetDimTotalingFilter(5, AccSchedLine."Cost Center Totaling"));
+            SetFilter("Cost Object Code", GetDimTotalingFilter(6, AccSchedLine."Cost Object Totaling"));
+            FilterGroup(8);
+            SetFilter("Cost Center Code", GetDimTotalingFilter(5, ColumnLayout."Cost Center Totaling"));
+            SetFilter("Cost Object Code", GetDimTotalingFilter(6, ColumnLayout."Cost Object Totaling"));
+            FilterGroup(0);
+        end;
+
+        OnAfterSetCostEntryFilters(CostType, CostEntry, AccSchedLine, ColumnLayout, UseDimFilter);
+    end;
+
+    local procedure SetCostBudgetEntryFilters(var CostType: Record "Cost Type"; var CostBudgetEntry: Record "Cost Budget Entry"; var AccSchedLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout")
+    begin
+        with CostBudgetEntry do begin
+            SetCurrentKey("Budget Name", "Cost Type No.", "Cost Center Code", "Cost Object Code", Date);
+            if CostType.Totaling = '' then
+                SetRange("Cost Type No.", CostType."No.")
+            else
+                SetFilter("Cost Type No.", CostType.Totaling);
+            CostType.CopyFilter("Date Filter", Date);
+            AccSchedLine.CopyFilter("Cost Budget Filter", "Budget Name");
+            AccSchedLine.CopyFilter("Cost Center Filter", "Cost Center Code");
+            AccSchedLine.CopyFilter("Cost Object Filter", "Cost Object Code");
+            FilterGroup(2);
+            SetFilter("Cost Center Code", GetDimTotalingFilter(5, AccSchedLine."Cost Center Totaling"));
+            SetFilter("Cost Object Code", GetDimTotalingFilter(6, AccSchedLine."Cost Object Totaling"));
+            FilterGroup(8);
+            SetFilter("Cost Center Code", GetDimTotalingFilter(5, ColumnLayout."Cost Center Totaling"));
+            SetFilter("Cost Object Code", GetDimTotalingFilter(6, ColumnLayout."Cost Object Totaling"));
+            FilterGroup(0);
+        end;
+
+        OnAfterSetCostBudgetEntryFilters(CostType, CostBudgetEntry, AccSchedLine, ColumnLayout);
     end;
 
     procedure SetCostTypeRowFilters(var CostType: Record "Cost Type"; var AccSchedLine2: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout")
@@ -1833,9 +1861,9 @@ codeunit 8 AccSchedManagement
             repeat
                 I := AccSchedLine."Line No.";
                 if I > AccSchedLineNo then begin
-                    AccSchedLine.Delete;
+                    AccSchedLine.Delete();
                     AccSchedLine."Line No." := I + 10000 * Place;
-                    AccSchedLine.Insert;
+                    AccSchedLine.Insert();
                     OnAfterAccSchedLineInsert(AccSchedLine);
                 end;
             until (I <= AccSchedLineNo) or (AccSchedLine.Next(-1) = 0);
@@ -2105,6 +2133,11 @@ codeunit 8 AccSchedManagement
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertGLAccounts(var AccScheduleLine: Record "Acc. Schedule Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterSetGLAccRowFilters(var GLAccount: Record "G/L Account"; var AccScheduleLine: Record "Acc. Schedule Line")
     begin
     end;
@@ -2144,8 +2177,28 @@ codeunit 8 AccSchedManagement
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetCostEntryFilters(var CostType: Record "Cost Type"; var CostEntry: Record "Cost Entry"; var AccSchedLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout"; UseDimFilter: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetCostBudgetEntryFilters(var CostType: Record "Cost Type"; var CostBudgetEntry: Record "Cost Budget Entry"; var AccSchedLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcCell(var AccSchedLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout"; CalcAddCurr: Boolean)
+    begin
+    end;
+
     [IntegrationEvent(TRUE, false)]
     local procedure OnBeforeCalcCellExit(var AccSchedLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout"; CalcAddCurr: Boolean; var Result: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcCellValue(var AccSchedLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout"; CalcAddCurr: Boolean; var Result: Decimal)
     begin
     end;
 
@@ -2190,6 +2243,11 @@ codeunit 8 AccSchedManagement
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertGLAccounts(var AccScheduleLine: Record "Acc. Schedule Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCalcCellValueOnBeforeExit(var AccScheduleLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout"; CalcAddCurr: Boolean; StartDate: Date; EndDate: Date; var Result: Decimal)
     begin
     end;
@@ -2201,6 +2259,11 @@ codeunit 8 AccSchedManagement
 
     [IntegrationEvent(false, false)]
     local procedure OnEvaluateExpressionOnBeforeCalcColumnLayoutCellValue(SourceColumnLayout: Record "Column Layout"; var AccSchedLine: Record "Acc. Schedule Line"; var ColumnLayout: Record "Column Layout"; CalcAddCurr: Boolean; var IsHandled: Boolean; var CellValue: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertGLAccountsOnBeforeAccSchedLineInsert(var AccSchedLine: Record "Acc. Schedule Line"; GLAccount: Record "G/L Account")
     begin
     end;
 }

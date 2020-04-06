@@ -220,7 +220,7 @@ page 6648 "Get Return Shipment Lines"
     var
         ReturnShptLine: Record "Return Shipment Line";
     begin
-        TempReturnShptLine.Reset;
+        TempReturnShptLine.Reset();
         TempReturnShptLine.CopyFilters(Rec);
         TempReturnShptLine.SetRange("Document No.", "Document No.");
         if not TempReturnShptLine.FindFirst then begin
@@ -229,7 +229,7 @@ page 6648 "Get Return Shipment Lines"
             if not ReturnShptLine.FindFirst then
                 exit(false);
             TempReturnShptLine := ReturnShptLine;
-            TempReturnShptLine.Insert;
+            TempReturnShptLine.Insert();
         end;
         if "Line No." = TempReturnShptLine."Line No." then
             exit(true);

@@ -36,6 +36,9 @@ codeunit 5477 "Sales Invoice Aggregator"
         if not CheckValidRecord(Rec) or (not GraphMgtGeneralTools.IsApiEnabled) then
             exit;
 
+        if IsBackgroundPosting(Rec) then
+            exit;
+
         InsertOrModifyFromSalesHeader(Rec);
     end;
 
@@ -52,7 +55,7 @@ codeunit 5477 "Sales Invoice Aggregator"
         if not SalesInvoiceEntityAggregate.Get(Rec."No.", false) then
             exit;
 
-        SalesInvoiceEntityAggregate.Delete;
+        SalesInvoiceEntityAggregate.Delete();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 56, 'OnAfterResetRecalculateInvoiceDisc', '', false, false)]
@@ -149,7 +152,7 @@ codeunit 5477 "Sales Invoice Aggregator"
         if not SalesInvoiceEntityAggregate.Get(Rec."No.", true) then
             exit;
 
-        SalesInvoiceEntityAggregate.Delete;
+        SalesInvoiceEntityAggregate.Delete();
     end;
 
     [EventSubscriber(ObjectType::Codeunit, 60, 'OnAfterCalcSalesDiscount', '', false, false)]
@@ -420,7 +423,7 @@ codeunit 5477 "Sales Invoice Aggregator"
         SalesInvoiceEntityAggregate: Record "Sales Invoice Entity Aggregate";
         RecordExists: Boolean;
     begin
-        SalesInvoiceEntityAggregate.LockTable;
+        SalesInvoiceEntityAggregate.LockTable();
         RecordExists := SalesInvoiceEntityAggregate.Get(SalesHeader."No.", false);
 
         SalesInvoiceEntityAggregate.TransferFields(SalesHeader, true);
@@ -450,7 +453,7 @@ codeunit 5477 "Sales Invoice Aggregator"
         SalesInvoiceEntityAggregate: Record "Sales Invoice Entity Aggregate";
         RecordExists: Boolean;
     begin
-        SalesInvoiceEntityAggregate.LockTable;
+        SalesInvoiceEntityAggregate.LockTable();
         RecordExists := SalesInvoiceEntityAggregate.Get(SalesInvoiceHeader."No.", true);
         SalesInvoiceEntityAggregate.TransferFields(SalesInvoiceHeader, true);
         SalesInvoiceEntityAggregate.Id := GetSalesInvoiceHeaderId(SalesInvoiceHeader);
@@ -657,7 +660,7 @@ codeunit 5477 "Sales Invoice Aggregator"
         SalesInvoiceEntityAggregate."Subtotal Amount" := 0;
         SalesInvoiceEntityAggregate.Amount := 0;
         SalesInvoiceEntityAggregate."Amount Including VAT" := 0;
-        SalesInvoiceEntityAggregate.Modify;
+        SalesInvoiceEntityAggregate.Modify();
     end;
 
     local procedure CheckValidRecord(var SalesHeader: Record "Sales Header"): Boolean
@@ -1023,6 +1026,14 @@ codeunit 5477 "Sales Invoice Aggregator"
         GraphMgtGeneralTools: Codeunit "Graph Mgt - General Tools";
     begin
         exit(LowerCase(GraphMgtGeneralTools.StripBrackets(Format(DocumentId))) + '-' + Format(Sequence));
+    end;
+
+    local procedure IsBackgroundPosting(var SalesHeader: Record "Sales Header"): Boolean
+    begin
+        if SalesHeader.IsTemporary then
+            exit(false);
+
+        exit(SalesHeader."Job Queue Status" in [SalesHeader."Job Queue Status"::"Scheduled for Posting", SalesHeader."Job Queue Status"::Posting]);
     end;
 }
 

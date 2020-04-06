@@ -35,7 +35,7 @@ codeunit 60 "Sales-Calc. Discount"
         DiscountNotificationMgt: Codeunit "Discount Notification Mgt.";
         IsHandled: Boolean;
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         if UpdateHeader then
             SalesHeader.Find; // To ensure we have the latest - otherwise update fails.
 
@@ -45,11 +45,11 @@ codeunit 60 "Sales-Calc. Discount"
             exit;
 
         with SalesLine do begin
-            LockTable;
+            LockTable();
             SalesHeader.TestField("Customer Posting Group");
             CustPostingGr.Get(SalesHeader."Customer Posting Group");
 
-            SalesLine2.Reset;
+            SalesLine2.Reset();
             SalesLine2.SetRange("Document Type", "Document Type");
             SalesLine2.SetRange("Document No.", "Document No.");
             SalesLine2.SetRange("System-Created Entry", true);
@@ -58,12 +58,12 @@ codeunit 60 "Sales-Calc. Discount"
             if SalesLine2.FindSet(true, false) then
                 repeat
                     SalesLine2."Unit Price" := 0;
-                    SalesLine2.Modify;
+                    SalesLine2.Modify();
                     TempServiceChargeLine := SalesLine2;
-                    TempServiceChargeLine.Insert;
+                    TempServiceChargeLine.Insert();
                 until SalesLine2.Next = 0;
 
-            SalesLine2.Reset;
+            SalesLine2.Reset();
             SalesLine2.SetRange("Document Type", "Document Type");
             SalesLine2.SetRange("Document No.", "Document No.");
             SalesLine2.SetFilter(Type, '<>0');
@@ -77,7 +77,7 @@ codeunit 60 "Sales-Calc. Discount"
                 SalesHeader."Prices Including VAT", SalesHeader."Currency Code");
 
             if UpdateHeader then
-                SalesHeader.Modify;
+                SalesHeader.Modify();
 
             if SalesHeader."Posting Date" = 0D then
                 CurrencyDate := WorkDate
@@ -94,21 +94,14 @@ codeunit 60 "Sales-Calc. Discount"
                 if not TempServiceChargeLine.IsEmpty then begin
                     TempServiceChargeLine.FindLast;
                     SalesLine2.Get("Document Type", "Document No.", TempServiceChargeLine."Line No.");
-                    if SalesHeader."Prices Including VAT" then
-                        SalesLine2.Validate(
-                          "Unit Price",
-                          Round(
-                            (1 + SalesLine2."VAT %" / 100) * CustInvDisc."Service Charge",
-                            Currency."Unit-Amount Rounding Precision"))
-                    else
-                        SalesLine2.Validate("Unit Price", CustInvDisc."Service Charge");
-                    SalesLine2.Modify;
+                    SetSalesLineServiceCharge(SalesHeader, SalesLine2);
+                    SalesLine2.Modify();
                 end else begin
-                    SalesLine2.Reset;
+                    SalesLine2.Reset();
                     SalesLine2.SetRange("Document Type", "Document Type");
                     SalesLine2.SetRange("Document No.", "Document No.");
                     SalesLine2.FindLast;
-                    SalesLine2.Init;
+                    SalesLine2.Init();
                     if not UpdateHeader then
                         SalesLine2.SetSalesHeader(SalesHeader);
                     SalesLine2."Line No." := SalesLine2."Line No." + 10000;
@@ -126,15 +119,8 @@ codeunit 60 "Sales-Calc. Discount"
                         SalesLine2.Validate("Return Qty. to Receive", SalesLine2.Quantity)
                     else
                         SalesLine2.Validate("Qty. to Ship", SalesLine2.Quantity);
-                    if SalesHeader."Prices Including VAT" then
-                        SalesLine2.Validate(
-                          "Unit Price",
-                          Round(
-                            (1 + SalesLine2."VAT %" / 100) * CustInvDisc."Service Charge",
-                            Currency."Unit-Amount Rounding Precision"))
-                    else
-                        SalesLine2.Validate("Unit Price", CustInvDisc."Service Charge");
-                    SalesLine2.Insert;
+                    SetSalesLineServiceCharge(SalesHeader, SalesLine2);
+                    SalesLine2.Insert();
                 end;
                 SalesLine2.CalcVATAmountLines(0, SalesHeader, SalesLine2, TempVATAmountLine);
             end else
@@ -159,7 +145,7 @@ codeunit 60 "Sales-Calc. Discount"
                 SalesHeader."Invoice Discount Calculation" := SalesHeader."Invoice Discount Calculation"::"%";
                 SalesHeader."Invoice Discount Value" := CustInvDisc."Discount %";
                 if UpdateHeader then
-                    SalesHeader.Modify;
+                    SalesHeader.Modify();
 
                 TempVATAmountLine.SetInvoiceDiscountPercent(
                   CustInvDisc."Discount %", SalesHeader."Currency Code",
@@ -174,6 +160,23 @@ codeunit 60 "Sales-Calc. Discount"
 
         SalesCalcDiscountByType.ResetRecalculateInvoiceDisc(SalesHeader);
         OnAfterCalcSalesDiscount(SalesHeader);
+    end;
+
+    local procedure SetSalesLineServiceCharge(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeSetSalesLineServiceCharge(SalesHeader, SalesLine, CustInvDisc, IsHandled);
+        if IsHandled then
+            exit;
+
+        if SalesHeader."Prices Including VAT" then
+            SalesLine.Validate(
+                "Unit Price",
+                Round((1 + SalesLine."VAT %" / 100) * CustInvDisc."Service Charge", Currency."Unit-Amount Rounding Precision"))
+        else
+            SalesLine.Validate("Unit Price", CustInvDisc."Service Charge");
     end;
 
     local procedure CustInvDiscRecExists(InvDiscCode: Code[20]): Boolean
@@ -212,7 +215,7 @@ codeunit 60 "Sales-Calc. Discount"
     var
         SalesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         if not SalesSetup."Calc. Inv. Discount" then
             exit;
         with TempSalesHeader do begin
@@ -261,6 +264,11 @@ codeunit 60 "Sales-Calc. Discount"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterValidateSalesLine2Quantity(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; CustInvoiceDisc: Record "Cust. Invoice Disc.")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetSalesLineServiceCharge(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; CustInvoiceDisc: Record "Cust. Invoice Disc."; var IsHandled: Boolean)
     begin
     end;
 }

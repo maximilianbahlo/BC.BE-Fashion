@@ -88,14 +88,13 @@ report 1320 "Notification Email"
                 var
                     RecRef: RecordRef;
                 begin
-                    FindReceipientUser;
-                    NotificationSetup.GetNotificationSetupForUser(Type, ReceipientUser."User Name");
-                    CreateSettingsLink;
+                    FindReceipientUser();
+                    CreateSettingsLink();
                     DataTypeManagement.GetRecordRef("Triggered By Record", RecRef);
                     SetDocumentTypeAndNumber(RecRef);
-                    SetActionText;
+                    SetActionText();
                     SetReportFieldPlaceholders(RecRef);
-                    SetReportLinePlaceholders;
+                    SetReportLinePlaceholders();
                 end;
             }
         }
@@ -119,11 +118,10 @@ report 1320 "Notification Email"
 
     trigger OnPreReport()
     begin
-        CompanyInformation.Get;
+        CompanyInformation.Get();
     end;
 
     var
-        NotificationSetup: Record "Notification Setup";
         CompanyInformation: Record "Company Information";
         ReceipientUser: Record User;
         PageManagement: Codeunit "Page Management";
@@ -159,21 +157,15 @@ report 1320 "Notification Email"
     begin
         ReceipientUser.SetRange("User Name", "Notification Entry"."Recipient User ID");
         if not ReceipientUser.FindFirst then
-            ReceipientUser.Init;
+            ReceipientUser.Init();
     end;
 
     local procedure CreateSettingsLink()
-    var
-        EnvironmentInfo: Codeunit "Environment Information";
-        RecRef: RecordRef;
-        PageID: Integer;
     begin
         if SettingsURL <> '' then
             exit;
 
-        DataTypeManagement.GetRecordRef(NotificationSetup, RecRef);
-        PageID := PageManagement.GetPageID(RecRef);
-        SettingsURL := PageManagement.GetWebUrl(RecRef, PageID);
+        SettingsURL := GetUrl(CLIENTTYPE::Web, CompanyName, OBJECTTYPE::Page, Page::"Notification Setup");
     end;
 
     local procedure SetDocumentTypeAndNumber(SourceRecRef: RecordRef)

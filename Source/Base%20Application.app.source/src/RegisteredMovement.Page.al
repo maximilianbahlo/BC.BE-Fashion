@@ -60,7 +60,6 @@ page 7349 "Registered Movement"
                 {
                     ApplicationArea = Warehouse;
                     Editable = false;
-                    OptionCaption = ' ,Item,,Bin Code,Due Date,,Bin Ranking,Action Type';
                     ToolTip = 'Specifies the method by which the lines were sorted on the warehouse header, such as by item, or bin code.';
                 }
                 field("No. Printed"; "No. Printed")

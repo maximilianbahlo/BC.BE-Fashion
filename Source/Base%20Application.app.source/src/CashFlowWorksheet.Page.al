@@ -339,7 +339,8 @@ page 841 "Cash Flow Worksheet"
                     PromotedIsBig = true;
                     PromotedOnly = true;
                     ToolTip = 'Send the data in the journal to an Excel file for analysis or editing.';
-                    Visible = IsSaasExcelAddinEnabled;
+                    Visible = IsSaaSExcelAddinEnabled;
+                    AccessByPermission = System "Allow Action Export To Excel" = X;
 
                     trigger OnAction()
                     var
@@ -380,7 +381,7 @@ page 841 "Cash Flow Worksheet"
     var
         ServerSetting: Codeunit "Server Setting";
     begin
-        IsSaasExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled;
+        IsSaaSExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
         DeleteErrors;
     end;
 
@@ -391,7 +392,7 @@ page 841 "Cash Flow Worksheet"
         CFName: Text[100];
         CFAccName: Text[100];
         SourceNumEnabled: Boolean;
-        IsSaasExcelAddinEnabled: Boolean;
+        IsSaaSExcelAddinEnabled: Boolean;
 
     local procedure ShowErrors()
     var
@@ -407,7 +408,7 @@ page 841 "Cash Flow Worksheet"
         end;
     end;
 
-    local procedure DeleteErrors()
+    procedure DeleteErrors()
     var
         CashFlowSetup: Record "Cash Flow Setup";
         ErrorMessage: Record "Error Message";
@@ -416,7 +417,7 @@ page 841 "Cash Flow Worksheet"
             ErrorMessage.SetRange("Context Record ID", CashFlowSetup.RecordId);
             if ErrorMessage.FindFirst then
                 ErrorMessage.DeleteAll(true);
-            Commit;
+            Commit();
         end;
     end;
 }

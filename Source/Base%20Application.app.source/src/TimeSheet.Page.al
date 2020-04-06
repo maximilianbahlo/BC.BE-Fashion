@@ -31,7 +31,7 @@ page 950 "Time Sheet"
 
                     trigger OnValidate()
                     begin
-                        TimeSheetHeader.Reset;
+                        TimeSheetHeader.Reset();
                         TimeSheetMgt.FilterTimeSheets(TimeSheetHeader, TimeSheetHeader.FieldNo("Owner User ID"));
                         TimeSheetMgt.CheckTimeSheetNo(TimeSheetHeader, CurrTimeSheetNo);
                         CurrPage.SaveRecord;
@@ -643,7 +643,7 @@ page 950 "Time Sheet"
             if CellData[ColumnNo] <> 0 then begin
                 TestTimeSheetLineStatus;
 
-                TimeSheetDetail.Init;
+                TimeSheetDetail.Init();
                 TimeSheetDetail.CopyFromTimeSheetLine(Rec);
                 TimeSheetDetail.Date := ColumnRecords[ColumnNo]."Period Start";
                 TimeSheetDetail.Quantity := CellData[ColumnNo];
@@ -723,7 +723,13 @@ page 950 "Time Sheet"
     var
         "Action": Option "Submit Selected","Submit All","Reopen Selected","Reopen All";
         ActionType: Option Submit,Reopen;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSubmitLines(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         case ShowDialog(ActionType::Submit) of
             1:
                 Process(Action::"Submit All");
@@ -736,7 +742,13 @@ page 950 "Time Sheet"
     var
         ActionType: Option Submit,Reopen;
         "Action": Option "Submit Selected","Submit All","Reopen Selected","Reopen All";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeReopenLines(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         case ShowDialog(ActionType::Reopen) of
             1:
                 Process(Action::"Reopen All");
@@ -801,6 +813,16 @@ page 950 "Time Sheet"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterProcess(var TimeSheetLine: Record "Time Sheet Line"; "Action": Option "Submit Selected","Submit All","Reopen Selected","Reopen All")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReopenLines(var TimeSheetLine: Record "Time Sheet Line"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSubmitLines(var TimeSheetLine: Record "Time Sheet Line"; var IsHandled: Boolean);
     begin
     end;
 }

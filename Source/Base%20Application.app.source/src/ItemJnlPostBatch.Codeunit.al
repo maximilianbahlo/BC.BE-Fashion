@@ -19,7 +19,7 @@ codeunit 23 "Item Jnl.-Post Batch"
         Text004: Label 'Updating lines        #5###### @6@@@@@@@@@@@@@';
         Text005: Label 'Posting lines         #3###### @4@@@@@@@@@@@@@';
         Text006: Label 'A maximum of %1 posting number series can be used in each journal.';
-        Text007: Label '<Month Text>';
+        Text007: Label '<Month Text>', Locked = true;
         Text008: Label 'There are new postings made in the period you want to revalue item no. %1.\';
         Text009: Label 'You must calculate the inventory value again.';
         Text010: Label 'One or more reservation entries exist for the item with %1 = %2, %3 = %4, %5 = %6 which may be disrupted if you post this negative adjustment. Do you want to continue?', Comment = 'One or more reservation entries exist for the item with Item No. = 1000, Location Code = BLUE, Variant Code = NEW which may be disrupted if you post this negative adjustment. Do you want to continue?';
@@ -72,7 +72,7 @@ codeunit 23 "Item Jnl.-Post Batch"
         OnBeforeCode(ItemJnlLine);
 
         with ItemJnlLine do begin
-            LockTable;
+            LockTable();
             SetRange("Journal Template Name", "Journal Template Name");
             SetRange("Journal Batch Name", "Journal Batch Name");
 
@@ -89,7 +89,7 @@ codeunit 23 "Item Jnl.-Post Batch"
             if not Find('=><') then begin
                 "Line No." := 0;
                 if not SuppressCommit then
-                    Commit;
+                    Commit();
                 exit;
             end;
 
@@ -112,26 +112,20 @@ codeunit 23 "Item Jnl.-Post Batch"
             CheckLines(ItemJnlLine);
 
             // Find next register no.
-            ItemLedgEntry.LockTable;
+            ItemLedgEntry.LockTable();
             if ItemLedgEntry.FindLast then;
             if WhseTransaction then begin
-                WhseEntry.LockTable;
+                WhseEntry.LockTable();
                 if WhseEntry.FindLast then;
             end;
 
-            ItemReg.LockTable;
-            if ItemReg.FindLast then
-                ItemRegNo := ItemReg."No." + 1
-            else
-                ItemRegNo := 1;
+            ItemReg.LockTable();
+            ItemRegNo := ItemReg.GetLastEntryNo() + 1;
 
-            WhseReg.LockTable;
-            if WhseReg.FindLast then
-                WhseRegNo := WhseReg."No." + 1
-            else
-                WhseRegNo := 1;
+            WhseReg.LockTable();
+            WhseRegNo := WhseReg.GetLastEntryNo() + 1;
 
-            GLSetup.Get;
+            GLSetup.Get();
             PhysInvtCount := false;
 
             // Post lines
@@ -145,13 +139,15 @@ codeunit 23 "Item Jnl.-Post Batch"
             if not WhseReg.FindLast or (WhseReg."No." <> WhseRegNo) then
                 WhseRegNo := 0;
 
+            OnAfterCopyRegNos(ItemJnlLine, ItemRegNo, WhseRegNo);
+
             Init;
 
             "Line No." := ItemRegNo;
             if "Line No." = 0 then
                 "Line No." := WhseRegNo;
 
-            InvtSetup.Get;
+            InvtSetup.Get();
             if InvtSetup."Automatic Cost Adjustment" <>
                InvtSetup."Automatic Cost Adjustment"::Never
             then begin
@@ -182,7 +178,7 @@ codeunit 23 "Item Jnl.-Post Batch"
 
             Window.Close;
             if not SuppressCommit then
-                Commit;
+                Commit();
             Clear(ItemJnlCheckLine);
             Clear(ItemJnlPostLine);
             Clear(WhseJnlPostLine);
@@ -190,8 +186,11 @@ codeunit 23 "Item Jnl.-Post Batch"
         end;
         UpdateAnalysisView.UpdateAll(0, true);
         UpdateItemAnalysisView.UpdateAll(0, true);
+
+        OnAfterUpdateAnalysisViews(ItemReg);
+
         if not SuppressCommit then
-            Commit;
+            Commit();
     end;
 
     local procedure CheckLines(var ItemJnlLine: Record "Item Journal Line")
@@ -258,6 +257,8 @@ codeunit 23 "Item Jnl.-Post Batch"
                 MakeRecurringTexts(ItemJnlLine);
                 ConstructPostingNumber(ItemJnlLine);
 
+                OnPostLinesOnBeforePostLine(ItemJnlLine, SuppressCommit);
+
                 if "Inventory Value Per" <> "Inventory Value Per"::" " then
                     ItemJnlPostSumLine(ItemJnlLine)
                 else
@@ -275,6 +276,7 @@ codeunit 23 "Item Jnl.-Post Batch"
                             ItemJnlPostLine.CollectTrackingSpecification(TempTrackingSpecification);
                             OnPostLinesBeforePostWhseJnlLine(ItemJnlLine, SuppressCommit);
                             PostWhseJnlLine(ItemJnlLine, OriginalQuantity, OriginalQuantityBase, TempTrackingSpecification);
+                            OnPostLinesOnAfterPostWhseJnlLine(ItemJnlLine, SuppressCommit);
                         end;
                     end;
 
@@ -294,7 +296,13 @@ codeunit 23 "Item Jnl.-Post Batch"
     local procedure HandleRecurringLine(var ItemJnlLine: Record "Item Journal Line")
     var
         ItemJnlLine2: Record "Item Journal Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeHandleRecurringLine(ItemJnlLine, IsHandled);
+        if IsHandled then
+            exit;
+
         LineCount := 0;
         ItemJnlLine2.CopyFilters(ItemJnlLine);
         ItemJnlLine2.FindSet;
@@ -312,7 +320,7 @@ codeunit 23 "Item Jnl.-Post Batch"
                 ItemJnlLine2.Amount := 0;
                 OnHandleRecurringLineOnBeforeModify(ItemJnlLine2);
             end;
-            ItemJnlLine2.Modify;
+            ItemJnlLine2.Modify();
         until ItemJnlLine2.Next = 0;
     end;
 
@@ -321,7 +329,13 @@ codeunit 23 "Item Jnl.-Post Batch"
         ItemJnlLine2: Record "Item Journal Line";
         ItemJnlLine3: Record "Item Journal Line";
         IncrBatchName: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeHandleNonRecurringLine(ItemJnlLine, IsHandled);
+        if IsHandled then
+            exit;
+
         with ItemJnlLine do begin
             ItemJnlLine2.CopyFilters(ItemJnlLine);
             ItemJnlLine2.SetFilter("Item No.", '<>%1', '');
@@ -329,8 +343,8 @@ codeunit 23 "Item Jnl.-Post Batch"
             ItemJnlLine2."Entry Type" := OldEntryType;
 
             ItemJnlLine3.Copy(ItemJnlLine);
-            ItemJnlLine3.DeleteAll;
-            ItemJnlLine3.Reset;
+            ItemJnlLine3.DeleteAll();
+            ItemJnlLine3.Reset();
             ItemJnlLine3.SetRange("Journal Template Name", "Journal Template Name");
             ItemJnlLine3.SetRange("Journal Batch Name", "Journal Batch Name");
             if ItemJnlTemplate."Increment Batch Name" then
@@ -338,9 +352,9 @@ codeunit 23 "Item Jnl.-Post Batch"
                     IncrBatchName := IncStr("Journal Batch Name") <> '';
                     OnBeforeIncrBatchName(ItemJnlLine, IncrBatchName);
                     if IncrBatchName then begin
-                        ItemJnlBatch.Delete;
+                        ItemJnlBatch.Delete();
                         ItemJnlBatch.Name := IncStr("Journal Batch Name");
-                        if ItemJnlBatch.Insert then;
+                        if ItemJnlBatch.Insert() then;
                         "Journal Batch Name" := ItemJnlBatch.Name;
                     end;
                 end;
@@ -351,13 +365,13 @@ codeunit 23 "Item Jnl.-Post Batch"
             if (ItemJnlBatch."No. Series" = '') and not ItemJnlLine3.FindLast and
                not (ItemJnlLine2."Entry Type" in [ItemJnlLine2."Entry Type"::Consumption, ItemJnlLine2."Entry Type"::Output])
             then begin
-                ItemJnlLine3.Init;
+                ItemJnlLine3.Init();
                 ItemJnlLine3."Journal Template Name" := "Journal Template Name";
                 ItemJnlLine3."Journal Batch Name" := "Journal Batch Name";
                 ItemJnlLine3."Line No." := 10000;
-                ItemJnlLine3.Insert;
+                ItemJnlLine3.Insert();
                 ItemJnlLine3.SetUpNewLine(ItemJnlLine2);
-                ItemJnlLine3.Modify;
+                ItemJnlLine3.Modify();
             end;
         end;
     end;
@@ -380,7 +394,7 @@ codeunit 23 "Item Jnl.-Post Batch"
                                   ArrayLen(NoSeriesMgt2));
                             NoSeries.Code := "Posting No. Series";
                             NoSeries.Description := Format(NoOfPostingNoSeries);
-                            NoSeries.Insert;
+                            NoSeries.Insert();
                         end;
                         LastDocNo := "Document No.";
                         Evaluate(PostingNoSeriesNo, NoSeries.Description);
@@ -457,8 +471,10 @@ codeunit 23 "Item Jnl.-Post Batch"
             Window.Update(4, Round(LineCount / NoOfRecords * 10000, 1));
             with ItemLedgEntry4 do begin
                 Item.Get(ItemJnlLine4."Item No.");
-                IncludeExpectedCost := (Item."Costing Method" = Item."Costing Method"::Standard) and
-                  (ItemJnlLine4."Inventory Value Per" <> ItemJnlLine4."Inventory Value Per"::" ");
+                OnItemJnlPostSumLineOnAfterGetItem(Item, ItemJnlLine4);
+                IncludeExpectedCost :=
+                    (Item."Costing Method" = Item."Costing Method"::Standard) and
+                    (ItemJnlLine4."Inventory Value Per" <> ItemJnlLine4."Inventory Value Per"::" ");
                 Reset;
                 SetCurrentKey("Item No.", Positive, "Location Code", "Variant Code");
                 SetRange("Item No.", ItemJnlLine."Item No.");
@@ -479,12 +495,12 @@ codeunit 23 "Item Jnl.-Post Batch"
                     SetRange("Variant Code", ItemJnlLine."Variant Code");
                 if FindSet then
                     repeat
+                        OnItemJnlPostSumLineOnBeforeIncludeEntry(ItemJnlLine4, ItemLedgEntry4, IncludeExpectedCost);
                         if IncludeEntryInCalc(ItemLedgEntry4, PostingDate, IncludeExpectedCost) then begin
                             ItemLedgEntry5 := ItemLedgEntry4;
 
                             ItemJnlLine4."Entry Type" := "Entry Type";
-                            ItemJnlLine4.Quantity :=
-                              CalculateRemQuantity("Entry No.", ItemJnlLine."Posting Date");
+                            ItemJnlLine4.Quantity := CalculateRemQuantity("Entry No.", ItemJnlLine."Posting Date");
 
                             ItemJnlLine4."Quantity (Base)" := ItemJnlLine4.Quantity;
                             ItemJnlLine4."Invoiced Quantity" := ItemJnlLine4.Quantity;
@@ -533,6 +549,7 @@ codeunit 23 "Item Jnl.-Post Batch"
                                 end;
                                 ItemJnlLine4."Unit Cost" := ItemJnlLine4.Amount / ItemJnlLine4.Quantity;
 
+                                OnItemJnlPostSumLineOnBeforeCalcAppliedAmount(ItemJnlLine4, ItemLedgEntry4);
                                 if ItemJnlLine4.Amount <> 0 then begin
                                     if IncludeExpectedCost and not ItemLedgEntry5."Completely Invoiced" then begin
                                         ItemJnlLine4."Applied Amount" := Round(
@@ -578,13 +595,13 @@ codeunit 23 "Item Jnl.-Post Batch"
         InventorySetup: Record "Inventory Setup";
     begin
         with ItemJnlLine do begin
-            InventorySetup.Get;
+            InventorySetup.Get();
             if InventorySetup."Average Cost Calc. Type" = InventorySetup."Average Cost Calc. Type"::Item then
                 UpdateItemStdCost
             else
                 if SKU.Get("Location Code", "Item No.", "Variant Code") then begin
                     SKU.Validate("Standard Cost", "Unit Cost (Revalued)");
-                    SKU.Modify;
+                    SKU.Modify();
                 end else
                     UpdateItemStdCost;
         end;
@@ -600,7 +617,7 @@ codeunit 23 "Item Jnl.-Post Batch"
             SetItemSingleLevelCosts(Item, ItemJnlLine);
             SetItemRolledUpCosts(Item, ItemJnlLine);
             Item."Last Unit Cost Calc. Date" := "Posting Date";
-            Item.Modify;
+            Item.Modify();
         end;
     end;
 
@@ -722,6 +739,7 @@ codeunit 23 "Item Jnl.-Post Batch"
         Item: Record Item;
         TempSKU: Record "Stockkeeping Unit" temporary;
         ItemJnlLine2: Record "Item Journal Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         QtyinItemJnlLine: Decimal;
         AvailableQty: Decimal;
         IsHandled: Boolean;
@@ -750,9 +768,10 @@ codeunit 23 "Item Jnl.-Post Batch"
                     AvailableQty := Item."Net Change" - Item."Reserved Qty. on Inventory" + SelfReservedQty(TempSKU, ItemJnlLine2);
 
                     if (Item."Reserved Qty. on Inventory" > 0) and (AvailableQty < Abs(QtyinItemJnlLine)) then
-                        if not Confirm(
-                             Text010, false, TempSKU.FieldCaption("Item No."), TempSKU."Item No.", TempSKU.FieldCaption("Location Code"),
-                             TempSKU."Location Code", TempSKU.FieldCaption("Variant Code"), TempSKU."Variant Code")
+                        if not ConfirmManagement.GetResponseOrDefault(
+                            StrSubstNo(
+                                Text010, TempSKU.FieldCaption("Item No."), TempSKU."Item No.", TempSKU.FieldCaption("Location Code"),
+                                TempSKU."Location Code", TempSKU.FieldCaption("Variant Code"), TempSKU."Variant Code"), true)
                         then
                             Error('');
                 end;
@@ -858,6 +877,11 @@ codeunit 23 "Item Jnl.-Post Batch"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyRegNos(var ItemJournalLine: Record "Item Journal Line"; var ItemRegNo: Integer; var WhseRegNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterItemJnlPostSumLine(var ItemJournalLine: Record "Item Journal Line")
     begin
     end;
@@ -874,6 +898,11 @@ codeunit 23 "Item Jnl.-Post Batch"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostWhseJnlLine(ItemJournalLine: Record "Item Journal Line"; CommitIsSuppressed: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateAnalysisViews(var ItemRegister: Record "Item Register")
     begin
     end;
 
@@ -908,7 +937,22 @@ codeunit 23 "Item Jnl.-Post Batch"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPostLinesOnAfterPostWhseJnlLine(var ItemJournalLine: Record "Item Journal Line"; CommitIsSuppressed: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostLinesBeforePostWhseJnlLine(var ItemJournalLine: Record "Item Journal Line"; CommitIsSuppressed: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHandleNonRecurringLine(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHandleRecurringLine(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -934,6 +978,26 @@ codeunit 23 "Item Jnl.-Post Batch"
 
     [IntegrationEvent(false, false)]
     local procedure OnHandleNonRecurringLineOnInsertNewLine(var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnItemJnlPostSumLineOnAfterGetItem(var Item: Record Item; ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnItemJnlPostSumLineOnBeforeIncludeEntry(var ItemJournalLine: Record "Item Journal Line"; ItemLedgEntry: Record "Item Ledger Entry"; var IncludeExpectedCost: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnItemJnlPostSumLineOnBeforeCalcAppliedAmount(var ItemJournalLine: Record "Item Journal Line"; ItemLedgEntry: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostLinesOnBeforePostLine(var ItemJournalLine: Record "Item Journal Line"; var SuppressCommit: Boolean)
     begin
     end;
 

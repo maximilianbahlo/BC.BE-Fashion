@@ -55,7 +55,7 @@ page 6621 "Blanket Sales Order Arch. Sub."
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.';
                     Visible = false;
                 }
@@ -223,6 +223,20 @@ page 6621 "Blanket Sales Order Arch. Sub."
                 {
                     ApplicationArea = Jobs;
                     ToolTip = 'Specifies the number of the related job.';
+                    Visible = false;
+                }
+                field("Job Task No."; "Job Task No.")
+                {
+                    ApplicationArea = Jobs;
+                    Editable = false;
+                    ToolTip = 'Specifies the number of the related job task.';
+                    Visible = false;
+                }
+                field("Job Contract Entry No."; "Job Contract Entry No.")
+                {
+                    ApplicationArea = Jobs;
+                    Editable = false;
+                    ToolTip = 'Specifies the entry number of the job planning line that the sales line is linked to.';
                     Visible = false;
                 }
                 field("Outbound Whse. Handling Time"; "Outbound Whse. Handling Time")

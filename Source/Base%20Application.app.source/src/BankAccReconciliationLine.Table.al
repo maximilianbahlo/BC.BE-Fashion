@@ -134,15 +134,18 @@ table 274 "Bank Acc. Reconciliation Line"
             OptionCaption = 'Bank Reconciliation,Payment Application';
             OptionMembers = "Bank Reconciliation","Payment Application";
         }
-        field(21; "Account Type"; Option)
+        field(21; "Account Type"; Enum "Gen. Journal Account Type")
         {
             Caption = 'Account Type';
-            OptionCaption = 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner';
-            OptionMembers = "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset","IC Partner",Employee;
 
             trigger OnValidate()
             begin
                 TestField("Applied Amount", 0);
+                if "Account Type" = "Account Type"::"IC Partner" then
+                    if not ConfirmManagement.GetResponse(ICPartnerAccountTypeQst, false) then begin
+                        "Account Type" := xRec."Account Type";
+                        exit;
+                    end;
                 if "Account Type" <> xRec."Account Type" then
                     Validate("Account No.", '');
             end;
@@ -193,6 +196,10 @@ table 274 "Bank Acc. Reconciliation Line"
         field(26; "Related-Party City"; Text[50])
         {
             Caption = 'Related-Party City';
+        }
+        field(27; "Payment Reference No."; Code[50])
+        {
+            Caption = 'Payment Reference';
         }
         field(31; "Shortcut Dimension 1 Code"; Code[20])
         {
@@ -326,12 +333,14 @@ table 274 "Bank Acc. Reconciliation Line"
         BankAccSetStmtNo: Codeunit "Bank Acc. Entry Set Recon.-No.";
         CheckSetStmtNo: Codeunit "Check Entry Set Recon.-No.";
         DimMgt: Codeunit DimensionManagement;
+        ConfirmManagement: Codeunit "Confirm Management";
         AmountWithinToleranceRangeTok: Label '>=%1&<=%2', Locked = true;
         AmountOustideToleranceRangeTok: Label '<%1|>%2', Locked = true;
         TransactionAmountMustNotBeZeroErr: Label 'The Transaction Amount field must have a value that is not 0.';
         CreditTheAccountQst: Label 'The remaining amount to apply is %2.\\Do you want to create a new payment application line that will debit or credit %1 with the remaining amount when you post the payment?', Comment = '%1 is the account name, %2 is the amount that is not applied (there is filed on the page named Remaining Amount To Apply)';
         ExcessiveAmountErr: Label 'The remaining amount to apply is %1.', Comment = '%1 is the amount that is not applied (there is filed on the page named Remaining Amount To Apply)';
         ImportPostedTransactionsQst: Label 'The bank statement contains payments that are already applied, but the related bank account ledger entries are not closed.\\Do you want to include these payments in the import?';
+        ICPartnerAccountTypeQst: Label 'The resulting entry will be of type IC Transaction, but no Intercompany Outbox transaction will be created. \\Do you want to use the IC Partner account type anyway?';
 
     procedure DisplayApplication()
     var
@@ -342,7 +351,7 @@ table 274 "Bank Acc. Reconciliation Line"
                 case Type of
                     Type::"Bank Account Ledger Entry":
                         begin
-                            BankAccLedgEntry.Reset;
+                            BankAccLedgEntry.Reset();
                             BankAccLedgEntry.SetCurrentKey("Bank Account No.", Open);
                             BankAccLedgEntry.SetRange("Bank Account No.", "Bank Account No.");
                             BankAccLedgEntry.SetRange(Open, true);
@@ -354,7 +363,7 @@ table 274 "Bank Acc. Reconciliation Line"
                         end;
                     Type::"Check Ledger Entry":
                         begin
-                            CheckLedgEntry.Reset;
+                            CheckLedgEntry.Reset();
                             CheckLedgEntry.SetCurrentKey("Bank Account No.", Open);
                             CheckLedgEntry.SetRange("Bank Account No.", "Bank Account No.");
                             CheckLedgEntry.SetRange(Open, true);
@@ -426,7 +435,7 @@ table 274 "Bank Acc. Reconciliation Line"
         TableID: array[10] of Integer;
         No: array[10] of Code[20];
     begin
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         TableID[1] := Type1;
         No[1] := No1;
         TableID[2] := Type2;
@@ -514,7 +523,7 @@ table 274 "Bank Acc. Reconciliation Line"
             case AppliedType of
                 Type::"Bank Account Ledger Entry":
                     begin
-                        BankAccLedgEntry.Reset;
+                        BankAccLedgEntry.Reset();
                         BankAccLedgEntry.SetCurrentKey("Bank Account No.", Open);
                         BankAccLedgEntry.SetRange("Bank Account No.", "Bank Account No.");
                         BankAccLedgEntry.SetRange(Open, true);
@@ -522,8 +531,8 @@ table 274 "Bank Acc. Reconciliation Line"
                           "Statement Status", BankAccLedgEntry."Statement Status"::"Bank Acc. Entry Applied");
                         BankAccLedgEntry.SetRange("Statement No.", "Statement No.");
                         BankAccLedgEntry.SetRange("Statement Line No.", "Statement Line No.");
-                        BankAccLedgEntry.LockTable;
-                        CheckLedgEntry.LockTable;
+                        BankAccLedgEntry.LockTable();
+                        CheckLedgEntry.LockTable();
                         if BankAccLedgEntry.Find('-') then
                             repeat
                                 BankAccSetStmtNo.RemoveReconNo(BankAccLedgEntry, Rec, true);
@@ -534,7 +543,7 @@ table 274 "Bank Acc. Reconciliation Line"
                     end;
                 Type::"Check Ledger Entry":
                     begin
-                        CheckLedgEntry.Reset;
+                        CheckLedgEntry.Reset();
                         CheckLedgEntry.SetCurrentKey("Bank Account No.", Open);
                         CheckLedgEntry.SetRange("Bank Account No.", "Bank Account No.");
                         CheckLedgEntry.SetRange(Open, true);
@@ -542,8 +551,8 @@ table 274 "Bank Acc. Reconciliation Line"
                           "Statement Status", CheckLedgEntry."Statement Status"::"Check Entry Applied");
                         CheckLedgEntry.SetRange("Statement No.", "Statement No.");
                         CheckLedgEntry.SetRange("Statement Line No.", "Statement Line No.");
-                        BankAccLedgEntry.LockTable;
-                        CheckLedgEntry.LockTable;
+                        BankAccLedgEntry.LockTable();
+                        CheckLedgEntry.LockTable();
                         if CheckLedgEntry.Find('-') then
                             repeat
                                 CheckSetStmtNo.RemoveReconNo(CheckLedgEntry, Rec, true);
@@ -990,7 +999,7 @@ table 274 "Bank Acc. Reconciliation Line"
     var
         CurrRemAmtAfterPosting: Decimal;
     begin
-        AppliedPmtEntry.Init;
+        AppliedPmtEntry.Init();
         RemainingAmountAfterPosting := 0;
         DifferenceStatementAmtToApplEntryAmount := 0;
 
@@ -1076,7 +1085,7 @@ table 274 "Bank Acc. Reconciliation Line"
             if GuiAllowed then
                 if Confirm(ImportPostedTransactionsQst) then
                     BankAccReconciliation."Import Posted Transactions" := BankAccReconciliation."Import Posted Transactions"::Yes;
-            BankAccReconciliation.Modify;
+            BankAccReconciliation.Modify();
         end;
 
         exit(BankAccReconciliation."Import Posted Transactions" = BankAccReconciliation."Import Posted Transactions"::Yes);
@@ -1091,6 +1100,17 @@ table 274 "Bank Acc. Reconciliation Line"
             exit(AllowImportOfPostedNotReconciledTransactions);
 
         exit(true);
+    end;
+
+    procedure BankStatementLinesListIsEmpty(StatementNo: Code[20]; StatementType: Option; BankAccountNo: Code[20]): Boolean
+    var
+        BankAccReconciliationLine: record "Bank Acc. Reconciliation Line";
+    begin
+        BankAccReconciliationLine.SetRange("Bank Account No.", BankAccountNo);
+        BankAccReconciliationLine.SetRange("Statement No.", StatementNo);
+        BankAccReconciliationLine.SetRange("Statement Type", StatementType);
+
+        exit(BankAccReconciliationLine.IsEmpty);
     end;
 
     local procedure GetSalepersonPurchaserCode(): Code[20]

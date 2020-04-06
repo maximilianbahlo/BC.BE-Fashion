@@ -52,20 +52,39 @@ codeunit 5402 "Unit of Measure Management"
 
     procedure CalcBaseQty(Qty: Decimal; QtyPerUOM: Decimal): Decimal
     begin
-        exit(RoundQty(Qty * QtyPerUOM));
+        exit(CalcBaseQty('', '', '', Qty, QtyPerUOM));
+    end;
+
+    procedure CalcBaseQty(ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; QtyBase: Decimal; QtyPerUOM: Decimal) QtyRounded: Decimal
+    begin
+        QtyRounded := RoundQty(QtyBase * QtyPerUOM);
+
+        OnAfterCalcBaseQtyPerUnitOfMeasure(ItemNo, VariantCode, UOMCode, QtyPerUOM, QtyBase, QtyRounded);
     end;
 
     procedure CalcQtyFromBase(QtyBase: Decimal; QtyPerUOM: Decimal): Decimal
     begin
+        exit(CalcQtyFromBase('', '', '', QtyBase, QtyPerUOM));
+    end;
+
+    procedure CalcQtyFromBase(ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; QtyBase: Decimal; QtyPerUOM: Decimal) QtyRounded: Decimal
+    begin
         if QtyPerUOM = 0 then
             Error(Text001);
 
-        exit(RoundQty(QtyBase / QtyPerUOM));
+        QtyRounded := RoundQty(QtyBase / QtyPerUOM);
+
+        OnAfterCalcQtyFromBasePerUnitOfMeasure(ItemNo, VariantCode, UOMCode, QtyPerUOM, QtyBase, QtyRounded);
     end;
 
     procedure RoundQty(Qty: Decimal): Decimal
     begin
         exit(Round(Qty, QtyRndPrecision));
+    end;
+
+    procedure RoundToItemRndPrecision(Qty: Decimal; ItemRndPrecision: Decimal): Decimal
+    begin
+        exit(Round(RoundQty(Qty), ItemRndPrecision, '>'));
     end;
 
     procedure QtyRndPrecision(): Decimal
@@ -106,6 +125,16 @@ codeunit 5402 "Unit of Measure Management"
         if RoundingPrecision = 0 then
             RoundingPrecision := 0.00001;
         exit(RoundingPrecision);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcBaseQtyPerUnitOfMeasure(ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; QtyBase: Decimal; QtyPerUOM: Decimal; var QtyRounded: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcQtyFromBasePerUnitOfMeasure(ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; QtyBase: Decimal; QtyPerUOM: Decimal; var QtyRounded: Decimal)
+    begin
     end;
 
     [IntegrationEvent(false, false)]

@@ -40,20 +40,21 @@ codeunit 5982 "Service-Post+Print"
             exit;
 
         with ServiceHeader do begin
-            case "Document Type" of
-                "Document Type"::Order:
-                    begin
-                        Selection := StrMenu(Text000, 3);
-                        if Selection = 0 then
+            if not HideDialog then
+                case "Document Type" of
+                    "Document Type"::Order:
+                        begin
+                            Selection := StrMenu(Text000, 3);
+                            if Selection = 0 then
+                                exit;
+                            Ship := Selection in [1, 3, 4];
+                            Consume := Selection in [4];
+                            Invoice := Selection in [2, 3];
+                        end
+                    else
+                        if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(Text001, "Document Type"), true) then
                             exit;
-                        Ship := Selection in [1, 3, 4];
-                        Consume := Selection in [4];
-                        Invoice := Selection in [2, 3];
-                    end
-                else
-                    if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(Text001, "Document Type"), true) then
-                        exit;
-            end;
+                end;
 
             OnAfterConfirmPost(ServiceHeader, Ship, Consume, Invoice);
 
@@ -61,11 +62,13 @@ codeunit 5982 "Service-Post+Print"
             OnAfterPost(ServiceHeader);
 
             GetReport(ServiceHeader);
-            Commit;
+            Commit();
         end;
     end;
 
     local procedure GetReport(var ServiceHeader: Record "Service Header")
+    var
+        IsHandled: Boolean;
     begin
         with ServiceHeader do
             case "Document Type" of
@@ -74,12 +77,18 @@ codeunit 5982 "Service-Post+Print"
                         if Ship then begin
                             ServShptHeader."No." := "Last Shipping No.";
                             ServShptHeader.SetRecFilter;
-                            ServShptHeader.PrintRecords(false);
+                            IsHandled := false;
+                            OnBeforeServiceShipmentHeaderPrintRecords(ServShptHeader, IsHandled);
+                            if not IsHandled then
+                                ServShptHeader.PrintRecords(false);
                         end;
                         if Invoice then begin
                             ServInvHeader."No." := "Last Posting No.";
                             ServInvHeader.SetRecFilter;
-                            ServInvHeader.PrintRecords(false);
+                            IsHandled := false;
+                            OnBeforeServiceInvoiceHeaderPrintRecords(ServInvHeader, IsHandled);
+                            if not IsHandled then
+                                ServInvHeader.PrintRecords(false);
                         end;
                     end;
                 "Document Type"::Invoice:
@@ -89,7 +98,10 @@ codeunit 5982 "Service-Post+Print"
                         else
                             ServInvHeader."No." := "Last Posting No.";
                         ServInvHeader.SetRecFilter;
-                        ServInvHeader.PrintRecords(false);
+                        IsHandled := false;
+                        OnBeforeServiceInvoiceHeaderPrintRecords(ServInvHeader, IsHandled);
+                        if not IsHandled then
+                            ServInvHeader.PrintRecords(false);
                     end;
                 "Document Type"::"Credit Memo":
                     begin
@@ -98,7 +110,10 @@ codeunit 5982 "Service-Post+Print"
                         else
                             ServCrMemoHeader."No." := "Last Posting No.";
                         ServCrMemoHeader.SetRecFilter;
-                        ServCrMemoHeader.PrintRecords(false);
+                        IsHandled := false;
+                        OnBeforeServiceCrMemoHeaderPrintRecords(ServCrMemoHeader, IsHandled);
+                        if not IsHandled then
+                            ServCrMemoHeader.PrintRecords(false);
                     end;
             end;
     end;
@@ -115,6 +130,21 @@ codeunit 5982 "Service-Post+Print"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeConfirmPost(var ServiceHeader: Record "Service Header"; var HideDialog: Boolean; var Ship: Boolean; var Consume: Boolean; var Invoice: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeServiceCrMemoHeaderPrintRecords(var ServiceCrMemoHeader: Record "Service Cr.Memo Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeServiceInvoiceHeaderPrintRecords(var ServiceInvoiceHeader: Record "Service Invoice Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeServiceShipmentHeaderPrintRecords(var ServiceShipmentHeader: Record "Service Shipment Header"; var IsHandled: Boolean)
     begin
     end;
 }

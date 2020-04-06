@@ -8,8 +8,8 @@ codeunit 1511 "Notification Lifecycle Mgt."
 
     var
         TempNotificationContext: Record "Notification Context" temporary;
-        NotificationSentCategoryTxt: Label 'AL Notification Sent', Comment = '{LOCKED}';
-        NotificationSentTelemetryMsg: Label 'A notification with ID %1 was sent for a record of table %2.', Comment = '{LOCKED}';
+        NotificationSentCategoryTxt: Label 'AL Notification Sent', Locked = true;
+        NotificationSentTelemetryMsg: Label 'A notification with ID %1 was sent for a record of table %2.', Locked = true;
         SubscribersDisabled: Boolean;
 
     procedure SendNotification(NotificationToSend: Notification; RecId: RecordID)
@@ -51,14 +51,14 @@ codeunit 1511 "Notification Lifecycle Mgt."
 
     procedure RecallAllNotifications()
     begin
-        TempNotificationContext.Reset;
-        if TempNotificationContext.FindFirst then
+        TempNotificationContext.Reset();
+        if TempNotificationContext.FindSet then
             RecallNotifications(TempNotificationContext);
     end;
 
     procedure GetTmpNotificationContext(var TempNotificationContextOut: Record "Notification Context" temporary)
     begin
-        TempNotificationContext.Reset;
+        TempNotificationContext.Reset();
         TempNotificationContextOut.Copy(TempNotificationContext, true);
     end;
 
@@ -106,7 +106,7 @@ codeunit 1511 "Notification Lifecycle Mgt."
 
     procedure GetNotificationsForRecord(RecId: RecordID; var TempNotificationContextOut: Record "Notification Context" temporary; HandleDelayedInsert: Boolean): Boolean
     begin
-        TempNotificationContext.Reset;
+        TempNotificationContext.Reset();
         GetUsableRecordId(RecId, HandleDelayedInsert);
         TempNotificationContext.SetRange("Record ID", RecId);
         TempNotificationContextOut.Copy(TempNotificationContext, true);
@@ -115,7 +115,7 @@ codeunit 1511 "Notification Lifecycle Mgt."
 
     procedure GetNotificationsForRecordWithAdditionalContext(RecId: RecordID; AdditionalContextId: Guid; var TempNotificationContextOut: Record "Notification Context" temporary; HandleDelayedInsert: Boolean): Boolean
     begin
-        TempNotificationContext.Reset;
+        TempNotificationContext.Reset();
         GetUsableRecordId(RecId, HandleDelayedInsert);
         TempNotificationContext.SetRange("Record ID", RecId);
         TempNotificationContext.SetRange("Additional Context ID", AdditionalContextId);
@@ -126,7 +126,7 @@ codeunit 1511 "Notification Lifecycle Mgt."
     local procedure CreateNotificationContext(NotificationId: Guid; RecId: RecordID)
     begin
         DeleteAlreadyRegisteredNotificationBeforeInsert(NotificationId);
-        TempNotificationContext.Init;
+        TempNotificationContext.Init();
         TempNotificationContext."Notification ID" := NotificationId;
         if GetUsableRecordId(RecId, true) then
             TempNotificationContext."Record ID" := RecId;
@@ -138,7 +138,7 @@ codeunit 1511 "Notification Lifecycle Mgt."
     local procedure CreateNotificationContextWithAdditionalContext(NotificationId: Guid; RecId: RecordID; AdditionalContextId: Guid)
     begin
         DeleteAlreadyRegisteredNotificationBeforeInsert(NotificationId);
-        TempNotificationContext.Init;
+        TempNotificationContext.Init();
         TempNotificationContext."Notification ID" := NotificationId;
         if GetUsableRecordId(RecId, true) then
             TempNotificationContext."Record ID" := RecId;
@@ -150,7 +150,7 @@ codeunit 1511 "Notification Lifecycle Mgt."
 
     local procedure DeleteAlreadyRegisteredNotificationBeforeInsert(NotificationId: Guid)
     begin
-        TempNotificationContext.Reset;
+        TempNotificationContext.Reset();
         TempNotificationContext.SetRange("Notification ID", NotificationId);
         if TempNotificationContext.FindFirst then begin
             TempNotificationContext.Delete(true);
@@ -164,6 +164,7 @@ codeunit 1511 "Notification Lifecycle Mgt."
     begin
         repeat
             NotificationToRecall.Id := TempNotificationContextToRecall."Notification ID";
+            // Notification.Recall does not fail if the notification was never sent, is no longer there, is dismissed or already recalled
             NotificationToRecall.Recall;
 
             TempNotificationContextToRecall.Delete(true);

@@ -360,7 +360,7 @@ page 128 "Vend. Ledg. Entries Preview"
         if TempDetailedVendLedgEntry2.FindSet then
             repeat
                 TempDetailedVendLedgEntry := TempDetailedVendLedgEntry2;
-                TempDetailedVendLedgEntry.Insert;
+                TempDetailedVendLedgEntry.Insert();
             until TempDetailedVendLedgEntry2.Next = 0;
     end;
 

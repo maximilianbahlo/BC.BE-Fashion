@@ -20,7 +20,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
         TimeSheetMgt: Codeunit "Time Sheet Management";
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
         GenJnlLineDocNo: Code[20];
-        GenJnlLineExtDocNo: Code[20];
+        GenJnlLineExtDocNo: Code[35];
         SrcCode: Code[10];
         Consume: Boolean;
         Invoice: Boolean;
@@ -33,8 +33,8 @@ codeunit 5987 "Serv-Posting Journals Mgt."
     begin
         ServiceHeader := TempServHeader;
         SetPostingOptions(TmpConsume, TmpInvoice);
-        SrcCodeSetup.Get;
-        SalesSetup.Get;
+        SrcCodeSetup.Get();
+        SalesSetup.Get();
         SrcCode := SrcCodeSetup."Service Management";
         Currency.Initialize(ServiceHeader."Currency Code");
         ItemJnlRollRndg := false;
@@ -61,7 +61,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
         ItemJnlRollRndg := PassedItemJnlRollRndg;
     end;
 
-    procedure SetGenJnlLineDocNos(DocNo: Code[20]; ExtDocNo: Code[20])
+    procedure SetGenJnlLineDocNos(DocNo: Code[20]; ExtDocNo: Code[35])
     begin
         GenJnlLineDocNo := DocNo;
         GenJnlLineExtDocNo := ExtDocNo;
@@ -301,7 +301,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
             until TempWhseJnlLine2.Next = 0;
     end;
 
-    procedure PostInvoicePostBufferLine(var InvoicePostBuffer: Record "Invoice Post. Buffer"; DocType: Integer; DocNo: Code[20]; ExtDocNo: Code[20])
+    procedure PostInvoicePostBufferLine(var InvoicePostBuffer: Record "Invoice Post. Buffer"; DocType: Integer; DocNo: Code[20]; ExtDocNo: Code[35])
     var
         GenJnlLine: Record "Gen. Journal Line";
         GLEntryNo: Integer;
@@ -324,7 +324,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
         end;
     end;
 
-    procedure PostCustomerEntry(var TotalServiceLine: Record "Service Line"; var TotalServiceLineLCY: Record "Service Line"; DocType: Integer; DocNo: Code[20]; ExtDocNo: Code[20])
+    procedure PostCustomerEntry(var TotalServiceLine: Record "Service Line"; var TotalServiceLineLCY: Record "Service Line"; DocType: Integer; DocNo: Code[20]; ExtDocNo: Code[35])
     var
         GenJnlLine: Record "Gen. Journal Line";
     begin
@@ -352,13 +352,13 @@ codeunit 5987 "Serv-Posting Journals Mgt."
             "Inv. Discount (LCY)" := -TotalServiceLineLCY."Inv. Discount Amount";
             "System-Created Entry" := true;
 
-            OnBeforePostCustomerEntry(GenJnlLine, ServiceHeader);
+            OnBeforePostCustomerEntry(GenJnlLine, ServiceHeader, TotalServiceLine);
             GenJnlPostLine.RunWithCheck(GenJnlLine);
             OnAfterPostCustomerEntry(GenJnlLine, ServiceHeader, GenJnlPostLine);
         end;
     end;
 
-    procedure PostBalancingEntry(var TotalServiceLine: Record "Service Line"; var TotalServiceLineLCY: Record "Service Line"; DocType: Integer; DocNo: Code[20]; ExtDocNo: Code[20])
+    procedure PostBalancingEntry(var TotalServiceLine: Record "Service Line"; var TotalServiceLineLCY: Record "Service Line"; DocType: Integer; DocNo: Code[20]; ExtDocNo: Code[35])
     var
         CustLedgEntry: Record "Cust. Ledger Entry";
         GenJnlLine: Record "Gen. Journal Line";
@@ -392,7 +392,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
                   TotalServiceLineLCY."Amount Including VAT" +
                   Round(CustLedgEntry."Remaining Pmt. Disc. Possible" / CustLedgEntry."Adjusted Currency Factor");
 
-            OnBeforePostBalancingEntry(GenJnlLine, ServiceHeader);
+            OnBeforePostBalancingEntry(GenJnlLine, ServiceHeader, TotalServiceLine);
             GenJnlPostLine.RunWithCheck(GenJnlLine);
             OnAfterPostBalancingEntry(GenJnlLine, ServiceHeader, GenJnlPostLine);
         end;
@@ -409,7 +409,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
         end;
     end;
 
-    procedure PostResJnlLineShip(var ServiceLine: Record "Service Line"; DocNo: Code[20]; ExtDocNo: Code[20])
+    procedure PostResJnlLineShip(var ServiceLine: Record "Service Line"; DocNo: Code[20]; ExtDocNo: Code[35])
     var
         ResJnlLine: Record "Res. Journal Line";
     begin
@@ -425,7 +425,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
         TimeSheetMgt.CreateTSLineFromServiceLine(ServiceLine, GenJnlLineDocNo, true);
     end;
 
-    procedure PostResJnlLineUndoUsage(var ServiceLine: Record "Service Line"; DocNo: Code[20]; ExtDocNo: Code[20])
+    procedure PostResJnlLineUndoUsage(var ServiceLine: Record "Service Line"; DocNo: Code[20]; ExtDocNo: Code[35])
     var
         ResJnlLine: Record "Res. Journal Line";
     begin
@@ -436,7 +436,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
           ServiceLine.Amount / ServiceLine."Qty. to Invoice", -ServiceLine.Amount);
     end;
 
-    procedure PostResJnlLineSale(var ServiceLine: Record "Service Line"; DocNo: Code[20]; ExtDocNo: Code[20])
+    procedure PostResJnlLineSale(var ServiceLine: Record "Service Line"; DocNo: Code[20]; ExtDocNo: Code[35])
     var
         ResJnlLine: Record "Res. Journal Line";
     begin
@@ -478,6 +478,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
             "Unit Price" := UnitPrice;
             "Total Price" := TotalPrice;
 
+            OnBeforeResJnlPostLine(ResJnlLine, ServiceHeader, ServiceLine);
             ResJnlPostLine.RunWithCheck(ResJnlLine);
         end;
     end;
@@ -541,17 +542,17 @@ codeunit 5987 "Serv-Posting Journals Mgt."
 
     procedure CollectValueEntryRelation(var PassedValueEntryRelation: Record "Value Entry Relation"; RowId: Text[100])
     begin
-        TempValueEntryRelation.Reset;
-        PassedValueEntryRelation.Reset;
+        TempValueEntryRelation.Reset();
+        PassedValueEntryRelation.Reset();
 
         if TempValueEntryRelation.FindSet then
             repeat
                 PassedValueEntryRelation := TempValueEntryRelation;
                 PassedValueEntryRelation."Source RowId" := RowId;
-                PassedValueEntryRelation.Insert;
+                PassedValueEntryRelation.Insert();
             until TempValueEntryRelation.Next = 0;
 
-        TempValueEntryRelation.DeleteAll;
+        TempValueEntryRelation.DeleteAll();
     end;
 
     procedure PostJobJnlLine(var ServHeader: Record "Service Header"; ServLine: Record "Service Line"; QtyToBeConsumed: Decimal): Boolean
@@ -562,6 +563,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
         Job: Record Job;
         JobTask: Record "Job Task";
         Item: Record Item;
+        Customer: Record Customer;
         JobJnlPostLine: Codeunit "Job Jnl.-Post Line";
         CurrencyFactor: Decimal;
         UnitPriceLCY: Decimal;
@@ -578,12 +580,12 @@ codeunit 5987 "Serv-Posting Journals Mgt."
                 exit(false);
 
             TestField("Job Task No.");
-            Job.LockTable;
-            JobTask.LockTable;
+            Job.LockTable();
+            JobTask.LockTable();
             Job.Get("Job No.");
             JobTask.Get("Job No.", "Job Task No.");
 
-            JobJnlLine.Init;
+            JobJnlLine.Init();
             JobJnlLine.DontCheckStdCost;
             JobJnlLine.Validate("Job No.", "Job No.");
             JobJnlLine.Validate("Job Task No.", "Job Task No.");
@@ -608,6 +610,8 @@ codeunit 5987 "Serv-Posting Journals Mgt."
                     end;
             end; // Case Type
 
+            OnPostJobJnlLineOnBeforeValidateNo(JobJnlLine, ServLine);
+
             JobJnlLine.Validate("No.");
             JobJnlLine.Description := Description;
             JobJnlLine."Description 2" := "Description 2";
@@ -627,11 +631,15 @@ codeunit 5987 "Serv-Posting Journals Mgt."
                     JobJnlLine.Validate("Unit Cost (LCY)", "Unit Cost (LCY)")
             end else
                 JobJnlLine.Validate("Unit Cost (LCY)", "Unit Cost (LCY)");
+
+            Currency.Initialize("Currency Code");
+            Customer.Get("Customer No.");
+            if Customer."Prices Including VAT" then
+                Validate("Unit Price", Round("Unit Price" / (1 + ("VAT %" / 100)), Currency."Unit-Amount Rounding Precision"));
+
             if "Currency Code" = Job."Currency Code" then
                 JobJnlLine.Validate("Unit Price", "Unit Price");
             if "Currency Code" <> '' then begin
-                Currency.Get("Currency Code");
-                Currency.TestField("Amount Rounding Precision");
                 CurrencyFactor := CurrExchRate.ExchangeRate("Posting Date", "Currency Code");
                 UnitPriceLCY :=
                   Round(CurrExchRate.ExchangeAmtFCYToLCY("Posting Date", "Currency Code", "Unit Price", CurrencyFactor),
@@ -639,6 +647,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
                 JobJnlLine.Validate("Unit Price (LCY)", UnitPriceLCY);
             end else
                 JobJnlLine.Validate("Unit Price (LCY)", "Unit Price");
+
             JobJnlLine.Validate("Line Discount %", "Line Discount %");
             JobJnlLine."Job Planning Line No." := "Job Planning Line No.";
             JobJnlLine."Remaining Qty." := "Job Remaining Qty.";
@@ -649,7 +658,7 @@ codeunit 5987 "Serv-Posting Journals Mgt."
             JobJnlLine."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
             JobJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
             JobJnlLine."Customer Price Group" := "Customer Price Group";
-            SourceCodeSetup.Get;
+            SourceCodeSetup.Get();
             JobJnlLine."Source Code" := SourceCodeSetup."Service Management";
             JobJnlLine."Work Type Code" := "Work Type Code";
             JobJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
@@ -688,12 +697,12 @@ codeunit 5987 "Serv-Posting Journals Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostCustomerEntry(var GenJournalLine: Record "Gen. Journal Line"; ServiceHeader: Record "Service Header")
+    local procedure OnBeforePostCustomerEntry(var GenJournalLine: Record "Gen. Journal Line"; ServiceHeader: Record "Service Header"; var TotalServiceLine: Record "Service Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostBalancingEntry(var GenJournalLine: Record "Gen. Journal Line"; var ServiceHeader: Record "Service Header")
+    local procedure OnBeforePostBalancingEntry(var GenJournalLine: Record "Gen. Journal Line"; var ServiceHeader: Record "Service Header"; var TotalServiceLine: Record "Service Line")
     begin
     end;
 
@@ -709,6 +718,16 @@ codeunit 5987 "Serv-Posting Journals Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostJobJnlLine(var ServiceHeader: Record "Service Header"; var ServiceLine: Record "Service Line"; QtyToBeConsumed: Decimal; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeResJnlPostLine(var ResJnlLine: Record "Res. Journal Line"; ServiceHeader: Record "Service Header"; ServiceLine: Record "Service Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostJobJnlLineOnBeforeValidateNo(var JobJournalLine: Record "Job Journal Line"; ServiceLine: Record "Service Line");
     begin
     end;
 }

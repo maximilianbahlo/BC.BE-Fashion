@@ -145,21 +145,29 @@ codeunit 1250 "Match General Journal Lines"
         MaxNearness: Integer;
         Nearness: Integer;
         MatchLineNo: Integer;
+        IsHandled: Boolean;
     begin
         Description := RecordMatchMgt.Trim(Description);
         TextToAccMapping.SetFilter("Mapping Text", '%1', '@' + Description);
         if TextToAccMapping.FindFirst then
             exit(true);
 
-        TextToAccMapping.Reset;
+        TextToAccMapping.Reset();
         MaxNearness := 0;
         if TextToAccMapping.FindSet then
             repeat
                 if Description = RecordMatchMgt.Trim(TextToAccMapping."Mapping Text") then
                     exit(true);
 
-                Nearness := RecordMatchMgt.CalculateStringNearness(' ' + RecordMatchMgt.Trim(TextToAccMapping."Mapping Text") + ' ',
-                    ' ' + Description + ' ', StrLen(TextToAccMapping."Mapping Text") + 1, 10);
+                IsHandled := FALSE;
+                OnGetAccountMappingOnBeforeCalculateStringNearness(TextToAccMapping, Description, IsHandled);
+                if IsHandled then
+                    exit(true);
+
+                Nearness :=
+                    RecordMatchMgt.CalculateStringNearness(
+                        ' ' + RecordMatchMgt.Trim(TextToAccMapping."Mapping Text") + ' ',
+                        ' ' + Description + ' ', StrLen(TextToAccMapping."Mapping Text") + 1, 10);
                 if Nearness > MaxNearness then begin
                     MaxNearness := Nearness;
                     MatchLineNo := TextToAccMapping."Line No.";
@@ -191,7 +199,7 @@ codeunit 1250 "Match General Journal Lines"
     var
         GenJournalLine: Record "Gen. Journal Line";
     begin
-        TempBankStatementMatchingBuffer.Reset;
+        TempBankStatementMatchingBuffer.Reset();
         TempBankStatementMatchingBuffer.SetCurrentKey(Quality);
         TempBankStatementMatchingBuffer.Ascending(false);
 
@@ -241,6 +249,7 @@ codeunit 1250 "Match General Journal Lines"
             Validate("Applies-to Doc. No.", GenJournalLine."Document No.");
             Validate("Bal. Account Type", "Bal. Account Type"::"G/L Account");
             Validate("Bal. Account No.", BalAccountNo);
+            Validate(Description, GenJournalLine.Description);
             Insert(true);
         end;
     end;
@@ -248,8 +257,10 @@ codeunit 1250 "Match General Journal Lines"
     local procedure UpdateGenJnlLine(var GenJournalLine: Record "Gen. Journal Line"; DocType: Option; AccountType: Option; AccountNo: Code[20]; AppliesToDocID: Code[50])
     var
         OrigCurrencyCode: Code[10];
+        OrigDescription: Text[100];
     begin
         OrigCurrencyCode := GenJournalLine."Currency Code";
+        OrigDescription := GenJournalLine.Description;
         GenJournalLine.Validate("Document Type", DocType);
         GenJournalLine.Validate("Account Type", AccountType);
         GenJournalLine.Validate("Account No.", AccountNo);
@@ -257,6 +268,7 @@ codeunit 1250 "Match General Journal Lines"
         if OrigCurrencyCode <> GenJournalLine."Currency Code" then
             GenJournalLine.Validate("Currency Code", OrigCurrencyCode);
         GenJournalLine.Validate("Applied Automatically", true);
+        GenJournalLine.Validate(Description, OrigDescription);
         GenJournalLine.Modify(true);
     end;
 
@@ -288,7 +300,7 @@ codeunit 1250 "Match General Journal Lines"
     var
         GenJournalLine: Record "Gen. Journal Line";
     begin
-        TempGenJournalLine.DeleteAll;
+        TempGenJournalLine.DeleteAll();
         GenJournalLine.SetRange("Journal Template Name", GenJournalBatch."Journal Template Name");
         GenJournalLine.SetRange("Journal Batch Name", GenJournalBatch.Name);
         GenJournalLine.SetRange("Applies-to ID", '');
@@ -300,7 +312,7 @@ codeunit 1250 "Match General Journal Lines"
         if GenJournalLine.FindSet then
             repeat
                 TempGenJournalLine := GenJournalLine;
-                TempGenJournalLine.Insert;
+                TempGenJournalLine.Insert();
             until GenJournalLine.Next = 0;
     end;
 
@@ -316,10 +328,10 @@ codeunit 1250 "Match General Journal Lines"
         GenJournalLine.SetRange("Journal Batch Name", GenJournalBatch.Name);
         GenJournalLine.SetFilter("Document Type", '%1|%2|%3',
           GenJournalLine."Document Type"::" ", GenJournalLine."Document Type"::Payment, GenJournalLine."Document Type"::Refund);
-        TotalCount := GenJournalLine.Count;
+        TotalCount := GenJournalLine.Count();
 
         GenJournalLine.SetRange("Applied Automatically", true);
-        MatchedCount := GenJournalLine.Count;
+        MatchedCount := GenJournalLine.Count();
 
         if MatchedCount < TotalCount then
             AdditionalText := StrSubstNo(MissingMatchMsg, Format(GetMatchLengthTreshold));
@@ -402,6 +414,11 @@ codeunit 1250 "Match General Journal Lines"
     procedure GetNormalizingFactor(): Integer
     begin
         exit(NormalizingFactor);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetAccountMappingOnBeforeCalculateStringNearness(var TextToAccMapping: Record "Text-to-Account Mapping"; Description: Text; var IsHandled: Boolean);
+    begin
     end;
 }
 

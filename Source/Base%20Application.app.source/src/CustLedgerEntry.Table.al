@@ -19,11 +19,9 @@ table 21 "Cust. Ledger Entry"
         {
             Caption = 'Posting Date';
         }
-        field(5; "Document Type"; Option)
+        field(5; "Document Type"; Enum "Gen. Journal Document Type")
         {
             Caption = 'Document Type';
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
         }
         field(6; "Document No."; Code[20])
         {
@@ -159,11 +157,9 @@ table 21 "Cust. Ledger Entry"
         {
             Caption = 'On Hold';
         }
-        field(34; "Applies-to Doc. Type"; Option)
+        field(34; "Applies-to Doc. Type"; Enum "Gen. Journal Document Type")
         {
             Caption = 'Applies-to Doc. Type';
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
         }
         field(35; "Applies-to Doc. No."; Code[20])
         {
@@ -251,11 +247,9 @@ table 21 "Cust. Ledger Entry"
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
         }
-        field(51; "Bal. Account Type"; Option)
+        field(51; "Bal. Account Type"; Enum "Gen. Journal Account Type")
         {
             Caption = 'Bal. Account Type';
-            OptionCaption = 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset';
-            OptionMembers = "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset";
         }
         field(52; "Bal. Account No."; Code[20])
         {
@@ -496,6 +490,10 @@ table 21 "Cust. Ledger Entry"
         {
             Caption = 'Prepayment';
         }
+        field(171; "Payment Reference"; Code[50])
+        {
+            Caption = 'Payment Reference';
+        }
         field(172; "Payment Method Code"; Code[10])
         {
             Caption = 'Payment Method Code';
@@ -623,6 +621,9 @@ table 21 "Cust. Ledger Entry"
         key(Key21; "Document Type", Open, "Posting Date", "Closed at Date")
         {
         }
+        key(Key22; "Salesperson Code")
+        {
+        }
     }
 
     fieldgroups
@@ -639,12 +640,21 @@ table 21 "Cust. Ledger Entry"
         Text000: Label 'must have the same sign as %1';
         Text001: Label 'must not be larger than %1';
 
+    procedure GetLastEntryNo(): Integer;
+    var
+        FindRecordManagement: Codeunit "Find Record Management";
+    begin
+        exit(FindRecordManagement.GetLastEntryIntFieldValue(Rec, FieldNo("Entry No.")))
+    end;
+
     procedure ShowDoc(): Boolean
     var
         SalesInvoiceHdr: Record "Sales Invoice Header";
         SalesCrMemoHdr: Record "Sales Cr.Memo Header";
         ServiceInvoiceHeader: Record "Service Invoice Header";
         ServiceCrMemoHeader: Record "Service Cr.Memo Header";
+        IssuedFinChargeMemoHeader: Record "Issued Fin. Charge Memo Header";
+        IssuedReminderHeader: Record "Issued Reminder Header";
     begin
         case "Document Type" of
             "Document Type"::Invoice:
@@ -668,6 +678,16 @@ table 21 "Cust. Ledger Entry"
                         PAGE.Run(PAGE::"Posted Service Credit Memo", ServiceCrMemoHeader);
                         exit(true);
                     end;
+                end;
+            "Document Type"::"Finance Charge Memo":
+                if IssuedFinChargeMemoHeader.Get("Document No.") then begin
+                    PAGE.Run(PAGE::"Issued Finance Charge Memo", IssuedFinChargeMemoHeader);
+                    exit(true);
+                end;
+            "Document Type"::Reminder:
+                if IssuedReminderHeader.Get("Document No.") then begin
+                    PAGE.Run(PAGE::"Issued Reminder", IssuedReminderHeader);
+                    exit(true);
                 end;
         end;
 
@@ -718,8 +738,9 @@ table 21 "Cust. Ledger Entry"
     procedure DrillDownOnEntries(var DtldCustLedgEntry: Record "Detailed Cust. Ledg. Entry")
     var
         CustLedgEntry: Record "Cust. Ledger Entry";
+        DrillDownPageID: Integer;
     begin
-        CustLedgEntry.Reset;
+        CustLedgEntry.Reset();
         DtldCustLedgEntry.CopyFilter("Customer No.", CustLedgEntry."Customer No.");
         DtldCustLedgEntry.CopyFilter("Currency Code", CustLedgEntry."Currency Code");
         DtldCustLedgEntry.CopyFilter("Initial Entry Global Dim. 1", CustLedgEntry."Global Dimension 1 Code");
@@ -727,15 +748,16 @@ table 21 "Cust. Ledger Entry"
         DtldCustLedgEntry.CopyFilter("Initial Entry Due Date", CustLedgEntry."Due Date");
         CustLedgEntry.SetCurrentKey("Customer No.", "Posting Date");
         CustLedgEntry.SetRange(Open, true);
-        OnBeforeDrillDownEntries(CustLedgEntry, DtldCustLedgEntry);
-        PAGE.Run(0, CustLedgEntry);
+        OnBeforeDrillDownEntries(CustLedgEntry, DtldCustLedgEntry, DrillDownPageID);
+        PAGE.Run(DrillDownPageID, CustLedgEntry);
     end;
 
     procedure DrillDownOnOverdueEntries(var DtldCustLedgEntry: Record "Detailed Cust. Ledg. Entry")
     var
         CustLedgEntry: Record "Cust. Ledger Entry";
+        DrillDownPageID: Integer;
     begin
-        CustLedgEntry.Reset;
+        CustLedgEntry.Reset();
         DtldCustLedgEntry.CopyFilter("Customer No.", CustLedgEntry."Customer No.");
         DtldCustLedgEntry.CopyFilter("Currency Code", CustLedgEntry."Currency Code");
         DtldCustLedgEntry.CopyFilter("Initial Entry Global Dim. 1", CustLedgEntry."Global Dimension 1 Code");
@@ -744,8 +766,8 @@ table 21 "Cust. Ledger Entry"
         CustLedgEntry.SetFilter("Date Filter", '..%1', WorkDate);
         CustLedgEntry.SetFilter("Due Date", '<%1', WorkDate);
         CustLedgEntry.SetFilter("Remaining Amount", '<>%1', 0);
-        OnBeforeDrillDownOnOverdueEntries(CustLedgEntry, DtldCustLedgEntry);
-        PAGE.Run(0, CustLedgEntry);
+        OnBeforeDrillDownOnOverdueEntries(CustLedgEntry, DtldCustLedgEntry, DrillDownPageID);
+        PAGE.Run(DrillDownPageID, CustLedgEntry);
     end;
 
     procedure GetOriginalCurrencyFactor(): Decimal
@@ -806,6 +828,8 @@ table 21 "Cust. Ledger Entry"
 
     procedure SetAmountToApply(AppliesToDocNo: Code[20]; CustomerNo: Code[20])
     begin
+        OnBeforeSetAmountToApply(Rec);
+
         SetCurrentKey("Document No.");
         SetRange("Document No.", AppliesToDocNo);
         SetRange("Customer No.", CustomerNo);
@@ -894,6 +918,8 @@ table 21 "Cust. Ledger Entry"
           CurrExchRate.ExchangeAmount("Accepted Payment Tolerance", FromCurrencyCode, ToCurrencyCode, PostingDate);
         "Amount to Apply" :=
           CurrExchRate.ExchangeAmount("Amount to Apply", FromCurrencyCode, ToCurrencyCode, PostingDate);
+
+        OnAfterRecalculateAmounts(Rec, FromCurrencyCode, ToCurrencyCode, PostingDate);
     end;
 
     [IntegrationEvent(false, false)]
@@ -907,17 +933,27 @@ table 21 "Cust. Ledger Entry"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterRecalculateAmounts(var CustLedgerEntry: Record "Cust. Ledger Entry"; FromCurrencyCode: Code[10]; ToCurrencyCode: Code[10]; PostingDate: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterShowDoc(CustLedgerEntry: Record "Cust. Ledger Entry")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeDrillDownEntries(var CustLedgerEntry: Record "Cust. Ledger Entry"; var DetailedCustLedgEntry: Record "Detailed Cust. Ledg. Entry")
+    local procedure OnBeforeDrillDownEntries(var CustLedgerEntry: Record "Cust. Ledger Entry"; var DetailedCustLedgEntry: Record "Detailed Cust. Ledg. Entry"; var DrillDownPageID: Integer)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeDrillDownOnOverdueEntries(var CustLedgerEntry: Record "Cust. Ledger Entry"; var DetailedCustLedgEntry: Record "Detailed Cust. Ledg. Entry")
+    local procedure OnBeforeDrillDownOnOverdueEntries(var CustLedgerEntry: Record "Cust. Ledger Entry"; var DetailedCustLedgEntry: Record "Detailed Cust. Ledg. Entry"; var DrillDownPageID: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetAmountToApply(var CustLedgerEntry: Record "Cust. Ledger Entry")
     begin
     end;
 }

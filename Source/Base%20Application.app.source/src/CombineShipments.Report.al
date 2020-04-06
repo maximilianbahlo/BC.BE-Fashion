@@ -24,14 +24,21 @@ report 295 "Combine Shipments"
                     DataItemTableView = SORTING("Document No.", "Line No.");
 
                     trigger OnAfterGetRecord()
+                    var
+                        IsHandled: Boolean;
                     begin
+                        IsHandled := false;
+                        OnBeforeSalesShipmentLineOnAfterGetRecord("Sales Shipment Line", IsHandled);
+                        if IsHandled then
+                            CurrReport.Skip();
+
                         if Type = 0 then begin
                             if (not CopyTextLines) or ("Attached to Line No." <> 0) then
-                                CurrReport.Skip;
+                                CurrReport.Skip();
                         end;
 
                         if "Authorized for Credit Card" then
-                            CurrReport.Skip;
+                            CurrReport.Skip();
 
                         if ("Qty. Shipped Not Invoiced" <> 0) or (Type = 0) then begin
                             if ("Bill-to Customer No." <> Cust."No.") and
@@ -39,7 +46,7 @@ report 295 "Combine Shipments"
                             then
                                 Cust.Get("Bill-to Customer No.");
                             if not (Cust.Blocked in [Cust.Blocked::All, Cust.Blocked::Invoice]) then begin
-                                if ShouldFinalizeSalesInvHeader(SalesOrderHeader, SalesHeader) then begin
+                                if ShouldFinalizeSalesInvHeader(SalesOrderHeader, SalesHeader, "Sales Shipment Line") then begin
                                     if SalesHeader."No." <> '' then
                                         FinalizeSalesInvHeader;
                                     InsertSalesInvHeader;
@@ -84,7 +91,7 @@ report 295 "Combine Shipments"
                     Window.Update(3, "No.");
 
                     if IsCompletlyInvoiced then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
 
                     if OnlyStdPmtTerms then begin
                         Cust.Get("Bill-to Customer No.");
@@ -98,11 +105,11 @@ report 295 "Combine Shipments"
                                (PmtDiscPct <> "Payment Discount %")
                             then begin
                                 NoOfskippedShiment := NoOfskippedShiment + 1;
-                                CurrReport.Skip;
+                                CurrReport.Skip();
                             end;
                         end else begin
                             NoOfskippedShiment := NoOfskippedShiment + 1;
-                            CurrReport.Skip;
+                            CurrReport.Skip();
                         end;
                     end;
                 end;
@@ -115,7 +122,7 @@ report 295 "Combine Shipments"
                 IsHandled := false;
                 OnAfterGetRecordSalesOrderHeader(SalesOrderHeader, IsHandled);
                 if IsHandled then
-                    CurrReport.Skip;
+                    CurrReport.Skip();
 
                 CurrReport.Language := Language.GetLanguageIdOrDefault("Language Code");
 
@@ -202,7 +209,7 @@ report 295 "Combine Shipments"
 
                         trigger OnValidate()
                         begin
-                            SalesSetup.Get;
+                            SalesSetup.Get();
                             SalesSetup.TestField("Calc. Inv. Discount", false);
                         end;
                     }
@@ -238,7 +245,7 @@ report 295 "Combine Shipments"
                 PostingDateReq := WorkDate;
             if DocDateReq = 0D then
                 DocDateReq := WorkDate;
-            SalesSetup.Get;
+            SalesSetup.Get();
             CalcInvDisc := SalesSetup."Calc. Inv. Discount";
         end;
     }
@@ -311,7 +318,7 @@ report 295 "Combine Shipments"
             if CalcInvDisc then
                 SalesCalcDisc.Run(SalesLine);
             Find;
-            Commit;
+            Commit();
             Clear(SalesCalcDisc);
             Clear(SalesPost);
             NoOfSalesInv := NoOfSalesInv + 1;
@@ -345,7 +352,7 @@ report 295 "Combine Shipments"
             "Dimension Set ID" := SalesOrderHeader."Dimension Set ID";
             OnBeforeSalesInvHeaderModify(SalesHeader, SalesOrderHeader);
             Modify;
-            Commit;
+            Commit();
             HasAmount := false;
         end;
 
@@ -367,7 +374,7 @@ report 295 "Combine Shipments"
         HideDialog := NewHideDialog;
     end;
 
-    local procedure ShouldFinalizeSalesInvHeader(SalesOrderHeader: Record "Sales Header"; SalesHeader: Record "Sales Header") Finalize: Boolean
+    local procedure ShouldFinalizeSalesInvHeader(SalesOrderHeader: Record "Sales Header"; SalesHeader: Record "Sales Header"; SalesShipmentLine: Record "Sales Shipment Line") Finalize: Boolean
     begin
         Finalize :=
           (SalesOrderHeader."Sell-to Customer No." <> SalesHeader."Sell-to Customer No.") or
@@ -376,7 +383,7 @@ report 295 "Combine Shipments"
           (SalesOrderHeader."EU 3-Party Trade" <> SalesHeader."EU 3-Party Trade") or
           (SalesOrderHeader."Dimension Set ID" <> SalesHeader."Dimension Set ID");
 
-        OnAfterShouldFinalizeSalesInvHeader(SalesOrderHeader, SalesHeader, Finalize);
+        OnAfterShouldFinalizeSalesInvHeader(SalesOrderHeader, SalesHeader, Finalize, SalesShipmentLine);
         exit(Finalize);
     end;
 
@@ -416,6 +423,11 @@ report 295 "Combine Shipments"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesShipmentLineOnAfterGetRecord(var SalesShipmentLine: Record "Sales Shipment Line"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnFinalizeSalesInvHeader(var SalesHeader: Record "Sales Header")
     begin
     end;
@@ -436,7 +448,7 @@ report 295 "Combine Shipments"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterShouldFinalizeSalesInvHeader(var SalesOrderHeader: Record "Sales Header"; SalesHeader: Record "Sales Header"; var Finalize: Boolean)
+    local procedure OnAfterShouldFinalizeSalesInvHeader(var SalesOrderHeader: Record "Sales Header"; SalesHeader: Record "Sales Header"; var Finalize: Boolean; SalesShipmentLine: Record "Sales Shipment Line")
     begin
     end;
 }

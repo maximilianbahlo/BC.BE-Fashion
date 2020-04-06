@@ -21,16 +21,16 @@ report 6032 "Post Prepaid Contract Entries"
 
                 ServLedgEntry.Get("Entry No.");
                 ServLedgEntry."Moved from Prepaid Acc." := true;
-                ServLedgEntry.Modify;
+                ServLedgEntry.Modify();
 
                 if not (LastContract in ['', "Service Contract No."]) then begin
-                    TempServLedgEntry.Reset;
+                    TempServLedgEntry.Reset();
                     TempServLedgEntry.SetRange("Service Contract No.", LastContract);
                     TempServLedgEntry.CalcSums("Amount (LCY)");
                     if TempServLedgEntry."Amount (LCY)" <> 0 then
                         PostGenJnlLine
                     else
-                        TempServLedgEntry.DeleteAll;
+                        TempServLedgEntry.DeleteAll();
                     TempServLedgEntry.SetRange("Service Contract No.", "Service Contract No.");
                 end;
 
@@ -46,11 +46,11 @@ report 6032 "Post Prepaid Contract Entries"
                 TempServLedgEntry.SetRange("Dimension Set ID", "Dimension Set ID");
                 if TempServLedgEntry.FindFirst then begin
                     TempServLedgEntry."Amount (LCY)" += AmtInclDisc;
-                    TempServLedgEntry.Modify;
+                    TempServLedgEntry.Modify();
                 end else begin
                     TempServLedgEntry := "Service Ledger Entry";
                     TempServLedgEntry."Amount (LCY)" := AmtInclDisc;
-                    TempServLedgEntry.Insert;
+                    TempServLedgEntry.Insert();
                 end;
             end;
 
@@ -75,7 +75,7 @@ report 6032 "Post Prepaid Contract Entries"
                     PrepaidContractEntriesTest.InitVariables(UntilDate, PostingDate);
                     PrepaidContractEntriesTest.SetTableView("Service Ledger Entry");
                     PrepaidContractEntriesTest.RunModal;
-                    CurrReport.Break;
+                    CurrReport.Break();
                 end;
 
                 if PostPrepaidContracts = PostPrepaidContracts::"Post Prepaid Transactions" then begin
@@ -104,11 +104,11 @@ report 6032 "Post Prepaid Contract Entries"
                   Text003 +
                   '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
 
-                ServMgtSetup.Get;
+                ServMgtSetup.Get();
                 ServMgtSetup.TestField("Prepaid Posting Document Nos.");
-                SourceCodeSetup.Get;
+                SourceCodeSetup.Get();
                 SourceCodeSetup.TestField("Service Management");
-                SalesSetup.Get;
+                SalesSetup.Get();
             end;
         }
     }
@@ -201,55 +201,66 @@ report 6032 "Post Prepaid Contract Entries"
         Text008: Label 'Service Contract';
 
     local procedure PostGenJnlLine()
+    var
+        IsPrepaidAccountPostingHandled: Boolean;
+        IsNonPrepaidAccountPostingHandled: Boolean;
     begin
-        TempServLedgEntry.Reset;
+        TempServLedgEntry.Reset();
         if not TempServLedgEntry.FindSet then
             exit;
 
         DocNo := NoSeriesMgt.GetNextNo(ServMgtSetup."Prepaid Posting Document Nos.", WorkDate, true);
 
         repeat
-            GenJnlLine.Reset;
-            GenJnlLine.Init;
-            GenJnlLine."Document No." := DocNo;
-            GenJnlLine."Account Type" := GenJnlLine."Account Type"::"G/L Account";
-            GenJnlLine."VAT Posting" := GenJnlLine."VAT Posting"::"Manual VAT Entry";
-            ServContractAccGr.Get(TempServLedgEntry."Serv. Contract Acc. Gr. Code");
-            ServContractAccGr.TestField("Non-Prepaid Contract Acc.");
-            GenJnlLine.Validate("Account No.", ServContractAccGr."Non-Prepaid Contract Acc.");
-            GenJnlLine."Posting Date" := PostingDate;
-            GenJnlLine.Description := Text004;
-            GenJnlLine."External Document No." := TempServLedgEntry."Service Contract No.";
-            GenJnlLine.Validate(Amount, TempServLedgEntry."Amount (LCY)");
-            GenJnlLine."Shortcut Dimension 1 Code" := TempServLedgEntry."Global Dimension 1 Code";
-            GenJnlLine."Shortcut Dimension 2 Code" := TempServLedgEntry."Global Dimension 2 Code";
-            GenJnlLine."Dimension Set ID" := TempServLedgEntry."Dimension Set ID";
-            GenJnlLine."Source Code" := SourceCodeSetup."Service Management";
-            GenJnlLine."System-Created Entry" := true;
-            GenJnlLine."Gen. Posting Type" := GenJnlLine."Gen. Posting Type"::" ";
-            GenJnlLine."Gen. Bus. Posting Group" := '';
-            GenJnlLine."Gen. Prod. Posting Group" := '';
-            GenJnlLine."VAT Bus. Posting Group" := '';
-            GenJnlLine."VAT Prod. Posting Group" := '';
-            GenJnlPostLine.Run(GenJnlLine);
+            IsNonPrepaidAccountPostingHandled := false;
+            OnBeforePostNonPrepaidAccount(GenJnlLine, TempServLedgEntry, IsNonPrepaidAccountPostingHandled);
+            if not IsNonPrepaidAccountPostingHandled then begin
+                GenJnlLine.Reset();
+                GenJnlLine.Init();
+                GenJnlLine."Document No." := DocNo;
+                GenJnlLine."Account Type" := GenJnlLine."Account Type"::"G/L Account";
+                GenJnlLine."VAT Posting" := GenJnlLine."VAT Posting"::"Manual VAT Entry";
+                ServContractAccGr.Get(TempServLedgEntry."Serv. Contract Acc. Gr. Code");
+                ServContractAccGr.TestField("Non-Prepaid Contract Acc.");
+                GenJnlLine.Validate("Account No.", ServContractAccGr."Non-Prepaid Contract Acc.");
+                GenJnlLine."Posting Date" := PostingDate;
+                GenJnlLine.Description := Text004;
+                GenJnlLine."External Document No." := TempServLedgEntry."Service Contract No.";
+                GenJnlLine.Validate(Amount, TempServLedgEntry."Amount (LCY)");
+                GenJnlLine."Shortcut Dimension 1 Code" := TempServLedgEntry."Global Dimension 1 Code";
+                GenJnlLine."Shortcut Dimension 2 Code" := TempServLedgEntry."Global Dimension 2 Code";
+                GenJnlLine."Dimension Set ID" := TempServLedgEntry."Dimension Set ID";
+                GenJnlLine."Source Code" := SourceCodeSetup."Service Management";
+                GenJnlLine."System-Created Entry" := true;
+                GenJnlLine."Gen. Posting Type" := GenJnlLine."Gen. Posting Type"::" ";
+                GenJnlLine."Gen. Bus. Posting Group" := '';
+                GenJnlLine."Gen. Prod. Posting Group" := '';
+                GenJnlLine."VAT Bus. Posting Group" := '';
+                GenJnlLine."VAT Prod. Posting Group" := '';
+                GenJnlPostLine.Run(GenJnlLine);
+            end;
 
-            ServContractAccGr.Get(TempServLedgEntry."Serv. Contract Acc. Gr. Code");
-            ServContractAccGr.TestField("Prepaid Contract Acc.");
-            GenJnlLine.Validate("Account No.", ServContractAccGr."Prepaid Contract Acc.");
-            GenJnlLine.Validate(Amount, -TempServLedgEntry."Amount (LCY)");
-            GenJnlLine."Shortcut Dimension 1 Code" := TempServLedgEntry."Global Dimension 1 Code";
-            GenJnlLine."Shortcut Dimension 2 Code" := TempServLedgEntry."Global Dimension 2 Code";
-            GenJnlLine."Dimension Set ID" := TempServLedgEntry."Dimension Set ID";
-            GenJnlLine."Gen. Posting Type" := GenJnlLine."Gen. Posting Type"::" ";
-            GenJnlLine."Gen. Bus. Posting Group" := '';
-            GenJnlLine."Gen. Prod. Posting Group" := '';
-            GenJnlLine."VAT Bus. Posting Group" := '';
-            GenJnlLine."VAT Prod. Posting Group" := '';
-            GenJnlPostLine.Run(GenJnlLine);
+            IsPrepaidAccountPostingHandled := false;
+            OnBeforePostPrepaidAccount(GenJnlLine, TempServLedgEntry, IsPrepaidAccountPostingHandled);
+            if not IsPrepaidAccountPostingHandled then begin
+                ServContractAccGr.Get(TempServLedgEntry."Serv. Contract Acc. Gr. Code");
+                ServContractAccGr.TestField("Prepaid Contract Acc.");
+                GenJnlLine.Validate("Account No.", ServContractAccGr."Prepaid Contract Acc.");
+                GenJnlLine.Validate(Amount, -TempServLedgEntry."Amount (LCY)");
+                GenJnlLine."Shortcut Dimension 1 Code" := TempServLedgEntry."Global Dimension 1 Code";
+                GenJnlLine."Shortcut Dimension 2 Code" := TempServLedgEntry."Global Dimension 2 Code";
+                GenJnlLine."Dimension Set ID" := TempServLedgEntry."Dimension Set ID";
+                GenJnlLine."Gen. Posting Type" := GenJnlLine."Gen. Posting Type"::" ";
+                GenJnlLine."Gen. Bus. Posting Group" := '';
+                GenJnlLine."Gen. Prod. Posting Group" := '';
+                GenJnlLine."VAT Bus. Posting Group" := '';
+                GenJnlLine."VAT Prod. Posting Group" := '';
+                GenJnlPostLine.Run(GenJnlLine);
+            end;
         until TempServLedgEntry.Next = 0;
 
-        TempServLedgEntry.Reset;
-        TempServLedgEntry.DeleteAll;
+        TempServLedgEntry.Reset();
+        TempServLedgEntry.DeleteAll();
     end;
 
     procedure InitializeRequest(UntilDateFrom: Date; PostingDateFrom: Date; PostPrepaidContractsFrom: Option "Post Prepaid Transactions","Print Only")
@@ -257,6 +268,16 @@ report 6032 "Post Prepaid Contract Entries"
         UntilDate := UntilDateFrom;
         PostingDate := PostingDateFrom;
         PostPrepaidContracts := PostPrepaidContractsFrom;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostNonPrepaidAccount(var GenJnlLine: Record "Gen. Journal Line"; var TempServLedgEntry: Record "Service Ledger Entry"; var IsNonPrepaidAccountPostingHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostPrepaidAccount(var GenJnlLine: Record "Gen. Journal Line"; var TempServLedgEntry: Record "Service Ledger Entry"; var IsPrepaidAccountPostingHandled: Boolean)
+    begin
     end;
 }
 

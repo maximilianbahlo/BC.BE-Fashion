@@ -123,7 +123,7 @@ report 106 "Customer Detailed Aging"
                                 OverDueMonths := OverDueMonths - 1;
                         end;
                         if "Remaining Amount" = 0 then
-                            CurrReport.Skip;
+                            CurrReport.Skip();
                         TempCurrencyTotalBuffer.UpdateTotal(
                           "Currency Code", "Remaining Amount", "Remaining Amt. (LCY)", Counter);
                     end;
@@ -163,7 +163,7 @@ report 106 "Customer Detailed Aging"
                         else
                             OK := TempCurrencyTotalBuffer.Next <> 0;
                         if not OK then
-                            CurrReport.Break;
+                            CurrReport.Break();
                         TempCurrencyTotalBuffer2.UpdateTotal(
                           TempCurrencyTotalBuffer."Currency Code",
                           TempCurrencyTotalBuffer."Total Amount",
@@ -172,20 +172,18 @@ report 106 "Customer Detailed Aging"
 
                     trigger OnPostDataItem()
                     begin
-                        TempCurrencyTotalBuffer.DeleteAll;
+                        TempCurrencyTotalBuffer.DeleteAll();
                     end;
                 }
 
                 trigger OnAfterGetRecord()
                 begin
                     if not CustomersWithLedgerEntriesList.Contains("No.") then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
                 end;
 
                 trigger OnPreDataItem()
                 begin
-                    CustomersWithLedgerEntriesList := CustomersWithLedgerEntriesList.List;
-
                     if OnlyOpen then
                         NumCustLedgEntriesperCust.SetFilter(OpenValue, 'TRUE');
 
@@ -221,12 +219,12 @@ report 106 "Customer Detailed Aging"
                     else
                         OK := TempCurrencyTotalBuffer2.Next <> 0;
                     if not OK then
-                        CurrReport.Break;
+                        CurrReport.Break();
                 end;
 
                 trigger OnPostDataItem()
                 begin
-                    TempCurrencyTotalBuffer2.DeleteAll;
+                    TempCurrencyTotalBuffer2.DeleteAll();
                 end;
             }
         }
@@ -287,7 +285,7 @@ report 106 "Customer Detailed Aging"
         TempCurrencyTotalBuffer: Record "Currency Total Buffer" temporary;
         TempCurrencyTotalBuffer2: Record "Currency Total Buffer" temporary;
         NumCustLedgEntriesperCust: Query "Num CustLedgEntries per Cust";
-        CustomersWithLedgerEntriesList: DotNet GenericList1;
+        CustomersWithLedgerEntriesList: List of [Code[20]];
         EndDate: Date;
         CustFilter: Text;
         OverDueMonths: Integer;

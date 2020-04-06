@@ -82,7 +82,7 @@ table 339 "Item Application Entry"
 
     keys
     {
-		key(Key1; "Entry No.")
+        key(Key1; "Entry No.")
         {
             Clustered = true;
         }
@@ -169,6 +169,16 @@ table 339 "Item Application Entry"
         exit(FindSet);
     end;
 
+    procedure GetInboundEntriesTheOutbndEntryAppliedTo(OutbndItemLedgEntryNo: Integer): Boolean
+    begin
+        Reset();
+        SetCurrentKey("Outbound Item Entry No.", "Item Ledger Entry No.");
+        SetRange("Outbound Item Entry No.", OutbndItemLedgEntryNo);
+        SetRange("Item Ledger Entry No.", OutbndItemLedgEntryNo);
+        SetFilter("Inbound Item Entry No.", '<>%1', 0);
+        exit(FindSet());
+    end;
+
     procedure CheckAppliedFromEntryToAdjust(InbndItemLedgEntryNo: Integer)
     var
         OutbndItemLedgEntry: Record "Item Ledger Entry";
@@ -232,7 +242,7 @@ table 339 "Item Application Entry"
         ItemApplnEntryHistory."Deleted Date" := CurrentDateTime;
         ItemApplnEntryHistory."Deleted By User" := UserId;
         ItemApplnEntryHistory."Primary Entry No." := EntryNo + 1;
-        ItemApplnEntryHistory.Insert;
+        ItemApplnEntryHistory.Insert();
         exit(ItemApplnEntryHistory."Primary Entry No.");
     end;
 
@@ -245,8 +255,8 @@ table 339 "Item Application Entry"
     begin
         if CheckItemLedgEntry."Entry No." = FromItemLedgEntry."Entry No." then
             exit(true);
-        TempVisitedItemApplnEntry.DeleteAll;
-        ItemLedgEntryInChainNo.DeleteAll;
+        TempVisitedItemApplnEntry.DeleteAll();
+        ItemLedgEntryInChainNo.DeleteAll();
 
         if FromItemLedgEntry.Positive then begin
             if CheckCyclicFwdToAppliedOutbnds(CheckItemLedgEntry, FromItemLedgEntry."Entry No.") then
@@ -292,7 +302,7 @@ table 339 "Item Application Entry"
                 if TrackChain then
                     if not ItemLedgEntryInChainNo.Get(ItemLedgEntry."Entry No.") then begin
                         ItemLedgEntryInChainNo.Number := ItemLedgEntry."Entry No.";
-                        ItemLedgEntryInChainNo.Insert;
+                        ItemLedgEntryInChainNo.Insert();
                     end;
 
                 if ItemLedgEntry."Entry No." = CheckItemLedgEntry."Entry No." then
@@ -330,7 +340,7 @@ table 339 "Item Application Entry"
                 if TrackChain then
                     if not ItemLedgEntryInChainNo.Get(ItemLedgEntry."Entry No.") then begin
                         ItemLedgEntryInChainNo.Number := ItemLedgEntry."Entry No.";
-                        ItemLedgEntryInChainNo.Insert;
+                        ItemLedgEntryInChainNo.Insert();
                     end;
 
                 if ItemLedgEntry."Entry No." = CheckItemLedgEntry."Entry No." then
@@ -405,7 +415,7 @@ table 339 "Item Application Entry"
                 if TrackChain then
                     if not ItemLedgEntryInChainNo.Get(ToEntryNo) then begin
                         ItemLedgEntryInChainNo.Number := ToEntryNo;
-                        ItemLedgEntryInChainNo.Insert;
+                        ItemLedgEntryInChainNo.Insert();
                     end;
 
                 if ToEntryNo = CheckItemLedgEntry."Entry No." then
@@ -442,6 +452,13 @@ table 339 "Item Application Entry"
         end;
     end;
 
+    procedure GetLastEntryNo(): Integer;
+    var
+        FindRecordManagement: Codeunit "Find Record Management";
+    begin
+        exit(FindRecordManagement.GetLastEntryIntFieldValue(Rec, FieldNo("Entry No.")))
+    end;
+
     procedure GetVisitedEntries(FromItemLedgEntry: Record "Item Ledger Entry"; var ItemLedgEntryInChain: Record "Item Ledger Entry"; WithinValuationDate: Boolean)
     var
         ToItemLedgEntry: Record "Item Ledger Entry";
@@ -465,16 +482,16 @@ table 339 "Item Application Entry"
         end;
 
         TrackChain := true;
-        ItemLedgEntryInChain.Reset;
-        ItemLedgEntryInChain.DeleteAll;
-        DummyItemLedgEntry.Init;
+        ItemLedgEntryInChain.Reset();
+        ItemLedgEntryInChain.DeleteAll();
+        DummyItemLedgEntry.Init();
         DummyItemLedgEntry."Entry No." := -1;
         CheckIsCyclicalLoop(DummyItemLedgEntry, FromItemLedgEntry);
         if ItemLedgEntryInChainNo.FindSet then
             repeat
                 ToItemLedgEntry.Get(ItemLedgEntryInChainNo.Number);
                 ItemLedgEntryInChain := ToItemLedgEntry;
-                ItemLedgEntryInChain.Insert;
+                ItemLedgEntryInChain.Insert();
             until ItemLedgEntryInChainNo.Next = 0;
     end;
 
@@ -558,7 +575,6 @@ table 339 "Item Application Entry"
     var
         ItemLedgEntry: Record "Item Ledger Entry";
     begin
-        ItemLedgEntry.SetCurrentKey("Item No.", "Entry Type");  // Fashion
         ItemLedgEntry.SetRange("Item No.", ItemNo);
         ItemLedgEntry.SetRange("Entry Type", ItemLedgEntry."Entry Type"::Output);
         exit(not ItemLedgEntry.IsEmpty);
@@ -573,7 +589,7 @@ table 339 "Item Application Entry"
 
         if ItemLedgEntry.Quantity < 0 then
             exit;
-        ItemApplnEntry.SetCurrentKey("Inbound Item Entry No.");  // Fashion
+
         ItemApplnEntry.SetRange("Inbound Item Entry No.", ItemLedgEntry."Entry No.");
         ItemApplnEntry.ModifyAll("Outbound Entry is Updated", false);
     end;
@@ -582,17 +598,12 @@ table 339 "Item Application Entry"
     var
         ItemApplnEntry: Record "Item Application Entry";
     begin
-        ItemApplnEntry.SetCurrentKey("Outbound Item Entry No.");   // Fashion
         ItemApplnEntry.SetRange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
         if ItemLedgEntry."Completely Invoiced" then
-            // Fashion ...
-            // statt:
-            // if ItemApplnEntry.Count = 1 then begin
-            //  ItemApplnEntry.FindFirst;
-            if ItemApplnEntry.Find('-') and (ItemApplnEntry.Next = 0) then begin
-                // ... Fashion
+            if ItemApplnEntry.Count = 1 then begin
+                ItemApplnEntry.FindFirst;
                 ItemApplnEntry."Outbound Entry is Updated" := true;
-                ItemApplnEntry.Modify;
+                ItemApplnEntry.Modify();
             end;
     end;
 

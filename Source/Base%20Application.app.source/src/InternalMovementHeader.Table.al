@@ -11,7 +11,7 @@ table 7346 "Internal Movement Header"
 
             trigger OnValidate()
             begin
-                InvtSetup.Get;
+                InvtSetup.Get();
                 if "No." <> xRec."No." then begin
                     NoSeriesMgt.TestManual(InvtSetup."Internal Movement Nos.");
                     "No. Series" := '';
@@ -29,8 +29,11 @@ table 7346 "Internal Movement Header"
                     Error(Text003, "Location Code");
 
                 CheckLocationSettings("Location Code");
-                if "Location Code" <> xRec."Location Code" then
+                if "Location Code" <> xRec."Location Code" then begin
+                    if LineExist then
+                        Error(LinesExistErr, FieldCaption("Location Code"));
                     "To Bin Code" := '';
+                end;
 
                 FilterGroup := 2;
                 SetRange("Location Code", "Location Code");
@@ -114,11 +117,9 @@ table 7346 "Internal Movement Header"
         {
             Caption = 'Due Date';
         }
-        field(12; "Sorting Method"; Option)
+        field(12; "Sorting Method"; Enum "Warehouse Internal Sorting Method")
         {
             Caption = 'Sorting Method';
-            OptionCaption = ' ,Item,Shelf or Bin,Due Date';
-            OptionMembers = " ",Item,"Shelf or Bin","Due Date";
 
             trigger OnValidate()
             begin
@@ -147,7 +148,7 @@ table 7346 "Internal Movement Header"
 
     trigger OnInsert()
     begin
-        InvtSetup.Get;
+        InvtSetup.Get();
         if "No." = '' then begin
             InvtSetup.TestField("Internal Movement Nos.");
             NoSeriesMgt.InitSeries(
@@ -172,13 +173,14 @@ table 7346 "Internal Movement Header"
         Text003: Label 'You cannot use Location Code %1.';
         Text004: Label 'You have changed the %1 on the %2, but it has not been changed on the existing internal movement lines.\You must update the existing internal movement lines manually.';
         NoAllowedLocationsErr: Label 'Internal movement is not possible at any locations where you are a warehouse employee.';
+        LinesExistErr: Label 'You cannot change %1 because one or more lines exist.', Comment = '%1=Location Code';
 
     local procedure SortWhseDoc()
     var
         InternalMovementLine: Record "Internal Movement Line";
         SequenceNo: Integer;
     begin
-        InternalMovementLine.Reset;
+        InternalMovementLine.Reset();
         InternalMovementLine.SetRange("No.", "No.");
         case "Sorting Method" of
             "Sorting Method"::Item:
@@ -193,13 +195,15 @@ table 7346 "Internal Movement Header"
                 end;
             "Sorting Method"::"Due Date":
                 InternalMovementLine.SetCurrentKey("No.", "Due Date");
+            else
+                OnSortWhseDocOnCaseSortingMethodElse(Rec);
         end;
 
         if InternalMovementLine.Find('-') then begin
             SequenceNo := 10000;
             repeat
                 InternalMovementLine."Sorting Sequence No." := SequenceNo;
-                InternalMovementLine.Modify;
+                InternalMovementLine.Modify();
                 SequenceNo := SequenceNo + 10000;
             until InternalMovementLine.Next = 0;
         end;
@@ -207,7 +211,7 @@ table 7346 "Internal Movement Header"
 
     procedure AssistEdit(): Boolean
     begin
-        InvtSetup.Get;
+        InvtSetup.Get();
         InvtSetup.TestField("Internal Movement Nos.");
         if NoSeriesMgt.SelectSeries(InvtSetup."Internal Movement Nos.", xRec."No. Series", "No. Series")
         then begin
@@ -223,6 +227,14 @@ table 7346 "Internal Movement Header"
         else
             if Location.Code <> LocationCode then
                 Location.Get(LocationCode);
+    end;
+
+    local procedure LineExist(): Boolean
+    var
+        InternalMovementLine: Record "Internal Movement Line";
+    begin
+        InternalMovementLine.SetRange("No.", "No.");
+        exit(not InternalMovementLine.IsEmpty);
     end;
 
     procedure OpenInternalMovementHeader(var InternalMovementHeader: Record "Internal Movement Header")
@@ -249,7 +261,7 @@ table 7346 "Internal Movement Header"
 
     procedure LookupInternalMovementHeader(var InternalMovementHeader: Record "Internal Movement Header")
     begin
-        Commit;
+        Commit();
         InternalMovementHeader.FilterGroup := 2;
         InternalMovementHeader.SetRange("Location Code");
         if PAGE.RunModal(0, InternalMovementHeader) = ACTION::LookupOK then;
@@ -263,12 +275,12 @@ table 7346 "Internal Movement Header"
         WhseCommentLine: Record "Warehouse Comment Line";
     begin
         InternalMovementLine.SetRange("No.", "No.");
-        InternalMovementLine.DeleteAll;
+        InternalMovementLine.DeleteAll();
 
         WhseCommentLine.SetRange("Table Name", WhseCommentLine."Table Name"::"Internal Movement");
         WhseCommentLine.SetRange(Type, WhseCommentLine.Type::" ");
         WhseCommentLine.SetRange("No.", "No.");
-        WhseCommentLine.DeleteAll;
+        WhseCommentLine.DeleteAll();
 
         ItemTrackingMgt.DeleteWhseItemTrkgLines(
           DATABASE::"Internal Movement Line", 0, "No.", '', 0, 0, '', false);
@@ -315,6 +327,11 @@ table 7346 "Internal Movement Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOpenInternalMovementHeader(var InternalMovementHeader: Record "Internal Movement Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSortWhseDocOnCaseSortingMethodElse(var InternalMovementHeader: Record "Internal Movement Header")
     begin
     end;
 }

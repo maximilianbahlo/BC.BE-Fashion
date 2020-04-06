@@ -149,6 +149,8 @@ codeunit 260 "Document-Mailing"
     var
         ReportSelections: Record "Report Selections";
     begin
+        OnBeforeGetAttachmentFileName(AttachmentFileName, PostedDocNo, EmailDocumentName, ReportUsage);
+
         if AttachmentFileName = '' then
             if PostedDocNo = '' then begin
                 if ReportUsage = ReportSelections.Usage::"P.Order" then
@@ -158,9 +160,10 @@ codeunit 260 "Document-Mailing"
             end else
                 case ReportUsage of
                     ReportSelections.Usage::JQ,
-                  ReportSelections.Usage::"P.Order",
-                  ReportSelections.Usage::"V.Remittance",
-                  ReportSelections.Usage::"P.V.Remit.":
+                    ReportSelections.Usage::"P.Order",
+                    ReportSelections.Usage::"V.Remittance",
+                    ReportSelections.Usage::"P.V.Remit.",
+                    ReportSelections.Usage::"P.Invoice":
                         AttachmentFileName := StrSubstNo(JobsReportAsPdfFileNameMsg, EmailDocumentName, PostedDocNo);
                     else
                         AttachmentFileName := StrSubstNo(ReportAsPdfFileNameMsg, EmailDocumentName, PostedDocNo)
@@ -213,7 +216,7 @@ codeunit 260 "Document-Mailing"
     begin
         if EmailParameter.GetEntryWithReportUsage(PostedDocNo, ReportUsage, EmailParameter."Parameter Type"::Subject) then
             exit(EmailParameter.GetParameterValue);
-        CompanyInformation.Get;
+        CompanyInformation.Get();
         if EnvInfoProxy.IsInvoicing then begin
             ReportSelections.ReportUsageToDocumentType(DocumentType, ReportUsage);
             case DocumentType of
@@ -302,6 +305,7 @@ codeunit 260 "Document-Mailing"
     var
         OfficeMgt: Codeunit "Office Management";
         EmailSentSuccesfully: Boolean;
+        IsHandled: Boolean;
     begin
         with TempEmailItem do begin
             if IsAllowedToChangeSender(SenderUserID) then begin
@@ -325,9 +329,13 @@ codeunit 260 "Document-Mailing"
             if HtmlBodyFilePath <> '' then begin
                 Validate("Plaintext Formatted", false);
                 Validate("Body File Path", HtmlBodyFilePath);
+                Validate("Message Type", "Message Type"::"From Email Body Template");
             end;
 
-            OnBeforeSendEmail(TempEmailItem, IsFromPostedDoc, PostedDocNo, HideDialog, ReportUsage);
+            IsHandled := false;
+            OnBeforeSendEmail(TempEmailItem, IsFromPostedDoc, PostedDocNo, HideDialog, ReportUsage, EmailSentSuccesfully, IsHandled);
+            if IsHandled then
+                exit(EmailSentSuccesfully);
 
             if OfficeMgt.AttachAvailable then
                 OfficeMgt.AttachDocument(AttachmentFilePath, AttachmentFileName, GetBodyText, Subject)
@@ -341,7 +349,7 @@ codeunit 260 "Document-Mailing"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeSendEmail(var TempEmailItem: Record "Email Item" temporary; var IsFromPostedDoc: Boolean; var PostedDocNo: Code[20]; var HideDialog: Boolean; var ReportUsage: Integer)
+    local procedure OnBeforeSendEmail(var TempEmailItem: Record "Email Item" temporary; var IsFromPostedDoc: Boolean; var PostedDocNo: Code[20]; var HideDialog: Boolean; var ReportUsage: Integer; var EmailSentSuccesfully: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -401,6 +409,11 @@ codeunit 260 "Document-Mailing"
     end;
 
     procedure EmailFileAndHtmlFromStream(AttachmentStream: InStream; AttachmentName: Text; MailInStream: InStream; ToEmailAddress: Text[250]; Subject: Text; HideDialog: Boolean; ReportUsage: Integer): Boolean
+    begin
+        EmailFileAndHtmlFromStream(AttachmentStream, AttachmentName, MailInStream, ToEmailAddress, Subject, HideDialog, ReportUsage, '', false);
+    end;
+
+    procedure EmailFileAndHtmlFromStream(AttachmentStream: InStream; AttachmentName: Text; MailInStream: InStream; ToEmailAddress: Text[250]; Subject: Text; HideDialog: Boolean; ReportUsage: Integer; PostedDocNo: Code[20]; IsFromPostedDoc: Boolean): Boolean
     var
         TempEmailItem: Record "Email Item" temporary;
         FileManagement: Codeunit "File Management";
@@ -422,11 +435,11 @@ codeunit 260 "Document-Mailing"
             CopyStr(BodyFileName, 1, MaxStrLen(TempEmailItem."Body File Path")),
             CopyStr(Subject, 1, MaxStrLen(TempEmailItem.Subject)),
             CopyStr(ToEmailAddress, 1, MaxStrLen(TempEmailItem."Send to")),
-            '',
+            PostedDocNo,
             '',
             HideDialog,
             ReportUsage,
-            false,
+            IsFromPostedDoc,
             ''));
     end;
 
@@ -448,6 +461,11 @@ codeunit 260 "Document-Mailing"
 
         SMTPMailSetup.GetSetup;
         exit(SMTPMailSetup."Allow Sender Substitution");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetAttachmentFileName(var AttachmentFileName: Text[250]; PostedDocNo: Code[20]; EmailDocumentName: Text[250]; ReportUsage: Integer)
+    begin
     end;
 }
 

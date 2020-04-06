@@ -121,7 +121,7 @@ page 6631 "Sales Return Order Subform"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.';
                     Visible = false;
 
@@ -215,7 +215,7 @@ page 6631 "Sales Return Order Subform"
                     trigger OnDrillDown()
                     begin
                         CurrPage.SaveRecord;
-                        Commit;
+                        Commit();
                         ShowReservationEntries(true);
                         UpdateForm(true);
                     end;
@@ -990,7 +990,7 @@ page 6631 "Sales Return Order Subform"
         ReserveSalesLine: Codeunit "Sales Line-Reserve";
     begin
         if (Quantity <> 0) and ItemExists("No.") then begin
-            Commit;
+            Commit();
             if not ReserveSalesLine.DeleteLineConfirm(Rec) then
                 exit(false);
             ReserveSalesLine.DeleteLine(Rec);
@@ -1008,7 +1008,7 @@ page 6631 "Sales Return Order Subform"
     var
         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         Currency.InitRoundingPrecision;
         TempOptionLookupBuffer.FillBuffer(TempOptionLookupBuffer."Lookup Type"::Sales);
         IsFoundation := ApplicationAreaMgmtFacade.IsFoundationEnabled;
@@ -1064,8 +1064,6 @@ page 6631 "Sales Return Order Subform"
         IsFoundation: Boolean;
         UnitofMeasureCodeIsChangeable: Boolean;
         LocationCodeVisible: Boolean;
-        IsCommentLine: Boolean;
-        IsBlankNumber: Boolean;
         CurrPageIsEditable: Boolean;
         DimVisible1: Boolean;
         DimVisible2: Boolean;
@@ -1075,6 +1073,10 @@ page 6631 "Sales Return Order Subform"
         DimVisible6: Boolean;
         DimVisible7: Boolean;
         DimVisible8: Boolean;
+
+    protected var
+        IsBlankNumber: Boolean;
+        IsCommentLine: Boolean;
 
     procedure ApproveCalcInvDisc()
     begin
@@ -1115,7 +1117,7 @@ page 6631 "Sales Return Order Subform"
 
         if TransferExtendedText.SalesCheckIfAnyExtText(Rec, Unconditionally) then begin
             CurrPage.SaveRecord;
-            Commit;
+            Commit();
             TransferExtendedText.InsertSalesExtText(Rec);
         end;
         if TransferExtendedText.MakeUpdate then
@@ -1162,6 +1164,8 @@ page 6631 "Sales Return Order Subform"
            (xRec."No." <> '')
         then
             CurrPage.SaveRecord;
+
+        OnAfterNoOnAfterValidate(Rec, xRec);
     end;
 
     local procedure LocationCodeOnAfterValidate()
@@ -1192,6 +1196,8 @@ page 6631 "Sales Return Order Subform"
             AutoReserve;
             CurrPage.Update(false);
         end;
+
+        OnAfterQuantityOnAfterValidate(Rec, xRec);
     end;
 
     local procedure ShipmentDateOnAfterValidate()
@@ -1219,7 +1225,7 @@ page 6631 "Sales Return Order Subform"
     var
         InventorySetup: Record "Inventory Setup";
     begin
-        InventorySetup.Get;
+        InventorySetup.Get();
         LocationCodeMandatory := InventorySetup."Location Mandatory" and (Type = Type::Item);
     end;
 
@@ -1246,8 +1252,8 @@ page 6631 "Sales Return Order Subform"
     procedure DeltaUpdateTotals()
     begin
         DocumentTotals.SalesDeltaUpdateTotals(Rec, xRec, TotalSalesLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
-        CurrPage.SaveRecord;
-        SendLineInvoiceDiscountResetNotification;
+        if "Line Amount" <> xRec."Line Amount" then
+            SendLineInvoiceDiscountResetNotification;
     end;
 
     local procedure ReverseReservedQtySign(): Decimal
@@ -1259,10 +1265,10 @@ page 6631 "Sales Return Order Subform"
     procedure UpdateEditableOnRow()
     begin
         IsCommentLine := not HasTypeToFillMandatoryFields;
+        IsBlankNumber := IsCommentLine;
         UnitofMeasureCodeIsChangeable := not IsCommentLine;
 
         CurrPageIsEditable := CurrPage.Editable;
-        IsBlankNumber := ("No." = '') or IsCommentLine;
         InvDiscAmountEditable := CurrPageIsEditable and not SalesSetup."Calc. Inv. Discount";
     end;
 
@@ -1312,6 +1318,16 @@ page 6631 "Sales Return Order Subform"
                 Clear(Currency);
                 Currency.InitRoundingPrecision;
             end
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterNoOnAfterValidate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterQuantityOnAfterValidate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
     end;
 
     [IntegrationEvent(false, false)]

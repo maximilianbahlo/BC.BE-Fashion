@@ -237,13 +237,13 @@ page 160 "Sales Statistics"
 
     trigger OnOpenPage()
     begin
-        SalesSetup.Get;
+        SalesSetup.Get();
         AllowInvDisc :=
           not (SalesSetup."Calc. Inv. Discount" and CustInvDiscRecExists("Invoice Disc. Code"));
         AllowVATDifference :=
           SalesSetup."Allow VAT Difference" and
           not ("Document Type" in ["Document Type"::Quote, "Document Type"::"Blanket Order"]);
-        OnOpenPageOnBeforeSetEditable(AllowInvDisc, AllowVATDifference);
+        OnOpenPageOnBeforeSetEditable(AllowInvDisc, AllowVATDifference, Rec);
         CurrPage.Editable := AllowVATDifference or AllowInvDisc;
         SetVATSpecification;
     end;
@@ -326,6 +326,8 @@ page 160 "Sales Statistics"
             AdjProfitPct := 0
         else
             AdjProfitPct := Round(100 * AdjProfitLCY / TotalSalesLineLCY.Amount, 0.01);
+
+        OnAfterUpdateHeaderInfo();
     end;
 
     local procedure GetVATSpecification()
@@ -392,7 +394,7 @@ page 160 "Sales Statistics"
         exit('2,0,' + FieldCaption);
     end;
 
-    local procedure UpdateVATOnSalesLines()
+    procedure UpdateVATOnSalesLines()
     var
         SalesLine: Record "Sales Line";
     begin
@@ -478,8 +480,13 @@ page 160 "Sales Statistics"
     begin
     end;
 
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterUpdateHeaderInfo()
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
-    local procedure OnOpenPageOnBeforeSetEditable(var AllowInvDisc: Boolean; var AllowVATDifference: Boolean)
+    local procedure OnOpenPageOnBeforeSetEditable(var AllowInvDisc: Boolean; var AllowVATDifference: Boolean; SalesHeader: Record "Sales Header")
     begin
     end;
 }

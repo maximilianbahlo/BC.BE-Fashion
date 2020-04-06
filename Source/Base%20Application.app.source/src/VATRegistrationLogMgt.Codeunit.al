@@ -21,6 +21,7 @@ codeunit 249 "VAT Registration Log Mgt."
         NotVerifiedVATRegMsg: Label 'We couldn''t verify the VAT registration number. Try again later.';
         VATSrvDisclaimerUrlTok: Label 'https://go.microsoft.com/fwlink/?linkid=841741', Locked = true;
         DescriptionLbl: Label 'EU VAT Reg. No. Validation Service Setup';
+        UnexpectedResponseErr: Label 'The VAT registration number could not be verified because the VIES VAT Registration No. service may be currently unavailable for the selected EU state, %1.', Comment = '%1 - Country / Region Code';
 
     procedure LogCustomer(Customer: Record Customer)
     var
@@ -68,7 +69,7 @@ codeunit 249 "VAT Registration Log Mgt."
         FoundXmlNode: DotNet XmlNode;
     begin
         if not XMLDOMMgt.FindNodeWithNamespace(XMLDoc.DocumentElement, ValidPathTxt, 'vat', Namespace, FoundXmlNode) then
-            exit;
+            Error(UnexpectedResponseErr, VATRegistrationLog."Country/Region Code");
 
         case LowerCase(FoundXmlNode.InnerText) of
             'true':
@@ -141,7 +142,7 @@ codeunit 249 "VAT Registration Log Mgt."
                     LogContact(Contact);
             until Contact.Next = 0;
 
-        Commit;
+        Commit();
     end;
 
     local procedure InsertVATRegistrationLog(VATRegNo: Text[20]; CountryCode: Code[10]; AccountType: Option; AccountNo: Code[20])
@@ -157,6 +158,8 @@ codeunit 249 "VAT Registration Log Mgt."
             "User ID" := UserId;
             Insert(true);
         end;
+
+        OnAfterInsertVATRegistrationLog(VATRegistrationLog);
     end;
 
     procedure DeleteCustomerLog(Customer: Record Customer)
@@ -167,7 +170,7 @@ codeunit 249 "VAT Registration Log Mgt."
             SetRange("Account Type", "Account Type"::Customer);
             SetRange("Account No.", Customer."No.");
             if not IsEmpty then
-                DeleteAll;
+                DeleteAll();
         end;
     end;
 
@@ -179,7 +182,7 @@ codeunit 249 "VAT Registration Log Mgt."
             SetRange("Account Type", "Account Type"::Vendor);
             SetRange("Account No.", Vendor."No.");
             if not IsEmpty then
-                DeleteAll;
+                DeleteAll();
         end;
     end;
 
@@ -191,7 +194,7 @@ codeunit 249 "VAT Registration Log Mgt."
             SetRange("Account Type", "Account Type"::Contact);
             SetRange("Account No.", Contact."No.");
             if not IsEmpty then
-                DeleteAll;
+                DeleteAll();
         end;
     end;
 
@@ -256,7 +259,7 @@ codeunit 249 "VAT Registration Log Mgt."
         if CountryCode <> '' then
             exit(CountryCode);
 
-        CompanyInformation.Get;
+        CompanyInformation.Get();
         exit(CompanyInformation."Country/Region Code");
     end;
 
@@ -295,6 +298,7 @@ codeunit 249 "VAT Registration Log Mgt."
 
     procedure UpdateRecordFromVATRegLog(var RecordRef: RecordRef; RecordVariant: Variant; VATRegistrationLog: Record "VAT Registration Log")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ConfirmQst: Text;
     begin
         RecordRef.GetTable(RecordVariant);
@@ -306,7 +310,7 @@ codeunit 249 "VAT Registration Log Mgt."
                     else
                         ConfirmQst := ValidVATNoNoAddressQst;
 
-                    if Confirm(ConfirmQst) then
+                    if ConfirmManagement.GetResponseOrDefault(ConfirmQst, true) then
                         PopulateFieldsFromVATRegLog(RecordRef, RecordVariant, VATRegistrationLog);
                 end;
             VATRegistrationLog.Status::Invalid:
@@ -324,7 +328,7 @@ codeunit 249 "VAT Registration Log Mgt."
         DataTypeManagement.GetRecordRef(RecordVariant, RecordRef);
 
         if DataTypeManagement.FindFieldByName(RecordRef, FieldRef, Customer.FieldName(Name)) then
-            FieldRef.Value(CopyStr(VATRegistrationLog."Verified Name", 1, FieldRef.Length));
+            FieldRef.Validate(CopyStr(VATRegistrationLog."Verified Name", 1, FieldRef.Length));
 
         if VATRegistrationLog."Verified Postcode" <> '' then
             if DataTypeManagement.FindFieldByName(RecordRef, FieldRef, Customer.FieldName("Post Code")) then
@@ -345,10 +349,10 @@ codeunit 249 "VAT Registration Log Mgt."
         VATLookupExtDataHndl: Codeunit "VAT Lookup Ext. Data Hndl";
     begin
         if not VATRegNoSrvConfig.FindFirst then begin
-            VATRegNoSrvConfig.Init;
+            VATRegNoSrvConfig.Init();
             VATRegNoSrvConfig."Service Endpoint" := VATLookupExtDataHndl.GetVATRegNrValidationWebServiceURL;
             VATRegNoSrvConfig.Enabled := false;
-            VATRegNoSrvConfig.Insert;
+            VATRegNoSrvConfig.Insert();
         end;
     end;
 
@@ -371,7 +375,7 @@ codeunit 249 "VAT Registration Log Mgt."
         end;
 
         VATRegNoSrvConfig.Enabled := true;
-        VATRegNoSrvConfig.Modify;
+        VATRegNoSrvConfig.Modify();
     end;
 
     procedure ValidateVATRegNoWithVIES(var RecordRef: RecordRef; RecordVariant: Variant; EntryNo: Code[20]; AccountType: Option; CountryCode: Code[10])
@@ -418,6 +422,11 @@ codeunit 249 "VAT Registration Log Mgt."
             exit(false);
 
         exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertVATRegistrationLog(var VATRegistrationLog: Record "VAT Registration Log")
+    begin
     end;
 }
 

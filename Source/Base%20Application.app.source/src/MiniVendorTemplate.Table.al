@@ -2,6 +2,9 @@ table 1303 "Mini Vendor Template"
 {
     Caption = 'Mini Vendor Template';
     ReplicateData = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This functionality will be replaced by other templates.';
+    ObsoleteTag = '16.0';
 
     fields
     {
@@ -260,10 +263,10 @@ table 1303 "Mini Vendor Template"
     var
         RecRef: RecordRef;
     begin
-        TempMiniVendorTemplate.Init;
+        TempMiniVendorTemplate.Init();
         TempMiniVendorTemplate.Code := ConfigTemplateHeader.Code;
         TempMiniVendorTemplate."Template Name" := ConfigTemplateHeader.Description;
-        TempMiniVendorTemplate.Insert;
+        TempMiniVendorTemplate.Insert();
 
         RecRef.GetTable(TempMiniVendorTemplate);
 
@@ -316,6 +319,8 @@ table 1303 "Mini Vendor Template"
         ConfigTemplateHeader: Record "Config. Template Header";
         ConfigTemplates: Page "Config Templates";
     begin
+        OnBeforeNewVendorFromTemplate(ConfigTemplateHeader, Vendor);
+
         ConfigTemplateHeader.SetRange("Table ID", DATABASE::Vendor);
         ConfigTemplateHeader.SetRange(Enabled, true);
 
@@ -384,6 +389,7 @@ table 1303 "Mini Vendor Template"
         ConfigTemplateHeader: Record "Config. Template Header";
         DimensionsTemplate: Record "Dimensions Template";
         ConfigTemplates: Page "Config Templates";
+        FldRef: FieldRef;
         VendorRecRef: RecordRef;
     begin
         if GuiAllowed then begin
@@ -397,7 +403,8 @@ table 1303 "Mini Vendor Template"
                 if VendorRecRef.FindSet then
                     repeat
                         ConfigTemplateManagement.UpdateRecord(ConfigTemplateHeader, VendorRecRef);
-                        DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader, Vendor."No.", DATABASE::Vendor);
+                        FldRef := VendorRecRef.Field(1);
+                        DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader, Format(FldRef.Value), DATABASE::Vendor);
                     until VendorRecRef.Next = 0;
                 VendorRecRef.SetTable(Vendor);
             end;
@@ -411,6 +418,11 @@ table 1303 "Mini Vendor Template"
         if ConfigTemplateHeader."Instance No. Series" = '' then
             exit;
         NoSeriesMgt.InitSeries(ConfigTemplateHeader."Instance No. Series", '', 0D, Vendor."No.", Vendor."No. Series");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNewVendorFromTemplate(var ConfigTemplateHeader: Record "Config. Template Header"; Vendor: Record Vendor)
+    begin
     end;
 
     [IntegrationEvent(false, false)]

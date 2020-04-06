@@ -23,11 +23,9 @@ table 123 "Purch. Inv. Line"
         {
             Caption = 'Line No.';
         }
-        field(5; Type; Option)
+        field(5; Type; Enum "Purchase Line Type")
         {
             Caption = 'Type';
-            OptionCaption = ' ,G/L Account,Item,,Fixed Asset,Charge (Item)';
-            OptionMembers = " ","G/L Account",Item,,"Fixed Asset","Charge (Item)";
         }
         field(6; "No."; Code[20])
         {
@@ -38,7 +36,9 @@ table 123 "Purch. Inv. Line"
             ELSE
             IF (Type = CONST("Fixed Asset")) "Fixed Asset"
             ELSE
-            IF (Type = CONST("Charge (Item)")) "Item Charge";
+            IF (Type = CONST("Charge (Item)")) "Item Charge"
+            else
+            if (Type = const(Resource)) Resource;
         }
         field(7; "Location Code"; Code[10])
         {
@@ -205,7 +205,7 @@ table 123 "Purch. Inv. Line"
             AutoFormatType = 1;
             Caption = 'Inv. Discount Amount';
         }
-        field(70; "Vendor Item No."; Text[20])
+        field(70; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
         }
@@ -219,11 +219,9 @@ table 123 "Purch. Inv. Line"
             Caption = 'Gen. Prod. Posting Group';
             TableRelation = "Gen. Product Posting Group";
         }
-        field(77; "VAT Calculation Type"; Option)
+        field(77; "VAT Calculation Type"; Enum "Tax Calculation Type")
         {
             Caption = 'VAT Calculation Type';
-            OptionCaption = 'Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax';
-            OptionMembers = "Normal VAT","Reverse Charge VAT","Full VAT","Sales Tax";
         }
         field(78; "Transaction Type"; Code[10])
         {
@@ -335,11 +333,9 @@ table 123 "Purch. Inv. Line"
             Caption = 'VAT Identifier';
             Editable = false;
         }
-        field(107; "IC Partner Ref. Type"; Option)
+        field(107; "IC Partner Ref. Type"; Enum "IC Partner Reference Type")
         {
             Caption = 'IC Partner Ref. Type';
-            OptionCaption = ' ,G/L Account,Item,,,Charge (Item),Cross reference,Common Item No.';
-            OptionMembers = " ","G/L Account",Item,,,"Charge (Item)","Cross reference","Common Item No.";
         }
         field(108; "IC Partner Reference"; Code[20])
         {
@@ -591,6 +587,7 @@ table 123 "Purch. Inv. Line"
             ObsoleteState = Removed;
             TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
             ValidateTableRelation = false;
+            ObsoleteTag = '15.0';
         }
         field(6608; "Return Reason Code"; Code[10])
         {
@@ -602,12 +599,14 @@ table 123 "Purch. Inv. Line"
             Caption = 'Order No. (Old)';
             ObsoleteReason = 'Merged to W1';
             ObsoleteState = Removed;
+            ObsoleteTag = '15.0';
         }
         field(5005397; "Order Line No. (Old)"; Integer)
         {
             Caption = 'Order Line No. (Old)';
             ObsoleteReason = 'Merged to W1';
             ObsoleteState = Removed;
+            ObsoleteTag = '15.0';
         }
         field(99000750; "Routing No."; Code[20])
         {
@@ -682,7 +681,7 @@ table 123 "Purch. Inv. Line"
         PurchDocLineComments.SetRange("No.", "Document No.");
         PurchDocLineComments.SetRange("Document Line No.", "Line No.");
         if not PurchDocLineComments.IsEmpty then
-            PurchDocLineComments.DeleteAll;
+            PurchDocLineComments.DeleteAll();
 
         PostedDeferralHeader.DeleteHeader(DeferralUtilities.GetPurchDeferralDocType, '', '',
           PurchDocLineComments."Document Type"::"Posted Invoice", "Document No.", "Line No.");
@@ -718,11 +717,11 @@ table 123 "Purch. Inv. Line"
 
     procedure CalcVATAmountLines(PurchInvHeader: Record "Purch. Inv. Header"; var TempVATAmountLine: Record "VAT Amount Line" temporary)
     begin
-        TempVATAmountLine.DeleteAll;
+        TempVATAmountLine.DeleteAll();
         SetRange("Document No.", PurchInvHeader."No.");
         if Find('-') then
             repeat
-                TempVATAmountLine.Init;
+                TempVATAmountLine.Init();
                 TempVATAmountLine.CopyFromPurchInvLine(Rec);
                 TempVATAmountLine.InsertLine;
             until Next = 0;
@@ -741,7 +740,7 @@ table 123 "Purch. Inv. Line"
         PurchInvHeader: Record "Purch. Inv. Header";
     begin
         if not PurchInvHeader.Get("Document No.") then
-            PurchInvHeader.Init;
+            PurchInvHeader.Init();
         if PurchInvHeader."Prices Including VAT" then
             exit('2,1,' + GetFieldCaption(FieldNumber));
 
@@ -762,8 +761,8 @@ table 123 "Purch. Inv. Line"
         ItemLedgEntry: Record "Item Ledger Entry";
         ValueEntry: Record "Value Entry";
     begin
-        TempPurchRcptLine.Reset;
-        TempPurchRcptLine.DeleteAll;
+        TempPurchRcptLine.Reset();
+        TempPurchRcptLine.DeleteAll();
 
         if Type <> Type::Item then
             exit;
@@ -775,9 +774,9 @@ table 123 "Purch. Inv. Line"
                 ItemLedgEntry.Get(ValueEntry."Item Ledger Entry No.");
                 if ItemLedgEntry."Document Type" = ItemLedgEntry."Document Type"::"Purchase Receipt" then
                     if PurchRcptLine.Get(ItemLedgEntry."Document No.", ItemLedgEntry."Document Line No.") then begin
-                        TempPurchRcptLine.Init;
+                        TempPurchRcptLine.Init();
                         TempPurchRcptLine := PurchRcptLine;
-                        if TempPurchRcptLine.Insert then;
+                        if TempPurchRcptLine.Insert() then;
                     end;
             until ValueEntry.Next = 0;
     end;
@@ -832,8 +831,8 @@ table 123 "Purch. Inv. Line"
         ValueEntry: Record "Value Entry";
     begin
         if SetQuantity then begin
-            TempItemLedgEntry.Reset;
-            TempItemLedgEntry.DeleteAll;
+            TempItemLedgEntry.Reset();
+            TempItemLedgEntry.DeleteAll();
 
             if Type <> Type::Item then
                 exit;
@@ -852,14 +851,14 @@ table 123 "Purch. Inv. Line"
                     if Abs(TempItemLedgEntry."Remaining Quantity") > Abs(TempItemLedgEntry.Quantity) then
                         TempItemLedgEntry."Remaining Quantity" := Abs(TempItemLedgEntry.Quantity);
                 end;
-                OnGetItemLedgEntriesOnBeforeTempItemLedgEntryInsert(TempItemLedgEntry, ValueEntry);
-                if TempItemLedgEntry.Insert then;
+                OnGetItemLedgEntriesOnBeforeTempItemLedgEntryInsert(TempItemLedgEntry, ValueEntry, SetQuantity);
+                if TempItemLedgEntry.Insert() then;
             until ValueEntry.Next = 0;
     end;
 
-    local procedure FilterPstdDocLineValueEntries(var ValueEntry: Record "Value Entry")
+    procedure FilterPstdDocLineValueEntries(var ValueEntry: Record "Value Entry")
     begin
-        ValueEntry.Reset;
+        ValueEntry.Reset();
         ValueEntry.SetCurrentKey("Document No.");
         ValueEntry.SetRange("Document No.", "Document No.");
         ValueEntry.SetRange("Document Type", ValueEntry."Document Type"::"Purchase Invoice");
@@ -892,7 +891,7 @@ table 123 "Purch. Inv. Line"
     begin
         Init;
         TransferFields(PurchLine);
-        if ("No." = '') and (Type in [Type::"G/L Account" .. Type::"Charge (Item)"]) then
+        if ("No." = '') and HasTypeToFillMandatoryFields() then
             Type := Type::" ";
         "Posting Date" := PurchInvHeader."Posting Date";
         "Document No." := PurchInvHeader."No.";
@@ -938,11 +937,11 @@ table 123 "Purch. Inv. Line"
 
     procedure IsCancellationSupported(): Boolean
     begin
-        exit(Type in [Type::" ", Type::Item, Type::"G/L Account", Type::"Charge (Item)"]);
+        exit(Type in [Type::" ", Type::Item, Type::"G/L Account", Type::"Charge (Item)", Type::Resource]);
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnGetItemLedgEntriesOnBeforeTempItemLedgEntryInsert(var TempItemLedgerEntry: Record "Item Ledger Entry" temporary; ValueEntry: Record "Value Entry")
+    local procedure OnGetItemLedgEntriesOnBeforeTempItemLedgEntryInsert(var TempItemLedgerEntry: Record "Item Ledger Entry" temporary; ValueEntry: Record "Value Entry"; SetQuantity: Boolean)
     begin
     end;
 }

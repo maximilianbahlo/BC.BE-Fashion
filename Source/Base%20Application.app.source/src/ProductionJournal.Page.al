@@ -694,7 +694,7 @@ page 5510 "Production Journal"
     var
         ReserveItemJnlLine: Codeunit "Item Jnl. Line-Reserve";
     begin
-        Commit;
+        Commit();
         if not ReserveItemJnlLine.DeleteLineConfirm(Rec) then
             exit(false);
         ReserveItemJnlLine.DeleteLine(Rec);
@@ -850,7 +850,7 @@ page 5510 "Production Journal"
                         ActualConsumpQty :=
                           ProdOrderComp."Act. Consumption (Qty)" / "Qty. per Unit of Measure";
                         if Item."Rounding Precision" > 0 then
-                            ActualConsumpQty := Round(ActualConsumpQty, Item."Rounding Precision", '>')
+                            ActualConsumpQty := UOMMgt.RoundToItemRndPrecision(ActualConsumpQty, Item."Rounding Precision")
                         else
                             ActualConsumpQty := Round(ActualConsumpQty, UOMMgt.QtyRndPrecision);
                     end;
@@ -870,8 +870,8 @@ page 5510 "Production Journal"
                             ActualOutputQty := ActualOutputQty / "Qty. per Unit of Measure";
                             ActualScrapQty := ActualScrapQty / "Qty. per Unit of Measure";
                             if Item."Rounding Precision" > 0 then begin
-                                ActualOutputQty := Round(ActualOutputQty, Item."Rounding Precision", '>');
-                                ActualScrapQty := Round(ActualScrapQty, Item."Rounding Precision", '>');
+                                ActualOutputQty := UOMMgt.RoundToItemRndPrecision(ActualOutputQty, Item."Rounding Precision");
+                                ActualScrapQty := UOMMgt.RoundToItemRndPrecision(ActualScrapQty, Item."Rounding Precision");
                             end else begin
                                 ActualOutputQty := Round(ActualOutputQty, UOMMgt.QtyRndPrecision);
                                 ActualScrapQty := Round(ActualScrapQty, UOMMgt.QtyRndPrecision);
@@ -911,7 +911,7 @@ page 5510 "Production Journal"
 
     local procedure DeleteRecTemp()
     begin
-        TempItemJrnlLine.DeleteAll;
+        TempItemJrnlLine.DeleteAll();
 
         if Find('-') then
             repeat
@@ -919,7 +919,7 @@ page 5510 "Production Journal"
                     "Entry Type"::Consumption:
                         if "Quantity (Base)" = 0 then begin
                             TempItemJrnlLine := Rec;
-                            TempItemJrnlLine.Insert;
+                            TempItemJrnlLine.Insert();
 
                             Delete;
                         end;
@@ -928,7 +928,7 @@ page 5510 "Production Journal"
                            ("Output Quantity (Base)" = 0) and ("Scrap Quantity (Base)" = 0)
                         then begin
                             TempItemJrnlLine := Rec;
-                            TempItemJrnlLine.Insert;
+                            TempItemJrnlLine.Insert();
 
                             Delete;
                         end;
@@ -944,7 +944,7 @@ page 5510 "Production Journal"
                 "Changed by User" := false;
                 Insert;
             until TempItemJrnlLine.Next = 0;
-        TempItemJrnlLine.DeleteAll;
+        TempItemJrnlLine.DeleteAll();
     end;
 
     procedure SetFilterGroup()

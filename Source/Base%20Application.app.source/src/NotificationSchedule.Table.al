@@ -129,6 +129,9 @@ table 1513 "Notification Schedule"
 
     var
         NotifyNowDescriptionTxt: Label 'Instant Notification Job';
+        NoWritePermissionsErr: Label 'You are not allowed to send notifications. Ask your system administrator to give you permission to do so. Specifically, you need the Write permission for the Sent Notification Entry table.';
+        NotifyNowLbl: Label 'NOTIFYNOW', Locked = true;
+        NotifyLaterLbl: Label 'NOTIFYLTR', Locked = true;
 
     procedure NewRecord(NewUserID: Code[50]; NewNotificationType: Option)
     begin
@@ -292,6 +295,14 @@ table 1513 "Notification Schedule"
             ScheduleForLater
     end;
 
+    local procedure CheckSentNotificationEntryPermissions()
+    var
+        DummySentNotificationEntry: Record "Sent Notification Entry";
+    begin
+        if not DummySentNotificationEntry.WritePermission() then
+            Error(NoWritePermissionsErr);
+    end;
+
     procedure ScheduleNotification(NotificationEntry: Record "Notification Entry")
     begin
         // Try to get a schedule if none exist use the default record values
@@ -310,12 +321,13 @@ table 1513 "Notification Schedule"
         JobQueueEntry: Record "Job Queue Entry";
         JobQueueCategory: Record "Job Queue Category";
     begin
-        if JobQueueEntry.ReuseExistingJobFromCatagory(JobQueueCategory.NotifyNowCode, OneMinuteFromNow) then
+        CheckSentNotificationEntryPermissions();
+        if JobQueueEntry.ReuseExistingJobFromCatagory(NotifyNowLbl, OneMinuteFromNow()) then
             exit;
 
-        JobQueueCategory.InsertRec(JobQueueCategory.NotifyNowCode, NotifyNowDescriptionTxt);
+        JobQueueCategory.InsertRec(NotifyNowLbl, NotifyNowDescriptionTxt);
         JobQueueEntry.ScheduleJobQueueEntryForLater(
-          CODEUNIT::"Notification Entry Dispatcher", OneMinuteFromNow, JobQueueCategory.NotifyNowCode, '');
+          CODEUNIT::"Notification Entry Dispatcher", OneMinuteFromNow, NotifyNowLbl, '');
     end;
 
     local procedure ScheduleForLater()
@@ -324,6 +336,7 @@ table 1513 "Notification Schedule"
         NotificationEntry: Record "Notification Entry";
         ExcetutionDateTime: DateTime;
     begin
+        CheckSentNotificationEntryPermissions();
         ExcetutionDateTime := CalculateExecutionTime(CurrentDateTime);
         if JobQueueEntry.ReuseExistingJobFromID("Last Scheduled Job", ExcetutionDateTime) then
             exit;
@@ -331,7 +344,7 @@ table 1513 "Notification Schedule"
         NotificationEntry.SetRange("Recipient User ID", "User ID");
         NotificationEntry.SetRange(Type, "Notification Type");
         JobQueueEntry.ScheduleJobQueueEntryForLater(
-          CODEUNIT::"Notification Entry Dispatcher", ExcetutionDateTime, '', NotificationEntry.GetView);
+          CODEUNIT::"Notification Entry Dispatcher", ExcetutionDateTime, NotifyLaterLbl, NotificationEntry.GetView);
         "Last Scheduled Job" := JobQueueEntry.ID;
         Modify
     end;

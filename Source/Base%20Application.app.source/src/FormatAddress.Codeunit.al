@@ -9,6 +9,7 @@ codeunit 365 "Format Address"
         GLSetup: Record "General Ledger Setup";
         CompanyInfo: Record "Company Information";
         i: Integer;
+        LanguageCode: Code[10];
 
     procedure FormatAddr(var AddrArray: array[8] of Text[100]; Name: Text[100]; Name2: Text[100]; Contact: Text[100]; Addr: Text[100]; Addr2: Text[50]; City: Text[50]; PostCode: Code[20]; County: Text[50]; CountryCode: Code[10])
     var
@@ -29,18 +30,18 @@ codeunit 365 "Format Address"
         Clear(AddrArray);
 
         if CountryCode = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             Clear(Country);
             Country."Address Format" := GLSetup."Local Address Format";
             Country."Contact Address Format" := GLSetup."Local Cont. Addr. Format";
         end else
             if not Country.Get(CountryCode) then begin
-                Country.Init;
+                Country.Init();
                 Country.Name := CountryCode;
             end;
 
         if Country."Address Format" = Country."Address Format"::Custom then begin
-            CustomAddressFormat.Reset;
+            CustomAddressFormat.Reset();
             CustomAddressFormat.SetCurrentKey("Country/Region Code", "Line Position");
             CustomAddressFormat.SetRange("Country/Region Code", CountryCode);
             if CustomAddressFormat.FindSet then
@@ -120,7 +121,7 @@ codeunit 365 "Format Address"
                     end;
             end;
         end;
-        OnAfterFormatAddress(AddrArray, Name, Name2, Contact, Addr, Addr2, City, PostCode, County, CountryCode);
+        OnAfterFormatAddress(AddrArray, Name, Name2, Contact, Addr, Addr2, City, PostCode, County, CountryCode, LanguageCode);
     end;
 
     procedure FormatPostCodeCity(var PostCodeCityText: Text[100]; var CountyText: Text[50]; City: Text[50]; PostCode: Code[20]; County: Text[50]; CountryCode: Code[10])
@@ -131,7 +132,7 @@ codeunit 365 "Format Address"
         Clear(CountyText);
 
         if CountryCode = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             Clear(Country);
             Country."Address Format" := GLSetup."Local Address Format";
             Country."Contact Address Format" := GLSetup."Local Cont. Addr. Format";
@@ -206,17 +207,17 @@ codeunit 365 "Format Address"
     begin
         PostCodeCityLine := '';
 
-        CustomAddressFormat.Reset;
+        CustomAddressFormat.Reset();
         CustomAddressFormat.SetRange("Country/Region Code", Country.Code);
         CustomAddressFormat.SetRange("Field ID", 0);
         if not CustomAddressFormat.FindFirst then
             exit;
 
-        CustomAddressFormatLine.Reset;
+        CustomAddressFormatLine.Reset();
         CustomAddressFormatLine.SetCurrentKey("Country/Region Code", "Line No.", "Field Position");
         CustomAddressFormatLine.SetRange("Country/Region Code", CustomAddressFormat."Country/Region Code");
         CustomAddressFormatLine.SetRange("Line No.", CustomAddressFormat."Line No.");
-        CustomAddressFormatLineQty := CustomAddressFormatLine.Count;
+        CustomAddressFormatLineQty := CustomAddressFormatLine.Count();
         if CustomAddressFormatLine.FindSet then
             repeat
                 Counter += 1;
@@ -346,7 +347,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchHeaderBuyFrom(var AddrArray: array[8] of Text[100]; var PurchHeader: Record "Purchase Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchHeaderBuyFrom(AddrArray, PurchHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchHeader do
             FormatAddr(
               AddrArray, "Buy-from Vendor Name", "Buy-from Vendor Name 2", "Buy-from Contact", "Buy-from Address", "Buy-from Address 2",
@@ -354,7 +362,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchHeaderPayTo(var AddrArray: array[8] of Text[100]; var PurchHeader: Record "Purchase Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchHeaderPayTo(AddrArray, PurchHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchHeader do
             FormatAddr(
               AddrArray, "Pay-to Name", "Pay-to Name 2", "Pay-to Contact", "Pay-to Address", "Pay-to Address 2",
@@ -362,7 +377,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchHeaderShipTo(var AddrArray: array[8] of Text[100]; var PurchHeader: Record "Purchase Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchHeaderShipTo(AddrArray, PurchHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchHeader do
             FormatAddr(
               AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
@@ -370,7 +392,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesShptSellTo(var AddrArray: array[8] of Text[100]; var SalesShptHeader: Record "Sales Shipment Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesShptSellTo(AddrArray, SalesShptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with SalesShptHeader do
             FormatAddr(
               AddrArray, "Sell-to Customer Name", "Sell-to Customer Name 2", "Sell-to Contact", "Sell-to Address", "Sell-to Address 2",
@@ -378,7 +407,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesShptBillTo(var AddrArray: array[8] of Text[100]; ShipToAddr: array[8] of Text[100]; var SalesShptHeader: Record "Sales Shipment Header"): Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesShptBillTo(AddrArray, ShipToAddr, SalesShptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with SalesShptHeader do begin
             FormatAddr(
               AddrArray, "Bill-to Name", "Bill-to Name 2", "Bill-to Contact", "Bill-to Address", "Bill-to Address 2",
@@ -407,7 +443,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesInvSellTo(var AddrArray: array[8] of Text[100]; var SalesInvHeader: Record "Sales Invoice Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesInvSellTo(AddrArray, SalesInvHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with SalesInvHeader do
             FormatAddr(
               AddrArray, "Sell-to Customer Name", "Sell-to Customer Name 2", "Sell-to Contact", "Sell-to Address", "Sell-to Address 2",
@@ -429,7 +472,13 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesInvShipTo(var AddrArray: array[8] of Text[100]; CustAddr: array[8] of Text[100]; var SalesInvHeader: Record "Sales Invoice Header"): Boolean
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeSalesInvShipTo(AddrArray, SalesInvHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with SalesInvHeader do begin
             FormatAddr(
               AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
@@ -444,7 +493,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesCrMemoSellTo(var AddrArray: array[8] of Text[100]; var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesCrMemoSellTo(AddrArray, SalesCrMemoHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with SalesCrMemoHeader do
             FormatAddr(
               AddrArray, "Sell-to Customer Name", "Sell-to Customer Name 2", "Sell-to Contact", "Sell-to Address", "Sell-to Address 2",
@@ -453,10 +509,11 @@ codeunit 365 "Format Address"
 
     procedure SalesCrMemoBillTo(var AddrArray: array[8] of Text[100]; var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     var
-        Handled: Boolean;
+        IsHandled: Boolean;
     begin
-        OnBeforeSalesCrMemoBillTo(AddrArray, SalesCrMemoHeader, Handled);
-        if Handled then
+        IsHandled := false;
+        OnBeforeSalesCrMemoBillTo(AddrArray, SalesCrMemoHeader, IsHandled);
+        if IsHandled then
             exit;
 
         with SalesCrMemoHeader do
@@ -466,7 +523,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesCrMemoShipTo(var AddrArray: array[8] of Text[100]; CustAddr: array[8] of Text[100]; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"): Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesCrMemoShipTo(AddrArray, CustAddr, SalesCrMemoHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with SalesCrMemoHeader do begin
             FormatAddr(
               AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
@@ -481,7 +545,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesRcptSellTo(var AddrArray: array[8] of Text[100]; var ReturnRcptHeader: Record "Return Receipt Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesRcptSellTo(AddrArray, ReturnRcptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with ReturnRcptHeader do
             FormatAddr(
               AddrArray, "Sell-to Customer Name", "Sell-to Customer Name 2", "Sell-to Contact", "Sell-to Address", "Sell-to Address 2",
@@ -489,7 +560,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesRcptBillTo(var AddrArray: array[8] of Text[100]; ShipToAddr: array[8] of Text[100]; var ReturnRcptHeader: Record "Return Receipt Header"): Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesRcptBillTo(AddrArray, ShipToAddr, ReturnRcptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with ReturnRcptHeader do begin
             FormatAddr(
               AddrArray, "Bill-to Name", "Bill-to Name 2", "Bill-to Contact", "Bill-to Address", "Bill-to Address 2",
@@ -504,7 +582,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure SalesRcptShipTo(var AddrArray: array[8] of Text[100]; var ReturnRcptHeader: Record "Return Receipt Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesRcptShipTo(AddrArray, ReturnRcptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with ReturnRcptHeader do
             FormatAddr(
               AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
@@ -512,7 +597,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchRcptBuyFrom(var AddrArray: array[8] of Text[100]; var PurchRcptHeader: Record "Purch. Rcpt. Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchRcptBuyFrom(AddrArray, PurchRcptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchRcptHeader do
             FormatAddr(
               AddrArray, "Buy-from Vendor Name", "Buy-from Vendor Name 2", "Buy-from Contact", "Buy-from Address", "Buy-from Address 2",
@@ -520,7 +612,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchRcptPayTo(var AddrArray: array[8] of Text[100]; var PurchRcptHeader: Record "Purch. Rcpt. Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchRcptPayTo(AddrArray, PurchRcptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchRcptHeader do
             FormatAddr(
               AddrArray, "Pay-to Name", "Pay-to Name 2", "Pay-to Contact", "Pay-to Address", "Pay-to Address 2",
@@ -528,7 +627,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchRcptShipTo(var AddrArray: array[8] of Text[100]; var PurchRcptHeader: Record "Purch. Rcpt. Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchRcptShipTo(AddrArray, PurchRcptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchRcptHeader do
             FormatAddr(
               AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
@@ -536,7 +642,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchInvBuyFrom(var AddrArray: array[8] of Text[100]; var PurchInvHeader: Record "Purch. Inv. Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchInvBuyFrom(AddrArray, PurchInvHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchInvHeader do
             FormatAddr(
               AddrArray, "Buy-from Vendor Name", "Buy-from Vendor Name 2", "Buy-from Contact", "Buy-from Address", "Buy-from Address 2",
@@ -544,7 +657,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchInvPayTo(var AddrArray: array[8] of Text[100]; var PurchInvHeader: Record "Purch. Inv. Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchInvPayTo(AddrArray, PurchInvHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchInvHeader do
             FormatAddr(
               AddrArray, "Pay-to Name", "Pay-to Name 2", "Pay-to Contact", "Pay-to Address", "Pay-to Address 2",
@@ -552,7 +672,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchInvShipTo(var AddrArray: array[8] of Text[100]; var PurchInvHeader: Record "Purch. Inv. Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchInvShipTo(AddrArray, PurchInvHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchInvHeader do
             FormatAddr(
               AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
@@ -560,7 +687,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchCrMemoBuyFrom(var AddrArray: array[8] of Text[100]; var PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr.")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchCrMemoBuyFrom(AddrArray, PurchCrMemoHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchCrMemoHeader do
             FormatAddr(
               AddrArray, "Buy-from Vendor Name", "Buy-from Vendor Name 2", "Buy-from Contact", "Buy-from Address", "Buy-from Address 2",
@@ -568,7 +702,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchCrMemoPayTo(var AddrArray: array[8] of Text[100]; var PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr.")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchCrMemoPayTo(AddrArray, PurchCrMemoHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchCrMemoHeader do
             FormatAddr(
               AddrArray, "Pay-to Name", "Pay-to Name 2", "Pay-to Contact", "Pay-to Address", "Pay-to Address 2",
@@ -576,7 +717,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchCrMemoShipTo(var AddrArray: array[8] of Text[100]; var PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr.")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchCrMemoShipTo(AddrArray, PurchCrMemoHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchCrMemoHeader do
             FormatAddr(
               AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
@@ -584,7 +732,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchShptBuyFrom(var AddrArray: array[8] of Text[100]; var ReturnShptHeader: Record "Return Shipment Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchShptBuyFrom(AddrArray, ReturnShptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with ReturnShptHeader do
             FormatAddr(
               AddrArray, "Buy-from Vendor Name", "Buy-from Vendor Name 2", "Buy-from Contact", "Buy-from Address", "Buy-from Address 2",
@@ -592,7 +747,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchShptPayTo(var AddrArray: array[8] of Text[100]; var ReturnShptHeader: Record "Return Shipment Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchShptPayTo(AddrArray, ReturnShptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with ReturnShptHeader do
             FormatAddr(
               AddrArray, "Pay-to Name", "Pay-to Name 2", "Pay-to Contact", "Pay-to Address", "Pay-to Address 2",
@@ -600,7 +762,14 @@ codeunit 365 "Format Address"
     end;
 
     procedure PurchShptShipTo(var AddrArray: array[8] of Text[100]; var ReturnShptHeader: Record "Return Shipment Header")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePurchShptShipTo(AddrArray, ReturnShptHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         with ReturnShptHeader do
             FormatAddr(
               AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
@@ -727,7 +896,7 @@ codeunit 365 "Format Address"
         if Handled then
             exit;
 
-        RMSetup.Get;
+        RMSetup.Get();
 
         if (Cont.Type = Cont.Type::Person) and (Cont."Company No." <> '') then begin
             ContCompany.Get(Cont."Company No.");
@@ -1018,7 +1187,7 @@ codeunit 365 "Format Address"
         CustomAddressFormat: Record "Custom Address Format";
     begin
         if CountryCode = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             case true of
                 GLSetup."Local Address Format" = GLSetup."Local Address Format"::"City+County+Post Code":
                     exit(true);
@@ -1077,8 +1246,13 @@ codeunit 365 "Format Address"
         end;
     end;
 
+    procedure SetLanguageCode(NewLanguageCode: Code[10])
+    begin
+        LanguageCode := NewLanguageCode;
+    end;
+
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFormatAddress(var AddrArray: array[8] of Text[100]; var Name: Text[100]; var Name2: Text[100]; var Contact: Text[100]; var Addr: Text[100]; var Addr2: Text[50]; var City: Text[50]; var PostCode: Code[20]; var County: Text[50]; var CountryCode: Code[10])
+    local procedure OnAfterFormatAddress(var AddrArray: array[8] of Text[100]; var Name: Text[100]; var Name2: Text[100]; var Contact: Text[100]; var Addr: Text[100]; var Addr2: Text[50]; var City: Text[50]; var PostCode: Code[20]; var County: Text[50]; var CountryCode: Code[10]; LanguageCode: Code[10])
     begin
     end;
 
@@ -1098,6 +1272,76 @@ codeunit 365 "Format Address"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchHeaderBuyFrom(var AddrArray: array[8] of Text[100]; var PurchaseHeader: Record "Purchase Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchHeaderPayTo(var AddrArray: array[8] of Text[100]; var PurchaseHeader: Record "Purchase Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchRcptBuyFrom(var AddrArray: array[8] of Text[100]; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchRcptPayTo(var AddrArray: array[8] of Text[100]; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchRcptShipTo(var AddrArray: array[8] of Text[100]; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchInvBuyFrom(var AddrArray: array[8] of Text[100]; var PurchInvHeader: Record "Purch. Inv. Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchInvPayTo(var AddrArray: array[8] of Text[100]; var PurchInvHeader: Record "Purch. Inv. Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchInvShipTo(var AddrArray: array[8] of Text[100]; var PurchInvHeader: Record "Purch. Inv. Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchCrMemoBuyFrom(var AddrArray: array[8] of Text[100]; var PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr."; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchCrMemoPayTo(var AddrArray: array[8] of Text[100]; var PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr."; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchCrMemoShipTo(var AddrArray: array[8] of Text[100]; var PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr."; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchShptBuyFrom(var AddrArray: array[8] of Text[100]; var ReturnShptHeader: Record "Return Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchShptPayTo(var AddrArray: array[8] of Text[100]; var ReturnShptHeader: Record "Return Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchShptShipTo(var AddrArray: array[8] of Text[100]; var ReturnShptHeader: Record "Return Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeSalesHeaderBillTo(var AddrArray: array[8] of Text[100]; var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     begin
     end;
@@ -1108,7 +1352,7 @@ codeunit 365 "Format Address"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeSalesHeaderShipTo(var AddrArray: array[8] of Text[100]; CustAddr: array[8] of Text[100]; var SalesHeader: Record "Sales Header"; var Handled: Boolean; var Result: Boolean)
+    local procedure OnBeforeSalesHeaderShipTo(var AddrArray: array[8] of Text[100]; var CustAddr: array[8] of Text[100]; var SalesHeader: Record "Sales Header"; var Handled: Boolean; var Result: Boolean)
     begin
     end;
 
@@ -1118,7 +1362,22 @@ codeunit 365 "Format Address"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesInvShipTo(var AddrArray: array[8] of Text[100]; var SalesInvHeader: Record "Sales Invoice Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeSalesCrMemoBillTo(var AddrArray: array[8] of Text[100]; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesCrMemoSellTo(var AddrArray: array[8] of Text[100]; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesCrMemoShipTo(var AddrArray: array[8] of Text[100]; var CustAddr: array[8] of Text[100]; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var Handled: Boolean)
     begin
     end;
 
@@ -1128,7 +1387,42 @@ codeunit 365 "Format Address"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeServContractShipTo(var AddrArray: array[8] of Text[100]; ServiceContractHeader: Record "Service Contract Header")
+    local procedure OnBeforeSalesShptBillTo(var AddrArray: array[8] of Text[100]; var ShipToAddr: array[8] of Text[100]; var SalesShipmentHeader: Record "Sales Shipment Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesShptSellTo(var AddrArray: array[8] of Text[100]; var SalesShipmentHeader: Record "Sales Shipment Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesRcptSellTo(var AddrArray: array[8] of Text[100]; var ReturnRcptHeader: Record "Return Receipt Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesRcptShipTo(var AddrArray: array[8] of Text[100]; var ReturnRcptHeader: Record "Return Receipt Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesRcptBillTo(var AddrArray: array[8] of Text[100]; var ShipToAddr: array[8] of Text[100]; var ReturnRcptHeader: Record "Return Receipt Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesInvSellTo(var AddrArray: array[8] of Text[100]; var SalesInvoiceHeader: Record "Sales Invoice Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchHeaderShipTo(var AddrArray: array[8] of Text[100]; var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeServContractShipTo(var AddrArray: array[8] of Text[100]; var ServiceContractHeader: Record "Service Contract Header")
     begin
     end;
 

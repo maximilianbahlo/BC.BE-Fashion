@@ -76,7 +76,7 @@ codeunit 368 "Format Document"
     procedure SetTotalLabels(CurrencyCode: Code[10]; var TotalText: Text[50]; var TotalInclVATText: Text[50]; var TotalExclVATText: Text[50])
     begin
         if CurrencyCode = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("LCY Code");
             TotalText := StrSubstNo(TotalTxt, GLSetup."LCY Code");
             TotalInclVATText := StrSubstNo(TotalInclVATTxt, GLSetup."LCY Code");
@@ -89,23 +89,30 @@ codeunit 368 "Format Document"
     end;
 
     procedure SetLogoPosition(LogoPosition: Option "No Logo",Left,Center,Right; var CompanyInfo1: Record "Company Information"; var CompanyInfo2: Record "Company Information"; var CompanyInfo3: Record "Company Information")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSetLogoPosition(LogoPosition, CompanyInfo1, CompanyInfo2, CompanyInfo3, IsHandled);
+        if IsHandled then
+            exit;
+
         case LogoPosition of
             LogoPosition::"No Logo":
                 ;
             LogoPosition::Left:
                 begin
-                    CompanyInfo3.Get;
+                    CompanyInfo3.Get();
                     CompanyInfo3.CalcFields(Picture);
                 end;
             LogoPosition::Center:
                 begin
-                    CompanyInfo1.Get;
+                    CompanyInfo1.Get();
                     CompanyInfo1.CalcFields(Picture);
                 end;
             LogoPosition::Right:
                 begin
-                    CompanyInfo2.Get;
+                    CompanyInfo2.Get();
                     CompanyInfo2.CalcFields(Picture);
                 end;
         end;
@@ -134,7 +141,7 @@ codeunit 368 "Format Document"
     procedure SetPurchaser(var SalespersonPurchaser: Record "Salesperson/Purchaser"; "Code": Code[20]; var PurchaserText: Text[50])
     begin
         if Code = '' then begin
-            SalespersonPurchaser.Init;
+            SalespersonPurchaser.Init();
             PurchaserText := '';
         end else begin
             SalespersonPurchaser.Get(Code);
@@ -155,7 +162,7 @@ codeunit 368 "Format Document"
     procedure SetSalesPerson(var SalespersonPurchaser: Record "Salesperson/Purchaser"; "Code": Code[20]; var SalesPersonText: Text[50])
     begin
         if Code = '' then begin
-            SalespersonPurchaser.Init;
+            SalespersonPurchaser.Init();
             SalesPersonText := '';
         end else begin
             SalespersonPurchaser.Get(Code);
@@ -252,6 +259,11 @@ codeunit 368 "Format Document"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetSalesPurchaseLine(Quantity: Decimal; UnitPrice: Decimal; VATPercentage: Decimal; LineAmount: Decimal; CurrencyCode: Code[10]; var FormattedQuantity: Text; var FormattedUnitPrice: Text; var FormattedVATPercentage: Text; var FormattedLineAmount: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetLogoPosition(var LogoPosition: Option "No Logo",Left,Center,Right; var CompanyInfo1: Record "Company Information"; var CompanyInfo2: Record "Company Information"; var CompanyInfo3: Record "Company Information"; var IsHandled: Boolean);
     begin
     end;
 }

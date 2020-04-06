@@ -2,6 +2,9 @@ table 1301 "Item Template"
 {
     Caption = 'Item Template';
     ReplicateData = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This functionality will be replaced by other templates.';
+    ObsoleteTag = '16.0';
 
     fields
     {
@@ -19,7 +22,7 @@ table 1301 "Item Template"
             var
                 InventorySetup: Record "Inventory Setup";
             begin
-                InventorySetup.Get;
+                InventorySetup.Get();
                 "Costing Method" := InventorySetup."Default Costing Method";
             end;
         }
@@ -200,7 +203,7 @@ table 1301 "Item Template"
         OnAfterCreateFieldRefArray(FieldRefArray, RecRef, I);
     end;
 
-    local procedure AddToArray(var FieldRefArray: array[30] of FieldRef; var I: Integer; CurrFieldRef: FieldRef)
+    procedure AddToArray(var FieldRefArray: array[30] of FieldRef; var I: Integer; CurrFieldRef: FieldRef)
     begin
         FieldRefArray[I] := CurrFieldRef;
         I += 1;
@@ -213,10 +216,10 @@ table 1301 "Item Template"
         TempItemTemplate.SetRange(Code, ConfigTemplateHeader.Code);
         TempItemTemplate.SetRange("Template Name", ConfigTemplateHeader.Description);
         if not TempItemTemplate.FindFirst then begin
-            TempItemTemplate.Init;
+            TempItemTemplate.Init();
             TempItemTemplate.Code := ConfigTemplateHeader.Code;
             TempItemTemplate."Template Name" := ConfigTemplateHeader.Description;
-            TempItemTemplate.Insert;
+            TempItemTemplate.Insert();
         end;
 
         // Remove the filters added for the previous FINDFIRST
@@ -320,7 +323,7 @@ table 1301 "Item Template"
             Item.Find;
         end;
 
-        OnAfterUpdateItemFromTemplate(Rec, Item);
+        OnAfterUpdateItemFromTemplate(Rec, Item, ConfigTemplateHeader);
     end;
 
     procedure InsertItemFromTemplate(ConfigTemplateHeader: Record "Config. Template Header"; var Item: Record Item)
@@ -329,25 +332,31 @@ table 1301 "Item Template"
         UnitOfMeasure: Record "Unit of Measure";
         ConfigTemplateMgt: Codeunit "Config. Template Management";
         RecRef: RecordRef;
+        FoundUoM: Boolean;
     begin
         InitItemNo(Item, ConfigTemplateHeader);
         Item.Insert(true);
         RecRef.GetTable(Item);
         ConfigTemplateMgt.UpdateRecord(ConfigTemplateHeader, RecRef);
         RecRef.SetTable(Item);
+
         if Item."Base Unit of Measure" = '' then begin
             UnitOfMeasure.SetRange("International Standard Code", 'EA'); // 'Each' ~= 'PCS'
-            if not UnitOfMeasure.FindFirst then begin
+            FoundUoM := UnitOfMeasure.FindFirst;
+            if not FoundUoM then begin
                 UnitOfMeasure.SetRange("International Standard Code");
-                if UnitOfMeasure.FindFirst then;
+                FoundUoM := UnitOfMeasure.FindFirst;
             end;
-            Item.Validate("Base Unit of Measure", UnitOfMeasure.Code);
-            Item.Modify(true);
+            if FoundUoM then begin
+                Item.Validate("Base Unit of Measure", UnitOfMeasure.Code);
+                Item.Modify(true);
+            end;
         end;
+
         DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader, Item."No.", DATABASE::Item);
         Item.Find;
 
-        OnAfterInsertItemFromTemplate(Rec, Item);
+        OnAfterInsertItemFromTemplate(Rec, Item, ConfigTemplateHeader);
     end;
 
     procedure UpdateItemsFromTemplate(var Item: Record Item)
@@ -355,6 +364,7 @@ table 1301 "Item Template"
         ConfigTemplateHeader: Record "Config. Template Header";
         DimensionsTemplate: Record "Dimensions Template";
         ConfigTemplates: Page "Config Templates";
+        FldRef: FieldRef;
         ItemRecRef: RecordRef;
     begin
         if GuiAllowed then begin
@@ -368,7 +378,8 @@ table 1301 "Item Template"
                 if ItemRecRef.FindSet then
                     repeat
                         ConfigTemplateManagement.UpdateRecord(ConfigTemplateHeader, ItemRecRef);
-                        DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader, Item."No.", DATABASE::Item);
+                        FldRef := ItemRecRef.Field(1);
+                        DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader, Format(FldRef.Value), DATABASE::Item);
                     until ItemRecRef.Next = 0;
                 ItemRecRef.SetTable(Item);
             end;
@@ -397,12 +408,12 @@ table 1301 "Item Template"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInsertItemFromTemplate(var ItemTemplate: Record "Item Template"; var Item: Record Item)
+    local procedure OnAfterInsertItemFromTemplate(var ItemTemplate: Record "Item Template"; var Item: Record Item; ConfigTemplateHeader: Record "Config. Template Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterUpdateItemFromTemplate(var ItemTemplate: Record "Item Template"; var Item: Record Item)
+    local procedure OnAfterUpdateItemFromTemplate(var ItemTemplate: Record "Item Template"; var Item: Record Item; ConfigTemplateHeader: Record "Config. Template Header")
     begin
     end;
 

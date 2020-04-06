@@ -205,7 +205,7 @@ codeunit 452 "Report Distribution Management"
             ReportUsage := ReportSelections.Usage::JQ;
 
         ElectronicDocumentFormat.SendElectronically(XMLPath, ClientFileName, DocumentVariant, DocumentFormat);
-        Commit;
+        Commit();
         SendAttachment(
           ElectronicDocumentFormat.GetDocumentNo(DocumentVariant),
           SendToEmailAddress,
@@ -239,7 +239,7 @@ codeunit 452 "Report Distribution Management"
             ReportUsage := ReportSelections.Usage::JQ;
 
         ElectronicDocumentFormat.SendElectronically(XMLPath, ClientFileName, DocumentVariant, DocumentFormat);
-        Commit;
+        Commit();
         SendAttachment(
           ElectronicDocumentFormat.GetDocumentNo(DocumentVariant),
           SendToEmailAddress,

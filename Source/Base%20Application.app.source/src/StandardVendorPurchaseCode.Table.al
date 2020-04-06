@@ -78,10 +78,19 @@ table 175 "Standard Vendor Purchase Code"
     {
     }
 
+    trigger OnRename()
+    begin
+        Error(RenameErr);
+    end;
+
+    var
+        RenameErr: Label 'You cannot rename the line.';
+
     procedure InsertPurchLines(PurchHeader: Record "Purchase Header")
     var
         StdVendPurchCode: Record "Standard Vendor Purchase Code";
         StdVendPurchCodes: Page "Standard Vendor Purchase Codes";
+        IsHandled: Boolean;
     begin
         PurchHeader.TestField("No.");
         PurchHeader.TestField("Buy-from Vendor No.");
@@ -90,14 +99,18 @@ table 175 "Standard Vendor Purchase Code"
         StdVendPurchCode.SetRange("Vendor No.", PurchHeader."Buy-from Vendor No.");
         StdVendPurchCode.FilterGroup := 0;
 
-        StdVendPurchCodes.SetTableView(StdVendPurchCode);
-        StdVendPurchCodes.LookupMode(true);
-        if StdVendPurchCodes.RunModal = ACTION::LookupOK then begin
-            StdVendPurchCodes.GetSelected(StdVendPurchCode);
-            if StdVendPurchCode.FindSet then
-                repeat
-                    ApplyStdCodesToPurchaseLines(PurchHeader, StdVendPurchCode);
-                until StdVendPurchCode.Next = 0;
+        IsHandled := false;
+        OnInsertPurchLinesOnBeforeApplyStdVendPurchCodes(StdVendPurchCode, IsHandled);
+        if not IsHandled then begin
+            StdVendPurchCodes.SetTableView(StdVendPurchCode);
+            StdVendPurchCodes.LookupMode(true);
+            if StdVendPurchCodes.RunModal = ACTION::LookupOK then begin
+                StdVendPurchCodes.GetSelected(StdVendPurchCode);
+                if StdVendPurchCode.FindSet then
+                    repeat
+                        ApplyStdCodesToPurchaseLines(PurchHeader, StdVendPurchCode);
+                    until StdVendPurchCode.Next = 0;
+            end;
         end;
     end;
 
@@ -127,11 +140,11 @@ table 175 "Standard Vendor Purchase Code"
             Factor := 0;
 
         OnApplyStdCodesToPurchaseLinesOnBeforeStdPurchLineFind(Rec, StdPurchLine, PurchLine, PurchHeader, StdPurchCode);
-        PurchLine.LockTable;
-        StdPurchLine.LockTable;
+        PurchLine.LockTable();
+        StdPurchLine.LockTable();
         if StdPurchLine.Find('-') then
             repeat
-                PurchLine.Init;
+                PurchLine.Init();
                 PurchLine."Line No." := 0;
                 PurchLine.Validate(Type, StdPurchLine.Type);
                 if StdPurchLine.Type = StdPurchLine.Type::" " then begin
@@ -146,7 +159,8 @@ table 175 "Standard Vendor Purchase Code"
                         PurchLine.Validate(Quantity, StdPurchLine.Quantity);
                         if StdPurchLine."Unit of Measure Code" <> '' then
                             PurchLine.Validate("Unit of Measure Code", StdPurchLine."Unit of Measure Code");
-                        PurchLine.Description := StdPurchLine.Description;
+                        if StdPurchLine.Description <> '' then
+                            PurchLine.Validate(Description, StdPurchLine.Description);
                         if (StdPurchLine.Type = StdPurchLine.Type::"G/L Account") or
                            (StdPurchLine.Type = StdPurchLine.Type::"Charge (Item)")
                         then
@@ -182,7 +196,7 @@ table 175 "Standard Vendor Purchase Code"
             DimensionSetIDArr, PurchaseLine."Shortcut Dimension 1 Code", PurchaseLine."Shortcut Dimension 2 Code");
     end;
 
-    local procedure InsertExtendedText(PurchLine: Record "Purchase Line")
+    procedure InsertExtendedText(PurchLine: Record "Purchase Line")
     var
         TransferExtendedText: Codeunit "Transfer Extended Text";
     begin
@@ -190,7 +204,7 @@ table 175 "Standard Vendor Purchase Code"
             TransferExtendedText.InsertPurchExtText(PurchLine);
     end;
 
-    local procedure GetNextLineNo(PurchLine: Record "Purchase Line"): Integer
+    procedure GetNextLineNo(PurchLine: Record "Purchase Line"): Integer
     begin
         PurchLine.SetRange("Document Type", PurchLine."Document Type");
         PurchLine.SetRange("Document No.", PurchLine."Document No.");
@@ -202,6 +216,8 @@ table 175 "Standard Vendor Purchase Code"
 
     procedure SetFilterByAutomaticAndAlwaysAskCodes(PurchaseHeader: Record "Purchase Header")
     begin
+        SetRange("Vendor No.", PurchaseHeader."Buy-from Vendor No.");
+        SetRange("Currency Code", PurchaseHeader."Currency Code");
         case PurchaseHeader."Document Type" of
             PurchaseHeader."Document Type"::Quote:
                 SetFilter("Insert Rec. Lines On Quotes", '<>%1', "Insert Rec. Lines On Quotes"::Manual);
@@ -253,6 +269,11 @@ table 175 "Standard Vendor Purchase Code"
 
     [IntegrationEvent(false, false)]
     local procedure OnApplyStdCodesToPurchaseLinesOnBeforeStdPurchLineFind(var StandardVendorPurchaseCode: Record "Standard Vendor Purchase Code"; var StandardPurchaseLine: Record "Standard Purchase Line"; var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; StandardPurchaseCode: Record "Standard Purchase Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertPurchLinesOnBeforeApplyStdVendPurchCodes(var StandardVendorPurchaseCode: Record "Standard Vendor Purchase Code"; var IsHandled: Boolean)
     begin
     end;
 }

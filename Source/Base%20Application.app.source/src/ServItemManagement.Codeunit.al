@@ -17,8 +17,8 @@ codeunit 5920 ServItemManagement
         ItemUnitOfMeasure: Record "Item Unit of Measure";
         TempReservEntry: Record "Reservation Entry" temporary;
         GLSetup: Record "General Ledger Setup";
-        ServiceItemTEMP: Record "Service Item" temporary;
-        ServiceItemCompTEMP: Record "Service Item Component" temporary;
+        TempServiceItem: Record "Service Item" temporary;
+        TempServiceItemComp: Record "Service Item Component" temporary;
         ResSkillMgt: Codeunit "Resource Skill Mgt.";
         NoSeriesMgt: Codeunit NoSeriesManagement;
         ServLogMgt: Codeunit ServLogManagement;
@@ -49,8 +49,8 @@ codeunit 5920 ServItemManagement
                 "Spare Part Action"::"Component Replaced":
                     begin
                         CheckWholeNumber(ServLine);
-                        NewServItemComponent.LockTable;
-                        NewServItemComponent.Reset;
+                        NewServItemComponent.LockTable();
+                        NewServItemComponent.Reset();
                         NewServItemComponent.SetRange(Active, false);
                         NewServItemComponent.SetRange("Parent Service Item No.", "Service Item No.");
                         if NewServItemComponent.FindLast then
@@ -63,16 +63,16 @@ codeunit 5920 ServItemManagement
                             ServItemComponent."Service Order No." := "Document No.";
                             Clear(ServLogMgt);
                             ServLogMgt.ServItemComponentRemoved(ServItemComponent);
-                            ServItemComponent.Delete;
+                            ServItemComponent.Delete();
                             ServItemComponent2.Active := false;
                             ServItemComponent2."Line No." := ComponentLine + 10000;
                             ServItemComponent2."From Line No." := ServItemComponent."Line No.";
                             ServItemComponent2."Service Order No." := ServHeader."No.";
-                            ServItemComponent2.Insert;
+                            ServItemComponent2.Insert();
                             if ServItemComponent2.Type = ServItemComponent2.Type::"Service Item" then begin
                                 ServItem.Get(ServItemComponent2."No.");
                                 ServItem.Status := ServItem.Status::Defective;
-                                ServItem.Modify;
+                                ServItem.Modify();
                             end;
                         end;
 
@@ -85,7 +85,7 @@ codeunit 5920 ServItemManagement
                                 TrackingLinesExist := false;
                         end;
                         OnBeforeInsertNewServItemComponent(NewServItemComponent, ServLine);
-                        NewServItemComponent.Insert;
+                        NewServItemComponent.Insert();
                         Clear(ServLogMgt);
                         ServLogMgt.ServItemComponentAdded(NewServItemComponent);
 
@@ -104,7 +104,7 @@ codeunit 5920 ServItemManagement
                                     TrackingLinesExist := false;
                             end;
                             OnBeforeInsertNewServItemComponent(NewServItemComponent, ServLine);
-                            NewServItemComponent.Insert;
+                            NewServItemComponent.Insert();
                             Clear(ServLogMgt);
                             ServLogMgt.ServItemComponentAdded(NewServItemComponent);
                         end;
@@ -112,8 +112,8 @@ codeunit 5920 ServItemManagement
                 "Spare Part Action"::"Component Installed":
                     begin
                         CheckWholeNumber(ServLine);
-                        NewServItemComponent.LockTable;
-                        NewServItemComponent.Reset;
+                        NewServItemComponent.LockTable();
+                        NewServItemComponent.Reset();
                         NewServItemComponent.SetRange(Active, true);
                         NewServItemComponent.SetRange("Parent Service Item No.", "Service Item No.");
                         if NewServItemComponent.FindLast then
@@ -134,7 +134,7 @@ codeunit 5920 ServItemManagement
                                     TrackingLinesExist := false;
                             end;
                             OnBeforeInsertNewServItemComponent(NewServItemComponent, ServLine);
-                            NewServItemComponent.Insert;
+                            NewServItemComponent.Insert();
                             Clear(ServLogMgt);
                             ServLogMgt.ServItemComponentAdded(NewServItemComponent);
                         end;
@@ -165,6 +165,8 @@ codeunit 5920 ServItemManagement
             "Service Order No." := ServiceLine."Document No.";
             "Last Date Modified" := Today;
         end;
+
+        OnAfterInitNewServItemComponent(NewServItemComponent, ServiceLine);
     end;
 
     local procedure InsertServItemComponent(var ServiceItemComponent: Record "Service Item Component"; BOMComponent: Record "BOM Component"; BOMComponent2: Record "BOM Component"; SalesHeader: Record "Sales Header"; SalesShipmentLine: Record "Sales Shipment Line")
@@ -209,7 +211,7 @@ codeunit 5920 ServItemManagement
         if (SalesLine.Type = SalesLine.Type::Item) and (SalesLine."Qty. to Ship (Base)" > 0) then begin
             Item.Get(SalesLine."No.");
             if not ItemTrackingCode.Get(Item."Item Tracking Code") then
-                ItemTrackingCode.Init;
+                ItemTrackingCode.Init();
             if ServItemGr.Get(Item."Service Item Group") and ServItemGr."Create Service Item" then begin
                 if SalesLine."Qty. to Ship (Base)" <> Round(SalesLine."Qty. to Ship (Base)", 1) then
                     Error(
@@ -227,11 +229,11 @@ codeunit 5920 ServItemManagement
                 TempReservEntry.SetRange("Source Ref. No.", SalesLine."Line No.");
                 TrackingLinesExist := TempReservEntry.FindSet;
 
-                ServiceItemTEMP.DeleteAll;
-                ServiceItemCompTEMP.DeleteAll;
+                TempServiceItem.DeleteAll();
+                TempServiceItemComp.DeleteAll();
 
-                GLSetup.Get;
-                ServMgtSetup.Get;
+                GLSetup.Get();
+                ServMgtSetup.Get();
                 ServMgtSetup.TestField("Service Item Nos.");
                 for x := 1 to SalesLine."Qty. to Ship (Base)" do begin
                     Clear(ServItem);
@@ -243,10 +245,10 @@ codeunit 5920 ServItemManagement
                             ServItemWithSerialNoExist := true;
                     end;
                     if (TempReservEntry."Serial No." = '') or (not ServItemWithSerialNoExist) then begin
-                        ServItem.Init;
+                        ServItem.Init();
                         NoSeriesMgt.InitSeries(
                           ServMgtSetup."Service Item Nos.", ServItem."No. Series", 0D, ServItem."No.", ServItem."No. Series");
-                        ServItem.Insert;
+                        ServItem.Insert();
                     end;
                     ServItem."Sales/Serv. Shpt. Document No." := SalesShipmentLine."Document No.";
                     ServItem."Sales/Serv. Shpt. Line No." := SalesShipmentLine."Line No.";
@@ -302,10 +304,10 @@ codeunit 5920 ServItemManagement
 
                     OnCreateServItemOnSalesLineShpt(ServItem, SalesHeader, SalesLine);
 
-                    ServItem.Modify;
-                    Clear(ServiceItemTEMP);
-                    ServiceItemTEMP := ServItem;
-                    if ServiceItemTEMP.Insert then;
+                    ServItem.Modify();
+                    Clear(TempServiceItem);
+                    TempServiceItem := ServItem;
+                    if TempServiceItem.Insert() then;
                     ResSkillMgt.AssignServItemResSkills(ServItem);
                     if SalesLine."BOM Item No." <> '' then begin
                         Clear(BOMComp);
@@ -324,13 +326,17 @@ codeunit 5920 ServItemManagement
                                         for Index := 1 to Round(BOMComp2."Quantity per", 1) do begin
                                             NextLineNo := NextLineNo + 10000;
                                             InsertServItemComponent(ServItemComponent, BOMComp, BOMComp2, SalesHeader, SalesShipmentLine);
-                                            Clear(ServiceItemCompTEMP);
-                                            ServiceItemCompTEMP := ServItemComponent;
-                                            ServiceItemCompTEMP.Insert;
+                                            Clear(TempServiceItemComp);
+                                            TempServiceItemComp := ServItemComponent;
+                                            TempServiceItemComp.Insert();
                                         end;
                                     until BOMComp2.Next = 0;
                             until BOMComp.Next = 0;
                     end;
+
+                    OnCreateServItemOnSalesLineShptOnAfterAddServItemComponents(
+                      SalesHeader, SalesLine, SalesShipmentLine, ServItem, TempServiceItem, TempServiceItemComp);
+
                     Clear(ServLogMgt);
                     ServLogMgt.ServItemAutoCreated(ServItem);
                     TrackingLinesExist := TempReservEntry.Next = 1;
@@ -362,13 +368,13 @@ codeunit 5920 ServItemManagement
                 exit;
 
             Clear(ServItem);
-            ServItem.Init;
-            ServMgtSetup.Get;
+            ServItem.Init();
+            ServMgtSetup.Get();
             ServMgtSetup.TestField("Service Item Nos.");
             NoSeriesMgt.InitSeries(
               ServMgtSetup."Service Item Nos.", ServItem."No. Series", 0D, ServItem."No.",
               ServItem."No. Series");
-            ServItem.Insert;
+            ServItem.Insert();
             ServItem.Validate(Description, Description);
             Clear(ServHeader);
             ServHeader.Get("Document Type", "Document No.");
@@ -403,7 +409,7 @@ codeunit 5920 ServItemManagement
                     ServItem."Service Price Group Code" := "Service Price Group Code";
 
             OnCreateServItemOnServItemLineOnBeforeServItemModify(ServItem, ServHeader, ServItemLine);
-            ServItem.Modify;
+            ServItem.Modify();
             ResSkillMgt.AssignServItemResSkills(ServItem);
             Clear(ServLogMgt);
             ServLogMgt.ServItemAutoCreated(ServItem);
@@ -461,7 +467,7 @@ codeunit 5920 ServItemManagement
     var
         ReservEntry: Record "Reservation Entry";
     begin
-        ReservEntry.Reset;
+        ReservEntry.Reset();
         Clear(TempReservEntry);
 
         ReservEntry.SetRange("Source Subtype", ServHeader."Document Type");
@@ -476,7 +482,7 @@ codeunit 5920 ServItemManagement
         if ReservEntry.FindSet then
             repeat
                 TempReservEntry := ReservEntry;
-                TempReservEntry.Insert;
+                TempReservEntry.Insert();
             until ReservEntry.Next = 0;
     end;
 
@@ -503,20 +509,20 @@ codeunit 5920 ServItemManagement
         end;
     end;
 
-    procedure ReturnServItemComp(var ServItemTmp: Record "Service Item" temporary; var ServItemCmpTmp: Record "Service Item Component" temporary)
+    procedure ReturnServItemComp(var TempServItem: Record "Service Item" temporary; var TempServItemComp: Record "Service Item Component" temporary)
     begin
-        ServItemTmp.DeleteAll;
-        if ServiceItemTEMP.Find('-') then
+        TempServItem.DeleteAll();
+        if TempServiceItem.Find('-') then
             repeat
-                ServItemTmp := ServiceItemTEMP;
-                ServItemTmp.Insert;
-            until ServiceItemTEMP.Next = 0;
-        ServItemCmpTmp.DeleteAll;
-        if ServiceItemCompTEMP.Find('-') then
+                TempServItem := TempServiceItem;
+                TempServItem.Insert();
+            until TempServiceItem.Next = 0;
+        TempServItemComp.DeleteAll();
+        if TempServiceItemComp.Find('-') then
             repeat
-                ServItemCmpTmp := ServiceItemCompTEMP;
-                ServItemCmpTmp.Insert;
-            until ServiceItemCompTEMP.Next = 0;
+                TempServItemComp := TempServiceItemComp;
+                TempServItemComp.Insert();
+            until TempServiceItemComp.Next = 0;
     end;
 
     procedure DeleteServItemOnSaleCreditMemo(SalesHeader: Record "Sales Header")
@@ -563,7 +569,7 @@ codeunit 5920 ServItemManagement
     var
         ReservEntry: Record "Reservation Entry";
     begin
-        ReservEntry.Reset;
+        ReservEntry.Reset();
         ReservEntry.SetRange("Source Subtype", SalesLine."Document Type");
         ReservEntry.SetRange("Source ID", SalesLine."Document No.");
         ReservEntry.SetRange(Positive, false);
@@ -576,7 +582,7 @@ codeunit 5920 ServItemManagement
         if ReservEntry.FindSet then
             repeat
                 TempReservEntry := ReservEntry;
-                TempReservEntry.Insert;
+                TempReservEntry.Insert();
             until ReservEntry.Next = 0;
     end;
 
@@ -594,6 +600,11 @@ codeunit 5920 ServItemManagement
                 if SalesLine.Get(SalesLine."Document Type"::Order, PurchaseLine."Sales Order No.", PurchaseLine."Sales Order Line No.") then
                     CopyReservationEntryLine(SalesLine);
             until PurchaseLine.Next = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitNewServItemComponent(var ServItemComponent: Record "Service Item Component"; ServiceLine: Record "Service Line")
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -628,6 +639,11 @@ codeunit 5920 ServItemManagement
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateServItemOnServItemLineOnBeforeServItemModify(var ServiceItem: Record "Service Item"; ServiceHeader: Record "Service Header"; ServiceItemLine: Record "Service Item Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateServItemOnSalesLineShptOnAfterAddServItemComponents(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SalesShipmentLine: Record "Sales Shipment Line"; var ServiceItem: Record "Service Item"; var TempServiceItem: Record "Service Item" temporary; var TempServiceItemComp: Record "Service Item Component" temporary)
     begin
     end;
 }

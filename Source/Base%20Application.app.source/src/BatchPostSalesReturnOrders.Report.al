@@ -20,7 +20,7 @@ report 6655 "Batch Post Sales Return Orders"
                 SalesBatchPostMgt.AddParameter(BatchPostParameterTypes.Print, PrintDoc);
                 SalesBatchPostMgt.RunBatch("Sales Header", ReplacePostingDate, PostingDateReq, ReplaceDocumentDate, CalcInvDisc, false, InvReq);
 
-                CurrReport.Break;
+                CurrReport.Break();
             end;
         }
     }
@@ -82,13 +82,14 @@ report 6655 "Batch Post Sales Return Orders"
                         var
                             SalesReceivablesSetup: Record "Sales & Receivables Setup";
                         begin
-                            SalesReceivablesSetup.Get;
+                            SalesReceivablesSetup.Get();
                             SalesReceivablesSetup.TestField("Calc. Inv. Discount", false);
                         end;
                     }
                     field(PrintDoc; PrintDoc)
                     {
                         ApplicationArea = Basic, Suite;
+                        Visible = PrintDocVisible;
                         Caption = 'Print';
                         ToolTip = 'Specifies if you want to print the return order after posting. In the Report Output Type field on the Sales & Receivables page, you define if the report will be printed or output as a PDF.';
 
@@ -97,7 +98,7 @@ report 6655 "Batch Post Sales Return Orders"
                             SalesReceivablesSetup: Record "Sales & Receivables Setup";
                         begin
                             if PrintDoc then begin
-                                SalesReceivablesSetup.Get;
+                                SalesReceivablesSetup.Get();
                                 if SalesReceivablesSetup."Post with Job Queue" then
                                     SalesReceivablesSetup.TestField("Post & Print with Job Queue");
                             end;
@@ -115,11 +116,12 @@ report 6655 "Batch Post Sales Return Orders"
         var
             SalesReceivablesSetup: Record "Sales & Receivables Setup";
         begin
-            SalesReceivablesSetup.Get;
+            SalesReceivablesSetup.Get();
             CalcInvDisc := SalesReceivablesSetup."Calc. Inv. Discount";
             ReplacePostingDate := false;
             ReplaceDocumentDate := false;
             PrintDoc := false;
+            PrintDocVisible := SalesReceivablesSetup."Post & Print with Job Queue";
         end;
     }
 
@@ -136,5 +138,7 @@ report 6655 "Batch Post Sales Return Orders"
         ReplaceDocumentDate: Boolean;
         CalcInvDisc: Boolean;
         PrintDoc: Boolean;
+        [InDataSet]
+        PrintDocVisible: Boolean;
 }
 

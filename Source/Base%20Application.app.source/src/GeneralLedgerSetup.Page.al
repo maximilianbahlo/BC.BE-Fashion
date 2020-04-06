@@ -148,7 +148,7 @@ page 118 "General Ledger Setup"
                 }
                 field("VAT Rounding Type"; "VAT Rounding Type")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies how the program will round VAT when calculated for the local currency. When you enter an Amount Including VAT in a document, the system first calculates and rounds the Amount Excluding VAT, and then calculates by subtraction the VAT Amount because the total amount has to match the Amount Including VAT entered manually. In that case, the VAT Rounding Type does not apply as the Amount Excluding VAT is already rounded using the Amount Rounding Precision.';
                 }
                 field("Bank Account Nos."; "Bank Account Nos.")
@@ -179,6 +179,18 @@ page 118 "General Ledger Setup"
                     ApplicationArea = Basic, Suite;
                     Importance = Additional;
                     ToolTip = 'Specifies which type of amounts are shown in journals and in ledger entries windows. Amount Only: The Amount and Amount (LCY) fields are shown. Debit/Credit Only: The Debit Amount, Debit Amount (LCY), Credit Amount, and Credit Amount (LCY) fields are shown. All Amounts: All amount fields are shown. ';
+                }
+                field(SEPANonEuroExport; "SEPA Non-Euro Export")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Importance = Additional;
+                    ToolTip = 'Specifies whether to use SEPA export for journal lines with currencies different from Euro.';
+                }
+                field(SEPAExportWoBankAccData; "SEPA Export w/o Bank Acc. Data")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Importance = Additional;
+                    ToolTip = 'Specifies if it is possible to use SEPA direct debit export by filling in the Bank Branch No. and Bank Account No. fields instead of the IBAN and SWIFT No. fields on the bank account and customer bank account cards.';
                 }
             }
             group(Control1900309501)
@@ -434,7 +446,7 @@ page 118 "General Ledger Setup"
                         Currency: Record Currency;
                         ChangePmtTol: Report "Change Payment Tolerance";
                     begin
-                        Currency.Init;
+                        Currency.Init();
                         ChangePmtTol.SetCurrency(Currency);
                         ChangePmtTol.RunModal;
                     end;
@@ -540,7 +552,7 @@ page 118 "General Ledger Setup"
                 Caption = 'VAT Posting';
                 action("VAT Posting Setup")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     Caption = 'VAT Posting Setup';
                     Image = VATPostingSetup;
                     Promoted = true;
@@ -551,7 +563,7 @@ page 118 "General Ledger Setup"
                 }
                 action("VAT Business Posting Groups")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     Caption = 'VAT Business Posting Groups';
                     Image = VATPostingSetup;
                     Promoted = true;
@@ -562,7 +574,7 @@ page 118 "General Ledger Setup"
                 }
                 action("VAT Product Posting Groups")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     Caption = 'VAT Product Posting Groups';
                     Image = VATPostingSetup;
                     Promoted = true;

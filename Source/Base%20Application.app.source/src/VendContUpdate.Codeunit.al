@@ -7,10 +7,12 @@ codeunit 5057 "VendCont-Update"
 
     var
         RMSetup: Record "Marketing Setup";
+        VendContactUpdateCategoryTxt: Label 'Vendor Contact Orphaned Links', Locked = true;
+        VendContactUpdateTelemetryMsg: Label 'Contact %1 does not exist. The contact business relation with code %2 which points to it has been deleted', Locked = true;
 
     procedure OnInsert(var Vend: Record Vendor)
     begin
-        RMSetup.Get;
+        RMSetup.Get();
         if RMSetup."Bus. Rel. Code for Vendors" = '' then
             exit;
 
@@ -25,6 +27,7 @@ codeunit 5057 "VendCont-Update"
         ContNo: Code[20];
         NoSeries: Code[20];
         SalespersonCode: Code[20];
+        IsHandled: Boolean;
     begin
         with ContBusRel do begin
             SetCurrentKey("Link to Table", "No.");
@@ -32,18 +35,29 @@ codeunit 5057 "VendCont-Update"
             SetRange("No.", Vend."No.");
             if not FindFirst then
                 exit;
-            Cont.Get("Contact No.");
+            if not Cont.Get("Contact No.") then begin
+                Delete();
+                SendTraceTag('0000B36', VendContactUpdateCategoryTxt, Verbosity::Normal, StrSubstNo(VendContactUpdateTelemetryMsg, "Contact No.", "Business Relation Code"), DataClassification::EndUserIdentifiableInformation);
+                exit;
+            end;
             OldCont := Cont;
         end;
 
         ContNo := Cont."No.";
         NoSeries := Cont."No. Series";
         SalespersonCode := Cont."Salesperson Code";
+
+        OnBeforeTransferFieldsFromVendToCont(Cont, Vend);
         Cont.Validate("E-Mail", Vend."E-Mail");
         Cont.TransferFields(Vend);
         OnAfterTransferFieldsFromVendToCont(Cont, Vend);
-        Cont."No." := ContNo;
-        Cont."No. Series" := NoSeries;
+
+        IsHandled := false;
+        OnModifyOnBeforeAssignNo(Cont, IsHandled);
+        if not IsHandled then begin
+            Cont."No." := ContNo;
+            Cont."No. Series" := NoSeries;
+        end;
         Cont."Salesperson Code" := SalespersonCode;
         Cont.Validate(Name);
         Cont.DoModify(OldCont);
@@ -55,7 +69,13 @@ codeunit 5057 "VendCont-Update"
     procedure OnDelete(var Vend: Record Vendor)
     var
         ContBusRel: Record "Contact Business Relation";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeOnDelete(Vend, ContBusRel, IsHandled);
+        if IsHandled then
+            exit;
+
         with ContBusRel do begin
             SetCurrentKey("Link to Table", "No.");
             SetRange("Link to Table", "Link to Table"::Vendor);
@@ -69,9 +89,15 @@ codeunit 5057 "VendCont-Update"
         Cont: Record Contact;
         ContBusRel: Record "Contact Business Relation";
         NoSeriesMgt: Codeunit NoSeriesManagement;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInsertNewContact(Vend, LocalCall, IsHandled);
+        if IsHandled then
+            exit;
+
         if not LocalCall then begin
-            RMSetup.Get;
+            RMSetup.Get();
             RMSetup.TestField("Bus. Rel. Code for Vendors");
         end;
 
@@ -84,10 +110,14 @@ codeunit 5057 "VendCont-Update"
             OnAfterTransferFieldsFromVendToCont(Cont, Vend);
             Validate(Name);
             Validate("E-Mail");
-            "No." := '';
-            "No. Series" := '';
-            RMSetup.TestField("Contact Nos.");
-            NoSeriesMgt.InitSeries(RMSetup."Contact Nos.", '', 0D, "No.", "No. Series");
+            IsHandled := false;
+            OnInsertNewContactOnBeforeAssignNo(Cont, IsHandled);
+            if not IsHandled then begin
+                "No." := '';
+                "No. Series" := '';
+                RMSetup.TestField("Contact Nos.");
+                NoSeriesMgt.InitSeries(RMSetup."Contact Nos.", '', 0D, "No.", "No. Series");
+            end;
             Type := Type::Company;
             TypeChange;
             SetSkipDefault;
@@ -112,7 +142,7 @@ codeunit 5057 "VendCont-Update"
         ContBusRel: Record "Contact Business Relation";
     begin
         if not LocalCall then begin
-            RMSetup.Get;
+            RMSetup.Get();
             RMSetup.TestField("Bus. Rel. Code for Vendors");
         end;
 
@@ -128,6 +158,7 @@ codeunit 5057 "VendCont-Update"
                     "Company No." := ContComp."No.";
                     Type := Type::Person;
                     Validate(Name, Vend.Contact);
+                    OnInsertNewContactPersonOnBeforeContactModify(Cont, Vend);
                     InheritCompanyToPersonData(ContComp);
                     Modify(true);
                     Vend."Primary Contact No." := "No.";
@@ -145,7 +176,8 @@ codeunit 5057 "VendCont-Update"
             SetRange("No.", VendorNo);
             if not FindFirst then
                 exit(false);
-            Contact.Get("Contact No.");
+            if not Contact.Get("Contact No.") then
+                exit(true);
             exit(Contact.Name = '');
         end;
     end;
@@ -156,7 +188,37 @@ codeunit 5057 "VendCont-Update"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeTransferFieldsFromVendToCont(var Contact: Record Contact; Vendor: Record Vendor)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeContactInsert(var Contact: Record Contact; Vendor: Record Vendor)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertNewContact(var Vendor: Record Vendor; LocalCall: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnDelete(Vendor: Record Vendor; var ContactBusinessRelation: Record "Contact Business Relation"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertNewContactPersonOnBeforeContactModify(var Contact: Record Contact; Vendor: Record Vendor)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertNewContactOnBeforeAssignNo(var Contact: Record Contact; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnModifyOnBeforeAssignNo(var Contact: Record Contact; var IsHandled: Boolean);
     begin
     end;
 }

@@ -19,8 +19,9 @@ codeunit 1303 "Correct Posted Sales Invoice"
 
         CODEUNIT.Run(CODEUNIT::"Sales-Post", SalesHeader);
         SetTrackInfoForCancellation(Rec);
+        UpdateSalesOrderLinesFromCancelledInvoice("No.");
 
-        Commit;
+        Commit();
     end;
 
     var
@@ -87,6 +88,7 @@ codeunit 1303 "Correct Posted Sales Invoice"
     var
         SalesHeader: Record "Sales Header";
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        IsHandled: Boolean;
     begin
         TestCorrectInvoiceIsAllowed(SalesInvoiceHeader, CancellingOnly);
         if not CODEUNIT.Run(CODEUNIT::"Correct Posted Sales Invoice", SalesInvoiceHeader) then begin
@@ -97,8 +99,12 @@ codeunit 1303 "Correct Posted Sales Invoice"
             end else begin
                 SalesHeader.SetRange("Applies-to Doc. No.", SalesInvoiceHeader."No.");
                 if SalesHeader.FindFirst then begin
-                    if Confirm(StrSubstNo(PostingCreditMemoFailedOpenCMQst, GetLastErrorText)) then
-                        PAGE.Run(PAGE::"Sales Credit Memo", SalesHeader);
+                    if Confirm(StrSubstNo(PostingCreditMemoFailedOpenCMQst, GetLastErrorText)) then begin
+                        IsHandled := false;
+                        OnCreateCreditMemoOnBeforePageRun(SalesHeader, IsHandled);
+                        if not IsHandled then
+                            PAGE.Run(PAGE::"Sales Credit Memo", SalesHeader);
+                    end;
                 end else
                     Error(CreatingCreditMemoFailedNothingCreatedErr, GetLastErrorText);
             end;
@@ -180,7 +186,7 @@ codeunit 1303 "Correct Posted Sales Invoice"
         if SalesLine.FindSet then
             repeat
                 SalesLine."Job Contract Entry No." := CreateJobPlanningLine(SalesHeader, SalesLine);
-                SalesLine.Modify;
+                SalesLine.Modify();
             until SalesLine.Next = 0;
     end;
 
@@ -197,10 +203,10 @@ codeunit 1303 "Correct Posted Sales Invoice"
         ToJobPlanningLine.InitFromJobPlanningLine(FromJobPlanningLine, -SalesLine.Quantity);
         JobPlanningLineInvoice.InitFromJobPlanningLine(ToJobPlanningLine);
         JobPlanningLineInvoice.InitFromSales(SalesHeader, SalesHeader."Posting Date", SalesLine."Line No.");
-        JobPlanningLineInvoice.Insert;
+        JobPlanningLineInvoice.Insert();
 
         ToJobPlanningLine.UpdateQtyToTransfer;
-        ToJobPlanningLine.Insert;
+        ToJobPlanningLine.Insert();
 
         exit(ToJobPlanningLine."Job Contract Entry No.");
     end;
@@ -213,7 +219,7 @@ codeunit 1303 "Correct Posted Sales Invoice"
         if CreateCreditMemo(SalesInvoiceHeader) then begin
             CreateCopyDocument(SalesInvoiceHeader, SalesHeader, SalesHeader."Document Type"::Invoice, true);
             OnAfterCreateCorrSalesInvoice(SalesHeader);
-            Commit;
+            Commit();
         end;
     end;
 
@@ -421,7 +427,7 @@ codeunit 1303 "Correct Posted Sales Invoice"
         PostingDate: Date;
     begin
         PostingDate := WorkDate;
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
 
         if NoSeriesManagement.TryGetNextNo(SalesReceivablesSetup."Credit Memo Nos.", PostingDate) = '' then
             ErrorHelperHeader(ErrorType::SerieNumCM, SalesInvoiceHeader);
@@ -451,7 +457,7 @@ codeunit 1303 "Correct Posted Sales Invoice"
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
         if (SalesInvoiceHeader."External Document No." = '') and SalesReceivablesSetup."Ext. Doc. No. Mandatory" then
             ErrorHelperHeader(ErrorType::ExtDocErr, SalesInvoiceHeader);
     end;
@@ -459,11 +465,20 @@ codeunit 1303 "Correct Posted Sales Invoice"
     local procedure TestInventoryPostingClosed(SalesInvoiceHeader: Record "Sales Invoice Header")
     var
         InventoryPeriod: Record "Inventory Period";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        DocumentHasLineWithRestrictedType: Boolean;
     begin
-        InventoryPeriod.SetRange(Closed, true);
-        InventoryPeriod.SetFilter("Ending Date", '>=%1', SalesInvoiceHeader."Posting Date");
-        if InventoryPeriod.FindFirst then
-            ErrorHelperHeader(ErrorType::InventoryPostClosed, SalesInvoiceHeader);
+        SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeader."No.");
+        SalesInvoiceLine.SetFilter(Quantity, '<>%1', 0);
+        SalesInvoiceLine.SetFilter(Type, '%1|%2', SalesInvoiceLine.Type::Item, SalesInvoiceLine.Type::"Charge (Item)");
+        DocumentHasLineWithRestrictedType := not SalesInvoiceLine.IsEmpty;
+
+        if DocumentHasLineWithRestrictedType then begin
+            InventoryPeriod.SetRange(Closed, true);
+            InventoryPeriod.SetFilter("Ending Date", '>=%1', SalesInvoiceHeader."Posting Date");
+            if InventoryPeriod.FindFirst then
+                ErrorHelperHeader(ErrorType::InventoryPostClosed, SalesInvoiceHeader);
+        end;
     end;
 
     local procedure TestSalesLineType(SalesInvoiceLine: Record "Sales Invoice Line")
@@ -485,22 +500,26 @@ codeunit 1303 "Correct Posted Sales Invoice"
     local procedure TestGenPostingSetup(SalesInvoiceLine: Record "Sales Invoice Line")
     var
         GenPostingSetup: Record "General Posting Setup";
+        Item: Record Item;
     begin
         SalesReceivablesSetup.GetRecordOnce;
 
         with GenPostingSetup do begin
             Get(SalesInvoiceLine."Gen. Bus. Posting Group", SalesInvoiceLine."Gen. Prod. Posting Group");
-            TestField("Sales Account");
-            TestGLAccount("Sales Account", SalesInvoiceLine);
-            TestField("Sales Credit Memo Account");
-            TestGLAccount("Sales Credit Memo Account", SalesInvoiceLine);
+            if SalesInvoiceLine.Type <> SalesInvoiceLine.Type::"G/L Account" then begin
+                TestField("Sales Account");
+                TestGLAccount("Sales Account", SalesInvoiceLine);
+                TestField("Sales Credit Memo Account");
+                TestGLAccount("Sales Credit Memo Account", SalesInvoiceLine);
+            end;
             if SalesReceivablesSetup."Discount Posting" <> SalesReceivablesSetup."Discount Posting"::"No Discounts" then begin
                 TestField("Sales Line Disc. Account");
                 TestGLAccount("Sales Line Disc. Account", SalesInvoiceLine);
             end;
             if SalesInvoiceLine.Type = SalesInvoiceLine.Type::Item then begin
-                TestField("COGS Account");
-                TestGLAccount("COGS Account", SalesInvoiceLine);
+                Item.Get(SalesInvoiceLine."No.");
+                if Item.IsInventoriableType then
+                    TestGLAccount(GetCOGSAccount, SalesInvoiceLine);
             end;
         end;
     end;
@@ -611,15 +630,15 @@ codeunit 1303 "Correct Posted Sales Invoice"
     var
         ItemApplicationEntry: Record "Item Application Entry";
     begin
-        TempItemApplicationEntry.Reset;
-        TempItemApplicationEntry.DeleteAll;
+        TempItemApplicationEntry.Reset();
+        TempItemApplicationEntry.DeleteAll();
         if ItemLedgEntry.FindSet then
             repeat
                 if ItemApplicationEntry.AppliedInbndEntryExists(ItemLedgEntry."Entry No.", true) then
                     repeat
                         TempItemApplicationEntry := ItemApplicationEntry;
                         if not TempItemApplicationEntry.Find then
-                            TempItemApplicationEntry.Insert;
+                            TempItemApplicationEntry.Insert();
                     until ItemApplicationEntry.Next = 0;
             until ItemLedgEntry.Next = 0;
         exit(TempItemApplicationEntry.FindSet);
@@ -756,6 +775,38 @@ codeunit 1303 "Correct Posted Sales Invoice"
             end;
     end;
 
+    local procedure UpdateSalesOrderLinesFromCancelledInvoice(SalesInvoiceHeaderNo: Code[20])
+    var
+        SalesLine: Record "Sales Line";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+    begin
+        SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeaderNo);
+        if SalesInvoiceLine.FindSet() then
+            repeat
+                if SalesLine.Get(SalesLine."Document Type"::Order, SalesInvoiceLine."Order No.", SalesInvoiceLine."Order Line No.") then
+                    UpdateSalesOrderLineInvoicedQuantity(SalesLine, SalesInvoiceLine.Quantity, SalesInvoiceLine."Quantity (Base)");
+            until SalesInvoiceLine.Next() = 0;
+    end;
+
+    local procedure UpdateSalesOrderLineInvoicedQuantity(var SalesLine: Record "Sales Line"; CancelledQuantity: Decimal; CancelledQtyBase: Decimal)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeUpdateSalesOrderLineInvoicedQuantity(SalesLine, CancelledQuantity, CancelledQtyBase, IsHandled);
+        if IsHandled then
+            exit;
+
+        SalesLine."Quantity Invoiced" -= CancelledQuantity;
+        SalesLine."Qty. Invoiced (Base)" -= CancelledQtyBase;
+        SalesLine."Quantity Shipped" -= CancelledQuantity;
+        SalesLine."Qty. Shipped (Base)" -= CancelledQtyBase;
+        SalesLine.InitOutstanding();
+        SalesLine.InitQtyToShip();
+        SalesLine.InitQtyToInvoice();
+        SalesLine.Modify();
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterTestCorrectInvoiceIsAllowed(var SalesInvoiceHeader: Record "Sales Invoice Header"; Cancelling: Boolean)
     begin
@@ -786,10 +837,20 @@ codeunit 1303 "Correct Posted Sales Invoice"
     begin
     end;
 
+    [Obsolete('This event has been replaced by OnBeforeSalesHeaderInsert, to fix a typo in the name', '15.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSelesHeaderInsert(var SalesHeader: Record "Sales Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; CancellingOnly: Boolean)
     begin
-        // obsolete
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateSalesOrderLineInvoicedQuantity(var SalesLine: Record "Sales Line"; CancelledQuantity: Decimal; CancelledQtyBase: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateCreditMemoOnBeforePageRun(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
     end;
 }
 

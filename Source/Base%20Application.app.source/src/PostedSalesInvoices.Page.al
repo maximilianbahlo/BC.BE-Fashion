@@ -41,7 +41,7 @@ page 143 "Posted Sales Invoices"
                 field("Sell-to Customer Name"; "Sell-to Customer Name")
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'Customer';
+                    Caption = 'Customer Name';
                     ToolTip = 'Specifies the name of the customer that you shipped the items on the invoice to.';
                 }
                 field("Currency Code"; "Currency Code")
@@ -57,19 +57,26 @@ page 143 "Posted Sales Invoices"
                 field(Amount; Amount)
                 {
                     ApplicationArea = Basic, Suite;
-                    DrillDown = false;
                     ToolTip = 'Specifies the total, in the currency of the invoice, of the amounts on all the invoice lines. The amount does not include VAT.';
+
+                    trigger OnDrillDown()
+                    begin
+                        DoDrillDown;
+                    end;
                 }
                 field("Amount Including VAT"; "Amount Including VAT")
                 {
                     ApplicationArea = Basic, Suite;
-                    DrillDown = false;
                     ToolTip = 'Specifies the total of the amounts, including VAT, on all the lines on the document.';
+
+                    trigger OnDrillDown()
+                    begin
+                        DoDrillDown;
+                    end;
                 }
                 field("Remaining Amount"; "Remaining Amount")
                 {
                     ApplicationArea = Basic, Suite;
-                    DrillDown = false;
                     ToolTip = 'Specifies the amount that remains to be paid for the posted sales invoice.';
                 }
                 field("Sell-to Post Code"; "Sell-to Post Code")
@@ -223,7 +230,6 @@ page 143 "Posted Sales Invoices"
                 field(Closed; Closed)
                 {
                     ApplicationArea = Basic, Suite;
-                    DrillDown = false;
                     ToolTip = 'Specifies if the posted sales invoice is paid. The check box will also be selected if a credit memo for the remaining amount has been applied.';
                 }
                 field(Cancelled; Cancelled)
@@ -282,6 +288,13 @@ page 143 "Posted Sales Invoices"
         }
         area(factboxes)
         {
+            part("Attached Documents"; "Document Attachment Factbox")
+            {
+                ApplicationArea = All;
+                Caption = 'Attachments';
+                SubPageLink = "Table ID" = CONST(112),
+                              "No." = FIELD("No.");
+            }
             part(IncomingDocAttachFactBox; "Incoming Doc. Attach. FactBox")
             {
                 ApplicationArea = Basic, Suite;
@@ -482,6 +495,24 @@ page 143 "Posted Sales Invoices"
                     SalesInvHeader.EmailRecords(true);
                 end;
             }
+            action(AttachAsPDF)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Attach as PDF';
+                Image = PrintAttachment;
+                Promoted = true;
+                PromotedCategory = Category7;
+                ToolTip = 'Create a PDF file and attach it to the document.';
+
+                trigger OnAction()
+                var
+                    SalesInvHeader: Record "Sales Invoice Header";
+                begin
+                    SalesInvHeader := Rec;
+                    CurrPage.SetSelectionFilter(SalesInvHeader);
+                    PrintToDocumentAttachment(SalesInvHeader);
+                end;
+            }
             action(Navigate)
             {
                 ApplicationArea = Basic, Suite;
@@ -645,6 +676,15 @@ page 143 "Posted Sales Invoices"
         SalesInvoiceHeader.CopyFilters(Rec);
         SalesInvoiceHeader.SetFilter("Document Exchange Status", '<>%1', "Document Exchange Status"::"Not Sent");
         DocExchStatusVisible := not SalesInvoiceHeader.IsEmpty;
+    end;
+
+    local procedure DoDrillDown()
+    var
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+    begin
+        SalesInvoiceHeader.Copy(Rec);
+        SalesInvoiceHeader.SetRange("No.");
+        PAGE.Run(PAGE::"Posted Sales Invoice", SalesInvoiceHeader);
     end;
 
     var

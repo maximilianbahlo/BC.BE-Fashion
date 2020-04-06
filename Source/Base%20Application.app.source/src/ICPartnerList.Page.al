@@ -132,7 +132,7 @@ page 608 "IC Partner List"
         CompanyInformation: Record "Company Information";
         ConfirmManagement: Codeunit "Confirm Management";
     begin
-        CompanyInformation.Get;
+        CompanyInformation.Get();
         if CompanyInformation."IC Partner Code" = '' then
             if ConfirmManagement.GetResponse(SetupICQst, true) then
                 PAGE.RunModal(PAGE::"IC Setup");

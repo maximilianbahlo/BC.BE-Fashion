@@ -19,7 +19,7 @@ report 497 "Batch Post Purchase Invoices"
                 PurchaseBatchPostMgt.AddParameter(BatchPostParameterTypes.Print, PrintDoc);
                 PurchaseBatchPostMgt.RunBatch("Purchase Header", ReplacePostingDate, PostingDateReq, ReplaceDocumentDate, CalcInvDisc, false, true);
 
-                CurrReport.Break;
+                CurrReport.Break();
             end;
         }
     }
@@ -69,13 +69,14 @@ report 497 "Batch Post Purchase Invoices"
                         var
                             PurchasesPayablesSetup: Record "Purchases & Payables Setup";
                         begin
-                            PurchasesPayablesSetup.Get;
+                            PurchasesPayablesSetup.Get();
                             PurchasesPayablesSetup.TestField("Calc. Inv. Discount", false);
                         end;
                     }
                     field(PrintDoc; PrintDoc)
                     {
                         ApplicationArea = Basic, Suite;
+                        Visible = PrintDocVisible;
                         Caption = 'Print';
                         ToolTip = 'Specifies if you want to print the invoice after posting. In the Report Output Type field on the Purchases and Payables page, you define if the report will be printed or output as a PDF.';
 
@@ -84,7 +85,7 @@ report 497 "Batch Post Purchase Invoices"
                             PurchasesPayablesSetup: Record "Purchases & Payables Setup";
                         begin
                             if PrintDoc then begin
-                                PurchasesPayablesSetup.Get;
+                                PurchasesPayablesSetup.Get();
                                 if PurchasesPayablesSetup."Post with Job Queue" then
                                     PurchasesPayablesSetup.TestField("Post & Print with Job Queue");
                             end;
@@ -102,9 +103,10 @@ report 497 "Batch Post Purchase Invoices"
         var
             PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         begin
-            PurchasesPayablesSetup.Get;
+            PurchasesPayablesSetup.Get();
             CalcInvDisc := PurchasesPayablesSetup."Calc. Inv. Discount";
             PrintDoc := false;
+            PrintDocVisible := PurchasesPayablesSetup."Post & Print with Job Queue";
         end;
     }
 
@@ -119,5 +121,7 @@ report 497 "Batch Post Purchase Invoices"
         ReplaceDocumentDate: Boolean;
         CalcInvDisc: Boolean;
         PrintDoc: Boolean;
+        [InDataSet]
+        PrintDocVisible: Boolean;
 }
 

@@ -16,7 +16,13 @@ report 5706 "Create Stockkeeping Unit"
             trigger OnAfterGetRecord()
             var
                 ItemVariant: Record "Item Variant";
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeItemOnAfterGetRecord(Item, IsHandled);
+                if IsHandled then
+                    CurrReport.Skip();
+
                 if SaveFilters then begin
                     LocationFilter := GetFilter("Location Filter");
                     VariantFilter := GetFilter("Variant Filter");
@@ -30,13 +36,13 @@ report 5706 "Create Stockkeeping Unit"
                 OnItemOnAfterGetRecordOnAfterSetLocationFilter(Location, Item);
 
                 if ReplacePreviousSKUs then begin
-                    StockkeepingUnit.Reset;
+                    StockkeepingUnit.Reset();
                     StockkeepingUnit.SetRange("Item No.", "No.");
                     if GetFilter("Variant Filter") <> '' then
                         StockkeepingUnit.SetFilter("Variant Code", GetFilter("Variant Filter"));
                     if GetFilter("Location Filter") <> '' then
                         StockkeepingUnit.SetFilter("Location Code", GetFilter("Location Filter"));
-                    StockkeepingUnit.DeleteAll;
+                    StockkeepingUnit.DeleteAll();
                 end;
 
                 DialogWindow.Update(1, "No.");
@@ -89,6 +95,8 @@ report 5706 "Create Stockkeeping Unit"
 
             trigger OnPreDataItem()
             begin
+                OnBeforeItemOnPreDataItem(Item);
+
                 Location.SetRange("Use As In-Transit", false);
 
                 DialogWindow.Open(
@@ -199,7 +207,7 @@ report 5706 "Create Stockkeeping Unit"
 
     procedure CreateSKU(var Item2: Record Item; LocationCode: Code[10]; VariantCode: Code[10])
     begin
-        StockkeepingUnit.Init;
+        StockkeepingUnit.Init();
         StockkeepingUnit."Item No." := Item2."No.";
         StockkeepingUnit."Location Code" := LocationCode;
         StockkeepingUnit."Variant Code" := VariantCode;
@@ -213,6 +221,16 @@ report 5706 "Create Stockkeeping Unit"
         StockkeepingUnit."Use Cross-Docking" := Item2."Use Cross-Docking";
         OnBeforeStockkeepingUnitInsert(StockkeepingUnit, Item2);
         StockkeepingUnit.Insert(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeItemOnPreDataItem(var Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeItemOnAfterGetRecord(var Item: Record Item; var IsHandled: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]

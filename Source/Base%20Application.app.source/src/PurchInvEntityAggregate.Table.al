@@ -4,12 +4,10 @@ table 5477 "Purch. Inv. Entity Aggregate"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Purchase Document Type")
         {
             Caption = 'Document Type';
             DataClassification = CustomerContent;
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(2; "Buy-from Vendor No."; Code[20])
         {
@@ -44,7 +42,7 @@ table 5477 "Purch. Inv. Entity Aggregate"
         {
             Caption = 'Pay-to Name';
             DataClassification = CustomerContent;
-            TableRelation = Vendor;
+            TableRelation = Vendor.Name;
             ValidateTableRelation = false;
         }
         field(7; "Pay-to Address"; Text[100])
@@ -112,6 +110,11 @@ table 5477 "Purch. Inv. Entity Aggregate"
         field(18; "Ship-to Contact"; Text[100])
         {
             Caption = 'Ship-to Contact';
+            DataClassification = CustomerContent;
+        }
+        field(20; "Posting Date"; Date)
+        {
+            Caption = 'Posting Date';
             DataClassification = CustomerContent;
         }
         field(23; "Payment Terms Code"; Code[10])

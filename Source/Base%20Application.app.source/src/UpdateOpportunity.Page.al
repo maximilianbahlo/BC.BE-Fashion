@@ -256,7 +256,7 @@ page 5129 "Update Opportunity"
                     CancelOldTaskEnable := true;
                 end;
         end;
-        Task.Reset;
+        Task.Reset();
         Task.SetCurrentKey("Opportunity No.");
         Task.SetRange("Opportunity No.", "Opportunity No.");
         if Task.FindFirst then

@@ -178,7 +178,9 @@ report 292 "Copy Sales Document"
 
     trigger OnPreReport()
     begin
-        SalesSetup.Get;
+        OnBeforePreReport();
+
+        SalesSetup.Get();
         CopyDocMgt.SetProperties(
           IncludeHeader, RecalculateLines, false, false, false, SalesSetup."Exact Cost Reversing Mandatory", false);
         CopyDocMgt.SetArchDocVal(DocNoOccurrence, DocVersionNo);
@@ -221,12 +223,12 @@ report 292 "Copy Sales Document"
         DocType2: Option Quote,"Blanket Order","Order",Invoice,"Return Order","Credit Memo","Posted Shipment","Posted Invoice","Posted Return Receipt","Posted Credit Memo";
     begin
         if DocNo = '' then begin
-            FromSalesHeader.Init;
+            FromSalesHeader.Init();
             DocNoOccurrence := 0;
             DocVersionNo := 0;
         end else
             if FromSalesHeader."No." = '' then begin
-                FromSalesHeader.Init;
+                FromSalesHeader.Init();
                 case DocType of
                     DocType::Quote,
                   DocType::"Blanket Order",
@@ -301,13 +303,15 @@ report 292 "Copy Sales Document"
 
     local procedure LookupDocNo()
     begin
+        OnBeforeLookupDocNo(SalesHeader);
+
         case DocType of
             DocType::Quote,
-          DocType::"Blanket Order",
-          DocType::Order,
-          DocType::Invoice,
-          DocType::"Return Order",
-          DocType::"Credit Memo":
+            DocType::"Blanket Order",
+            DocType::Order,
+            DocType::Invoice,
+            DocType::"Return Order",
+            DocType::"Credit Memo":
                 LookupSalesDoc;
             DocType::"Posted Shipment":
                 LookupPostedShipment;
@@ -318,9 +322,9 @@ report 292 "Copy Sales Document"
             DocType::"Posted Credit Memo":
                 LookupPostedCrMemo;
             DocType::"Arch. Quote",
-          DocType::"Arch. Order",
-          DocType::"Arch. Blanket Order",
-          DocType::"Arch. Return Order":
+            DocType::"Arch. Order",
+            DocType::"Arch. Blanket Order",
+            DocType::"Arch. Return Order":
                 LookupSalesArchive;
         end;
         ValidateDocNo;
@@ -328,6 +332,8 @@ report 292 "Copy Sales Document"
 
     local procedure LookupSalesDoc()
     begin
+        OnBeforeLookupSalesDoc(FromSalesHeader, SalesHeader);
+
         FromSalesHeader.FilterGroup := 0;
         FromSalesHeader.SetRange("Document Type", CopyDocMgt.SalesHeaderDocType(DocType));
         if SalesHeader."Document Type" = CopyDocMgt.SalesHeaderDocType(DocType) then
@@ -346,7 +352,7 @@ report 292 "Copy Sales Document"
 
     local procedure LookupSalesArchive()
     begin
-        FromSalesHeaderArchive.Reset;
+        FromSalesHeaderArchive.Reset();
         FromSalesHeaderArchive.FilterGroup := 0;
         FromSalesHeaderArchive.SetRange("Document Type", CopyDocMgt.ArchSalesHeaderDocType(DocType));
         FromSalesHeaderArchive.FilterGroup := 2;
@@ -369,6 +375,8 @@ report 292 "Copy Sales Document"
 
     local procedure LookupPostedShipment()
     begin
+        OnBeforeLookupPostedShipment(FromSalesShptHeader, SalesHeader);
+
         FromSalesShptHeader."No." := DocNo;
         if (DocNo = '') and (SalesHeader."Sell-to Customer No." <> '') then
             if FromSalesShptHeader.SetCurrentKey("Sell-to Customer No.") then begin
@@ -381,6 +389,8 @@ report 292 "Copy Sales Document"
 
     local procedure LookupPostedInvoice()
     begin
+        OnBeforeLookupPostedInvoice(FromSalesInvHeader, SalesHeader);
+
         FromSalesInvHeader."No." := DocNo;
         if (DocNo = '') and (SalesHeader."Sell-to Customer No." <> '') then
             if FromSalesInvHeader.SetCurrentKey("Sell-to Customer No.") then begin
@@ -396,6 +406,8 @@ report 292 "Copy Sales Document"
 
     local procedure LookupPostedCrMemo()
     begin
+        OnBeforeLookupPostedCrMemo(FromSalesCrMemoHeader, SalesHeader);
+
         FromSalesCrMemoHeader."No." := DocNo;
         if (DocNo = '') and (SalesHeader."Sell-to Customer No." <> '') then
             if FromSalesCrMemoHeader.SetCurrentKey("Sell-to Customer No.") then begin
@@ -411,6 +423,8 @@ report 292 "Copy Sales Document"
 
     local procedure LookupPostedReturn()
     begin
+        OnBeforeLookupPostedReturn(FromReturnRcptHeader, SalesHeader);
+
         FromReturnRcptHeader."No." := DocNo;
         if (DocNo = '') and (SalesHeader."Sell-to Customer No." <> '') then
             if FromReturnRcptHeader.SetCurrentKey("Sell-to Customer No.") then begin
@@ -442,6 +456,41 @@ report 292 "Copy Sales Document"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterValidateIncludeHeader(var IncludeHeader: Boolean; var RecalculateLines: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupDocNo(var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupSalesDoc(var FromSalesHeader: Record "Sales Header"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupPostedCrMemo(var FromSalesCrMemoHeader: Record "Sales Cr.Memo Header"; var SalesHeader: Record "Sales Header");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupPostedInvoice(var FromSalesInvHeader: Record "Sales Invoice Header"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupPostedShipment(var FromSalesShptHeader: Record "Sales Shipment Header"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupPostedReturn(var FromReturnRcptHeader: Record "Return Receipt Header"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePreReport()
     begin
     end;
 

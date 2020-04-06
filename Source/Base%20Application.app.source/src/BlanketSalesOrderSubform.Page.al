@@ -72,7 +72,7 @@ page 508 "Blanket Sales Order Subform"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved item or resource to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                     Visible = false;
 
@@ -762,7 +762,7 @@ page 508 "Blanket Sales Order Subform"
 
                     trigger OnAction()
                     begin
-                        ShowPrices
+                        PickPrice();
                     end;
                 }
                 action("Get Li&ne Discount")
@@ -776,7 +776,7 @@ page 508 "Blanket Sales Order Subform"
 
                     trigger OnAction()
                     begin
-                        ShowLineDisc
+                        PickDiscount();
                     end;
                 }
                 action("E&xplode BOM")
@@ -835,7 +835,7 @@ page 508 "Blanket Sales Order Subform"
 
     trigger OnInit()
     begin
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
         Currency.InitRoundingPrecision;
     end;
 
@@ -860,11 +860,9 @@ page 508 "Blanket Sales Order Subform"
         SalesLine: Record "Sales Line";
         TotalSalesHeader: Record "Sales Header";
         TotalSalesLine: Record "Sales Line";
-        SalesHeader: Record "Sales Header";
         Currency: Record Currency;
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         TransferExtendedText: Codeunit "Transfer Extended Text";
-        SalesPriceCalcMgt: Codeunit "Sales Price Calc. Mgt.";
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         SalesCalcDiscountByType: Codeunit "Sales - Calc Discount By Type";
         DocumentTotals: Codeunit "Document Totals";
@@ -916,7 +914,7 @@ page 508 "Blanket Sales Order Subform"
         OnBeforeInsertExtendedText(Rec);
         if TransferExtendedText.SalesCheckIfAnyExtText(Rec, Unconditionally) then begin
             CurrPage.SaveRecord;
-            Commit;
+            Commit();
             TransferExtendedText.InsertSalesExtText(Rec);
         end;
         if TransferExtendedText.MakeUpdate then
@@ -943,8 +941,8 @@ page 508 "Blanket Sales Order Subform"
     local procedure DeltaUpdateTotals()
     begin
         DocumentTotals.SalesDeltaUpdateTotals(Rec, xRec, TotalSalesLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
-        CurrPage.SaveRecord;
-        SendLineInvoiceDiscountResetNotification;
+        if "Line Amount" <> xRec."Line Amount" then
+            SendLineInvoiceDiscountResetNotification;
     end;
 
     local procedure UpdateEditableOnRow()
@@ -952,24 +950,10 @@ page 508 "Blanket Sales Order Subform"
         InvDiscAmountEditable := CurrPage.Editable and not SalesReceivablesSetup."Calc. Inv. Discount";
     end;
 
-    local procedure ShowPrices()
-    begin
-        SalesHeader.Get("Document Type", "Document No.");
-        Clear(SalesPriceCalcMgt);
-        SalesPriceCalcMgt.GetSalesLinePrice(SalesHeader, Rec);
-    end;
-
-    local procedure ShowLineDisc()
-    begin
-        SalesHeader.Get("Document Type", "Document No.");
-        Clear(SalesPriceCalcMgt);
-        SalesPriceCalcMgt.GetSalesLineLineDisc(SalesHeader, Rec);
-    end;
-
     local procedure ShowOrders()
     begin
         CurrentSalesLine := Rec;
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetCurrentKey("Document Type", "Blanket Order No.", "Blanket Order Line No.");
         SalesLine.SetRange("Document Type", SalesLine."Document Type"::Order);
         SalesLine.SetRange("Blanket Order No.", CurrentSalesLine."Document No.");
@@ -980,7 +964,7 @@ page 508 "Blanket Sales Order Subform"
     local procedure ShowInvoices()
     begin
         CurrentSalesLine := Rec;
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetCurrentKey("Document Type", "Blanket Order No.", "Blanket Order Line No.");
         SalesLine.SetRange("Document Type", SalesLine."Document Type"::Invoice);
         SalesLine.SetRange("Blanket Order No.", CurrentSalesLine."Document No.");
@@ -991,7 +975,7 @@ page 508 "Blanket Sales Order Subform"
     local procedure ShowReturnOrders()
     begin
         CurrentSalesLine := Rec;
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetCurrentKey("Document Type", "Blanket Order No.", "Blanket Order Line No.");
         SalesLine.SetRange("Document Type", SalesLine."Document Type"::"Return Order");
         SalesLine.SetRange("Blanket Order No.", CurrentSalesLine."Document No.");
@@ -1002,7 +986,7 @@ page 508 "Blanket Sales Order Subform"
     local procedure ShowCreditMemos()
     begin
         CurrentSalesLine := Rec;
-        SalesLine.Reset;
+        SalesLine.Reset();
         SalesLine.SetCurrentKey("Document Type", "Blanket Order No.", "Blanket Order Line No.");
         SalesLine.SetRange("Document Type", SalesLine."Document Type"::"Credit Memo");
         SalesLine.SetRange("Blanket Order No.", CurrentSalesLine."Document No.");
@@ -1015,7 +999,7 @@ page 508 "Blanket Sales Order Subform"
         SaleShptLine: Record "Sales Shipment Line";
     begin
         CurrentSalesLine := Rec;
-        SaleShptLine.Reset;
+        SaleShptLine.Reset();
         SaleShptLine.SetCurrentKey("Blanket Order No.", "Blanket Order Line No.");
         SaleShptLine.SetRange("Blanket Order No.", CurrentSalesLine."Document No.");
         SaleShptLine.SetRange("Blanket Order Line No.", CurrentSalesLine."Line No.");
@@ -1027,7 +1011,7 @@ page 508 "Blanket Sales Order Subform"
         SalesInvLine: Record "Sales Invoice Line";
     begin
         CurrentSalesLine := Rec;
-        SalesInvLine.Reset;
+        SalesInvLine.Reset();
         SalesInvLine.SetCurrentKey("Blanket Order No.", "Blanket Order Line No.");
         SalesInvLine.SetRange("Blanket Order No.", CurrentSalesLine."Document No.");
         SalesInvLine.SetRange("Blanket Order Line No.", CurrentSalesLine."Line No.");
@@ -1039,7 +1023,7 @@ page 508 "Blanket Sales Order Subform"
         ReturnRcptLine: Record "Return Receipt Line";
     begin
         CurrentSalesLine := Rec;
-        ReturnRcptLine.Reset;
+        ReturnRcptLine.Reset();
         ReturnRcptLine.SetCurrentKey("Blanket Order No.", "Blanket Order Line No.");
         ReturnRcptLine.SetRange("Blanket Order No.", CurrentSalesLine."Document No.");
         ReturnRcptLine.SetRange("Blanket Order Line No.", CurrentSalesLine."Line No.");
@@ -1051,7 +1035,7 @@ page 508 "Blanket Sales Order Subform"
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
     begin
         CurrentSalesLine := Rec;
-        SalesCrMemoLine.Reset;
+        SalesCrMemoLine.Reset();
         SalesCrMemoLine.SetCurrentKey("Blanket Order No.", "Blanket Order Line No.");
         SalesCrMemoLine.SetRange("Blanket Order No.", CurrentSalesLine."Document No.");
         SalesCrMemoLine.SetRange("Blanket Order Line No.", CurrentSalesLine."Line No.");
@@ -1063,6 +1047,8 @@ page 508 "Blanket Sales Order Subform"
         InsertExtendedText(false);
 
         SaveAndAutoAsmToOrder;
+
+        OnAfterNoOnAfterValidate(Rec, xRec);
     end;
 
     local procedure LocationCodeOnAfterValidate()
@@ -1154,6 +1140,11 @@ page 508 "Blanket Sales Order Subform"
         AssembleToOrderLink.UpdateAsmDimFromSalesLine(Rec);
 
         OnAfterValidateShortcutDimCode(Rec, ShortcutDimCode, DimIndex);
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterNoOnAfterValidate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
     end;
 
     [IntegrationEvent(false, false)]

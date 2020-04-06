@@ -19,7 +19,7 @@ report 298 "Batch Post Sales Credit Memos"
                 SalesBatchPostMgt.AddParameter(BatchPostParameterTypes.Print, PrintDoc);
                 SalesBatchPostMgt.RunBatch("Sales Header", ReplacePostingDate, PostingDateReq, ReplaceDocumentDate, CalcInvDisc, false, false);
 
-                CurrReport.Break;
+                CurrReport.Break();
             end;
         }
     }
@@ -69,13 +69,14 @@ report 298 "Batch Post Sales Credit Memos"
                         var
                             SalesReceivablesSetup: Record "Sales & Receivables Setup";
                         begin
-                            SalesReceivablesSetup.Get;
+                            SalesReceivablesSetup.Get();
                             SalesReceivablesSetup.TestField("Calc. Inv. Discount", false);
                         end;
                     }
                     field(PrintDoc; PrintDoc)
                     {
                         ApplicationArea = Basic, Suite;
+                        Visible = PrintDocVisible;
                         Caption = 'Print';
                         ToolTip = 'Specifies if you want to print the credit memo after posting. In the Report Output Type field on the Sales and Receivables page, you define if the report will be printed or output as a PDF.';
 
@@ -84,7 +85,7 @@ report 298 "Batch Post Sales Credit Memos"
                             SalesReceivablesSetup: Record "Sales & Receivables Setup";
                         begin
                             if PrintDoc then begin
-                                SalesReceivablesSetup.Get;
+                                SalesReceivablesSetup.Get();
                                 if SalesReceivablesSetup."Post with Job Queue" then
                                     SalesReceivablesSetup.TestField("Post & Print with Job Queue");
                             end;
@@ -102,11 +103,12 @@ report 298 "Batch Post Sales Credit Memos"
         var
             SalesReceivablesSetup: Record "Sales & Receivables Setup";
         begin
-            SalesReceivablesSetup.Get;
+            SalesReceivablesSetup.Get();
             CalcInvDisc := SalesReceivablesSetup."Calc. Inv. Discount";
             ReplacePostingDate := false;
             ReplaceDocumentDate := false;
             PrintDoc := false;
+            PrintDocVisible := SalesReceivablesSetup."Post & Print with Job Queue";
         end;
     }
 
@@ -121,5 +123,7 @@ report 298 "Batch Post Sales Credit Memos"
         ReplaceDocumentDate: Boolean;
         PostingDateReq: Date;
         PrintDoc: Boolean;
+        [InDataSet]
+        PrintDocVisible: Boolean;
 }
 

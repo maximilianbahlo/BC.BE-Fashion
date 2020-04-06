@@ -11,6 +11,39 @@ page 1190 "Create Payment"
             group(Control6)
             {
                 ShowCaption = false;
+                field("Template Name"; JournalTemplateName)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Template Name';
+                    ShowMandatory = true;
+                    TableRelation = "Gen. Journal Template".Name WHERE(Type = CONST(Payments));
+                    ToolTip = 'Specifies the name of the journal template.';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        GenJnlTemplate: Record "Gen. Journal Template";
+                        GeneralJournalTemplates: Page "General Journal Templates";
+                    begin
+                        GenJnlTemplate.FilterGroup(2);
+                        GenJnlTemplate.SetRange(Type, GenJnlTemplate.Type::Payments);
+                        GenJnlTemplate.FilterGroup(0);
+                        GeneralJournalTemplates.SetTableView(GenJnlTemplate);
+                        GeneralJournalTemplates.LookupMode := true;
+                        if GeneralJournalTemplates.RunModal = ACTION::LookupOK then begin
+                            GeneralJournalTemplates.GetRecord(GenJnlTemplate);
+                            JournalTemplateName := GenJnlTemplate.Name;
+                            BatchSelection(JournalTemplateName, JournalBatchName);
+                        end;
+                    end;
+
+                    trigger OnValidate()
+                    var
+                        GenJnlTemplate: Record "Gen. Journal Template";
+                    begin
+                        GenJnlTemplate.Get(JournalTemplateName);
+                        BatchSelection(JournalTemplateName, JournalBatchName);
+                    end;
+                }
                 field("Batch Name"; JournalBatchName)
                 {
                     ApplicationArea = Basic, Suite;
@@ -20,15 +53,28 @@ page 1190 "Create Payment"
                                                                      Recurring = CONST(false));
                     ToolTip = 'Specifies the name of the journal batch.';
 
-                    trigger OnValidate()
+                    trigger OnLookup(var Text: Text): Boolean
                     var
                         GenJournalBatch: Record "Gen. Journal Batch";
+                        GeneralJournalBatches: Page "General Journal Batches";
                     begin
-                        SetJournalTemplate;
-                        if JournalTemplateName <> '' then begin
-                            GenJournalBatch.Get(JournalTemplateName, JournalBatchName);
-                            SetNextNo(GenJournalBatch."No. Series");
+                        GenJournalBatch.FilterGroup(2);
+                        GenJournalBatch.SetRange("Journal Template Name", JournalTemplateName);
+                        GenJournalBatch.FilterGroup(0);
+
+                        GeneralJournalBatches.SetTableView(GenJournalBatch);
+                        GeneralJournalBatches.LookupMode := true;
+                        if GeneralJournalBatches.RunModal = ACTION::LookupOK then begin
+                            GeneralJournalBatches.GetRecord(GenJournalBatch);
+                            JournalBatchName := GenJournalBatch.Name;
+                            BatchSelection(JournalTemplateName, JournalBatchName);
                         end;
+                    end;
+
+                    trigger OnValidate()
+                    begin
+                        if JournalBatchName <> '' then
+                            BatchSelection(JournalTemplateName, JournalBatchName);
                     end;
                 }
                 field("Posting Date"; PostingDate)
@@ -63,7 +109,6 @@ page 1190 "Create Payment"
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Payment Type';
-                    OptionCaption = ' ,Computer Check,Manual Check,Electronic Payment,Electronic Payment-IAT';
                     ToolTip = 'Specifies the code for the payment type to be used for the entry on the payment journal line.';
                 }
             }
@@ -76,14 +121,25 @@ page 1190 "Create Payment"
 
     trigger OnOpenPage()
     var
+        GenJnlTemplate: Record "Gen. Journal Template";
         GenJournalBatch: Record "Gen. Journal Batch";
+        GenJnlManagement: Codeunit GenJnlManagement;
     begin
-        SetJournalTemplate;
-        if GenJournalBatch.Get(JournalTemplateName, JournalBatchName) then
-            SetNextNo(GenJournalBatch."No. Series")
-        else
-            Clear(JournalBatchName);
         PostingDate := WorkDate;
+
+        if not GenJnlTemplate.Get(JournalTemplateName) then
+            Clear(JournalTemplateName);
+        if not GenJournalBatch.Get(JournalTemplateName, JournalBatchName) then
+            Clear(JournalBatchName);
+
+        if JournalTemplateName = '' then
+            if GenJnlManagement.TemplateSelectionSimple(GenJnlTemplate, GenJnlTemplate.Type::Payments, false) then begin
+                JournalTemplateName := GenJnlTemplate.Name;
+                BatchSelection(JournalTemplateName, JournalBatchName);
+            end;
+
+        if JournalBatchName = '' then
+            BatchSelection(JournalTemplateName, JournalBatchName);
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -99,17 +155,19 @@ page 1190 "Create Payment"
     end;
 
     var
+        GenJnlManagement: Codeunit GenJnlManagement;
         PostingDate: Date;
         BalAccountNo: Code[20];
         NextDocNo: Code[20];
         JournalBatchName: Code[10];
         JournalTemplateName: Code[10];
-        BankPaymentType: Option " ","Computer Check","Manual Check","Electronic Payment","Electronic Payment-IAT";
+        BankPaymentType: Enum "Bank Payment Type";
         StartingDocumentNoErr: Label 'The value in the Starting Document No. field must have a number so that we can assign the next number in the series.';
         BatchNumberNotFilledErr: Label 'You must fill the Batch Name field.';
         PostingDateNotFilledErr: Label 'You must fill the Posting Date field.';
         SpecifyStartingDocNumErr: Label 'In the Starting Document No. field, specify the first document number to be used.';
         MessageToRecipientMsg: Label 'Payment of %1 %2 ', Comment = '%1 document type, %2 Document No.';
+        EarlierPostingDateErr: Label 'You cannot create a payment with an earlier posting date for %1 %2.', Comment = '%1 - Document Type, %2 - Document No.. You cannot create a payment with an earlier posting date for Invoice INV-001.';
 
     procedure GetPostingDate(): Date
     begin
@@ -131,25 +189,28 @@ page 1190 "Create Payment"
         exit(JournalBatchName);
     end;
 
+    procedure GetTemplateName(): Code[10]
+    begin
+        exit(JournalTemplateName);
+    end;
+
     procedure MakeGenJnlLines(var VendorLedgerEntry: Record "Vendor Ledger Entry")
     var
         GenJnlLine: Record "Gen. Journal Line";
-        GenJournalBatch: Record "Gen. Journal Batch";
-        GenJournalTemplate: Record "Gen. Journal Template";
         Vendor: Record Vendor;
         TempPaymentBuffer: Record "Payment Buffer" temporary;
         PaymentAmt: Decimal;
-        BalAccType: Option "G/L Account",Customer,Vendor,"Bank Account";
-        LastLineNo: Integer;
         SummarizePerVend: Boolean;
     begin
-        TempPaymentBuffer.Reset;
-        TempPaymentBuffer.DeleteAll;
+        TempPaymentBuffer.Reset();
+        TempPaymentBuffer.DeleteAll();
 
         if VendorLedgerEntry.Find('-') then
             repeat
+                if PostingDate < VendorLedgerEntry."Posting Date" then
+                    Error(EarlierPostingDateErr, VendorLedgerEntry."Document Type", VendorLedgerEntry."Document No.");
                 VendorLedgerEntry.CalcFields("Remaining Amount");
-                if (VendorLedgerEntry."Applies-to ID" = '') and (VendorLedgerEntry."Remaining Amount" < 0) then begin
+                if VendorLedgerEntry."Applies-to ID" = '' then begin
                     TempPaymentBuffer."Vendor No." := VendorLedgerEntry."Vendor No.";
                     TempPaymentBuffer."Currency Code" := VendorLedgerEntry."Currency Code";
 
@@ -158,15 +219,14 @@ page 1190 "Create Payment"
                             TempPaymentBuffer."Payment Method Code" := Vendor."Payment Method Code";
                     end else
                         TempPaymentBuffer."Payment Method Code" := VendorLedgerEntry."Payment Method Code";
-                    TempPaymentBuffer."Creditor No." := VendorLedgerEntry."Creditor No.";
-                    TempPaymentBuffer."Payment Reference" := VendorLedgerEntry."Payment Reference";
-                    TempPaymentBuffer."Exported to Payment File" := VendorLedgerEntry."Exported to Payment File";
-                    TempPaymentBuffer."Applies-to Ext. Doc. No." := VendorLedgerEntry."External Document No.";
+
+                    TempPaymentBuffer.CopyFieldsFromVendorLedgerEntry(VendorLedgerEntry);
+
                     OnUpdateTempBufferFromVendorLedgerEntry(TempPaymentBuffer, VendorLedgerEntry);
                     TempPaymentBuffer."Dimension Entry No." := 0;
                     TempPaymentBuffer."Global Dimension 1 Code" := '';
                     TempPaymentBuffer."Global Dimension 2 Code" := '';
-                    TempPaymentBuffer."Dimension Set ID" := 0;
+                    TempPaymentBuffer."Dimension Set ID" := VendorLedgerEntry."Dimension Set ID";
                     TempPaymentBuffer."Vendor Ledg. Entry No." := VendorLedgerEntry."Entry No.";
                     TempPaymentBuffer."Vendor Ledg. Entry Doc. Type" := VendorLedgerEntry."Document Type";
 
@@ -175,17 +235,17 @@ page 1190 "Create Payment"
                     else
                         PaymentAmt := -VendorLedgerEntry."Remaining Amount";
 
-                    TempPaymentBuffer.Reset;
+                    TempPaymentBuffer.Reset();
                     TempPaymentBuffer.SetRange("Vendor No.", VendorLedgerEntry."Vendor No.");
                     if TempPaymentBuffer.Find('-') then begin
-                        TempPaymentBuffer.Amount := TempPaymentBuffer.Amount + PaymentAmt;
+                        TempPaymentBuffer.Amount += PaymentAmt;
                         SummarizePerVend := true;
-                        TempPaymentBuffer.Modify;
+                        TempPaymentBuffer.Modify();
                     end else begin
                         TempPaymentBuffer."Document No." := NextDocNo;
                         NextDocNo := IncStr(NextDocNo);
                         TempPaymentBuffer.Amount := PaymentAmt;
-                        TempPaymentBuffer.Insert;
+                        TempPaymentBuffer.Insert();
                     end;
                     VendorLedgerEntry."Applies-to ID" := TempPaymentBuffer."Document No.";
 
@@ -194,17 +254,28 @@ page 1190 "Create Payment"
                 end;
             until VendorLedgerEntry.Next = 0;
 
-        GenJnlLine.LockTable;
-        GenJournalTemplate.Get(JournalTemplateName);
+        CopyTempPaymentBufferToGenJournalLines(TempPaymentBuffer, GenJnlLine, SummarizePerVend);
+    end;
+
+    local procedure CopyTempPaymentBufferToGenJournalLines(var TempPaymentBuffer: Record "Payment Buffer" temporary; var GenJnlLine: Record "Gen. Journal Line"; SummarizePerVend: Boolean)
+    var
+        Vendor: Record Vendor;
+        GenJournalTemplate: Record "Gen. Journal Template";
+        GenJournalBatch: Record "Gen. Journal Batch";
+        BalAccType: Option "G/L Account",Customer,Vendor,"Bank Account";
+        LastLineNo: Integer;
+    begin
+        GenJnlLine.LockTable();
         GenJournalBatch.Get(JournalTemplateName, JournalBatchName);
+        GenJournalTemplate.Get(JournalTemplateName);
         GenJnlLine.SetRange("Journal Template Name", JournalTemplateName);
         GenJnlLine.SetRange("Journal Batch Name", JournalBatchName);
         if GenJnlLine.FindLast then begin
             LastLineNo := GenJnlLine."Line No.";
-            GenJnlLine.Init;
+            GenJnlLine.Init();
         end;
 
-        TempPaymentBuffer.Reset;
+        TempPaymentBuffer.Reset();
         TempPaymentBuffer.SetCurrentKey("Document No.");
         TempPaymentBuffer.SetFilter(
           "Vendor Ledg. Entry Doc. Type", '<>%1&<>%2', TempPaymentBuffer."Vendor Ledg. Entry Doc. Type"::Refund,
@@ -215,9 +286,12 @@ page 1190 "Create Payment"
                     Init;
                     Validate("Journal Template Name", JournalTemplateName);
                     Validate("Journal Batch Name", JournalBatchName);
-                    LastLineNo := LastLineNo + 10000;
+                    LastLineNo += 10000;
                     "Line No." := LastLineNo;
-                    "Document Type" := "Document Type"::Payment;
+                    if "Document Type" = "Document Type"::Invoice then
+                        "Document Type" := "Document Type"::Payment
+                    else
+                        "Document Type" := "Document Type"::Refund;
                     "Posting No. Series" := GenJournalBatch."Posting No. Series";
                     "Document No." := TempPaymentBuffer."Document No.";
                     "Account Type" := "Account Type"::Vendor;
@@ -226,7 +300,8 @@ page 1190 "Create Payment"
                     Validate("Posting Date", PostingDate);
                     Validate("Account No.", TempPaymentBuffer."Vendor No.");
 
-                    Vendor.Get(TempPaymentBuffer."Vendor No.");
+                    if Vendor."No." <> TempPaymentBuffer."Vendor No." then
+                        Vendor.Get(TempPaymentBuffer."Vendor No.");
                     Description := Vendor.Name;
 
                     "Bal. Account Type" := BalAccType::"Bank Account";
@@ -237,22 +312,22 @@ page 1190 "Create Payment"
                     "Bank Payment Type" := BankPaymentType;
                     "Applies-to ID" := "Document No.";
 
+                    "Source Code" := GenJournalTemplate."Source Code";
+                    "Reason Code" := GenJournalBatch."Reason Code";
                     "Source Line No." := TempPaymentBuffer."Vendor Ledg. Entry No.";
                     "Shortcut Dimension 1 Code" := TempPaymentBuffer."Global Dimension 1 Code";
                     "Shortcut Dimension 2 Code" := TempPaymentBuffer."Global Dimension 2 Code";
                     "Dimension Set ID" := TempPaymentBuffer."Dimension Set ID";
 
-                    "Source Code" := GenJournalTemplate."Source Code";
-                    "Reason Code" := GenJournalBatch."Reason Code";
                     Validate(Amount, TempPaymentBuffer.Amount);
+
                     "Applies-to Doc. Type" := TempPaymentBuffer."Vendor Ledg. Entry Doc. Type";
                     "Applies-to Doc. No." := TempPaymentBuffer."Vendor Ledg. Entry Doc. No.";
+
                     Validate("Payment Method Code", TempPaymentBuffer."Payment Method Code");
 
-                    "Creditor No." := TempPaymentBuffer."Creditor No.";
-                    "Payment Reference" := TempPaymentBuffer."Payment Reference";
-                    "Exported to Payment File" := TempPaymentBuffer."Exported to Payment File";
-                    "Applies-to Ext. Doc. No." := TempPaymentBuffer."Applies-to Ext. Doc. No.";
+                    TempPaymentBuffer.CopyFieldsToGenJournalLine(GenJnlLine);
+
                     OnBeforeUpdateGnlJnlLineDimensionsFromTempBuffer(GenJnlLine, TempPaymentBuffer);
                     UpdateDimensions(GenJnlLine, TempPaymentBuffer);
                     Insert;
@@ -271,33 +346,35 @@ page 1190 "Create Payment"
         DimSetIDArr: array[10] of Integer;
     begin
         with GenJnlLine do begin
-            NewDimensionID := "Dimension Set ID";
+            IF "Dimension Set ID" = 0 then begin
+                NewDimensionID := "Dimension Set ID";
 
-            DimBuf.Reset;
-            DimBuf.DeleteAll;
-            DimBufMgt.GetDimensions(TempPaymentBuffer."Dimension Entry No.", DimBuf);
-            if DimBuf.FindSet then
-                repeat
-                    DimVal.Get(DimBuf."Dimension Code", DimBuf."Dimension Value Code");
-                    TempDimSetEntry."Dimension Code" := DimBuf."Dimension Code";
-                    TempDimSetEntry."Dimension Value Code" := DimBuf."Dimension Value Code";
-                    TempDimSetEntry."Dimension Value ID" := DimVal."Dimension Value ID";
-                    TempDimSetEntry.Insert;
-                until DimBuf.Next = 0;
-            NewDimensionID := DimMgt.GetDimensionSetID(TempDimSetEntry);
-            "Dimension Set ID" := NewDimensionID;
+                DimBuf.Reset();
+                DimBuf.DeleteAll();
+                DimBufMgt.GetDimensions(TempPaymentBuffer."Dimension Entry No.", DimBuf);
+                if DimBuf.FindSet then
+                    repeat
+                        DimVal.Get(DimBuf."Dimension Code", DimBuf."Dimension Value Code");
+                        TempDimSetEntry."Dimension Code" := DimBuf."Dimension Code";
+                        TempDimSetEntry."Dimension Value Code" := DimBuf."Dimension Value Code";
+                        TempDimSetEntry."Dimension Value ID" := DimVal."Dimension Value ID";
+                        TempDimSetEntry.Insert();
+                    until DimBuf.Next = 0;
+                NewDimensionID := DimMgt.GetDimensionSetID(TempDimSetEntry);
+                "Dimension Set ID" := NewDimensionID;
 
-            CreateDim(
-              DimMgt.TypeToTableID1("Account Type"), "Account No.",
-              DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
-              DATABASE::Job, "Job No.",
-              DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
-              DATABASE::Campaign, "Campaign No.");
-            if NewDimensionID <> "Dimension Set ID" then begin
-                DimSetIDArr[1] := "Dimension Set ID";
-                DimSetIDArr[2] := NewDimensionID;
-                "Dimension Set ID" :=
-                  DimMgt.GetCombinedDimensionSetID(DimSetIDArr, "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
+                CreateDim(
+                DimMgt.TypeToTableID1("Account Type"), "Account No.",
+                DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
+                DATABASE::Job, "Job No.",
+                DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
+                DATABASE::Campaign, "Campaign No.");
+                if NewDimensionID <> "Dimension Set ID" then begin
+                    DimSetIDArr[1] := "Dimension Set ID";
+                    DimSetIDArr[2] := NewDimensionID;
+                    "Dimension Set ID" :=
+                    DimMgt.GetCombinedDimensionSetID(DimSetIDArr, "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
+                end;
             end;
 
             DimMgt.GetDimensionSet(TempDimSetEntry, "Dimension Set ID");
@@ -314,17 +391,6 @@ page 1190 "Create Payment"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateGnlJnlLineDimensionsFromTempBuffer(var GenJournalLine: Record "Gen. Journal Line"; TempPaymentBuffer: Record "Payment Buffer" temporary)
     begin
-    end;
-
-    local procedure SetJournalTemplate()
-    var
-        GenJournalTemplate: Record "Gen. Journal Template";
-    begin
-        GenJournalTemplate.Reset;
-        GenJournalTemplate.SetRange(Type, GenJournalTemplate.Type::Payments);
-        GenJournalTemplate.SetRange(Recurring, false);
-        if GenJournalTemplate.FindFirst then
-            JournalTemplateName := GenJournalTemplate.Name;
     end;
 
     local procedure SetNextNo(GenJournalBatchNoSeries: Code[20])
@@ -367,7 +433,7 @@ page 1190 "Create Payment"
         CompanyInformation: Record "Company Information";
     begin
         if SummarizePerVend then begin
-            CompanyInformation.Get;
+            CompanyInformation.Get();
             exit(CompanyInformation.Name);
         end;
 
@@ -380,6 +446,15 @@ page 1190 "Create Payment"
             MessageToRecipientMsg,
             TempPaymentBuffer."Vendor Ledg. Entry Doc. Type",
             TempPaymentBuffer."Applies-to Ext. Doc. No."));
+    end;
+
+    local procedure BatchSelection(CurrentJnlTemplateName: Code[10]; var CurrentJnlBatchName: Code[10])
+    var
+        GenJournalBatch: Record "Gen. Journal Batch";
+    begin
+        GenJnlManagement.CheckTemplateName(CurrentJnlTemplateName, CurrentJnlBatchName);
+        GenJournalBatch.Get(CurrentJnlTemplateName, CurrentJnlBatchName);
+        SetNextNo(GenJournalBatch."No. Series");
     end;
 }
 

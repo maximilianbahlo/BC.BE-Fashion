@@ -170,7 +170,9 @@ report 492 "Copy Purchase Document"
 
     trigger OnPreReport()
     begin
-        PurchSetup.Get;
+        OnBeforePreReport();
+
+        PurchSetup.Get();
         CopyDocMgt.SetProperties(
           IncludeHeader, RecalculateLines, false, false, false, PurchSetup."Exact Cost Reversing Mandatory", false);
         CopyDocMgt.SetArchDocVal(DocNoOccurrence, DocVersionNo);
@@ -212,12 +214,12 @@ report 492 "Copy Purchase Document"
         DocType2: Option Quote,"Blanket Order","Order",Invoice,"Return Order","Credit Memo","Posted Receipt","Posted Invoice","Posted Return Shipment","Posted Credit Memo";
     begin
         if DocNo = '' then begin
-            FromPurchHeader.Init;
+            FromPurchHeader.Init();
             DocNoOccurrence := 0;
             DocVersionNo := 0;
         end else
             if DocNo <> FromPurchHeader."No." then begin
-                FromPurchHeader.Init;
+                FromPurchHeader.Init();
                 case DocType of
                     DocType::Quote,
                   DocType::"Blanket Order",
@@ -290,6 +292,8 @@ report 492 "Copy Purchase Document"
 
     local procedure LookupDocNo()
     begin
+        OnBeforeLookupDocNo(PurchHeader);
+
         case DocType of
             DocType::Quote,
           DocType::"Blanket Order",
@@ -337,7 +341,7 @@ report 492 "Copy Purchase Document"
 
     local procedure LookupPurchArchive()
     begin
-        FromPurchHeaderArchive.Reset;
+        FromPurchHeaderArchive.Reset();
         FromPurchHeaderArchive.FilterGroup := 0;
         FromPurchHeaderArchive.SetRange("Document Type", CopyDocMgt.ArchPurchHeaderDocType(DocType));
         FromPurchHeaderArchive.FilterGroup := 2;
@@ -438,6 +442,11 @@ report 492 "Copy Purchase Document"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupDocNo(var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeLookupPurchDoc(var FromPurchaseHeader: Record "Purchase Header"; PurchaseHeader: Record "Purchase Header")
     begin
     end;
@@ -454,6 +463,11 @@ report 492 "Copy Purchase Document"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeLookupPostedCrMemo(var FromPurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePreReport()
     begin
     end;
 

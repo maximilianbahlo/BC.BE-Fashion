@@ -308,7 +308,7 @@ page 5851 "Get Post.Doc - S.ShptLn Sbfrm"
         QtyNotReturned2: Decimal;
         RevUnitCostLCY2: Decimal;
     begin
-        TempSalesShptLine.Reset;
+        TempSalesShptLine.Reset();
         TempSalesShptLine.CopyFilters(Rec);
         TempSalesShptLine.SetRange("Document No.", "Document No.");
         if not TempSalesShptLine.FindFirst then begin
@@ -322,7 +322,7 @@ page 5851 "Get Post.Doc - S.ShptLn Sbfrm"
                 ShowRec := IsShowRec(SalesShptLine2);
                 if ShowRec then begin
                     TempSalesShptLine := SalesShptLine2;
-                    TempSalesShptLine.Insert;
+                    TempSalesShptLine.Insert();
                 end;
             until (SalesShptLine2.Next = 0) or ShowRec;
             QtyNotReturned := QtyNotReturned2;
@@ -333,7 +333,15 @@ page 5851 "Get Post.Doc - S.ShptLn Sbfrm"
     end;
 
     local procedure IsShowRec(SalesShptLine2: Record "Sales Shipment Line"): Boolean
+    var
+        IsHandled: Boolean;
+        ReturnValue: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeIsShowRec(Rec, SalesShptLine2, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
         with SalesShptLine2 do begin
             QtyNotReturned := 0;
             if RevQtyFilter and (Type = Type::" ") then
@@ -361,8 +369,8 @@ page 5851 "Get Post.Doc - S.ShptLn Sbfrm"
         Visible := NewVisible;
 
         if Visible then begin
-            TempSalesShptLine.Reset;
-            TempSalesShptLine.DeleteAll;
+            TempSalesShptLine.Reset();
+            TempSalesShptLine.DeleteAll();
         end;
     end;
 
@@ -393,6 +401,11 @@ page 5851 "Get Post.Doc - S.ShptLn Sbfrm"
     begin
         if not IsFirstDocLine then
             DocumentNoHideValue := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeIsShowRec(var SalesShipmentLine: Record "Sales Shipment Line"; var SalesShipmentLine2: Record "Sales Shipment Line"; var ReturnValue: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
 

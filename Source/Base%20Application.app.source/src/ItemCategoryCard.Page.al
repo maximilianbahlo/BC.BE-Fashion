@@ -37,16 +37,8 @@ page 5733 "Item Category Card"
                     ToolTip = 'Specifies the item category that this item category belongs to. Item attributes that are assigned to a parent item category also apply to the child item category.';
 
                     trigger OnValidate()
-                    var
-                        NewParentCategoryCode: Code[20];
                     begin
-                        if Code <> '' then begin
-                            NewParentCategoryCode := "Parent Category";
-                            Get(Code);
-                            if "Parent Category" <> NewParentCategoryCode then begin
-                                "Parent Category" := NewParentCategoryCode;
-                                Modify;
-                            end;
+                        if (Code <> '') and ("Parent Category" <> xRec."Parent Category") then begin
                             PersistCategoryAttributes;
                             UpdateItemCategoriesPresentationOrder := true;
                         end;

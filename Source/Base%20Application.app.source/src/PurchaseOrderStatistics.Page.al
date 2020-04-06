@@ -391,7 +391,7 @@ page 403 "Purchase Order Statistics"
                     trigger OnValidate()
                     begin
                         ActiveTab := ActiveTab::Prepayment;
-                        UpdatePrepmtAmount;
+                        UpdatePrepmtAmount();
                     end;
                 }
                 field(PrepmtVATAmount; PrepmtVATAmount)
@@ -413,6 +413,12 @@ page 403 "Purchase Order Statistics"
                     Caption = 'Prepmt. Amount Invoiced';
                     Editable = false;
                     ToolTip = 'Specifies the total prepayment amount that has been invoiced for the order.';
+
+                    trigger OnValidate()
+                    begin
+                        OnBeforeValidatePrepmtTotalAmount2(Rec, PrepmtTotalAmount, PrepmtTotalAmount2);
+                        UpdatePrepmtAmount();
+                    end;
                 }
                 field("TotalPurchLine[1].""Prepmt. Amt. Inv."""; TotalPurchLine[1]."Prepmt. Amt. Inv.")
                 {
@@ -491,13 +497,13 @@ page 403 "Purchase Order Statistics"
 
     trigger OnOpenPage()
     begin
-        PurchSetup.Get;
+        PurchSetup.Get();
         AllowInvDisc :=
           not (PurchSetup."Calc. Inv. Discount" and VendInvDiscRecExists("Invoice Disc. Code"));
         AllowVATDifference :=
           PurchSetup."Allow VAT Difference" and
           not ("Document Type" in ["Document Type"::Quote, "Document Type"::"Blanket Order"]);
-        OnOpenPageOnBeforeSetEditable(AllowInvDisc, AllowVATDifference);
+        OnOpenPageOnBeforeSetEditable(AllowInvDisc, AllowVATDifference, Rec);
         VATLinesFormIsEditable := AllowVATDifference or AllowInvDisc;
         CurrPage.Editable := VATLinesFormIsEditable;
     end;
@@ -573,7 +579,7 @@ page 403 "Purchase Order Statistics"
         Clear(TotalPurchLineLCY);
 
         for i := 1 to 3 do begin
-            TempPurchLine.DeleteAll;
+            TempPurchLine.DeleteAll();
             Clear(TempPurchLine);
             Clear(PurchPost);
             PurchPost.GetPurchLines(Rec, TempPurchLine, i - 1);
@@ -599,7 +605,7 @@ page 403 "Purchase Order Statistics"
                 TotalAmount2[i] := TotalPurchLine[i]."Amount Including VAT";
             end;
         end;
-        TempPurchLine.DeleteAll;
+        TempPurchLine.DeleteAll();
         Clear(TempPurchLine);
         PurchPostPrepayments.GetPurchLines(Rec, 0, TempPurchLine);
         PurchPostPrepayments.SumPrepmt(
@@ -867,7 +873,12 @@ page 403 "Purchase Order Statistics"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnOpenPageOnBeforeSetEditable(var AllowInvDisc: Boolean; var AllowVATDifference: Boolean)
+    local procedure OnOpenPageOnBeforeSetEditable(var AllowInvDisc: Boolean; var AllowVATDifference: Boolean; PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidatePrepmtTotalAmount2(PurchaseHeader: Record "Purchase Header"; var PrepmtTotalAmount: Decimal; var PrepmtTotalAmount2: Decimal)
     begin
     end;
 }

@@ -46,7 +46,7 @@ codeunit 5513 "Graph Mgt - Time Registration"
     var
         TimeSheetHeader: Record "Time Sheet Header";
     begin
-        TimeSheetHeader.Reset;
+        TimeSheetHeader.Reset();
         TimeSheetHeader.SetRange("Starting Date", StartingDate);
         TimeSheetHeader.SetRange("Resource No.", ResouceNo);
         if not TimeSheetHeader.FindFirst then begin
@@ -63,7 +63,7 @@ codeunit 5513 "Graph Mgt - Time Registration"
         TimeSheetDetail: Record "Time Sheet Detail";
         TimeSheetLineNo: Integer;
     begin
-        TimeSheetLine.Reset;
+        TimeSheetLine.Reset();
         TimeSheetLine.SetRange(Type, TimeSheetDetail.Type::Resource);
         TimeSheetLine.SetRange(Status, TimeSheetLine.Status::Open);
         TimeSheetLine.SetRange("Time Sheet No.", TimeSheetHeaderNo);
@@ -73,7 +73,7 @@ codeunit 5513 "Graph Mgt - Time Registration"
                     exit;
             until TimeSheetLine.Next = 0;
 
-        TimeSheetLine.Reset;
+        TimeSheetLine.Reset();
         TimeSheetLine.SetRange("Time Sheet No.", TimeSheetHeaderNo);
         if TimeSheetLine.FindLast then
             TimeSheetLineNo := TimeSheetLine."Line No." + 10000
@@ -91,6 +91,25 @@ codeunit 5513 "Graph Mgt - Time Registration"
         TimeSheetDetail.CopyFromTimeSheetLine(TimeSheetLine);
         TimeSheetDetail.Date := Date;
         TimeSheetDetail.Quantity := Quantity;
+        TimeSheetDetail.Insert(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure AddTimeSheetDetailWithDimensionSetAndJob(var TimeSheetDetail: Record "Time Sheet Detail"; TimeSheetLine: Record "Time Sheet Line"; Date: Date; Quantity: Decimal; DimensionSetID: Integer; JobID: Guid)
+    var
+        Job: Record Job;
+    begin
+        Clear(TimeSheetDetail);
+        TimeSheetDetail.CopyFromTimeSheetLine(TimeSheetLine);
+        TimeSheetDetail.Date := Date;
+        TimeSheetDetail.Quantity := Quantity;
+        TimeSheetDetail."Dimension Set ID" := DimensionSetID;
+
+        if Job.GetBySystemId(JobID) then begin
+            TimeSheetDetail."Job Id" := Job.Id;
+            TimeSheetDetail."Job No." := Job."No.";
+        end;
+
         TimeSheetDetail.Insert(true);
     end;
 

@@ -228,6 +228,19 @@ page 5853 "Get Pst.Doc-RtrnRcptLn Subform"
         DocumentNoOnFormat;
     end;
 
+    trigger OnFindRecord(Which: Text): Boolean
+    var
+        IsHandled: Boolean;
+        ReturnValue: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeFindRecord(Which, Rec, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
+        exit(true);
+    end;
+
     var
         ReturnRcptLine: Record "Return Receipt Line";
         TempReturnRcptLine: Record "Return Receipt Line" temporary;
@@ -236,7 +249,7 @@ page 5853 "Get Pst.Doc-RtrnRcptLn Subform"
 
     local procedure IsFirstDocLine(): Boolean
     begin
-        TempReturnRcptLine.Reset;
+        TempReturnRcptLine.Reset();
         TempReturnRcptLine.CopyFilters(Rec);
         TempReturnRcptLine.SetRange("Document No.", "Document No.");
         if not TempReturnRcptLine.FindFirst then begin
@@ -245,7 +258,7 @@ page 5853 "Get Pst.Doc-RtrnRcptLn Subform"
             if not ReturnRcptLine.FindFirst then
                 exit(false);
             TempReturnRcptLine := ReturnRcptLine;
-            TempReturnRcptLine.Insert;
+            TempReturnRcptLine.Insert();
         end;
 
         exit("Line No." = TempReturnRcptLine."Line No.");
@@ -278,6 +291,11 @@ page 5853 "Get Pst.Doc-RtrnRcptLn Subform"
     begin
         if not IsFirstDocLine then
             DocumentNoHideValue := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindRecord(Which: Text; var ReturnReceiptLine: Record "Return Receipt Line"; var ReturnValue: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
 

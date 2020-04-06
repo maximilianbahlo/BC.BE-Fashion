@@ -456,6 +456,7 @@ table 79 "Company Information"
             Caption = 'Show Chart On RoleCenter';
             ObsoleteState = Pending;
             ObsoleteReason = 'Only the Help and Chart Wrapper pages used this. The page has been changed to assume that this field is always set.';
+            ObsoleteTag = '15.0';
         }
         field(7603; "Sync with O365 Bus. profile"; Boolean)
         {
@@ -480,6 +481,7 @@ table 79 "Company Information"
             Caption = 'Id';
             ObsoleteState = Pending;
             ObsoleteReason = 'This functionality will be replaced by the systemID field';
+            ObsoleteTag = '15.0';
         }
         field(11000; "Area"; Code[10])
         {
@@ -498,15 +500,15 @@ table 79 "Company Information"
         }
         field(11003; "Sales Authorized No."; Code[8])
         {
-            Caption = 'Sales Authorized No.';
+            Caption = 'Sales Authorized No. (ASCII)';
         }
         field(11004; "Purch. Authorized No."; Code[8])
         {
-            Caption = 'Purch. Authorized No.';
+            Caption = 'Purch. Authorized No. (ASCII)';
         }
         field(11005; "Company No."; Text[10])
         {
-            Caption = 'Company No.';
+            Caption = 'Company No./Material No. (XML)';
         }
         field(11006; "Special Agreement"; Text[20])
         {
@@ -673,6 +675,8 @@ table 79 "Company Information"
         Modulus97 := 97;
         if (StrLen(IBANCode) <= 5) or (StrLen(IBANCode) > 34) then
             IBANError(OriginalIBANCode);
+        if IsDigit(IBANCode[1]) or IsDigit(IBANCode[2]) then
+            IBANError(OriginalIBANCode);
         ConvertIBAN(IBANCode);
         while StrLen(IBANCode) > 6 do
             IBANCode := CalcModulus(CopyStr(IBANCode, 1, 6), Modulus97) + CopyStr(IBANCode, 7);
@@ -708,62 +712,13 @@ table 79 "Company Information"
     local procedure ConvertLetter(var IBANCode: Code[100]; Letter: Code[1]; LetterPlace: Integer): Boolean
     var
         Letter2: Code[2];
+        LetterCharInt: Integer;
     begin
-        if (Letter >= 'A') and (Letter <= 'Z') then begin
-            case Letter of
-                'A':
-                    Letter2 := '10';
-                'B':
-                    Letter2 := '11';
-                'C':
-                    Letter2 := '12';
-                'D':
-                    Letter2 := '13';
-                'E':
-                    Letter2 := '14';
-                'F':
-                    Letter2 := '15';
-                'G':
-                    Letter2 := '16';
-                'H':
-                    Letter2 := '17';
-                'I':
-                    Letter2 := '18';
-                'J':
-                    Letter2 := '19';
-                'K':
-                    Letter2 := '20';
-                'L':
-                    Letter2 := '21';
-                'M':
-                    Letter2 := '22';
-                'N':
-                    Letter2 := '23';
-                'O':
-                    Letter2 := '24';
-                'P':
-                    Letter2 := '25';
-                'Q':
-                    Letter2 := '26';
-                'R':
-                    Letter2 := '27';
-                'S':
-                    Letter2 := '28';
-                'T':
-                    Letter2 := '29';
-                'U':
-                    Letter2 := '30';
-                'V':
-                    Letter2 := '31';
-                'W':
-                    Letter2 := '32';
-                'X':
-                    Letter2 := '33';
-                'Y':
-                    Letter2 := '34';
-                'Z':
-                    Letter2 := '35';
-            end;
+        // CFR assumes letter to number conversion where A = 10, B = 11, ... , Y = 34, Z = 35
+        // We must ignore country alphabet feature like Estonian
+        LetterCharInt := Letter[1];
+        if LetterCharInt in [65 .. 90] then begin
+            Letter2 := Format(LetterCharInt - 55, 9);
             if LetterPlace = 1 then
                 IBANCode := Letter2 + CopyStr(IBANCode, 2)
             else begin
@@ -775,10 +730,18 @@ table 79 "Company Information"
             end;
             exit(true);
         end;
-        if (Letter >= '0') and (Letter <= '9') then
+        if IsDigit(Letter[1]) then
             exit(false);
 
         IBANError(IBANCode);
+    end;
+
+    local procedure IsDigit(LetterChar: Char): Boolean
+    var
+        Letter: Code[1];
+    begin
+        Letter[1] := LetterChar;
+        exit((Letter >= '0') and (Letter <= '9'))
     end;
 
     local procedure IBANError(WrongIBAN: Text)

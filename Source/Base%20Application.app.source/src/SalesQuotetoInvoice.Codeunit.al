@@ -29,16 +29,16 @@ codeunit 1305 "Sales-Quote to Invoice"
 
         SalesInvoiceHeader := Rec;
 
-        SalesInvoiceLine.LockTable;
+        SalesInvoiceLine.LockTable();
 
         CreateSalesInvoiceHeader(SalesInvoiceHeader, Rec);
         CreateSalesInvoiceLines(SalesInvoiceHeader, Rec);
         OnAfterInsertAllSalesInvLines(SalesInvoiceLine, Rec);
 
-        SalesSetup.Get;
+        SalesSetup.Get();
         if SalesSetup."Default Posting Date" = SalesSetup."Default Posting Date"::"No Date" then begin
             SalesInvoiceHeader."Posting Date" := 0D;
-            SalesInvoiceHeader.Modify;
+            SalesInvoiceHeader.Modify();
         end;
         UpdateEmailParameters(SalesInvoiceHeader);
         UpdateCouponClaims(SalesInvoiceHeader);
@@ -48,7 +48,7 @@ codeunit 1305 "Sales-Quote to Invoice"
         DeleteLinks;
         Delete;
 
-        Commit;
+        Commit();
         Clear(CustCheckCrLimit);
 
         OnAfterOnRun(Rec, SalesInvoiceHeader);
@@ -82,7 +82,7 @@ codeunit 1305 "Sales-Quote to Invoice"
                 SalesInvoiceHeader."Posting Date" := WorkDate;
             SalesInvoiceHeader.InitFromSalesHeader(SalesQuoteHeader);
             OnBeforeInsertSalesInvoiceHeader(SalesInvoiceHeader, SalesQuoteHeader);
-            SalesInvoiceHeader.Modify;
+            SalesInvoiceHeader.Modify();
         end;
     end;
 
@@ -90,28 +90,33 @@ codeunit 1305 "Sales-Quote to Invoice"
     var
         SalesQuoteLine: Record "Sales Line";
         SalesInvoiceLine: Record "Sales Line";
+        IsHandled: Boolean;
     begin
         with SalesQuoteHeader do begin
-            SalesQuoteLine.Reset;
+            SalesQuoteLine.Reset();
             SalesQuoteLine.SetRange("Document Type", "Document Type");
             SalesQuoteLine.SetRange("Document No.", "No.");
-
+            OnAfterSalesQuoteLineSetFilters(SalesQuoteLine);
             if SalesQuoteLine.FindSet then
                 repeat
-                    SalesInvoiceLine := SalesQuoteLine;
-                    SalesInvoiceLine."Document Type" := SalesInvoiceHeader."Document Type";
-                    SalesInvoiceLine."Document No." := SalesInvoiceHeader."No.";
-                    if SalesInvoiceLine."No." <> '' then
-                        SalesInvoiceLine.DefaultDeferralCode;
-                    SalesInvoiceLine.InitQtyToShip;
-                    OnBeforeInsertSalesInvoiceLine(SalesQuoteLine, SalesQuoteHeader, SalesInvoiceLine, SalesInvoiceHeader);
-                    SalesInvoiceLine.Insert;
-                    OnAfterInsertSalesInvoiceLine(SalesQuoteLine, SalesQuoteHeader, SalesInvoiceLine, SalesInvoiceHeader);
+                    IsHandled := false;
+                    OnBeforeCreateSalesInvoiceLineLoop(SalesQuoteLine, SalesQuoteHeader, SalesInvoiceHeader, IsHandled);
+                    if not IsHandled then begin
+                        SalesInvoiceLine := SalesQuoteLine;
+                        SalesInvoiceLine."Document Type" := SalesInvoiceHeader."Document Type";
+                        SalesInvoiceLine."Document No." := SalesInvoiceHeader."No.";
+                        if SalesInvoiceLine."No." <> '' then
+                            SalesInvoiceLine.DefaultDeferralCode;
+                        SalesInvoiceLine.InitQtyToShip;
+                        OnBeforeInsertSalesInvoiceLine(SalesQuoteLine, SalesQuoteHeader, SalesInvoiceLine, SalesInvoiceHeader);
+                        SalesInvoiceLine.Insert();
+                        OnAfterInsertSalesInvoiceLine(SalesQuoteLine, SalesQuoteHeader, SalesInvoiceLine, SalesInvoiceHeader);
+                    end;
                 until SalesQuoteLine.Next = 0;
 
             MoveLineCommentsToSalesInvoice(SalesInvoiceHeader, SalesQuoteHeader);
 
-            SalesQuoteLine.DeleteAll;
+            SalesQuoteLine.DeleteAll();
         end;
     end;
 
@@ -131,7 +136,7 @@ codeunit 1305 "Sales-Quote to Invoice"
     begin
         EmailParameter.SetRange("Document No", SalesHeader."Quote No.");
         EmailParameter.SetRange("Document Type", SalesHeader."Document Type"::Quote);
-        EmailParameter.DeleteAll;
+        EmailParameter.DeleteAll();
     end;
 
     local procedure UpdateCouponClaims(SalesHeader: Record "Sales Header")
@@ -168,12 +173,23 @@ codeunit 1305 "Sales-Quote to Invoice"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterSalesQuoteLineSetFilters(var SalesQuoteLine: Record "Sales Line");
+
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeOnRun(var SalesHeader: Record "Sales Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertSalesInvoiceLine(SalesQuoteLine: Record "Sales Line"; SalesQuoteHeader: Record "Sales Header"; var SalesInvoiceLine: Record "Sales Line"; SalesInvoiceHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesInvoiceLineLoop(var SalesQuoteLine: Record "Sales Line"; var SalesQuoteHeader: Record "Sales Header"; var SalesInvoiceHeader: Record "Sales Header"; var IsHandled: Boolean);
     begin
     end;
 

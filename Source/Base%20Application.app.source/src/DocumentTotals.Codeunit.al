@@ -57,7 +57,7 @@ codeunit 57 "Document Totals"
 
         SalesSetup.GetRecordOnce;
         TotalSalesLine2.Copy(TotalSalesLine);
-        TotalSalesLine2.Reset;
+        TotalSalesLine2.Reset();
         TotalSalesLine2.SetRange("Document Type", TotalSalesHeader."Document Type");
         TotalSalesLine2.SetRange("Document No.", TotalSalesHeader."No.");
         OnCalculateSalesSubPageTotalsOnAfterSetFilters(TotalSalesLine2, TotalSalesHeader);
@@ -106,6 +106,8 @@ codeunit 57 "Document Totals"
             SalesInvoiceHeader.CalcFields(Amount, "Amount Including VAT", "Invoice Discount Amount");
             VATAmount := SalesInvoiceHeader."Amount Including VAT" - SalesInvoiceHeader.Amount;
         end;
+
+        OnAfterCalculatePostedSalesInvoiceTotals(SalesInvoiceHeader, SalesInvoiceLine, VATAmount);
     end;
 
     procedure CalculatePostedSalesCreditMemoTotals(var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var VATAmount: Decimal; SalesCrMemoLine: Record "Sales Cr.Memo Line")
@@ -114,6 +116,8 @@ codeunit 57 "Document Totals"
             SalesCrMemoHeader.CalcFields(Amount, "Amount Including VAT", "Invoice Discount Amount");
             VATAmount := SalesCrMemoHeader."Amount Including VAT" - SalesCrMemoHeader.Amount;
         end;
+
+        OnAfterCalculatePostedSalesCreditMemoTotals(SalesCrMemoHeader, SalesCrMemoLine, VATAmount);
     end;
 
     procedure CalcTotalPurchAmountOnlyDiscountAllowed(PurchLine: Record "Purchase Line"): Decimal
@@ -197,14 +201,12 @@ codeunit 57 "Document Totals"
           PurchaseHeader, TempPurchaseLine, 0, TempTotalPurchaseLine, TempTotalPurchaseLineLCY, VATAmount, VATAmountText);
     end;
 
-    [Scope('OnPrem')]
     procedure RefreshSalesLine(var SalesLine: Record "Sales Line")
     begin
         if NeedRefreshSalesLine and (SalesLine."Line No." <> 0) then
             if SalesLine.Find then;
     end;
 
-    [Scope('OnPrem')]
     procedure RefreshPurchaseLine(var PurchaseLine: Record "Purchase Line")
     begin
         if NeedRefreshPurchaseLine and (PurchaseLine."Line No." <> 0) then
@@ -308,13 +310,11 @@ codeunit 57 "Document Totals"
         SalesRedistributeInvoiceDiscountAmounts(TempSalesLine, VATAmount, TempSalesLineTotal);
     end;
 
-    [Scope('OnPrem')]
     procedure SalesDocTotalsNotUpToDate()
     begin
         TotalsUpToDate := false;
     end;
 
-    [Scope('OnPrem')]
     procedure SalesCheckIfDocumentChanged(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line")
     begin
         if (SalesLine."Document No." <> xSalesLine."Document No.") or
@@ -326,9 +326,10 @@ codeunit 57 "Document Totals"
            (SalesLine."Currency Code" <> xSalesLine."Currency Code")
         then
             TotalsUpToDate := false;
+
+        OnAfterSalesCheckIfDocumentChanged(SalesLine, xSalesLine, TotalsUpToDate);
     end;
 
-    [Scope('OnPrem')]
     procedure SalesCheckAndClearTotals(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; var TotalSalesLine: Record "Sales Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal)
     begin
         SalesLine.FilterGroup(4);
@@ -343,11 +344,16 @@ codeunit 57 "Document Totals"
         SalesLine.FilterGroup(0);
     end;
 
-    [Scope('OnPrem')]
     procedure SalesDeltaUpdateTotals(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; var TotalSalesLine: Record "Sales Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal)
     var
         InvDiscountBaseAmount: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSalesDeltaUpdateTotals(SalesLine, xSalesLine, TotalSalesLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct, IsHandled);
+        if IsHandled then
+            exit;
+
         TotalSalesLine."Line Amount" += SalesLine."Line Amount" - xSalesLine."Line Amount";
         TotalSalesLine."Amount Including VAT" += SalesLine."Amount Including VAT" - xSalesLine."Amount Including VAT";
         TotalSalesLine.Amount += SalesLine.Amount - xSalesLine.Amount;
@@ -363,6 +369,8 @@ codeunit 57 "Document Totals"
             else
                 InvoiceDiscountPct := Round(100 * InvoiceDiscountAmount / InvDiscountBaseAmount, 0.00001);
         end;
+
+        OnAfterSalesDeltaUpdateTotals(SalesLine, xSalesLine, TotalSalesLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
     end;
 
     procedure PurchaseUpdateTotalsControls(CurrentPurchaseLine: Record "Purchase Line"; var TotalPurchaseHeader: Record "Purchase Header"; var TotalsPurchaseLine: Record "Purchase Line"; var RefreshMessageEnabled: Boolean; var ControlStyle: Text; var RefreshMessageText: Text; var InvDiscAmountEditable: Boolean; var VATAmount: Decimal)
@@ -465,13 +473,11 @@ codeunit 57 "Document Totals"
         PurchaseRedistributeInvoiceDiscountAmounts(TempPurchaseLine, VATAmount, TempPurchaseLineTotal);
     end;
 
-    [Scope('OnPrem')]
     procedure PurchaseDocTotalsNotUpToDate()
     begin
         TotalsUpToDate := false;
     end;
 
-    [Scope('OnPrem')]
     procedure PurchaseCheckIfDocumentChanged(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
     begin
         if (PurchaseLine."Document No." <> xPurchaseLine."Document No.") or
@@ -483,9 +489,10 @@ codeunit 57 "Document Totals"
            (PurchaseLine."Currency Code" <> xPurchaseLine."Currency Code")
         then
             TotalsUpToDate := false;
+
+        OnAfterPurchaseCheckIfDocumentChanged(PurchaseLine, xPurchaseLine, TotalsUpToDate);
     end;
 
-    [Scope('OnPrem')]
     procedure PurchaseCheckAndClearTotals(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; var TotalPurchaseLine: Record "Purchase Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal)
     begin
         PurchaseLine.FilterGroup(4);
@@ -500,7 +507,6 @@ codeunit 57 "Document Totals"
         PurchaseLine.FilterGroup(0);
     end;
 
-    [Scope('OnPrem')]
     procedure PurchaseDeltaUpdateTotals(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; var TotalPurchaseLine: Record "Purchase Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal)
     var
         InvDiscountBaseAmount: Decimal;
@@ -520,6 +526,8 @@ codeunit 57 "Document Totals"
             else
                 InvoiceDiscountPct := Round(100 * InvoiceDiscountAmount / InvDiscountBaseAmount, 0.00001);
         end;
+
+        OnAfterPurchDeltaUpdateTotals(PurchaseLine, xPurchaseLine, TotalPurchaseLine, VATAmount, InvoiceDiscountAmount, InvoiceDiscountPct);
     end;
 
     procedure CalculatePurchasePageTotals(var TotalPurchaseLine: Record "Purchase Line"; var VATAmount: Decimal; var PurchaseLine: Record "Purchase Line")
@@ -552,7 +560,7 @@ codeunit 57 "Document Totals"
 
         PurchasesPayablesSetup.GetRecordOnce;
         TotalPurchaseLine2.Copy(TotalPurchaseLine);
-        TotalPurchaseLine2.Reset;
+        TotalPurchaseLine2.Reset();
         TotalPurchaseLine2.SetRange("Document Type", TotalPurchaseHeader."Document Type");
         TotalPurchaseLine2.SetRange("Document No.", TotalPurchaseHeader."No.");
 
@@ -662,7 +670,7 @@ codeunit 57 "Document Totals"
         GLSetup: Record "General Ledger Setup";
     begin
         if CurrencyCode = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             CurrencyCode := GLSetup.GetCurrencyCode(CurrencyCode);
         end;
 
@@ -796,12 +804,27 @@ codeunit 57 "Document Totals"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCalculatePostedSalesInvoiceTotals(var SalesInvoiceHeader: Record "Sales Invoice Header"; SalesInvoiceLine: Record "Sales Invoice Line"; var VATAmount: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalculatePostedSalesCreditMemoTotals(var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesCrMemoLine: Record "Sales Cr.Memo Line"; var VATAmount: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCalculateSalesSubPageTotals(var TotalSalesHeader: Record "Sales Header"; var TotalSalesLine: Record "Sales Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal; var TotalSalesLine2: Record "Sales Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalculatePurchaseSubPageTotals(var TotalPurchHeader: Record "Purchase Header"; var TotalPurchLine: Record "Purchase Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal; var TotalPurchaseLine2: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSalesCheckIfDocumentChanged(SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; var TotalsUpToDate: Boolean)
     begin
     end;
 
@@ -816,12 +839,32 @@ codeunit 57 "Document Totals"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterPurchaseCheckIfDocumentChanged(PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; var TotalsUpToDate: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterPurchaseLineSetFilters(var TotalPurchaseLine: Record "Purchase Line"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPurchaseRedistributeInvoiceDiscountAmounts(var TempPurchaseLine: Record "Purchase Line" temporary; var TempTotalPurchaseLine: Record "Purchase Line" temporary; var VATAmount: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPurchDeltaUpdateTotals(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; var TotalPurchaseLine: Record "Purchase Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSalesDeltaUpdateTotals(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; var TotalSalesLine: Record "Sales Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSalesDeltaUpdateTotals(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; var TotalSalesLine: Record "Sales Line"; var VATAmount: Decimal; var InvoiceDiscountAmount: Decimal; var InvoiceDiscountPct: Decimal; var IsHandled: Boolean)
     begin
     end;
 

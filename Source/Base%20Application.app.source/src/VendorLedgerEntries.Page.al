@@ -645,10 +645,10 @@ page 29 "Vendor Ledger Entries"
         GLSetup: Record "General Ledger Setup";
         PurchSetup: Record "Purchases & Payables Setup";
     begin
-        GLSetup.Get;
+        GLSetup.Get();
         AmountVisible := not (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Debit/Credit Only");
         DebitCreditVisible := not (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
-        PurchSetup.Get;
+        PurchSetup.Get();
         VendNameVisible := PurchSetup."Copy Vendor Name to Entries";
     end;
 
@@ -658,12 +658,7 @@ page 29 "Vendor Ledger Entries"
         JournalTemplateName: Code[10];
         JournalBatchName: Code[10];
     begin
-        GenJournalTemplate.Reset;
-        GenJournalTemplate.SetRange(Type, GenJournalTemplate.Type::Payments);
-        GenJournalTemplate.SetRange(Recurring, false);
-        if GenJournalTemplate.FindFirst then
-            JournalTemplateName := GenJournalTemplate.Name;
-
+        JournalTemplateName := CreatePayment.GetTemplateName;
         JournalBatchName := CreatePayment.GetBatchNumber;
 
         GenJournalTemplate.Get(JournalTemplateName);

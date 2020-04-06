@@ -107,7 +107,8 @@ table 7347 "Internal Movement Line"
 
             trigger OnValidate()
             begin
-                "Qty. (Base)" := UOMMgt.CalcBaseQty(Quantity, "Qty. per Unit of Measure");
+                "Qty. (Base)" :=
+                    UOMMgt.CalcBaseQty("Item No.", "Variant Code", "Unit of Measure Code", Quantity, "Qty. per Unit of Measure");
 
                 if CurrFieldNo = FieldNo(Quantity) then
                     CheckBinContentQty;
@@ -365,22 +366,18 @@ table 7347 "Internal Movement Line"
         BinContent.FilterGroup(2);
         BinContent.SetRange("Location Code", "Location Code");
         BinContent.FilterGroup(0);
-        BinContent."Location Code" := "Location Code";
-        BinContent."Bin Code" := "From Bin Code";
-        BinContent."Item No." := "Item No.";
+        BinContent.SetFilter("Item No.", "Item No.");
         if "Variant Code" <> '' then begin
             TestField("Item No.");
-            BinContent."Variant Code" := "Variant Code";
+            BinContent.SetRange("Variant Code", "Variant Code");
         end;
-        if "Unit of Measure Code" <> '' then begin
+        if "Unit of Measure Code" <> '' then
             TestField("Item No.");
-            BinContent."Unit of Measure Code" := "Unit of Measure Code";
-        end;
         if PAGE.RunModal(0, BinContent) = ACTION::LookupOK then begin
             if BinContent."Block Movement" in [BinContent."Block Movement"::Outbound, BinContent."Block Movement"::All]
             then
                 BinContent.FieldError("Block Movement");
-            Validate("Location Code", BinContent."Location Code");
+            Validate("Location Code");
             Validate(Quantity, 0);
             Validate("From Bin Code", BinContent."Bin Code");
             Validate("Item No.", BinContent."Item No.");
@@ -453,11 +450,8 @@ table 7347 "Internal Movement Line"
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         SourceQuantityArray: array[2] of Decimal;
         UndefinedQtyArray: array[2] of Decimal;
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
     begin
-        ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.", WhseSNRequired, WhseLNRequired, false);
-        if WhseSNRequired or WhseLNRequired then begin
+        if ItemTrackingMgt.GetWhseItemTrkgSetup("Item No.") then begin
             WhseWorksheetLine.InitLineWithItem(
               WhseWorksheetLine."Whse. Document Type"::"Internal Movement", "No.", "Line No.",
               "Location Code", "Item No.", "Variant Code",
@@ -476,7 +470,7 @@ table 7347 "Internal Movement Line"
         LowerLineNo: Integer;
     begin
         InternalMovementLine.SetRange("No.", InternalMovementHeader."No.");
-        if InternalMovementHeader."Sorting Method" <> InternalMovementHeader."Sorting Method"::" " then
+        if InternalMovementHeader."Sorting Method" <> InternalMovementHeader."Sorting Method"::None then
             exit(GetLastLineNo + 10000);
 
         InternalMovementLine."No." := InternalMovementHeader."No.";
@@ -522,7 +516,7 @@ table 7347 "Internal Movement Line"
 
         InternalMovementLine.SetRange("No.", "No.");
         case InternalMovementHeader."Sorting Method" of
-            InternalMovementHeader."Sorting Method"::" ":
+            InternalMovementHeader."Sorting Method"::None:
                 InternalMovementLine.SetCurrentKey("No.", "Line No.");
             InternalMovementHeader."Sorting Method"::Item:
                 InternalMovementLine.SetCurrentKey("No.", "Item No.");

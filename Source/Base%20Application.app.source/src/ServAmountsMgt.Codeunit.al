@@ -28,7 +28,7 @@ codeunit 5986 "Serv-Amounts Mgt."
     begin
         RoundingLineIsInserted := false;
         GetCurrency(CurrencyCode, Currency);
-        SalesSetup.Get;
+        SalesSetup.Get();
         IsInitialized := true;
     end;
 
@@ -163,9 +163,11 @@ codeunit 5986 "Serv-Amounts Mgt."
               InvPostingBuffer[2].Quantity + InvPostingBuffer[1].Quantity;
             if not InvPostingBuffer[1]."System-Created Entry" then
                 InvPostingBuffer[2]."System-Created Entry" := false;
-            InvPostingBuffer[2].Modify;
+            InvPostingBuffer[2].Modify();
         end else
-            InvPostingBuffer[1].Insert;
+            InvPostingBuffer[1].Insert();
+
+        OnAfterUpdateInvPostBuffer(InvPostingBuffer[1]);
     end;
 
     procedure DivideAmount(QtyType: Option General,Invoicing,Shipping; ServLineQty: Decimal; var ServiceHeader: Record "Service Header"; var ServiceLine: Record "Service Line"; var TempVATAmountLine: Record "VAT Amount Line"; var TempVATAmountLineRemainder: Record "VAT Amount Line")
@@ -191,8 +193,8 @@ codeunit 5986 "Serv-Amounts Mgt."
                     "VAT %" := TempVATAmountLine."VAT %";
                 TempVATAmountLineRemainder := TempVATAmountLine;
                 if not TempVATAmountLineRemainder.Find then begin
-                    TempVATAmountLineRemainder.Init;
-                    TempVATAmountLineRemainder.Insert;
+                    TempVATAmountLineRemainder.Init();
+                    TempVATAmountLineRemainder.Insert();
                 end;
 
                 case QtyType of
@@ -287,7 +289,7 @@ codeunit 5986 "Serv-Amounts Mgt."
                           TempVATAmountLineRemainder."VAT Amount" - "Amount Including VAT" + Amount;
                     end;
 
-                TempVATAmountLineRemainder.Modify;
+                TempVATAmountLineRemainder.Modify();
             end;
 
         OnAfterDivideAmount(ServiceHeader, ServiceLine, QtyType, ServLineQty, TempVATAmountLine, TempVATAmountLineRemainder);
@@ -553,26 +555,31 @@ codeunit 5986 "Serv-Amounts Mgt."
         LastLineRetrieved: Boolean;
         AdjCostLCY: Decimal;
         BiggestLineNo: Integer;
+        IsHandled: Boolean;
     begin
         TotalAdjCostLCY := 0;
         if not IsInitialized then
             Initialize(ServHeader."Currency Code");
-        TempVATAmountLineRemainder.DeleteAll;
+        TempVATAmountLineRemainder.DeleteAll();
         OldServLine.CalcVATAmountLines(QtyType, ServHeader, OldServLine, TempVATAmountLine, false);
         with ServHeader do begin
-            GLSetup.Get;
-            SalesSetup.Get;
+            GLSetup.Get();
+            SalesSetup.Get();
             GetCurrency("Currency Code", Currency);
             OldServLine.SetRange("Document Type", "Document Type");
             OldServLine.SetRange("Document No.", "No.");
-            case QtyType of
-                QtyType::ServLineItems:
-                    OldServLine.SetRange(Type, OldServLine.Type::Item);
-                QtyType::ServLineResources:
-                    OldServLine.SetRange(Type, OldServLine.Type::Resource);
-                QtyType::ServLineCosts:
-                    OldServLine.SetFilter(Type, '%1|%2', OldServLine.Type::Cost, OldServLine.Type::"G/L Account");
-            end;
+
+            IsHandled := false;
+            OnSumServiceLines2OnBeforeSetTypeFilters(OldServLine, ServHeader, QtyType, IsHandled);
+            if not IsHandled then
+                case QtyType of
+                    QtyType::ServLineItems:
+                        OldServLine.SetRange(Type, OldServLine.Type::Item);
+                    QtyType::ServLineResources:
+                        OldServLine.SetRange(Type, OldServLine.Type::Resource);
+                    QtyType::ServLineCosts:
+                        OldServLine.SetFilter(Type, '%1|%2', OldServLine.Type::Cost, OldServLine.Type::"G/L Account");
+                end;
 
             RoundingLineIsInserted := false;
             if OldServLine.Find('-') then
@@ -633,7 +640,7 @@ codeunit 5986 "Serv-Amounts Mgt."
                     end;
                     if InsertServLine then begin
                         NewServLine := ServLine;
-                        if NewServLine.Insert then;
+                        if NewServLine.Insert() then;
                     end;
                     if RoundingLineInserted then
                         LastLineRetrieved := true
@@ -742,6 +749,11 @@ codeunit 5986 "Serv-Amounts Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateInvPostBuffer(var InvoicePostBuffer: Record "Invoice Post. Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeDivideAmount(var ServiceHeader: Record "Service Header"; var ServiceLine: Record "Service Line"; QtyType: Option General,Invoicing,Shipping; ServLineQty: Decimal; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary)
     begin
     end;
@@ -763,6 +775,11 @@ codeunit 5986 "Serv-Amounts Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnRoundAmountOnBeforeIncrAmount(var ServiceLine: Record "Service Line"; TotalServiceLine: Record "Service Line"; TotalServiceLineLCY: Record "Service Line"; UseDate: Date; NoVAT: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSumServiceLines2OnBeforeSetTypeFilters(var ServiceLine: Record "Service Line"; ServiceHeader: Record "Service Header"; QtyType: Option; var IsHandled: Boolean)
     begin
     end;
 }

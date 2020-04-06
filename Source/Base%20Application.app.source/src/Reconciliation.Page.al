@@ -55,7 +55,7 @@ page 345 Reconciliation
     begin
         GenJnlLine.Copy(NewGenJnlLine);
         Heading := GenJnlLine."Journal Batch Name";
-        DeleteAll;
+        DeleteAll();
         GLAcc.SetCurrentKey("Reconciliation Account");
         GLAcc.SetRange("Reconciliation Account", true);
         if GLAcc.Find('-') then
@@ -77,6 +77,8 @@ page 345 Reconciliation
 
     local procedure SaveNetChange(AccType: Integer; AccNo: Code[20]; NetChange: Decimal)
     begin
+        OnBeforeSaveNetChange(Rec, GenJnlLine, AccType, AccNo, NetChange);
+
         if AccNo = '' then
             exit;
         case AccType of
@@ -106,13 +108,14 @@ page 345 Reconciliation
         Modify;
     end;
 
-    local procedure InsertGLAccNetChange()
+    procedure InsertGLAccNetChange()
     begin
         GLAcc.CalcFields("Balance at Date");
         Init;
         "No." := GLAcc."No.";
         Name := GLAcc.Name;
         "Balance after Posting" := GLAcc."Balance at Date";
+        OnBeforeGLAccountNetChange(Rec);
         Insert;
     end;
 
@@ -123,12 +126,22 @@ page 345 Reconciliation
         OldGLAccountNetChange := Rec;
         FindSet;
         repeat
-            GLAccountNetChange.Init;
+            GLAccountNetChange.Init();
             GLAccountNetChange := Rec;
-            GLAccountNetChange.Insert;
+            GLAccountNetChange.Insert();
         until Next = 0;
 
         Rec := OldGLAccountNetChange;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGLAccountNetChange(var GLAccountNetChange: Record "G/L Account Net Change")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSaveNetChange(var GLAccountNetChange: Record "G/L Account Net Change"; GenJnlLine: Record "Gen. Journal Line"; AccType: Integer; AccNo: Code[20]; var NetChange: Decimal)
+    begin
     end;
 }
 

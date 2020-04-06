@@ -224,7 +224,7 @@ page 507 "Blanket Sales Order"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                 }
                 field("Payment Terms Code"; "Payment Terms Code")
@@ -485,8 +485,11 @@ page 507 "Blanket Sales Order"
                                     if "Bill-to Customer No." <> xRec."Bill-to Customer No." then
                                         SetRange("Bill-to Customer No.");
 
+                                CurrPage.SaveRecord;
                                 if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                                     SalesCalcDiscByType.ApplyDefaultInvoiceDiscount(0, Rec);
+
+                                CurrPage.Update(false);
                             end;
                         }
                         field("Bill-to Address"; "Bill-to Address")
@@ -963,6 +966,26 @@ page 507 "Blanket Sales Order"
                     DocPrint.PrintSalesHeader(Rec);
                 end;
             }
+            action(AttachAsPDF)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Attach as PDF';
+                Image = PrintAttachment;
+                Promoted = true;
+                PromotedCategory = Category6;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                ToolTip = 'Create a PDF file and attach it to the document.';
+
+                trigger OnAction()
+                var
+                    SalesHeader: Record "Sales Header";
+                begin
+                    SalesHeader := Rec;
+                    SalesHeader.SetRecFilter();
+                    DocPrint.PrintSalesHeaderToDocumentAttachment(SalesHeader);
+                end;
+            }
             group("Request Approval")
             {
                 Caption = 'Request Approval';
@@ -1035,7 +1058,7 @@ page 507 "Blanket Sales Order"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        xRec.Init;
+        xRec.Init();
         "Responsibility Center" := UserMgt.GetSalesFilter;
         if (not DocNoVisible) and ("No." = '') then
             SetSellToCustomerFromFilter;
@@ -1066,9 +1089,11 @@ page 507 "Blanket Sales Order"
         OpenApprovalEntriesExist: Boolean;
         ShowWorkflowStatus: Boolean;
         CanCancelApprovalForRecord: Boolean;
+        EmptyShipToCodeErr: Label 'The Code field can only be empty if you select Custom Address in the Ship-to field.';
+
+    protected var
         ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address";
         BillToOptions: Option "Default (Customer)","Another Customer","Custom Address";
-        EmptyShipToCodeErr: Label 'The Code field can only be empty if you select Custom Address in the Ship-to field.';
 
     local procedure ApproveCalcInvDisc()
     begin

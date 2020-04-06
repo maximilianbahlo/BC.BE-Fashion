@@ -27,14 +27,16 @@ codeunit 5876 "Phys. Invt. Rec.-Finish"
         NoOfOrderLines: Integer;
 
     procedure "Code"()
+    var
+        IsHandled: Boolean;
     begin
-        InvtSetup.Get;
+        InvtSetup.Get();
         with PhysInvtRecordHeader do begin
             TestField("Order No.");
             TestField("Recording No.");
             TestField(Status, Status::Open);
 
-            PhysInvtRecordLine.Reset;
+            PhysInvtRecordLine.Reset();
             PhysInvtRecordLine.SetRange("Order No.", "Order No.");
             PhysInvtRecordLine.SetRange("Recording No.", "Recording No.");
             PhysInvtRecordLine.SetFilter("Item No.", '<>%1', '');
@@ -45,9 +47,9 @@ codeunit 5876 "Phys. Invt. Rec.-Finish"
               '#1#################################\\' + FinishingLinesMsg);
             Window.Update(1, StrSubstNo('%1 %2', TableCaption, "Order No."));
 
-            PhysInvtOrderHeader.LockTable;
-            PhysInvtOrderLine.LockTable;
-            PhysInvtOrderLine.Reset;
+            PhysInvtOrderHeader.LockTable();
+            PhysInvtOrderLine.LockTable();
+            PhysInvtOrderLine.Reset();
             PhysInvtOrderLine.SetRange("Document No.", "Order No.");
             if PhysInvtOrderLine.FindLast then
                 NextOrderLineNo := PhysInvtOrderLine."Line No." + 10000
@@ -57,7 +59,7 @@ codeunit 5876 "Phys. Invt. Rec.-Finish"
             PhysInvtOrderHeader.Get("Order No.");
 
             LineCount := 0;
-            PhysInvtRecordLine.Reset;
+            PhysInvtRecordLine.Reset();
             PhysInvtRecordLine.SetRange("Order No.", "Order No.");
             PhysInvtRecordLine.SetRange("Recording No.", "Recording No.");
             if PhysInvtRecordLine.Find('-') then
@@ -80,18 +82,20 @@ codeunit 5876 "Phys. Invt. Rec.-Finish"
                                 PhysInvtRecordLine.TestField("Location Code");
                             PhysInvtRecordLine.TestField("Bin Code", '');
                         end;
-                        NoOfOrderLines :=
-                          PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
-                            PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code",
-                            PhysInvtRecordLine."Location Code", PhysInvtRecordLine."Bin Code",
-                            ErrorText,
-                            PhysInvtOrderLine);
+                        IsHandled := false;
+                        OnBeforeGetSamePhysInvtOrderLine(PhysInvtOrderLine, PhysInvtRecordLine, NoOfOrderLines, ErrorText, IsHandled);
+                        if not IsHandled then
+                            NoOfOrderLines :=
+                              PhysInvtOrderHeader.GetSamePhysInvtOrderLine(
+                                PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code",
+                                PhysInvtRecordLine."Location Code", PhysInvtRecordLine."Bin Code",
+                                ErrorText, PhysInvtOrderLine);
                         if NoOfOrderLines > 1 then
                             Error(ErrorText);
                         if NoOfOrderLines = 0 then begin
                             if not "Allow Recording Without Order" then
                                 Error(ErrorText);
-                            PhysInvtOrderLine.Init;
+                            PhysInvtOrderLine.Init();
                             PhysInvtOrderLine."Document No." := "Order No.";
                             PhysInvtOrderLine."Line No." := NextOrderLineNo;
                             PhysInvtOrderLine.Validate("Item No.", PhysInvtRecordLine."Item No.");
@@ -99,21 +103,21 @@ codeunit 5876 "Phys. Invt. Rec.-Finish"
                             PhysInvtOrderLine.Validate("Location Code", PhysInvtRecordLine."Location Code");
                             PhysInvtOrderLine.Validate("Bin Code", PhysInvtRecordLine."Bin Code");
                             PhysInvtOrderLine."Recorded Without Order" := true;
-                            PhysInvtOrderLine.Insert(true);
+                            OnBeforePhysInvtOrderLineInsert(PhysInvtOrderLine, PhysInvtRecordLine);
                             PhysInvtOrderLine.CreateDim(DATABASE::Item, PhysInvtOrderLine."Item No.");
-                            PhysInvtOrderLine.Modify;
+                            PhysInvtOrderLine.Insert(true);
                             NextOrderLineNo := NextOrderLineNo + 10000;
                         end;
 
                         PhysInvtRecordLine."Order Line No." := PhysInvtOrderLine."Line No.";
                         PhysInvtRecordLine."Recorded Without Order" := PhysInvtOrderLine."Recorded Without Order";
-                        PhysInvtRecordLine.Modify;
+                        PhysInvtRecordLine.Modify();
 
                         PhysInvtOrderLine."Qty. Recorded (Base)" += PhysInvtRecordLine."Quantity (Base)";
                         PhysInvtOrderLine."No. Finished Rec.-Lines" += 1;
                         PhysInvtOrderLine."On Recording Lines" := PhysInvtOrderLine."No. Finished Rec.-Lines" <> 0;
                         OnBeforePhysInvtOrderLineModify(PhysInvtOrderLine, PhysInvtRecordLine);
-                        PhysInvtOrderLine.Modify;
+                        PhysInvtOrderLine.Modify();
                     end;
                 until PhysInvtRecordLine.Next = 0;
 
@@ -128,7 +132,17 @@ codeunit 5876 "Phys. Invt. Rec.-Finish"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetSamePhysInvtOrderLine(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; var NoOfOrderLines: Integer; var ErrorText: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforePhysInvtOrderLineModify(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePhysInvtOrderLineInsert(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line")
     begin
     end;
 }

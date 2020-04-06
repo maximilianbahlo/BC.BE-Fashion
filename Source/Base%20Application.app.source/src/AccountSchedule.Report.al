@@ -157,7 +157,7 @@ report 25 "Account Schedule"
                         trigger OnAfterGetRecord()
                         begin
                             if Show = Show::Never then
-                                CurrReport.Skip;
+                                CurrReport.Skip();
 
                             Header := "Column Header";
                             RoundingHeader := '';
@@ -176,7 +176,7 @@ report 25 "Account Schedule"
                             if ColumnValuesArrayIndex <= ArrayLen(ColumnValuesArrayText) then
                                 ColumnValuesArrayText[ColumnValuesArrayIndex] := ColumnValuesAsText;
 
-                            if (ColumnValuesAsText <> '') or ("Acc. Schedule Line".Show = "Acc. Schedule Line".Show::Yes) then
+                            if (ColumnValuesAsText <> '') or (("Acc. Schedule Line".Show = "Acc. Schedule Line".Show::Yes) and not SkipEmptyLines) then
                                 LineSkipped := false;
                         end;
 
@@ -210,7 +210,7 @@ report 25 "Account Schedule"
                     trigger OnAfterGetRecord()
                     begin
                         if (Show = Show::No) or not ShowLine(Bold, Italic) then
-                            CurrReport.Skip;
+                            CurrReport.Skip();
 
                         PadChar := 160; // whitespace
                         PadString[1] := PadChar;
@@ -270,11 +270,11 @@ report 25 "Account Schedule"
 
             trigger OnAfterGetRecord()
             begin
-                GLSetup.Get;
+                GLSetup.Get();
                 if "Analysis View Name" <> '' then begin
                     AnalysisView.Get("Analysis View Name");
                 end else begin
-                    AnalysisView.Init;
+                    AnalysisView.Init();
                     AnalysisView."Dimension 1 Code" := GLSetup."Global Dimension 1 Code";
                     AnalysisView."Dimension 2 Code" := GLSetup."Global Dimension 2 Code";
                 end;
@@ -583,6 +583,13 @@ report 25 "Account Schedule"
                             Importance = Additional;
                             ToolTip = 'Specifies if you want every second row in the report to be shaded.';
                         }
+                        field(SkipEmptyLines; SkipEmptyLines)
+                        {
+                            ApplicationArea = Basic, Suite;
+                            Caption = 'Skip Zero Balance Lines';
+                            Importance = Additional;
+                            ToolTip = 'Specifies if you want the report to skip lines that have a balance equal to zero.';
+                        }
                     }
                 }
             }
@@ -603,7 +610,7 @@ report 25 "Account Schedule"
 
         trigger OnOpenPage()
         begin
-            GLSetup.Get;
+            GLSetup.Get();
             TransferValues;
             if AccSchedName <> '' then
                 if (ColumnLayoutName = '') or not AccSchedNameEditable then
@@ -706,6 +713,7 @@ report 25 "Account Schedule"
         AccSchedNameEditable: Boolean;
         LineShadowed: Boolean;
         LineSkipped: Boolean;
+        SkipEmptyLines: Boolean;
         ColumnLayoutNameCaptionLbl: Label 'Column Layout';
         AccScheduleName_Name_CaptionLbl: Label 'Account Schedule';
         FiscalStartDateCaptionLbl: Label 'Fiscal Start Date';
@@ -890,7 +898,7 @@ report 25 "Account Schedule"
     begin
         if GLBudgetName <> '' then
             GLBudgetFilter := GLBudgetName;
-        GLSetup.Get;
+        GLSetup.Get();
         UseAmtsInAddCurrVisible := GLSetup."Additional Reporting Currency" <> '';
         BusinessUnitFilterVisible := not BusinessUnit.IsEmpty;
         if not UseAmtsInAddCurrVisible then
@@ -932,6 +940,8 @@ report 25 "Account Schedule"
             AnalysisView."Dimension 1 Code" := GLSetup."Global Dimension 1 Code";
             AnalysisView."Dimension 2 Code" := GLSetup."Global Dimension 2 Code";
         end;
+
+        OnAfterTransferValues(StartDate, EndDate, DateFilterHidden);
     end;
 
     local procedure UpdateFilters()
@@ -1015,6 +1025,11 @@ report 25 "Account Schedule"
         Dim4FilterEnable := AnalysisView."Dimension 4 Code" <> '';
         RequestOptionsPage.Caption := AccScheduleName.Description;
         RequestOptionsPage.Update(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTransferValues(var StartDate: Date; var EndDate: Date; var DateFilterHidden: Text);
+    begin
     end;
 }
 

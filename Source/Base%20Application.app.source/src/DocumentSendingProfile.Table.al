@@ -155,8 +155,8 @@ table 60 "Document Sending Profile"
         JobQuotesTxt: Label 'Job Quotes';
         PurchaseOrdersTxt: Label 'Purchase Orders';
         ProfileSelectionQst: Label 'Confirm the first profile and use it for all selected documents.,Confirm the profile for each document.,Use the default profile for all selected documents without confimation.', Comment = 'Translation should contain comma separators between variants as ENU value does. No other commas should be there.';
-        CustomerProfileSelectionInstrTxt: Label 'Customers on the selected documents use different document sending profiles. Choose one of the following options: ';
-        VendorProfileSelectionInstrTxt: Label 'Vendors on the selected documents use different document sending profiles. Choose one of the following options: ';
+        CustomerProfileSelectionInstrTxt: Label 'Customers on the selected documents might use different document sending profiles. Choose one of the following options: ';
+        VendorProfileSelectionInstrTxt: Label 'Vendors on the selected documents might use different document sending profiles. Choose one of the following options: ';
 
     procedure GetDefaultForCustomer(CustomerNo: Code[20]; var DocumentSendingProfile: Record "Document Sending Profile")
     var
@@ -186,7 +186,7 @@ table 60 "Document Sending Profile"
     begin
         DocumentSendingProfile.SetRange(Default, true);
         if not DocumentSendingProfile.FindFirst then begin
-            DocumentSendingProfile.Init;
+            DocumentSendingProfile.Init();
             DocumentSendingProfile.Validate(Code, DefaultCodeTxt);
             DocumentSendingProfile.Validate(Description, DefaultDescriptionTxt);
             DocumentSendingProfile.Validate("E-Mail", "E-Mail"::"Yes (Prompt for Settings)");
@@ -291,12 +291,12 @@ table 60 "Document Sending Profile"
     var
         TempDocumentSendingProfile: Record "Document Sending Profile" temporary;
     begin
-        TempDocumentSendingProfile.Init;
+        TempDocumentSendingProfile.Init();
         TempDocumentSendingProfile.Code := DocumentSendingProfileCode;
         TempDocumentSendingProfile.Validate("One Related Party Selected", OneRelatedPartySelected);
-        TempDocumentSendingProfile.Insert;
+        TempDocumentSendingProfile.Insert();
 
-        Commit;
+        Commit();
         if PAGE.RunModal(PAGE::"Select Sending Options", TempDocumentSendingProfile) = ACTION::LookupOK then begin
             Rec := TempDocumentSendingProfile;
             exit(true);
@@ -342,7 +342,7 @@ table 60 "Document Sending Profile"
                 until RecRefSource.Next = 0;
         end;
 
-        OnAfterSendCustomerRecords(ReportUsage,RecordVariant,DocName,CustomerNo,DocumentNo,CustomerFieldNo,DocumentFieldNo);
+        OnAfterSendCustomerRecords(ReportUsage, RecordVariant, DocName, CustomerNo, DocumentNo, CustomerFieldNo, DocumentFieldNo);
     end;
 
     procedure SendVendorRecords(ReportUsage: Integer; RecordVariant: Variant; DocName: Text[150]; VendorNo: Code[20]; DocumentNo: Code[20]; VendorFieldNo: Integer; DocumentFieldNo: Integer)
@@ -653,8 +653,13 @@ table 60 "Document Sending Profile"
         ClientFilePath: Text[250];
         ZipPath: Text[250];
         ClientZipFileName: Text[250];
+        IsHandled: Boolean;
     begin
         if Disk = Disk::No then
+            exit;
+
+        OnBeforeSendToDisk(ReportUsage, RecordVariant, DocNo, DocName, ToCust, IsHandled);
+        if IsHandled then
             exit;
 
         case Disk of
@@ -771,7 +776,7 @@ table 60 "Document Sending Profile"
                 CustomerNo := FieldRef.Value;
                 if not TempCustomer.Get(CustomerNo) then begin
                     TempCustomer."No." := CustomerNo;
-                    TempCustomer.Insert;
+                    TempCustomer.Insert();
                 end;
             until RecRef.Next = 0;
     end;
@@ -787,7 +792,7 @@ table 60 "Document Sending Profile"
                 VendorNo := FieldRef.Value;
                 if not TempVendor.Get(VendorNo) then begin
                     TempVendor."No." := VendorNo;
-                    TempVendor.Insert;
+                    TempVendor.Insert();
                 end;
             until RecRef.Next = 0;
     end;
@@ -891,6 +896,11 @@ table 60 "Document Sending Profile"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSendVendorRecords(ReportUsage: Integer; RecordVariant: Variant; DocName: Text[150]; VendorNo: Code[20]; DocumentNo: Code[20]; VendorFieldNo: Integer; DocumentFieldNo: Integer; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeSendToDisk(ReportUsage: Integer; RecordVariant: Variant; DocNo: Code[20]; DocName: Text; ToCust: Code[20]; var IsHandled: Boolean)
     begin
     end;
 

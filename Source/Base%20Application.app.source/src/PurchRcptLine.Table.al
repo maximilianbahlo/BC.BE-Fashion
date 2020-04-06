@@ -23,11 +23,9 @@ table 121 "Purch. Rcpt. Line"
         {
             Caption = 'Line No.';
         }
-        field(5; Type; Option)
+        field(5; Type; Enum "Purchase Line Type")
         {
             Caption = 'Type';
-            OptionCaption = ' ,G/L Account,Item,,Fixed Asset,Charge (Item)';
-            OptionMembers = " ","G/L Account",Item,,"Fixed Asset","Charge (Item)";
         }
         field(6; "No."; Code[20])
         {
@@ -39,7 +37,9 @@ table 121 "Purch. Rcpt. Line"
             ELSE
             IF (Type = CONST("Fixed Asset")) "Fixed Asset"
             ELSE
-            IF (Type = CONST("Charge (Item)")) "Item Charge";
+            IF (Type = CONST("Charge (Item)")) "Item Charge"
+            else
+            if (Type = const(Resource)) Resource;
         }
         field(7; "Location Code"; Code[10])
         {
@@ -189,7 +189,7 @@ table 121 "Purch. Rcpt. Line"
             Caption = 'Pay-to Vendor No.';
             TableRelation = Vendor;
         }
-        field(70; "Vendor Item No."; Text[20])
+        field(70; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
         }
@@ -211,11 +211,9 @@ table 121 "Purch. Rcpt. Line"
             Caption = 'Gen. Prod. Posting Group';
             TableRelation = "Gen. Product Posting Group";
         }
-        field(77; "VAT Calculation Type"; Option)
+        field(77; "VAT Calculation Type"; Enum "Tax Calculation Type")
         {
             Caption = 'VAT Calculation Type';
-            OptionCaption = 'Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax';
-            OptionMembers = "Normal VAT","Reverse Charge VAT","Full VAT","Sales Tax";
         }
         field(78; "Transaction Type"; Code[10])
         {
@@ -311,12 +309,10 @@ table 121 "Purch. Rcpt. Line"
             Caption = 'Unit Cost';
             Editable = false;
         }
-        field(107; "IC Partner Ref. Type"; Option)
+        field(107; "IC Partner Ref. Type"; Enum "IC Partner Reference Type")
         {
             Caption = 'IC Partner Ref. Type';
             DataClassification = CustomerContent;
-            OptionCaption = ' ,G/L Account,Item,,,Charge (Item),Cross reference,Common Item No.';
-            OptionMembers = " ","G/L Account",Item,,,"Charge (Item)","Cross reference","Common Item No.";
         }
         field(108; "IC Partner Reference"; Code[20])
         {
@@ -554,6 +550,7 @@ table 121 "Purch. Rcpt. Line"
             ObsoleteState = Removed;
             TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
             ValidateTableRelation = false;
+            ObsoleteTag = '15.0';
         }
         field(5714; "Special Order Sales No."; Code[20])
         {
@@ -605,6 +602,17 @@ table 121 "Purch. Rcpt. Line"
         {
             Caption = 'Return Reason Code';
             TableRelation = "Return Reason";
+        }
+        field(8509; "Over-Receipt Quantity"; Decimal)
+        {
+            Caption = 'Over-Receipt Quantity';
+            Editable = false;
+        }
+        field(8510; "Over-Receipt Code"; Code[10])
+        {
+            Caption = 'Over-Receipt Code';
+            TableRelation = "Over-Receipt Code";
+            Editable = false;
         }
         field(99000750; "Routing No."; Code[20])
         {
@@ -675,7 +683,7 @@ table 121 "Purch. Rcpt. Line"
         PurchDocLineComments.SetRange("No.", "Document No.");
         PurchDocLineComments.SetRange("Document Line No.", "Line No.");
         if not PurchDocLineComments.IsEmpty then
-            PurchDocLineComments.DeleteAll;
+            PurchDocLineComments.DeleteAll();
     end;
 
     var
@@ -720,6 +728,7 @@ table 121 "Purch. Rcpt. Line"
         NextLineNo: Integer;
         ExtTextLine: Boolean;
         IsHandled: Boolean;
+        DirectUnitCost: Decimal;
     begin
         SetRange("Document No.", "Document No.");
 
@@ -733,16 +742,17 @@ table 121 "Purch. Rcpt. Line"
             PurchInvHeader.Get(TempPurchLine."Document Type", TempPurchLine."Document No.");
 
         if PurchLine."Receipt No." <> "Document No." then begin
-            PurchLine.Init;
+            PurchLine.Init();
             PurchLine."Line No." := NextLineNo;
             PurchLine."Document Type" := TempPurchLine."Document Type";
             PurchLine."Document No." := TempPurchLine."Document No.";
             TranslationHelper.SetGlobalLanguageByCode(PurchInvHeader."Language Code");
             PurchLine.Description := StrSubstNo(Text000, "Document No.");
             TranslationHelper.RestoreGlobalLanguage;
+            IsHandled := false;
             OnBeforeInsertInvLineFromRcptLineBeforeInsertTextLine(Rec, PurchLine, NextLineNo, IsHandled);
             if not IsHandled then begin
-                PurchLine.Insert;
+                PurchLine.Insert();
                 NextLineNo := NextLineNo + 10000;
             end;
         end;
@@ -778,7 +788,7 @@ table 121 "Purch. Rcpt. Line"
                 end;
             end else begin
                 if ExtTextLine then begin
-                    PurchOrderLine.Init;
+                    PurchOrderLine.Init();
                     PurchOrderLine."Line No." := "Order Line No.";
                     PurchOrderLine.Description := Description;
                     PurchOrderLine."Description 2" := "Description 2";
@@ -786,42 +796,21 @@ table 121 "Purch. Rcpt. Line"
                 end else
                     Error(Text001);
             end;
-            PurchLine := PurchOrderLine;
-            PurchLine."Line No." := NextLineNo;
-            PurchLine."Document Type" := TempPurchLine."Document Type";
-            PurchLine."Document No." := TempPurchLine."Document No.";
-            PurchLine."Variant Code" := "Variant Code";
-            PurchLine."Location Code" := "Location Code";
-            PurchLine."Quantity (Base)" := 0;
-            PurchLine.Quantity := 0;
-            PurchLine."Outstanding Qty. (Base)" := 0;
-            PurchLine."Outstanding Quantity" := 0;
-            PurchLine."Quantity Received" := 0;
-            PurchLine."Qty. Received (Base)" := 0;
-            PurchLine."Quantity Invoiced" := 0;
-            PurchLine."Qty. Invoiced (Base)" := 0;
-            PurchLine.Amount := 0;
-            PurchLine."Amount Including VAT" := 0;
-            PurchLine."Sales Order No." := '';
-            PurchLine."Sales Order Line No." := 0;
-            PurchLine."Drop Shipment" := false;
-            PurchLine."Special Order Sales No." := '';
-            PurchLine."Special Order Sales Line No." := 0;
-            PurchLine."Special Order" := false;
-            PurchLine."Receipt No." := "Document No.";
-            PurchLine."Receipt Line No." := "Line No.";
-            PurchLine."Appl.-to Item Entry" := 0;
-            OnAfterCopyFromPurchRcptLine(PurchLine, Rec);
-            if not ExtTextLine then begin
 
+            CopyFromPurchRcptLine(PurchLine, PurchOrderLine, TempPurchLine, NextLineNo);
+
+            if not ExtTextLine then begin
                 IsHandled := false;
                 OnInsertInvLineFromRcptLineOnBeforeValidateQuantity(Rec, PurchLine, IsHandled);
                 if not IsHandled then
                     PurchLine.Validate(Quantity, Quantity - "Quantity Invoiced");
-                
+
                 OnInsertInvLineFromRcptLineOnAfterCalcQuantities(PurchLine, PurchOrderLine);
 
-                PurchLine.Validate("Direct Unit Cost", PurchOrderLine."Direct Unit Cost");
+                IsHandled := false;
+                DirectUnitCost := PurchOrderLine."Direct Unit Cost";
+                OnInsertInvLineFromRcptLineOnBeforeSetDirectUnitCost(PurchLine, PurchOrderLine, DirectUnitCost);
+                PurchLine.Validate("Direct Unit Cost", DirectUnitCost);
                 PurchOrderLine."Line Discount Amount" :=
                   Round(
                     PurchOrderLine."Line Discount Amount" * PurchLine.Quantity / PurchOrderLine.Quantity,
@@ -865,13 +854,9 @@ table 121 "Purch. Rcpt. Line"
             else
                 PurchLine."Drop Shipment" := true;
 
-            // Fashion beterna SKe 03.01.2020 ..
-            IsHandled := false;
-            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine, IsHandled);
-            if not IsHandled then
-                PurchLine.Insert;
+            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine);
+            PurchLine.Insert();
             OnAfterInsertInvLineFromRcptLine(PurchLine, PurchOrderLine, NextLineNo, Rec);
-            // .. beterna SKe 03.01.2020
 
             ItemTrackingMgt.CopyHandledItemTrkgToInvLine(PurchOrderLine, PurchLine);
 
@@ -881,14 +866,45 @@ table 121 "Purch. Rcpt. Line"
         until (Next = 0) or ("Attached to Line No." = 0);
     end;
 
-    local procedure GetPurchInvLines(var TempPurchInvLine: Record "Purch. Inv. Line" temporary)
+    local procedure CopyFromPurchRcptLine(var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line"; TempPurchLine: Record "Purchase Line"; NextLineNo: Integer)
+    begin
+        PurchLine := PurchOrderLine;
+        PurchLine."Line No." := NextLineNo;
+        PurchLine."Document Type" := TempPurchLine."Document Type";
+        PurchLine."Document No." := TempPurchLine."Document No.";
+        PurchLine."Variant Code" := "Variant Code";
+        PurchLine."Location Code" := "Location Code";
+        PurchLine."Quantity (Base)" := 0;
+        PurchLine.Quantity := 0;
+        PurchLine."Outstanding Qty. (Base)" := 0;
+        PurchLine."Outstanding Quantity" := 0;
+        PurchLine."Quantity Received" := 0;
+        PurchLine."Qty. Received (Base)" := 0;
+        PurchLine."Quantity Invoiced" := 0;
+        PurchLine."Qty. Invoiced (Base)" := 0;
+        PurchLine.Amount := 0;
+        PurchLine."Amount Including VAT" := 0;
+        PurchLine."Sales Order No." := '';
+        PurchLine."Sales Order Line No." := 0;
+        PurchLine."Drop Shipment" := false;
+        PurchLine."Special Order Sales No." := '';
+        PurchLine."Special Order Sales Line No." := 0;
+        PurchLine."Special Order" := false;
+        PurchLine."Receipt No." := "Document No.";
+        PurchLine."Receipt Line No." := "Line No.";
+        PurchLine."Appl.-to Item Entry" := 0;
+
+        OnAfterCopyFromPurchRcptLine(PurchLine, Rec);
+    end;
+
+    procedure GetPurchInvLines(var TempPurchInvLine: Record "Purch. Inv. Line" temporary)
     var
         PurchInvLine: Record "Purch. Inv. Line";
         ItemLedgEntry: Record "Item Ledger Entry";
         ValueEntry: Record "Value Entry";
     begin
-        TempPurchInvLine.Reset;
-        TempPurchInvLine.DeleteAll;
+        TempPurchInvLine.Reset();
+        TempPurchInvLine.DeleteAll();
 
         if Type <> Type::Item then
             exit;
@@ -905,9 +921,9 @@ table 121 "Purch. Rcpt. Line"
                     repeat
                         if ValueEntry."Document Type" = ValueEntry."Document Type"::"Purchase Invoice" then
                             if PurchInvLine.Get(ValueEntry."Document No.", ValueEntry."Document Line No.") then begin
-                                TempPurchInvLine.Init;
+                                TempPurchInvLine.Init();
                                 TempPurchInvLine := PurchInvLine;
-                                if TempPurchInvLine.Insert then;
+                                if TempPurchInvLine.Insert() then;
                             end;
                     until ValueEntry.Next = 0;
             until ItemLedgEntry.Next = 0;
@@ -956,7 +972,7 @@ table 121 "Purch. Rcpt. Line"
 
     procedure FilterPstdDocLnItemLedgEntries(var ItemLedgEntry: Record "Item Ledger Entry")
     begin
-        ItemLedgEntry.Reset;
+        ItemLedgEntry.Reset();
         ItemLedgEntry.SetCurrentKey("Document No.");
         ItemLedgEntry.SetRange("Document No.", "Document No.");
         ItemLedgEntry.SetRange("Document Type", ItemLedgEntry."Document Type"::"Purchase Receipt");
@@ -1003,7 +1019,7 @@ table 121 "Purch. Rcpt. Line"
     begin
         Init;
         TransferFields(PurchLine);
-        if ("No." = '') and (Type in [Type::"G/L Account" .. Type::"Charge (Item)"]) then
+        if ("No." = '') and HasTypeToFillMandatoryFields() then
             Type := Type::" ";
         "Posting Date" := PurchRcptHeader."Posting Date";
         "Document No." := PurchRcptHeader."No.";
@@ -1072,6 +1088,11 @@ table 121 "Purch. Rcpt. Line"
         end;
     end;
 
+    procedure HasTypeToFillMandatoryFields(): Boolean
+    begin
+        exit(Type <> Type::" ");
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyFromPurchRcptLine(var PurchaseLine: Record "Purchase Line"; PurchRcptLine: Record "Purch. Rcpt. Line")
     begin
@@ -1088,9 +1109,8 @@ table 121 "Purch. Rcpt. Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line"; var IsHandled: Boolean)
+    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line")
     begin
-        // beterna SKe 03.01.2020 FN param IsHandled
     end;
 
     [IntegrationEvent(false, false)]
@@ -1105,6 +1125,11 @@ table 121 "Purch. Rcpt. Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertInvLineFromRcptLineOnAfterCalcQuantities(var PurchaseLine: Record "Purchase Line"; PurchaseOrderLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertInvLineFromRcptLineOnBeforeSetDirectUnitCost(var PurchaseLine: Record "Purchase Line"; PurchaseOrderLine: Record "Purchase Line"; var DirectUnitCost: Decimal)
     begin
     end;
 

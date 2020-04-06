@@ -12,7 +12,14 @@ report 698 "Get Sales Orders"
             RequestFilterHeading = 'Sales Order Line';
 
             trigger OnAfterGetRecord()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeOnAfterGetRecord("Sales Line", IsHandled);
+                if IsHandled then
+                    CurrReport.Skip();
+
                 if ("Purchasing Code" = '') and (SpecOrder <> 1) then
                     if "Drop Shipment" then begin
                         LineCount := LineCount + 1;
@@ -82,9 +89,9 @@ report 698 "Get Sales Orders"
         ReqWkshName.Get(ReqLine."Worksheet Template Name", ReqLine."Journal Batch Name");
         ReqLine.SetRange("Worksheet Template Name", ReqLine."Worksheet Template Name");
         ReqLine.SetRange("Journal Batch Name", ReqLine."Journal Batch Name");
-        ReqLine.LockTable;
+        ReqLine.LockTable();
         if ReqLine.FindLast then begin
-            ReqLine.Init;
+            ReqLine.Init();
             LineNo := ReqLine."Line No.";
         end;
         Window.Open(Text000);
@@ -115,7 +122,7 @@ report 698 "Get Sales Orders"
 
     local procedure InsertReqWkshLine(SalesLine: Record "Sales Line")
     begin
-        ReqLine.Reset;
+        ReqLine.Reset();
         ReqLine.SetCurrentKey(Type, "No.");
         ReqLine.SetRange(Type, "Sales Line".Type);
         ReqLine.SetRange("No.", "Sales Line"."No.");
@@ -195,6 +202,11 @@ report 698 "Get Sales Orders"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertReqWkshLine(var ReqLine: Record "Requisition Line"; SalesLine: Record "Sales Line"; SpecOrder: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnAfterGetRecord(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 }

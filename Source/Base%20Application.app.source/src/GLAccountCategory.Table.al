@@ -186,7 +186,7 @@ table 570 "G/L Account Category"
         "Sibling Sequence No." := GLAccountCategory."Sibling Sequence No.";
         GLAccountCategory."Sibling Sequence No." := SiblingOrder;
         GLAccountCategory.UpdatePresentationOrder;
-        GLAccountCategory.Modify;
+        GLAccountCategory.Modify();
         UpdatePresentationOrder;
         Modify;
         UpdateDescendants(Rec);
@@ -230,9 +230,16 @@ table 570 "G/L Account Category"
     local procedure UpdateDescendants(ParentGLAccountCategory: Record "G/L Account Category")
     var
         GLAccountCategory: Record "G/L Account Category";
+        IsHandled: Boolean;
     begin
         if ParentGLAccountCategory."Entry No." = 0 then
             exit;
+
+        IsHandled := false;
+        OnBeforeUpdateDescendants(ParentGLAccountCategory, IsHandled);
+        if IsHandled then
+            exit;
+
         GLAccountCategory.SetRange("Parent Entry No.", ParentGLAccountCategory."Entry No.");
         if GLAccountCategory.FindSet then
             repeat
@@ -287,7 +294,7 @@ table 570 "G/L Account Category"
         if NewTotaling <> '' then begin
             GLAccount.SetFilter("No.", NewTotaling);
             GLAccount.SetRange("Income/Balance", "Income/Balance");
-            GLAccount.LockTable;
+            GLAccount.LockTable();
             if not GLAccount.FindSet then
                 Error(NoAccountsInFilterErr, "Income/Balance");
             if OldTotaling <> '' then
@@ -344,11 +351,14 @@ table 570 "G/L Account Category"
     begin
         CalcFields("Has Children");
         if "Has Children" then begin
-            GLAccountCategory.SetRange("Parent Entry No.", "Entry No.");
-            if GLAccountCategory.FindSet then
-                repeat
-                    Balance += GLAccountCategory.GetBalance;
-                until GLAccountCategory.Next = 0;
+            OnGetBalanceOnBeforeProcessChildren(Rec, Balance, IsHandled);
+            if not IsHandled then begin
+                GLAccountCategory.SetRange("Parent Entry No.", "Entry No.");
+                if GLAccountCategory.FindSet then
+                    repeat
+                        Balance += GLAccountCategory.GetBalance;
+                    until GLAccountCategory.Next = 0;
+            end;
         end;
         TotalingStr := GetTotaling;
         if TotalingStr = '' then
@@ -386,7 +396,16 @@ table 570 "G/L Account Category"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateDescendants(var GLAccountCategory: Record "G/L Account Category"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnGetBalanceOnAfterGetTotaling(var GLAccountCategory: Record "G/L Account Category"; TotalingStr: Text; var Balance: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    local procedure OnGetBalanceOnBeforeProcessChildren(var GLAccountCategory: Record "G/L Account Category"; var Balance: Decimal; var IsHandled: Boolean)
     begin
     end;
 }

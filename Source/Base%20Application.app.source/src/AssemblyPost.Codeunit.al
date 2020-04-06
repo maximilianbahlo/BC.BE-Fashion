@@ -9,13 +9,17 @@ codeunit 900 "Assembly-Post"
     var
         AssemblyHeader: Record "Assembly Header";
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
+        SavedSuppressCommit: Boolean;
     begin
         OnBeforeOnRun(Rec, SuppressCommit);
 
         // Replace posting date if called from batch posting
         ValidatePostingDate(Rec);
 
-        ClearAll;
+        SavedSuppressCommit := SuppressCommit;
+        ClearAll();
+        SuppressCommit := SavedSuppressCommit;
+
         AssemblyHeader := Rec;
 
         if IsAsmToOrder then
@@ -28,9 +32,9 @@ codeunit 900 "Assembly-Post"
         Post(AssemblyHeader, ItemJnlPostLine, ResJnlPostLine, WhseJnlRegisterLine, false);
         FinalizePost(AssemblyHeader);
         if not SuppressCommit then
-            Commit;
+            Commit();
 
-        Window.Close;
+        Window.Close();
         Rec := AssemblyHeader;
 
         OnAfterOnRun(AssemblyHeader, SuppressCommit);
@@ -89,9 +93,9 @@ codeunit 900 "Assembly-Post"
                 if "Document Type" = "Document Type"::Order then begin
                     TestField("Posting No. Series");
                     "Posting No." := NoSeriesMgt.GetNextNo("Posting No. Series", "Posting Date", true);
-                    Modify;
+                    Modify();
                     if not GenJnlPostPreview.IsActive and not SuppressCommit then
-                        Commit;
+                        Commit();
                 end;
 
             if Status = Status::Open then begin
@@ -99,9 +103,9 @@ codeunit 900 "Assembly-Post"
                 TestField(Status, Status::Released);
                 Status := Status::Open;
                 if not GenJnlPostPreview.IsActive then begin
-                    Modify;
+                    Modify();
                     if not SuppressCommit then
-                        Commit;
+                        Commit();
                 end;
                 Status := Status::Released;
             end;
@@ -128,7 +132,7 @@ codeunit 900 "Assembly-Post"
 
             // Insert posted assembly header
             if "Document Type" = "Document Type"::Order then begin
-                PostedAssemblyHeader.Init;
+                PostedAssemblyHeader.Init();
                 PostedAssemblyHeader.TransferFields(AssemblyHeader);
 
                 PostedAssemblyHeader."No." := "Posting No.";
@@ -136,9 +140,9 @@ codeunit 900 "Assembly-Post"
                 PostedAssemblyHeader."Order No." := "No.";
                 PostedAssemblyHeader."Source Code" := SourceCode;
                 PostedAssemblyHeader."User ID" := UserId;
-                PostedAssemblyHeader.Insert;
+                PostedAssemblyHeader.Insert();
 
-                AssemblySetup.Get;
+                AssemblySetup.Get();
                 if AssemblySetup."Copy Comments when Posting" then begin
                     CopyCommentLines(
                       "Document Type", AssemblyCommentLine."Document Type"::"Posted Assembly",
@@ -165,31 +169,31 @@ codeunit 900 "Assembly-Post"
     begin
         OnBeforeFinalizePost(AssemblyHeader);
 
-        MakeInvtAdjmt;
+        MakeInvtAdjmt();
 
         with AssemblyHeader do begin
             // Delete header and lines
-            AssemblyLine.Reset;
+            AssemblyLine.Reset();
             AssemblyLine.SetRange("Document Type", "Document Type");
             AssemblyLine.SetRange("Document No.", "No.");
             if "Remaining Quantity (Base)" = 0 then begin
                 if HasLinks then
-                    DeleteLinks;
+                    DeleteLinks();
                 DeleteWhseRequest(AssemblyHeader);
                 Delete;
                 if AssemblyLine.Find('-') then
                     repeat
                         if AssemblyLine.HasLinks then
-                            DeleteLinks;
+                            DeleteLinks();
                         AssemblyLineReserve.SetDeleteItemTracking(true);
                         AssemblyLineReserve.DeleteLine(AssemblyLine);
-                    until AssemblyLine.Next = 0;
-                AssemblyLine.DeleteAll;
+                    until AssemblyLine.Next() = 0;
+                AssemblyLine.DeleteAll();
                 AssemblyCommentLine.SetCurrentKey("Document Type", "Document No.");
                 AssemblyCommentLine.SetRange("Document Type", "Document Type");
                 AssemblyCommentLine.SetRange("Document No.", "No.");
-                if not AssemblyCommentLine.IsEmpty then
-                    AssemblyCommentLine.DeleteAll;
+                if not AssemblyCommentLine.IsEmpty() then
+                    AssemblyCommentLine.DeleteAll();
             end;
         end;
 
@@ -248,7 +252,7 @@ codeunit 900 "Assembly-Post"
                     CheckDimComb(AssemblyHeader, AssemblyLine);
                     CheckDimValuePosting(AssemblyHeader, AssemblyLine);
                 end;
-            until AssemblyLine.Next = 0;
+            until AssemblyLine.Next() = 0;
     end;
 
     local procedure CheckDimComb(AssemblyHeader: Record "Assembly Header"; AssemblyLine: Record "Assembly Line")
@@ -299,7 +303,7 @@ codeunit 900 "Assembly-Post"
         AssemblyLine.SetRange("Document No.", AssemblyHeader."No.");
 
         AssemblyLine.SetFilter(Type, '<>%1', AssemblyLine.Type::" ");
-        if AssemblyLine.IsEmpty then
+        if AssemblyLine.IsEmpty() then
             exit(false);
 
         AssemblyLine.SetFilter("Quantity to Consume", '<>0');
@@ -309,7 +313,7 @@ codeunit 900 "Assembly-Post"
     local procedure GetGLSetup()
     begin
         if not GLSetupRead then
-            GLSetup.Get;
+            GLSetup.Get();
         GLSetupRead := true;
     end;
 
@@ -317,11 +321,11 @@ codeunit 900 "Assembly-Post"
     var
         GLSetup: Record "General Ledger Setup";
     begin
-        AssemblyLine.LockTable;
-        AssemblyHeader.LockTable;
+        AssemblyLine.LockTable();
+        AssemblyHeader.LockTable();
         GetGLSetup;
         if not GLSetup.OptimGLEntLockForMultiuserEnv then begin
-            GLEntry.LockTable;
+            GLEntry.LockTable();
             if GLEntry.FindLast then;
         end;
     end;
@@ -338,8 +342,8 @@ codeunit 900 "Assembly-Post"
                 AssemblyCommentLine2 := AssemblyCommentLine;
                 AssemblyCommentLine2."Document Type" := ToDocumentType;
                 AssemblyCommentLine2."Document No." := ToNumber;
-                AssemblyCommentLine2.Insert;
-            until AssemblyCommentLine.Next = 0;
+                AssemblyCommentLine2.Insert();
+            until AssemblyCommentLine.Next() = 0;
     end;
 
     procedure SetSuppressCommit(NewSuppressCommit: Boolean)
@@ -351,7 +355,7 @@ codeunit 900 "Assembly-Post"
     var
         GLSetup: Record "General Ledger Setup";
     begin
-        GetGLSetup;
+        GetGLSetup();
         if GLSetup.OptimGLEntLockForMultiuserEnv then
             AssemblyLine.SetCurrentKey("Document Type", Type, "No.")
         else
@@ -362,7 +366,7 @@ codeunit 900 "Assembly-Post"
     var
         GLSetup: Record "General Ledger Setup";
     begin
-        GetGLSetup;
+        GetGLSetup();
         if GLSetup.OptimGLEntLockForMultiuserEnv then
             PostedAsmLine.SetCurrentKey(Type, "No.")
         else
@@ -394,13 +398,13 @@ codeunit 900 "Assembly-Post"
         ItemLedgEntryNo: Integer;
     begin
         with AssemblyLine do begin
-            Reset;
+            Reset();
             SetRange("Document Type", AssemblyHeader."Document Type");
             SetRange("Document No.", AssemblyHeader."No.");
             SortLines(AssemblyLine);
 
             LineCounter := 0;
-            if FindSet then
+            if FindSet() then
                 repeat
                     if ("No." = '') and
                        (Description <> '') and
@@ -437,13 +441,14 @@ codeunit 900 "Assembly-Post"
                         // modify the lines
                         "Consumed Quantity" := "Consumed Quantity" + QtyToConsume;
                         "Consumed Quantity (Base)" := "Consumed Quantity (Base)" + QtyToConsumeBase;
-                        InitRemainingQty;
-                        InitQtyToConsume;
-                        Modify;
+                        InitRemainingQty();
+                        InitQtyToConsume();
+                        OnBeforeAssemblyLineModify(AssemblyLine, QtyToConsumeBase);
+                        Modify();
                     end;
 
                     // Insert posted assembly lines
-                    PostedAssemblyLine.Init;
+                    PostedAssemblyLine.Init();
                     PostedAssemblyLine.TransferFields(AssemblyLine);
                     PostedAssemblyLine."Document No." := PostedAssemblyHeader."No.";
                     PostedAssemblyLine.Quantity := QtyToConsume;
@@ -453,9 +458,9 @@ codeunit 900 "Assembly-Post"
                     PostedAssemblyLine."Order Line No." := "Line No.";
                     InsertLineItemEntryRelation(PostedAssemblyLine, ItemJnlPostLine, ItemLedgEntryNo);
                     OnBeforePostedAssemblyLineInsert(PostedAssemblyLine, AssemblyLine);
-                    PostedAssemblyLine.Insert;
+                    PostedAssemblyLine.Insert();
                     OnAfterPostedAssemblyLineInsert(PostedAssemblyLine, AssemblyLine);
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -481,11 +486,11 @@ codeunit 900 "Assembly-Post"
             // modify the header
             "Assembled Quantity" := "Assembled Quantity" + QtyToOutput;
             "Assembled Quantity (Base)" := "Assembled Quantity (Base)" + QtyToOutputBase;
-            InitRemainingQty;
-            InitQtyToAssemble;
+            InitRemainingQty();
+            InitQtyToAssemble();
             Validate("Quantity to Assemble");
             "Posting No." := '';
-            Modify;
+            Modify();
 
             WhseAssemblyRelease.Release(AssemblyHeader);
 
@@ -495,7 +500,7 @@ codeunit 900 "Assembly-Post"
             PostedAssemblyHeader."Cost Amount" := Round(PostedAssemblyHeader.Quantity * "Unit Cost");
 
             InsertHeaderItemEntryRelation(PostedAssemblyHeader, ItemJnlPostLine, ItemLedgEntryNo);
-            PostedAssemblyHeader.Modify;
+            PostedAssemblyHeader.Modify();
             OnAfterPostedAssemblyHeaderModify(PostedAssemblyHeader, AssemblyHeader, ItemLedgEntryNo);
         end;
     end;
@@ -508,7 +513,7 @@ codeunit 900 "Assembly-Post"
         with AssemblyLine do begin
             TestField(Type, Type::Item);
 
-            ItemJnlLine.Init;
+            ItemJnlLine.Init();
             ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::"Assembly Consumption";
             ItemJnlLine."Source Code" := SourceCode;
             ItemJnlLine."Document Type" := ItemJnlLine."Document Type"::"Posted Assembly";
@@ -565,7 +570,7 @@ codeunit 900 "Assembly-Post"
         AssemblyHeaderReserve: Codeunit "Assembly Header-Reserve";
     begin
         with AssemblyHeader do begin
-            ItemJnlLine.Init;
+            ItemJnlLine.Init();
             ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::"Assembly Output";
             ItemJnlLine."Source Code" := SourceCode;
             ItemJnlLine."Document Type" := ItemJnlLine."Document Type"::"Posted Assembly";
@@ -645,11 +650,11 @@ codeunit 900 "Assembly-Post"
           TempItemLedgEntry2, SourceType, ItemJnlLine."Document No.", ItemJnlLine."Document Line No.",
           Abs(ItemJnlLine."Quantity (Base)"), ApplyToEntry);
 
-        if TempItemLedgEntry2.FindSet then
+        if TempItemLedgEntry2.FindSet() then
             repeat
                 ItemTrackingMgt.RetrieveAppliedExpirationDate(TempItemLedgEntry2);
                 TempItemLedgEntry := TempItemLedgEntry2;
-                TempItemLedgEntry.Insert;
+                TempItemLedgEntry.Insert();
 
                 if ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::"Assembly Consumption" then begin
                     ItemJnlLine.Quantity :=
@@ -665,8 +670,8 @@ codeunit 900 "Assembly-Post"
                     if (ItemJnlLine."Order Type" = ItemJnlLine."Order Type"::Assembly) and
                        ATOLink.Get(ATOLink."Assembly Document Type"::Order, ItemJnlLine."Order No.")
                     then begin
-                        TempItemLedgEntryInChain.Reset;
-                        TempItemLedgEntryInChain.DeleteAll;
+                        TempItemLedgEntryInChain.Reset();
+                        TempItemLedgEntryInChain.DeleteAll();
                         ItemApplnEntry.GetVisitedEntries(TempItemLedgEntry, TempItemLedgEntryInChain, true);
 
                         ItemJnlLine."Applies-to Entry" := FindAppliesToATOUndoEntry(TempItemLedgEntryInChain);
@@ -676,8 +681,7 @@ codeunit 900 "Assembly-Post"
                 ItemJnlLine."Invoiced Quantity" := ItemJnlLine.Quantity;
                 ItemJnlLine."Invoiced Qty. (Base)" := ItemJnlLine."Quantity (Base)";
 
-                ItemJnlLine."Serial No." := TempItemLedgEntry."Serial No.";
-                ItemJnlLine."Lot No." := TempItemLedgEntry."Lot No.";
+                ItemJnlLine.CopyTrackingFromItemLedgEntry(TempItemLedgEntry);
                 ItemJnlLine."Warranty Date" := TempItemLedgEntry."Warranty Date";
                 ItemJnlLine."Item Expiration Date" := TempItemLedgEntry."Expiration Date";
                 ItemJnlLine."Item Shpt. Entry No." := 0;
@@ -686,7 +690,7 @@ codeunit 900 "Assembly-Post"
 
                 ItemJnlPostLine.RunWithCheck(ItemJnlLine);
                 PostWhseJnlLine(AssemblyHeader, ItemJnlLine, ItemJnlPostLine, WhseJnlRegisterLine);
-            until TempItemLedgEntry2.Next = 0;
+            until TempItemLedgEntry2.Next() = 0;
     end;
 
     local procedure FindAppliesToATOUndoEntry(var ItemLedgEntryInChain: Record "Item Ledger Entry"): Integer
@@ -717,17 +721,14 @@ codeunit 900 "Assembly-Post"
         TempWhseJnlLine2: Record "Warehouse Journal Line" temporary;
         TempTrackingSpecification: Record "Tracking Specification" temporary;
         ItemTrackingMgt: Codeunit "Item Tracking Management";
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
     begin
         GetLocation(ItemJnlLine."Location Code", Location);
         if not Location."Bin Mandatory" then
             exit;
 
-        ItemTrackingMgt.CheckWhseItemTrkgSetup(ItemJnlLine."Item No.", WhseSNRequired, WhseLNRequired, false);
-        if WhseSNRequired or WhseLNRequired then
+        if ItemTrackingMgt.GetWhseItemTrkgSetup(ItemJnlLine."Item No.") then
             if ItemJnlPostLine.CollectTrackingSpecification(TempTrackingSpecification) then
-                if TempTrackingSpecification.FindSet then
+                if TempTrackingSpecification.FindSet() then
                     repeat
                         case ItemJnlLine."Entry Type" of
                             ItemJnlLine."Entry Type"::"Assembly Consumption":
@@ -740,15 +741,15 @@ codeunit 900 "Assembly-Post"
                         TempTrackingSpecification."Source Batch Name" := '';
                         TempTrackingSpecification."Source Prod. Order Line" := 0;
                         TempTrackingSpecification."Source Ref. No." := ItemJnlLine."Order Line No.";
-                        TempTrackingSpecification.Modify;
-                    until TempTrackingSpecification.Next = 0;
+                        TempTrackingSpecification.Modify();
+                    until TempTrackingSpecification.Next() = 0;
 
         CreateWhseJnlLine(Location, TempWhseJnlLine, AssemblyHeader, ItemJnlLine);
         ItemTrackingMgt.SplitWhseJnlLine(TempWhseJnlLine, TempWhseJnlLine2, TempTrackingSpecification, false);
-        if TempWhseJnlLine2.FindSet then
+        if TempWhseJnlLine2.FindSet() then
             repeat
                 WhseJnlRegisterLine.Run(TempWhseJnlLine2);
-            until TempWhseJnlLine2.Next = 0;
+            until TempWhseJnlLine2.Next() = 0;
     end;
 
     local procedure CreateWhseJnlLine(Location: Record Location; var WhseJnlLine: Record "Warehouse Journal Line"; AssemblyHeader: Record "Assembly Header"; ItemJnlLine: Record "Item Journal Line")
@@ -802,7 +803,7 @@ codeunit 900 "Assembly-Post"
     begin
         with AssemblyLine do begin
             TestField(Type, Type::Resource);
-            ItemJnlLine.Init;
+            ItemJnlLine.Init();
             ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::"Assembly Output";
             ItemJnlLine."Source Code" := SourceCode;
             ItemJnlLine."Document Type" := ItemJnlLine."Document Type"::"Posted Assembly";
@@ -841,7 +842,7 @@ codeunit 900 "Assembly-Post"
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
 
         with ItemJnlLine do begin
-            ResJnlLine.Init;
+            ResJnlLine.Init();
             ResJnlLine."Posting Date" := "Posting Date";
             ResJnlLine."Document Date" := "Document Date";
             ResJnlLine."Reason Code" := "Reason Code";
@@ -884,8 +885,8 @@ codeunit 900 "Assembly-Post"
                 repeat
                     ItemEntryRelation := TempItemEntryRelation;
                     ItemEntryRelation.TransferFieldsPostedAsmLine(PostedAssemblyLine);
-                    ItemEntryRelation.Insert;
-                until TempItemEntryRelation.Next = 0;
+                    ItemEntryRelation.Insert();
+                until TempItemEntryRelation.Next() = 0;
         end else
             PostedAssemblyLine."Item Shpt. Entry No." := ItemLedgEntryNo;
     end;
@@ -900,8 +901,8 @@ codeunit 900 "Assembly-Post"
                 repeat
                     ItemEntryRelation := TempItemEntryRelation;
                     ItemEntryRelation.TransferFieldsPostedAsmHeader(PostedAssemblyHeader);
-                    ItemEntryRelation.Insert;
-                until TempItemEntryRelation.Next = 0;
+                    ItemEntryRelation.Insert();
+                until TempItemEntryRelation.Next() = 0;
         end else
             PostedAssemblyHeader."Item Rcpt. Entry No." := ItemLedgEntryNo;
     end;
@@ -927,7 +928,7 @@ codeunit 900 "Assembly-Post"
         UndoFinalizePost(PostedAsmHeader, RecreateAsmOrder);
 
         if not SuppressCommit then
-            Commit;
+            Commit();
 
         Window.Close;
     end;
@@ -941,8 +942,8 @@ codeunit 900 "Assembly-Post"
 
             GetSourceCode(IsAsmToOrder);
 
-            TempItemLedgEntry.Reset;
-            TempItemLedgEntry.DeleteAll;
+            TempItemLedgEntry.Reset();
+            TempItemLedgEntry.DeleteAll();
         end;
 
         OnAfterUndoInitPost(PostedAsmHeader);
@@ -987,7 +988,7 @@ codeunit 900 "Assembly-Post"
             SortPostedLines(PostedAsmLine);
 
             LineCounter := 0;
-            if FindSet then
+            if FindSet() then
                 repeat
                     AsmLine.TransferFields(PostedAsmLine);
                     OnUndoPostLinesOnAfterTransferFields(AsmLine, AsmHeader, PostedAsmHeader);
@@ -1018,9 +1019,9 @@ codeunit 900 "Assembly-Post"
                         end;
                         InsertLineItemEntryRelation(PostedAsmLine, ItemJnlPostLine, 0);
 
-                        Modify;
+                        Modify();
                     end;
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -1039,7 +1040,7 @@ codeunit 900 "Assembly-Post"
             InsertHeaderItemEntryRelation(PostedAsmHeader, ItemJnlPostLine, 0);
 
             Reversed := true;
-            Modify;
+            Modify();
         end;
     end;
 
@@ -1081,9 +1082,9 @@ codeunit 900 "Assembly-Post"
             Get("Document Type"::Order, PostedAsmHeader."Order No.");
             "Assembled Quantity" -= PostedAsmHeader.Quantity;
             "Assembled Quantity (Base)" -= PostedAsmHeader."Quantity (Base)";
-            InitRemainingQty;
-            InitQtyToAssemble;
-            Modify;
+            InitRemainingQty();
+            InitQtyToAssemble();
+            Modify();
 
             RestoreItemTracking(TempItemLedgEntry, "No.", 0, DATABASE::"Assembly Header", "Document Type", "Due Date", 0D);
             VerifyAsmHeaderReservAfterUndo(AsmHeader);
@@ -1091,7 +1092,7 @@ codeunit 900 "Assembly-Post"
 
         PostedAsmLine.SetRange("Document No.", PostedAsmHeader."No.");
         PostedAsmLine.SetFilter("Quantity (Base)", '<>0');
-        if PostedAsmLine.FindSet then
+        if PostedAsmLine.FindSet() then
             repeat
                 with AsmLine do begin
                     Get(AsmHeader."Document Type", AsmHeader."No.", PostedAsmLine."Line No.");
@@ -1102,14 +1103,14 @@ codeunit 900 "Assembly-Post"
                         "Qty. Picked (Base)" -= PostedAsmLine."Quantity (Base)";
                     end;
 
-                    InitRemainingQty;
-                    InitQtyToConsume;
-                    Modify;
+                    InitRemainingQty();
+                    InitQtyToConsume();
+                    Modify();
 
                     RestoreItemTracking(TempItemLedgEntry, "Document No.", "Line No.", DATABASE::"Assembly Line", "Document Type", 0D, "Due Date");
                     VerifyAsmLineReservAfterUndo(AsmLine);
                 end;
-            until PostedAsmLine.Next = 0;
+            until PostedAsmLine.Next() = 0;
 
         OnAfterUpdateAsmOrderWithUndo(PostedAsmHeader, AsmHeader);
     end;
@@ -1122,7 +1123,7 @@ codeunit 900 "Assembly-Post"
         AsmCommentLine: Record "Assembly Comment Line";
     begin
         with AsmHeader do begin
-            Init;
+            Init();
             TransferFields(PostedAsmHeader);
             "Document Type" := "Document Type"::Order;
             "No." := PostedAsmHeader."Order No.";
@@ -1131,11 +1132,11 @@ codeunit 900 "Assembly-Post"
             "Assembled Quantity" := Round("Assembled Quantity (Base)" / "Qty. per Unit of Measure", UOMMgt.QtyRndPrecision);
             Quantity := PostedAsmHeader.Quantity + "Assembled Quantity";
             "Quantity (Base)" := PostedAsmHeader."Quantity (Base)" + "Assembled Quantity (Base)";
-            InitRemainingQty;
-            InitQtyToAssemble;
+            InitRemainingQty();
+            InitQtyToAssemble();
 
             OnBeforeRecreatedAsmHeaderInsert(AsmHeader, PostedAsmHeader);
-            Insert;
+            Insert();
 
             CopyCommentLines(
               AsmCommentLine."Document Type"::"Posted Assembly", "Document Type",
@@ -1146,10 +1147,10 @@ codeunit 900 "Assembly-Post"
         end;
 
         PostedAsmLine.SetRange("Document No.", PostedAsmHeader."No.");
-        if PostedAsmLine.FindSet then
+        if PostedAsmLine.FindSet() then
             repeat
                 with AsmLine do begin
-                    Init;
+                    Init();
                     TransferFields(PostedAsmLine);
                     "Document Type" := "Document Type"::Order;
                     "Document No." := PostedAsmLine."Order No.";
@@ -1169,15 +1170,15 @@ codeunit 900 "Assembly-Post"
                             "Qty. Picked" := "Consumed Quantity";
                             "Qty. Picked (Base)" := "Consumed Quantity (Base)";
                         end;
-                        InitRemainingQty;
-                        InitQtyToConsume;
+                        InitRemainingQty();
+                        InitQtyToConsume();
                     end;
-                    Insert;
+                    Insert();
 
                     RestoreItemTracking(TempItemLedgEntry, "Document No.", "Line No.", DATABASE::"Assembly Line", "Document Type", 0D, "Due Date");
                     VerifyAsmLineReservAfterUndo(AsmLine);
                 end;
-            until PostedAsmLine.Next = 0;
+            until PostedAsmLine.Next() = 0;
 
         OnAfterRecreateAsmOrderWithUndo(PostedAsmHeader, AsmHeader);
     end;
@@ -1206,7 +1207,7 @@ codeunit 900 "Assembly-Post"
     var
         SourceCodeSetup: Record "Source Code Setup";
     begin
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         if IsATO then
             SourceCode := SourceCodeSetup.Sales
         else
@@ -1237,7 +1238,7 @@ codeunit 900 "Assembly-Post"
                       TempItemLedgEntry, DATABASE::"Posted Assembly Line", "Document No.", "Line No.", "Quantity (Base)", "Item Shpt. Entry No.");
                     UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry, "Line No.");
                 end;
-            until Next = 0;
+            until Next() = 0;
         end;
 
         if not AsmHeader.Get(AsmHeader."Document Type"::Order, PostedAsmHeader."Order No.") then
@@ -1256,15 +1257,15 @@ codeunit 900 "Assembly-Post"
             if PostedAsmLine.Count <> Count then
                 Error(Text011, PostedAsmHeader."No.", AsmHeader."No.");
 
-            FindSet;
-            PostedAsmLine.FindSet;
+            FindSet();
+            PostedAsmLine.FindSet();
             repeat
                 TestField(Type, PostedAsmLine.Type);
                 TestField("No.", PostedAsmLine."No.");
                 TestField("Variant Code", PostedAsmLine."Variant Code");
                 TestField("Location Code", PostedAsmLine."Location Code");
                 TestField("Bin Code", PostedAsmLine."Bin Code");
-            until (PostedAsmLine.Next = 0) and (Next = 0);
+            until (PostedAsmLine.Next() = 0) and (Next() = 0);
         end;
     end;
 
@@ -1274,9 +1275,10 @@ codeunit 900 "Assembly-Post"
         ReservEntry: Record "Reservation Entry";
         ATOLink: Record "Assemble-to-Order Link";
         SalesLine: Record "Sales Line";
+        FromTrackingSpecification: Record "Tracking Specification";
         CreateReservEntry: Codeunit "Create Reserv. Entry";
         IsATOHeader: Boolean;
-        ReservStatus: Option Reservation,Tracking,Surplus,Prospect;
+        ReservStatus: Enum "Reservation Status";
     begin
         with ItemLedgEntry do begin
             AsmHeader.Get(AsmHeader."Document Type"::Order, OrderNo);
@@ -1286,7 +1288,7 @@ codeunit 900 "Assembly-Post"
             SetRange("Order Type", "Order Type"::Assembly);
             SetRange("Order No.", OrderNo);
             SetRange("Order Line No.", OrderLineNo);
-            if FindSet then
+            if FindSet() then
                 repeat
                     if TrackingExists then begin
                         CreateReservEntry.SetDates("Warranty Date", "Expiration Date");
@@ -1304,17 +1306,19 @@ codeunit 900 "Assembly-Post"
 
                             CreateReservEntry.SetDisallowCancellation(true);
                             CreateReservEntry.SetBinding(ReservEntry.Binding::"Order-to-Order");
-                            CreateReservEntry.CreateReservEntryFrom(
-                              DATABASE::"Sales Line", SalesLine."Document Type", SalesLine."Document No.", '', 0, SalesLine."Line No.",
-                              "Qty. per Unit of Measure", "Serial No.", "Lot No.");
+
+                            FromTrackingSpecification.InitFromSalesLine(SalesLine);
+                            FromTrackingSpecification."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+                            FromTrackingSpecification.CopyTrackingFromItemLedgEntry(ItemLedgEntry);
+                            CreateReservEntry.CreateReservEntryFrom(FromTrackingSpecification);
                             ReservStatus := ReservStatus::Reservation;
                         end else
                             ReservStatus := ReservStatus::Surplus;
                         CreateReservEntry.CreateEntry(
                           "Item No.", "Variant Code", "Location Code", '', RcptDate, ShptDate, 0, ReservStatus);
                     end;
-                until Next = 0;
-            DeleteAll;
+                until Next() = 0;
+            DeleteAll();
         end;
     end;
 
@@ -1359,12 +1363,12 @@ codeunit 900 "Assembly-Post"
         InvtSetup: Record "Inventory Setup";
         InvtAdjmt: Codeunit "Inventory Adjustment";
     begin
-        InvtSetup.Get;
+        InvtSetup.Get();
         if InvtSetup."Automatic Cost Adjustment" <>
            InvtSetup."Automatic Cost Adjustment"::Never
         then begin
             InvtAdjmt.SetProperties(true, InvtSetup."Automatic Cost Posting");
-            InvtAdjmt.MakeMultiLevelAdjmt;
+            InvtAdjmt.MakeMultiLevelAdjmt();
         end;
     end;
 
@@ -1377,7 +1381,7 @@ codeunit 900 "Assembly-Post"
             SetRange("Source Type", DATABASE::"Assembly Line");
             SetRange("Source Subtype", AssemblyHeader."Document Type");
             SetRange("Source No.", AssemblyHeader."No.");
-            if not IsEmpty then
+            if not IsEmpty() then
                 DeleteAll(true);
         end;
     end;
@@ -1395,8 +1399,8 @@ codeunit 900 "Assembly-Post"
             with AsmHeader do begin
                 "Assembled Quantity" += QuantityDiff;
                 "Assembled Quantity (Base)" += QuantityDiffBase;
-                InitRemainingQty;
-                InitQtyToAssemble;
+                InitRemainingQty();
+                InitQtyToAssemble();
                 Modify(true);
             end;
             UpdateBlanketATOLines(AsmHeader, QuantityDiff);
@@ -1411,14 +1415,17 @@ codeunit 900 "Assembly-Post"
         with AsmLine do begin
             SetRange("Document Type", AsmHeader."Document Type");
             SetRange("Document No.", AsmHeader."No.");
-            if FindSet then
+            if FindSet() then
                 repeat
                     "Consumed Quantity" += UOMMgt.RoundQty(QuantityDiff * "Quantity per");
-                    "Consumed Quantity (Base)" += UOMMgt.CalcBaseQty(QuantityDiff * "Quantity per", "Qty. per Unit of Measure");
-                    InitRemainingQty;
-                    InitQtyToConsume;
+                    "Consumed Quantity (Base)" +=
+                      UOMMgt.CalcBaseQty(
+                        "No.", "Variant Code", "Unit of Measure Code",
+                        QuantityDiff * "Quantity per", "Qty. per Unit of Measure");
+                    InitRemainingQty();
+                    InitQtyToConsume();
                     Modify(true);
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -1497,6 +1504,11 @@ codeunit 900 "Assembly-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateAsmOrderWithUndo(var PostedAssemblyHeader: Record "Posted Assembly Header"; var AssemblyHeader: Record "Assembly Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAssemblyLineModify(var AssemblyLine: Record "Assembly Line"; QtyToConsumeBase: Decimal)
     begin
     end;
 

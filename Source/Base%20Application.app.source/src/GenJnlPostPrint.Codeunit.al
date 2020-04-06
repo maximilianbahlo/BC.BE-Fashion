@@ -52,6 +52,11 @@ codeunit 232 "Gen. Jnl.-Post+Print"
 
             TempJnlBatchName := "Journal Batch Name";
 
+            IsHandled := false;
+            OnAfterConfirmPostJournalBatch(GenJnlLine, IsHandled);
+            if IsHandled then
+                exit;
+
             GeneralLedgerSetup.Get();
             if GeneralLedgerSetup."Post & Print with Job Queue" then begin
                 // Add job queue entry for each document no.
@@ -68,6 +73,8 @@ codeunit 232 "Gen. Jnl.-Post+Print"
                     Message(JournalsScheduledMsg);
             end else begin
                 CODEUNIT.Run(CODEUNIT::"Gen. Jnl.-Post Batch", GenJnlLine);
+                OnAfterPostJournalBatch(GenJnlLine);
+
                 RecRefToPrint.GetTable(GenJnlLine);
                 BatchPostingPrintMgt.PrintJournal(RecRefToPrint);
 
@@ -91,6 +98,16 @@ codeunit 232 "Gen. Jnl.-Post+Print"
                 "Line No." := 1;
             end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostJournalBatch(var GenJournalLine: Record "Gen. Journal Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterConfirmPostJournalBatch(var GenJournalLine: Record "Gen. Journal Line"; var IsHandled: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]

@@ -348,7 +348,7 @@ page 42 "Sales Order"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
 
                     trigger OnValidate()
@@ -458,6 +458,8 @@ page 42 "Sales Order"
                                 ShipToAddress: Record "Ship-to Address";
                                 ShipToAddressList: Page "Ship-to Address List";
                             begin
+                                OnBeforeValidateShipToOptions(Rec, ShipToOptions);
+
                                 case ShipToOptions of
                                     ShipToOptions::"Default (Sell-to Address)":
                                         begin
@@ -472,6 +474,7 @@ page 42 "Sales Order"
 
                                             if ShipToAddressList.RunModal = ACTION::LookupOK then begin
                                                 ShipToAddressList.GetRecord(ShipToAddress);
+                                                OnValidateShipToOptionsOnAfterShipToAddressListGetRecord(ShipToAddress);
                                                 Validate("Ship-to Code", ShipToAddress.Code);
                                                 IsShipToCountyVisible := FormatAddress.UseCounty(ShipToAddress."Country/Region Code");
                                             end else
@@ -655,10 +658,11 @@ page 42 "Sales Order"
                                     if "Bill-to Customer No." <> xRec."Bill-to Customer No." then
                                         SetRange("Bill-to Customer No.");
 
+                                CurrPage.SaveRecord;
                                 if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                                     SalesCalcDiscountByType.ApplyDefaultInvoiceDiscount(0, Rec);
 
-                                CurrPage.Update;
+                                CurrPage.Update(false);
                             end;
                         }
                         field("Bill-to Address"; "Bill-to Address")
@@ -793,6 +797,12 @@ page 42 "Sales Order"
                     ApplicationArea = Basic, Suite;
                     Importance = Additional;
                     ToolTip = 'Specifies that the shipment of one or more lines has been delayed, or that the shipment date is before the work date.';
+                }
+                field("Combine Shipments"; "Combine Shipments")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Importance = Additional;
+                    ToolTip = 'Specifies whether the order will be included when you use the Combine Shipments function.';
                 }
             }
             group("Foreign Trade")
@@ -1004,7 +1014,8 @@ page 42 "Sales Order"
                     Promoted = true;
                     PromotedCategory = Category12;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No."),
+                                  "Date Filter" = FIELD("Date Filter");
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'View or edit detailed information about the customer on the sales document.';
                 }
@@ -1755,7 +1766,7 @@ page 42 "Sales Order"
                     Image = PostOrder;
                     Promoted = true;
                     PromotedCategory = Category6;
-                    ShortCutKey = 'Shift+F9';
+                    ShortCutKey = 'Alt+F9';
                     ToolTip = 'Post the sales document and create a new, empty one.';
 
                     trigger OnAction()
@@ -1775,7 +1786,7 @@ page 42 "Sales Order"
 
                     trigger OnAction()
                     begin
-                        PostDocument(CODEUNIT::"Sales-Post and Send", NavigateAfterPost::Nowhere);
+                        PostDocument(CODEUNIT::"Sales-Post and Send", NavigateAfterPost::"Do Nothing");
                     end;
                 }
                 action("Test Report")
@@ -1946,7 +1957,7 @@ page 42 "Sales Order"
                 Image = Print;
                 action("Work Order")
                 {
-                    ApplicationArea = Manufacturing;
+                    ApplicationArea = Basic, Suite;
                     Caption = 'Work Order';
                     Ellipsis = true;
                     Image = Print;
@@ -2009,6 +2020,25 @@ page 42 "Sales Order"
                             DocPrint.PrintSalesOrder(Rec, Usage::"Order Confirmation");
                         end;
                     }
+                    action(AttachAsPDF)
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Attach as PDF';
+                        Ellipsis = true;
+                        Image = PrintAttachment;
+                        Promoted = true;
+                        PromotedCategory = Category11;
+                        ToolTip = 'Create a PDF file and attach it to the document.';
+
+                        trigger OnAction()
+                        var
+                            SalesHeader: Record "Sales Header";
+                        begin
+                            SalesHeader := Rec;
+                            SalesHeader.SetRecFilter();
+                            DocPrint.PrintSalesOrderToDocumentAttachment(SalesHeader, DocPrint.GetSalesOrderPrintToAttachmentOption(Rec));
+                        end;
+                    }
                 }
             }
         }
@@ -2039,8 +2069,6 @@ page 42 "Sales Order"
 
     trigger OnAfterGetRecord()
     begin
-        ShowQuoteNo := "Quote No." <> '';
-
         SetControlVisibility;
         UpdateShipToBillToGroupVisibility;
         WorkDescription := GetWorkDescription;
@@ -2071,7 +2099,7 @@ page 42 "Sales Order"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        xRec.Init;
+        xRec.Init();
         "Responsibility Center" := UserMgt.GetSalesFilter;
         if (not DocNoVisible) and ("No." = '') then
             SetSellToCustomerFromFilter;
@@ -2093,18 +2121,16 @@ page 42 "Sales Order"
             FilterGroup(0);
         end;
 
-        ActivateFields;
+        SetRange("Date Filter", 0D, WorkDate());
 
-        SetRange("Date Filter", 0D, WorkDate - 1);
+        ActivateFields();
 
-        SetDocNoVisible;
+        SetDocNoVisible();
 
         CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
         IsOfficeHost := OfficeMgt.IsAvailable;
         IsSaas := EnvironmentInfo.IsSaaS;
 
-        if "Quote No." <> '' then
-            ShowQuoteNo := true;
         if ("No." <> '') and ("Sell-to Customer No." = '') then
             DocumentIsPosted := (not Get("Document Type", "No."));
         PaymentServiceVisible := PaymentServiceSetup.IsPaymentServiceVisible;
@@ -2135,7 +2161,7 @@ page 42 "Sales Order"
         FormatAddress: Codeunit "Format Address";
         ChangeExchangeRate: Page "Change Exchange Rate";
         Usage: Option "Order Confirmation","Work Order","Pick Instruction";
-        NavigateAfterPost: Option "Posted Document","New Document",Nowhere;
+        NavigateAfterPost: Option "Posted Document","New Document","Do Nothing";
         [InDataSet]
         JobQueueVisible: Boolean;
         Text001: Label 'Do you want to change %1 in all related records in the warehouse?';
@@ -2159,8 +2185,6 @@ page 42 "Sales Order"
         PaymentServiceVisible: Boolean;
         PaymentServiceEnabled: Boolean;
         CallNotificationCheck: Boolean;
-        ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address";
-        BillToOptions: Option "Default (Customer)","Another Customer","Custom Address";
         EmptyShipToCodeErr: Label 'The Code field can only be empty if you select Custom Address in the Ship-to field.';
         CanRequestApprovalForFlow: Boolean;
         CanCancelApprovalForFlow: Boolean;
@@ -2171,6 +2195,10 @@ page 42 "Sales Order"
         IsSellToCountyVisible: Boolean;
         IsShipToCountyVisible: Boolean;
 
+    protected var
+        ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address";
+        BillToOptions: Option "Default (Customer)","Another Customer","Custom Address";
+
     local procedure ActivateFields()
     begin
         IsBillToCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
@@ -2178,7 +2206,7 @@ page 42 "Sales Order"
         IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
     end;
 
-    local procedure PostDocument(PostingCodeunitID: Integer; Navigate: Option)
+    procedure PostDocument(PostingCodeunitID: Integer; Navigate: Option)
     var
         SalesHeader: Record "Sales Header";
         LinesInstructionMgt: Codeunit "Lines Instruction Mgt.";
@@ -2210,7 +2238,7 @@ page 42 "Sales Order"
             NavigateAfterPost::"New Document":
                 if DocumentIsPosted then begin
                     Clear(SalesHeader);
-                    SalesHeader.Init;
+                    SalesHeader.Init();
                     SalesHeader.Validate("Document Type", SalesHeader."Document Type"::Order);
                     OnPostOnBeforeSalesHeaderInsert(SalesHeader);
                     SalesHeader.Insert(true);
@@ -2270,7 +2298,7 @@ page 42 "Sales Order"
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
         ExternalDocNoMandatory := SalesReceivablesSetup."Ext. Doc. No. Mandatory"
     end;
 
@@ -2302,6 +2330,7 @@ page 42 "Sales Order"
     begin
         JobQueueVisible := "Job Queue Status" = "Job Queue Status"::"Scheduled for Posting";
         HasIncomingDocument := "Incoming Document Entry No." <> 0;
+        ShowQuoteNo := "Quote No." <> '';
         SetExtDocNoMandatoryCondition;
 
         OpenApprovalEntriesExistForCurrUser := ApprovalsMgmt.HasOpenApprovalEntriesForCurrentUser(RecordId);
@@ -2355,7 +2384,7 @@ page 42 "Sales Order"
     var
         LocationsQuery: Query "Locations from items Sales";
     begin
-        if Status <> Status::Released then begin
+        if TestStatusIsNotReleased then begin
             LocationsQuery.SetRange(Document_No, "No.");
             LocationsQuery.SetRange(Require_Pick, true);
             LocationsQuery.Open;
@@ -2370,12 +2399,22 @@ page 42 "Sales Order"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateShipToOptions(SalesHeader: Record "Sales Header"; ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostOnAfterSetDocumentIsPosted(SalesHeader: Record "Sales Header"; var IsScheduledPosting: Boolean; var DocumentIsPosted: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnPostOnBeforeSalesHeaderInsert(var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateShipToOptionsOnAfterShipToAddressListGetRecord(var ShipToAddress: Record "Ship-to Address")
     begin
     end;
 }

@@ -326,7 +326,7 @@ page 44 "Sales Credit Memo"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
 
                     trigger OnValidate()
@@ -411,9 +411,10 @@ page 44 "Sales Credit Memo"
                                 if "Bill-to Customer No." <> xRec."Bill-to Customer No." then
                                     SetRange("Bill-to Customer No.");
 
+                            CurrPage.SaveRecord;
                             SalesCalcDiscByType.ApplyDefaultInvoiceDiscount(0, Rec);
 
-                            CurrPage.Update;
+                            CurrPage.Update(false);
                         end;
                     }
                     field("Bill-to Address"; "Bill-to Address")
@@ -633,7 +634,7 @@ page 44 "Sales Credit Memo"
                         OnBeforeStatisticsAction(Rec, Handled);
                         if not Handled then begin
                             CalcInvDiscForHeader;
-                            Commit;
+                            Commit();
                             PAGE.RunModal(PAGE::"Sales Statistics", Rec);
                             SalesCalcDiscByType.ResetRecalculateInvoiceDisc(Rec);
                         end
@@ -648,7 +649,8 @@ page 44 "Sales Credit Memo"
                     Promoted = true;
                     PromotedCategory = Category10;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No."),
+                                  "Date Filter" = FIELD("Date Filter");
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'View or edit detailed information about the customer on the sales document.';
                 }
@@ -716,7 +718,8 @@ page 44 "Sales Credit Memo"
                     Enabled = IsCustomerOrContactNotEmpty;
                     Image = Customer;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD("Sell-to Customer No.");
+                    RunPageLink = "No." = FIELD("Sell-to Customer No."),
+                                  "Date Filter" = FIELD("Date Filter");
                     ShortCutKey = 'Shift+F7';
                     ToolTip = 'View or edit detailed information about the customer.';
                 }
@@ -1245,6 +1248,8 @@ page 44 "Sales Credit Memo"
             FilterGroup(0);
         end;
 
+        SetRange("Date Filter", 0D, WorkDate());
+
         ActivateFields;
 
         IsSaaS := EnvironmentInfo.IsSaaS;
@@ -1376,7 +1381,7 @@ page 44 "Sales Credit Memo"
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
-        SalesReceivablesSetup.Get;
+        SalesReceivablesSetup.Get();
         ExternalDocNoMandatory := SalesReceivablesSetup."Ext. Doc. No. Mandatory"
     end;
 

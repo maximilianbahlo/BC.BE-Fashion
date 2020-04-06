@@ -686,7 +686,7 @@ page 6053 "Service Contract Quote"
 
                     trigger OnAction()
                     begin
-                        ServContractLine.Reset;
+                        ServContractLine.Reset();
                         ServContractLine.SetRange("Contract Type", "Contract Type");
                         ServContractLine.SetRange("Contract No.", "Contract No.");
                         REPORT.RunModal(REPORT::"Upd. Disc.% on Contract", true, true, ServContractLine);

@@ -19,11 +19,9 @@ table 5612 "FA Depreciation Book"
             NotBlank = true;
             TableRelation = "Depreciation Book";
         }
-        field(3; "Depreciation Method"; Option)
+        field(3; "Depreciation Method"; Enum "FA Depreciation Method")
         {
             Caption = 'Depreciation Method';
-            OptionCaption = 'Straight-Line,Declining-Balance 1,Declining-Balance 2,DB1/SL,DB2/SL,User-Defined,Manual';
-            OptionMembers = "Straight-Line","Declining-Balance 1","Declining-Balance 2","DB1/SL","DB2/SL","User-Defined",Manual;
 
             trigger OnValidate()
             begin
@@ -723,9 +721,9 @@ table 5612 "FA Depreciation Book"
         "Last Custom 2 Date" := 0D;
         "Disposal Date" := 0D;
         "Last Maintenance Date" := 0D;
-        LockTable;
-        FA.LockTable;
-        DeprBook.LockTable;
+        LockTable();
+        FA.LockTable();
+        DeprBook.LockTable();
         FA.Get("FA No.");
         DeprBook.Get("Depreciation Book Code");
         Description := FA.Description;
@@ -733,16 +731,18 @@ table 5612 "FA Depreciation Book"
         "Component of Main Asset" := FA."Component of Main Asset";
         if ("No. of Depreciation Years" <> 0) or ("No. of Depreciation Months" <> 0) then
             DeprBook.TestField("Fiscal Year 365 Days", false);
+        CheckApplyDeprBookDefaults();
     end;
 
     trigger OnModify()
     begin
         "Last Date Modified" := Today;
-        LockTable;
-        DeprBook.LockTable;
+        LockTable();
+        DeprBook.LockTable();
         DeprBook.Get("Depreciation Book Code");
         if ("No. of Depreciation Years" <> 0) or ("No. of Depreciation Months" <> 0) then
             DeprBook.TestField("Fiscal Year 365 Days", false);
+        CheckApplyDeprBookDefaults();
     end;
 
     trigger OnRename()
@@ -885,6 +885,14 @@ table 5612 "FA Depreciation Book"
         FieldError("Depreciation Method", StrSubstNo(Text003, "Depreciation Method"));
     end;
 
+    local procedure CheckApplyDeprBookDefaults()
+    begin
+        if (DeprBook."Default Ending Book Value" <> 0) and ("Ending Book Value" = 0) then
+            "Ending Book Value" := DeprBook."Default Ending Book Value";
+        if (DeprBook."Default Final Rounding Amount" <> 0) and ("Final Rounding Amount" = 0) then
+            "Final Rounding Amount" := DeprBook."Default Final Rounding Amount"
+    end;
+
     procedure Caption(): Text
     var
         FA: Record "Fixed Asset";
@@ -918,25 +926,11 @@ table 5612 "FA Depreciation Book"
     begin
         if "Disposal Date" > 0D then begin
             Clear(TempFALedgEntry);
-            TempFALedgEntry.DeleteAll;
+            TempFALedgEntry.DeleteAll();
             TempFALedgEntry.SetCurrentKey("FA No.", "Depreciation Book Code", "FA Posting Date");
             DepreciationCalc.SetFAFilter(FALedgEntry, "FA No.", "Depreciation Book Code", false);
-            with FALedgEntry do begin
-                if Find('-') then
-                    repeat
-                        if (("FA Posting Category" = "FA Posting Category"::Disposal) and
-                            ("FA Posting Type" <> "FA Posting Type"::"Book Value on Disposal") and
-                            ("FA Posting Type" <> "FA Posting Type"::"Salvage Value")) or
-                           "Part of Book Value"
-                        then begin
-                            TempFALedgEntry := FALedgEntry;
-                            TempFALedgEntry.Insert;
-                        end;
-                    until Next = 0;
-                TempFALedgEntry.SetRange("FA No.", TempFALedgEntry."FA No.");
-                TempFALedgEntry.SetRange("Depreciation Book Code", TempFALedgEntry."Depreciation Book Code");
-                PAGE.Run(0, TempFALedgEntry);
-            end;
+            SetBookValueAfterDisposalFiltersOnFALedgerEntry(FALedgEntry);
+            PAGE.Run(0, FALedgEntry);
         end else begin
             SetBookValueFiltersOnFALedgerEntry(FALedgEntry);
             PAGE.Run(0, FALedgEntry);
@@ -964,7 +958,7 @@ table 5612 "FA Depreciation Book"
         FADepreciationBook: Record "FA Depreciation Book";
         FASetup: Record "FA Setup";
     begin
-        FASetup.Get;
+        FASetup.Get();
         exit(FADepreciationBook.Get(FANo, FASetup."Default Depr. Book") and FADepreciationBook.RecIsReadyForAcquisition);
     end;
 
@@ -972,7 +966,7 @@ table 5612 "FA Depreciation Book"
     var
         FASetup: Record "FA Setup";
     begin
-        FASetup.Get;
+        FASetup.Get();
         if ("Depreciation Book Code" = FASetup."Default Depr. Book") and
            ("FA Posting Group" <> '') and
            ("Depreciation Starting Date" > 0D)
@@ -991,6 +985,16 @@ table 5612 "FA Depreciation Book"
     begin
         if "Disposal Date" > 0D then
             "Book Value" := 0;
+    end;
+
+    local procedure SetBookValueAfterDisposalFiltersOnFALedgerEntry(var FALedgEntry: Record "FA Ledger Entry")
+    begin
+        SetBookValueFiltersOnFALedgerEntry(FALedgEntry);
+        FALedgEntry.SetRange("Part of Book Value");
+        FALedgEntry.SetRange("FA Posting Category", FALedgEntry."FA Posting Category"::Disposal);
+        FALedgEntry.SetRange("FA Posting Type", FALedgEntry."FA Posting Type"::"Book Value on Disposal");
+        if GetFilter("FA Posting Date Filter") <> '' then
+            FALedgEntry.SetFilter("FA Posting Date", GetFilter("FA Posting Date Filter"));
     end;
 }
 

@@ -58,7 +58,7 @@ page 8907 "Sales & Marketing Manager RC"
                     {
                         ApplicationArea = SalesAnalysis;
                         Caption = 'Sales Analysis Reports';
-                        RunObject = page "Analysis report Sale";
+                        RunObject = page "Analysis Report Sale";
                     }
                     action("Sales Analysis by Dimensions")
                     {
@@ -501,7 +501,7 @@ page 8907 "Sales & Marketing Manager RC"
                 {
                     ApplicationArea = RelationshipMgmt;
                     Caption = 'Export Contact';
-                    RunObject = XMLport "Export Contact";
+                    RunObject = xmlport "Export Contact";
                 }
                 action("Campaign - Details")
                 {
@@ -650,17 +650,17 @@ page 8907 "Sales & Marketing Manager RC"
             }
             group("Group15")
             {
-                Caption = 'Sales - CDS';
+                Caption = 'Sales - Common Data Service';
                 action("Sales Order List - Dynamics 365 for Sales")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Sales Orders - Dynamics 365 for Sales';
+                    Caption = 'Sales Orders - Dynamics 365 Sales';
                     RunObject = page "CRM Sales Order List";
                 }
                 action("Quotes - Dynamics 365 for Sales")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Quotes - Dynamics 365 for Sales';
+                    Caption = 'Quotes - Dynamics 365 Sales';
                     RunObject = page "CRM Sales Quote List";
                 }
                 action("Cases - Dynamics 365 for Customer Service")
@@ -672,37 +672,37 @@ page 8907 "Sales & Marketing Manager RC"
                 action("Opportunities - Dynamics 365 for Sales")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Opportunities - Dynamics 365 for Sales';
+                    Caption = 'Opportunities - Dynamics 365 Sales';
                     RunObject = page "CRM Opportunity List";
                 }
                 action("Accounts - Dynamics 365 for Sales")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Accounts - Dynamics 365 for Sales';
+                    Caption = 'Accounts - Dynamics 365 Sales';
                     RunObject = page "CRM Account List";
                 }
                 action("Transaction Currencies - Dynamics 365 for Sales")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Transaction Currencies - Dynamics 365 for Sales';
+                    Caption = 'Transaction Currencies - Dynamics 365 Sales';
                     RunObject = page "CRM TransactionCurrency List";
                 }
                 action("Unit Groups - Dynamics 365 for Sales")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Unit Groups - Dynamics 365 for Sales';
+                    Caption = 'Unit Groups - Dynamics 365 Sales';
                     RunObject = page "CRM UnitGroup List";
                 }
                 action("Products - Dynamics 365 for Sales")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Products - Dynamics 365 for Sales';
+                    Caption = 'Products - Dynamics 365 Sales';
                     RunObject = page "CRM Product List";
                 }
                 action("Contacts - Dynamics 365 for Sales")
                 {
                     ApplicationArea = Suite;
-                    Caption = 'Contacts - Dynamics 365 for Sales';
+                    Caption = 'Contacts - Dynamics 365 Sales';
                     RunObject = page "CRM Contact List";
                 }
                 action("Records Skipped For Synchronization")
@@ -710,7 +710,7 @@ page 8907 "Sales & Marketing Manager RC"
                     ApplicationArea = Suite;
                     Caption = 'Coupled Data Synchronization Errors';
                     RunObject = page "CRM Skipped Records";
-                    AccessByPermission = TableData 5331 = R;
+                    AccessByPermission = tabledata 5331 = R;
                 }
             }
             group("Group16")
@@ -731,8 +731,8 @@ page 8907 "Sales & Marketing Manager RC"
                 action("report Selection Sales")
                 {
                     ApplicationArea = Basic, Suite;
-                    Caption = 'report Selections Sales';
-                    RunObject = page "report Selection - Sales";
+                    Caption = 'Report Selections Sales';
+                    RunObject = page "Report Selection - Sales";
                 }
                 action("Standard Sales Codes")
                 {
@@ -821,6 +821,7 @@ page 8907 "Sales & Marketing Manager RC"
                     }
                     action("Customer Disc. Groups")
                     {
+                        ApplicationArea = Basic, Suite;
                         Caption = 'Customer Discount Groups';
                         RunObject = page "Customer Disc. Groups";
                     }
@@ -848,6 +849,7 @@ page 8907 "Sales & Marketing Manager RC"
                     }
                     action("Inventory Setup")
                     {
+                        ApplicationArea = Basic, Suite;
                         Caption = 'Inventory Setup';
                         RunObject = page "Inventory Setup";
                     }

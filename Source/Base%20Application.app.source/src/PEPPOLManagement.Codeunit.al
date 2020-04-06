@@ -9,15 +9,15 @@ codeunit 1605 "PEPPOL Management"
         SalespersonTxt: Label 'Salesperson';
         InvoiceDisAmtTxt: Label 'Invoice Discount Amount';
         LineDisAmtTxt: Label 'Line Discount Amount';
-        GLNTxt: Label 'GLN', Comment = '{locked}';
-        VATTxt: Label 'VAT', Comment = '{locked}';
-        MultiplyTxt: Label 'Multiply', Comment = '{locked}';
-        IBANPaymentSchemeIDTxt: Label 'IBAN', Comment = '{locked}';
-        LocalPaymentSchemeIDTxt: Label 'LOCAL', Comment = '{locked}';
-        BICTxt: Label 'BIC', Comment = '{locked}';
-        AllowanceChargeReasonCodeTxt: Label '78', Comment = '{locked}';
-        PaymentMeansFundsTransferCodeTxt: Label '31', Comment = '{locked}';
-        GTINTxt: Label 'GTIN', Comment = '{locked}';
+        GLNTxt: Label 'GLN', Locked = true;
+        VATTxt: Label 'VAT', Locked = true;
+        MultiplyTxt: Label 'Multiply', Locked = true;
+        IBANPaymentSchemeIDTxt: Label 'IBAN', Locked = true;
+        LocalPaymentSchemeIDTxt: Label 'LOCAL', Locked = true;
+        BICTxt: Label 'BIC', Locked = true;
+        AllowanceChargeReasonCodeTxt: Label '104', Locked = true;
+        PaymentMeansFundsTransferCodeTxt: Label '31', Locked = true;
+        GTINTxt: Label '0160', Locked = true;
         UoMforPieceINUNECERec20ListIDTxt: Label 'EA', Locked = true;
         NoUnitOfMeasureErr: Label 'The %1 %2 contains lines on which the %3 field is empty.', Comment = '1: document type, 2: document no 3 Unit of Measure Code';
         ExportPathGreaterThan250Err: Label 'The export path is longer than 250 characters.';
@@ -33,7 +33,7 @@ codeunit 1605 "PEPPOL Management"
         InvoiceTypeCodeListID := GetUNCL1001ListID;
         Note := '';
 
-        GLSetup.Get;
+        GLSetup.Get();
         TaxPointDate := '';
         DocumentCurrencyCode := GetSalesDocCurrencyCode(SalesHeader);
         DocumentCurrencyCodeListID := GetISO4217ListID;
@@ -91,13 +91,14 @@ codeunit 1605 "PEPPOL Management"
     var
         CompanyInfo: Record "Company Information";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         if CompanyInfo.GLN <> '' then begin
             SupplierEndpointID := CompanyInfo.GLN;
             SupplierSchemeID := GetGLNSchemeIDByFormat(IsBISBilling);
         end else
             if CompanyInfo."VAT Registration No." <> '' then begin
-                SupplierEndpointID := FormatVATRegitrationNo(CompanyInfo."VAT Registration No.", IsBISBilling);
+                SupplierEndpointID :=
+                  FormatVATRegistrationNo(CompanyInfo."VAT Registration No.", CompanyInfo."Country/Region Code", IsBISBilling, false);
                 SupplierSchemeID := GetVATScheme(CompanyInfo."Country/Region Code");
             end;
 
@@ -109,7 +110,7 @@ codeunit 1605 "PEPPOL Management"
         CompanyInfo: Record "Company Information";
         RespCenter: Record "Responsibility Center";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         if RespCenter.Get(SalesHeader."Responsibility Center") then begin
             CompanyInfo.Address := RespCenter.Address;
             CompanyInfo."Address 2" := RespCenter."Address 2";
@@ -134,9 +135,9 @@ codeunit 1605 "PEPPOL Management"
     var
         CompanyInfo: Record "Company Information";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         if CompanyInfo."VAT Registration No." <> '' then begin
-            CompanyID := CompanyInfo."VAT Registration No.";
+            CompanyID := FormatVATRegistrationNo(CompanyInfo."VAT Registration No.", CompanyInfo."Country/Region Code", true, true);
             CompanyIDSchemeID := GetVATScheme(CompanyInfo."Country/Region Code");
             TaxSchemeID := VATTxt;
         end;
@@ -170,7 +171,7 @@ codeunit 1605 "PEPPOL Management"
     var
         CompanyInfo: Record "Company Information";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
 
         PartyLegalEntityRegName := CompanyInfo.Name;
         if CompanyInfo.GLN <> '' then begin
@@ -178,7 +179,8 @@ codeunit 1605 "PEPPOL Management"
             PartyLegalEntitySchemeID := GetGLNSchemeIDByFormat(IsBISBilling);
         end else
             if CompanyInfo."VAT Registration No." <> '' then begin
-                PartyLegalEntityCompanyID := FormatVATRegitrationNo(CompanyInfo."VAT Registration No.", IsBISBilling);
+                PartyLegalEntityCompanyID :=
+                  FormatVATRegistrationNo(CompanyInfo."VAT Registration No.", CompanyInfo."Country/Region Code", IsBISBilling, false);
                 PartyLegalEntitySchemeID := GetVATSchemeByFormat(CompanyInfo."Country/Region Code", IsBISBilling);
             end;
 
@@ -192,7 +194,7 @@ codeunit 1605 "PEPPOL Management"
         CompanyInfo: Record "Company Information";
         Salesperson: Record "Salesperson/Purchaser";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         GetSalesperson(SalesHeader, Salesperson);
         ContactID := SalespersonTxt;
         ContactName := Salesperson.Name;
@@ -225,7 +227,8 @@ codeunit 1605 "PEPPOL Management"
             CustomerSchemeID := GetGLNSchemeIDByFormat(IsBISBilling);
         end else
             if SalesHeader."VAT Registration No." <> '' then begin
-                CustomerEndpointID := FormatVATRegitrationNo(SalesHeader."VAT Registration No.", IsBISBilling);
+                CustomerEndpointID :=
+                  FormatVATRegistrationNo(SalesHeader."VAT Registration No.", SalesHeader."Bill-to Country/Region Code", IsBISBilling, false);
                 CustomerSchemeID := GetVATScheme(SalesHeader."Bill-to Country/Region Code");
             end;
 
@@ -260,7 +263,8 @@ codeunit 1605 "PEPPOL Management"
     local procedure GetAccountingCustomerPartyTaxSchemeByFormat(SalesHeader: Record "Sales Header"; var CustPartyTaxSchemeCompanyID: Text; var CustPartyTaxSchemeCompIDSchID: Text; var CustTaxSchemeID: Text; IsBISBilling: Boolean)
     begin
         if SalesHeader."VAT Registration No." <> '' then begin
-            CustPartyTaxSchemeCompanyID := FormatVATRegitrationNo(SalesHeader."VAT Registration No.", IsBISBilling);
+            CustPartyTaxSchemeCompanyID :=
+              FormatVATRegistrationNo(SalesHeader."VAT Registration No.", SalesHeader."Bill-to Country/Region Code", IsBISBilling, true);
             CustPartyTaxSchemeCompIDSchID := GetVATSchemeByFormat(SalesHeader."Bill-to Country/Region Code", IsBISBilling);
             CustTaxSchemeID := VATTxt;
         end;
@@ -289,7 +293,8 @@ codeunit 1605 "PEPPOL Management"
                 CustPartyLegalEntityIDSchemeID := GetGLNSchemeIDByFormat(IsBISBilling);
             end else
                 if SalesHeader."VAT Registration No." <> '' then begin
-                    CustPartyLegalEntityCompanyID := FormatVATRegitrationNo(SalesHeader."VAT Registration No.", IsBISBilling);
+                    CustPartyLegalEntityCompanyID :=
+                      FormatVATRegistrationNo(SalesHeader."VAT Registration No.", SalesHeader."Bill-to Country/Region Code", IsBISBilling, false);
                     CustPartyLegalEntityIDSchemeID := GetVATSchemeByFormat(SalesHeader."Bill-to Country/Region Code", IsBISBilling);
                 end;
         end;
@@ -313,7 +318,7 @@ codeunit 1605 "PEPPOL Management"
     var
         CompanyInfo: Record "Company Information";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
 
         PayeePartyID := CompanyInfo.GLN;
         PayeePartyIDSchemeID := GLNTxt;
@@ -388,7 +393,7 @@ codeunit 1605 "PEPPOL Management"
     var
         CompanyInfo: Record "Company Information";
     begin
-        CompanyInfo.Get;
+        CompanyInfo.Get();
         if CompanyInfo.IBAN <> '' then begin
             PayeeFinancialAccountID := DelChr(CompanyInfo.IBAN, '=', ' ');
             PaymentMeansSchemeID := IBANPaymentSchemeIDTxt;
@@ -461,7 +466,7 @@ codeunit 1605 "PEPPOL Management"
     var
         GLSetup: Record "General Ledger Setup";
     begin
-        GLSetup.Get;
+        GLSetup.Get();
         if GLSetup."LCY Code" = GetSalesDocCurrencyCode(SalesHeader) then
             exit;
 
@@ -489,7 +494,7 @@ codeunit 1605 "PEPPOL Management"
         TaxAmountCurrencyID := GetSalesDocCurrencyCode(SalesHeader);
         SubtotalTaxAmount := Format(VATAmtLine."VAT Amount", 0, 9);
         TaxSubtotalCurrencyID := GetSalesDocCurrencyCode(SalesHeader);
-        GLSetup.Get;
+        GLSetup.Get();
         if GLSetup."LCY Code" <> GetSalesDocCurrencyCode(SalesHeader) then begin
             TransactionCurrencyTaxAmount :=
               Format(
@@ -507,7 +512,7 @@ codeunit 1605 "PEPPOL Management"
 
     procedure GetLegalMonetaryInfo(SalesHeader: Record "Sales Header"; var VATAmtLine: Record "VAT Amount Line"; var LineExtensionAmount: Text; var LegalMonetaryTotalCurrencyID: Text; var TaxExclusiveAmount: Text; var TaxExclusiveAmountCurrencyID: Text; var TaxInclusiveAmount: Text; var TaxInclusiveAmountCurrencyID: Text; var AllowanceTotalAmount: Text; var AllowanceTotalAmountCurrencyID: Text; var ChargeTotalAmount: Text; var ChargeTotalAmountCurrencyID: Text; var PrepaidAmount: Text; var PrepaidCurrencyID: Text; var PayableRoundingAmount: Text; var PayableRndingAmountCurrencyID: Text; var PayableAmount: Text; var PayableAmountCurrencyID: Text)
     begin
-        VATAmtLine.Reset;
+        VATAmtLine.Reset();
         VATAmtLine.CalcSums("Line Amount", "VAT Base", "Amount Including VAT", "Invoice Discount Amount");
 
         LineExtensionAmount := Format(Round(VATAmtLine."VAT Base", 0.01) + Round(VATAmtLine."Invoice Discount Amount", 0.01), 0, 9);
@@ -540,7 +545,7 @@ codeunit 1605 "PEPPOL Management"
     procedure GetLineGeneralInfo(SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; var InvoiceLineID: Text; var InvoiceLineNote: Text; var InvoicedQuantity: Text; var InvoiceLineExtensionAmount: Text; var LineExtensionAmountCurrencyID: Text; var InvoiceLineAccountingCost: Text)
     begin
         InvoiceLineID := Format(SalesLine."Line No.", 0, 9);
-        InvoiceLineNote := Format(SalesLine.Type);
+        InvoiceLineNote := DelChr(Format(SalesLine.Type), '<>');
         InvoicedQuantity := Format(SalesLine.Quantity, 0, 9);
         InvoiceLineExtensionAmount := Format(SalesLine."VAT Base Amount" + SalesLine."Inv. Discount Amount", 0, 9);
         LineExtensionAmountCurrencyID := GetSalesDocCurrencyCode(SalesHeader);
@@ -663,10 +668,17 @@ codeunit 1605 "PEPPOL Management"
     var
         VATPostingSetup: Record "VAT Posting Setup";
     begin
-        if VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then
+        if VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then begin
             ClassifiedTaxCategoryID := VATPostingSetup."Tax Category";
+            InvoiceLineTaxPercent := Format(SalesLine."VAT %", 0, 9);
+        end;
+
+        if ClassifiedTaxCategoryID = '' then begin
+            ClassifiedTaxCategoryID := GetTaxCategoryE();
+            InvoiceLineTaxPercent := '0';
+        end;
+
         ItemSchemeID := GetUNCL5305ListID;
-        InvoiceLineTaxPercent := Format(SalesLine."VAT %", 0, 9);
         ClassifiedTaxCategorySchemeID := VATTxt;
     end;
 
@@ -725,7 +737,7 @@ codeunit 1605 "PEPPOL Management"
         GLSetup: Record "General Ledger Setup";
     begin
         if SalesHeader."Currency Code" = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("LCY Code");
             exit(GLSetup."LCY Code");
         end;
@@ -757,7 +769,7 @@ codeunit 1605 "PEPPOL Management"
         VATPostingSetup: Record "VAT Posting Setup";
     begin
         if not VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then
-            VATPostingSetup.Init;
+            VATPostingSetup.Init();
         with VATAmtLine do begin
             Init;
             "VAT Identifier" := VATPostingSetup."VAT Identifier";
@@ -767,11 +779,13 @@ codeunit 1605 "PEPPOL Management"
             "VAT %" := SalesLine."VAT %";
             "VAT Base" := SalesLine.Amount;
             "Amount Including VAT" := SalesLine."Amount Including VAT";
-            "Line Amount" := SalesLine."Line Amount";
             if SalesLine."Allow Invoice Disc." then
                 "Inv. Disc. Base Amount" := SalesLine."Line Amount";
             "Invoice Discount Amount" := SalesLine."Inv. Discount Amount";
-            InsertLine;
+            if InsertLine then begin
+                "Line Amount" += SalesLine."Line Amount";
+                Modify();
+            end;
         end;
     end;
 
@@ -782,14 +796,14 @@ codeunit 1605 "PEPPOL Management"
         VATProductPostingGroup: Record "VAT Product Posting Group";
     begin
         if not VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then
-            VATPostingSetup.Init;
+            VATPostingSetup.Init();
         if not VATProductPostingGroup.Get(SalesLine."VAT Prod. Posting Group") then
-            VATProductPostingGroup.Init;
+            VATProductPostingGroup.Init();
 
-        VATProductPostingGroupCategory.Init;
+        VATProductPostingGroupCategory.Init();
         VATProductPostingGroupCategory.Code := VATPostingSetup."Tax Category";
         VATProductPostingGroupCategory.Description := VATProductPostingGroup.Description;
-        if VATProductPostingGroupCategory.Insert then;
+        if VATProductPostingGroupCategory.Insert() then;
     end;
 
     [Scope('OnPrem')]
@@ -872,7 +886,7 @@ codeunit 1605 "PEPPOL Management"
         CompanyInfo: Record "Company Information";
     begin
         if CountryRegionCode = '' then begin
-            CompanyInfo.Get;
+            CompanyInfo.Get();
             CompanyInfo.TestField("Country/Region Code");
             CountryRegion.Get(CompanyInfo."Country/Region Code");
         end else
@@ -905,12 +919,20 @@ codeunit 1605 "PEPPOL Management"
         exit('O');
     end;
 
-    local procedure FormatVATRegitrationNo(VATRegistrartionNo: Text; IsBISBilling: Boolean): Text
+    local procedure FormatVATRegistrationNo(VATRegistrationNo: Text; CountryCode: Code[10]; IsBISBilling: Boolean; IsPartyTaxScheme: Boolean): Text
+    var
+        CountryRegion: Record "Country/Region";
     begin
-        if IsBISBilling then
-            exit(DelChr(VATRegistrartionNo));
+        if IsBISBilling then begin
+            VATRegistrationNo := DelChr(VATRegistrationNo);
 
-        exit(VATRegistrartionNo);
+            if IsPartyTaxScheme then
+                if CountryRegion.Get(CountryCode) and (CountryRegion."ISO Code" <> '') then
+                    if StrPos(VATRegistrationNo, CountryRegion."ISO Code") <> 1 then
+                        VATRegistrationNo := CountryRegion."ISO Code" + VATRegistrationNo;
+        end;
+
+        exit(VATRegistrationNo);
     end;
 
     [Scope('OnPrem')]

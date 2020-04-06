@@ -16,7 +16,9 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
         OutputQty: Decimal;
     begin
         if not Item.Get(SourceInvtAdjmtEntryOrder."Item No.") then
-            Item.Init;
+            Item.Init();
+
+        OnCalculateOnAfterGetItem(Item, SourceInvtAdjmtEntryOrder);
 
         OutputQty := CalcOutputQty(SourceInvtAdjmtEntryOrder, false);
         CalcActualUsageCosts(SourceInvtAdjmtEntryOrder, OutputQty, ActInvtAdjmtEntryOrder);
@@ -36,9 +38,9 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
         InvtAdjmtEntryOrder.CalcOvhdCost(OutputQty);
         InvtAdjmtEntryOrder.RoundCosts(1);
 
-        InvtAdjmtEntryOrder.CalcDirectCostFromCostShares;
-        InvtAdjmtEntryOrder.CalcIndirectCostFromCostShares;
-        InvtAdjmtEntryOrder.CalcUnitCost;
+        InvtAdjmtEntryOrder.CalcDirectCostFromCostShares();
+        InvtAdjmtEntryOrder.CalcIndirectCostFromCostShares();
+        InvtAdjmtEntryOrder.CalcUnitCost();
     end;
 
     local procedure CalcActualVariances(SourceInvtAdjmtEntryOrder: Record "Inventory Adjmt. Entry (Order)"; OutputQty: Decimal; var VarianceInvtAdjmtEntryOrder: Record "Inventory Adjmt. Entry (Order)")
@@ -97,7 +99,7 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
                         if Positive = IsPositiveOutputs then begin
                             ReversedQty := CalcExactCostReversingQty(TempItemLedgEntry);
 
-                            OldActInvtAdjmtEntryOrder.Init;
+                            OldActInvtAdjmtEntryOrder.Init();
                             CalcActualOutputCosts(OldActInvtAdjmtEntryOrder, "Entry No.");
 
                             NewActInvtAdjmtEntryOrder := RemActInvtAdjmtEntryOrder;
@@ -130,9 +132,9 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
                             NewActInvtAdjmtEntryOrder.RoundCosts(-1);
 
                             UpdateOutputAdjmtBuf(TempItemLedgEntry, NewActInvtAdjmtEntryOrder, InvtAdjmtBuf);
-                            Delete;
+                            Delete();
                         end;
-                    until Next = 0;
+                    until Next() = 0;
                 end;
     end;
 
@@ -182,9 +184,9 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
             InvtAdjmtEntryOrder.GetCostsFromItem(OutputQty)
         else begin
             InvtAdjmtEntryOrder.RoundCosts(OutputQty);
-            InvtAdjmtEntryOrder.CalcDirectCostFromCostShares;
-            InvtAdjmtEntryOrder.CalcIndirectCostFromCostShares;
-            InvtAdjmtEntryOrder.CalcUnitCost;
+            InvtAdjmtEntryOrder.CalcDirectCostFromCostShares();
+            InvtAdjmtEntryOrder.CalcIndirectCostFromCostShares();
+            InvtAdjmtEntryOrder.CalcUnitCost();
         end;
     end;
 
@@ -215,7 +217,7 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
                                     InvtAdjmtEntryOrder.AddSingleLvlSubcontrdCost("Cost Amount (Actual)", "Cost Amount (Actual) (ACY)");
                             end;
                     end;
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -223,7 +225,13 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
     var
         ItemLedgEntry: Record "Item Ledger Entry";
         ValueEntry: Record "Value Entry";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcActualMaterialCosts(InvtAdjmtEntryOrder, IsHandled);
+        if IsHandled then
+            exit;
+
         with ItemLedgEntry do begin
             SetCurrentKey("Order Type", "Order No.", "Order Line No.", "Entry Type");
             SetRange("Order Type", InvtAdjmtEntryOrder."Order Type");
@@ -233,11 +241,13 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
               "Entry Type"::"Assembly Consumption");
             if InvtAdjmtEntryOrder."Order Type" = InvtAdjmtEntryOrder."Order Type"::Production then
                 SetRange("Order Line No.", InvtAdjmtEntryOrder."Order Line No.");
+            OnCalcActualMaterialCostsOnAfterSetFilters(ItemLedgEntry, InvtAdjmtEntryOrder);
             if Find('-') then
                 repeat
                     ValueEntry.SetCurrentKey("Item Ledger Entry No.", "Entry Type");
                     ValueEntry.SetRange("Item Ledger Entry No.", "Entry No.");
                     ValueEntry.SetFilter("Entry Type", '<>%1', ValueEntry."Entry Type"::Rounding);
+                    ValueEntry.SetRange(Inventoriable, true);
                     ValueEntry.CalcSums("Cost Amount (Actual)", "Cost Amount (Actual) (ACY)",
                       "Cost Amount (Non-Invtbl.)", "Cost Amount (Non-Invtbl.)(ACY)");
                     InvtAdjmtEntryOrder.AddSingleLvlMaterialCost(-ValueEntry."Cost Amount (Actual)",
@@ -246,7 +256,7 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
                       -ValueEntry."Cost Amount (Non-Invtbl.)(ACY)");
                     if Positive then
                         AdjustForRevNegCon(InvtAdjmtEntryOrder, "Entry No.");
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -258,10 +268,10 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
             SetCurrentKey("Item Ledger Entry No.", "Entry Type");
             SetRange("Item Ledger Entry No.", ItemLedgEntryNo);
             SetRange("Entry Type", "Entry Type"::Revaluation);
-            if FindSet then
+            if FindSet() then
                 repeat
                     InvtAdjmtEntryOrder.AddSingleLvlMaterialCost("Cost Amount (Actual)", "Cost Amount (Actual) (ACY)");
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -269,7 +279,13 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
     var
         CapLedgEntry: Record "Capacity Ledger Entry";
         ShareOfTotalCapCost: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcActualCapacityCosts(InvtAdjmtEntryOrder, IsHandled);
+        if IsHandled then
+            exit;
+
         ShareOfTotalCapCost := CalcShareOfCapCost(InvtAdjmtEntryOrder);
 
         with CapLedgEntry do begin
@@ -279,6 +295,7 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
             SetRange("Routing No.", InvtAdjmtEntryOrder."Routing No.");
             SetRange("Routing Reference No.", InvtAdjmtEntryOrder."Routing Reference No.");
             SetRange("Item No.", InvtAdjmtEntryOrder."Item No.");
+            OnCalcActualCapacityCostsOnAfterSetFilters(CapLedgEntry, InvtAdjmtEntryOrder);
             if Find('-') then
                 repeat
                     CalcFields("Direct Cost", "Direct Cost (ACY)", "Overhead Cost", "Overhead Cost (ACY)");
@@ -290,7 +307,7 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
                           "Direct Cost" * ShareOfTotalCapCost, "Direct Cost (ACY)" * ShareOfTotalCapCost);
                     InvtAdjmtEntryOrder.AddSingleLvlCapOvhdCost(
                       "Overhead Cost" * ShareOfTotalCapCost, "Overhead Cost (ACY)" * ShareOfTotalCapCost);
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -312,7 +329,7 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
                     OutputQty += Quantity;
                     if OnlyInbounds and not Positive then
                         OutputQty -= Quantity;
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -347,13 +364,13 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
     local procedure CopyILEToILE(var FromItemLedgEntry: Record "Item Ledger Entry"; var ToItemLedgEntry: Record "Item Ledger Entry")
     begin
         with ToItemLedgEntry do begin
-            Reset;
-            DeleteAll;
-            if FromItemLedgEntry.FindSet then
+            Reset();
+            DeleteAll();
+            if FromItemLedgEntry.FindSet() then
                 repeat
                     ToItemLedgEntry := FromItemLedgEntry;
-                    Insert;
-                until FromItemLedgEntry.Next = 0;
+                    Insert();
+                until FromItemLedgEntry.Next() = 0;
         end;
     end;
 
@@ -386,18 +403,43 @@ codeunit 5896 "Calc. Inventory Adjmt. - Order"
             SetRange("Order Line No.", ItemLedgEntry."Order Line No.");
             SetRange("Entry Type", ItemLedgEntry."Entry Type");
             SetRange(Positive, false);
-            if FindSet then
+            if FindSet() then
                 repeat
                     OutbndItemLedgEntry.Get("Entry No.");
                     if OutbndItemLedgEntry."Applies-to Entry" <> 0 then
                         Qty += OutbndItemLedgEntry.Quantity;
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
     local procedure HasNewCost(NewCost: Decimal; NewCostACY: Decimal): Boolean
     begin
         exit((NewCost <> 0) or (NewCostACY <> 0));
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcActualCapacityCosts(var InventoryAdjmtEntryOrder: Record "Inventory Adjmt. Entry (Order)"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcActualMaterialCosts(var InventoryAdjmtEntryOrder: Record "Inventory Adjmt. Entry (Order)"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcActualCapacityCostsOnAfterSetFilters(var CapLedgEntry: Record "Capacity Ledger Entry"; var InventoryAdjmtEntryOrder: Record "Inventory Adjmt. Entry (Order)")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcActualMaterialCostsOnAfterSetFilters(var ItemLedgEntry: Record "Item Ledger Entry"; var InventoryAdjmtEntryOrder: Record "Inventory Adjmt. Entry (Order)")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateOnAfterGetItem(var Item: Record Item; var SourceInvtAdjmtEntryOrder: Record "Inventory Adjmt. Entry (Order)")
+    begin
     end;
 }
 

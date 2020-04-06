@@ -125,6 +125,7 @@ table 130 "Incoming Document"
             Editable = false;
             ObsoleteState = Removed;
             ObsoleteReason = 'URL field was introduced';
+            ObsoleteTag = '15.0';
         }
         field(20; URL2; Text[250])
         {
@@ -132,6 +133,7 @@ table 130 "Incoming Document"
             Editable = false;
             ObsoleteState = Removed;
             ObsoleteReason = 'URL field was introduced';
+            ObsoleteTag = '15.0';
         }
         field(21; URL3; Text[250])
         {
@@ -139,6 +141,7 @@ table 130 "Incoming Document"
             Editable = false;
             ObsoleteState = Removed;
             ObsoleteReason = 'URL field was introduced';
+            ObsoleteTag = '15.0';
         }
         field(22; URL4; Text[250])
         {
@@ -146,6 +149,7 @@ table 130 "Incoming Document"
             Editable = false;
             ObsoleteState = Removed;
             ObsoleteReason = 'URL field was introduced';
+            ObsoleteTag = '15.0';
         }
         field(23; "Vendor Name"; Text[100])
         {
@@ -249,7 +253,7 @@ table 130 "Incoming Document"
                 GeneralLedgerSetup: Record "General Ledger Setup";
                 Currency: Record Currency;
             begin
-                GeneralLedgerSetup.Get;
+                GeneralLedgerSetup.Get();
                 if (not Currency.Get("Currency Code")) and ("Currency Code" <> '') and ("Currency Code" <> GeneralLedgerSetup."LCY Code") then
                     Error(InvalidCurrencyCodeErr);
             end;
@@ -363,11 +367,11 @@ table 130 "Incoming Document"
 
         IncomingDocumentAttachment.SetRange("Incoming Document Entry No.", "Entry No.");
         if not IncomingDocumentAttachment.IsEmpty then
-            IncomingDocumentAttachment.DeleteAll;
+            IncomingDocumentAttachment.DeleteAll();
 
         ActivityLog.SetRange("Record ID", RecordId);
         if not ActivityLog.IsEmpty then
-            ActivityLog.DeleteAll;
+            ActivityLog.DeleteAll();
 
         ClearErrorMessages;
     end;
@@ -526,7 +530,7 @@ table 130 "Incoming Document"
             Modify;
         end;
 
-        Commit;
+        Commit();
         if not CODEUNIT.Run(CODEUNIT::"Incoming Doc. with Data. Exch.", Rec) then begin
             ErrorMessage.CopyFromTemp(TempErrorMessage);
             SetProcessFailed('');
@@ -589,14 +593,22 @@ table 130 "Incoming Document"
         GenJnlLine: Record "Gen. Journal Line";
         LastGenJnlLine: Record "Gen. Journal Line";
         LineNo: Integer;
+        JournalTemplate: Code[10];
+        JournalBatch: Code[10];
+        IsHandled: Boolean;
     begin
         if "Document Type" <> "Document Type"::Journal then
             TestIfAlreadyExists;
         TestReadyForProcessing;
+        OnBeforeGetJournalTemplateAndBatch(JournalTemplate, JournalBatch, IsHandled);
+        if not IsHandled then begin
         IncomingDocumentsSetup.TestField("General Journal Template Name");
         IncomingDocumentsSetup.TestField("General Journal Batch Name");
-        GenJnlLine.SetRange("Journal Template Name", IncomingDocumentsSetup."General Journal Template Name");
-        GenJnlLine.SetRange("Journal Batch Name", IncomingDocumentsSetup."General Journal Batch Name");
+            JournalTemplate := IncomingDocumentsSetup."General Journal Template Name";
+            JournalBatch := IncomingDocumentsSetup."General Journal Batch Name";
+        end;
+        GenJnlLine.SetRange("Journal Template Name", JournalTemplate);
+        GenJnlLine.SetRange("Journal Batch Name", JournalBatch);
         GenJnlLine.SetRange("Incoming Document Entry No.", "Entry No.");
         if not GenJnlLine.IsEmpty then
             exit; // instead; go to the document
@@ -608,9 +620,9 @@ table 130 "Incoming Document"
         if GenJnlLine.FindLast then;
         LastGenJnlLine := GenJnlLine;
         LineNo := GenJnlLine."Line No." + 10000;
-        GenJnlLine.Init;
-        GenJnlLine."Journal Template Name" := IncomingDocumentsSetup."General Journal Template Name";
-        GenJnlLine."Journal Batch Name" := IncomingDocumentsSetup."General Journal Batch Name";
+        GenJnlLine.Init();
+        GenJnlLine."Journal Template Name" := JournalTemplate;
+        GenJnlLine."Journal Batch Name" := JournalBatch;
         GenJnlLine."Line No." := LineNo;
         GenJnlLine.SetUpNewLine(LastGenJnlLine, 0, true);
         GenJnlLine."Incoming Document Entry No." := "Entry No.";
@@ -743,7 +755,19 @@ table 130 "Incoming Document"
         exit("Entry No.");
     end;
 
+    procedure CreateIncomingDocument(PictureInStream: InStream; Description: Text)
+    var
+        IncomingDocument: Record "Incoming Document";
+        IncomingDocumentAttachment: Record "Incoming Document Attachment";
+    begin
+        IncomingDocument.CopyFilters(Rec);
+        CreateIncomingDocument(Description, '');
+        AddAttachmentFromStream(IncomingDocumentAttachment, Description, '', PictureInStream);
+        CopyFilters(IncomingDocument);
+    end;
+
     [Scope('OnPrem')]
+    [Obsolete('Replaced with CreateIncomingDocument function','15.3')]
     procedure CreateIncomingDocumentFromServerFile(FileName: Text; FilePath: Text)
     var
         IncomingDocument: Record "Incoming Document";
@@ -915,7 +939,7 @@ table 130 "Incoming Document"
             exit;
 
         IncomingDocument.SetPostedDocFieldsForcePosted(PostingDate, DocNo, true);
-        IncomingDocument.Modify;
+        IncomingDocument.Modify();
     end;
 
     local procedure ClearRelatedRecords()
@@ -953,23 +977,24 @@ table 130 "Incoming Document"
             ShowRecord;
             exit;
         end;
-        SalesHeader.Reset;
-        SalesHeader.Init;
+        SalesHeader.Reset();
+        SalesHeader.Init();
         case DocType of
             DocumentType::Invoice:
                 SalesHeader."Document Type" := SalesHeader."Document Type"::Invoice;
             DocumentType::"Credit Memo":
                 SalesHeader."Document Type" := SalesHeader."Document Type"::"Credit Memo";
         end;
+        OnBeforeCreateSalesHeaderFromIncomingDoc(SalesHeader);
         SalesHeader.Insert(true);
         OnAfterCreateSalesHeaderFromIncomingDoc(SalesHeader);
         if GetURL <> '' then
             SalesHeader.AddLink(GetURL, Description);
         SalesHeader."Incoming Document Entry No." := "Entry No.";
-        SalesHeader.Modify;
+        SalesHeader.Modify();
         "Document No." := SalesHeader."No.";
         Modify(true);
-        Commit;
+        Commit();
         ShowRecord;
     end;
 
@@ -983,8 +1008,8 @@ table 130 "Incoming Document"
             ShowRecord;
             exit;
         end;
-        PurchHeader.Reset;
-        PurchHeader.Init;
+        PurchHeader.Reset();
+        PurchHeader.Init();
         case DocType of
             DocumentType::Invoice:
                 PurchHeader."Document Type" := PurchHeader."Document Type"::Invoice;
@@ -996,10 +1021,10 @@ table 130 "Incoming Document"
         if GetURL <> '' then
             PurchHeader.AddLink(GetURL, Description);
         PurchHeader."Incoming Document Entry No." := "Entry No.";
-        PurchHeader.Modify;
+        PurchHeader.Modify();
         "Document No." := PurchHeader."No.";
         Modify(true);
-        Commit;
+        Commit();
         ShowRecord;
     end;
 
@@ -1134,7 +1159,7 @@ table 130 "Incoming Document"
         else
             IncomingDocumentAttachment."Line No." += 10000;
         IncomingDocumentAttachment."Incoming Document Entry No." := "Entry No.";
-        IncomingDocumentAttachment.Init;
+        IncomingDocumentAttachment.Init();
         IncomingDocumentAttachment.Name :=
           CopyStr(FileManagement.GetFileNameWithoutExtension(OrgFileName), 1, MaxStrLen(IncomingDocumentAttachment.Name));
         IncomingDocumentAttachment.Validate("File Extension", 'xml');
@@ -1157,7 +1182,7 @@ table 130 "Incoming Document"
         else
             IncomingDocumentAttachment."Line No." += 10000;
         IncomingDocumentAttachment."Incoming Document Entry No." := "Entry No.";
-        IncomingDocumentAttachment.Init;
+        IncomingDocumentAttachment.Init();
         IncomingDocumentAttachment.Name :=
           CopyStr(FileManagement.GetFileNameWithoutExtension(OrgFileName), 1, MaxStrLen(IncomingDocumentAttachment.Name));
         IncomingDocumentAttachment.Validate(
@@ -1262,9 +1287,9 @@ table 130 "Incoming Document"
         ErrorMessage: Record "Error Message";
     begin
         ErrorMessage.SetRange("Context Record ID", RecordId);
-        ErrorMessage.DeleteAll;
+        ErrorMessage.DeleteAll();
         TempErrorMessage.SetRange("Context Record ID", RecordId);
-        TempErrorMessage.DeleteAll;
+        TempErrorMessage.DeleteAll();
     end;
 
     procedure SelectIncomingDocument(EntryNo: Integer; RelatedRecordID: RecordID): Integer
@@ -1286,7 +1311,7 @@ table 130 "Incoming Document"
         if IncomingDocuments.RunModal = ACTION::LookupOK then begin
             IncomingDocuments.GetRecord(IncomingDocument);
             IncomingDocument.Validate("Related Record ID", RelatedRecordID);
-            IncomingDocument.Modify;
+            IncomingDocument.Modify();
             exit(IncomingDocument."Entry No.");
         end;
         exit(EntryNo);
@@ -1343,7 +1368,7 @@ table 130 "Incoming Document"
 
         repeat
             TempErrorMessage := TempErrorMessageRef;
-            TempErrorMessage.Insert;
+            TempErrorMessage.Insert();
         until TempErrorMessageRef.Next = 0;
     end;
 
@@ -1777,14 +1802,14 @@ table 130 "Incoming Document"
         if FilePath = '' then
             exit;
 
-        MainIncomingDocumentAttachment.Delete;
-        Commit;
+        MainIncomingDocumentAttachment.Delete();
+        Commit();
 
         NewIncomingDocumentAttachment.SetRange("Incoming Document Entry No.", "Entry No.");
         ImportAttachmentIncDoc.ImportAttachment(NewIncomingDocumentAttachment, FilePath);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Function scope will be changed to OnPrem','15.1')]
     procedure ShowMainAttachment()
     var
         IncomingDocumentAttachment: Record "Incoming Document Attachment";
@@ -1966,8 +1991,18 @@ table 130 "Incoming Document"
     begin
     end;
 
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnBeforeCreateSalesHeaderFromIncomingDoc(var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnGetDataExchangePath(DataExchLineDef: Record "Data Exch. Line Def"; FieldNumber: Integer; var DataExchangePath: Text)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeGetJournalTemplateAndBatch(var JournalTemplate: Code[10]; var JournalBatch: Code[10]; var IsHandled: Boolean)
     begin
     end;
 

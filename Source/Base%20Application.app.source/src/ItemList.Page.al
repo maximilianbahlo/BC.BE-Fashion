@@ -144,7 +144,7 @@ page 31 "Item List"
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT product posting group. Links business transactions made for the item, resource, or G/L account with the general ledger, to account for VAT amounts resulting from trade with that record.';
                     Visible = false;
                 }
@@ -167,7 +167,7 @@ page 31 "Item List"
                 }
                 field("Tariff No."; "Tariff No.")
                 {
-                    ApplicationArea = BasicEU;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies a code for the item''s tariff number.';
                     Visible = false;
                 }
@@ -429,7 +429,8 @@ page 31 "Item List"
                             ClearAttributesFilter;
                             exit;
                         end;
-
+                        TempItemFilteredFromAttributes.Reset();
+                        TempItemFilteredFromAttributes.DeleteAll();
                         ItemAttributeManagement.FindItemsByAttributes(TempFilterItemAttributesBuffer, TempItemFilteredFromAttributes);
                         FilterText := ItemAttributeManagement.GetItemNoFilterText(TempItemFilteredFromAttributes, ParameterCount);
 
@@ -458,8 +459,8 @@ page 31 "Item List"
                     trigger OnAction()
                     begin
                         ClearAttributesFilter;
-                        TempItemFilteredFromAttributes.Reset;
-                        TempItemFilteredFromAttributes.DeleteAll;
+                        TempItemFilteredFromAttributes.Reset();
+                        TempItemFilteredFromAttributes.DeleteAll();
                         RunOnTempRec := false;
 
                         RestoreTempItemFilteredFromAttributes;
@@ -552,7 +553,7 @@ page 31 "Item List"
                         var
                             AdjustInventory: Page "Adjust Inventory";
                         begin
-                            Commit;
+                            Commit();
                             AdjustInventory.SetItem("No.");
                             AdjustInventory.RunModal;
                         end;
@@ -709,7 +710,7 @@ page 31 "Item List"
                 }
                 action(PricesDiscountsOverview)
                 {
-                    ApplicationArea = Advanced;
+                    ApplicationArea = Suite;
                     Caption = 'Special Prices & Discounts Overview';
                     Image = PriceWorksheet;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -957,6 +958,9 @@ page 31 "Item List"
                 Ellipsis = true;
                 Image = ApplyTemplate;
                 ToolTip = 'Apply a template to update one or more entities with your standard settings for a certain type of entity.';
+                ObsoleteState = Pending;
+                ObsoleteReason = 'This functionality will be replaced by other templates.';
+                ObsoleteTag = '16.0';
 
                 trigger OnAction()
                 var
@@ -1441,6 +1445,20 @@ page 31 "Item List"
                             ItemAvailFormsMgt.ShowItemAvailFromItem(Rec, ItemAvailFormsMgt.ByBOM);
                         end;
                     }
+                    action("Unit of Measure")
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Unit of Measure';
+                        Image = UnitOfMeasure;
+                        RunObject = Page "Item Availability by UOM";
+                        RunPageLink = "No." = FIELD ("No."),
+                                      "Global Dimension 1 Filter" = FIELD ("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = FIELD ("Global Dimension 2 Filter"),
+                                      "Location Filter" = FIELD ("Location Filter"),
+                                      "Drop Shipment Filter" = FIELD ("Drop Shipment Filter"),
+                                      "Variant Filter" = FIELD("Variant Filter");
+                        ToolTip = 'View the item''s availability by a unit of measure.';
+                    }
                 }
             }
             group(ActionGroupCRM)
@@ -1733,7 +1751,7 @@ page 31 "Item List"
                 Image = Sales;
                 action(Sales_Prices)
                 {
-                    ApplicationArea = Advanced;
+                    ApplicationArea = Suite;
                     Caption = 'Prices';
                     Image = Price;
                     RunObject = Page "Sales Prices";
@@ -1743,7 +1761,7 @@ page 31 "Item List"
                 }
                 action(Sales_LineDiscounts)
                 {
-                    ApplicationArea = Advanced;
+                    ApplicationArea = Suite;
                     Caption = 'Line Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Sales Line Discounts";
@@ -2024,6 +2042,8 @@ page 31 "Item List"
     trigger OnAfterGetRecord()
     begin
         EnableControls;
+        if IsNonInventoriable then
+            Inventory := 0;
     end;
 
     trigger OnFindRecord(Which: Text): Boolean
@@ -2128,7 +2148,7 @@ page 31 "Item List"
         exit(SelectInItemList(Item));
     end;
 
-    local procedure SelectInItemList(var Item: Record Item): Text
+    procedure SelectInItemList(var Item: Record Item): Text
     var
         ItemListPage: Page "Item List";
     begin
@@ -2174,19 +2194,19 @@ page 31 "Item List"
     begin
         ClearMarks;
         MarkedOnly(false);
-        TempFilterItemAttributesBuffer.Reset;
-        TempFilterItemAttributesBuffer.DeleteAll;
+        TempFilterItemAttributesBuffer.Reset();
+        TempFilterItemAttributesBuffer.DeleteAll();
         FilterGroup(0);
         SetRange("No.");
     end;
 
     procedure SetTempFilteredItemRec(var Item: Record Item)
     begin
-        TempItemFilteredFromAttributes.Reset;
-        TempItemFilteredFromAttributes.DeleteAll;
+        TempItemFilteredFromAttributes.Reset();
+        TempItemFilteredFromAttributes.DeleteAll();
 
-        TempItemFilteredFromPickItem.Reset;
-        TempItemFilteredFromPickItem.DeleteAll;
+        TempItemFilteredFromPickItem.Reset();
+        TempItemFilteredFromPickItem.DeleteAll();
 
         RunOnTempRec := true;
         RunOnPickItem := true;
@@ -2194,9 +2214,9 @@ page 31 "Item List"
         if Item.FindSet then
             repeat
                 TempItemFilteredFromAttributes := Item;
-                TempItemFilteredFromAttributes.Insert;
+                TempItemFilteredFromAttributes.Insert();
                 TempItemFilteredFromPickItem := Item;
-                TempItemFilteredFromPickItem.Insert;
+                TempItemFilteredFromPickItem.Insert();
             until Item.Next = 0;
     end;
 
@@ -2205,14 +2225,14 @@ page 31 "Item List"
         if not RunOnPickItem then
             exit;
 
-        TempItemFilteredFromAttributes.Reset;
-        TempItemFilteredFromAttributes.DeleteAll;
+        TempItemFilteredFromAttributes.Reset();
+        TempItemFilteredFromAttributes.DeleteAll();
         RunOnTempRec := true;
 
         if TempItemFilteredFromPickItem.FindSet then
             repeat
                 TempItemFilteredFromAttributes := TempItemFilteredFromPickItem;
-                TempItemFilteredFromAttributes.Insert;
+                TempItemFilteredFromAttributes.Insert();
             until TempItemFilteredFromPickItem.Next = 0;
     end;
 }

@@ -23,7 +23,7 @@ table 18 Customer
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
-                    SalesSetup.Get;
+                    SalesSetup.Get();
                     NoSeriesMgt.TestManual(SalesSetup."Customer Nos.");
                     "No. Series" := '';
                 end;
@@ -69,11 +69,15 @@ table 18 Customer
 
             trigger OnLookup()
             begin
+                OnBeforeLookupCity(Rec, PostCode);
+
                 PostCode.LookupPostCode(City, "Post Code", County, "Country/Region Code");
             end;
 
             trigger OnValidate()
             begin
+                OnBeforeValidateCity(Rec, PostCode);
+
                 PostCode.ValidateCity(City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
 
                 OnAfterValidateCity(Rec, xRec);
@@ -709,6 +713,7 @@ table 18 Customer
             ObsoleteReason = 'Replaced by Image field';
             ObsoleteState = Pending;
             SubType = Bitmap;
+            ObsoleteTag = '15.0';
         }
         field(90; GLN; Code[13])
         {
@@ -735,11 +740,15 @@ table 18 Customer
 
             trigger OnLookup()
             begin
+                OnBeforeLookupPostCode(Rec, PostCode);
+
                 PostCode.LookupPostCode(City, "Post Code", County, "Country/Region Code");
             end;
 
             trigger OnValidate()
             begin
+                OnBeforeValidatePostCode(Rec, PostCode);
+
                 PostCode.ValidatePostCode(City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
 
                 OnAfterValidatePostCode(Rec, xRec);
@@ -817,7 +826,9 @@ table 18 Customer
             var
                 MailManagement: Codeunit "Mail Management";
             begin
-                MailManagement.ValidateEmailAddressField("E-Mail");
+                if "E-Mail" = '' then
+                    exit;
+                MailManagement.CheckValidEmailAddresses("E-Mail");
             end;
         }
         field(103; "Home Page"; Text[80])
@@ -921,13 +932,11 @@ table 18 Customer
             Editable = false;
             FieldClass = FlowField;
         }
-        field(115; Reserve; Option)
+        field(115; Reserve; Enum "Reserve Method")
         {
             AccessByPermission = TableData "Sales Shipment Header" = R;
             Caption = 'Reserve';
             InitValue = Optional;
-            OptionCaption = 'Never,Optional,Always';
-            OptionMembers = Never,Optional,Always;
         }
         field(116; "Block Payment Tolerance"; Boolean)
         {
@@ -984,7 +993,7 @@ table 18 Customer
                     if CustLedgEntry.FindLast then
                         Error(Text012, FieldCaption("IC Partner Code"), TableCaption);
 
-                    CustLedgEntry.Reset;
+                    CustLedgEntry.Reset();
                     CustLedgEntry.SetCurrentKey("Customer No.", "Posting Date");
                     CustLedgEntry.SetRange("Customer No.", "No.");
                     AccountingPeriod.SetRange(Closed, false);
@@ -1001,12 +1010,12 @@ table 18 Customer
                     if (ICPartner."Customer No." <> '') and (ICPartner."Customer No." <> "No.") then
                         Error(Text010, FieldCaption("IC Partner Code"), "IC Partner Code", TableCaption, ICPartner."Customer No.");
                     ICPartner."Customer No." := "No.";
-                    ICPartner.Modify;
+                    ICPartner.Modify();
                 end;
 
                 if (xRec."IC Partner Code" <> "IC Partner Code") and ICPartner.Get(xRec."IC Partner Code") then begin
                     ICPartner."Customer No." := '';
-                    ICPartner.Modify;
+                    ICPartner.Modify();
                 end;
             end;
         }
@@ -1210,12 +1219,10 @@ table 18 Customer
             Caption = 'Responsibility Center';
             TableRelation = "Responsibility Center";
         }
-        field(5750; "Shipping Advice"; Option)
+        field(5750; "Shipping Advice"; Enum "Sales Header Shipping Advice")
         {
             AccessByPermission = TableData "Sales Shipment Header" = R;
             Caption = 'Shipping Advice';
-            OptionCaption = 'Partial,Complete';
-            OptionMembers = Partial,Complete;
         }
         field(5790; "Shipping Time"; DateFormula)
         {
@@ -1294,6 +1301,18 @@ table 18 Customer
             Caption = 'Outstanding Serv.Invoices(LCY)';
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(7000; "Price Calculation Method"; Enum "Price Calculation Method")
+        {
+            Caption = 'Price Calculation Method';
+
+            trigger OnValidate()
+            var
+                PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+                PriceType: Enum "Price Type";
+            begin
+                PriceCalculationMgt.VerifyMethodImplemented("Price Calculation Method", PriceType::Sale);
+            end;
         }
         field(7001; "Allow Line Disc."; Boolean)
         {
@@ -1486,6 +1505,7 @@ table 18 Customer
             Caption = 'Id';
             ObsoleteState = Pending;
             ObsoleteReason = 'This functionality will be replaced by the systemID field';
+            ObsoleteTag = '15.0';
         }
         field(8001; "Currency Id"; Guid)
         {
@@ -1543,6 +1563,7 @@ table 18 Customer
             FieldClass = FlowField;
             ObsoleteReason = 'This field is not needed and it should not be used.';
             ObsoleteState = Removed;
+            ObsoleteTag = '15.0';
         }
         field(9005; "Contact ID"; Guid)
         {
@@ -1602,6 +1623,9 @@ table 18 Customer
         key(Key15; "Primary Contact No.")
         {
         }
+        key(Key16; "Salesperson Code")
+        {
+        }
     }
 
     fieldgroups
@@ -1647,26 +1671,26 @@ table 18 Customer
 
         CommentLine.SetRange("Table Name", CommentLine."Table Name"::Customer);
         CommentLine.SetRange("No.", "No.");
-        CommentLine.DeleteAll;
+        CommentLine.DeleteAll();
 
         CustBankAcc.SetRange("Customer No.", "No.");
-        CustBankAcc.DeleteAll;
+        CustBankAcc.DeleteAll();
 
         ShipToAddr.SetRange("Customer No.", "No.");
-        ShipToAddr.DeleteAll;
+        ShipToAddr.DeleteAll();
 
         SalesPrice.SetRange("Sales Type", SalesPrice."Sales Type"::Customer);
         SalesPrice.SetRange("Sales Code", "No.");
-        SalesPrice.DeleteAll;
+        SalesPrice.DeleteAll();
 
         SalesLineDisc.SetRange("Sales Type", SalesLineDisc."Sales Type"::Customer);
         SalesLineDisc.SetRange("Sales Code", "No.");
-        SalesLineDisc.DeleteAll;
+        SalesLineDisc.DeleteAll();
 
         SalesPrepmtPct.SetCurrentKey("Sales Type", "Sales Code");
         SalesPrepmtPct.SetRange("Sales Type", SalesPrepmtPct."Sales Type"::Customer);
         SalesPrepmtPct.SetRange("Sales Code", "No.");
-        SalesPrepmtPct.DeleteAll;
+        SalesPrepmtPct.DeleteAll();
 
         StdCustSalesCode.SetRange("Customer No.", "No.");
         StdCustSalesCode.DeleteAll(true);
@@ -1674,11 +1698,11 @@ table 18 Customer
         ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference Type No.");
         ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Customer);
         ItemCrossReference.SetRange("Cross-Reference Type No.", "No.");
-        ItemCrossReference.DeleteAll;
+        ItemCrossReference.DeleteAll();
 
         if not SocialListeningSearchTopic.IsEmpty then begin
             SocialListeningSearchTopic.FindSearchTopic(SocialListeningSearchTopic."Source Type"::Customer, "No.");
-            SocialListeningSearchTopic.DeleteAll;
+            SocialListeningSearchTopic.DeleteAll();
         end;
 
         SalesOrderLine.SetCurrentKey("Document Type", "Bill-to Customer No.");
@@ -1706,26 +1730,6 @@ table 18 Customer
             until CampaignTargetGr.Next = 0;
         end;
 
-        ServContract.SetFilter(Status, '<>%1', ServContract.Status::Canceled);
-        ServContract.SetRange("Customer No.", "No.");
-        if not ServContract.IsEmpty then
-            Error(
-              Text007,
-              TableCaption, "No.");
-
-        ServContract.SetRange(Status);
-        ServContract.ModifyAll("Customer No.", '');
-
-        ServContract.SetFilter(Status, '<>%1', ServContract.Status::Canceled);
-        ServContract.SetRange("Bill-to Customer No.", "No.");
-        if not ServContract.IsEmpty then
-            Error(
-              Text007,
-              TableCaption, "No.");
-
-        ServContract.SetRange(Status);
-        ServContract.ModifyAll("Bill-to Customer No.", '');
-
         ServHeader.SetCurrentKey("Customer No.", "Order Date");
         ServHeader.SetRange("Customer No.", "No.");
         if ServHeader.FindFirst then
@@ -1743,10 +1747,10 @@ table 18 Customer
 
         CustomReportSelection.SetRange("Source Type", DATABASE::Customer);
         CustomReportSelection.SetRange("Source No.", "No.");
-        CustomReportSelection.DeleteAll;
+        CustomReportSelection.DeleteAll();
 
         MyCustomer.SetRange("Customer No.", "No.");
-        MyCustomer.DeleteAll;
+        MyCustomer.DeleteAll();
         VATRegistrationLogMgt.DeleteCustomerLog(Rec);
 
         DimMgt.DeleteDefaultDim(DATABASE::Customer, "No.");
@@ -1755,9 +1759,17 @@ table 18 Customer
     end;
 
     trigger OnInsert()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInsert(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
+
         if "No." = '' then begin
-            SalesSetup.Get;
+            SalesSetup.Get();
             SalesSetup.TestField("Customer Nos.");
             NoSeriesMgt.InitSeries(SalesSetup."Customer Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
@@ -1841,7 +1853,6 @@ table 18 Customer
         Text004: Label 'post';
         Text005: Label 'create';
         Text006: Label 'You cannot %1 this type of document when Customer %2 is blocked with type %3';
-        Text007: Label 'You cannot delete %1 %2 because there is at least one not cancelled Service Contract for this customer.';
         Text008: Label 'Deleting the %1 %2 will cause the %3 to be deleted for the associated Service Items. Do you want to continue?';
         Text009: Label 'Cannot delete customer.';
         Text010: Label 'The %1 %2 has been assigned to %3 %4.\The same %1 cannot be entered on more than one %3. Enter another code.';
@@ -1872,7 +1883,7 @@ table 18 Customer
     begin
         with Cust do begin
             Cust := Rec;
-            SalesSetup.Get;
+            SalesSetup.Get();
             SalesSetup.TestField("Customer Nos.");
             if NoSeriesMgt.SelectSeries(SalesSetup."Customer Nos.", OldCust."No. Series", "No. Series") then begin
                 NoSeriesMgt.SetSeries("No.");
@@ -1892,8 +1903,10 @@ table 18 Customer
             exit;
 
         DimMgt.ValidateDimValueCode(FieldNumber, ShortcutDimCode);
-        DimMgt.SaveDefaultDim(DATABASE::Customer, "No.", FieldNumber, ShortcutDimCode);
-        Modify;
+        if not IsTemporary then begin
+            DimMgt.SaveDefaultDim(DATABASE::Customer, "No.", FieldNumber, ShortcutDimCode);
+            Modify;
+        end;
 
         OnAfterValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
     end;
@@ -1921,7 +1934,7 @@ table 18 Customer
                 UpdateContFromCust.InsertNewContact(Rec, false);
                 ContBusRel.FindFirst;
             end;
-            Commit;
+            Commit();
 
             Cont.FilterGroup(2);
             Cont.SetRange("Company No.", ContBusRel."Contact No.");
@@ -2040,9 +2053,36 @@ table 18 Customer
             Message(Text014);
     end;
 
-    procedure GetTotalAmountLCY(): Decimal
+    procedure GetPriceCalculationMethod() Method: Enum "Price Calculation Method";
     begin
-        OnBeforeGetTotalAmountLCY(Rec);
+        if "Price Calculation Method" <> Method::" " then
+            Method := "Price Calculation Method"
+        else begin
+            Method := GetCustomerPriceGroupPriceCalcMethod();
+            if Method = Method::" " then begin
+                SalesSetup.Get();
+                Method := SalesSetup."Price Calculation Method";
+            end;
+        end;
+    end;
+
+    local procedure GetCustomerPriceGroupPriceCalcMethod(): Enum "Price Calculation Method";
+    var
+        CustomerPriceGroup: Record "Customer Price Group";
+    begin
+        if "Customer Price Group" <> '' then
+            if CustomerPriceGroup.Get("Customer Price Group") then
+                exit(CustomerPriceGroup."Price Calculation Method");
+    end;
+
+    procedure GetTotalAmountLCY() TotalAmountLCY: Decimal
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeGetTotalAmountLCY(Rec, TotalAmountLCY, IsHandled);
+        if IsHandled then
+            exit(TotalAmountLCY);
 
         CalcFields("Balance (LCY)", "Outstanding Orders (LCY)", "Shipped Not Invoiced (LCY)", "Outstanding Invoices (LCY)",
           "Outstanding Serv. Orders (LCY)", "Serv Shipped Not Invoiced(LCY)", "Outstanding Serv.Invoices(LCY)");
@@ -2083,13 +2123,19 @@ table 18 Customer
           AdditionalAmountLCY);
     end;
 
-    procedure GetSalesLCY(): Decimal
+    procedure GetSalesLCY() SalesLCY: Decimal
     var
         CustomerSalesYTD: Record Customer;
         AccountingPeriod: Record "Accounting Period";
         StartDate: Date;
         EndDate: Date;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetSalesLCY(Rec, CustomerSalesYTD, SalesLCY, IsHandled);
+        if IsHandled then
+            exit(SalesLCY);
+
         StartDate := AccountingPeriod.GetFiscalYearStartDate(WorkDate);
         EndDate := AccountingPeriod.GetFiscalYearEndDate(WorkDate);
         CustomerSalesYTD := Rec;
@@ -2122,7 +2168,13 @@ table 18 Customer
     var
         [SecurityFiltering(SecurityFilter::Filtered)]
         CustLedgEntryRemainAmtQuery: Query "Cust. Ledg. Entry Remain. Amt.";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcOverdueBalance(Rec, OverDueBalance, IsHandled);
+        if IsHandled then
+            exit(OverDueBalance);
+
         CustLedgEntryRemainAmtQuery.SetRange(Customer_No, "No.");
         CustLedgEntryRemainAmtQuery.SetRange(IsOpen, true);
         CustLedgEntryRemainAmtQuery.SetFilter(Due_Date, '<%1', WorkDate);
@@ -2167,10 +2219,16 @@ table 18 Customer
         exit(SalesLine."Return Rcd. Not Invd. (LCY)");
     end;
 
-    procedure GetInvoicedPrepmtAmountLCY(): Decimal
+    procedure GetInvoicedPrepmtAmountLCY() InvoicedPrepmtAmountLCY: Decimal
     var
         SalesLine: Record "Sales Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetInvoicedPrepmtAmountLCY(Rec, InvoicedPrepmtAmountLCY, IsHandled);
+        if IsHandled then
+            exit(InvoicedPrepmtAmountLCY);
+
         SalesLine.SetCurrentKey("Document Type", "Bill-to Customer No.");
         SalesLine.SetRange("Document Type", SalesLine."Document Type"::Order);
         SalesLine.SetRange("Bill-to Customer No.", "No.");
@@ -2200,7 +2258,7 @@ table 18 Customer
         SalesHeader.SetRange("Sell-to Customer No.", "No.");
         SalesHeader.SetDefaultPaymentServices;
         SalesHeader.Insert(true);
-        Commit;
+        Commit();
         PAGE.Run(PAGE::"Sales Invoice", SalesHeader)
     end;
 
@@ -2212,7 +2270,7 @@ table 18 Customer
         SalesHeader.SetRange("Sell-to Customer No.", "No.");
         SalesHeader.SetDefaultPaymentServices;
         SalesHeader.Insert(true);
-        Commit;
+        Commit();
         PAGE.Run(PAGE::"Sales Order", SalesHeader)
     end;
 
@@ -2223,7 +2281,7 @@ table 18 Customer
         SalesHeader."Document Type" := SalesHeader."Document Type"::"Credit Memo";
         SalesHeader.SetRange("Sell-to Customer No.", "No.");
         SalesHeader.Insert(true);
-        Commit;
+        Commit();
         PAGE.Run(PAGE::"Sales Credit Memo", SalesHeader)
     end;
 
@@ -2234,7 +2292,7 @@ table 18 Customer
         SalesHeader."Document Type" := SalesHeader."Document Type"::Quote;
         SalesHeader.SetRange("Sell-to Customer No.", "No.");
         SalesHeader.Insert(true);
-        Commit;
+        Commit();
         PAGE.Run(PAGE::"Sales Quote", SalesHeader)
     end;
 
@@ -2318,7 +2376,13 @@ table 18 Customer
         CustomerWithoutQuote: Text;
         CustomerFilterFromStart: Text;
         CustomerFilterContains: Text;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetCustNoOpenCard(CustomerText, ShowCustomerCard, ShowCreateCustomerOption, CustomerNo, IsHandled);
+        If IsHandled then
+            exit(CustomerNo);
+
         if CustomerText = '' then
             exit('');
 
@@ -2335,6 +2399,7 @@ table 18 Customer
 
         CustomerWithoutQuote := ConvertStr(CustomerText, '''', '?');
         Customer.SetFilter(Name, '''@' + CustomerWithoutQuote + '''');
+        OnGetCustNoOpenCardOnBeforeCustomerFindSet(Customer);
         if Customer.FindFirst then
             exit(Customer."No.");
         Customer.SetRange(Name);
@@ -2357,6 +2422,7 @@ table 18 Customer
         Customer.SetFilter(Contact, CustomerFilterContains);
         Customer.SetFilter("Phone No.", CustomerFilterContains);
         Customer.SetFilter("Post Code", CustomerFilterContains);
+        OnGetCustNoOpenCardOnAfterSetCustomerFilters(Customer, CustomerFilterContains);
 
         if Customer.Count = 0 then
             MarkCustomersWithSimilarName(Customer, CustomerText);
@@ -2382,7 +2448,7 @@ table 18 Customer
                     end
                 else
                     exit('');
-            Customer.Reset;
+            Customer.Reset();
             NoFiltersApplied := true;
         end;
 
@@ -2415,9 +2481,10 @@ table 18 Customer
         if Treshold = 0 then
             exit;
 
-        Customer.Reset;
+        Customer.Reset();
         Customer.Ascending(false); // most likely to search for newest customers
         Customer.SetRange(Blocked, Customer.Blocked::" ");
+        OnMarkCustomersWithSimilarNameOnBeforeCustomerFindSet(Customer);
         if Customer.FindSet then
             repeat
                 CustomerCount += 1;
@@ -2428,12 +2495,18 @@ table 18 Customer
         Customer.MarkedOnly(true);
     end;
 
-    procedure CreateNewCustomer(CustomerName: Text[100]; ShowCustomerCard: Boolean): Code[20]
+    procedure CreateNewCustomer(CustomerName: Text[100]; ShowCustomerCard: Boolean) NewCustomerCode: Code[20]
     var
         Customer: Record Customer;
         MiniCustomerTemplate: Record "Mini Customer Template";
         CustomerCard: Page "Customer Card";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateNewCustomer(CustomerName, ShowCustomerCard, NewCustomerCode, IsHandled);
+        IF IsHandled then
+            exit(NewCustomerCode);
+
         Customer.Name := CustomerName;
         if not MiniCustomerTemplate.NewCustomerFromTemplate(Customer) then
             Customer.Insert(true)
@@ -2443,7 +2516,7 @@ table 18 Customer
                 Customer.Modify(true);
             end;
 
-        Commit;
+        Commit();
         if not ShowCustomerCard then
             exit(Customer."No.");
         Customer.SetRange("No.", Customer."No.");
@@ -2470,6 +2543,24 @@ table 18 Customer
             Clear(Customer);
 
         exit(Customer."No.");
+    end;
+
+    [Scope('OnPrem')]
+    procedure LookupCustomer(var Customer: Record Customer): Boolean
+    var
+        CustomerLookup: Page "Customer Lookup";
+        Result: Boolean;
+    begin
+        CustomerLookup.SetTableView(Customer);
+        CustomerLookup.SetRecord(Customer);
+        CustomerLookup.LookupMode := true;
+        Result := CustomerLookup.RunModal = ACTION::LookupOK;
+        if Result then
+            CustomerLookup.GetRecord(Customer)
+        else
+            Clear(Customer);
+
+        exit(Result);
     end;
 
     local procedure MarkCustomersByFilters(var Customer: Record Customer)
@@ -2715,7 +2806,7 @@ table 18 Customer
         Customer.SetRange("E-Mail");
         LocalContact.SetRange("E-Mail", Email);
         if LocalContact.FindSet then begin
-            MarketingSetup.Get;
+            MarketingSetup.Get();
             repeat
                 if ContactBusinessRelation.Get(LocalContact."No.", MarketingSetup."Bus. Rel. Code for Customers") then begin
                     Customer.Get(ContactBusinessRelation."No.");
@@ -2964,7 +3055,27 @@ table 18 Customer
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetTotalAmountLCY(var Customer: Record Customer)
+    local procedure OnBeforeCreateNewCustomer(CustomerName: Text[100]; ShowCustomerCard: Boolean; var NewCustomerCode: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetCustNoOpenCard(CustomerText: Text; ShowCustomerCard: Boolean; ShowCreateCustomerOption: Boolean; var CustomerNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcOverdueBalance(var Customer: Record Customer; var OverdueBalance: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetInvoicedPrepmtAmountLCY(var Customer: Record Customer; var InvoicedPrepmtAmountLCY: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetTotalAmountLCY(var Customer: Record Customer; var TotalAmountLCY: Decimal; var IsHandled: Boolean)
     begin
     end;
 
@@ -2979,6 +3090,36 @@ table 18 Customer
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetSalesLCY(var Customer: Record Customer; var CustomerSalesYTD: Record Customer; var SalesLCY: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsert(var Customer: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupCity(var Customer: Record Customer; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupPostCode(var Customer: Record Customer; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateCity(var Customer: Record Customer; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidatePostCode(var Customer: Record Customer; var PostCodeRec: Record "Post Code")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShortcutDimCode(var Customer: Record Customer; var xCustomer: Record Customer; FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
@@ -2987,5 +3128,19 @@ table 18 Customer
     local procedure OnBeforeVATRegistrationValidation(var Customer: Record Customer; var IsHandled: Boolean)
     begin
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnGetCustNoOpenCardOnBeforeCustomerFindSet(var Customer: Record Customer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetCustNoOpenCardOnAfterSetCustomerFilters(var Customer: Record Customer; var CustomerFilterContains: Text);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMarkCustomersWithSimilarNameOnBeforeCustomerFindSet(var Customer: Record Customer)
+    begin
+    end;
+}

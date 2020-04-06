@@ -41,9 +41,7 @@ codeunit 5752 "Get Source Doc. Outbound"
         WhseSourceFilterSelection.SetTableView(WhseGetSourceFilterRec);
         WhseSourceFilterSelection.RunModal;
 
-        WhseShptHeader.Find;
-        WhseShptHeader."Document Status" := WhseShptHeader.GetDocumentStatus(0);
-        WhseShptHeader.Modify;
+        UpdateShipmentHeaderStatus(WhseShptHeader);
 
         OnAfterGetOutboundDocs(WhseShptHeader);
     end;
@@ -81,10 +79,7 @@ codeunit 5752 "Get Source Doc. Outbound"
         GetSourceDocuments.SetTableView(WhseRqst);
         GetSourceDocuments.RunModal;
 
-        WhseShptHeader.Find;
-        WhseShptHeader."Document Status" :=
-          WhseShptHeader.GetDocumentStatus(0);
-        WhseShptHeader.Modify;
+        UpdateShipmentHeaderStatus(WhseShptHeader);
 
         OnAfterGetSingleOutboundDoc(WhseShptHeader);
     end;
@@ -194,7 +189,7 @@ codeunit 5752 "Get Source Doc. Outbound"
         OnBeforeCheckSalesHeader(SalesHeader, ShowError);
 
         with SalesHeader do begin
-            if not ("Shipping Advice" = "Shipping Advice"::Complete) then
+            if "Shipping Advice" = "Shipping Advice"::Partial then
                 exit(false);
 
             SalesLine.SetCurrentKey("Document Type", Type, "No.", "Variant Code");
@@ -212,7 +207,7 @@ codeunit 5752 "Get Source Doc. Outbound"
             if SalesLine.FindSet then begin
                 LocationCode := SalesLine."Location Code";
                 SetItemVariant(CurrItemVariant, SalesLine."No.", SalesLine."Variant Code");
-                TotalNoOfRecords := SalesLine.Count;
+                TotalNoOfRecords := SalesLine.Count();
                 repeat
                     RecordNo += 1;
 
@@ -258,7 +253,7 @@ codeunit 5752 "Get Source Doc. Outbound"
         OnBeforeCheckTransferHeader(TransferHeader, ShowError);
 
         with TransferHeader do begin
-            if not ("Shipping Advice" = "Shipping Advice"::Complete) then
+            if "Shipping Advice" = "Shipping Advice"::Partial then
                 exit(false);
 
             TransferLine.SetCurrentKey("Item No.");
@@ -266,7 +261,7 @@ codeunit 5752 "Get Source Doc. Outbound"
             OnCheckTransferHeaderOnAfterSetLineFilters(TransferLine, TransferHeader);
             if TransferLine.FindSet then begin
                 SetItemVariant(CurrItemVariant, TransferLine."Item No.", TransferLine."Variant Code");
-                TotalNoOfRecords := TransferLine.Count;
+                TotalNoOfRecords := TransferLine.Count();
                 repeat
                     RecordNo += 1;
                     if EqualItemVariant(CurrItemVariant, TransferLine."Item No.", TransferLine."Variant Code") then
@@ -427,10 +422,25 @@ codeunit 5752 "Get Source Doc. Outbound"
         OnAfterFindWarehouseRequestForServiceOrder(WhseRqst, ServiceHeader);
     end;
 
+    local procedure UpdateShipmentHeaderStatus(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+        with WarehouseShipmentHeader do begin
+            Find;
+            "Document Status" := GetDocumentStatus(0);
+            Modify;
+        end;
+    end;
+
     local procedure ShowResult(WhseShipmentCreated: Boolean)
     var
         WarehouseRequest: Record "Warehouse Request";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeShowResult(WhseShipmentCreated, IsHandled);
+        if IsHandled then
+            exit;
+
         if WhseShipmentCreated then begin
             GetSourceDocuments.ShowShipmentDialog;
             OpenWarehouseShipmentPage;
@@ -479,12 +489,12 @@ codeunit 5752 "Get Source Doc. Outbound"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckSalesHeader(var SalesHeader: Record "Sales Header"; ShowError: Boolean)
+    local procedure OnBeforeCheckSalesHeader(var SalesHeader: Record "Sales Header"; var ShowError: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckTransferHeader(var TransferHeader: Record "Transfer Header"; ShowError: Boolean)
+    local procedure OnBeforeCheckTransferHeader(var TransferHeader: Record "Transfer Header"; var ShowError: Boolean)
     begin
     end;
 
@@ -515,6 +525,11 @@ codeunit 5752 "Get Source Doc. Outbound"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSingleOutboundDoc(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowResult(WhseShipmentCreated: Boolean; var IsHandled: Boolean);
     begin
     end;
 

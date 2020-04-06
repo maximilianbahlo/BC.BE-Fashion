@@ -6,7 +6,7 @@ page 490 "Acc. Schedule Overview"
     InsertAllowed = false;
     LinksAllowed = false;
     ModifyAllowed = false;
-    PageType = ListPlus;
+    PageType = Worksheet;
     PromotedActionCategories = 'New,Process,Report,Column,Period';
     SaveValues = true;
     ShowFilter = false;
@@ -733,7 +733,7 @@ page 490 "Acc. Schedule Overview"
     trigger OnOpenPage()
     begin
         UseAmtsInAddCurr := false;
-        GLSetup.Get;
+        GLSetup.Get();
         UseAmtsInAddCurrVisible := GLSetup."Additional Reporting Currency" <> '';
         if NewCurrentSchedName <> '' then
             CurrentSchedName := NewCurrentSchedName;

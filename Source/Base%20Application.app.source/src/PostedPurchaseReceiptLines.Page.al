@@ -192,7 +192,7 @@ page 528 "Posted Purchase Receipt Lines"
         if PurchRcptLine.FindSet then
             repeat
                 TempPurchRcptLine := PurchRcptLine;
-                TempPurchRcptLine.Insert;
+                TempPurchRcptLine.Insert();
             until PurchRcptLine.Next = 0;
     end;
 }

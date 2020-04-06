@@ -234,7 +234,7 @@ table 7326 "Whse. Worksheet Line"
                         GetLocation("Location Code");
                         if Location."Bin Mandatory" then begin
                             if CurrFieldNo <> FieldNo("Qty. to Handle") then begin
-                                AvailableQty := CalcAvailableQtyBase;
+                                AvailableQty := CalcAvailableQtyBase();
                                 if not Location."Always Create Pick Line" then
                                     if "Qty. to Handle (Base)" > AvailableQty then begin
                                         if ("Shipping Advice" = "Shipping Advice"::Complete) or
@@ -246,7 +246,7 @@ table 7326 "Whse. Worksheet Line"
                                     end;
                             end
                         end else begin
-                            AvailableQty := CalcAvailableQtyBase;
+                            AvailableQty := CalcAvailableQtyBase();
                             if "Qty. to Handle (Base)" > AvailableQty then begin
                                 if ("Shipping Advice" = "Shipping Advice"::Complete) or
                                    (AvailableQty < 0)
@@ -436,12 +436,10 @@ table 7326 "Whse. Worksheet Line"
             Caption = 'Shipment Method Code';
             TableRelation = "Shipment Method";
         }
-        field(44; "Shipping Advice"; Option)
+        field(44; "Shipping Advice"; Enum "Sales Header Shipping Advice")
         {
             Caption = 'Shipping Advice';
             Editable = false;
-            OptionCaption = 'Partial,Complete';
-            OptionMembers = Partial,Complete;
         }
         field(45; "Shipment Date"; Date)
         {
@@ -612,14 +610,20 @@ table 7326 "Whse. Worksheet Line"
         with WhseWkshLine do begin
             NotEnough := false;
             SetHideValidationDialog(true);
-            LockTable;
+            LockTable();
             if Find('-') then
                 repeat
-                    Validate("Qty. to Handle", "Qty. Outstanding");
-                    Modify;
-                    if not NotEnough then
-                        if "Qty. to Handle" < "Qty. Outstanding" then
-                            NotEnough := true;
+                    if "Qty. to Handle" <> "Qty. Outstanding" then begin
+                        Validate("Qty. to Handle", "Qty. Outstanding");
+                        if "Qty. to Handle" <> xRec."Qty. to Handle" then begin
+                            OnAutofillQtyToHandleOnbeforeModift(WhseWkshLine);
+                            OnAutofillQtyToHandleOnbeforeModify(WhseWkshLine);
+                            Modify();
+                            if not NotEnough then
+                                if "Qty. to Handle" < "Qty. Outstanding" then
+                                    NotEnough := true;
+                        end;
+                    end;
                 until Next = 0;
             SetHideValidationDialog(false);
             if NotEnough then
@@ -632,7 +636,7 @@ table 7326 "Whse. Worksheet Line"
     procedure DeleteQtyToHandle(var WhseWkshLine: Record "Whse. Worksheet Line")
     begin
         with WhseWkshLine do begin
-            LockTable;
+            LockTable();
             if Find('-') then
                 repeat
                     Validate("Qty. to Handle", 0);
@@ -641,7 +645,7 @@ table 7326 "Whse. Worksheet Line"
         end;
     end;
 
-    local procedure AssignedQtyOnReservedLines(): Decimal
+    procedure AssignedQtyOnReservedLines(): Decimal
     var
         WhseWkshLine: Record "Whse. Worksheet Line";
         TempWhseActivLine: Record "Warehouse Activity Line" temporary;
@@ -684,7 +688,14 @@ table 7326 "Whse. Worksheet Line"
         QtyAssgndOnWkshBase: Decimal;
         QtyReservedOnPickShip: Decimal;
         QtyReservedForCurrLine: Decimal;
+        QtyOnDedicatedBins: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcAvailableQtyBase(Rec, AvailableQty, IsHandled);
+        if IsHandled then
+            exit(AvailableQty);
+
         GetItem("Item No.", Description);
         GetLocation("Location Code");
 
@@ -707,9 +718,11 @@ table 7326 "Whse. Worksheet Line"
                 WhseAvailMgt.CalcLineReservedQtyOnInvt(
                   "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", true, '', '', TempWhseActivLine));
 
+            QtyOnDedicatedBins := WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code", "Item No.", "Variant Code", '', '');
+
             AvailQtyBase :=
               WhseAvailMgt.CalcInvtAvailQty(Item, Location, "Variant Code", TempWhseActivLine) +
-              QtyReservedOnPickShip + QtyReservedForCurrLine;
+              QtyReservedOnPickShip + QtyReservedForCurrLine - QtyOnDedicatedBins;
         end;
 
         AvailableQty := AvailQtyBase - QtyAssgndOnWkshBase + AssignedQtyOnReservedLines;
@@ -793,7 +806,7 @@ table 7326 "Whse. Worksheet Line"
             SequenceNo := 10000;
             repeat
                 WhseWkshLine."Sorting Sequence No." := SequenceNo;
-                WhseWkshLine.Modify;
+                WhseWkshLine.Modify();
                 SequenceNo := SequenceNo + 10000;
             until WhseWkshLine.Next = 0;
         end;
@@ -906,7 +919,13 @@ table 7326 "Whse. Worksheet Line"
     procedure PutAwayCreate(var WhsePutAwayWkshLine: Record "Whse. Worksheet Line")
     var
         CreatePutAwayFromWhseSource: Report "Whse.-Source - Create Document";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePutAwayCreate(WhsePutAwayWkshLine, IsHandled);
+        if IsHandled then
+            exit;
+
         CreatePutAwayFromWhseSource.SetWhseWkshLine(WhsePutAwayWkshLine);
         CreatePutAwayFromWhseSource.RunModal;
         CreatePutAwayFromWhseSource.GetResultMessage(1);
@@ -929,21 +948,21 @@ table 7326 "Whse. Worksheet Line"
     begin
         WhseWkshSelected := true;
 
-        WhseWkshTemplate.Reset;
+        WhseWkshTemplate.Reset();
         WhseWkshTemplate.SetRange("Page ID", PageID);
         WhseWkshTemplate.SetRange(Type, PageTemplate);
 
         case WhseWkshTemplate.Count of
             0:
                 begin
-                    WhseWkshTemplate.Init;
+                    WhseWkshTemplate.Init();
                     WhseWkshTemplate.Validate(Type, PageTemplate);
                     WhseWkshTemplate.Validate("Page ID");
                     WhseWkshTemplate.Name :=
                       Format(WhseWkshTemplate.Type, MaxStrLen(WhseWkshTemplate.Name));
                     WhseWkshTemplate.Description := StrSubstNo(Text008, WhseWkshTemplate.Type);
-                    WhseWkshTemplate.Insert;
-                    Commit;
+                    WhseWkshTemplate.Insert();
+                    Commit();
                 end;
             1:
                 WhseWkshTemplate.FindFirst;
@@ -1076,7 +1095,7 @@ table 7326 "Whse. Worksheet Line"
                         until (WhseEmployee.Next = 0) or FoundLocation;
                 end;
                 if not FoundLocation then begin
-                    WhseWkshName.Init;
+                    WhseWkshName.Init();
                     WhseWkshName."Worksheet Template Name" := CurrentWkshTemplateName;
                     WhseWkshName.SetupNewName;
                     WhseWkshName.Name := Text005;
@@ -1085,7 +1104,7 @@ table 7326 "Whse. Worksheet Line"
                     WhseWkshName.Insert(true);
                 end;
                 CurrentLocationCode := WhseWkshName."Location Code";
-                Commit;
+                Commit();
             end;
             CurrentWkshName := WhseWkshName.Name;
             CurrentLocationCode := WhseWkshName."Location Code";
@@ -1139,7 +1158,7 @@ table 7326 "Whse. Worksheet Line"
     var
         WhseWkshName: Record "Whse. Worksheet Name";
     begin
-        Commit;
+        Commit();
         WhseWkshName."Worksheet Template Name" := WhseWkshLine.GetRangeMax("Worksheet Template Name");
         WhseWkshName.Name := WhseWkshLine.GetRangeMax(Name);
         WhseWkshName.FilterGroup(2);
@@ -1172,7 +1191,7 @@ table 7326 "Whse. Worksheet Line"
                 WhseActivLine2."Source Type" := 0;
                 WhseActivLine2."Source No." := '';
                 WhseActivLine2."Source Line No." := 0;
-                WhseActivLine2.Modify;
+                WhseActivLine2.Modify();
             until WhseActivLine.Next = 0;
     end;
 
@@ -1216,12 +1235,14 @@ table 7326 "Whse. Worksheet Line"
 
     procedure AvailableQtyToPickExcludingQCBins(): Decimal
     var
-        UnitOfMeasureManagement: Codeunit "Unit of Measure Management";
+        UOMMgt: Codeunit "Unit of Measure Management";
         TypeHelper: Codeunit "Type Helper";
     begin
         if "Qty. per Unit of Measure" <> 0 then
-            exit(UnitOfMeasureManagement.CalcQtyFromBase(
-                TypeHelper.Maximum(0, CalcAvailableQtyBase - QtyOnQCBins), "Qty. per Unit of Measure"));
+            exit(
+                UOMMgt.CalcQtyFromBase(
+                    "Item No.", "Variant Code", "Unit of Measure Code",
+                    TypeHelper.Maximum(0, CalcAvailableQtyBase - QtyOnQCBins), "Qty. per Unit of Measure"));
         exit(0);
     end;
 
@@ -1229,7 +1250,13 @@ table 7326 "Whse. Worksheet Line"
     var
         AvailQtyBaseInQCBins: Query "Avail Qty. (Base) In QC Bins";
         ReturnedQty: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeQtyOnQCBins(Rec, ReturnedQty, IsHandled);
+        if IsHandled then
+            exit(ReturnedQty);
+
         AvailQtyBaseInQCBins.SetRange(Location_Code, "Location Code");
         AvailQtyBaseInQCBins.SetRange(Item_No, "Item No.");
         AvailQtyBaseInQCBins.SetRange(Variant_Code, "Variant Code");
@@ -1258,7 +1285,7 @@ table 7326 "Whse. Worksheet Line"
 
     procedure SetUpNewLine(WhseWkshTemplate: Code[10]; WhseWkshName: Code[10]; LocationCode: Code[10]; SortingMethod: Option " ",Item,Document,"Shelf/Bin No.","Due Date","Ship-To"; LineNo: Integer)
     begin
-        WhseWorksheetLine.Reset;
+        WhseWorksheetLine.Reset();
         WhseWorksheetLine.SetRange("Worksheet Template Name", WhseWkshTemplate);
         WhseWorksheetLine.SetRange(Name, WhseWkshName);
         WhseWorksheetLine.SetRange("Location Code", LocationCode);
@@ -1466,6 +1493,17 @@ table 7326 "Whse. Worksheet Line"
     begin
     end;
 
+    [Obsolete('Replaced by OnAutofillQtyToHandleOnBeforeModify.','16.0')]
+    [IntegrationEvent(false, false)]
+    local procedure OnAutofillQtyToHandleOnbeforeModift(var WhseWorksheetLine: Record "Whse. Worksheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAutofillQtyToHandleOnBeforeModify(var WhseWorksheetLine: Record "Whse. Worksheet Line")
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckBin(WhseWorksheetLine: Record "Whse. Worksheet Line"; LocationCode: Code[10]; BinCode: Code[20]; Inbound: Boolean; var IsHandled: Boolean)
     begin
@@ -1487,7 +1525,22 @@ table 7326 "Whse. Worksheet Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePutAwayCreate(var PutAwayWhseWorksheetLine: Record "Whse. Worksheet Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCalcAvailQtyToMoveOnAfterSetFilters(var NewWhseWorksheetLine: Record "Whse. Worksheet Line"; var WhseWorksheetLine: Record "Whse. Worksheet Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcAvailableQtyBase(var WhseWorksheetLine: Record "Whse. Worksheet Line"; var AvailableQty: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeQtyOnQCBins(var WhseWorksheetLine: Record "Whse. Worksheet Line"; var ReturnedQty: Decimal; var IsHandled: Boolean)
     begin
     end;
 }

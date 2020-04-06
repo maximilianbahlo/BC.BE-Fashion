@@ -34,9 +34,8 @@ codeunit 7301 "Whse. Jnl.-Register Line"
             TestField("Item No.");
             GetLocation("Location Code");
             if WhseEntryNo = 0 then begin
-                GlobalWhseEntry.LockTable;
-                if GlobalWhseEntry.FindLast then
-                    WhseEntryNo := GlobalWhseEntry."Entry No.";
+                GlobalWhseEntry.LockTable();
+                WhseEntryNo := GlobalWhseEntry.GetLastEntryNo();
             end;
             OnMovement := false;
             if "From Bin Code" <> '' then begin
@@ -51,6 +50,8 @@ codeunit 7301 "Whse. Jnl.-Register Line"
 
             InsertWhseEntry(GlobalWhseEntry);
         end;
+
+        OnAfterCode(WhseJnlLine);
     end;
 
     local procedure InitWhseEntry(var WhseEntry: Record "Warehouse Entry"; ZoneCode: Code[10]; BinCode: Code[20]; Sign: Integer)
@@ -61,7 +62,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
         WhseEntryNo := WhseEntryNo + 1;
 
         with WhseJnlLine do begin
-            WhseEntry.Init;
+            WhseEntry.Init();
             WhseEntry."Entry No." := WhseEntryNo;
             WhseEntryNo := WhseEntry."Entry No.";
             WhseEntry."Journal Template Name" := "Journal Template Name";
@@ -111,8 +112,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
             WhseEntry."Reason Code" := "Reason Code";
             WhseEntry.Cubage := Cubage * Sign;
             WhseEntry.Weight := Weight * Sign;
-            WhseEntry."Serial No." := "Serial No.";
-            WhseEntry."Lot No." := "Lot No.";
+            WhseEntry.CopyTrackingFromWhseJnlLine(WhseJnlLine);
             WhseEntry."Expiration Date" := "Expiration Date";
             if OnMovement and ("Entry Type" = "Entry Type"::Movement) then begin
                 if "New Serial No." <> '' then
@@ -142,8 +142,6 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                 if BinCode <> Location."Adjustment Bin Code" then
                     DeleteFromBinContent(WhseEntry);
             end;
-
-            OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(WhseEntry);  // beterna CLI 07.05.19
         end;
     end;
 
@@ -151,17 +149,16 @@ codeunit 7301 "Whse. Jnl.-Register Line"
     var
         FromBinContent: Record "Bin Content";
         WhseEntry2: Record "Warehouse Entry";
-        WhseSNRequired: Boolean;
-        WhseLNRequired: Boolean;
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
         Sign: Integer;
         IsHandled: Boolean;
     begin
         with WhseEntry do begin
             FromBinContent.Get("Location Code", "Bin Code", "Item No.", "Variant Code", "Unit of Measure Code");
-            ItemTrackingMgt.CheckWhseItemTrkgSetup(FromBinContent."Item No.", WhseSNRequired, WhseLNRequired, false);
-            if WhseLNRequired then
+            ItemTrackingMgt.GetWhseItemTrkgSetup(FromBinContent."Item No.", WhseItemTrackingSetup);
+            if WhseItemTrackingSetup."Lot No. Required" then
                 FromBinContent.SetRange("Lot No. Filter", "Lot No.");
-            if WhseSNRequired then
+            if WhseItemTrackingSetup."Serial No. Required" then
                 FromBinContent.SetRange("Serial No. Filter", "Serial No.");
             OnDeleteFromBinContentOnAfterSetFiltersForBinContent(FromBinContent, WhseEntry);
             FromBinContent.CalcFields("Quantity (Base)", "Positive Adjmt. Qty. (Base)", "Put-away Quantity (Base)");
@@ -173,9 +170,9 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                 WhseEntry2.SetRange("Location Code", "Location Code");
                 WhseEntry2.SetRange("Variant Code", "Variant Code");
                 WhseEntry2.SetRange("Unit of Measure Code", "Unit of Measure Code");
-                if WhseLNRequired then
+                if WhseItemTrackingSetup."Lot No. Required" then
                     WhseEntry2.SetRange("Lot No.", "Lot No.");
-                if WhseSNRequired then
+                if WhseItemTrackingSetup."Serial No. Required" then
                     WhseEntry2.SetRange("Serial No.", "Serial No.");
                 OnDeleteFromBinContentOnAfterSetFiltersForWhseEntry(WhseEntry2, FromBinContent, WhseEntry);
                 WhseEntry2.CalcSums(Cubage, Weight, "Qty. (Base)");
@@ -191,9 +188,12 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                     if (FromBinContent."Positive Adjmt. Qty. (Base)" = 0) and
                        (FromBinContent."Put-away Quantity (Base)" = 0) and
                        (not FromBinContent.Fixed)
-                    then
-                        FromBinContent.Delete;
+                    then begin
+                        OnDeleteFromBinContentOnBeforeFromBinContentDelete(FromBinContent);
+                        FromBinContent.Delete();
+                    end;
             end else begin
+                OnDeleteFromBinContentOnBeforeCheckQuantity(FromBinContent, WhseEntry);
                 FromBinContent.CalcFields(Quantity);
                 if FromBinContent.Quantity + Quantity = 0 then begin
                     "Qty. (Base)" := -FromBinContent."Quantity (Base)";
@@ -247,6 +247,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
     var
         ItemTrackingCode: Record "Item Tracking Code";
         ExistingExpDate: Date;
+        IsHandled: Boolean;
     begin
         with WhseEntry do begin
             GetItem("Item No.");
@@ -255,9 +256,13 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                    ("Bin Code" <> Location."Adjustment Bin Code") and
                    (Quantity > 0) and
                    ItemTrackingCode."SN Specific Tracking"
-                then
-                    if WMSMgt.SerialNoOnInventory("Location Code", "Item No.", "Variant Code", "Serial No.") then
-                        Error(Text001, "Serial No.");
+                then begin
+                    IsHandled := false;
+                    OnInsertWhseEntryOnBeforeCheckSerialNo(WhseEntry, IsHandled);
+                    if not IsHandled then
+                        if WMSMgt.SerialNoOnInventory("Location Code", "Item No.", "Variant Code", "Serial No.") then
+                            Error(Text001, "Serial No.");
+                end;
 
             if ItemTrackingCode."Man. Expir. Date Entry Reqd." and ("Entry Type" = "Entry Type"::"Positive Adjmt.")
                and (ItemTrackingCode."Lot Warehouse Tracking" or ItemTrackingCode."SN Warehouse Tracking")
@@ -302,7 +307,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
     begin
         if Bin.Empty <> NewEmpty then begin
             Bin.Empty := NewEmpty;
-            Bin.Modify;
+            Bin.Modify();
         end;
     end;
 
@@ -313,7 +318,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
     begin
         with WhseEntry do begin
             GetBin("Location Code", "Bin Code");
-            BinContent.Init;
+            BinContent.Init();
             BinContent."Location Code" := "Location Code";
             BinContent."Zone Code" := "Zone Code";
             BinContent."Bin Code" := "Bin Code";
@@ -339,7 +344,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                 BinContent.Fixed := BinContent.Default;
             end;
             OnBeforeBinContentInsert(BinContent, WhseEntry);
-            BinContent.Insert;
+            BinContent.Insert();
         end;
     end;
 
@@ -356,7 +361,8 @@ codeunit 7301 "Whse. Jnl.-Register Line"
         if BinContent.FindFirst then
             if BinContent."Bin Code" <> BinCode then begin
                 BinContent.Default := false;
-                BinContent.Modify;
+                OnUpdateDefaultBinContentOnBeforeBinContentModify(BinContent);
+                BinContent.Modify();
             end;
 
         if BinContent."Bin Code" <> BinCode then begin
@@ -366,7 +372,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
             BinContent2.SetRange("Bin Code", BinCode);
             BinContent2.FindFirst;
             BinContent2.Default := true;
-            BinContent2.Modify;
+            BinContent2.Modify();
         end;
     end;
 
@@ -381,7 +387,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
         BinContent.SetRange("Variant Code", VariantCode);
         if BinContent.FindFirst then begin
             BinContent.Default := false;
-            BinContent.Modify;
+            BinContent.Modify();
         end;
     end;
 
@@ -389,12 +395,12 @@ codeunit 7301 "Whse. Jnl.-Register Line"
     begin
         with WhseJnlLine do
             if WhseReg."No." = 0 then begin
-                WhseReg.LockTable;
+                WhseReg.LockTable();
                 if WhseReg.Find('+') then
                     WhseReg."No." := WhseReg."No." + 1
                 else
                     WhseReg."No." := 1;
-                WhseReg.Init;
+                WhseReg.Init();
                 WhseReg."From Entry No." := WhseEntryNo;
                 WhseReg."To Entry No." := WhseEntryNo;
                 WhseReg."Creation Date" := Today;
@@ -402,7 +408,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                 WhseReg."Journal Batch Name" := "Journal Batch Name";
                 WhseReg."Source Code" := "Source Code";
                 WhseReg."User ID" := UserId;
-                WhseReg.Insert;
+                WhseReg.Insert();
             end else begin
                 if ((WhseEntryNo < WhseReg."From Entry No.") and (WhseEntryNo <> 0)) or
                    ((WhseReg."From Entry No." = 0) and (WhseEntryNo > 0))
@@ -410,7 +416,7 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                     WhseReg."From Entry No." := WhseEntryNo;
                 if WhseEntryNo > WhseReg."To Entry No." then
                     WhseReg."To Entry No." := WhseEntryNo;
-                WhseReg.Modify;
+                WhseReg.Modify();
             end;
     end;
 
@@ -460,7 +466,12 @@ codeunit 7301 "Whse. Jnl.-Register Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInitWhseEntryCopyFromWhseJnlLine(var WarehouseEntry: Record "Warehouse Entry"; WarehouseJournalLine: Record "Warehouse Journal Line"; OnMovement: Boolean; Sign: Integer)
+    local procedure OnInitWhseEntryCopyFromWhseJnlLine(var WarehouseEntry: Record "Warehouse Entry"; var WarehouseJournalLine: Record "Warehouse Journal Line"; OnMovement: Boolean; Sign: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCode(var WarehouseJournalLine: Record "Warehouse Journal Line")
     begin
     end;
 
@@ -505,7 +516,22 @@ codeunit 7301 "Whse. Jnl.-Register Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(var WarehouseEntry: Record "Warehouse Entry")
+    local procedure OnDeleteFromBinContentOnBeforeFromBinContentDelete(var BinContent: Record "Bin Content")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDeleteFromBinContentOnBeforeCheckQuantity(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertWhseEntryOnBeforeCheckSerialNo(WarehouseEntry: Record "Warehouse Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateDefaultBinContentOnBeforeBinContentModify(var BinContent: Record "Bin Content")
     begin
     end;
 }

@@ -89,10 +89,10 @@ report 1003 "Post Invt. Cost to G/L - Test"
                             TempCapValueEntry."Entry No." := "Entry No.";
                             TempCapValueEntry."Order Type" := "Order Type";
                             TempCapValueEntry."Order No." := "Order No.";
-                            TempCapValueEntry.Insert;
+                            TempCapValueEntry.Insert();
                         end;
                         if ("Item Ledger Entry No." = 0) or not Inventoriable then
-                            CurrReport.Skip;
+                            CurrReport.Skip();
                     end;
 
                     FillInvtPostToGLTestBuf(ItemValueEntry);
@@ -114,7 +114,7 @@ report 1003 "Post Invt. Cost to G/L - Test"
                 trigger OnPreDataItem()
                 begin
                     InvtPost.SetRunOnlyCheck(false, true, true);
-                    TempCapValueEntry.DeleteAll;
+                    TempCapValueEntry.DeleteAll();
                 end;
             }
             dataitem(InvtPostToGLTestBuf; "Integer")
@@ -175,10 +175,10 @@ report 1003 "Post Invt. Cost to G/L - Test"
                     begin
                         if Number = 1 then begin
                             if not DimSetEntry.FindSet then
-                                CurrReport.Break;
+                                CurrReport.Break();
                         end else
                             if not Continue then
-                                CurrReport.Break;
+                                CurrReport.Break();
 
                         Clear(DimText);
                         Continue := false;
@@ -201,7 +201,7 @@ report 1003 "Post Invt. Cost to G/L - Test"
                     trigger OnPreDataItem()
                     begin
                         if not ShowDim then
-                            CurrReport.Break;
+                            CurrReport.Break();
 
                         DimSetEntry.SetRange("Dimension Set ID", TempInvtPostToGLTestBuf."Dimension Set ID");
                     end;
@@ -287,7 +287,7 @@ report 1003 "Post Invt. Cost to G/L - Test"
                     end;
 
                     if ShowOnlyWarnings and (ErrorCounter = 0) then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
                 end;
 
                 trigger OnPreDataItem()
@@ -309,7 +309,7 @@ report 1003 "Post Invt. Cost to G/L - Test"
                             Error(
                               Text001, ItemValueEntry.FieldCaption("Document No."), SelectStr(PostMethod + 1, Text005));
                 end;
-                GLSetup.Get;
+                GLSetup.Get();
             end;
         }
     }
@@ -365,6 +365,8 @@ report 1003 "Post Invt. Cost to G/L - Test"
 
     trigger OnPreReport()
     begin
+        OnBeforePreReport(PostValueEntryToGL, ItemValueEntry);
+
         ValueEntryFilter := PostValueEntryToGL.GetFilters;
     end;
 
@@ -539,7 +541,10 @@ report 1003 "Post Invt. Cost to G/L - Test"
         exit(true);
     end;
 
-    local procedure GetAccountName(): Text[80]
+    procedure GetAccountName(): Text[80]
+    var
+        AccountName: Text[80];
+        IsHandled: Boolean;
     begin
         with TempInvtPostToGLTestBuf do
             case "Inventory Account Type" of
@@ -573,7 +578,16 @@ report 1003 "Post Invt. Cost to G/L - Test"
                     exit(GenPostSetup.FieldCaption("COGS Account (Interim)"));
                 "Inventory Account Type"::"Invt. Accrual (Interim)":
                     exit(GenPostSetup.FieldCaption("Invt. Accrual Acc. (Interim)"));
+                else begin
+                        IsHandled := false;
+                        OnGetAccountNameInventoryAccountTypeCase(TempInvtPostToGLTestBuf, AccountName, IsHandled, InvtPostSetup, GenPostSetup);
+                        if IsHandled then
+                            exit(AccountName);
+                    end;
             end;
+
+        OnAfterGetAccountName(TempInvtPostToGLTestBuf, InvtPostSetup, GenPostSetup, AccountName);
+        exit(AccountName);
     end;
 
     procedure InitializeRequest(NewPostMethod: Option; NewDocNo: Code[20]; NewShowDim: Boolean; NewShowOnlyWarnings: Boolean)
@@ -582,6 +596,26 @@ report 1003 "Post Invt. Cost to G/L - Test"
         DocNo := NewDocNo;
         ShowDim := NewShowDim;
         ShowOnlyWarnings := NewShowOnlyWarnings;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetAccountName(var InvtPostToGLTestBuf: Record "Invt. Post to G/L Test Buffer"; InvtPostingSetup: Record "Inventory Posting Setup"; GenPostingSetup: Record "General Posting Setup"; var AccountName: Text[80])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnPreDataItem(var PostValueEntryToGL: Record "Post Value Entry to G/L"; CompanyName: Text)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePreReport(var PostValueEntryToGL: Record "Post Value Entry to G/L"; ItemValueEntry: Record "Value Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetAccountNameInventoryAccountTypeCase(InvtPostToGLTestBuf: Record "Invt. Post to G/L Test Buffer"; var AccountName: Text[80]; var IsHandled: Boolean; InvtPostingSetup: Record "Inventory Posting Setup"; GenPostingSetup: Record "General Posting Setup")
+    begin
     end;
 }
 

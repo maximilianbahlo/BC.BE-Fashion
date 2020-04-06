@@ -25,11 +25,9 @@ table 17 "G/L Entry"
             Caption = 'Posting Date';
             ClosingDates = true;
         }
-        field(5; "Document Type"; Option)
+        field(5; "Document Type"; Enum "Gen. Journal Document Type")
         {
             Caption = 'Document Type';
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
         }
         field(6; "Document No."; Code[20])
         {
@@ -147,11 +145,9 @@ table 17 "G/L Entry"
             Caption = 'Gen. Prod. Posting Group';
             TableRelation = "Gen. Product Posting Group";
         }
-        field(51; "Bal. Account Type"; Option)
+        field(51; "Bal. Account Type"; Enum "Gen. Journal Account Type")
         {
             Caption = 'Bal. Account Type';
-            OptionCaption = 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner,Employee';
-            OptionMembers = "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset","IC Partner",Employee;
         }
         field(52; "Transaction No."; Integer)
         {
@@ -178,11 +174,9 @@ table 17 "G/L Entry"
         {
             Caption = 'External Document No.';
         }
-        field(57; "Source Type"; Option)
+        field(57; "Source Type"; Enum "Gen. Journal Source Type")
         {
             Caption = 'Source Type';
-            OptionCaption = ' ,Customer,Vendor,Bank Account,Fixed Asset,Employee';
-            OptionMembers = " ",Customer,Vendor,"Bank Account","Fixed Asset",Employee;
         }
         field(58; "Source No."; Code[20])
         {
@@ -406,10 +400,29 @@ table 17 "G/L Entry"
         GLSetup: Record "General Ledger Setup";
         GLSetupRead: Boolean;
 
+    procedure GetLastEntryNo(): Integer;
+    var
+        FindRecordManagement: Codeunit "Find Record Management";
+    begin
+        exit(FindRecordManagement.GetLastEntryIntFieldValue(Rec, FieldNo("Entry No.")))
+    end;
+
+    procedure GetLastEntry(var LastEntryNo: Integer; var LastTransactionNo: Integer)
+    var
+        FindRecordManagement: Codeunit "Find Record Management";
+        FieldNoValues: List of [Integer];
+    begin
+        FieldNoValues.Add(FieldNo("Entry No."));
+        FieldNoValues.Add(FieldNo("Transaction No."));
+        FindRecordManagement.GetLastEntryIntFieldValues(Rec, FieldNoValues);
+        LastEntryNo := FieldNoValues.Get(1);
+        LastTransactionNo := FieldNoValues.Get(2);
+    end;
+
     procedure GetCurrencyCode(): Code[10]
     begin
         if not GLSetupRead then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetupRead := true;
         end;
         exit(GLSetup."Additional Reporting Currency");
@@ -421,13 +434,15 @@ table 17 "G/L Entry"
         ValueEntry: Record "Value Entry";
         TempValueEntry: Record "Value Entry" temporary;
     begin
+        OnBeforeShowValueEntries(ValueEntry, GLItemLedgRelation);
+
         GLItemLedgRelation.SetRange("G/L Entry No.", "Entry No.");
         if GLItemLedgRelation.FindSet then
             repeat
                 ValueEntry.Get(GLItemLedgRelation."Value Entry No.");
-                TempValueEntry.Init;
+                TempValueEntry.Init();
                 TempValueEntry := ValueEntry;
-                TempValueEntry.Insert;
+                TempValueEntry.Insert();
             until GLItemLedgRelation.Next = 0;
 
         PAGE.RunModal(0, TempValueEntry);
@@ -486,7 +501,7 @@ table 17 "G/L Entry"
             if GenJnlLine."Account Type" = GenJnlLine."Account Type"::Employee then
                 "Source Type" := "Source Type"::Employee
             else
-                "Source Type" := GenJnlLine."Account Type";
+                "Source Type" := GenJnlLine."Account Type".AsInteger();
             "Source No." := GenJnlLine."Account No.";
         end;
         if (GenJnlLine."Account Type" = GenJnlLine."Account Type"::"IC Partner") or
@@ -515,6 +530,8 @@ table 17 "G/L Entry"
         "Tax Liable" := GLEntry."Tax Liable";
         "Tax Group Code" := GLEntry."Tax Group Code";
         "Use Tax" := GLEntry."Use Tax";
+
+        OnAfterCopyPostingGroupsFromGLEntry(rec, GLEntry);
     end;
 
     procedure CopyPostingGroupsFromVATEntry(VATEntry: Record "VAT Entry")
@@ -528,6 +545,8 @@ table 17 "G/L Entry"
         "Tax Liable" := VATEntry."Tax Liable";
         "Tax Group Code" := VATEntry."Tax Group Code";
         "Use Tax" := VATEntry."Use Tax";
+
+        OnAfterCopyPostingGroupsFromVATEntry(Rec, VATEntry);
     end;
 
     procedure CopyPostingGroupsFromGenJnlLine(GenJnlLine: Record "Gen. Journal Line")
@@ -541,6 +560,8 @@ table 17 "G/L Entry"
         "Tax Liable" := GenJnlLine."Tax Liable";
         "Tax Group Code" := GenJnlLine."Tax Group Code";
         "Use Tax" := GenJnlLine."Use Tax";
+
+        OnAfterCopyPostingGroupsFromGenJnlLine(Rec, GenJnlLine);
     end;
 
     procedure CopyPostingGroupsFromDtldCVBuf(DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer"; GenPostingType: Option " ",Purchase,Sale,Settlement)
@@ -554,6 +575,8 @@ table 17 "G/L Entry"
         "Tax Liable" := DtldCVLedgEntryBuf."Tax Liable";
         "Tax Group Code" := DtldCVLedgEntryBuf."Tax Group Code";
         "Use Tax" := DtldCVLedgEntryBuf."Use Tax";
+
+        OnAfterCopyPostingGroupsFromDtldCVBuf(Rec, DtldCVLedgEntryBuf);
     end;
 
     [IntegrationEvent(false, false)]
@@ -608,6 +631,31 @@ table 17 "G/L Entry"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyFromDeferralPostBuffer(var GLEntry: Record "G/L Entry"; DeferralPostingBuffer: Record "Deferral Posting Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyPostingGroupsFromDtldCVBuf(var GLEntry: Record "G/L Entry"; DtldCVLedgEntryBuf: Record "Detailed CV Ledg. Entry Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyPostingGroupsFromGLEntry(var GLEntry: Record "G/L Entry"; FromGLEntry: Record "G/L Entry");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyPostingGroupsFromGenJnlLine(var GLEntry: Record "G/L Entry"; GenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyPostingGroupsFromVATEntry(var GLEntry: Record "G/L Entry"; VATEntry: Record "VAT Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowValueEntries(var ValueEntry: Record "Value Entry"; var GLItemLedgRelation: Record "G/L - Item Ledger Relation")
     begin
     end;
 }

@@ -26,6 +26,8 @@ codeunit 5640 "Duplicate Depr. Book"
     var
         FADeprBook: Record "FA Depreciation Book";
     begin
+        OnBeforeGenJnlLineDuplicate(GenJnlLine, FAAmount2);
+
         with GenJnlLine do begin
             FAAmount := FAAmount2;
             DeprBook.Get("Depreciation Book Code");
@@ -84,9 +86,9 @@ codeunit 5640 "Duplicate Depr. Book"
     var
         InsuranceJnlLine: Record "Insurance Journal Line";
     begin
-        FASetup.Get;
+        FASetup.Get();
         FASetup.TestField("Insurance Depr. Book", DeprBook.Code);
-        InsuranceJnlLine.Init;
+        InsuranceJnlLine.Init();
         InsuranceJnlLine."Line No." := 0;
         if not FASetup."Automatic Insurance Posting" then
             InitInsuranceJnlLine(InsuranceJnlLine);
@@ -157,7 +159,7 @@ codeunit 5640 "Duplicate Depr. Book"
             FAGetJnl.InsuranceJnlName(DeprBook.Code, TemplateName, BatchName);
             "Journal Template Name" := TemplateName;
             "Journal Batch Name" := BatchName;
-            LockTable;
+            LockTable();
             FAGetJnl.SetInsuranceJnlRange(InsuranceJnlLine2, TemplateName, BatchName);
             NextLineNo := InsuranceJnlLine2."Line No." + 10000;
             "Posting No. Series" := FAJnlSetup.GetInsuranceNoSeries(InsuranceJnlLine);
@@ -220,6 +222,8 @@ codeunit 5640 "Duplicate Depr. Book"
             "FA Reclassification Entry" := FAJnlLine."FA Reclassification Entry";
             "Index Entry" := FAJnlLine."Index Entry"
         end;
+
+        OnAfterMakeGenJnlLine(GenJnlLine, FAJnlLine);
     end;
 
     local procedure MakeFAJnlLine(var FAJnlLine: Record "FA Journal Line"; var GenJnlLine: Record "Gen. Journal Line")
@@ -253,6 +257,8 @@ codeunit 5640 "Duplicate Depr. Book"
             "FA Reclassification Entry" := GenJnlLine."FA Reclassification Entry";
             "Index Entry" := GenJnlLine."Index Entry"
         end;
+
+        OnAfterMakeFAJnlLine(FAJnlLine, GenJnlLine);
     end;
 
     local procedure AdjustGenJnlLine(var GenJnlLine: Record "Gen. Journal Line")
@@ -291,6 +297,8 @@ codeunit 5640 "Duplicate Depr. Book"
             "FA Reclassification Entry" := GenJnlLine2."FA Reclassification Entry";
             "Index Entry" := GenJnlLine2."Index Entry"
         end;
+
+        OnAfterAdjustGenJnlLine(GenJnlLine, GenJnlLine2);
     end;
 
     local procedure AdjustFAJnlLine(var FAJnlLine: Record "FA Journal Line")
@@ -328,6 +336,8 @@ codeunit 5640 "Duplicate Depr. Book"
             "FA Reclassification Entry" := FAJnlLine2."FA Reclassification Entry";
             "Index Entry" := FAJnlLine2."Index Entry"
         end;
+
+        OnAfterAdjustFAJnlLine(FAJnlLine, FAJnlLine2);
     end;
 
     local procedure CalcExchangeRateAmount(DuplicateInGenJnl: Boolean; FANo: Code[20]; var GenJnlLine: Record "Gen. Journal Line"; var FAJnlLine: Record "FA Journal Line")
@@ -370,7 +380,7 @@ codeunit 5640 "Duplicate Depr. Book"
                 AdjustGenJnlLine(GenJnlLine);
                 "Journal Template Name" := TemplateName;
                 "Journal Batch Name" := BatchName;
-                LockTable;
+                LockTable();
                 FAGetJnl.SetGenJnlRange(GenJnlLine2, TemplateName, BatchName);
                 Validate("Depreciation Book Code", DeprBook.Code);
                 CalcExchangeRateAmount(DuplicateInGenJnl, "Account No.", GenJnlLine, FAJnlLine);
@@ -393,7 +403,7 @@ codeunit 5640 "Duplicate Depr. Book"
                 MakeFAJnlLine(FAJnlLine, GenJnlLine);
                 "Journal Template Name" := TemplateName;
                 "Journal Batch Name" := BatchName;
-                LockTable;
+                LockTable();
                 FAGetJnl.SetFAJnlRange(FAJnlLine2, TemplateName, BatchName);
                 Validate("Depreciation Book Code", DeprBook.Code);
                 CalcExchangeRateAmount(DuplicateInGenJnl, "FA No.", GenJnlLine, FAJnlLine);
@@ -402,7 +412,7 @@ codeunit 5640 "Duplicate Depr. Book"
                 if DeprBook."Use Default Dimension" then
                     CreateDim(DATABASE::"Fixed Asset", "FA No.");
                 "Line No." := FAJnlLine2."Line No." + 10000;
-                OnBeforeFAJnlLineInsert(GenJnlLine, FAJnlLine, GenJnlPosting, DuplicateInGenJnl);
+                OnBeforeFAJnlLineInsert(GenJnlLine, FAJnlLine, GenJnlPosting, DuplicateInGenJnl, DeprBook);
                 Insert(true);
             end;
 
@@ -411,7 +421,7 @@ codeunit 5640 "Duplicate Depr. Book"
                 MakeGenJnlLine(GenJnlLine, FAJnlLine);
                 "Journal Template Name" := TemplateName;
                 "Journal Batch Name" := BatchName;
-                LockTable;
+                LockTable();
                 FAGetJnl.SetGenJnlRange(GenJnlLine2, TemplateName, BatchName);
                 Validate("Depreciation Book Code", DeprBook.Code);
                 CalcExchangeRateAmount(DuplicateInGenJnl, "Account No.", GenJnlLine, FAJnlLine);
@@ -434,7 +444,7 @@ codeunit 5640 "Duplicate Depr. Book"
                 AdjustFAJnlLine(FAJnlLine);
                 "Journal Template Name" := TemplateName;
                 "Journal Batch Name" := BatchName;
-                LockTable;
+                LockTable();
                 FAGetJnl.SetFAJnlRange(FAJnlLine2, TemplateName, BatchName);
                 Validate("Depreciation Book Code", DeprBook.Code);
                 CalcExchangeRateAmount(DuplicateInGenJnl, "FA No.", GenJnlLine, FAJnlLine);
@@ -443,9 +453,29 @@ codeunit 5640 "Duplicate Depr. Book"
                 if DeprBook."Use Default Dimension" then
                     CreateDim(DATABASE::"Fixed Asset", "FA No.");
                 "Line No." := FAJnlLine2."Line No." + 10000;
-                OnBeforeFAJnlLineInsert(GenJnlLine, FAJnlLine, GenJnlPosting, DuplicateInGenJnl);
+                OnBeforeFAJnlLineInsert(GenJnlLine, FAJnlLine, GenJnlPosting, DuplicateInGenJnl, DeprBook);
                 Insert(true);
             end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAdjustGenJnlLine(var GenJournalLine: Record "Gen. Journal Line"; var GenJournalLine2: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAdjustFAJnlLine(var FAJournalLine: Record "FA Journal Line"; var FAJournalLine2: Record "FA Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterMakeGenJnlLine(var GenJnlLine: Record "Gen. Journal Line"; var FAJnlLine: Record "FA Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterMakeFAJnlLine(var FAJnlLine: Record "FA Journal Line"; var GenJnlLine: Record "Gen. Journal Line")
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -454,7 +484,12 @@ codeunit 5640 "Duplicate Depr. Book"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFAJnlLineInsert(var GenJournalLine: Record "Gen. Journal Line"; var FAJournalLine: Record "FA Journal Line"; GenJnlPosting: Boolean; DuplicateInGenJnl: Boolean)
+    local procedure OnBeforeFAJnlLineInsert(var GenJournalLine: Record "Gen. Journal Line"; var FAJournalLine: Record "FA Journal Line"; GenJnlPosting: Boolean; DuplicateInGenJnl: Boolean; DepreciationBook: Record "Depreciation Book")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGenJnlLineDuplicate(var GenJournalLine: Record "Gen. Journal Line"; var FAAmount: Decimal)
     begin
     end;
 }

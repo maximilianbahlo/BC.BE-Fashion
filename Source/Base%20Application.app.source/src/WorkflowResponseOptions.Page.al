@@ -54,11 +54,22 @@ page 1523 "Workflow Response Options"
                 {
                     ShowCaption = false;
                     Visible = "Response Option Group" = 'GROUP 2';
+                    field(NotifySender2; "Notify Sender")
+                    {
+                        ApplicationArea = Suite;
+                        Caption = 'Notify Sender';
+                        ToolTip = 'Specifies if the approval sender will be notified in connection with this workflow step argument.';
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.Update(true)
+                        end;
+                    }
                     field("Link Target Page Approvals"; "Link Target Page")
                     {
                         ApplicationArea = Suite;
                         Caption = 'Link Target Page';
-                        ToolTip = 'Specifies a specific page that opens when a user chooses the link in a notification. If you do not fill this field, the page showing the involved record will open.';
+                        ToolTip = 'Specifies a specific page that opens when a user chooses the link in a notification. If you do not fill this field, the page showing the involved record will open. The page must have the same source table as the record involved.';
                     }
                     field("Custom Link Approvals"; "Custom Link")
                     {
@@ -71,11 +82,23 @@ page 1523 "Workflow Response Options"
                 {
                     ShowCaption = false;
                     Visible = "Response Option Group" = 'GROUP 3';
+                    field(NotifySender3; "Notify Sender")
+                    {
+                        ApplicationArea = Suite;
+                        Caption = 'Notify Sender';
+                        ToolTip = 'Specifies if the approval sender will be notified in connection with this workflow step argument.';
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.Update(true)
+                        end;
+                    }
                     field("Notification User ID"; "Notification User ID")
                     {
                         ApplicationArea = Suite;
                         Caption = 'Recipient User ID';
-                        ShowMandatory = true;
+                        Editable = not "Notify Sender";
+                        ShowMandatory = not "Notify Sender";
                         ToolTip = 'Specifies the ID of the user that will be notified in connection with this workflow step argument.';
 
                         trigger OnValidate()
@@ -83,11 +106,17 @@ page 1523 "Workflow Response Options"
                             CurrPage.Update(true)
                         end;
                     }
+                    field("Notification Entry Type"; "Notification Entry Type")
+                    {
+                        ApplicationArea = Suite;
+                        Caption = 'Notification Entry Type';
+                        ToolTip = 'Specifies the type of the notification.';
+                    }
                     field("Link Target Page"; "Link Target Page")
                     {
                         ApplicationArea = Suite;
                         Caption = 'Link Target Page';
-                        ToolTip = 'Specifies a specific page that opens when a user chooses the link in a notification. If you do not fill this field, the page showing the involved record will open.';
+                        ToolTip = 'Specifies a specific page that opens when a user chooses the link in a notification. If you do not fill this field, the page showing the involved record will open. The page must have the same source table as the record involved.';
                     }
                     field("Custom Link"; "Custom Link")
                     {

@@ -107,8 +107,8 @@ codeunit 442 "Sales-Post Prepayments"
         OnBeforePostPrepayments(SalesHeader2, DocumentType, SuppressCommit);
 
         SalesHeader := SalesHeader2;
-        GLSetup.Get;
-        SalesSetup.Get;
+        GLSetup.Get();
+        SalesSetup.Get();
         with SalesHeader do begin
             CheckPrepmtDoc(SalesHeader, DocumentType);
 
@@ -117,7 +117,7 @@ codeunit 442 "Sales-Post Prepayments"
             if not PreviewMode and ModifyHeader then begin
                 Modify;
                 if not SuppressCommit then
-                    Commit;
+                    Commit();
             end;
 
             Window.Open(
@@ -128,7 +128,7 @@ codeunit 442 "Sales-Post Prepayments"
               Text006);
             Window.Update(1, StrSubstNo('%1 %2', SelectStr(1 + DocumentType, Text019), "No."));
 
-            SourceCodeSetup.Get;
+            SourceCodeSetup.Get();
             SrcCode := SourceCodeSetup.Sales;
             if "Prepmt. Posting Description" <> '' then
                 PostingDescription := "Prepmt. Posting Description"
@@ -160,8 +160,6 @@ codeunit 442 "Sales-Post Prepayments"
                         Window.Update(1, StrSubstNo(Text011, "Document Type", "No.", SalesCrMemoHeader."No."));
                     end;
             end;
-            if SalesSetup."Copy Comments Order to Invoice" then
-                CopyCommentLines("No.", PostedDocTabNo, GenJnlLineDocNo);
             GenJnlLineExtDocNo := "External Document No.";
             // Reverse old lines
             if DocumentType = DocumentType::Invoice then begin
@@ -171,7 +169,7 @@ codeunit 442 "Sales-Post Prepayments"
             end;
 
             // Create Lines
-            TempPrepmtInvLineBuffer.DeleteAll;
+            TempPrepmtInvLineBuffer.DeleteAll();
             CalcVATAmountLines(SalesHeader, SalesLine, TempVATAmountLine, DocumentType);
             TempVATAmountLine.DeductVATAmountLine(TempVATAmountLineDeduct);
             UpdateVATOnLines(SalesHeader, SalesLine, TempVATAmountLine, DocumentType);
@@ -187,12 +185,12 @@ codeunit 442 "Sales-Post Prepayments"
                 case DocumentType of
                     DocumentType::Invoice:
                         begin
-                            InsertSalesInvLine(SalesInvHeader, LineNo, TempPrepmtInvLineBuffer);
+                            InsertSalesInvLine(SalesInvHeader, LineNo, TempPrepmtInvLineBuffer, SalesHeader);
                             PostedDocTabNo := DATABASE::"Sales Invoice Line";
                         end;
                     DocumentType::"Credit Memo":
                         begin
-                            InsertSalesCrMemoLine(SalesCrMemoHeader, LineNo, TempPrepmtInvLineBuffer);
+                            InsertSalesCrMemoLine(SalesCrMemoHeader, LineNo, TempPrepmtInvLineBuffer, SalesHeader);
                             PostedDocTabNo := DATABASE::"Sales Cr.Memo Line";
                         end;
                 end;
@@ -200,6 +198,8 @@ codeunit 442 "Sales-Post Prepayments"
                 InsertExtendedText(
                   PostedDocTabNo, GenJnlLineDocNo, TempPrepmtInvLineBuffer."G/L Account No.", "Document Date", "Language Code", PrevLineNo);
             until TempPrepmtInvLineBuffer.Next = 0;
+
+            OnAfterCreateLinesOnBeforeGLPosting(SalesHeader, SalesInvHeader, SalesCrMemoHeader, TempPrepmtInvLineBuffer, DocumentType, LineNo);
 
             // G/L Posting
             LineCount := 0;
@@ -216,10 +216,10 @@ codeunit 442 "Sales-Post Prepayments"
                     TotalPrepmtInvLineBufferLCY := TotalPrepmtInvLineBuffer;
                 end else
                     AdjustInvLineBuffers(SalesHeader, TempPrepmtInvLineBuffer, TotalPrepmtInvLineBufferLCY, DocumentType);
-                TempPrepmtInvLineBuffer.Modify;
+                TempPrepmtInvLineBuffer.Modify();
             until TempPrepmtInvLineBuffer.Next = 0;
 
-            TempPrepmtInvLineBuffer.Reset;
+            TempPrepmtInvLineBuffer.Reset();
             TempPrepmtInvLineBuffer.SetCurrentKey(Adjustment);
             TempPrepmtInvLineBuffer.Find('+');
             repeat
@@ -250,10 +250,12 @@ codeunit 442 "Sales-Post Prepayments"
 
             // Update lines & header
             UpdateSalesDocument(SalesHeader, SalesLine, DocumentType, GenJnlLineDocNo);
-            if Status <> Status::"Pending Prepayment" then
+            if TestStatusIsNotPendingPrepayment then
                 Status := Status::"Pending Prepayment";
             Modify;
         end;
+
+        OnAfterPostPrepaymentsOnBeforeThrowPreviewModeError(SalesHeader, SalesInvHeader, SalesCrMemoHeader, GenJnlPostLine);
 
         if PreviewMode then begin
             Window.Close;
@@ -381,7 +383,7 @@ codeunit 442 "Sales-Post Prepayments"
     var
         CurrExchRate: Record "Currency Exchange Rate";
     begin
-        CurrExchRate.Init;
+        CurrExchRate.Init();
         with SalesHeader do
             exit(
               Round(
@@ -389,7 +391,7 @@ codeunit 442 "Sales-Post Prepayments"
               PrevTotalAmt);
     end;
 
-    local procedure BuildInvLineBuffer(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; DocumentType: Option; var PrepmtInvLineBuf: Record "Prepayment Inv. Line Buffer"; UpdateLines: Boolean)
+    local procedure BuildInvLineBuffer(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; DocumentType: Option; var TempPrepmtInvLineBuf: Record "Prepayment Inv. Line Buffer" temporary; UpdateLines: Boolean)
     var
         PrepmtInvLineBuf2: Record "Prepayment Inv. Line Buffer";
         TotalPrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer";
@@ -397,9 +399,9 @@ codeunit 442 "Sales-Post Prepayments"
         SalesSetup: Record "Sales & Receivables Setup";
     begin
         with SalesHeader do begin
-            TempGlobalPrepmtInvLineBuf.Reset;
-            TempGlobalPrepmtInvLineBuf.DeleteAll;
-            SalesSetup.Get;
+            TempGlobalPrepmtInvLineBuf.Reset();
+            TempGlobalPrepmtInvLineBuf.DeleteAll();
+            SalesSetup.Get();
             ApplyFilter(SalesHeader, DocumentType, SalesLine);
             if SalesLine.Find('-') then
                 repeat
@@ -412,7 +414,7 @@ codeunit 442 "Sales-Post Prepayments"
                         FillInvLineBuffer(SalesHeader, SalesLine, PrepmtInvLineBuf2);
                         if UpdateLines then
                             TempGlobalPrepmtInvLineBuf.CopyWithLineNo(PrepmtInvLineBuf2, SalesLine."Line No.");
-                        PrepmtInvLineBuf.InsertInvLineBuffer(PrepmtInvLineBuf2);
+                        TempPrepmtInvLineBuf.InsertInvLineBuffer(PrepmtInvLineBuf2);
                         if SalesSetup."Invoice Rounding" then
                             RoundAmounts(SalesHeader, PrepmtInvLineBuf2, TotalPrepmtInvLineBuffer, TotalPrepmtInvLineBufferDummy);
                     end;
@@ -421,8 +423,10 @@ codeunit 442 "Sales-Post Prepayments"
                 if InsertInvoiceRounding(
                      SalesHeader, PrepmtInvLineBuf2, TotalPrepmtInvLineBuffer, SalesLine."Line No.")
                 then
-                    PrepmtInvLineBuf.InsertInvLineBuffer(PrepmtInvLineBuf2);
+                    TempPrepmtInvLineBuf.InsertInvLineBuffer(PrepmtInvLineBuf2);
         end;
+
+        OnAfterBuildInvLineBuffer(TempPrepmtInvLineBuf);
     end;
 
     procedure BuildInvLineBuffer(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; DocumentType: Option Invoice,"Credit Memo",Statistic; var PrepmtInvLineBuf: Record "Prepayment Inv. Line Buffer")
@@ -486,9 +490,9 @@ codeunit 442 "Sales-Post Prepayments"
                     SalesLine."Prepmt. Amount Inv. (LCY)" += PrepmtAmountRnded[VAT::Base];
                     SalesLine."Prepmt. VAT Amount Inv. (LCY)" += PrepmtAmountRnded[VAT::Amount];
                 end;
-                SalesLine.Modify;
+                SalesLine.Modify();
             until TempGlobalPrepmtInvLineBuf.Next = 0;
-        TempGlobalPrepmtInvLineBuf.DeleteAll;
+        TempGlobalPrepmtInvLineBuf.DeleteAll();
     end;
 
     local procedure CalcRoundedAmount(LineAmount: Decimal; Ratio: Decimal; var Reminder: Decimal) RoundedAmount: Decimal
@@ -682,16 +686,35 @@ codeunit 442 "Sales-Post Prepayments"
         exit(true);
     end;
 
-    local procedure CopyCommentLines(FromNumber: Code[20]; ToDocType: Integer; ToNumber: Code[20])
+    local procedure CopyHeaderCommentLines(FromNumber: Code[20]; ToDocType: Integer; ToNumber: Code[20])
     var
         SalesCommentLine: Record "Sales Comment Line";
     begin
+        if not SalesSetup."Copy Comments Order to Invoice" then
+            exit;
+
         with SalesCommentLine do
             case ToDocType of
                 DATABASE::"Sales Invoice Header":
-                    CopyComments("Document Type"::Order, "Document Type"::"Posted Invoice", FromNumber, ToNumber);
+                    CopyHeaderComments("Document Type"::Order, "Document Type"::"Posted Invoice", FromNumber, ToNumber);
                 DATABASE::"Sales Cr.Memo Header":
-                    CopyComments("Document Type"::Order, "Document Type"::"Posted Credit Memo", FromNumber, ToNumber);
+                    CopyHeaderComments("Document Type"::Order, "Document Type"::"Posted Credit Memo", FromNumber, ToNumber);
+            end;
+    end;
+
+    local procedure CopyLineCommentLines(FromNumber: Code[20]; ToDocType: Integer; ToNumber: Code[20]; FromLineNo: Integer; ToLineNo: Integer)
+    var
+        SalesCommentLine: Record "Sales Comment Line";
+    begin
+        if not SalesSetup."Copy Comments Order to Invoice" then
+            exit;
+
+        with SalesCommentLine do
+            case ToDocType of
+                DATABASE::"Sales Invoice Header":
+                    CopyLineComments("Document Type"::Order, "Document Type"::"Posted Invoice", FromNumber, ToNumber, FromLineNo, ToLineNo);
+                DATABASE::"Sales Cr.Memo Header":
+                    CopyLineComments("Document Type"::Order, "Document Type"::"Posted Credit Memo", FromNumber, ToNumber, FromLineNo, ToLineNo);
             end;
     end;
 
@@ -710,19 +733,19 @@ codeunit 442 "Sales-Post Prepayments"
                 case TabNo of
                     DATABASE::"Sales Invoice Line":
                         begin
-                            SalesInvLine.Init;
+                            SalesInvLine.Init();
                             SalesInvLine."Document No." := DocNo;
                             SalesInvLine."Line No." := NextLineNo;
                             SalesInvLine.Description := TempExtTextLine.Text;
-                            SalesInvLine.Insert;
+                            SalesInvLine.Insert();
                         end;
                     DATABASE::"Sales Cr.Memo Line":
                         begin
-                            SalesCrMemoLine.Init;
+                            SalesCrMemoLine.Init();
                             SalesCrMemoLine."Document No." := DocNo;
                             SalesCrMemoLine."Line No." := NextLineNo;
                             SalesCrMemoLine.Description := TempExtTextLine.Text;
-                            SalesCrMemoLine.Insert;
+                            SalesCrMemoLine.Insert();
                         end;
                 end;
                 PrevLineNo := NextLineNo;
@@ -748,7 +771,7 @@ codeunit 442 "Sales-Post Prepayments"
 
         with SalesLine do begin
             ApplyFilter(SalesHeader, DocumentType, SalesLine);
-            LockTable;
+            LockTable();
             CalcSums("Prepmt. Line Amount", "Prepmt. Amt. Inv.");
             PrepmtAmtToInvTotal := "Prepmt. Line Amount" - "Prepmt. Amt. Inv.";
             if FindSet then
@@ -765,8 +788,8 @@ codeunit 442 "Sales-Post Prepayments"
                             OnUpdateVATOnLinesOnAfterGetRemainder(TempVATAmountLineRemainder, RemainderExists);
                             if not RemainderExists then begin
                                 TempVATAmountLineRemainder := VATAmountLine;
-                                TempVATAmountLineRemainder.Init;
-                                TempVATAmountLineRemainder.Insert;
+                                TempVATAmountLineRemainder.Init();
+                                TempVATAmountLineRemainder.Insert();
                             end;
 
                             if SalesHeader."Prices Including VAT" then begin
@@ -834,7 +857,7 @@ codeunit 442 "Sales-Post Prepayments"
                               NewAmountIncludingVAT - Round(NewAmountIncludingVAT, Currency."Amount Rounding Precision");
                             TempVATAmountLineRemainder."VAT Amount" := VATAmount - NewAmountIncludingVAT + NewAmount;
                             TempVATAmountLineRemainder."VAT Difference" := VATDifference - "Prepayment VAT Difference";
-                            TempVATAmountLineRemainder.Modify;
+                            TempVATAmountLineRemainder.Modify();
                         end;
                     end;
                 until Next = 0;
@@ -851,7 +874,7 @@ codeunit 442 "Sales-Post Prepayments"
     begin
         Currency.Initialize(SalesHeader."Currency Code");
 
-        VATAmountLine.DeleteAll;
+        VATAmountLine.DeleteAll();
 
         with SalesLine do begin
             ApplyFilter(SalesHeader, DocumentType, SalesLine);
@@ -878,7 +901,7 @@ codeunit 442 "Sales-Post Prepayments"
                             NewPrepmtVATDiffAmt := "Prepayment VAT Difference" + "Prepmt VAT Diff. to Deduct" +
                               "Prepmt VAT Diff. Deducted";
                         VATAmountLine."VAT Difference" := VATAmountLine."VAT Difference" + NewPrepmtVATDiffAmt;
-                        VATAmountLine.Modify;
+                        VATAmountLine.Modify();
                     end;
                 until Next = 0;
         end;
@@ -931,10 +954,10 @@ codeunit 442 "Sales-Post Prepayments"
         if FromSalesLine.Find('-') then begin
             repeat
                 ToSalesLine := FromSalesLine;
-                ToSalesLine.Insert;
+                ToSalesLine.Insert();
             until FromSalesLine.Next = 0;
 
-            SalesSetup.Get;
+            SalesSetup.Get();
             if SalesSetup."Invoice Rounding" then begin
                 CalcVATAmountLines(SalesHeader, ToSalesLine, TempVATAmountLine, 2);
                 UpdateVATOnLines(SalesHeader, ToSalesLine, TempVATAmountLine, 2);
@@ -1109,7 +1132,7 @@ codeunit 442 "Sales-Post Prepayments"
             SetFilter(Type, '<>%1', Type::" ");
             SetFilter("Line Amount", '<>0');
             SetFilter("Prepayment %", '<>0');
-            LockTable;
+            LockTable();
             if Find('-') then
                 repeat
                     TotalLineAmount := TotalLineAmount + "Line Amount";
@@ -1145,7 +1168,7 @@ codeunit 442 "Sales-Post Prepayments"
         TableID: array[10] of Integer;
         No: array[10] of Code[20];
     begin
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         TableID[1] := DATABASE::"G/L Account";
         No[1] := SalesLine."No.";
         TableID[2] := DATABASE::Job;
@@ -1180,7 +1203,7 @@ codeunit 442 "Sales-Post Prepayments"
             repeat
                 if (PrepmtAmount(SalesLine, 0) <> 0) and (PrepmtAmount(SalesLine, 1) <> 0) then begin
                     SalesLines := SalesLine;
-                    SalesLines.Insert;
+                    SalesLines.Insert();
                 end;
             until SalesLine.Next = 0;
     end;
@@ -1201,7 +1224,7 @@ codeunit 442 "Sales-Post Prepayments"
     local procedure UpdateSalesDocument(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; DocumentType: Option Invoice,"Credit Memo"; GenJnlLineDocNo: Code[20])
     begin
         with SalesHeader do begin
-            SalesLine.Reset;
+            SalesLine.Reset();
             SalesLine.SetRange("Document Type", "Document Type");
             SalesLine.SetRange("Document No.", "No.");
             if DocumentType = DocumentType::Invoice then begin
@@ -1217,7 +1240,7 @@ codeunit 442 "Sales-Post Prepayments"
                             SalesLine."Prepmt VAT Diff. to Deduct" :=
                               SalesLine."Prepmt VAT Diff. to Deduct" + SalesLine."Prepayment VAT Difference";
                             SalesLine."Prepayment VAT Difference" := 0;
-                            SalesLine.Modify;
+                            SalesLine.Modify();
                         end;
                     until SalesLine.Next = 0;
             end else begin
@@ -1239,7 +1262,7 @@ codeunit 442 "Sales-Post Prepayments"
                         SalesLine."Prepmt Amt to Deduct" := 0;
                         SalesLine."Prepmt VAT Diff. to Deduct" := 0;
                         SalesLine."Prepayment VAT Difference" := 0;
-                        SalesLine.Modify;
+                        SalesLine.Modify();
                     until SalesLine.Next = 0;
             end;
         end;
@@ -1259,7 +1282,7 @@ codeunit 442 "Sales-Post Prepayments"
                     CustLedgerEntry.FindFirst;
                     SalesInvoiceHeader.Get(DocumentNo);
                     SalesInvoiceHeader."Cust. Ledger Entry No." := CustLedgerEntry."Entry No.";
-                    SalesInvoiceHeader.Modify;
+                    SalesInvoiceHeader.Modify();
                 end;
             DocumentType::"Credit Memo":
                 begin
@@ -1268,7 +1291,7 @@ codeunit 442 "Sales-Post Prepayments"
                     CustLedgerEntry.FindFirst;
                     SalesCrMemoHeader.Get(DocumentNo);
                     SalesCrMemoHeader."Cust. Ledger Entry No." := CustLedgerEntry."Entry No.";
-                    SalesCrMemoHeader.Modify;
+                    SalesCrMemoHeader.Modify();
                 end;
         end;
 
@@ -1278,7 +1301,7 @@ codeunit 442 "Sales-Post Prepayments"
     local procedure InsertSalesInvHeader(var SalesInvHeader: Record "Sales Invoice Header"; SalesHeader: Record "Sales Header"; PostingDescription: Text[100]; GenJnlLineDocNo: Code[20]; SrcCode: Code[10]; PostingNoSeriesCode: Code[20])
     begin
         with SalesHeader do begin
-            SalesInvHeader.Init;
+            SalesInvHeader.Init();
             SalesInvHeader.TransferFields(SalesHeader);
             SalesInvHeader."Posting Description" := PostingDescription;
             SalesInvHeader."Payment Terms Code" := "Prepmt. Payment Terms Code";
@@ -1294,17 +1317,18 @@ codeunit 442 "Sales-Post Prepayments"
             SalesInvHeader."Prepayment Order No." := "No.";
             SalesInvHeader."No. Series" := PostingNoSeriesCode;
             OnBeforeSalesInvHeaderInsert(SalesInvHeader, SalesHeader, SuppressCommit);
-            SalesInvHeader.Insert;
+            SalesInvHeader.Insert();
+            CopyHeaderCommentLines("No.", DATABASE::"Sales Invoice Header", GenJnlLineDocNo);
             OnAfterSalesInvHeaderInsert(SalesInvHeader, SalesHeader, SuppressCommit);
         end;
     end;
 
-    local procedure InsertSalesInvLine(SalesInvHeader: Record "Sales Invoice Header"; LineNo: Integer; PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer")
+    local procedure InsertSalesInvLine(SalesInvHeader: Record "Sales Invoice Header"; LineNo: Integer; PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer"; SalesHeader: Record "Sales Header")
     var
         SalesInvLine: Record "Sales Invoice Line";
     begin
         with PrepmtInvLineBuffer do begin
-            SalesInvLine.Init;
+            SalesInvLine.Init();
             SalesInvLine."Document No." := SalesInvHeader."No.";
             SalesInvLine."Line No." := LineNo;
             SalesInvLine."Sell-to Customer No." := SalesInvHeader."Sell-to Customer No.";
@@ -1336,7 +1360,9 @@ codeunit 442 "Sales-Post Prepayments"
             SalesInvLine."VAT Base Amount" := "VAT Base Amount";
             SalesInvLine."VAT Identifier" := "VAT Identifier";
             OnBeforeSalesInvLineInsert(SalesInvLine, SalesInvHeader, PrepmtInvLineBuffer, SuppressCommit);
-            SalesInvLine.Insert;
+            SalesInvLine.Insert();
+            CopyLineCommentLines(
+              SalesHeader."No.", DATABASE::"Sales Invoice Header", SalesInvHeader."No.", "Line No.", LineNo);
             OnAfterSalesInvLineInsert(SalesInvLine, SalesInvHeader, PrepmtInvLineBuffer, SuppressCommit);
         end;
     end;
@@ -1344,7 +1370,7 @@ codeunit 442 "Sales-Post Prepayments"
     local procedure InsertSalesCrMemoHeader(var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesHeader: Record "Sales Header"; PostingDescription: Text[100]; GenJnlLineDocNo: Code[20]; SrcCode: Code[10]; PostingNoSeriesCode: Code[20]; CalcPmtDiscOnCrMemos: Boolean)
     begin
         with SalesHeader do begin
-            SalesCrMemoHeader.Init;
+            SalesCrMemoHeader.Init();
             SalesCrMemoHeader.TransferFields(SalesHeader);
             SalesCrMemoHeader."Payment Terms Code" := "Prepmt. Payment Terms Code";
             SalesCrMemoHeader."Pmt. Discount Date" := "Prepmt. Pmt. Discount Date";
@@ -1365,17 +1391,18 @@ codeunit 442 "Sales-Post Prepayments"
             SalesCrMemoHeader.Correction := GLSetup."Mark Cr. Memos as Corrections";
             SalesCrMemoHeader."No. Series" := PostingNoSeriesCode;
             OnBeforeSalesCrMemoHeaderInsert(SalesCrMemoHeader, SalesHeader, SuppressCommit);
-            SalesCrMemoHeader.Insert;
+            SalesCrMemoHeader.Insert();
+            CopyHeaderCommentLines("No.", DATABASE::"Sales Cr.Memo Header", GenJnlLineDocNo);
             OnAfterSalesCrMemoHeaderInsert(SalesCrMemoHeader, SalesHeader, SuppressCommit);
         end;
     end;
 
-    local procedure InsertSalesCrMemoLine(SalesCrMemoHeader: Record "Sales Cr.Memo Header"; LineNo: Integer; PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer")
+    local procedure InsertSalesCrMemoLine(SalesCrMemoHeader: Record "Sales Cr.Memo Header"; LineNo: Integer; PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer"; SalesHeader: Record "Sales Header")
     var
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
     begin
         with PrepmtInvLineBuffer do begin
-            SalesCrMemoLine.Init;
+            SalesCrMemoLine.Init();
             SalesCrMemoLine."Document No." := SalesCrMemoHeader."No.";
             SalesCrMemoLine."Line No." := LineNo;
             SalesCrMemoLine."Sell-to Customer No." := SalesCrMemoHeader."Sell-to Customer No.";
@@ -1407,7 +1434,9 @@ codeunit 442 "Sales-Post Prepayments"
             SalesCrMemoLine."VAT Base Amount" := "VAT Base Amount";
             SalesCrMemoLine."VAT Identifier" := "VAT Identifier";
             OnBeforeSalesCrMemoLineInsert(SalesCrMemoLine, SalesCrMemoHeader, PrepmtInvLineBuffer, SuppressCommit);
-            SalesCrMemoLine.Insert;
+            SalesCrMemoLine.Insert();
+            CopyLineCommentLines(
+              SalesHeader."No.", DATABASE::"Sales Cr.Memo Header", SalesCrMemoHeader."No.", "Line No.", LineNo);
             OnAfterSalesCrMemoLineInsert(SalesCrMemoLine, SalesCrMemoHeader, PrepmtInvLineBuffer, SuppressCommit);
         end;
     end;
@@ -1449,12 +1478,22 @@ codeunit 442 "Sales-Post Prepayments"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterBuildInvLineBuffer(var PrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCalcVATAmountLines(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var VATAmountLine: Record "VAT Amount Line"; DocumentType: Option Invoice,"Credit Memo",Statistic)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckPrepmtDoc(SalesHeader: Record "Sales Header"; DocumentType: Option Invoice,"Credit Memo"; CommitIsSuppressed: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateLinesOnBeforeGLPosting(var SalesHeader: Record "Sales Header"; SalesInvHeader: Record "Sales Invoice Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var TempPrepmtInvLineBuffer: Record "Prepayment Inv. Line Buffer" temporary; DocumentType: Option; var LastLineNo: Integer)
     begin
     end;
 
@@ -1470,6 +1509,11 @@ codeunit 442 "Sales-Post Prepayments"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostPrepayments(var SalesHeader: Record "Sales Header"; DocumentType: Option Invoice,"Credit Memo"; CommitIsSuppressed: Boolean; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostPrepaymentsOnBeforeThrowPreviewModeError(var SalesHeader: Record "Sales Header"; var SalesInvHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line")
     begin
     end;
 

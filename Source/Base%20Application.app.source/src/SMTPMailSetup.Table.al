@@ -81,6 +81,19 @@ table 409 "SMTP Mail Setup"
     var
         IsolatedStorageManagement: Codeunit "Isolated Storage Management";
 
+    /// <summary>
+    /// Checks if SMTP Mail Setup record has been initialized.
+    /// </summary>
+    /// <returns>True if there is an SMTP Mail Setup record.</returns>
+    procedure HasSetup(): Boolean
+    begin
+        exit(not IsEmpty());
+    end;
+
+    /// <summary>
+    /// Checks if SMTP Mail Setup record has been initialized and initialize it if it has not.
+    /// </summary>
+    /// <returns>True if SMTP has been setup with an SMTP Server.</returns>
     procedure GetSetup(): Boolean
     var
         MailManagement: Codeunit "Mail Management";
@@ -100,7 +113,7 @@ table 409 "SMTP Mail Setup"
         exit("SMTP Server" <> '');
     end;
 
-    [Scope('OnPrem')]
+    [NonDebuggable]
     procedure SetPassword(NewPassword: Text)
     begin
         if IsNullGuid("Password Key") then
@@ -109,6 +122,7 @@ table 409 "SMTP Mail Setup"
         IsolatedStorageManagement.Set("Password Key", NewPassword, DATASCOPE::Company);
     end;
 
+    [NonDebuggable]
     [Scope('OnPrem')]
     procedure GetPassword(): Text
     var
@@ -118,10 +132,11 @@ table 409 "SMTP Mail Setup"
         exit(Value);
     end;
 
+    [NonDebuggable]
     [Scope('OnPrem')]
     procedure HasPassword(): Boolean
     begin
-        exit(GetPassword <> '');
+        exit(GetPassword() <> '');
     end;
 
     [Scope('OnPrem')]

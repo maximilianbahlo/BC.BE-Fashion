@@ -18,11 +18,11 @@ codeunit 46 SelectionFilterManagement
     begin
         if TempRecRef.IsTemporary then begin
             RecRef := TempRecRef.Duplicate;
-            RecRef.Reset;
+            RecRef.Reset();
         end else
             RecRef.Open(TempRecRef.Number);
 
-        TempRecRefCount := TempRecRef.Count;
+        TempRecRefCount := TempRecRef.Count();
         if TempRecRefCount > 0 then begin
             TempRecRef.Ascending(true);
             TempRecRef.Find('-');
@@ -349,6 +349,14 @@ codeunit 46 SelectionFilterManagement
     begin
         RecRef.GetTable(PurchaseHeader);
         exit(GetSelectionFilter(RecRef, PurchaseHeader.FieldNo("No.")));
+    end;
+
+    procedure GetSelectionFilterForAggregatePermissionSetRoleId(var AggregatePermissionSet: Record "Aggregate Permission Set"): Text
+    var
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(AggregatePermissionSet);
+        exit(GetSelectionFilter(RecRef, AggregatePermissionSet.FieldNo("Role ID")));
     end;
 }
 

@@ -8,7 +8,6 @@ codeunit 5972 "Service Info-Pane Management"
     var
         Item: Record Item;
         ServHeader: Record "Service Header";
-        SalesPriceCalcMgt: Codeunit "Sales Price Calc. Mgt.";
 
     procedure CalcAvailability(var ServLine: Record "Service Line"): Decimal
     var
@@ -25,11 +24,12 @@ codeunit 5972 "Service Info-Pane Management"
             else
                 AvailabilityDate := WorkDate;
 
-            Item.Reset;
+            Item.Reset();
             Item.SetRange("Date Filter", 0D, AvailabilityDate);
             Item.SetRange("Variant Filter", ServLine."Variant Code");
             Item.SetRange("Location Filter", ServLine."Location Code");
             Item.SetRange("Drop Shipment Filter", false);
+            OnCalcAvailabilityOnAfterSetItemFilters(Item);
 
             exit(
               AvailableToPromise.QtyAvailabletoPromise(
@@ -52,18 +52,14 @@ codeunit 5972 "Service Info-Pane Management"
 
     procedure CalcNoOfSalesPrices(var ServLine: Record "Service Line"): Integer
     begin
-        if GetItem(ServLine) then begin
-            GetServHeader(ServLine);
-            exit(SalesPriceCalcMgt.NoOfServLinePrice(ServHeader, ServLine, true));
-        end;
+        if GetItem(ServLine) then
+            exit(ServLine.CountPrice(true));
     end;
 
     procedure CalcNoOfSalesLineDisc(var ServLine: Record "Service Line"): Integer
     begin
-        if GetItem(ServLine) then begin
-            GetServHeader(ServLine);
-            exit(SalesPriceCalcMgt.NoOfServLineLineDisc(ServHeader, ServLine, true));
-        end;
+        if GetItem(ServLine) then
+            exit(ServLine.CountDiscount(true));
     end;
 
     local procedure GetItem(var ServLine: Record "Service Line"): Boolean
@@ -90,9 +86,16 @@ codeunit 5972 "Service Info-Pane Management"
     var
         ServItem: Record "Service Item";
         ServItemComponent: Record "Service Item Component";
+        ResultValue: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcNoOfServItemComponents(ServItemLine, ResultValue, IsHandled);
+        if IsHandled then
+            exit(ResultValue);
+
         if ServItem.Get(ServItemLine."Service Item No.") then begin
-            ServItemComponent.Reset;
+            ServItemComponent.Reset();
             ServItemComponent.SetRange(Active, true);
             ServItemComponent.SetRange("Parent Service Item No.", ServItemLine."Service Item No.");
             exit(ServItemComponent.Count);
@@ -103,8 +106,15 @@ codeunit 5972 "Service Info-Pane Management"
     var
         ServItem: Record "Service Item";
         TroubleshootingSetup: Record "Troubleshooting Setup";
+        ResultValue: Integer;
+        IsHandled: Boolean;
     begin
-        TroubleshootingSetup.Reset;
+        IsHandled := false;
+        OnBeforeCalcNoOfTroubleshootings(ServItemLine, ResultValue, IsHandled);
+        if IsHandled then
+            exit(ResultValue);
+
+        TroubleshootingSetup.Reset();
         TroubleshootingSetup.SetRange(Type, TroubleshootingSetup.Type::"Service Item");
         TroubleshootingSetup.SetRange("No.", ServItemLine."Service Item No.");
         if not TroubleshootingSetup.IsEmpty then
@@ -127,9 +137,16 @@ codeunit 5972 "Service Info-Pane Management"
         ServOrderAllocMgt: Codeunit ServAllocationManagement;
         NoOfSkilledResources: Integer;
         ResourceSkillType: Option Resource,"Service Item Group",Item,"Service Item";
+        ResultValue: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCalcNoOfSkilledResources(ServItemLine, ResultValue, IsHandled);
+        IF IsHandled THEN
+            exit(0);
+
         if ServItem.Get(ServItemLine."Service Item No.") then begin
-            Res.Reset;
+            Res.Reset();
             if Res.Find('-') then
                 repeat
                     if ServOrderAllocMgt.ResourceQualified(Res."No.", ResourceSkillType::"Service Item", ServItem."No.") then
@@ -145,7 +162,7 @@ codeunit 5972 "Service Info-Pane Management"
         ServItemComponent: Record "Service Item Component";
     begin
         if ServItem.Get(ServItemLine."Service Item No.") then begin
-            ServItemComponent.Reset;
+            ServItemComponent.Reset();
             ServItemComponent.SetRange(Active, true);
             ServItemComponent.SetRange("Parent Service Item No.", ServItemLine."Service Item No.");
             PAGE.RunModal(PAGE::"Service Item Component List", ServItemComponent);
@@ -158,7 +175,7 @@ codeunit 5972 "Service Info-Pane Management"
         TroubleshootingSetup: Record "Troubleshooting Setup";
     begin
         if ServItem.Get(ServItemLine."Service Item No.") then begin
-            TroubleshootingSetup.Reset;
+            TroubleshootingSetup.Reset();
             TroubleshootingSetup.SetRange(Type, TroubleshootingSetup.Type::"Service Item");
             TroubleshootingSetup.SetRange("No.", ServItemLine."Service Item No.");
             PAGE.RunModal(PAGE::"Troubleshooting Setup", TroubleshootingSetup);
@@ -176,6 +193,26 @@ codeunit 5972 "Service Info-Pane Management"
             SkilledResourceList.Initialize(ResourceSkill.Type::"Service Item", ServItem."No.", ServItem.Description);
             SkilledResourceList.RunModal;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcNoOfTroubleshootings(ServItemLine: Record "Service Item Line"; var ResultValue: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcNoOfServItemComponents(ServItemLine: Record "Service Item Line"; var ResultValue: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcNoOfSkilledResources(ServItemLine: Record "Service Item Line"; var ResultValue: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcAvailabilityOnAfterSetItemFilters(var Item: Record Item)
+    begin
     end;
 }
 

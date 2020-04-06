@@ -19,12 +19,13 @@ report 5193 "Create Conts. from Bank Accs."
                     SetRange("Link to Table", "Link to Table"::"Bank Account");
                     SetRange("No.", "Bank Account"."No.");
                     if FindFirst then
-                        CurrReport.Skip;
+                        CurrReport.Skip();
                 end;
 
-                Cont.Init;
+                Cont.Init();
                 Cont.TransferFields("Bank Account");
                 Cont."No." := '';
+                OnBeforeSetSkipDefaults("Bank Account", Cont);
                 Cont.SetSkipDefault;
                 Cont.Insert(true);
                 DuplMgt.MakeContIndex(Cont);
@@ -46,16 +47,13 @@ report 5193 "Create Conts. from Bank Accs."
             begin
                 Window.Close;
 
-                if DuplicateContactExist then begin
-                    Commit;
-                    PAGE.RunModal(PAGE::"Contact Duplicates");
-                end;
+                if DuplicateContactExist then
+                    DuplMgt.Notify();
             end;
 
             trigger OnPreDataItem()
             begin
-                Window.Open(Text000 +
-                  Text001, "No.");
+                Window.Open(Text000 + Text001, "No.");
             end;
         }
     }
@@ -78,7 +76,7 @@ report 5193 "Create Conts. from Bank Accs."
 
     trigger OnPreReport()
     begin
-        RMSetup.Get;
+        RMSetup.Get();
         RMSetup.TestField("Bus. Rel. Code for Bank Accs.");
     end;
 
@@ -91,5 +89,10 @@ report 5193 "Create Conts. from Bank Accs."
         DuplMgt: Codeunit DuplicateManagement;
         Window: Dialog;
         DuplicateContactExist: Boolean;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetSkipDefaults(var BankAccount: Record "Bank Account"; var Contact: Record Contact)
+    begin
+    end;
 }
 

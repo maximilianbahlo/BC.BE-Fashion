@@ -444,7 +444,7 @@ page 422 "G/L Balance/Budget"
 
     trigger OnOpenPage()
     begin
-        GLSetup.Get;
+        GLSetup.Get();
         InitDefaultFilters;
         CODEUNIT.Run(CODEUNIT::"GLBudget-Open", Rec);
         FindPeriod('');

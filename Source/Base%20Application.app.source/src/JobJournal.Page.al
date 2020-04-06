@@ -92,6 +92,20 @@ page 201 "Job Journal"
                         JobJnlManagement.GetNames(Rec, JobDescription, AccName);
                     end;
                 }
+                field("Price Calculation Method"; "Price Calculation Method")
+                {
+                    // Visibility should be turned on by an extension for Price Calculation
+                    Visible = false;
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the method that will be used for price calculation in the item journal line.';
+                }
+                field("Cost Calculation Method"; "Cost Calculation Method")
+                {
+                    // Visibility should be turned on by an extension for Price Calculation
+                    Visible = false;
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the method that will be used for cost calculation in the item journal line.';
+                }
                 field("No."; "No.")
                 {
                     ApplicationArea = Jobs;
@@ -111,7 +125,7 @@ page 201 "Job Journal"
                 field("Job Planning Line No."; "Job Planning Line No.")
                 {
                     ApplicationArea = Jobs;
-                    ToolTip = 'Specifies the job planning line number to which the usage should be linked when the Job Journal is posted. You can only link to Job Planning Lines that have the Apply Usage Link option enabled.';
+                    ToolTip = 'Specifies the job planning line number that the usage should be linked to when the job journal is posted. You can only link to job planning lines that have the Apply Usage Link option enabled.';
                     Visible = false;
                 }
                 field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
@@ -412,6 +426,18 @@ page 201 "Job Journal"
                 fixed(Control1902114901)
                 {
                     ShowCaption = false;
+                    group("Number of Lines")
+                    {
+                        Caption = 'Number of Lines';
+                        field(NumberOfJournalRecords; NumberOfRecords)
+                        {
+                            ApplicationArea = All;
+                            AutoFormatType = 1;
+                            ShowCaption = false;
+                            Editable = false;
+                            ToolTip = 'Specifies the number of lines in the current journal batch.';
+                        }
+                    }
                     group("Job Description")
                     {
                         Caption = 'Job Description';
@@ -655,7 +681,8 @@ page 201 "Job Journal"
                     PromotedIsBig = true;
                     PromotedOnly = true;
                     ToolTip = 'Send the data in the journal to an Excel file for analysis or editing.';
-                    Visible = IsSaasExcelAddinEnabled;
+                    Visible = IsSaaSExcelAddinEnabled;
+                    AccessByPermission = System "Allow Action Export To Excel" = X;
 
                     trigger OnAction()
                     var
@@ -671,6 +698,8 @@ page 201 "Job Journal"
     trigger OnAfterGetCurrRecord()
     begin
         JobJnlManagement.GetNames(Rec, JobDescription, AccName);
+        if not (ClientTypeManagement.GetCurrentClientType() in [CLIENTTYPE::SOAP, CLIENTTYPE::OData, CLIENTTYPE::ODataV4, CLIENTTYPE::Api]) then
+            NumberOfRecords := Count();
     end;
 
     trigger OnAfterGetRecord()
@@ -682,7 +711,7 @@ page 201 "Job Journal"
     var
         ReserveJobJnlLine: Codeunit "Job Jnl. Line-Reserve";
     begin
-        Commit;
+        Commit();
         if not ReserveJobJnlLine.DeleteLineConfirm(Rec) then
             exit(false);
         ReserveJobJnlLine.DeleteLine(Rec);
@@ -701,7 +730,7 @@ page 201 "Job Journal"
     begin
         OnBeforeOpenPage(Rec, CurrentJnlBatchName);
 
-        IsSaasExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled;
+        IsSaaSExcelAddinEnabled := ServerSetting.GetIsSaasExcelAddinEnabled();
         if ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::ODataV4 then
             exit;
 
@@ -725,9 +754,10 @@ page 201 "Job Journal"
         JobJnlReconcile: Page "Job Journal Reconcile";
         JobDescription: Text[100];
         AccName: Text[100];
+        NumberOfRecords: Integer;
         CurrentJnlBatchName: Code[10];
         ShortcutDimCode: array[8] of Code[20];
-        IsSaasExcelAddinEnabled: Boolean;
+        IsSaaSExcelAddinEnabled: Boolean;
         DimVisible1: Boolean;
         DimVisible2: Boolean;
         DimVisible3: Boolean;

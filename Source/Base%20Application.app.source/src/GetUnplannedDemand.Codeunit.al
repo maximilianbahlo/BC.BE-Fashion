@@ -8,7 +8,7 @@ codeunit 5520 "Get Unplanned Demand"
 
     trigger OnRun()
     begin
-        DeleteAll;
+        DeleteAll();
         SalesLine.SetFilter("Document Type", '%1|%2', SalesLine."Document Type"::Order, SalesLine."Document Type"::"Return Order");
         ProdOrderComp.SetFilter(
           Status, '%1|%2|%3', ProdOrderComp.Status::Planned, ProdOrderComp.Status::"Firm Planned", ProdOrderComp.Status::Released);
@@ -16,26 +16,32 @@ codeunit 5520 "Get Unplanned Demand"
         AsmLine.SetRange("Document Type", AsmLine."Document Type"::Order);
         JobPlanningLine.SetRange(Status, JobPlanningLine.Status::Order);
 
-        OpenWindow(Text000, SalesLine.Count + ProdOrderComp.Count + ServLine.Count + JobPlanningLine.Count);
+        RecordCounter := SalesLine.Count + ProdOrderComp.Count + ServLine.Count + JobPlanningLine.Count;
+        OnBeforeOpenPlanningWindow(RecordCounter);
+        OpenWindow(ProgressMsg, RecordCounter);
+
         GetUnplannedSalesLine(Rec);
         GetUnplannedProdOrderComp(Rec);
         GetUnplannedAsmLine(Rec);
         GetUnplannedServLine(Rec);
         GetUnplannedJobPlanningLine(Rec);
-        Window.Close;
+        OnAfterGetUnplanned(Rec);
 
-        Reset;
+        OnBeforeClosePlanningWindow(Rec, Window, NoOfRecords);
+        Window.Close();
+
+        Reset();
         SetCurrentKey("Demand Date", Level);
         SetRange(Level, 1);
-        OpenWindow(Text000, Count);
+        OpenWindow(ProgressMsg, Count);
         CalcNeededDemands(Rec);
-        Window.Close;
+        Window.Close();
     end;
 
     var
         SalesLine: Record "Sales Line";
         ProdOrderComp: Record "Prod. Order Component";
-        Text000: Label 'Determining Unplanned Orders @1@@@@@@@';
+        ProgressMsg: Label 'Determining Unplanned Orders @1@@@@@@@';
         ServLine: Record "Service Line";
         JobPlanningLine: Record "Job Planning Line";
         AsmLine: Record "Assembly Line";
@@ -45,6 +51,7 @@ codeunit 5520 "Get Unplanned Demand"
         i: Integer;
         DemandQtyBase: Decimal;
         IncludeMetDemandForSpecificSalesOrderNo: Code[20];
+        RecordCounter: Integer;
 
     procedure SetIncludeMetDemandForSpecificSalesOrderNo(SalesOrderNo: Code[20])
     begin
@@ -157,8 +164,13 @@ codeunit 5520 "Get Unplanned Demand"
                 until JobPlanningLine.Next = 0;
     end;
 
-    local procedure GetSalesLineNeededQty(SalesLine: Record "Sales Line"): Decimal
+    local procedure GetSalesLineNeededQty(SalesLine: Record "Sales Line") NeededQty: Decimal
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetSalesLineNeededQty(SalesLine, NeededQty, IsHandled);
+
         with SalesLine do begin
             if Planned or ("No." = '') or (Type <> Type::Item) or "Drop Shipment" or "Special Order"
             then
@@ -321,7 +333,7 @@ codeunit 5520 "Get Unplanned Demand"
         ForceIncludeDemand: Boolean;
     begin
         with TempUnplannedDemand do begin
-            UnplannedDemand.Reset;
+            UnplannedDemand.Reset();
             MoveUnplannedDemand(UnplannedDemand, TempUnplannedDemand);
 
             SetCurrentKey("Demand Date", Level);
@@ -345,8 +357,10 @@ codeunit 5520 "Get Unplanned Demand"
                       (UnplannedDemand."Demand Type" = UnplannedDemand."Demand Type"::Sales) and
                       (UnplannedDemand."Demand SubType" = SalesLine."Document Type"::Order);
 
-                    if ForceIncludeDemand or (UnplannedDemand."Needed Qty. (Base)" > 0) then begin
-                        UnplannedDemand.Insert;
+                    if ForceIncludeDemand or
+                       (IncludeMetDemandForSpecificSalesOrderNo = '') and (UnplannedDemand."Needed Qty. (Base)" > 0)
+                    then begin
+                        UnplannedDemand.Insert();
                         if not HeaderExists then begin
                             InsertUnplannedDemandHeader(TempUnplannedDemand, UnplannedDemand);
                             HeaderExists := true;
@@ -391,11 +405,11 @@ codeunit 5520 "Get Unplanned Demand"
     local procedure MoveUnplannedDemand(var FromUnplannedDemand: Record "Unplanned Demand"; var ToUnplannedDemand: Record "Unplanned Demand")
     begin
         with FromUnplannedDemand do begin
-            ToUnplannedDemand.DeleteAll;
+            ToUnplannedDemand.DeleteAll();
             if Find('-') then
                 repeat
                     ToUnplannedDemand := FromUnplannedDemand;
-                    ToUnplannedDemand.Insert;
+                    ToUnplannedDemand.Insert();
                     Delete;
                 until Next = 0;
         end;
@@ -416,7 +430,7 @@ codeunit 5520 "Get Unplanned Demand"
             Find('-');
             ToUnplannedDemand := FromUnplannedDemand;
             ToUnplannedDemand."Demand Date" := UnplannedDemand2."Demand Date";
-            ToUnplannedDemand.Insert;
+            ToUnplannedDemand.Insert();
         end;
 
         FromUnplannedDemand.Copy(UnplannedDemand2);
@@ -437,6 +451,26 @@ codeunit 5520 "Get Unplanned Demand"
             WindowUpdateDateTime := CurrentDateTime;
             Window.Update(1, Round(i / NoOfRecords * 10000, 1));
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetUnplanned(var UnplannedDemand: Record "Unplanned Demand");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetSalesLineNeededQty(SalesLine: Record "Sales Line"; var NeededQty: Decimal; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOpenPlanningWindow(var RecordCounter: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeClosePlanningWindow(UnplannedDemand: Record "Unplanned Demand"; var Window: Dialog; NoOfRecords: Integer)
+    begin
     end;
 }
 

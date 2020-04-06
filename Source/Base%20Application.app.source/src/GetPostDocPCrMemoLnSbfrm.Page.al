@@ -323,7 +323,7 @@ page 5859 "Get Post.Doc-P.Cr.MemoLn Sbfrm"
 
     local procedure IsFirstDocLine(): Boolean
     begin
-        TempPurchCrMemoLine.Reset;
+        TempPurchCrMemoLine.Reset();
         TempPurchCrMemoLine.CopyFilters(Rec);
         TempPurchCrMemoLine.SetRange("Document No.", "Document No.");
         if not TempPurchCrMemoLine.FindFirst then begin
@@ -332,7 +332,7 @@ page 5859 "Get Post.Doc-P.Cr.MemoLn Sbfrm"
             if not PurchCrMemoLine.FindFirst then
                 exit(false);
             TempPurchCrMemoLine := PurchCrMemoLine;
-            TempPurchCrMemoLine.Insert;
+            TempPurchCrMemoLine.Insert();
         end;
 
         if "Document No." <> PurchCrMemoHeader."No." then

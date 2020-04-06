@@ -15,6 +15,8 @@ codeunit 1620 "PEPPOL Validation"
         MissingCustGLNOrVATRegNoErr: Label 'You must specify either GLN or VAT Registration No. for Customer %1.';
         MissingCompInfGLNOrVATRegNoErr: Label 'You must specify either GLN or VAT Registration No. in %1.', Comment = '%1=Company Information';
         PEPPOLManagement: Codeunit "PEPPOL Management";
+        NegativeUnitPriceErr: Label 'The unit price is negative in %1. It cannot be negative if you want to send the posted document as an electronic document. \\Do you want to continue?', Comment = '%1 - record ID';
+        ConfirmManagement: Codeunit "Confirm Management";
 
     local procedure CheckSalesDocument(SalesHeader: Record "Sales Header")
     var
@@ -24,8 +26,8 @@ codeunit 1620 "PEPPOL Validation"
         Customer: Record Customer;
     begin
         with SalesHeader do begin
-            CompanyInfo.Get;
-            GLSetup.Get;
+            CompanyInfo.Get();
+            GLSetup.Get();
 
             CheckCurrencyCode("Currency Code");
 
@@ -115,6 +117,9 @@ codeunit 1620 "PEPPOL Validation"
                     TestField("VAT Prod. Posting Group");
                 VATPostingSetup.Get("VAT Bus. Posting Group", "VAT Prod. Posting Group");
                 VATPostingSetup.TestField("Tax Category");
+                if (Type = Type::Item) and ("Unit Price" < 0) then
+                    if not ConfirmManagement.GetResponseOrDefault(StrSubstNo(NegativeUnitPriceErr, RecordId), false) then
+                        Error('');
             end;
         end;
     end;
@@ -219,7 +224,7 @@ codeunit 1620 "PEPPOL Validation"
         MaxCurrencyCodeLength := 3;
 
         if CurrencyCode = '' then begin
-            GLSetup.Get;
+            GLSetup.Get();
             GLSetup.TestField("LCY Code");
             CurrencyCode := GLSetup."LCY Code";
         end;
@@ -243,7 +248,7 @@ codeunit 1620 "PEPPOL Validation"
         MaxCountryCodeLength := 2;
 
         if CountryRegionCode = '' then begin
-            CompanyInfo.Get;
+            CompanyInfo.Get();
             CompanyInfo.TestField("Country/Region Code");
             CountryRegionCode := CompanyInfo."Country/Region Code";
         end;

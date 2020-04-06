@@ -265,7 +265,7 @@ page 6630 "Sales Return Order"
                 }
                 field("VAT Bus. Posting Group"; "VAT Bus. Posting Group")
                 {
-                    ApplicationArea = VAT;
+                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.';
                 }
                 field("Payment Terms Code"; "Payment Terms Code")
@@ -456,10 +456,11 @@ page 6630 "Sales Return Order"
                                 if "Bill-to Customer No." <> xRec."Bill-to Customer No." then
                                     SetRange("Bill-to Customer No.");
 
+                            CurrPage.SaveRecord;
                             if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                                 SalesCalcDiscByType.ApplyDefaultInvoiceDiscount(0, Rec);
 
-                            CurrPage.Update;
+                            CurrPage.Update(false);
                         end;
                     }
                     field("Bill-to Address"; "Bill-to Address")
@@ -902,6 +903,24 @@ page 6630 "Sales Return Order"
                 trigger OnAction()
                 begin
                     DocPrint.PrintSalesHeader(Rec);
+                end;
+            }
+            action(AttachAsPDF)
+            {
+                ApplicationArea = Basic, Suite;
+                Caption = 'Attach as PDF';
+                Image = PrintAttachment;
+                Promoted = true;
+                PromotedCategory = Category10;
+                ToolTip = 'Create a PDF file and attach it to the document.';
+
+                trigger OnAction()
+                var
+                    SalesHeader: Record "Sales Header";
+                begin
+                    SalesHeader := Rec;
+                    SalesHeader.SetRecFilter();
+                    DocPrint.PrintSalesHeaderToDocumentAttachment(SalesHeader);
                 end;
             }
             group(Action7)

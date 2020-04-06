@@ -3,8 +3,15 @@ codeunit 1105 "Transfer GL Entries to CA"
     Permissions = TableData "G/L Entry" = rm;
 
     trigger OnRun()
+    var
+        IsHandled: Boolean;
     begin
-        ConfirmTransferGLtoCA;
+        IsHandled := false;
+        OnBeforeRun(IsHandled);
+        if IsHandled then
+            exit;
+
+        ConfirmTransferGLtoCA();
     end;
 
     var
@@ -65,18 +72,18 @@ codeunit 1105 "Transfer GL Entries to CA"
         CombinedEntryText: Text[50];
     begin
         GetCostAccSetup;
-        SourceCodeSetup.Get;
+        SourceCodeSetup.Get();
         SourceCodeSetup.TestField("G/L Entry to CA");
 
         if not BatchRun then begin
             if not CostAccSetup."Auto Transfer from G/L" then
                 exit;
-            TempCostJnlLine.DeleteAll;
+            TempCostJnlLine.DeleteAll();
             ClearAll;
             GetCostAccSetup;
         end;
 
-        CostRegister.LockTable;
+        CostRegister.LockTable();
         CostRegister.SetCurrentKey(Source);
         CostRegister.SetRange(Source, CostRegister.Source::"Transfer from G/L");
         if CostRegister.FindLast then
@@ -118,7 +125,7 @@ codeunit 1105 "Transfer GL Entries to CA"
                                 end;
 
                                 if CostType."Combine Entries" <> CostType."Combine Entries"::None then begin
-                                    TempCostJnlLine.Reset;
+                                    TempCostJnlLine.Reset();
                                     TempCostJnlLine.SetRange("Cost Type No.", CostType."No.");
                                     if CostCenterCode <> '' then
                                         TempCostJnlLine.SetRange("Cost Center Code", CostCenterCode)
@@ -141,6 +148,8 @@ codeunit 1105 "Transfer GL Entries to CA"
                     end;
             until GLEntry.Next = 0;
 
+        OnAfterPrepareCostJournalLines(TempCostJnlLine, TotalDebit, TotalCredit, NoOfJnlLines, BatchRun);
+
         if NoOfJnlLines = 0 then begin
             if BatchRun then begin
                 Window.Close;
@@ -156,8 +165,8 @@ codeunit 1105 "Transfer GL Entries to CA"
     var
         SourceCodeSetup: Record "Source Code Setup";
     begin
-        SourceCodeSetup.Get;
-        TempCostJnlLine.Init;
+        SourceCodeSetup.Get();
+        TempCostJnlLine.Init();
         LastLineNo += 1;
         TempCostJnlLine."Line No." := LastLineNo;
         TempCostJnlLine."Cost Type No." := CostType."No.";
@@ -175,7 +184,8 @@ codeunit 1105 "Transfer GL Entries to CA"
         TempCostJnlLine."Source Code" := SourceCodeSetup."G/L Entry to CA";
         TempCostJnlLine."G/L Entry No." := GLEntry."Entry No.";
         TempCostJnlLine."System-Created Entry" := true;
-        TempCostJnlLine.Insert;
+        OnBeforeInsertCostJournalLine(TempCostJnlLine, GLEntry);
+        TempCostJnlLine.Insert();
         OnAfterInsertCostJournalLine(TempCostJnlLine);
 
         NoOfJnlLines := NoOfJnlLines + 1;
@@ -194,7 +204,7 @@ codeunit 1105 "Transfer GL Entries to CA"
           TempCostJnlLine."Add.-Currency Credit Amount" + GLEntry."Add.-Currency Credit Amount";
         TempCostJnlLine."Document No." := GLEntry."Document No.";
         TempCostJnlLine."G/L Entry No." := GLEntry."Entry No.";
-        TempCostJnlLine.Modify;
+        TempCostJnlLine.Modify();
         NoOfCombinedEntries := NoOfCombinedEntries + 1;
         MaintainTotals(GLEntry.Amount);
     end;
@@ -205,7 +215,7 @@ codeunit 1105 "Transfer GL Entries to CA"
         CAJnlPostLine: Codeunit "CA Jnl.-Post Line";
         Window2: Dialog;
     begin
-        TempCostJnlLine.Reset;
+        TempCostJnlLine.Reset();
         Window2.Open(Text006);
         TempCostJnlLine.SetCurrentKey("G/L Entry No.");
         if TempCostJnlLine.FindSet then
@@ -220,7 +230,7 @@ codeunit 1105 "Transfer GL Entries to CA"
     local procedure GetCostAccSetup()
     begin
         if not GotCostAccSetup then begin
-            CostAccSetup.Get;
+            CostAccSetup.Get();
             GotCostAccSetup := true;
         end;
     end;
@@ -236,7 +246,14 @@ codeunit 1105 "Transfer GL Entries to CA"
     local procedure SkipGLEntry(GLEntry: Record "G/L Entry"): Boolean
     var
         GLAcc: Record "G/L Account";
+        IsHandled: Boolean;
+        ReturnValue: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSkipGLEntry(GLEntry, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
         GLAcc.Get(GLEntry."G/L Account No.");
         case true of // exit on first TRUE, skipping the other checks
             GLEntry.Amount = 0,
@@ -276,6 +293,26 @@ codeunit 1105 "Transfer GL Entries to CA"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertCostJournalLine(var TempCostJnlLine: Record "Cost Journal Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPrepareCostJournalLines(var TempCostJnlLine: Record "Cost Journal Line" temporary; var TotalDebit: Decimal; var TotalCredit: Decimal; var NoOfJnlLines: Integer; var BatchRun: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertCostJournalLine(var TempCostJnlLine: Record "Cost Journal Line" temporary; GLEntry: Record "G/L Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSkipGLEntry(GLEntry: Record "G/L Entry"; var ReturnValue: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRun(var IsHandled: Boolean)
     begin
     end;
 }

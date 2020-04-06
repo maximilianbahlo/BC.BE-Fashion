@@ -499,7 +499,7 @@ page 38 "Item Ledger Entries"
                 end;
             GetFilter("Global Dimension 1 Code") <> '':
                 begin
-                    GLSetup.Get;
+                    GLSetup.Get();
                     Dimension.Code := GLSetup."Global Dimension 1 Code";
                     SourceFilter := GetFilter("Global Dimension 1 Code");
                     SourceTableName := Dimension.GetMLName(GlobalLanguage);
@@ -509,7 +509,7 @@ page 38 "Item Ledger Entries"
                 end;
             GetFilter("Global Dimension 2 Code") <> '':
                 begin
-                    GLSetup.Get;
+                    GLSetup.Get();
                     Dimension.Code := GLSetup."Global Dimension 2 Code";
                     SourceFilter := GetFilter("Global Dimension 2 Code");
                     SourceTableName := Dimension.GetMLName(GlobalLanguage);

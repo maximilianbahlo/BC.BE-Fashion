@@ -297,7 +297,7 @@ page 371 "Bank Account List"
                     var
                         BankAccount: Record "Bank Account";
                     begin
-                        BankAccount.Init;
+                        BankAccount.Init();
                         BankAccount.LinkStatementProvider(BankAccount);
                     end;
                 }

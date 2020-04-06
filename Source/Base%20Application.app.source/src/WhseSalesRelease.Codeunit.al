@@ -61,12 +61,10 @@ codeunit 5771 "Whse.-Sales Release"
                 until SalesLine.Next = 0;
             end;
 
-            WhseRqst.Reset;
+            WhseRqst.Reset();
             WhseRqst.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
             WhseRqst.SetRange(Type, WhseRqst.Type);
-            WhseRqst.SetRange("Source Type", DATABASE::"Sales Line");
-            WhseRqst.SetRange("Source Subtype", "Document Type");
-            WhseRqst.SetRange("Source No.", "No.");
+            WhseRqst.SetSourceFilter(DATABASE::"Sales Line", "Document Type", "No.");
             WhseRqst.SetRange("Document Status", Status::Open);
             if not WhseRqst.IsEmpty then
                 WhseRqst.DeleteAll(true);
@@ -85,27 +83,32 @@ codeunit 5771 "Whse.-Sales Release"
         with SalesHeader do begin
             IsHandled := false;
             OnBeforeReopenSetWhseRequestSourceDocument(SalesHeader, WhseRqst, IsHandled);
-            if not IsHandled then
-                case "Document Type" of
-                    "Document Type"::Order:
-                        WhseRqst.Type := WhseRqst.Type::Outbound;
-                    "Document Type"::"Return Order":
-                        WhseRqst.Type := WhseRqst.Type::Inbound;
-                end;
 
-            WhseRqst.Reset;
+            WhseRqst.Reset();
             WhseRqst.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
-            WhseRqst.SetRange(Type, WhseRqst.Type);
-            WhseRqst.SetRange("Source Type", DATABASE::"Sales Line");
-            WhseRqst.SetRange("Source Subtype", "Document Type");
-            WhseRqst.SetRange("Source No.", "No.");
+            if IsHandled then
+                WhseRqst.SetRange(Type, WhseRqst.Type);
+            WhseRqst.SetSourceFilter(DATABASE::"Sales Line", "Document Type", "No.");
             WhseRqst.SetRange("Document Status", Status::Released);
-            WhseRqst.LockTable;
+            WhseRqst.LockTable();
             if not WhseRqst.IsEmpty then
                 WhseRqst.ModifyAll("Document Status", WhseRqst."Document Status"::Open);
         end;
 
         OnAfterReopen(SalesHeader);
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateExternalDocNoForReleasedOrder(SalesHeader: Record "Sales Header")
+    begin
+        with SalesHeader do begin
+            WhseRqst.Reset();
+            WhseRqst.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
+            WhseRqst.SetSourceFilter(DATABASE::"Sales Line", "Document Type", "No.");
+            WhseRqst.SetRange("Document Status", Status::Released);
+            if not WhseRqst.IsEmpty then
+                WhseRqst.ModifyAll("External Document No.", "External Document No.");
+        end;
     end;
 
     local procedure CreateWhseRqst(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; WhseType: Option Inbound,Outbound)
@@ -145,8 +148,8 @@ codeunit 5771 "Whse.-Sales Release"
             SalesHeader.CalcFields("Completely Shipped");
             WhseRqst."Completely Handled" := SalesHeader."Completely Shipped";
             OnBeforeCreateWhseRequest(WhseRqst, SalesHeader, SalesLine, WhseType);
-            if not WhseRqst.Insert then
-                WhseRqst.Modify;
+            if not WhseRqst.Insert() then
+                WhseRqst.Modify();
             OnAfterCreateWhseRequest(WhseRqst, SalesHeader, SalesLine, WhseType);
         end;
     end;

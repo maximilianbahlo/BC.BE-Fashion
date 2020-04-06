@@ -214,17 +214,18 @@ codeunit 6620 "Copy Document Mgt."
             then
                 exit;
 
-            ToSalesLine.LockTable;
+            ToSalesLine.LockTable();
 
             ToSalesLine.SetRange("Document Type", "Document Type");
             if CreateToHeader then begin
+                OnCopySalesDocOnBeforeToSalesHeaderInsert(ToSalesHeader, FromSalesHeader, MoveNegLines);
                 Insert(true);
                 ToSalesLine.SetRange("Document No.", "No.");
             end else begin
                 ToSalesLine.SetRange("Document No.", "No.");
                 if IncludeHeader then
                     if not ToSalesLine.IsEmpty then begin
-                        Commit;
+                        Commit();
                         if not ConfirmManagement.GetResponseOrDefault(
                              StrSubstNo(DeleteLinesQst, "Document Type", "No."), true)
                         then
@@ -336,7 +337,7 @@ codeunit 6620 "Copy Document Mgt."
         ItemChargeAssgntNextLineNo := 0;
 
         with ToSalesHeader do begin
-            FromSalesLine.Reset;
+            FromSalesLine.Reset();
             FromSalesLine.SetRange("Document Type", FromSalesHeader."Document Type");
             FromSalesLine.SetRange("Document No.", FromSalesHeader."No.");
             if MoveNegLines then
@@ -386,7 +387,7 @@ codeunit 6620 "Copy Document Mgt."
         FromSalesShptLine: Record "Sales Shipment Line";
     begin
         with ToSalesHeader do begin
-            FromSalesShptLine.Reset;
+            FromSalesShptLine.Reset();
             FromSalesShptLine.SetRange("Document No.", FromSalesShptHeader."No.");
             if MoveNegLines then
                 FromSalesShptLine.SetFilter(Quantity, '<=0');
@@ -400,7 +401,7 @@ codeunit 6620 "Copy Document Mgt."
         FromSalesInvLine: Record "Sales Invoice Line";
     begin
         with ToSalesHeader do begin
-            FromSalesInvLine.Reset;
+            FromSalesInvLine.Reset();
             FromSalesInvLine.SetRange("Document No.", FromSalesInvHeader."No.");
             if MoveNegLines then
                 FromSalesInvLine.SetFilter(Quantity, '<=0');
@@ -414,7 +415,7 @@ codeunit 6620 "Copy Document Mgt."
         FromSalesCrMemoLine: Record "Sales Cr.Memo Line";
     begin
         with ToSalesHeader do begin
-            FromSalesCrMemoLine.Reset;
+            FromSalesCrMemoLine.Reset();
             FromSalesCrMemoLine.SetRange("Document No.", FromSalesCrMemoHeader."No.");
             if MoveNegLines then
                 FromSalesCrMemoLine.SetFilter(Quantity, '<=0');
@@ -428,7 +429,7 @@ codeunit 6620 "Copy Document Mgt."
         FromReturnRcptLine: Record "Return Receipt Line";
     begin
         with ToSalesHeader do begin
-            FromReturnRcptLine.Reset;
+            FromReturnRcptLine.Reset();
             FromReturnRcptLine.SetRange("Document No.", FromReturnRcptHeader."No.");
             if MoveNegLines then
                 FromReturnRcptLine.SetFilter(Quantity, '<=0');
@@ -446,7 +447,7 @@ codeunit 6620 "Copy Document Mgt."
         ItemChargeAssgntNextLineNo := 0;
 
         with ToSalesHeader do begin
-            FromSalesLineArchive.Reset;
+            FromSalesLineArchive.Reset();
             FromSalesLineArchive.SetRange("Document Type", FromSalesHeaderArchive."Document Type");
             FromSalesLineArchive.SetRange("Document No.", FromSalesHeaderArchive."No.");
             FromSalesLineArchive.SetRange("Doc. No. Occurrence", FromSalesHeaderArchive."Doc. No. Occurrence");
@@ -477,6 +478,7 @@ codeunit 6620 "Copy Document Mgt."
         with ToSalesHeader do begin
             CheckCustomer(FromSalesHeader, ToSalesHeader);
             OldSalesHeader := ToSalesHeader;
+            OnBeforeCopySalesHeaderDone(ToSalesHeader, FromSalesHeader);
             case FromDocType of
                 SalesDocType::Quote,
                 SalesDocType::"Blanket Order",
@@ -545,7 +547,7 @@ codeunit 6620 "Copy Document Mgt."
             if "Document Type" in ["Document Type"::"Return Order", "Document Type"::"Credit Memo"] then
                 UpdateSalesCreditMemoHeader(ToSalesHeader);
 
-            OnBeforeModifySalesHeader(ToSalesHeader, FromDocType, FromDocNo, IncludeHeader, FromDocOccurrenceNo, FromDocVersionNo);
+            OnBeforeModifySalesHeader(ToSalesHeader, FromDocType, FromDocNo, IncludeHeader, FromDocOccurrenceNo, FromDocVersionNo, RecalculateLines);
 
             if CreateToHeader then begin
                 Validate("Payment Terms Code");
@@ -693,9 +695,10 @@ codeunit 6620 "Copy Document Mgt."
             then
                 exit;
 
-            ToPurchLine.LockTable;
+            ToPurchLine.LockTable();
 
             if CreateToHeader then begin
+                OnCopyPurchDocOnBeforeToPurchHeaderInsert(ToPurchHeader, FromPurchHeader, MoveNegLines);
                 Insert(true);
                 ToPurchLine.SetRange("Document Type", "Document Type");
                 ToPurchLine.SetRange("Document No.", "No.");
@@ -704,7 +707,7 @@ codeunit 6620 "Copy Document Mgt."
                 ToPurchLine.SetRange("Document No.", "No.");
                 if IncludeHeader then
                     if ToPurchLine.FindFirst then begin
-                        Commit;
+                        Commit();
                         if not ConfirmManagement.GetResponseOrDefault(
                              StrSubstNo(DeleteLinesQst, "Document Type", "No."), true)
                         then
@@ -812,11 +815,12 @@ codeunit 6620 "Copy Document Mgt."
         ItemChargeAssgntNextLineNo := 0;
 
         with ToPurchHeader do begin
-            FromPurchLine.Reset;
+            FromPurchLine.Reset();
             FromPurchLine.SetRange("Document Type", FromPurchHeader."Document Type");
             FromPurchLine.SetRange("Document No.", FromPurchHeader."No.");
             if MoveNegLines then
                 FromPurchLine.SetFilter(Quantity, '<=0');
+            OnCopyPurchDocPurchLineOnAfterSetFilters(FromPurchHeader, FromPurchLine, ToPurchHeader);
             if FromPurchLine.Find('-') then
                 repeat
                     if not ExtTxtAttachedToPosPurchLine(FromPurchHeader, MoveNegLines, FromPurchLine."Attached to Line No.") then
@@ -839,10 +843,11 @@ codeunit 6620 "Copy Document Mgt."
         FromPurchRcptLine: Record "Purch. Rcpt. Line";
     begin
         with ToPurchHeader do begin
-            FromPurchRcptLine.Reset;
+            FromPurchRcptLine.Reset();
             FromPurchRcptLine.SetRange("Document No.", FromPurchRcptHeader."No.");
             if MoveNegLines then
                 FromPurchRcptLine.SetFilter(Quantity, '<=0');
+            OnCopyPurchDocRcptLineOnAfterSetFilters(ToPurchHeader, FromPurchRcptHeader, FromPurchRcptLine);
             CopyPurchRcptLinesToDoc(ToPurchHeader, FromPurchRcptLine, LinesNotCopied, MissingExCostRevLink);
         end;
     end;
@@ -852,7 +857,7 @@ codeunit 6620 "Copy Document Mgt."
         FromPurchInvLine: Record "Purch. Inv. Line";
     begin
         with ToPurchHeader do begin
-            FromPurchInvLine.Reset;
+            FromPurchInvLine.Reset();
             FromPurchInvLine.SetRange("Document No.", FromPurchInvHeader."No.");
             if MoveNegLines then
                 FromPurchInvLine.SetFilter(Quantity, '<=0');
@@ -865,7 +870,7 @@ codeunit 6620 "Copy Document Mgt."
         FromPurchCrMemoLine: Record "Purch. Cr. Memo Line";
     begin
         with ToPurchHeader do begin
-            FromPurchCrMemoLine.Reset;
+            FromPurchCrMemoLine.Reset();
             FromPurchCrMemoLine.SetRange("Document No.", FromPurchCrMemoHeader."No.");
             if MoveNegLines then
                 FromPurchCrMemoLine.SetFilter(Quantity, '<=0');
@@ -878,7 +883,7 @@ codeunit 6620 "Copy Document Mgt."
         FromReturnShptLine: Record "Return Shipment Line";
     begin
         with ToPurchHeader do begin
-            FromReturnShptLine.Reset;
+            FromReturnShptLine.Reset();
             FromReturnShptLine.SetRange("Document No.", FromReturnShptHeader."No.");
             if MoveNegLines then
                 FromReturnShptLine.SetFilter(Quantity, '<=0');
@@ -895,7 +900,7 @@ codeunit 6620 "Copy Document Mgt."
         ItemChargeAssgntNextLineNo := 0;
 
         with ToPurchHeader do begin
-            FromPurchLineArchive.Reset;
+            FromPurchLineArchive.Reset();
             FromPurchLineArchive.SetRange("Document Type", FromPurchHeaderArchive."Document Type");
             FromPurchLineArchive.SetRange("Document No.", FromPurchHeaderArchive."No.");
             FromPurchLineArchive.SetRange("Doc. No. Occurrence", FromPurchHeaderArchive."Doc. No. Occurrence");
@@ -929,6 +934,7 @@ codeunit 6620 "Copy Document Mgt."
             if Vend.Get(FromPurchHeader."Pay-to Vendor No.") then
                 Vend.CheckBlockedVendOnDocs(Vend, false);
             OldPurchHeader := ToPurchHeader;
+            OnBeforeCopyPurchHeaderDone(ToPurchHeader, FromPurchHeader);
             case FromDocType of
                 PurchDocType::Quote,
                 PurchDocType::"Blanket Order",
@@ -997,7 +1003,7 @@ codeunit 6620 "Copy Document Mgt."
             if "Document Type" in ["Document Type"::"Return Order", "Document Type"::"Credit Memo"] then
                 UpdatePurchCreditMemoHeader(ToPurchHeader);
 
-            OnBeforeModifyPurchHeader(ToPurchHeader, FromDocType, FromDocNo, IncludeHeader, FromDocOccurrenceNo, FromDocVersionNo);
+            OnBeforeModifyPurchHeader(ToPurchHeader, FromDocType, FromDocNo, IncludeHeader, FromDocOccurrenceNo, FromDocVersionNo, RecalculateLines);
 
             if CreateToHeader then begin
                 Validate("Payment Terms Code");
@@ -1110,7 +1116,7 @@ codeunit 6620 "Copy Document Mgt."
             Error(Text011);
 
         with ToPurchLine do begin
-            LockTable;
+            LockTable();
             OnCopyFromSalesToPurchDocOnBeforePurchaseHeaderInsert(ToPurchHeader, FromSalesHeader);
             ToPurchHeader.Insert(true);
             ToPurchHeader.Validate("Buy-from Vendor No.", VendorNo);
@@ -1181,6 +1187,7 @@ codeunit 6620 "Copy Document Mgt."
             SetRange("Document Type", FromSalesHeader."Document Type");
             SetRange("Document No.", FromSalesHeader."No.");
             SetFilter(Quantity, '<0');
+            OnDeleteSalesLinesWithNegQtyOnAfterSetFilters(FromSalesLine);
             if OnlyTest then begin
                 if not Find('-') then
                     Error(Text008);
@@ -1239,14 +1246,14 @@ codeunit 6620 "Copy Document Mgt."
         then
             exit(false);
 
-        if IsEntityBlocked(Database::"Sales Line", FromSalesLine.Type, FromSalesLine."No.") then begin
+        if IsEntityBlocked(Database::"Sales Line", ToSalesHeader.IsCreditDocType(), FromSalesLine.Type, FromSalesLine."No.") then begin
             LinesNotCopied := LinesNotCopied + 1;
             exit(false);
         end;
 
         ToSalesLine.SetSalesHeader(ToSalesHeader);
         if RecalculateLines and not FromSalesLine."System-Created Entry" then begin
-            ToSalesLine.Init;
+            ToSalesLine.Init();
             OnAfterInitToSalesLine(ToSalesLine);
         end else begin
             ToSalesLine := FromSalesLine;
@@ -1337,11 +1344,11 @@ codeunit 6620 "Copy Document Mgt."
         if CopyThisLine then begin
             OnBeforeInsertToSalesLine(
               ToSalesLine, FromSalesLine, FromSalesDocType, RecalculateLines, ToSalesHeader, DocLineNo, NextLineNo);
-            ToSalesLine.Insert;
+            ToSalesLine.Insert();
             HandleAsmAttachedToSalesLine(ToSalesLine);
             if ToSalesLine.Reserve = ToSalesLine.Reserve::Always then
                 ToSalesLine.AutoReserve;
-            OnAfterInsertToSalesLine(ToSalesLine, FromSalesLine, RecalculateLines);
+            OnAfterInsertToSalesLine(ToSalesLine, FromSalesLine, RecalculateLines, DocLineNo);
         end else
             LinesNotCopied := LinesNotCopied + 1;
 
@@ -1512,7 +1519,7 @@ codeunit 6620 "Copy Document Mgt."
         if AsmHdrExistsForFromDocLine then begin
             ToSalesLine."Qty. to Assemble to Order" := QtyToAsmToOrder;
             ToSalesLine."Qty. to Asm. to Order (Base)" := QtyToAsmToOrderBase;
-            ToSalesLine.Modify;
+            ToSalesLine.Modify();
             CopyAsmOrderToAsmOrder(TempAsmHeader, TempAsmLine, ToSalesLine, GetAsmOrderType(ToSalesLine."Document Type"), '', true);
         end else begin
             Item.Get(ToSalesLine."No.");
@@ -1520,7 +1527,7 @@ codeunit 6620 "Copy Document Mgt."
                (Item."Replenishment System" = Item."Replenishment System"::Assembly)
             then begin
                 ToSalesLine.Validate("Qty. to Assemble to Order", ToSalesLine.Quantity);
-                ToSalesLine.Modify;
+                ToSalesLine.Modify();
             end;
         end;
     end;
@@ -1549,13 +1556,13 @@ codeunit 6620 "Copy Document Mgt."
         then
             exit(false);
 
-        if IsEntityBlocked(Database::"Purchase Line", FromPurchLine.Type, FromPurchLine."No.") then begin
+        if IsEntityBlocked(Database::"Purchase Line", ToPurchHeader.IsCreditDocType(), FromPurchLine.Type, FromPurchLine."No.") then begin
             LinesNotCopied := LinesNotCopied + 1;
             exit(false);
         end;
 
         if RecalculateLines and not FromPurchLine."System-Created Entry" then begin
-            ToPurchLine.Init;
+            ToPurchLine.Init();
             OnAfterInitToPurchLine(ToPurchLine);
         end else begin
             ToPurchLine := FromPurchLine;
@@ -1638,9 +1645,10 @@ codeunit 6620 "Copy Document Mgt."
         end;
 
         if CopyThisLine then begin
-            OnBeforeInsertToPurchLine(ToPurchLine, FromPurchLine, FromPurchDocType, RecalculateLines, ToPurchHeader);
-            ToPurchLine.Insert;
-            OnAfterInsertToPurchLine(ToPurchLine, FromPurchLine, RecalculateLines);
+            OnBeforeInsertToPurchLine(
+                ToPurchLine, FromPurchLine, FromPurchDocType, RecalculateLines, ToPurchHeader, DocLineNo, NextLineNo);
+            ToPurchLine.Insert();
+            OnAfterInsertToPurchLine(ToPurchLine, FromPurchLine, RecalculateLines, DocLineNo);
         end else
             LinesNotCopied := LinesNotCopied + 1;
 
@@ -1735,6 +1743,8 @@ codeunit 6620 "Copy Document Mgt."
     var
         GLAcc: Record "G/L Account";
     begin
+        OnBeforeRecalculatePurchLine(ToPurchHeader, ToPurchLine, FromPurchHeader, FromPurchLine, CopyThisLine);
+
         ToPurchLine.Validate(Type, FromPurchLine.Type);
         ToPurchLine.Description := FromPurchLine.Description;
         ToPurchLine.Validate("Description 2", FromPurchLine."Description 2");
@@ -1754,7 +1764,7 @@ codeunit 6620 "Copy Document Mgt."
             ToPurchLine.Validate("Unit of Measure", FromPurchLine."Unit of Measure");
             ToPurchLine.Validate("Unit of Measure Code", FromPurchLine."Unit of Measure Code");
             ToPurchLine.Validate(Quantity, FromPurchLine.Quantity);
-            if FromPurchLine.Type <> FromPurchLine.Type::Item then begin
+            if not (FromPurchLine.Type in [FromPurchLine.Type::Item, FromPurchLine.Type::Resource]) then begin
                 ToPurchHeader.TestField("Currency Code", FromPurchHeader."Currency Code");
                 ToPurchLine.Validate("Direct Unit Cost", FromPurchLine."Direct Unit Cost");
                 ToPurchLine.Validate("Line Discount %", FromPurchLine."Line Discount %");
@@ -1769,7 +1779,7 @@ codeunit 6620 "Copy Document Mgt."
         if (FromPurchLine.Type = FromPurchLine.Type::" ") and (FromPurchLine."No." <> '') then
             ToPurchLine.Validate("No.", FromPurchLine."No.");
 
-        OnAfterRecalculatePurchLine(ToPurchLine);
+        OnAfterRecalculatePurchLine(ToPurchLine, ToPurchHeader, FromPurchHeader, FromPurchLine, CopyThisLine);
     end;
 
     local procedure CheckPurchRounding(FromPurchLine: Record "Purchase Line"; var RoundingLineInserted: Boolean)
@@ -1783,7 +1793,7 @@ codeunit 6620 "Copy Document Mgt."
         if not FromPurchLine."System-Created Entry" then
             exit;
 
-        PurchSetup.Get;
+        PurchSetup.Get();
         if PurchSetup."Invoice Rounding" then begin
             Vendor.Get(FromPurchLine."Pay-to Vendor No.");
             VendorPostingGroup.Get(Vendor."Vendor Posting Group");
@@ -1802,7 +1812,7 @@ codeunit 6620 "Copy Document Mgt."
         if not FromSalesLine."System-Created Entry" then
             exit;
 
-        SalesSetup.Get;
+        SalesSetup.Get();
         if SalesSetup."Invoice Rounding" then begin
             Customer.Get(FromSalesLine."Bill-to Customer No.");
             CustomerPostingGroup.Get(Customer."Customer Posting Group");
@@ -1817,7 +1827,7 @@ codeunit 6620 "Copy Document Mgt."
         ItemChargeAssgntSales: Codeunit "Item Charge Assgnt. (Sales)";
         IsHandled: Boolean;
     begin
-        FromItemChargeAssgntSales.Reset;
+        FromItemChargeAssgntSales.Reset();
         FromItemChargeAssgntSales.SetRange("Document Type", FromDocType);
         FromItemChargeAssgntSales.SetRange("Document No.", FromDocNo);
         FromItemChargeAssgntSales.SetRange("Document Line No.", FromLineNo);
@@ -1848,7 +1858,7 @@ codeunit 6620 "Copy Document Mgt."
         ItemChargeAssgntPurch: Codeunit "Item Charge Assgnt. (Purch.)";
         IsHandled: Boolean;
     begin
-        FromItemChargeAssgntPurch.Reset;
+        FromItemChargeAssgntPurch.Reset();
         FromItemChargeAssgntPurch.SetRange("Document Type", FromDocType);
         FromItemChargeAssgntPurch.SetRange("Document No.", FromDocNo);
         FromItemChargeAssgntPurch.SetRange("Document Line No.", FromLineNo);
@@ -1900,7 +1910,7 @@ codeunit 6620 "Copy Document Mgt."
         ToItemChargeAssignmentPurch."Item Charge No." := FromPurchLine."No.";
         ToItemChargeAssignmentPurch."Unit Cost" := FromPurchLine."Unit Cost";
 
-        if ValueEntry.FindSet then begin
+        if ValueEntry.FindSet() then begin
             repeat
                 if ItemLedgerEntry.Get(ValueEntry."Item Ledger Entry No.") then
                     if ItemLedgerEntry."Document Type" = ItemLedgerEntry."Document Type"::"Purchase Receipt" then begin
@@ -1909,7 +1919,7 @@ codeunit 6620 "Copy Document Mgt."
 
                         if not Currency.Get(FromPurchHeader."Currency Code") then begin
                             CurrencyFactor := 1;
-                            Currency.InitRoundingPrecision;
+                            Currency.InitRoundingPrecision();
                         end;
 
                         if ToPurchLine."Unit Cost" = 0 then
@@ -1919,11 +1929,13 @@ codeunit 6620 "Copy Document Mgt."
                         SumQtyToAssign += QtyToAssign;
 
                         ItemChargeAssgntPurch.InsertItemChargeAssgntWithAssignValuesTo(
-                          ToItemChargeAssignmentPurch, ToItemChargeAssignmentPurch."Applies-to Doc. Type"::Receipt,
-                          ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.", ItemLedgerEntry."Item No.", Item.Description,
-                          QtyToAssign, 0, ItemChargeAssgntNextLineNo, TempToItemChargeAssignmentPurch);
+                            ToItemChargeAssignmentPurch, ToItemChargeAssignmentPurch."Applies-to Doc. Type"::Receipt,
+                            ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.", ItemLedgerEntry."Item No.", Item.Description,
+                            QtyToAssign, 0, ItemChargeAssgntNextLineNo, TempToItemChargeAssignmentPurch);
                     end;
-            until ValueEntry.Next = 0;
+                OnCopyFromPurchLineItemChargeAssignOnAfterValueEntryLoop(
+                    FromPurchHeader, ToPurchLine, ValueEntry, TempToItemChargeAssignmentPurch, ToItemChargeAssignmentPurch, ItemChargeAssgntNextLineNo);
+            until ValueEntry.Next() = 0;
             ItemChargeAssgntPurch.Summarize(TempToItemChargeAssignmentPurch, ToItemChargeAssignmentPurch);
 
             // Use 2 passes to correct rounding issues
@@ -1931,7 +1943,7 @@ codeunit 6620 "Copy Document Mgt."
             ToItemChargeAssignmentPurch.SetRange("Document No.", ToPurchLine."Document No.");
             ToItemChargeAssignmentPurch.SetRange("Document Line No.", ToPurchLine."Line No.");
             if ToItemChargeAssignmentPurch.FindSet(true) then begin
-                RemainingQty := (FromPurchLine.Quantity - SumQtyToAssign) / ValueEntry.Count;
+                RemainingQty := (FromPurchLine.Quantity - SumQtyToAssign) / ValueEntry.Count();
                 SumQtyToAssign := 0;
                 repeat
                     AddRemainingQtyToPurchItemCharge(ToItemChargeAssignmentPurch, RemainingQty);
@@ -1993,6 +2005,8 @@ codeunit 6620 "Copy Document Mgt."
                           ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.", ItemLedgerEntry."Item No.", Item.Description,
                           QtyToAssign, 0, ItemChargeAssgntNextLineNo, TempToItemChargeAssignmentSales);
                     end;
+                OnCopyFromSalesLineItemChargeAssignOnAfterValueEntryLoop(
+                    FromSalesHeader, ToSalesLine, ValueEntry, TempToItemChargeAssignmentSales, ToItemChargeAssignmentSales, ItemChargeAssgntNextLineNo);
             until ValueEntry.Next = 0;
             ItemChargeAssgntSales.Summarize(TempToItemChargeAssignmentSales, ToItemChargeAssignmentSales);
 
@@ -2001,7 +2015,7 @@ codeunit 6620 "Copy Document Mgt."
             ToItemChargeAssignmentSales.SetRange("Document No.", ToSalesLine."Document No.");
             ToItemChargeAssignmentSales.SetRange("Document Line No.", ToSalesLine."Line No.");
             if ToItemChargeAssignmentSales.FindSet(true) then begin
-                RemainingQty := (FromSalesLine.Quantity - SumQtyToAssign) / ValueEntry.Count;
+                RemainingQty := (FromSalesLine.Quantity - SumQtyToAssign) / ValueEntry.Count();
                 SumQtyToAssign := 0;
                 repeat
                     AddRemainingQtyToSalesItemCharge(ToItemChargeAssignmentSales, RemainingQty);
@@ -2041,7 +2055,7 @@ codeunit 6620 "Copy Document Mgt."
             [ToSalesHeader."Document Type"::"Return Order", ToSalesHeader."Document Type"::"Credit Memo"])
         then begin
             CustLedgEntry.SetCurrentKey("Document No.");
-            CustLedgEntry.SetRange("Document Type", FromSalesHeader."Document Type"::Invoice);
+            CustLedgEntry.SetRange("Document Type", CustLedgEntry."Document Type"::Invoice);
             CustLedgEntry.SetRange("Document No.", FromDocNo);
             if CustLedgEntry.FindFirst then begin
                 if (CustLedgEntry."Pmt. Disc. Given (LCY)" <> 0) and
@@ -2058,7 +2072,7 @@ codeunit 6620 "Copy Document Mgt."
            (FromDocType = 9)
         then begin
             CustLedgEntry.SetCurrentKey("Document No.");
-            CustLedgEntry.SetRange("Document Type", FromSalesHeader."Document Type"::"Credit Memo");
+            CustLedgEntry.SetRange("Document Type", CustLedgEntry."Document Type"::"Credit Memo");
             CustLedgEntry.SetRange("Document No.", FromDocNo);
             if CustLedgEntry.FindFirst then begin
                 if (CustLedgEntry."Pmt. Disc. Given (LCY)" <> 0) and
@@ -2081,7 +2095,7 @@ codeunit 6620 "Copy Document Mgt."
             [ToPurchHeader."Document Type"::"Return Order", ToPurchHeader."Document Type"::"Credit Memo"])
         then begin
             VendLedgEntry.SetCurrentKey("Document No.");
-            VendLedgEntry.SetRange("Document Type", FromPurchHeader."Document Type"::Invoice);
+            VendLedgEntry.SetRange("Document Type", VendLedgEntry."Document Type"::Invoice);
             VendLedgEntry.SetRange("Document No.", FromDocNo);
             if VendLedgEntry.FindFirst then begin
                 if (VendLedgEntry."Pmt. Disc. Rcd.(LCY)" <> 0) and
@@ -2098,7 +2112,7 @@ codeunit 6620 "Copy Document Mgt."
            (FromDocType = 9)
         then begin
             VendLedgEntry.SetCurrentKey("Document No.");
-            VendLedgEntry.SetRange("Document Type", FromPurchHeader."Document Type"::"Credit Memo");
+            VendLedgEntry.SetRange("Document Type", VendLedgEntry."Document Type"::"Credit Memo");
             VendLedgEntry.SetRange("Document No.", FromDocNo);
             if VendLedgEntry.FindFirst then begin
                 if (VendLedgEntry."Pmt. Disc. Rcd.(LCY)" <> 0) and
@@ -2264,6 +2278,8 @@ codeunit 6620 "Copy Document Mgt."
 
     local procedure CheckItemAvailability(var ToSalesHeader: Record "Sales Header"; var ToSalesLine: Record "Sales Line")
     begin
+        OnBeforeCheckItemAvailability(ToSalesHeader, ToSalesLine, HideDialog);
+
         if HideDialog then
             exit;
 
@@ -2343,8 +2359,8 @@ codeunit 6620 "Copy Document Mgt."
         if FromDocNo = '' then
             Error(Text000);
 
-        ExistingServContractLine.LockTable;
-        ExistingServContractLine.Reset;
+        ExistingServContractLine.LockTable();
+        ExistingServContractLine.Reset();
         ExistingServContractLine.SetRange("Contract Type", ToServContractHeader."Contract Type");
         ExistingServContractLine.SetRange("Contract No.", ToServContractHeader."Contract No.");
         if ExistingServContractLine.FindLast then
@@ -2353,7 +2369,7 @@ codeunit 6620 "Copy Document Mgt."
             LineNo := 10000;
 
         AllLinesCopied := true;
-        FromServContractLine.Reset;
+        FromServContractLine.Reset();
         FromServContractLine.SetRange("Contract Type", FromDocType);
         FromServContractLine.SetRange("Contract No.", FromDocNo);
         if FromServContractLine.Find('-') then
@@ -2395,7 +2411,7 @@ codeunit 6620 "Copy Document Mgt."
             if ServItem."Customer No." <> ToServContractHeader."Customer No." then
                 exit(false);
 
-            ExistingServContractLine.Reset;
+            ExistingServContractLine.Reset();
             ExistingServContractLine.SetCurrentKey("Service Item No.", "Contract Status");
             ExistingServContractLine.SetRange("Service Item No.", FromServContractLine."Service Item No.");
             ExistingServContractLine.SetRange("Contract Type", ToServContractHeader."Contract Type");
@@ -2574,13 +2590,13 @@ codeunit 6620 "Copy Document Mgt."
     begin
         MissingExCostRevLink := false;
         InitCurrency(ToSalesHeader."Currency Code");
-        TempSalesLineBuf.Reset;
-        TempSalesLineBuf.DeleteAll;
-        TempItemTrkgEntry.Reset;
-        TempItemTrkgEntry.DeleteAll;
+        TempSalesLineBuf.Reset();
+        TempSalesLineBuf.DeleteAll();
+        TempItemTrkgEntry.Reset();
+        TempItemTrkgEntry.DeleteAll();
         OpenWindow;
         InitAsmCopyHandling(true);
-        TempSalesInvLine.DeleteAll;
+        TempSalesInvLine.DeleteAll();
 
         OnBeforeCopySalesInvLines(TempDocSalesLine, ToSalesHeader, FromSalesInvLine);
 
@@ -2597,6 +2613,7 @@ codeunit 6620 "Copy Document Mgt."
                     if FromSalesInvHeader."No." <> "Document No." then begin
                         FromSalesInvHeader.Get("Document No.");
                         TransferOldExtLines.ClearLineNumbers;
+                        OnCopySalesInvLinesToDocOnAfterGetFromSalesInvHeader(ToSalesHeader, FromSalesInvHeader);
                     end;
                     FromSalesInvHeader.TestField("Prices Including VAT", ToSalesHeader."Prices Including VAT");
                     FromSalesHeader.TransferFields(FromSalesInvHeader);
@@ -2656,7 +2673,9 @@ codeunit 6620 "Copy Document Mgt."
                         OldInvDocNo := "Shipment No.";
                         OldShptDocNo := '';
                         FirstLineShipped := true;
+                        OnCopySalesInvLinesToDocOnBeforeInsertOldSalesDocNoLine(ToSalesHeader, SkipCopyFromDescription);
                         InsertOldSalesDocNoLine(ToSalesHeader, OldInvDocNo, 2, NextLineNo);
+                        OnCopySalesInvLinesToDocOnAfterInsertOldSalesDocNoLine(ToSalesHeader, SkipCopyFromDescription);
                     end;
                     CheckFirstLineShipped("Document No.", "Shipment Line No.", SalesCombDocLineNo, NextLineNo, FirstLineShipped);
                     if ("Document No." <> OldShptDocNo) and ("Shipment Line No." > 0) then begin
@@ -2709,7 +2728,8 @@ codeunit 6620 "Copy Document Mgt."
                         end;
 
                         OnAfterCopySalesLineFromSalesLineBuffer(
-                          ToSalesLine, FromSalesInvLine, IncludeHeader, RecalculateLines, TempDocSalesLine, ToSalesHeader, TempSalesLineBuf);
+                          ToSalesLine, FromSalesInvLine, IncludeHeader, RecalculateLines, TempDocSalesLine, ToSalesHeader, TempSalesLineBuf,
+                          FromSalesLine2);
                     end;
                 until Next = 0;
             end;
@@ -2744,10 +2764,10 @@ codeunit 6620 "Copy Document Mgt."
     begin
         MissingExCostRevLink := false;
         InitCurrency(ToSalesHeader."Currency Code");
-        FromSalesLineBuf.Reset;
-        FromSalesLineBuf.DeleteAll;
-        TempItemTrkgEntry.Reset;
-        TempItemTrkgEntry.DeleteAll;
+        FromSalesLineBuf.Reset();
+        FromSalesLineBuf.DeleteAll();
+        TempItemTrkgEntry.Reset();
+        TempItemTrkgEntry.DeleteAll();
         OpenWindow;
 
         OnBeforeCopySalesCrMemoLinesToDoc(TempDocSalesLine, ToSalesHeader, FromSalesCrMemoLine);
@@ -3006,7 +3026,7 @@ codeunit 6620 "Copy Document Mgt."
             TempSalesLineBuf."Return Receipt No." := DocNo;
         ReCalcSalesLine(FromSalesHeader, ToSalesHeader, TempSalesLineBuf);
         OnCopySalesLinesToBufferTransferFields(FromSalesHeader, FromSalesLine, TempSalesLineBuf);
-        TempSalesLineBuf.Insert;
+        TempSalesLineBuf.Insert();
         AddSalesDocLine(TempDocSalesLine, TempSalesLineBuf."Line No.", DocNo, FromSalesLine."Line No.");
     end;
 
@@ -3035,10 +3055,10 @@ codeunit 6620 "Copy Document Mgt."
         OrgQtyBase: Decimal;
     begin
         if FromShptOrRcpt then begin
-            TempSalesLineBuf.Reset;
-            TempSalesLineBuf.DeleteAll;
+            TempSalesLineBuf.Reset();
+            TempSalesLineBuf.DeleteAll();
         end else
-            TempSalesLineBuf.Init;
+            TempSalesLineBuf.Init();
 
         CopyItemTrkg := false;
 
@@ -3098,7 +3118,7 @@ codeunit 6620 "Copy Document Mgt."
                           FromSalesHeader."Prices Including VAT", ToSalesHeader."Prices Including VAT");
 
                     OnSplitPstdSalesLinesPerILETransferFields(FromSalesHeader, FromSalesLine, TempSalesLineBuf, ToSalesHeader);
-                    TempSalesLineBuf.Insert;
+                    TempSalesLineBuf.Insert();
                     AddSalesDocLine(TempDocSalesLine, TempSalesLineBuf."Line No.", "Document No.", TempSalesLineBuf."Line No.");
                 end;
             until (Next = 0) or (FromSalesLine."Quantity (Base)" = 0);
@@ -3119,12 +3139,12 @@ codeunit 6620 "Copy Document Mgt."
         i: Integer;
     begin
         if FromShptOrRcpt then begin
-            TempSalesLineBuf.Reset;
-            TempSalesLineBuf.DeleteAll;
-            TempItemTrkgEntry.Reset;
-            TempItemTrkgEntry.DeleteAll;
+            TempSalesLineBuf.Reset();
+            TempSalesLineBuf.DeleteAll();
+            TempItemTrkgEntry.Reset();
+            TempItemTrkgEntry.DeleteAll();
         end else
-            TempSalesLineBuf.Init;
+            TempSalesLineBuf.Init();
 
         if MoveNegLines or not ExactCostRevMandatory then
             exit(false);
@@ -3206,7 +3226,7 @@ codeunit 6620 "Copy Document Mgt."
                 for i := 1 to 2 do
                     if SalesLineBuf[i]."Quantity (Base)" <> 0 then begin
                         TempSalesLineBuf := SalesLineBuf[i];
-                        TempSalesLineBuf.Insert;
+                        TempSalesLineBuf.Insert();
                         AddSalesDocLine(TempDocSalesLine, TempSalesLineBuf."Line No.", "Document No.", FromSalesLine."Line No.");
                         NextLineNo := SalesLineBuf[i]."Line No." + 1;
                     end;
@@ -3370,10 +3390,10 @@ codeunit 6620 "Copy Document Mgt."
     begin
         MissingExCostRevLink := false;
         InitCurrency(ToPurchHeader."Currency Code");
-        FromPurchLineBuf.Reset;
-        FromPurchLineBuf.DeleteAll;
-        TempItemTrkgEntry.Reset;
-        TempItemTrkgEntry.DeleteAll;
+        FromPurchLineBuf.Reset();
+        FromPurchLineBuf.DeleteAll();
+        TempItemTrkgEntry.Reset();
+        TempItemTrkgEntry.DeleteAll();
         OpenWindow;
 
         OnBeforeCopyPurchInvLines(TempDocPurchaseLine, ToPurchHeader, FromPurchInvLine);
@@ -3533,10 +3553,10 @@ codeunit 6620 "Copy Document Mgt."
     begin
         MissingExCostRevLink := false;
         InitCurrency(ToPurchHeader."Currency Code");
-        FromPurchLineBuf.Reset;
-        FromPurchLineBuf.DeleteAll;
-        TempItemTrkgEntry.Reset;
-        TempItemTrkgEntry.DeleteAll;
+        FromPurchLineBuf.Reset();
+        FromPurchLineBuf.DeleteAll();
+        TempItemTrkgEntry.Reset();
+        TempItemTrkgEntry.DeleteAll();
         OpenWindow;
 
         OnBeforeCopyPurchCrMemoLinesToDoc(TempDocPurchaseLine, ToPurchHeader, FromPurchCrMemoLine);
@@ -3805,7 +3825,7 @@ codeunit 6620 "Copy Document Mgt."
         then
             TempPurchLineBuf."Return Shipment No." := DocNo;
         ReCalcPurchLine(FromPurchHeader, ToPurchHeader, TempPurchLineBuf);
-        TempPurchLineBuf.Insert;
+        TempPurchLineBuf.Insert();
         AddPurchDocLine(TempDocPurchaseLine, TempPurchLineBuf."Line No.", DocNo, FromPurchLine."Line No.");
     end;
 
@@ -3814,7 +3834,13 @@ codeunit 6620 "Copy Document Mgt."
         JobPlanningLine: Record "Job Planning Line";
         NewJobPlanningLine: Record "Job Planning Line";
         JobPlanningLineInvoice: Record "Job Planning Line Invoice";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateJobPlanningLine(SalesHeader, SalesLine, JobContractEntryNo, IsHandled);
+        if IsHandled then
+            exit;
+
         JobPlanningLine.SetCurrentKey("Job Contract Entry No.");
         JobPlanningLine.SetRange("Job Contract Entry No.", JobContractEntryNo);
         if JobPlanningLine.FindFirst then begin
@@ -3822,10 +3848,10 @@ codeunit 6620 "Copy Document Mgt."
 
             JobPlanningLineInvoice.InitFromJobPlanningLine(NewJobPlanningLine);
             JobPlanningLineInvoice.InitFromSales(SalesHeader, SalesHeader."Posting Date", SalesLine."Line No.");
-            JobPlanningLineInvoice.Insert;
+            JobPlanningLineInvoice.Insert();
 
             NewJobPlanningLine.UpdateQtyToTransfer;
-            NewJobPlanningLine.Insert;
+            NewJobPlanningLine.Insert();
         end;
 
         exit(NewJobPlanningLine."Job Contract Entry No.");
@@ -3838,10 +3864,10 @@ codeunit 6620 "Copy Document Mgt."
         OrgQtyBase: Decimal;
     begin
         if FromShptOrRcpt then begin
-            FromPurchLineBuf.Reset;
-            FromPurchLineBuf.DeleteAll;
+            FromPurchLineBuf.Reset();
+            FromPurchLineBuf.DeleteAll();
         end else
-            FromPurchLineBuf.Init;
+            FromPurchLineBuf.Init();
 
         CopyItemTrkg := false;
 
@@ -3912,6 +3938,7 @@ codeunit 6620 "Copy Document Mgt."
                     FromPurchLine."Quantity (Base)" := FromPurchLine."Quantity (Base)" - FromPurchLineBuf."Quantity (Base)";
                     FromPurchLine.Quantity := FromPurchLine.Quantity - FromPurchLineBuf.Quantity;
                     FromPurchLineBuf."Appl.-to Item Entry" := "Entry No.";
+                    NextLineNo := NextLineNo + 1;
                     FromPurchLineBuf."Line No." := NextLineNo;
                     NextLineNo := NextLineNo + 1;
                     FromPurchLineBuf."Document No." := "Document No.";
@@ -3925,7 +3952,7 @@ codeunit 6620 "Copy Document Mgt."
                           FromPurchLineBuf, OrgQtyBase,
                           FromPurchHeader."Prices Including VAT", ToPurchHeader."Prices Including VAT");
                     if FromPurchLineBuf.Quantity <> 0 then begin
-                        FromPurchLineBuf.Insert;
+                        FromPurchLineBuf.Insert();
                         AddPurchDocLine(TempDocPurchaseLine, FromPurchLineBuf."Line No.", "Document No.", FromPurchLineBuf."Line No.");
                     end else
                         SkippedLine := true;
@@ -3952,12 +3979,12 @@ codeunit 6620 "Copy Document Mgt."
         i: Integer;
     begin
         if FromShptOrRcpt then begin
-            FromPurchLineBuf.Reset;
-            FromPurchLineBuf.DeleteAll;
-            TempItemTrkgEntry.Reset;
-            TempItemTrkgEntry.DeleteAll;
+            FromPurchLineBuf.Reset();
+            FromPurchLineBuf.DeleteAll();
+            TempItemTrkgEntry.Reset();
+            TempItemTrkgEntry.DeleteAll();
         end else
-            FromPurchLineBuf.Init;
+            FromPurchLineBuf.Init();
 
         if MoveNegLines or not ExactCostRevMandatory then
             exit(false);
@@ -4048,7 +4075,7 @@ codeunit 6620 "Copy Document Mgt."
                 for i := 1 to 2 do
                     if PurchLineBuf[i]."Quantity (Base)" <> 0 then begin
                         FromPurchLineBuf := PurchLineBuf[i];
-                        FromPurchLineBuf.Insert;
+                        FromPurchLineBuf.Insert();
                         AddPurchDocLine(TempDocPurchaseLine, FromPurchLineBuf."Line No.", "Document No.", FromPurchLine."Line No.");
                         NextLineNo := PurchLineBuf[i]."Line No." + 1;
                     end;
@@ -4070,19 +4097,19 @@ codeunit 6620 "Copy Document Mgt."
     local procedure CalcDistributedQty(var TempItemTrkgEntry: Record "Reservation Entry" temporary; ItemLedgEntry: Record "Item Ledger Entry"; NextLineNo: Integer): Decimal
     begin
         with ItemLedgEntry do begin
-            TempItemTrkgEntry.Reset;
+            TempItemTrkgEntry.Reset();
             TempItemTrkgEntry.SetCurrentKey("Source ID", "Source Ref. No.");
             TempItemTrkgEntry.SetRange("Source ID", "Document No.");
             TempItemTrkgEntry.SetFilter("Source Ref. No.", '<%1', NextLineNo);
             TempItemTrkgEntry.SetRange("Item Ledger Entry No.", "Entry No.");
             TempItemTrkgEntry.CalcSums("Quantity (Base)");
-            TempItemTrkgEntry.Reset;
+            TempItemTrkgEntry.Reset();
             exit(TempItemTrkgEntry."Quantity (Base)");
         end;
     end;
 
     [Scope('OnPrem')]
-    procedure IsEntityBlocked(TableNo: Integer; Type: Option; EntityNo: Code[20]): Boolean
+    procedure IsEntityBlocked(TableNo: Integer; CreditDocType: Boolean; Type: Option; EntityNo: Code[20]): Boolean
     var
         GLAccount: Record "G/L Account";
         FixedAsset: Record "Fixed Asset";
@@ -4120,14 +4147,14 @@ codeunit 6620 "Copy Document Mgt."
                     end;
                     case TableNo of
                         database::"Sales Line":
-                            if Item."Sales Blocked" then begin
+                            if Item."Sales Blocked" and not CreditDocType then begin
                                 BlockedForSalesPurch := true;
                                 ErrorMessageMgt.LogMessage(
                                     MessageType, 0, StrSubstNo(IsSalesBlockedItemErr, Item."No."), Item,
                                     Item.FieldNo("Sales Blocked"), ForwardLinkMgt.GetHelpCodeForBlockedItem());
                             end;
                         database::"Purchase Line":
-                            if Item."Purchasing Blocked" then begin
+                            if Item."Purchasing Blocked" and not CreditDocType then begin
                                 BlockedForSalesPurch := true;
                                 ErrorMessageMgt.LogMessage(
                                     MessageType, 0, StrSubstNo(IsPurchBlockedItemErr, Item."No."), Item,
@@ -4212,7 +4239,7 @@ codeunit 6620 "Copy Document Mgt."
             exit;
 
         with ItemLedgEntry do begin
-            TempItemTrkgEntry.Init;
+            TempItemTrkgEntry.Init();
             TempItemTrkgEntry."Entry No." := NextEntryNo;
             NextEntryNo := NextEntryNo + 1;
             if not FillExactCostRevLink then
@@ -4221,7 +4248,7 @@ codeunit 6620 "Copy Document Mgt."
             TempItemTrkgEntry."Source Ref. No." := DocLineNo;
             TempItemTrkgEntry."Item Ledger Entry No." := "Entry No.";
             TempItemTrkgEntry."Quantity (Base)" := QtyBase;
-            TempItemTrkgEntry.Insert;
+            TempItemTrkgEntry.Insert();
         end;
     end;
 
@@ -4229,7 +4256,7 @@ codeunit 6620 "Copy Document Mgt."
     var
         ToSalesLine: Record "Sales Line";
     begin
-        ToSalesLine.LockTable;
+        ToSalesLine.LockTable();
         ToSalesLine.SetRange("Document Type", ToSalesHeader."Document Type");
         ToSalesLine.SetRange("Document No.", ToSalesHeader."No.");
         if ToSalesLine.FindLast then
@@ -4241,7 +4268,7 @@ codeunit 6620 "Copy Document Mgt."
     var
         ToPurchLine: Record "Purchase Line";
     begin
-        ToPurchLine.LockTable;
+        ToPurchLine.LockTable();
         ToPurchLine.SetRange("Document Type", ToPurchHeader."Document Type");
         ToPurchLine.SetRange("Document No.", ToPurchHeader."No.");
         if ToPurchLine.FindLast then
@@ -4258,7 +4285,7 @@ codeunit 6620 "Copy Document Mgt."
             exit;
 
         NextLineNo := NextLineNo + 10000;
-        ToSalesLine2.Init;
+        ToSalesLine2.Init();
         ToSalesLine2."Line No." := NextLineNo;
         ToSalesLine2."Document Type" := ToSalesHeader."Document Type";
         ToSalesLine2."Document No." := ToSalesHeader."No.";
@@ -4273,7 +4300,7 @@ codeunit 6620 "Copy Document Mgt."
         IsHandled := false;
         OnBeforeInsertOldSalesDocNoLine(ToSalesHeader, ToSalesLine2, OldDocType, OldDocNo, IsHandled);
         if not IsHandled then
-            ToSalesLine2.Insert;
+            ToSalesLine2.Insert();
     end;
 
     local procedure InsertOldSalesCombDocNoLine(ToSalesHeader: Record "Sales Header"; OldDocNo: Code[20]; OldDocNo2: Code[20]; var NextLineNo: Integer; CopyFromInvoice: Boolean)
@@ -4281,7 +4308,7 @@ codeunit 6620 "Copy Document Mgt."
         ToSalesLine2: Record "Sales Line";
     begin
         NextLineNo := NextLineNo + 10000;
-        ToSalesLine2.Init;
+        ToSalesLine2.Init();
         ToSalesLine2."Line No." := NextLineNo;
         ToSalesLine2."Document Type" := ToSalesHeader."Document Type";
         ToSalesLine2."Document No." := ToSalesHeader."No.";
@@ -4302,7 +4329,7 @@ codeunit 6620 "Copy Document Mgt."
         TranslationHelper.RestoreGlobalLanguage;
 
         OnBeforeInsertOldSalesCombDocNoLine(ToSalesHeader, ToSalesLine2, CopyFromInvoice, OldDocNo, OldDocNo2);
-        ToSalesLine2.Insert;
+        ToSalesLine2.Insert();
     end;
 
     local procedure InsertOldPurchDocNoLine(ToPurchHeader: Record "Purchase Header"; OldDocNo: Code[20]; OldDocType: Integer; var NextLineNo: Integer)
@@ -4314,7 +4341,7 @@ codeunit 6620 "Copy Document Mgt."
             exit;
 
         NextLineNo := NextLineNo + 10000;
-        ToPurchLine2.Init;
+        ToPurchLine2.Init();
         ToPurchLine2."Line No." := NextLineNo;
         ToPurchLine2."Document Type" := ToPurchHeader."Document Type";
         ToPurchLine2."Document No." := ToPurchHeader."No.";
@@ -4329,7 +4356,7 @@ codeunit 6620 "Copy Document Mgt."
         IsHandled := false;
         OnBeforeInsertOldPurchDocNoLine(ToPurchHeader, ToPurchLine2, OldDocType, OldDocNo, IsHandled);
         if not IsHandled then
-            ToPurchLine2.Insert;
+            ToPurchLine2.Insert();
     end;
 
     local procedure InsertOldPurchCombDocNoLine(ToPurchHeader: Record "Purchase Header"; OldDocNo: Code[20]; OldDocNo2: Code[20]; var NextLineNo: Integer; CopyFromInvoice: Boolean)
@@ -4337,7 +4364,7 @@ codeunit 6620 "Copy Document Mgt."
         ToPurchLine2: Record "Purchase Line";
     begin
         NextLineNo := NextLineNo + 10000;
-        ToPurchLine2.Init;
+        ToPurchLine2.Init();
         ToPurchLine2."Line No." := NextLineNo;
         ToPurchLine2."Document Type" := ToPurchHeader."Document Type";
         ToPurchLine2."Document No." := ToPurchHeader."No.";
@@ -4358,7 +4385,7 @@ codeunit 6620 "Copy Document Mgt."
         TranslationHelper.RestoreGlobalLanguage;
 
         OnBeforeInsertOldPurchCombDocNoLine(ToPurchHeader, ToPurchLine2, CopyFromInvoice, OldDocNo, OldDocNo2);
-        ToPurchLine2.Insert;
+        ToPurchLine2.Insert();
     end;
 
     procedure IsSalesFillExactCostRevLink(ToSalesHeader: Record "Sales Header"; FromDocType: Option "Sales Shipment","Sales Invoice","Sales Return Receipt","Sales Credit Memo"; CurrencyCode: Code[10]): Boolean
@@ -4439,7 +4466,7 @@ codeunit 6620 "Copy Document Mgt."
     begin
         if ItemNo <> Item."No." then
             if not Item.Get(ItemNo) then
-                Item.Init;
+                Item.Init();
     end;
 
     local procedure CalcVAT(var Value: Decimal; VATPercentage: Decimal; FromPricesInclVAT: Boolean; ToPricesInclVAT: Boolean; RndgPrecision: Decimal)
@@ -4774,10 +4801,11 @@ codeunit 6620 "Copy Document Mgt."
                 JobPlanningLineInvoice."Document No." := SalesHeader."No.";
                 JobPlanningLineInvoice."Line No." := SalesLine."Line No.";
                 JobPlanningLineInvoice."Transferred Date" := SalesHeader."Posting Date";
-                JobPlanningLineInvoice.Insert;
+                JobPlanningLineInvoice.Insert();
 
-                JobPlanningLine.UpdateQtyToTransfer;
-                JobPlanningLine.Modify;
+                JobPlanningLine.UpdateQtyToTransfer();
+                JobPlanningLine.Modify();
+                OnLinkJobPlanningLineOnAfterJobPlanningLineModify(JobPlanningLineInvoice, JobPlanningLine);
             end;
         until SalesLine.Next = 0;
     end;
@@ -4840,7 +4868,7 @@ codeunit 6620 "Copy Document Mgt."
         if InclAsmHeader then begin
             if BasicAsmOrderCopy then begin
                 TempToAsmHeader := ToAsmHeader;
-                TempToAsmHeader.Insert;
+                TempToAsmHeader.Insert();
                 ProcessToAsmHeader(TempToAsmHeader, TempFromAsmHeader, ToSalesLine, true, true); // Basic, Availabilitycheck
                 CheckAsmOrderAvailability(TempToAsmHeader, TempFromAsmLine, ToSalesLine);
             end;
@@ -4861,7 +4889,7 @@ codeunit 6620 "Copy Document Mgt."
                 if ToSalesLine."Document Type" = ToSalesLine."Document Type"::Order then begin
                     if ToSalesLine."Shipment Date" = 0D then begin
                         ToSalesLine."Shipment Date" := ToAsmHeader."Due Date";
-                        ToSalesLine.Modify;
+                        ToSalesLine.Modify();
                     end;
                     ReserveAsmToSale(ToSalesLine, ToSalesLine.Quantity, ToSalesLine."Quantity (Base)");
                 end;
@@ -4877,7 +4905,7 @@ codeunit 6620 "Copy Document Mgt."
         InitialToAsmHeaderCheck(ToAsmHeader, IncludeHeader);
         GenerateAsmDataFromNonPosted(FromAsmHeader);
         Clear(EmptyToSalesLine);
-        EmptyToSalesLine.Init;
+        EmptyToSalesLine.Init();
         CopyAsmOrderToAsmOrder(TempAsmHeader, TempAsmLine, EmptyToSalesLine, ToAsmHeader."Document Type", ToAsmHeader."No.", IncludeHeader);
     end;
 
@@ -4888,7 +4916,7 @@ codeunit 6620 "Copy Document Mgt."
         InitialToAsmHeaderCheck(ToAsmHeader, IncludeHeader);
         GenerateAsmDataFromPosted(PostedAsmHeader, 0);
         Clear(EmptyToSalesLine);
-        EmptyToSalesLine.Init;
+        EmptyToSalesLine.Init();
         CopyAsmOrderToAsmOrder(TempAsmHeader, TempAsmLine, EmptyToSalesLine, ToAsmHeader."Document Type", ToAsmHeader."No.", IncludeHeader);
     end;
 
@@ -4898,13 +4926,13 @@ codeunit 6620 "Copy Document Mgt."
     begin
         InitAsmCopyHandling(false);
         TempAsmHeader := AsmHeader;
-        TempAsmHeader.Insert;
+        TempAsmHeader.Insert();
         AsmLine.SetRange("Document Type", AsmHeader."Document Type");
         AsmLine.SetRange("Document No.", AsmHeader."No.");
         if AsmLine.FindSet then
             repeat
                 TempAsmLine := AsmLine;
-                TempAsmLine.Insert;
+                TempAsmLine.Insert();
             until AsmLine.Next = 0;
     end;
 
@@ -4925,14 +4953,14 @@ codeunit 6620 "Copy Document Mgt."
             else
                 exit;
         end;
-        TempAsmHeader.Insert;
+        TempAsmHeader.Insert();
         PostedAsmLine.SetRange("Document No.", PostedAsmHeader."No.");
         if PostedAsmLine.FindSet then
             repeat
                 TempAsmLine.TransferFields(PostedAsmLine);
                 TempAsmLine."Document No." := TempAsmHeader."No.";
                 TempAsmLine."Cost Amount" := PostedAsmLine.Quantity * PostedAsmLine."Unit Cost";
-                TempAsmLine.Insert;
+                TempAsmLine.Insert();
             until PostedAsmLine.Next = 0;
     end;
 
@@ -4983,8 +5011,8 @@ codeunit 6620 "Copy Document Mgt."
             QtyToAsmToOrder := 0;
             QtyToAsmToOrderBase := 0;
         end;
-        TempAsmHeader.DeleteAll;
-        TempAsmLine.DeleteAll;
+        TempAsmHeader.DeleteAll();
+        TempAsmLine.DeleteAll();
     end;
 
     local procedure RetrieveSalesInvLine(SalesLine: Record "Sales Line"; PosNo: Integer; LineCountsEqual: Boolean): Boolean
@@ -5063,7 +5091,7 @@ codeunit 6620 "Copy Document Mgt."
     begin
         if FromAsmLine.FindSet then
             repeat
-                ToAssemblyLine.Init;
+                ToAssemblyLine.Init();
                 ToAssemblyLine."Document Type" := ToAsmHeader."Document Type";
                 ToAssemblyLine."Document No." := ToAsmHeader."No.";
                 ToAssemblyLine."Line No." := AssemblyLineMgt.GetNextAsmLineNo(ToAssemblyLine, AvailabilityCheck);
@@ -5107,10 +5135,14 @@ codeunit 6620 "Copy Document Mgt."
                     ToAssemblyLine."Cost Amount" := ToAssemblyLine.CalcCostAmount(ToAssemblyLine.Quantity, ToAssemblyLine."Unit Cost");
                     if AvailabilityCheck then begin
                         with ToAssemblyLine do begin
-                            "Quantity (Base)" := UOMMgt.CalcBaseQty(Quantity, "Qty. per Unit of Measure");
+                            "Quantity (Base)" :=
+                              UOMMgt.CalcBaseQty(
+                                "No.", "Variant Code", "Unit of Measure Code", Quantity, "Qty. per Unit of Measure");
                             "Remaining Quantity" := "Quantity (Base)";
                             "Quantity to Consume" := ToAsmHeader."Quantity to Assemble" * FromAsmLine."Quantity per";
-                            "Quantity to Consume (Base)" := UOMMgt.CalcBaseQty("Quantity to Consume", "Qty. per Unit of Measure");
+                            "Quantity to Consume (Base)" :=
+                              UOMMgt.CalcBaseQty(
+                                "No.", "Variant Code", "Unit of Measure Code", "Quantity to Consume", "Qty. per Unit of Measure");
                         end;
                     end else
                         ToAssemblyLine.Validate("Quantity to Consume", ToAsmHeader."Quantity to Assemble" * FromAsmLine."Quantity per");
@@ -5130,7 +5162,7 @@ codeunit 6620 "Copy Document Mgt."
         LineNo: Integer;
     begin
         TempToAsmHeader := ToAsmHeader;
-        TempToAsmHeader.Insert;
+        TempToAsmHeader.Insert();
         CreateToAsmLines(TempToAsmHeader, FromAsmLine, TempToAsmLine, ToSalesLine, true, true);
         if TempToAsmLine.FindLast then
             LineNo := TempToAsmLine."Line No.";
@@ -5145,11 +5177,11 @@ codeunit 6620 "Copy Document Mgt."
                 TempToAsmLine := AsmLineOnDestinationOrder;
                 LineNo += 10000;
                 TempToAsmLine."Line No." := LineNo;
-                TempToAsmLine.Insert;
+                TempToAsmLine.Insert();
             until AsmLineOnDestinationOrder.Next = 0;
         if AssemblyLineMgt.ShowAvailability(false, TempToAsmHeader, TempToAsmLine) then
             ItemCheckAvail.RaiseUpdateInterruptedError;
-        TempToAsmLine.DeleteAll;
+        TempToAsmLine.DeleteAll();
     end;
 
     local procedure GetAppliedQuantityForAsmLine(BasicAsmOrderCopy: Boolean; ToAsmHeader: Record "Assembly Header"; TempFromAsmLine: Record "Assembly Line" temporary; ToSalesLine: Record "Sales Line"): Decimal
@@ -5369,8 +5401,8 @@ codeunit 6620 "Copy Document Mgt."
             end;
 
         if CopyThisLine then begin
-            OnCopyArchSalesLineOnBeforeToSalesLineInsert(ToSalesLine, FromSalesLineArchive, RecalculateLines);
-            ToSalesLine.Insert;
+            OnCopyArchSalesLineOnBeforeToSalesLineInsert(ToSalesLine, FromSalesLineArchive, RecalculateLines, NextLineNo);
+            ToSalesLine.Insert();
             OnCopyArchSalesLineOnAfterToSalesLineInsert(ToSalesLine, FromSalesLineArchive, RecalculateLines);
         end else
             LinesNotCopied := LinesNotCopied + 1;
@@ -5488,8 +5520,8 @@ codeunit 6620 "Copy Document Mgt."
             end;
 
         if CopyThisLine then begin
-            OnCopyArchPurchLineOnBeforeToPurchLineInsert(ToPurchLine, FromPurchLineArchive, RecalculateLines);
-            ToPurchLine.Insert;
+            OnCopyArchPurchLineOnBeforeToPurchLineInsert(ToPurchLine, FromPurchLineArchive, RecalculateLines, NextLineNo);
+            ToPurchLine.Insert();
             OnCopyArchPurchLineOnAfterToPurchLineInsert(ToPurchLine, FromPurchLineArchive, RecalculateLines);
         end else
             LinesNotCopied := LinesNotCopied + 1;
@@ -5608,7 +5640,7 @@ codeunit 6620 "Copy Document Mgt."
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         MissingExCostRevLink: Boolean;
     begin
-        PurchasesPayablesSetup.Get;
+        PurchasesPayablesSetup.Get();
         FindTrackingEntries(
           TempItemLedgerEntry, DATABASE::"Sales Line", TrackingSpecification."Source Subtype"::"5",
           SalesLine."Document No.", '', 0, SalesLine."Line No.", SalesLine."No.");
@@ -5649,7 +5681,7 @@ codeunit 6620 "Copy Document Mgt."
             exit;
 
         TempItemLedgerEntry := ItemLedgerEntry;
-        if TempItemLedgerEntry.Insert then;
+        if TempItemLedgerEntry.Insert() then;
     end;
 
     procedure CopyFieldsFromOldSalesHeader(var ToSalesHeader: Record "Sales Header"; OldSalesHeader: Record "Sales Header")
@@ -5843,12 +5875,12 @@ codeunit 6620 "Copy Document Mgt."
              FromDocType, FromDocNo, FromLineNo)
         then begin
             RemoveDefaultDeferralCode(DeferralDocType, ToDocType, ToDocNo, ToLineNo);
-            ToDeferralHeader.Init;
+            ToDeferralHeader.Init();
             ToDeferralHeader.TransferFields(FromDeferralHeader);
             ToDeferralHeader."Document Type" := ToDocType;
             ToDeferralHeader."Document No." := ToDocNo;
             ToDeferralHeader."Line No." := ToLineNo;
-            ToDeferralHeader.Insert;
+            ToDeferralHeader.Insert();
             FromDeferralLine.SetRange("Deferral Doc. Type", DeferralDocType);
             FromDeferralLine.SetRange("Gen. Jnl. Template Name", '');
             FromDeferralLine.SetRange("Gen. Jnl. Batch Name", '');
@@ -5885,12 +5917,12 @@ codeunit 6620 "Copy Document Mgt."
         then begin
             RemoveDefaultDeferralCode(DeferralDocType, ToDocType, ToDocNo, ToLineNo);
             InitialAmountToDefer := 0;
-            DeferralHeader.Init;
+            DeferralHeader.Init();
             DeferralHeader.TransferFields(PostedDeferralHeader);
             DeferralHeader."Document Type" := ToDocType;
             DeferralHeader."Document No." := ToDocNo;
             DeferralHeader."Line No." := ToLineNo;
-            DeferralHeader.Insert;
+            DeferralHeader.Insert();
             PostedDeferralLine.SetRange("Deferral Doc. Type", DeferralDocType);
             PostedDeferralLine.SetRange("Gen. Jnl. Document No.", '');
             PostedDeferralLine.SetRange("Account No.", '');
@@ -5915,7 +5947,7 @@ codeunit 6620 "Copy Document Mgt."
                 StartDate := PostedDeferralHeader."Start Date";
             if DeferralHeader.Get(DeferralDocType, '', '', ToDocType, ToDocNo, ToLineNo) then begin
                 DeferralHeader."Initial Amount to Defer" := InitialAmountToDefer;
-                DeferralHeader.Modify;
+                DeferralHeader.Modify();
             end;
         end;
     end;
@@ -6075,6 +6107,8 @@ codeunit 6620 "Copy Document Mgt."
         FromSalesLine2."Shipment Line No." := 0;
         FromSalesLine2."Return Receipt No." := '';
         FromSalesLine2."Return Receipt Line No." := 0;
+
+        OnAfterInitFromSalesLine(FromSalesLine2, FromSalesLineBuf);
     end;
 
     local procedure CleanSpecialOrderDropShipmentInSalesLine(var SalesLine: Record "Sales Line")
@@ -6083,6 +6117,8 @@ codeunit 6620 "Copy Document Mgt."
         SalesLine."Purch. Order Line No." := 0;
         SalesLine."Special Order Purchase No." := '';
         SalesLine."Special Order Purch. Line No." := 0;
+
+        OnAfterCleanSpecialOrderDropShipmentInSalesLine(SalesLine);
     end;
 
     local procedure CleanSpecialOrderDropShipmentInPurchLine(var PurchaseLine: Record "Purchase Line")
@@ -6101,7 +6137,7 @@ codeunit 6620 "Copy Document Mgt."
         DeferralLine: Record "Deferral Line";
     begin
         if DeferralHeader.Get(DeferralDocType, '', '', DocType, DocNo, LineNo) then
-            DeferralHeader.Delete;
+            DeferralHeader.Delete();
 
         DeferralLine.SetRange("Deferral Doc. Type", DeferralDocType);
         DeferralLine.SetRange("Gen. Jnl. Template Name", '');
@@ -6109,7 +6145,7 @@ codeunit 6620 "Copy Document Mgt."
         DeferralLine.SetRange("Document Type", DocType);
         DeferralLine.SetRange("Document No.", DocNo);
         DeferralLine.SetRange("Line No.", LineNo);
-        DeferralLine.DeleteAll;
+        DeferralLine.DeleteAll();
     end;
 
     procedure DeferralTypeForSalesDoc(DocType: Option): Integer
@@ -6169,9 +6205,6 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     local procedure InitPurchDeferralCode(var ToPurchLine: Record "Purchase Line")
-    var
-        GLAccount: Record "G/L Account";
-        Item: Record Item;
     begin
         if ToPurchLine."No." = '' then
             exit;
@@ -6181,18 +6214,7 @@ codeunit 6620 "Copy Document Mgt."
           ToPurchLine."Document Type"::Invoice,
           ToPurchLine."Document Type"::"Credit Memo",
           ToPurchLine."Document Type"::"Return Order":
-                case ToPurchLine.Type of
-                    ToPurchLine.Type::"G/L Account":
-                        begin
-                            GLAccount.Get(ToPurchLine."No.");
-                            ToPurchLine.Validate("Deferral Code", GLAccount."Default Deferral Template Code");
-                        end;
-                    ToPurchLine.Type::Item:
-                        begin
-                            Item.Get(ToPurchLine."No.");
-                            ToPurchLine.Validate("Deferral Code", Item."Default Deferral Template Code");
-                        end;
-                end;
+                ToPurchLine.InitDeferralCode();
         end;
     end;
 
@@ -6202,7 +6224,7 @@ codeunit 6620 "Copy Document Mgt."
           CopyPostedDeferrals(DeferralDocType,
             FromDocType, FromDocNo, FromLineNo,
             ToDocType, ToDocNo, ToLineNo);
-        ToSalesLine.Modify;
+        ToSalesLine.Modify();
     end;
 
     local procedure CopyPurchPostedDeferrals(ToPurchaseLine: Record "Purchase Line"; DeferralDocType: Integer; FromDocType: Integer; FromDocNo: Code[20]; FromLineNo: Integer; ToDocType: Integer; ToDocNo: Code[20]; ToLineNo: Integer)
@@ -6211,7 +6233,7 @@ codeunit 6620 "Copy Document Mgt."
           CopyPostedDeferrals(DeferralDocType,
             FromDocType, FromDocNo, FromLineNo,
             ToDocType, ToDocNo, ToLineNo);
-        ToPurchaseLine.Modify;
+        ToPurchaseLine.Modify();
     end;
 
     procedure CheckDateOrder(PostingNo: Code[20]; PostingNoSeries: Code[20]; OldPostingDate: Date; NewPostingDate: Date): Boolean
@@ -6310,7 +6332,7 @@ codeunit 6620 "Copy Document Mgt."
     begin
         with PurchaseHeader do begin
             "Expected Receipt Date" := 0D;
-            GLSetup.Get;
+            GLSetup.Get();
             Correction := GLSetup."Mark Cr. Memos as Corrections";
             if ("Payment Terms Code" <> '') and ("Document Date" <> 0D) then
                 PaymentTerms.Get("Payment Terms Code")
@@ -6330,7 +6352,7 @@ codeunit 6620 "Copy Document Mgt."
     begin
         with SalesHeader do begin
             "Shipment Date" := 0D;
-            GLSetup.Get;
+            GLSetup.Get();
             Correction := GLSetup."Mark Cr. Memos as Corrections";
             if ("Payment Terms Code" <> '') and ("Document Date" <> 0D) then
                 PaymentTerms.Get("Payment Terms Code")
@@ -6350,7 +6372,7 @@ codeunit 6620 "Copy Document Mgt."
             SalesHeader.CalcFields(Amount);
             if SalesHeader."Invoice Discount Value" > SalesHeader.Amount then begin
                 SalesHeader."Invoice Discount Value" := SalesHeader.Amount;
-                SalesHeader.Modify;
+                SalesHeader.Modify();
             end;
         end;
     end;
@@ -6361,7 +6383,7 @@ codeunit 6620 "Copy Document Mgt."
             PurchaseHeader.CalcFields(Amount);
             if PurchaseHeader."Invoice Discount Value" > PurchaseHeader.Amount then begin
                 PurchaseHeader."Invoice Discount Value" := PurchaseHeader.Amount;
-                PurchaseHeader.Modify;
+                PurchaseHeader.Modify();
             end;
         end;
     end;
@@ -6420,7 +6442,7 @@ codeunit 6620 "Copy Document Mgt."
         if FromSalesInvLine.Type = FromSalesInvLine.Type::Item then begin
             SalesInvLineCount += 1;
             TempSalesInvLine := FromSalesInvLine;
-            TempSalesInvLine.Insert;
+            TempSalesInvLine.Insert();
             if FirstLineText then begin
                 NextLineNo := NextLineNo + 10000;
                 FirstLineText := false;
@@ -6990,7 +7012,7 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifySalesHeader(var ToSalesHeader: Record "Sales Header"; FromDocType: Option; FromDocNo: Code[20]; IncludeHeader: Boolean; FromDocOccurenceNo: Integer; FromDocVersionNo: Integer)
+    local procedure OnBeforeModifySalesHeader(var ToSalesHeader: Record "Sales Header"; FromDocType: Option; FromDocNo: Code[20]; IncludeHeader: Boolean; FromDocOccurenceNo: Integer; FromDocVersionNo: Integer; RecalculateLines: Boolean)
     begin
     end;
 
@@ -7001,7 +7023,7 @@ codeunit 6620 "Copy Document Mgt."
         TempDocSalesLine."Document No." := DocumentNo;
         TempDocSalesLine."Line No." := DocumentLineNo;
         TempDocSalesLine."Shipment Line No." := BufferLineNo;
-        TempDocSalesLine.Insert;
+        TempDocSalesLine.Insert();
     end;
 
     local procedure GetSalesLineNo(var TempDocSalesLine: Record "Sales Line" temporary; BufferLineNo: Integer): Integer
@@ -7027,7 +7049,7 @@ codeunit 6620 "Copy Document Mgt."
         TempDocPurchaseLine."Document No." := DocumentNo;
         TempDocPurchaseLine."Line No." := DocumentLineNo;
         TempDocPurchaseLine."Receipt Line No." := BufferLineNo;
-        TempDocPurchaseLine.Insert;
+        TempDocPurchaseLine.Insert();
     end;
 
     local procedure GetPurchLineNo(var TempDocPurchaseLine: Record "Purchase Line" temporary; BufferLineNo: Integer): Integer
@@ -7067,7 +7089,7 @@ codeunit 6620 "Copy Document Mgt."
         if ReservationEntry.FindSet then
             repeat
                 TempReservationEntry := ReservationEntry;
-                TempReservationEntry.Insert;
+                TempReservationEntry.Insert();
             until ReservationEntry.Next = 0;
 
         if TempItemLedgerEntry.FindSet then
@@ -7076,19 +7098,18 @@ codeunit 6620 "Copy Document Mgt."
                 TempTrackingSpecification."Item No." := TempItemLedgerEntry."Item No.";
                 TempTrackingSpecification."Location Code" := TempItemLedgerEntry."Location Code";
                 TempTrackingSpecification."Quantity (Base)" := TempItemLedgerEntry.Quantity;
-                TempTrackingSpecification."Serial No." := TempItemLedgerEntry."Serial No.";
-                TempTrackingSpecification."Lot No." := TempItemLedgerEntry."Lot No.";
+                TempTrackingSpecification.CopyTrackingFromItemledgEntry(TempItemLedgerEntry);
                 TempTrackingSpecification."Warranty Date" := TempItemLedgerEntry."Warranty Date";
                 TempTrackingSpecification."Expiration Date" := TempItemLedgerEntry."Expiration Date";
-                TempTrackingSpecification.Insert;
+                TempTrackingSpecification.Insert();
             until TempItemLedgerEntry.Next = 0;
 
         if TempTrackingSpecification.FindSet then
             repeat
                 if GetItemTrackingCode(ItemTrackingCode, TempTrackingSpecification."Item No.") then
                     ReservationEngineMgt.AddItemTrackingToTempRecSet(
-                      TempReservationEntry, TempTrackingSpecification, TempTrackingSpecification."Quantity (Base)", QtyToAddAsBlank,
-                      ItemTrackingCode."SN Specific Tracking", ItemTrackingCode."Lot Specific Tracking");
+                        TempReservationEntry, TempTrackingSpecification, TempTrackingSpecification."Quantity (Base)",
+                        QtyToAddAsBlank, ItemTrackingCode);
             until TempTrackingSpecification.Next = 0;
     end;
 
@@ -7235,6 +7256,11 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateJobPlanningLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var JobContractEntryNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeSetShipmentDateInLine(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
     begin
     end;
@@ -7250,7 +7276,7 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeModifyPurchHeader(var ToPurchHeader: Record "Purchase Header"; FromDocType: Option; FromDocNo: Code[20]; IncludeHeader: Boolean; FromDocOccurenceNo: Integer; FromDocVersionNo: Integer)
+    local procedure OnBeforeModifyPurchHeader(var ToPurchHeader: Record "Purchase Header"; FromDocType: Option; FromDocNo: Code[20]; IncludeHeader: Boolean; FromDocOccurenceNo: Integer; FromDocVersionNo: Integer; RecalculateLines: Boolean)
     begin
     end;
 
@@ -7375,6 +7401,11 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopySalesHeaderDone(var ToSalesHeader: Record "Sales Header"; FromSalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCopySalesInvLine(var TempDocSalesLine: Record "Sales Line" temporary; var ToSalesHeader: Record "Sales Header"; var FromSalesLineBuf: Record "Sales Line"; var FromSalesInvLine: Record "Sales Invoice Line")
     begin
     end;
@@ -7406,6 +7437,11 @@ codeunit 6620 "Copy Document Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyPurchHeaderDone(var ToPurchaseHeader: Record "Purchase Header"; OldPurchaseHeader: Record "Purchase Header"; FromPurchaseHeader: Record "Purchase Header"; FromPurchRcptHeader: Record "Purch. Rcpt. Header"; FromPurchInvHeader: Record "Purch. Inv. Header"; ReturnShipmentHeader: Record "Return Shipment Header"; FromPurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; FromPurchaseHeaderArchive: Record "Purchase Header Archive")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyPurchHeaderDone(var ToPurchaseHeader: Record "Purchase Header"; FromPurchaseHeader: Record "Purchase Header")
     begin
     end;
 
@@ -7445,12 +7481,17 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterInitFromSalesLine(var FromSalesLine2: Record "Sales Line"; var FromSalesLineBuf: Record "Sales Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterProcessServContractLine(var ToServContractLine: Record "Service Contract Line"; FromServContractLine: Record "Service Contract Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterRecalculatePurchLine(var PurchaseLine: Record "Purchase Line")
+    local procedure OnAfterRecalculatePurchLine(var PurchaseLine: Record "Purchase Line"; var ToPurchHeader: Record "Purchase Header"; var FromPurchHeader: Record "Purchase Header"; var FromPurchLine: Record "Purchase Line"; var CopyThisLine: Boolean)
     begin
     end;
 
@@ -7570,7 +7611,7 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertToPurchLine(var ToPurchLine: Record "Purchase Line"; FromPurchLine: Record "Purchase Line"; FromDocType: Option; RecalcLines: Boolean; var ToPurchHeader: Record "Purchase Header")
+    local procedure OnBeforeInsertToPurchLine(var ToPurchLine: Record "Purchase Line"; FromPurchLine: Record "Purchase Line"; FromDocType: Option; RecalcLines: Boolean; var ToPurchHeader: Record "Purchase Header"; DocLineNo: Integer; var NexLineNo: Integer)
     begin
     end;
 
@@ -7595,7 +7636,7 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInsertToSalesLine(var ToSalesLine: Record "Sales Line"; FromSalesLine: Record "Sales Line"; RecalculateLines: Boolean)
+    local procedure OnAfterInsertToSalesLine(var ToSalesLine: Record "Sales Line"; FromSalesLine: Record "Sales Line"; RecalculateLines: Boolean; DocLineNo: Integer)
     begin
     end;
 
@@ -7605,12 +7646,17 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInsertToPurchLine(var ToPurchLine: Record "Purchase Line"; var FromPurchLine: Record "Purchase Line"; RecalculateLines: Boolean)
+    local procedure OnAfterInsertToPurchLine(var ToPurchLine: Record "Purchase Line"; var FromPurchLine: Record "Purchase Line"; RecalculateLines: Boolean; DocLineNo: Integer)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopySalesHeader(var ToSalesHeader: Record "Sales Header"; OldSalesHeader: Record "Sales Header"; FromSalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCleanSpecialOrderDropShipmentInSalesLine(var SalesLine: Record "Sales Line");
     begin
     end;
 
@@ -7625,7 +7671,7 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCopySalesLineFromSalesLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesInvLine: Record "Sales Invoice Line"; IncludeHeader: Boolean; RecalculateLines: Boolean; var TempDocSalesLine: Record "Sales Line" temporary; ToSalesHeader: Record "Sales Header"; FromSalesLineBuf: Record "Sales Line")
+    local procedure OnAfterCopySalesLineFromSalesLineBuffer(var ToSalesLine: Record "Sales Line"; FromSalesInvLine: Record "Sales Invoice Line"; IncludeHeader: Boolean; RecalculateLines: Boolean; var TempDocSalesLine: Record "Sales Line" temporary; ToSalesHeader: Record "Sales Header"; FromSalesLineBuf: Record "Sales Line"; var FromSalesLine2: Record "Sales Line")
     begin
     end;
 
@@ -7680,6 +7726,11 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeRecalculatePurchLine(var ToPurchHeader: Record "Purchase Header"; var ToPurchLine: Record "Purchase Line"; var FromPurchHeader: Record "Purchase Header"; var FromPurchLine: Record "Purchase Line"; var CopyThisLine: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCheckCopyFromSalesHeaderAvailOnAfterCheckItemAvailability(ToSalesHeader: Record "Sales Header"; ToSalesLine: Record "Sales Line"; FromSalesHeader: Record "Sales Header"; IncludeHeader: Boolean)
     begin
     end;
@@ -7710,7 +7761,7 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCopyArchSalesLineOnBeforeToSalesLineInsert(var ToSalesLine: Record "Sales Line"; FromSalesLineArchive: Record "Sales Line Archive"; RecalculateLines: Boolean)
+    local procedure OnCopyArchSalesLineOnBeforeToSalesLineInsert(var ToSalesLine: Record "Sales Line"; FromSalesLineArchive: Record "Sales Line Archive"; RecalculateLines: Boolean; var NextLineNo: Integer)
     begin
     end;
 
@@ -7720,7 +7771,7 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCopyArchPurchLineOnBeforeToPurchLineInsert(var ToPurchLine: Record "Purchase Line"; FromPurchLineArchive: Record "Purchase Line Archive"; RecalculateLines: Boolean)
+    local procedure OnCopyArchPurchLineOnBeforeToPurchLineInsert(var ToPurchLine: Record "Purchase Line"; FromPurchLineArchive: Record "Purchase Line Archive"; RecalculateLines: Boolean; var NextLineNo: Integer)
     begin
     end;
 
@@ -7756,6 +7807,11 @@ codeunit 6620 "Copy Document Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnCopyPurchLineOnBeforeCheckVATBusGroup(PurchaseLine: Record "Purchase Line"; var CheckVATBusGroup: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckItemAvailability(var ToSalesHeader: Record "Sales Header"; var ToSalesLine: Record "Sales Line"; var HideDialog: Boolean);
     begin
     end;
 
@@ -7805,6 +7861,11 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCopyPurchDocOnBeforeToPurchHeaderInsert(var ToPurchaseHeader: Record "Purchase Header"; FromPurchaseHeader: Record "Purchase Header"; MovNegLines: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCopyPurchDocOnBeforeUpdatePurchInvoiceDiscountValue(var ToPurchaseHeader: Record "Purchase Header"; FromDocType: Option; FromDocNo: Code[20]; FromDocOccurrenceNo: Integer; FromDocVersionNo: Integer; RecalculateLines: Boolean)
     begin
     end;
@@ -7841,6 +7902,11 @@ codeunit 6620 "Copy Document Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnCopySalesDocOnBeforeCopySalesDocReturnRcptLine(var FromReturnReceiptHeader: Record "Return Receipt Header"; var ToSalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopySalesDocOnBeforeToSalesHeaderInsert(var ToSalesHeader: Record "Sales Header"; FromSalesHeader: Record "Sales Header"; MoveNegLines: Boolean)
     begin
     end;
 
@@ -7890,12 +7956,22 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCopyPurchDocRcptLineOnAfterSetFilters(var ToPurchHeader: Record "Purchase Header"; var FromPurchRcptHeader: Record "Purch. Rcpt. Header"; var FromPurchRcptLine: Record "Purch. Rcpt. Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCopySalesDocReturnRcptLineOnAfterSetFilters(var ToSalesHeader: Record "Sales Header"; var FromReturnReceiptHeader: Record "Return Receipt Header"; var FromReturnReceiptLine: Record "Return Receipt Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnCopySalesDocSalesLineOnAfterSetFilters(FromSalesHeader: Record "Sales Header"; var FromSalesLine: Record "Sales Line"; var ToSalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyPurchDocPurchLineOnAfterSetFilters(FromPurchHeader: Record "Purchase Header"; var FromPurchLine: Record "Purchase Line"; var ToPurchHeader: Record "Purchase Header")
     begin
     end;
 
@@ -7950,6 +8026,21 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCopySalesInvLinesToDocOnAfterGetFromSalesInvHeader(var ToSalesHeader: Record "Sales Header"; FromSalesInvHeader: Record "Sales Invoice Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopySalesInvLinesToDocOnAfterInsertOldSalesDocNoLine(ToSalesHeader: Record "Sales Header"; var SkipCopyFromDescription: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopySalesInvLinesToDocOnBeforeInsertOldSalesDocNoLine(ToSalesHeader: Record "Sales Header"; var SkipCopyFromDescription: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCopySalesCrMemoLinesToDocOnBeforeCopySalesLine(ToSalesHeader: Record "Sales Header"; var FromSalesLine: Record "Sales Line")
     begin
     end;
@@ -7975,12 +8066,32 @@ codeunit 6620 "Copy Document Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnDeleteSalesLinesWithNegQtyOnAfterSetFilters(var FromSalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnSplitPstdSalesLinesPerILETransferFields(var FromSalesHeader: Record "Sales Header"; var FromSalesLine: Record "Sales Line"; var TempSalesLineBuf: Record "Sales Line" temporary; var ToSalesHeader: Record "Sales Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnUpdateSalesLineOnAfterRecalculateSalesLine(var ToSalesLine: Record "Sales Line"; FromSalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromSalesLineItemChargeAssignOnAfterValueEntryLoop(FromSalesHeader: Record "Sales Header"; ToSalesLine: Record "Sales Line"; ValueEntry: Record "Value Entry"; var TempToItemChargeAssignmentSales: Record "Item Charge Assignment (Sales)" temporary; var ToItemChargeAssignmentSales: Record "Item Charge Assignment (Sales)"; var ItemChargeAssgntNextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromPurchLineItemChargeAssignOnAfterValueEntryLoop(FromPurchHeader: Record "Purchase Header"; ToPurchLine: Record "Purchase Line"; ValueEntry: Record "Value Entry"; var TempToItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)" temporary; var ToItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)"; var ItemChargeAssgntNextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnLinkJobPlanningLineOnAfterJobPlanningLineModify(var JobPlanningLineInvoice: Record "Job Planning Line Invoice"; var JobPlanningLine: Record "Job Planning Line")
     begin
     end;
 }
