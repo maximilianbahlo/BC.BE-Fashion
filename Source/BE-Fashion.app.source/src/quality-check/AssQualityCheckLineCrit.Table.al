@@ -31,7 +31,7 @@ table 5407595 "Ass. Quality Check Line Crit."
             Caption = 'Item No.';
             TableRelation = Item;
         }
-        field(11; "Item Description"; Text[30])
+        field(11; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
@@ -60,7 +60,7 @@ table 5407595 "Ass. Quality Check Line Crit."
             Editable = false;
             FieldClass = FlowField;
         }
-        field(20; "Quality Check Type"; Code[10])
+        field(20; "Quality Check Type"; Code[20])
         {
             Caption = 'Quality Check Type';
             TableRelation = "Quality Check Type";
@@ -153,7 +153,7 @@ table 5407595 "Ass. Quality Check Line Crit."
             Caption = 'Quality Check Criteria';
             TableRelation = "Quality Check Criteria";
         }
-        field(61; "Quality Check Criteria Descr."; Text[30])
+        field(61; "Quality Check Criteria Descr."; Text[50])
         {
             CalcFormula = Lookup ("Quality Check Criteria".Description WHERE(Code = FIELD("Quality Check Criteria")));
             Caption = 'Quality Check Criteria Description';
@@ -171,7 +171,7 @@ table 5407595 "Ass. Quality Check Line Crit."
             OptionCaption = 'Item,Purch. Order,Whs. Receipt,Job';
             OptionMembers = Item,"Purch. Order","Whs. Receipt",Job;
         }
-        field(111; "Assigned Doc. No."; Code[10])
+        field(111; "Assigned Doc. No."; Code[20])
         {
             Caption = 'Assigned Doc. No.';
             TableRelation = IF ("Assigned Document Type" = CONST(Item)) Item

@@ -75,11 +75,11 @@ page 5407795 "Admeas. Prod. Recording"
         }
         area(factboxes)
         {
-            part(Control5079230; "Attachment Preview Part")
+            part(Control5079230; "Fashion Doc. Preview Part")
             {
                 SubPageLink = "Source Table" = CONST(5138689),
                               "Source Field 1" = FIELD("Admeas. Prod. Dev. Doc. No."),
-                              "Show on Card" = CONST(true);
+                              "Default Picture" = CONST(true);
                 SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
             }
             systempart(Control5079215; Links)
@@ -191,7 +191,7 @@ page 5407795 "Admeas. Prod. Recording"
         CurrPage.Editable(Status = Status::Open);
     end;
 
-        
+
     local procedure ToggleShowRef()
     var
         ShowRef_L: Boolean;

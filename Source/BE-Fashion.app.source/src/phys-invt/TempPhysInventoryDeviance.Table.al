@@ -30,7 +30,7 @@ table 5407534 "Temp. Phys. Inventory Deviance"
             trigger OnLookup()
             var
                 PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
-                PostPhysInvtOrderHeader_LT: Record "Post. Phys. Invt. Order Header";
+                PstdPhysInvtOrderHdr_LT: Record "Pstd. Phys. Invt. Order Hdr";
                 PhysInventoryOrder_LP: Page "Physical Inventory Order";
                 PostedPhysInvtOrder_LP: Page "Posted Phys. Invt. Order";
             begin
@@ -41,9 +41,9 @@ table 5407534 "Temp. Phys. Inventory Deviance"
                     PhysInventoryOrder_LP.RunModal();
                 end else
                     if "Source Type" = "Source Type"::"Post. Phys. Invt. Order" then begin
-                        PostPhysInvtOrderHeader_LT.Reset();
-                        PostPhysInvtOrderHeader_LT.SetRange("No.", "Source Doc. No");
-                        PostedPhysInvtOrder_LP.SetTableView(PostPhysInvtOrderHeader_LT);
+                        PstdPhysInvtOrderHdr_LT.Reset();
+                        PstdPhysInvtOrderHdr_LT.SetRange("No.", "Source Doc. No");
+                        PostedPhysInvtOrder_LP.SetTableView(PstdPhysInvtOrderHdr_LT);
                         PostedPhysInvtOrder_LP.RunModal();
                     end;
             end;
@@ -85,7 +85,7 @@ table 5407534 "Temp. Phys. Inventory Deviance"
         {
             Caption = 'Size Run';
         }
-        field(12; "Item Description"; Text[50])
+        field(12; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
@@ -138,7 +138,7 @@ table 5407534 "Temp. Phys. Inventory Deviance"
             Caption = 'Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
-            TableRelation = "Colours Assigned";
+            TableRelation = "Colours Assigned"."Colour Code" where ("Item No." = Field("Item No."));
         }
         field(21; Level; Option)
         {

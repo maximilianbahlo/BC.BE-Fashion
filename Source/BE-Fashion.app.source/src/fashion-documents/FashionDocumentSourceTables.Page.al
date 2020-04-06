@@ -1,6 +1,5 @@
 page 5232722 "Fashion Document Source Tables"
 {
-    // BEDAV DAN 15.04.2014 Erstellt für FDOC
 
     Caption = 'Fashion Document Source Tables';
     PageType = List;
@@ -15,6 +14,7 @@ page 5232722 "Fashion Document Source Tables"
             {
                 field("Source Table No."; "Source Table No.")
                 {
+                    ToolTip = 'Specifies the table id where fashion documents should be attached.';
 
                     trigger OnValidate()
                     begin
@@ -23,35 +23,30 @@ page 5232722 "Fashion Document Source Tables"
                 }
                 field(TableCaption; TableCaption_G)
                 {
+                    ToolTip = 'Specifies the caption of the source table.';
                     Caption = 'Table Caption';
                     Editable = false;
                     Enabled = false;
                 }
-                field("Path per Record Key"; "Path per Record Key")
-                {
-                    Editable = IsNotEmbed_G;
-                }
                 field("Document Storage Type"; "Document Storage Type")
                 {
-                }
-                field("Path for Attachments"; "Path for Attachments")
-                {
-                    Editable = IsNotEmbed_G;
-                }
-                field("Save with original file name"; "Save with original file name")
-                {
+                    ToolTip = 'Specifies the storage type of the file.';
                 }
                 field("Show Colour Code"; "Show Colour Code")
                 {
+                    ToolTip = 'Specifies if the colour code is visible in the fashion document list.';
                 }
                 field("Show Output Sequence"; "Show Output Sequence")
                 {
+                    ToolTip = 'Specifies if the output sequence is visible in the fashion document list.';
                 }
                 field("Use Media on Source Table"; "Use Media on Source Table")
                 {
+                    ToolTip = 'Specifies if the default image will also be stored on the media field of the item an colours assigned table.';
                 }
-                field("Delete Tenant Media Blob"; "Delete Tenant Media Blob")
+                field("Shrink Media on Source Table"; "Shrink Media on Source Table")
                 {
+                    ToolTip = 'Specifies if the default picture that is transfered to the item and colours assigned table will be shrinked to save storage space.';
                 }
             }
         }
@@ -75,11 +70,12 @@ page 5232722 "Fashion Document Source Tables"
                 Caption = 'Fashion Doc. Source Tables';
                 action(DocTypes)
                 {
-                    Caption = 'Fashion Document Types';
-                    Image = AssemblyBOM;
+                    Caption = 'Assigned Attachment Types';
+                    Image = EditList;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ToolTip = 'Show the assigned attachment types.';
 
                     trigger OnAction()
                     var

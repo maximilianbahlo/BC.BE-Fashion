@@ -37,11 +37,10 @@ table 5138701 Accessories
             //TestTableRelation = false;
             ValidateTableRelation = false;
         }
-        field(5; "Producer Name"; Text[50])
+        field(5; "Producer Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD(Producer)));
             Caption = 'Producer Name';
-            Description = 'BEDAV FD 30.05.16 Text30 -> Text50';
             Editable = false;
             FieldClass = FlowField;
         }

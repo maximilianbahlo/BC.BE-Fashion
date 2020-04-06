@@ -206,12 +206,18 @@ page 5407804 "Inventory Matrix Restacking"
         }
         area(factboxes)
         {
-            part(AttachmentPreviewPart; "Attachment Preview Part")
+            // part(AttachmentPreviewPart; "Attachment Preview Part")
+            // {
+            //     Caption = 'Preview';
+            //     Provider = MatrixSub;
+            //     SubPageLink = "Item Filter" = FIELD("Item No."),
+            //                   "Colour Filter" = FIELD(Colour);
+            // }
+            part(ItemPicturePart; "Item Picture")
             {
-                Caption = 'Preview';
                 Provider = MatrixSub;
-                SubPageLink = "Item Filter" = FIELD("Item No."),
-                              "Colour Filter" = FIELD(Colour);
+                SubPageLink = "No." = FIELD("Item No.");
+                SubPageView = SORTING("No.");
             }
             part(Control5079240; "Fashion Item Detail Part")
             {
@@ -464,7 +470,6 @@ page 5407804 "Inventory Matrix Restacking"
     begin
         Restacking_Quantity := 1;
         CurrPage.MatrixSub.Page.SetRestacking(Restacking_Type, Restacking_Quantity);
-        CurrPage.AttachmentPreviewPart.Page.SetFlowFilterMode(true);
         ShowInventory_G := true;
     end;
 

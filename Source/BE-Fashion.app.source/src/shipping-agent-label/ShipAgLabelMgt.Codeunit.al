@@ -175,7 +175,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
         NextCounter_L: Integer;
         CODAmount_L: Decimal;
-        CODText_L: Text;
+        CODText_L: Text[100];
         ShippingLabelLbl: Label '%1 Shipping Label', Comment = '%1';
         WhseShipLbl: Label 'Whse.Ship.: %1', Comment = '%1';
         ExportDocumentLbl: Label '%1 Export Document', Comment = '%1';
@@ -349,7 +349,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         PackageHeaderArchive_LT: Record "Package Header Archive";
         NextCounter_L: Integer;
         CODAmount_L: Decimal;
-        CODText_L: Text;
+        CODText_L: Text[100];
         ShippingLabelLbl: Label '%1 Shipping Label', Comment = '%1';
         WHSShipLbl: Label 'Whse.Ship.: %1', Comment = '%1';
         ExportDocumentLbl: Label '%1 Export Document', Comment = '%1';
@@ -551,7 +551,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         ShipToLocation_LT: Record Location;
         NextCounter_L: Integer;
         CODAmount_L: Decimal;
-        CODText_L: Text;
+        CODText_L: Text[100];
         ShippingLabelLbl: Label '%1 Shipping Label', Comment = '%1';
         ReceiptNoLbl: Label 'Receipt no.: %1', Comment = '%1';
         ExportDocumentLbl: Label '%1 Export Document', Comment = '%1';
@@ -1483,7 +1483,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             TimeStamp_L := Format(WorkDate(), 0, '<Closing><Year><Month,2><Day,2>_') +
                            Format(Time(), 0, '<Hours24,2><Filler Character,0><Minutes,2><Filler Character,0>_<Seconds,2><Filler Character,0><Thousands,3><Filler Character,0>') + '_';
 
-        exit(TimeStamp_L + Name_P + Ext_P);
+        exit(CopyStr(TimeStamp_L + Name_P + Ext_P, 1, 250));
     end;
 
     [Scope('OnPrem')]
@@ -1581,7 +1581,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure DeleteNonPrintableCharacters(String_P: Text) NewString_R: Text
     var
-        TempBlob_LT: Record TempBlob;
+        TempBlob_LC: Codeunit "Temp Blob";
         BigT_L: BigText;
         InStream_L: InStream;
         OutStream_L: OutStream;
@@ -1592,13 +1592,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // diese Zeichen können ggf. bei Adressanlage aus Webshops in das System gelangen
         NewString_R := String_P;
         SaveText_L := String_P;
-        TempBlob_LT.Blob.CreateOutStream(OutStream_L, TextEncoding::MSDos);
+        TempBlob_LC.CreateOutStream(OutStream_L, TextEncoding::MSDos);
 
         BigT_L.AddText(NewString_R);
         BigT_L.GetSubText(NewString_R, 1);
         BigT_L.Write(OutStream_L);
 
-        TempBlob_LT.Blob.CreateInStream(InStream_L, TextEncoding::UTF8);
+        TempBlob_LC.CreateInStream(InStream_L, TextEncoding::UTF8);
         InStream_L.ReadText(NewString_R);
 
         while StopIt_L = false do begin
@@ -1633,7 +1633,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetCountryIsoCode(CountryCode_P: Code[10]): Text
+    procedure GetCountryIsoCode(CountryCode_P: Code[10]): Text[250]
     var
         CountryRegion_LT: Record "Country/Region";
     begin
@@ -1648,7 +1648,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure DecUsFormat(Input_P: Decimal) Output_R: Text
+    procedure DecUsFormat(Input_P: Decimal) Output_R: Text[250]
     begin
         Output_R := Format(Input_P);
         if (StrPos(Output_R, '.') > 0) and
@@ -1681,7 +1681,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         exit(Input_P);
     end;
 
-    local procedure GetStreetNumber(var Address_P: Text; var StreetNo_P: Text)
+    local procedure GetStreetNumber(var Address_P: Text[50]; var StreetNo_P: Text)
     var
         BlankPos_L: Integer;
     begin
@@ -1694,14 +1694,14 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         if not (Address_P[BlankPos_L + 1] in ['1', '2', '3', '4', '5', '6', '7', '8', '9']) then
             exit;                                         // Hausnummer sollte mit einer Zahl beginnen
         StreetNo_P := CopyStr(Address_P, BlankPos_L + 1);
-        Address_P := CopyStr(Address_P, 1, BlankPos_L - 1);
+        Address_P := CopyStr(CopyStr(Address_P, 1, BlankPos_L - 1), 1, 50);
     end;
 
-    local procedure GetPhoneExt(var PhoneNo_P: Text; var ExtNo_P: Text; MaxPhoneNoLen_P: Integer; MaxExtLen_P: Integer)
+    local procedure GetPhoneExt(var PhoneNo_P: Text[30]; var ExtNo_P: Text[4]; MaxPhoneNoLen_P: Integer; MaxExtLen_P: Integer)
     var
         ExtPos_L: Integer;
         PosBuf_L: Integer;
-        ExtNo_L: Text;
+        ExtNo_L: Text[4];
     begin
         if PhoneNo_P = '' then
             exit;
@@ -1724,26 +1724,26 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             if MaxPhoneNoLen_P > 0 then begin
                 PhoneNo_P := DelChr(PhoneNo_P, '=', ' /-');
                 if StrLen(PhoneNo_P) > MaxPhoneNoLen_P then begin
-                    ExtNo_P := CopyStr(PhoneNo_P, MaxPhoneNoLen_P + 1);
-                    PhoneNo_P := CopyStr(PhoneNo_P, 1, MaxPhoneNoLen_P);
+                    ExtNo_P := CopyStr(PhoneNo_P, MaxPhoneNoLen_P + 1, 4);
+                    PhoneNo_P := CopyStr(CopyStr(PhoneNo_P, 1, MaxPhoneNoLen_P), 1, 30);
                 end;
             end;
         end else begin
-            ExtNo_L := CopyStr(PhoneNo_P, ExtPos_L + 1);
+            ExtNo_L := CopyStr(PhoneNo_P, ExtPos_L + 1, 4);
             if (MaxExtLen_P > 0) and (StrLen(ExtNo_L) > MaxExtLen_P) then begin
                 ExtNo_P := '';
                 PhoneNo_P := PhoneNo_P;
             end else begin
-                PhoneNo_P := CopyStr(PhoneNo_P, 1, ExtPos_L - 1);
+                PhoneNo_P := CopyStr(CopyStr(PhoneNo_P, 1, ExtPos_L - 1), 1, 30);
                 ExtNo_P := ExtNo_L;
             end;
         end;
 
         if (MaxPhoneNoLen_P > 0) and (StrLen(PhoneNo_P) > MaxPhoneNoLen_P) then
-            PhoneNo_P := CopyStr(PhoneNo_P, 1, MaxPhoneNoLen_P);
+            PhoneNo_P := CopyStr(CopyStr(PhoneNo_P, 1, MaxPhoneNoLen_P), 1, 30);
 
         if (MaxExtLen_P > 0) and (StrLen(ExtNo_P) > MaxExtLen_P) then
-            ExtNo_P := CopyStr(ExtNo_P, 1, MaxExtLen_P);
+            ExtNo_P := CopyStr(CopyStr(ExtNo_P, 1, MaxExtLen_P), 1, 4);
     end;
 
     local procedure GetCurrCode(CurrCode_P: Code[10]): Code[10]
@@ -1891,7 +1891,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure SetUrl(Code_P: Code[20]; Url_P: Text)
+    procedure SetUrl(Code_P: Code[20]; Url_P: Text[250])
     var
         ShipAgLabelUrl_LT: Record "Ship. Ag. Label URL";
     begin
@@ -1925,7 +1925,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure FolderSelection(var FolderPath_P: Text; MaxLen_P: Integer)
+    procedure FolderSelection(var FolderPath_P: Text[250]; MaxLen_P: Integer)
     // var
     // ShellControl_L: Automation;
     // SelectedFolder_L: Automation;
@@ -2002,7 +2002,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure EventJnlFinish(var EDIEventJournal_PT: Record "EDI Event Journal"; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileName_P: Text)
+    procedure EventJnlFinish(var EDIEventJournal_PT: Record "EDI Event Journal"; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileName_P: Text[250])
     var
         EDISetup_LT: Record "EDI Setup";
         EDIMgt_LC: Codeunit "EDI Mgt.";
@@ -2186,7 +2186,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure ConvChar(Value_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") ConvValue_R: Text
+    procedure ConvChar(Value_P: Text[50]; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") ConvValue_R: Text[50]
+    var
+        ConvValue_L: Text;
     begin
         ConvValue_R := Value_P;
         case InterfaceType_P of
@@ -2204,230 +2206,232 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                 ;
             InterfaceType_P::UPS:
                 begin
-                    ConvValue_R := StrReplace(ConvValue_R, '–', '-');
-                    ConvValue_R := StrReplace(ConvValue_R, '&', 'und');
-                    ConvValue_R := StrReplace(ConvValue_R, '¦', ':');
-                    ConvValue_R := StrReplace(ConvValue_R, '¨', '-');
-                    ConvValue_R := StrReplace(ConvValue_R, '¯', '-');
-                    ConvValue_R := StrReplace(ConvValue_R, '´', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '’', ',');
-                    ConvValue_R := StrReplace(ConvValue_R, '“', '"');
-                    ConvValue_R := StrReplace(ConvValue_R, '”', '"');
-                    ConvValue_R := StrReplace(ConvValue_R, '„', '"');
-                    ConvValue_R := StrReplace(ConvValue_R, '÷', ':');
-                    ConvValue_R := StrReplace(ConvValue_R, '°', '');
-                    ConvValue_R := StrReplace(ConvValue_R, 'µ', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, '·', '.');
-                    ConvValue_R := StrReplace(ConvValue_R, '²', '2');
-                    ConvValue_R := StrReplace(ConvValue_R, '³', '3');
-                    ConvValue_R := StrReplace(ConvValue_R, '¾', '3/4');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ª', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, 'á', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Á', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, 'à', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, 'À', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, 'â', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Â', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ä', 'ae');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ä', 'AE');
-                    ConvValue_R := StrReplace(ConvValue_R, 'a', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, 'A', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ã', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ã', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, 'å', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Å', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, 'a', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, 'A', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, 'æ', 'ae');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Æ', 'AE');
-                    ConvValue_R := StrReplace(ConvValue_R, 'c', 'c');
-                    ConvValue_R := StrReplace(ConvValue_R, 'C', 'C');
-                    ConvValue_R := StrReplace(ConvValue_R, 'c', 'c');
-                    ConvValue_R := StrReplace(ConvValue_R, 'C', 'C');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ç', 'c');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ç', 'C');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '%');
-                    ConvValue_R := StrReplace(ConvValue_R, 'd', 'd');
-                    ConvValue_R := StrReplace(ConvValue_R, 'd', 'D');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ð', 'D');
-                    ConvValue_R := StrReplace(ConvValue_R, 'é', 'e');
-                    ConvValue_R := StrReplace(ConvValue_R, 'É', 'E');
-                    ConvValue_R := StrReplace(ConvValue_R, 'è', 'e');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ê', 'e');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ë', 'e');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ë', 'E');
-                    ConvValue_R := StrReplace(ConvValue_R, 'e', 'e');
-                    ConvValue_R := StrReplace(ConvValue_R, 'E', 'E');
-                    ConvValue_R := StrReplace(ConvValue_R, 'e', 'e');
-                    ConvValue_R := StrReplace(ConvValue_R, 'E', 'E');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ƒ', 'f');
-                    ConvValue_R := StrReplace(ConvValue_R, 'g', 'g');
-                    ConvValue_R := StrReplace(ConvValue_R, 'í', 'i');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Í', 'i');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ì', 'i');
-                    ConvValue_R := StrReplace(ConvValue_R, 'î', 'i');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ï', 'i');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ï', 'I');
-                    ConvValue_R := StrReplace(ConvValue_R, 'l', 'I');
-                    ConvValue_R := StrReplace(ConvValue_R, 'L', 'L');
-                    ConvValue_R := StrReplace(ConvValue_R, 'n', 'n');
-                    ConvValue_R := StrReplace(ConvValue_R, 'l', 'w');
-                    ConvValue_R := StrReplace(ConvValue_R, 'L', 'W');
-                    ConvValue_R := StrReplace(ConvValue_R, 'N', 'N');
-                    ConvValue_R := StrReplace(ConvValue_R, 'n', 'n');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ñ', 'n');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ñ', 'N');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'No');
-                    ConvValue_R := StrReplace(ConvValue_R, 'º', '');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ó', 'o');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ó', 'O');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ò', 'o');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ô', 'o');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ô', 'O');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ö', 'oe');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ö', 'OE');
-                    ConvValue_R := StrReplace(ConvValue_R, 'õ', 'o');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Õ', 'O');
-                    ConvValue_R := StrReplace(ConvValue_R, 'o', 'o');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ø', 'oe');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ø', 'OE');
-                    ConvValue_R := StrReplace(ConvValue_R, 'r', 'r');
-                    ConvValue_R := StrReplace(ConvValue_R, 'R', 'R');
-                    ConvValue_R := StrReplace(ConvValue_R, 's', 's');
-                    ConvValue_R := StrReplace(ConvValue_R, 'S', 'S');
-                    ConvValue_R := StrReplace(ConvValue_R, 'š', 's');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Š', 'S');
-                    ConvValue_R := StrReplace(ConvValue_R, 's', 's');
-                    ConvValue_R := StrReplace(ConvValue_R, 'S', 'S');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ß', 'ss');
-                    ConvValue_R := StrReplace(ConvValue_R, 't', 't');
-                    ConvValue_R := StrReplace(ConvValue_R, 'T', 'T');
-                    ConvValue_R := StrReplace(ConvValue_R, '™', '(TM)');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ú', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ú', 'U');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ù', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, 'û', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ü', 'ue');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ü', 'UE');
-                    ConvValue_R := StrReplace(ConvValue_R, 'u', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, 'U', 'U');
-                    ConvValue_R := StrReplace(ConvValue_R, 'u', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, 'u', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, 'U', 'U');
-                    ConvValue_R := StrReplace(ConvValue_R, 'u', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ý', 'y');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ý', 'Y');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ÿ', 'y');
-                    ConvValue_R := StrReplace(ConvValue_R, 'z', 'z');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Z', 'Z');
-                    ConvValue_R := StrReplace(ConvValue_R, 'z', 'z');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Z', 'Z');
-                    ConvValue_R := StrReplace(ConvValue_R, 'ž', 'z');
-                    ConvValue_R := StrReplace(ConvValue_R, 'Ž', 'Z');
-                    ConvValue_R := StrReplace(ConvValue_R, 'a', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'B');
-                    ConvValue_R := StrReplace(ConvValue_R, 'd', 'b');
-                    ConvValue_R := StrReplace(ConvValue_R, 'e', 'g');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'E');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'N');
-                    ConvValue_R := StrReplace(ConvValue_R, 'T', 'O');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'l');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'k');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'M');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'v');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'N');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'o');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'O');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'P');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'r');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'R');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'c');
-                    ConvValue_R := StrReplace(ConvValue_R, 'S', 'S');
-                    ConvValue_R := StrReplace(ConvValue_R, 't', 't');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'Y');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'a');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'A');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'b');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'B');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'w');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'W');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'g');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'G');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'd');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'D');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'e');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'E');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'e');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'E');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'je');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'JE');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'sch');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'SCH');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 's');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'S');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'i');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'I');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'i');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'I');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ji');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'JI');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'j');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'J');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'k');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'K');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'l');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'L');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'm');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'M');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'n');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'N');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'o');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'O');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'p');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'P');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'r');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'R');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 's');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'S');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 't');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'T');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'u');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'U');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'f');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'F');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ch');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'CH');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'z');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'Z');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'tsch');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'TSCH');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'sch');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'SCH');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'schtsch');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'SCHTSCH');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', '');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ä');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'Ä');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ju');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'JU');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'ja');
-                    ConvValue_R := StrReplace(ConvValue_R, '?', 'JA');
+                    ConvValue_L := StrReplace(ConvValue_R, '–', '-');
+                    ConvValue_L := StrReplace(ConvValue_R, '&', 'und');
+                    ConvValue_L := StrReplace(ConvValue_R, '¦', ':');
+                    ConvValue_L := StrReplace(ConvValue_R, '¨', '-');
+                    ConvValue_L := StrReplace(ConvValue_R, '¯', '-');
+                    ConvValue_L := StrReplace(ConvValue_R, '´', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '’', ',');
+                    ConvValue_L := StrReplace(ConvValue_R, '“', '"');
+                    ConvValue_L := StrReplace(ConvValue_R, '”', '"');
+                    ConvValue_L := StrReplace(ConvValue_R, '„', '"');
+                    ConvValue_L := StrReplace(ConvValue_R, '÷', ':');
+                    ConvValue_L := StrReplace(ConvValue_R, '°', '');
+                    ConvValue_L := StrReplace(ConvValue_R, 'µ', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, '·', '.');
+                    ConvValue_L := StrReplace(ConvValue_R, '²', '2');
+                    ConvValue_L := StrReplace(ConvValue_R, '³', '3');
+                    ConvValue_L := StrReplace(ConvValue_R, '¾', '3/4');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ª', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, 'á', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Á', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, 'à', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, 'À', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, 'â', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Â', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ä', 'ae');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ä', 'AE');
+                    ConvValue_L := StrReplace(ConvValue_R, 'a', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, 'A', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ã', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ã', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, 'å', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Å', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, 'a', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, 'A', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, 'æ', 'ae');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Æ', 'AE');
+                    ConvValue_L := StrReplace(ConvValue_R, 'c', 'c');
+                    ConvValue_L := StrReplace(ConvValue_R, 'C', 'C');
+                    ConvValue_L := StrReplace(ConvValue_R, 'c', 'c');
+                    ConvValue_L := StrReplace(ConvValue_R, 'C', 'C');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ç', 'c');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ç', 'C');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '%');
+                    ConvValue_L := StrReplace(ConvValue_R, 'd', 'd');
+                    ConvValue_L := StrReplace(ConvValue_R, 'd', 'D');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ð', 'D');
+                    ConvValue_L := StrReplace(ConvValue_R, 'é', 'e');
+                    ConvValue_L := StrReplace(ConvValue_R, 'É', 'E');
+                    ConvValue_L := StrReplace(ConvValue_R, 'è', 'e');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ê', 'e');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ë', 'e');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ë', 'E');
+                    ConvValue_L := StrReplace(ConvValue_R, 'e', 'e');
+                    ConvValue_L := StrReplace(ConvValue_R, 'E', 'E');
+                    ConvValue_L := StrReplace(ConvValue_R, 'e', 'e');
+                    ConvValue_L := StrReplace(ConvValue_R, 'E', 'E');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ƒ', 'f');
+                    ConvValue_L := StrReplace(ConvValue_R, 'g', 'g');
+                    ConvValue_L := StrReplace(ConvValue_R, 'í', 'i');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Í', 'i');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ì', 'i');
+                    ConvValue_L := StrReplace(ConvValue_R, 'î', 'i');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ï', 'i');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ï', 'I');
+                    ConvValue_L := StrReplace(ConvValue_R, 'l', 'I');
+                    ConvValue_L := StrReplace(ConvValue_R, 'L', 'L');
+                    ConvValue_L := StrReplace(ConvValue_R, 'n', 'n');
+                    ConvValue_L := StrReplace(ConvValue_R, 'l', 'w');
+                    ConvValue_L := StrReplace(ConvValue_R, 'L', 'W');
+                    ConvValue_L := StrReplace(ConvValue_R, 'N', 'N');
+                    ConvValue_L := StrReplace(ConvValue_R, 'n', 'n');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ñ', 'n');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ñ', 'N');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'No');
+                    ConvValue_L := StrReplace(ConvValue_R, 'º', '');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ó', 'o');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ó', 'O');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ò', 'o');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ô', 'o');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ô', 'O');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ö', 'oe');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ö', 'OE');
+                    ConvValue_L := StrReplace(ConvValue_R, 'õ', 'o');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Õ', 'O');
+                    ConvValue_L := StrReplace(ConvValue_R, 'o', 'o');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ø', 'oe');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ø', 'OE');
+                    ConvValue_L := StrReplace(ConvValue_R, 'r', 'r');
+                    ConvValue_L := StrReplace(ConvValue_R, 'R', 'R');
+                    ConvValue_L := StrReplace(ConvValue_R, 's', 's');
+                    ConvValue_L := StrReplace(ConvValue_R, 'S', 'S');
+                    ConvValue_L := StrReplace(ConvValue_R, 'š', 's');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Š', 'S');
+                    ConvValue_L := StrReplace(ConvValue_R, 's', 's');
+                    ConvValue_L := StrReplace(ConvValue_R, 'S', 'S');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ß', 'ss');
+                    ConvValue_L := StrReplace(ConvValue_R, 't', 't');
+                    ConvValue_L := StrReplace(ConvValue_R, 'T', 'T');
+                    ConvValue_L := StrReplace(ConvValue_R, '™', '(TM)');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ú', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ú', 'U');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ù', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, 'û', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ü', 'ue');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ü', 'UE');
+                    ConvValue_L := StrReplace(ConvValue_R, 'u', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, 'U', 'U');
+                    ConvValue_L := StrReplace(ConvValue_R, 'u', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, 'u', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, 'U', 'U');
+                    ConvValue_L := StrReplace(ConvValue_R, 'u', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ý', 'y');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ý', 'Y');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ÿ', 'y');
+                    ConvValue_L := StrReplace(ConvValue_R, 'z', 'z');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Z', 'Z');
+                    ConvValue_L := StrReplace(ConvValue_R, 'z', 'z');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Z', 'Z');
+                    ConvValue_L := StrReplace(ConvValue_R, 'ž', 'z');
+                    ConvValue_L := StrReplace(ConvValue_R, 'Ž', 'Z');
+                    ConvValue_L := StrReplace(ConvValue_R, 'a', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'B');
+                    ConvValue_L := StrReplace(ConvValue_R, 'd', 'b');
+                    ConvValue_L := StrReplace(ConvValue_R, 'e', 'g');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'E');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'N');
+                    ConvValue_L := StrReplace(ConvValue_R, 'T', 'O');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'l');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'k');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'M');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'v');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'N');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'o');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'O');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'P');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'r');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'R');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'c');
+                    ConvValue_L := StrReplace(ConvValue_R, 'S', 'S');
+                    ConvValue_L := StrReplace(ConvValue_R, 't', 't');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'Y');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'a');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'A');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'b');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'B');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'w');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'W');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'g');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'G');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'd');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'D');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'e');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'E');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'e');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'E');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'je');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'JE');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'sch');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'SCH');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 's');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'S');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'i');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'I');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'i');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'I');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'ji');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'JI');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'j');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'J');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'k');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'K');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'l');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'L');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'm');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'M');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'n');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'N');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'o');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'O');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'p');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'P');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'r');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'R');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 's');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'S');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 't');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'T');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'u');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'U');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'f');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'F');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'ch');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'CH');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'z');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'Z');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'tsch');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'TSCH');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'sch');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'SCH');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'schtsch');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'SCHTSCH');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', '');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'ä');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'Ä');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'ju');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'JU');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'ja');
+                    ConvValue_L := StrReplace(ConvValue_R, '?', 'JA');
+
+                    ConvValue_R := CopyStr(ConvValue_L, 1, 50);
                 end;
         //InterfaceType_P::GLS : ;
         end;
     end;
 
     [Scope('OnPrem')]
-    procedure CheckMailAddr(MailInput_P: Text) CheckedMail_R: Text
+    procedure CheckMailAddr(MailInput_P: Text[80]) CheckedMail_R: Text[80]
     var
         EmailNotValidErr: Label 'E-Mail %1 is not valid.', Comment = '%1';
     begin
@@ -2436,9 +2440,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         CheckedMail_R := MailInput_P;
         CheckedMail_R := DelChr(CheckedMail_R, '=', ' ');
         if StrPos(CheckedMail_R, ';') > 0 then
-            CheckedMail_R := CopyStr(CheckedMail_R, 1, StrPos(CheckedMail_R, ';') - 1);
+            CheckedMail_R := CopyStr(CopyStr(CheckedMail_R, 1, StrPos(CheckedMail_R, ';') - 1), 1, 80);
         if StrPos(CheckedMail_R, ',') > 0 then
-            CheckedMail_R := CopyStr(CheckedMail_R, 1, StrPos(CheckedMail_R, ',') - 1);
+            CheckedMail_R := CopyStr(CopyStr(CheckedMail_R, 1, StrPos(CheckedMail_R, ',') - 1), 1, 80);
         if StrPos(CheckedMail_R, '@') = 0 then
             Error(EmailNotValidErr, CheckedMail_R);
         if StrPos(CopyStr(CheckedMail_R, StrPos(CheckedMail_R, '@') + 1), '.') = 0 then
@@ -2517,7 +2521,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             until PackageLineArchive_LT.Next() = 0;
     end;
 
-    local procedure GetShipmentNoByTracking(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; TrackingId_P: Text): Text
+    local procedure GetShipmentNoByTracking(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; TrackingId_P: Text): Text[30]
     var
         ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
     begin
@@ -2546,7 +2550,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             "Entry No." := 0; // autoincrement
             "Source Document" := SalBufferLine_PTT."Source Document";
             "Source No." := SalBufferLine_PTT."Source No.";
-            "Tracking-ID" := TrackingId_P;
+            "Tracking-ID" := CopyStr(TrackingId_P, 1, 30);
             "Shipment Number" := SalBufferLine_PTT."Response - Shipment Number";
             "Shipping Agent Code" := SalBufferHeader_PTT."Shipping Agent Code";
             "Shipping Agent Service Code" := SalBufferHeader_PTT."Shipping Agent Service Code";
@@ -3524,7 +3528,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure SetRequestHeaderValue(var HeaderValue_PTT: Record "Name/Value Buffer" temporary; Name_P: Text; Value_P: Text)
+    procedure SetRequestHeaderValue(var HeaderValue_PTT: Record "Name/Value Buffer" temporary; Name_P: Text[250]; Value_P: Text[250])
     begin
         if (Name_P = '') or (Value_P = '') then
             exit;
@@ -3545,9 +3549,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure SaveRequestToFile(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileNamePart_P: Text; var RequestText_P: BigText; FileExt_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") FileName_R: Text
+    procedure SaveRequestToFile(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileNamePart_P: Text; var RequestText_P: BigText; FileExt_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") FileName_R: Text[250]
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         InStream_L: InStream;
         InStream2_L: InStream;
         OutStream_L: OutStream;
@@ -3577,7 +3581,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             FindFirst();
             while FindSet() do begin
                 FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
-                TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
+                TempBlob_LC.CreateOutStream(OutStream_L);
                 Count_L := Count();
                 repeat
                     Index_L += 1;
@@ -3613,7 +3617,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
                 until Next() = 0;
 
-                TempBlob_LTT.Blob.CreateInStream(InStream_L);
+                TempBlob_LC.CreateInStream(InStream_L);
 
                 if SalSetup_PT."Archive Request Files" then
                     DownloadFileFromStream(InStream_L, FileName_R);
@@ -3629,9 +3633,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure SaveRestRequestToFile(var Parameter_P: Text; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileNamePart_P: Text; FileExt_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") FileName_R: Text
+    procedure SaveRestRequestToFile(var Parameter_P: Text; SalSetup_PT: Record "Ship. Ag. Label Setup"; FileNamePart_P: Text; FileExt_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") FileName_R: Text[250]
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         InStream_L: InStream;
         OutStream_L: OutStream;
     begin
@@ -3644,7 +3648,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
         FileName_R := GetFileName(TemporaryPath(), FileNamePart_P, FileExt_P, true);
 
-        TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_LC.CreateOutStream(OutStream_L);
         OutStream_L.WriteText(XmlEncodeSpecialChars(Parameter_P));
         // OutStream_L.WriteLine(); // Fehler "Unexpected end of file" bei UPS Multipack - auch bei anderen Webservices benötigt ?
 
@@ -3678,7 +3682,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text; Value_P: Text)
+    procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text[250]; Value_P: Text[250])
     var
         EntryNo_L: Integer;
         Level_L: Integer;
@@ -3702,7 +3706,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             Init();
             "Entry No." := EntryNo_L;
             "Line Type" := LineType_P;
-            "Node Name" := NodeName_P;
+            "Node Name" := CopyStr(NodeName_P, 1, 50);
             Level := Level_L;
 
             if StrLen(Value_P) > 250 then begin
@@ -3742,7 +3746,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure FindNode(var DotNet_XmlNode_PC: Codeunit DotNet_XmlNode_FN; var DotNet_XmlNode2_PC: Codeunit DotNet_XmlNode_FN; NodePath_P: Text[250]): Boolean
+    procedure FindNode(var DotNet_XmlNode_PC: Codeunit DotNet_XmlNode_FN; var DotNet_XmlNode2_PC: Codeunit DotNet_XmlNode_FN; NodePath_P: Text): Boolean
     var
         DotNet_XmlNamespaceManager_LC: Codeunit DotNet_XmlNamespaceManager_FN;
     begin
@@ -3755,7 +3759,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure FindNodeListNs(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; var DotNet_XmlNodeList_PC: Codeunit DotNet_XmlNodeList_FN; var DotNet_XmlNameTable_PC: Codeunit DotNet_XmlNameTable_FN; NodePath_P: Text[250]): Boolean
+    procedure FindNodeListNs(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; var DotNet_XmlNodeList_PC: Codeunit DotNet_XmlNodeList_FN; var DotNet_XmlNameTable_PC: Codeunit DotNet_XmlNameTable_FN; NodePath_P: Text): Boolean
     var
         DotNet_XmlNamespaceManager_LC: Codeunit DotNet_XmlNamespaceManager_FN;
     begin
@@ -3772,7 +3776,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure FindNodeList(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; var DotNet_XmlNodeList_PC: Codeunit DotNet_XmlNodeList_FN; NodePath_P: Text[250]): Boolean
+    procedure FindNodeList(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; var DotNet_XmlNodeList_PC: Codeunit DotNet_XmlNodeList_FN; NodePath_P: Text): Boolean
     var
         DotNet_XmlNamespaceManager_LC: Codeunit DotNet_XmlNamespaceManager_FN;
     begin
@@ -3847,6 +3851,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     procedure CheckBufferHeader(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; ShowError_P: Boolean): Boolean
     var
         ShippingAgent_LT: Record "Shipping Agent";
+        StreetNo_L: Text;
         UnknownCodeForErr: Label 'Unknown code %1 %2 for %3.', Comment = '%1 %2 %3';
         UnknownProductCodeErr: Label 'Unknown product code %1.', Comment = '%1';
         UnknownReturnProductCodeErr: Label 'Unknown return product code %1.', Comment = '%1';
@@ -3863,8 +3868,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             case "Interface Type" of
                 "Interface Type"::"DHL Intraship":
                     begin
-                        GetStreetNumber("To Address", "To Street No.");
-                        GetStreetNumber("From Address", "From Street No.");
+                        StreetNo_L := "To Street No.";
+                        GetStreetNumber("To Address", StreetNo_L);
+                        "To Street No." := CopyStr(StreetNo_L, 1, 30);
+                        StreetNo_L := "From Street No.";
+                        GetStreetNumber("From Address", StreetNo_L);
+                        "From Street No." := CopyStr(StreetNo_L, 1, 30);
+
                         if not ("DHL ProductCode" in ['BPI', 'EPI', 'EPN', 'EUP', 'EXI', 'EXP', 'OFP', 'RPN', '']) then begin
                             if ShowError_P then
                                 Error(UnknownProductCodeErr, "DHL ProductCode");
@@ -3876,15 +3886,19 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
                 "Interface Type"::"DHL Versenden":
                     begin
-                        GetStreetNumber("To Address", "To Street No.");
-                        GetStreetNumber("From Address", "From Street No.");
+                        StreetNo_L := "To Street No.";
+                        GetStreetNumber("To Address", StreetNo_L);
+                        "To Street No." := CopyStr(StreetNo_L, 1, 30);
+                        StreetNo_L := "From Street No.";
+                        GetStreetNumber("From Address", StreetNo_L);
+                        "From Street No." := CopyStr(StreetNo_L, 1, 30);
 
                         "To Name" := ConvChar("To Name", "Interface Type");
                         "To Name 2" := ConvChar("To Name 2", "Interface Type");
                         "To Contact" := ConvChar("To Contact", "Interface Type");
                         "To Address" := ConvChar("To Address", "Interface Type");
                         "To Address 2" := ConvChar("To Address 2", "Interface Type");
-                        "To City" := ConvChar("To City", "Interface Type");
+                        "To City" := CopyStr(ConvChar("To City", "Interface Type"), 1, 30);
 
                         if "DHL Retoure" then begin
                             if not ("DHL ProductCode" in ['V01PAK', 'V06PAK', 'V86PARCEL', 'V87PARCEL']) then begin
@@ -3950,10 +3964,10 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                         "To Name" := ConvChar("To Name", "Interface Type");
                         "To Name 2" := ConvChar("To Name 2", "Interface Type");
                         "To Contact" := ConvChar("To Contact", "Interface Type");
-                        "From Name" := XmlEncodeSpecialChars("From Name");
-                        "From Name 2" := XmlEncodeSpecialChars("From Name 2");
-                        "To Name" := XmlEncodeSpecialChars("To Name");
-                        "To Name 2" := XmlEncodeSpecialChars("To Name 2");
+                        "From Name" := CopyStr(XmlEncodeSpecialChars("From Name"), 1, 50);
+                        "From Name 2" := CopyStr(XmlEncodeSpecialChars("From Name 2"), 1, 50);
+                        "To Name" := CopyStr(XmlEncodeSpecialChars("To Name"), 1, 50);
+                        "To Name 2" := CopyStr(XmlEncodeSpecialChars("To Name 2"), 1, 50);
                         if StrLen("From Name") > 35 then
                             "From Name" := CopyStr("From Name", 1, 35);
                         if StrLen("From Name 2") > 35 then
@@ -3995,8 +4009,14 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             "To Country/Region Code" := 'DE';
                         if "From Country/Region Code" = '' then
                             "From Country/Region Code" := 'DE';
-                        GetStreetNumber("To Address", "To Street No.");
-                        GetStreetNumber("From Address", "From Street No.");
+                        
+                        StreetNo_L := "To Street No.";
+                        GetStreetNumber("To Address", StreetNo_L);
+                        "To Street No." := CopyStr(StreetNo_L, 1, 30);
+                        StreetNo_L := "From Street No.";
+                        GetStreetNumber("From Address", StreetNo_L);
+                        "From Street No." := CopyStr(StreetNo_L, 1, 30);
+
                         if SalBufferHeader_PTT."To Address 2" <> '' then
                             SalBufferHeader_PTT."To Address" :=
                               CopyStr(SalBufferHeader_PTT."To Address" + ' ' + SalBufferHeader_PTT."To Address 2", 1, 35);
@@ -4057,8 +4077,12 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
                 "Interface Type"::"DPD Cloud":
                     begin
-                        GetStreetNumber("To Address", "To Street No.");
-                        GetStreetNumber("From Address", "From Street No.");
+                        StreetNo_L := "To Street No.";
+                        GetStreetNumber("To Address", StreetNo_L);
+                        "To Street No." := CopyStr(StreetNo_L, 1, 30);
+                        StreetNo_L := "From Street No.";
+                        GetStreetNumber("From Address", StreetNo_L);
+                        "From Street No." := CopyStr(StreetNo_L, 1, 30);
                         if "To Country/Region Code" in ['USA', 'CAN', 'US', 'CA'] then begin
                             if ShowError_P then
                                 TestField("To County");
@@ -5539,7 +5563,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         end;
     end;
 
-    local procedure SetBufferHeaderToAdressPhoneNo(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; SourceTable_P: Option " ",Customer,Vendor,Location; SourceNo_P: Code[20]; SourceNo2_P: Code[20]; var PhoneNo_P: Text; var FaxNo_P: Text; var EMail_P: Text)
+    local procedure SetBufferHeaderToAdressPhoneNo(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; SourceTable_P: Option " ",Customer,Vendor,Location; SourceNo_P: Code[20]; SourceNo2_P: Code[20]; var PhoneNo_P: Text[30]; var FaxNo_P: Text[30]; var EMail_P: Text[80])
     var
         Customer_LT: Record Customer;
         ShiptoAddress_LT: Record "Ship-to Address";
@@ -5652,7 +5676,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         end;
     end;
 
-    local procedure SetBufferHeaderCODFields(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; PaymentMethod_P: Code[10]; CODAmount_P: Decimal; CODCurrency_P: Code[10]; BankNote_P: Text)
+    local procedure SetBufferHeaderCODFields(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; PaymentMethod_P: Code[10]; CODAmount_P: Decimal; CODCurrency_P: Code[10]; BankNote_P: Text[100])
     var
         PaymentMethod_LT: Record "Payment Method";
         BankAccount_LT: Record "Bank Account";
@@ -5701,7 +5725,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                (AssignedIncoterm_LT.Incoterm <> '') then
                 Incoterm := AssignedIncoterm_LT.Incoterm
             else
-                Incoterm := ShipmentMethod_P;
+                Incoterm := CopyStr(ShipmentMethod_P, 1, 3);
     end;
 
     local procedure SetBufferHeaderCustomsValue(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; VariantInputValue_PV: Variant; PackageNoFilter_P: Text)
@@ -5770,7 +5794,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             end;
     end;
 
-    local procedure SetBufferLineFields(var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; SourceDoc_PV: Variant; var NextLineNo_P: Integer; PackageNo_P: Code[20]; PackageWeight_P: Decimal; RefferenceNo_P: Text; RefferenceNo2_P: Text; ParcelContent_P: Text; TrackingID_P: Text)
+    local procedure SetBufferLineFields(var SalBufferLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary; var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; SourceDoc_PV: Variant; var NextLineNo_P: Integer; PackageNo_P: Code[20]; PackageWeight_P: Decimal; RefferenceNo_P: Text[30]; RefferenceNo2_P: Text[30]; ParcelContent_P: Text[30]; TrackingID_P: Text[30])
     begin
         if GlobalLineSpacer_G > 0 then
             NextLineNo_P += GlobalLineSpacer_G
@@ -5794,8 +5818,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
         // Sendungsnr. --> für Sendungsverfolgung
         if TrackingID_P <> '' then
-            SalBufferLine_PTT."Request - Shipment Number" :=
-              GetShipmentNoByTracking(SalBufferHeader_PTT, SalBufferLine_PTT, TrackingID_P);
+            SalBufferLine_PTT."Request - Shipment Number" := GetShipmentNoByTracking(SalBufferHeader_PTT, SalBufferLine_PTT, TrackingID_P);
         
         SetBufferLineSourceDoc(SalBufferLine_PTT, SourceDoc_PV);
         SalBufferLine_PTT.Insert();

@@ -155,7 +155,6 @@ table 5079252 "Price Management Line"
             var
                 PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
             begin
-                Clear(PriceManagementMgt_LC);
                 PriceManagementMgt_LC.UpdateDetailLines(Rec, FieldNo("Change Item Cards"));
             end;
         }
@@ -172,7 +171,6 @@ table 5079252 "Price Management Line"
             var
                 PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
             begin
-                Clear(PriceManagementMgt_LC);
                 PriceManagementMgt_LC.UpdateDetailLines(Rec, FieldNo("New Label Price (LCY)"));
             end;
         }
@@ -300,6 +298,8 @@ table 5079252 "Price Management Line"
                 Item_LT: Record Item;
                 PriceMgtDetailLine_LT: Record "Price Management Detail Line";
                 PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
+                Notification_L: Notification;
+                ItemAlreadyRecordedMsg: Label 'Item %1 is already recorded in Price Management %2.';
             begin
                 //BEDAV FD 18.12.15...
                 FashionSetup_LT.Get();
@@ -314,8 +314,10 @@ table 5079252 "Price Management Line"
                     PriceMgtDetailLine_LT.SetRange("Item No.", "Item No.");
                     if FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
                         PriceMgtDetailLine_LT.SetRange("Colour Code", "Colour Code");                                               //BEDAV FD 18.12.15
-                    if not PriceMgtDetailLine_LT.IsEmpty() then begin
-                        Message('Artikel %1 ist bereits in einer anderen Abschrift enthalten.', "Item No.");
+                    if PriceMgtDetailLine_LT.FindFirst() then begin
+                        Notification_L.Message := StrSubstNo(ItemAlreadyRecordedMsg, "Item No.", PriceMgtDetailLine_LT."Document No.");
+                        Notification_L.Scope := NotificationScope::LocalScope;
+                        Notification_L.Send();
                         "Perform Reduction" := false;
                         exit;
                     end;
@@ -348,7 +350,6 @@ table 5079252 "Price Management Line"
             var
                 PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
             begin
-                Clear(PriceManagementMgt_LC);
                 PriceManagementMgt_LC.UpdateDetailLines(Rec, FieldNo("Reduction Date"));
             end;
         }
@@ -453,7 +454,6 @@ table 5079252 "Price Management Line"
     var
         PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
     begin
-        Clear(PriceManagementMgt_LC);
         PriceManagementMgt_LC.DeleteDetailLines(Rec);
     end;
 

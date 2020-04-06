@@ -49,13 +49,12 @@ table 5407556 "Webshop Change Queue"
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
-        field(10; "Webshop Channel Description"; Code[20])
+        field(10; "Webshop Channel Description"; Text[50])
         {
             CalcFormula = Lookup ("Webshop Channel".Description WHERE(Code = FIELD("Webshop Channel Code")));
             Caption = 'Webshop Channel Description';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = "Webshop Channel".Code;
         }
         field(1000; "Sent Count"; Integer)
         {

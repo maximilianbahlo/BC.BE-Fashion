@@ -147,7 +147,7 @@ pageextension 5079218 "Transfer Order Ext" extends "Transfer Order"
 
         addfirst(factboxes)
         {
-            part(Control5079217; "Item Picture Part")
+            part(Control5079217; "Item Picture")
             {
                 Provider = TransferLines;
                 SubPageLink = "No." = FIELD("Item No.");

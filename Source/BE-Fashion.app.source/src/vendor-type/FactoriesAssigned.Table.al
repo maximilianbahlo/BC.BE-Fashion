@@ -29,7 +29,7 @@ table 5407728 "Factories Assigned"
                     Certified := Factory_LT."Factory Certified";
             end;
         }
-        field(3; "Factory Name"; Text[50])
+        field(3; "Factory Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Factory No.")));
             Caption = 'Factory Name';
@@ -40,7 +40,7 @@ table 5407728 "Factories Assigned"
         {
             Caption = 'Certified';
         }
-        field(5; "Vendor Name"; Text[50])
+        field(5; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';

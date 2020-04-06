@@ -81,7 +81,7 @@ pageextension 5079233 "Warehouse Receipt Ext" extends "Warehouse Receipt"
                 {
                     Importance = Promoted;
                 }
-                field("Transport Methode Desc."; "Transport Methode Desc.")
+                field("Transport Method Desc."; "Transport Method Desc.")
                 {
                 }
                 field("Transport Reference"; "Transport Reference")
@@ -138,7 +138,7 @@ pageextension 5079233 "Warehouse Receipt Ext" extends "Warehouse Receipt"
 
         addfirst(factboxes)
         {
-            part(Control5079217; "Item Picture Part")
+            part(Control5079217; "Item Picture")
             {
                 Provider = WhseReceiptLines;
                 SubPageLink = "No." = FIELD("Item No.");

@@ -608,7 +608,7 @@ page 5079331 "Sales Line Matrix"
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture Part")
+            part(Control1902175407; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;

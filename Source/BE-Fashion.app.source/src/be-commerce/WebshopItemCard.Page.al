@@ -258,7 +258,7 @@ page 5407558 "Webshop Item Card"
         }
         area(factboxes)
         {
-            part(Control5079207; "Item Picture Part")
+            part(Control5079207; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("No.");
                 Visible = true;
@@ -1003,7 +1003,6 @@ page 5407558 "Webshop Item Card"
                         //PromotedCategory = Process;
                         RunObject = Page "Posted Whse. Shipment Lines";
                         RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
                     }
                     action("Sales Shipments")
                     {
@@ -1014,7 +1013,6 @@ page 5407558 "Webshop Item Card"
                         //PromotedCategory = Process;
                         RunObject = Page "Posted Sales Shipment Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                     action("Posted Invoices")
                     {
@@ -1024,7 +1022,6 @@ page 5407558 "Webshop Item Card"
                         //PromotedCategory = Process;
                         RunObject = Page "Posted Sales Invoice Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", "Variant Code", "Bill-to Customer No.", Type);
                     }
                     action("Posted Credit Memos")
                     {
@@ -1034,7 +1031,6 @@ page 5407558 "Webshop Item Card"
                         //PromotedCategory = Process;
                         RunObject = Page "Posted Sales Credit Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                 }
             }
@@ -1135,7 +1131,6 @@ page 5407558 "Webshop Item Card"
                         Image = ShipmentLines;
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.", "Qty. Rcd. Not Invoiced", "Posting Date");
                     }
                     action(Action5079261)
                     {
@@ -1143,7 +1138,6 @@ page 5407558 "Webshop Item Card"
                         Image = PostedVendorBill;
                         RunObject = Page "Posted Purchase Invoice Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.", "Variant Code");
                     }
                     action(Action5079260)
                     {
@@ -1151,7 +1145,6 @@ page 5407558 "Webshop Item Card"
                         Image = Check;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                 }
             }

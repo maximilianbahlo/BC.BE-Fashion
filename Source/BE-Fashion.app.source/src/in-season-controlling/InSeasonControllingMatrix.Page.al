@@ -591,7 +591,7 @@ page 5232689 "In-Season Controlling Matrix"
         }
         area(factboxes)
         {
-            part(Control1117300004; "Item Picture Part")
+            part(Control1117300004; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
             }

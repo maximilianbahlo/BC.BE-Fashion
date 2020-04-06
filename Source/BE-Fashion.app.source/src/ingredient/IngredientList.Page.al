@@ -10,8 +10,7 @@ page 5232585 "Ingredient List"
     Editable = false;
     PageType = List;
     SourceTable = Item;
-    SourceTableView = SORTING(Ingredient, "Item Category Code")
-                      WHERE(Ingredient = CONST(true));
+    SourceTableView = WHERE(Ingredient = CONST(true));
     UsageCategory = Lists;
 
     layout
@@ -140,7 +139,7 @@ page 5232585 "Ingredient List"
         }
         area(factboxes)
         {
-            part(Control50001; "Item Picture Part")
+            part(Control50001; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");

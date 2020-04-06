@@ -66,6 +66,13 @@ page 5079216 "Assigned Colours"
             {
                 Visible = true;
             }
+            part(FashionDocPreviewPart; "Fashion Doc. Preview Part")
+            {
+                SubPageLink = "Source Table" = CONST(5079216),
+                              "Source Field 1" = FIELD("Item No."),
+                              "Source Field 2" = field("Colour Code"),
+                                "Default Picture" = CONST(true);
+            }
         }
     }
 

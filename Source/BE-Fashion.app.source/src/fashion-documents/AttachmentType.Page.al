@@ -14,9 +14,11 @@ page 5138705 "Attachment Type"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ToolTip = 'Specifies a code for the attachment type.';
                 }
                 field(Description; Description)
                 {
+                    ToolTip = 'Specifies a description for the attachment type.';
                 }
             }
         }

@@ -204,7 +204,7 @@ pageextension 5407723 "Phys. Inventory Recording Ext" extends "Phys. Inventory R
 
         addfirst(factboxes)
         {
-            part(Control5079207; "Item Picture Part")
+            part(Control5079207; "Item Picture")
             {
                 Provider = Lines;
                 SubPageLink = "No." = FIELD("Item No.");

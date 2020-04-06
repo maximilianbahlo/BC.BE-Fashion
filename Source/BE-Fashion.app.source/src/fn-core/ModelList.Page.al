@@ -6,7 +6,6 @@ page 5138689 "Model List"
     // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
     // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung - Anzeige Artikel- oder Farbbild
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
-    // beterna SKe 24.02.2020 "Attachment Preview Part", auskommentiert -> Client stürzt in AL ab
 
     Caption = 'Model List';
     CardPageID = "Model Card";
@@ -134,18 +133,9 @@ page 5138689 "Model List"
         }
         area(factboxes)
         {
-            part(Control1901181707; "Item Picture Part")
-            {
-                SubPageLink = "No." = FIELD("No.");
-                // Visible = (NOT ShowColourPicture_G);
-            }
-            // part(AttachmentPreviewPart; "Attachment Preview Part")
+            // part(Control1901181707; "Item Picture")
             // {
-            //     Caption = 'Preview';
-            //     Provider = Control1905559407;
-            //     SubPageLink = "Item Filter" = FIELD("Item No."),
-            //                   "Colour Filter" = FIELD("Colour Code");
-            //     Visible = ShowColourPicture_G;
+            //     SubPageLink = "No." = FIELD("No.");                
             // }
             part(Control1905559407; "Model Assigned Colours FactBox")
             {
@@ -1066,7 +1056,6 @@ page 5138689 "Model List"
                         Caption = 'Shipments';
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.", "Qty. Rcd. Not Invoiced", "Posting Date");
                     }
                     action("Posted Invoices")
                     {
@@ -1080,7 +1069,6 @@ page 5138689 "Model List"
                         Caption = 'Posted Credit Memos';
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                     action("Posted Advices")
                     {
@@ -1088,7 +1076,6 @@ page 5138689 "Model List"
                         Image = ViewDocumentLine;
                         RunObject = Page "Posted Advice Lines";
                         RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size);
                     }
                 }
             }
@@ -1183,11 +1170,6 @@ page 5138689 "Model List"
     begin
         ShowDim_FN();
         SetActionsVisible(Rec);
-    end;
-
-    trigger OnOpenPage()
-    begin
-        // CurrPage.AttachmentPreviewPart.Page.SetFlowFilterMode(true); // beterna DAN 27.07.17
     end;
 
     var

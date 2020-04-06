@@ -190,7 +190,7 @@ report 5079398 "Transfer Shipment FN"
                     column(ColourDescription_TransferShipmentLine; "Colour Description")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -245,8 +245,10 @@ report 5079398 "Transfer Shipment FN"
                     var
                         SizesAssigned_LT: Record "Sizes Assigned";
                         CreateVariantsandmore_LC: Codeunit "Create Variants and more";
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                     begin
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
@@ -258,18 +260,17 @@ report 5079398 "Transfer Shipment FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if Item_GT.Get("Item No.") then
                             if PrintItemPicture_G then begin
                                 RecRef_LTR.GetTable(Item_GT);
-                                if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; // begin
-                                    //BEDAV HW 12.09.16...
-                                    /*statt:
-                                      //Item_GT.CALCFIELDS(Picture);
-                                      //TempBlob_GTT.Blob := Item_GT.Picture;
-                                    */
-                                    //...BEDAV HW 12.09.16
-                                //end;
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
                             end;
                         // ... FN TB 12.08.14
 
@@ -561,7 +562,7 @@ report 5079398 "Transfer Shipment FN"
                     column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
                     {
                     }
-                    column(MatrixLine_Picture_Item; TempBlob_GTT.Blob)
+                    column(MatrixLine_Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(PrintSecondMatrixLine; PrintSecondMatrixLine_G)
@@ -648,8 +649,10 @@ report 5079398 "Transfer Shipment FN"
 
                     trigger OnAfterGetRecord()
                     var
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                     begin
                         if Number = 1 then
                             TempPrintMatrixContainer_GTT.FindSet()
@@ -662,18 +665,17 @@ report 5079398 "Transfer Shipment FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                             if PrintItemPicture_G then begin
                                 RecRef_LTR.GetTable(Item_GT);
-                                if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; // begin
-                                    //BEDAV HW 12.09.16...
-                                    //statt:
-                                    //Item_GT.CALCFIELDS(Picture);
-                                    //TempBlob_GTT.Blob := Item_GT.Picture;
-                                    //
-                                    //...BEDAV HW 12.09.16
-                                // end;
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
                             end;
                         // ... FN TB 12.08.14
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, '');
@@ -829,7 +831,8 @@ report 5079398 "Transfer Shipment FN"
         TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
         TransferShipmentLine_GT: Record "Transfer Shipment Line";
         Item_GT: Record Item;
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
         FormatAddr: Codeunit "Format Address";
         TransferFromAddr: array[8] of Text[50];
         TransferToAddr: array[8] of Text[50];

@@ -114,7 +114,7 @@ table 5232719 "Picking Proposal Presel. Det."
         {
             Caption = 'Ship-to Code';
         }
-        field(30; "Customer Group"; Code[10])
+        field(30; "Customer Group"; Code[20])
         {
             Caption = 'Customer Group';
             DataClassification = ToBeClassified;

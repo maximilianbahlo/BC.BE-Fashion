@@ -177,7 +177,7 @@ tableextension 5407857 "Item Ext" extends Item
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079285; "Item Category Description"; Text[50])
+        field(5079285; "Item Category Description"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';

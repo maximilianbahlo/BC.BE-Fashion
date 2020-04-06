@@ -1,8 +1,8 @@
-table 5407649 "Param. Order Analysis"
+table 5407660 "Param. Price Level Analysis"
 {
     // FN CLI 22.02.16 Objekt angelegt
 
-    Caption = 'Param. Order Analysis';
+    Caption = 'Param. Price Level Analysis';
 
     fields
     {
@@ -13,25 +13,12 @@ table 5407649 "Param. Order Analysis"
         field(2; "List ID"; Integer)
         {
             Caption = 'List ID';
-            TableRelation = "Dynamic Attribute Assigned"."Item No.";
         }
-        field(3; "Delivery Date from"; Date)
+        field(3; "Key Date"; Date)
         {
-            Caption = 'Delivery Date from';
+            Caption = 'Key Date';
         }
-        field(4; "Delivery Date to"; Date)
-        {
-            Caption = 'Delivery Date to';
-        }
-        field(5; "Order Date from"; Date)
-        {
-            Caption = 'Order Date from';
-        }
-        field(6; "Order Date to"; Date)
-        {
-            Caption = 'Order Date to';
-        }
-        field(7; Processed; Boolean)
+        field(4; Processed; Boolean)
         {
             Caption = 'Processed';
         }
@@ -66,10 +53,6 @@ table 5407649 "Param. Order Analysis"
         field(17; "Vendor Filter Text"; Text[250])
         {
             Caption = 'Vendor Filter Text';
-        }
-        field(19; "Order Type Filter Text"; Text[250])
-        {
-            Caption = 'Order Type Filter Text';
         }
     }
 

@@ -33,7 +33,7 @@ table 5079389 "Sales Area"
                     Validate(Code, "Area Code");
             end;
         }
-        field(5; "Code"; Code[10])
+        field(5; "Code"; Code[20])
         {
             Caption = 'Code';
             TableRelation = IF (Type = CONST(Division)) Division
@@ -62,7 +62,7 @@ table 5079389 "Sales Area"
                 end;
             end;
         }
-        field(6; Description; Text[30])
+        field(6; Description; Text[100])
         {
             Caption = 'Description';
             Editable = false;

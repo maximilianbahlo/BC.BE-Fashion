@@ -59,7 +59,7 @@ page 5407534 "Phys. Inventory Deviances"
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
-                        PostPhysInvtOrderHeader_LT: Record "Post. Phys. Invt. Order Header";
+                        PstdPhysInvtOrderHdr_LT: Record "Pstd. Phys. Invt. Order Hdr";
                     begin
                         if SourceType_G <> SourceType_G::" " then
                             if SourceType_G = SourceType_G::Inventurauftrag then begin
@@ -70,11 +70,11 @@ page 5407534 "Phys. Inventory Deviances"
                                         DocumentFilter_G := PhysInventoryOrderHeader_LT."No.";
                             end else
                                 if SourceType_G = SourceType_G::"Geb. Inventurauftrag" then
-                                    if Page.RunModal(0, PostPhysInvtOrderHeader_LT) = Action::LookupOK then
+                                    if Page.RunModal(0, PstdPhysInvtOrderHdr_LT) = Action::LookupOK then
                                         if StrLen(DocumentFilter_G) > 0 then
-                                            DocumentFilter_G := DocumentFilter_G + '|' + PostPhysInvtOrderHeader_LT."No."
+                                            DocumentFilter_G := DocumentFilter_G + '|' + PstdPhysInvtOrderHdr_LT."No."
                                         else
-                                            DocumentFilter_G := PostPhysInvtOrderHeader_LT."No.";
+                                            DocumentFilter_G := PstdPhysInvtOrderHdr_LT."No.";
 
                         if (xDocumentFilter_G <> DocumentFilter_G) then
                             if Confirm(RecalculatePhysInvtDevianceQst, true) then
@@ -377,7 +377,7 @@ page 5407534 "Phys. Inventory Deviances"
     var
         FilterTempPhysInventoryDeviances_GTT: Record "Temp. Phys. Inventory Deviance" temporary;
         PhysInventoryOrderHeader_GT: Record "Phys. Invt. Order Header";
-        PostPhysInvtOrderHeader_GT: Record "Post. Phys. Invt. Order Header";
+        PstdPhysInvtOrderHdr_GT: Record "Pstd. Phys. Invt. Order Hdr";
         StartingLevel_G: Option "0","1","2","3","4","5";
         SourceType_G: Option " ",Inventurauftrag,"Geb. Inventurauftrag";
         xStartingLevel_G: Option " ",Artikelkategorie,Artikel;
@@ -406,10 +406,10 @@ page 5407534 "Phys. Inventory Deviances"
         SetDifferenceFilter();
     end;
 
-    local procedure SetSourceTypeAndDoc(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PostPhysInvtOrderHeader_PT: Record "Post. Phys. Invt. Order Header"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
+    local procedure SetSourceTypeAndDoc(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
     begin
         PhysInventoryOrderHeader_GT := PhysInventoryOrderHeader_PT;
-        PostPhysInvtOrderHeader_GT := PostPhysInvtOrderHeader_PT;
+        PstdPhysInvtOrderHdr_GT := PstdPhysInvtOrderHdr_PT;
         SourceType_G := SourceType_P;
         if SourceType_P = SourceType_P::"Phys. Invt. Order" then begin
             LocationFilter_G := PhysInventoryOrderHeader_PT."Location Code";
@@ -417,8 +417,8 @@ page 5407534 "Phys. Inventory Deviances"
             SourceType_G := SourceType_P;
         end else
             if SourceType_P = SourceType_P::"Post. Phys. Invt. Order" then begin
-                LocationFilter_G := PostPhysInvtOrderHeader_PT."Location Code";
-                DocumentFilter_G := PostPhysInvtOrderHeader_PT."No.";
+                LocationFilter_G := PstdPhysInvtOrderHdr_PT."Location Code";
+                DocumentFilter_G := PstdPhysInvtOrderHdr_PT."No.";
                 SourceType_G := SourceType_P;
             end;
 
@@ -426,10 +426,10 @@ page 5407534 "Phys. Inventory Deviances"
     end;
 
     [Scope('OnPrem')]
-    procedure SetSourceTypeAndDocFast(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PostPhysInvtOrderHeader_PT: Record "Post. Phys. Invt. Order Header"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
+    procedure SetSourceTypeAndDocFast(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
     begin
         PhysInventoryOrderHeader_GT := PhysInventoryOrderHeader_PT;
-        PostPhysInvtOrderHeader_GT := PostPhysInvtOrderHeader_PT;
+        PstdPhysInvtOrderHdr_GT := PstdPhysInvtOrderHdr_PT;
         SourceType_G := SourceType_P;
         if SourceType_P = SourceType_P::"Phys. Invt. Order" then begin
             LocationFilter_G := PhysInventoryOrderHeader_PT."Location Code";
@@ -437,8 +437,8 @@ page 5407534 "Phys. Inventory Deviances"
             SourceType_G := SourceType_P;
         end else
             if SourceType_P = SourceType_P::"Post. Phys. Invt. Order" then begin
-                LocationFilter_G := PostPhysInvtOrderHeader_PT."Location Code";
-                DocumentFilter_G := PostPhysInvtOrderHeader_PT."No.";
+                LocationFilter_G := PstdPhysInvtOrderHdr_PT."Location Code";
+                DocumentFilter_G := PstdPhysInvtOrderHdr_PT."No.";
                 SourceType_G := SourceType_P;
             end;
 

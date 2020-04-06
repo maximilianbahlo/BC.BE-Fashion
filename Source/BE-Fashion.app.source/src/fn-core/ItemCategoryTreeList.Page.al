@@ -254,7 +254,7 @@ page 5079242 "Item Category Tree List"
         Division_LT: Record Division;
         MainWaregroup_LT: Record "Main Waregroup";
         ItemCategory_LT: Record "Item Category";
-        Sort_L: Code[10];
+        Sort_L: Code[20];
         JumpToCode_L: Code[20];
     begin
         if not IsEmpty() then

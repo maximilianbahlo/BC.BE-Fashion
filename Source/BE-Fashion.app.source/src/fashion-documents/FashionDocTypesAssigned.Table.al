@@ -1,11 +1,7 @@
 table 5232723 "Fashion Doc. Types Assigned"
 {
-    // BEDAV DAN 15.04.2014 Neu erstellt für FDOC
-    // BEDAV LT 26.03.15 LoopUp/DrillDownPage ID eintragen
-    // BEDAV USC 17.07.15 Korrektur in Attachment Type - OnValidate
-    // beterna DAN 18.05.17 #896 Vorgabe für Blättern hinterlegen
 
-    Caption = 'Fashion Document Types Assigned';
+    Caption = 'Assigned Attachment Types';
     DrillDownPageID = "Fashion Doc. Types Assigned";
     LookupPageID = "Fashion Doc. Types Assigned";
 
@@ -39,7 +35,7 @@ table 5232723 "Fashion Doc. Types Assigned"
         field(5; "Attachment Type Description"; Text[50])
         {
             CalcFormula = Lookup ("Attachment Type".Description WHERE(Code = FIELD("Attachment Type")));
-            Caption = 'Attacment Type Description';
+            Caption = 'Attachment Type Description';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -47,9 +43,9 @@ table 5232723 "Fashion Doc. Types Assigned"
         {
             Caption = 'Output Sequence';
         }
-        field(7; "Set Use for Scrolling"; Boolean)
+        field(7; "Set Use for Factbox Scrolling"; Boolean)
         {
-            Caption = 'Set Use for Scrolling';
+            Caption = 'Set Use for Factbox Scrolling';
         }
     }
 

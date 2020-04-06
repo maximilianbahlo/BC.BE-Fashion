@@ -276,7 +276,7 @@ report 5079413 "Whse. - Posted Shipment FN"
                 column(TotalAmount; TotalAmount_G)
                 {
                 }
-                column(Picture_Item; TempBlob_GTT.Blob)
+                column(Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
                 column(PrintPrices; PrintPrices_G)
@@ -286,22 +286,24 @@ report 5079413 "Whse. - Posted Shipment FN"
                 trigger OnAfterGetRecord()
                 var
                     SizesAssigned_LT: Record "Sizes Assigned";
-                    FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    OutStream_L: OutStream; 
+                    InStream_L: InStream;
                 begin
                     // FN TB 12.08.14 ...
                     Clear(Item_GT);
-                    Clear(TempBlob_GTT);
+                    Clear(TempBlob_GC);
+                    TempTenantMedia_GTT.Reset();
+                    TempTenantMedia_GTT.DeleteAll();
                     if Item_GT.Get("Item No.") then
                         if PrintItemPicture_G then begin
                             RecRef_LTR.GetTable(Item_GT);
-                            if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; // begin
-                                //BEDAV HW 12.09.16...
-                                //statt:
-                                //      Item_GT.CALCFIELDS(Picture);
-                                //      TempBlob_GTT.Blob := Item_GT.Picture;
-
-                            //end;
+                            if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                TempBlob_GC.CreateInStream(InStream_L);
+                                TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                CopyStream(OutStream_L, InStream_L);
+                            end;
                         end;
                     // ... FN TB 12.08.14
 
@@ -739,7 +741,7 @@ report 5079413 "Whse. - Posted Shipment FN"
                 column(MatrixLine_TotalAmount; TotalAmount_G)
                 {
                 }
-                column(MatrixLine_Picture_Item; TempBlob_GTT.Blob)
+                column(MatrixLine_Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
                 column(MatrixLine_QuantityCaption; QuantityLbl)
@@ -770,8 +772,10 @@ report 5079413 "Whse. - Posted Shipment FN"
 
                 trigger OnAfterGetRecord()
                 var
-                    FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    InStream_L: InStream;
+                    OutStream_L: OutStream; 
                 begin
                     if Number = 1 then
                         TempPrintMatrixContainer_GTT.FindSet()
@@ -782,15 +786,17 @@ report 5079413 "Whse. - Posted Shipment FN"
 
                     // FN TB 12.08.14 ...
                     Clear(Item_GT);
-                    Clear(TempBlob_GTT);
+                    Clear(TempBlob_GC);
+                    TempTenantMedia_GTT.Reset();
+                    TempTenantMedia_GTT.DeleteAll();
                     if Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                         if PrintItemPicture_G then begin
                             RecRef_LTR.GetTable(Item_GT);
-                            if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                //BEDAV HW 12.09.16...
-                                //      Item_GT.CALCFIELDS(Picture);
-                                //      TempBlob_GTT.Blob := Item_GT.Picture;
-
+                            if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                TempBlob_GC.CreateInStream(InStream_L);
+                                TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                CopyStream(OutStream_L, InStream_L);
+                            end;
                         end;
                     // ... FN TB 12.08.14
 
@@ -1015,7 +1021,8 @@ report 5079413 "Whse. - Posted Shipment FN"
         Customer_GT: Record Customer;
         Vendor_GT: Record Vendor;
         ShipmentMethod_GT: Record "Shipment Method";
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
         MatrixMgt_GC: Codeunit "Matrix Mgt.";
         FormatAddress_GC: Codeunit "Format Address";
         FormatAddressFunctions_GC: Codeunit "Format Address Functions";

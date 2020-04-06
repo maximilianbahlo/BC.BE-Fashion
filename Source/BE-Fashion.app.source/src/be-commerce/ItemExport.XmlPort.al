@@ -99,7 +99,8 @@ xmlport 5407541 "Item Export"
 
                                 trigger OnAfterGetRecord()
                                 var
-                                    TempBlob_LTT: Record TempBlob temporary;
+                                    TempTenantMedia_LTT: Record "Tenant Media" temporary;
+                                    // TempBlob_LC: Codeunit "Temp Blob";
                                     BLOBTextEditMgt_LC: Codeunit "BLOB TextEdit Mgt.";
                                     RecRef_LRR: RecordRef;
                                 begin
@@ -109,14 +110,15 @@ xmlport 5407541 "Item Export"
                                         TableTranslationDescriptions_GTT.Next();
 
                                     TableTranslationDescriptions_GTT.CalcFields("Formatted Text");
-                                    TempBlob_LTT.Init();
-                                    TempBlob_LTT."Primary Key" := TableTranslationDescriptions_GTT."Line Type";
-                                    TempBlob_LTT.Blob := TableTranslationDescriptions_GTT."Formatted Text";
-                                    TempBlob_LTT.Insert();
+                                    TempTenantMedia_LTT.Init();
+                                    TempTenantMedia_LTT.ID := CreateGuid();
+                                    TempTenantMedia_LTT.Height := TableTranslationDescriptions_GTT."Line Type";
+                                    TempTenantMedia_LTT.Content := TableTranslationDescriptions_GTT."Formatted Text";
+                                    TempTenantMedia_LTT.Insert();
                                     DescrType_G := Format(TableTranslationDescriptions_GTT."Line Type");
 
-                                    RecRef_LRR.GetTable(TempBlob_LTT);
-                                    BLOBTextEditMgt_LC.BLOBtoText(DescrText_G, RecRef_LRR, TempBlob_LTT.FieldNo(Blob), false);
+                                    RecRef_LRR.GetTable(TempTenantMedia_LTT);
+                                    BLOBTextEditMgt_LC.BLOBtoText(DescrText_G, RecRef_LRR, TempTenantMedia_LTT.FieldNo(Content), false);
                                 end;
 
                                 trigger OnPreXmlItem()
@@ -424,7 +426,7 @@ xmlport 5407541 "Item Export"
                                 fieldelement(file; AttachmentVariant."File Name")
                                 {
                                 }
-                                fieldelement(masterImage; AttachmentVariant."Show on Card")
+                                fieldelement(masterImage; AttachmentVariant."Default Picture")
                                 {
                                 }
 
@@ -568,7 +570,7 @@ xmlport 5407541 "Item Export"
         // XML-Datum ermitteln um leere Datumstags zu vermeiden
         if Date_P <> 0D then
             exit(Format(Date_P, 0, 9));
-        
+
         exit('0001-01-01');
     end;
 

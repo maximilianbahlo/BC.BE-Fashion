@@ -1,8 +1,8 @@
-table 5407662 "Param. Net Sales Daily"
+table 5407658 "Param. Daily Sales Comparison"
 {
-    // FN CLI 23.02.16 Objekt erstellt
+    // FN CLI 22.02.16 Objekt angelegt
 
-    Caption = 'Param. Net Sales Daily';
+    Caption = 'Param. Daily Sales Comparison';
 
     fields
     {
@@ -13,7 +13,6 @@ table 5407662 "Param. Net Sales Daily"
         field(2; "List ID"; Integer)
         {
             Caption = 'List ID';
-            TableRelation = "Dynamic Attribute Assigned"."Item No.";
         }
         field(3; "Key Date"; Date)
         {

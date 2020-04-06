@@ -41,7 +41,7 @@ table 5407691 "Receipt Difference Buffer"
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
-        field(8; "Item Description"; Text[50])
+        field(8; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';

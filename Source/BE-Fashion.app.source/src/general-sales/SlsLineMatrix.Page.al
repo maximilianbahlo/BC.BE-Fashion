@@ -739,7 +739,7 @@ page 5079313 "Sls. Line Matrix"
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture Part")
+            part(Control1902175407; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = false;

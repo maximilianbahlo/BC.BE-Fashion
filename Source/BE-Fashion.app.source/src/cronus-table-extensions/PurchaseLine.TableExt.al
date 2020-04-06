@@ -1,6 +1,6 @@
 tableextension 5232571 "Purchase Line Ext" extends "Purchase Line"
 {
-    // Fashion Keys:
+    // alte FN-Keys:
     // key(Key1; "Document Type", "Document No.", "Line No.")
     // {
     // }
@@ -342,7 +342,7 @@ tableextension 5232571 "Purchase Line Ext" extends "Purchase Line"
                         if Page.RunModal(Page::"Sizes Assigned", SizesAssigned_LT) = Action::LookupOK then
                             Validate(Size, SizesAssigned_LT.Size);  // beterna USC 20.04.2017 VALIDATE
                     end;
-                    // .. BEDAV CLI 07.01.16
+                // .. BEDAV CLI 07.01.16
                 // .. BEDAV CLI 14.08.15
             end;
 
@@ -1341,6 +1341,13 @@ tableextension 5232571 "Purchase Line Ext" extends "Purchase Line"
             Caption = 'Purch. Comp. Document Line No.';
             DataClassification = ToBeClassified;
             Description = 'FN KBS beterna MTH 25.07.18';
+        }
+    }
+
+    keys
+    {
+        key(Key1; Colour, "Size Run", "Size", "EAN-Code")
+        {
         }
     }
 

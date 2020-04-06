@@ -1,6 +1,8 @@
-table 5407610 "Param. Brief Info by Month"
+table 5407647 "Param. Chief Executive Info"
 {
-    Caption = 'Parameter Brief Info by Months';
+    // FN CLI 22.02.16 Objekt angelegt
+
+    Caption = 'Param. Chief Executive Info';
 
     fields
     {
@@ -11,7 +13,6 @@ table 5407610 "Param. Brief Info by Month"
         field(2; "List ID"; Integer)
         {
             Caption = 'List ID';
-            TableRelation = "Dynamic Attribute Assigned"."Item No.";
         }
         field(3; "Start Date"; Date)
         {
@@ -21,7 +22,23 @@ table 5407610 "Param. Brief Info by Month"
         {
             Caption = 'End Date';
         }
-        field(5; Processed; Boolean)
+        field(5; "Show Size Matrix"; Boolean)
+        {
+            Caption = 'Show Size Matrix';
+        }
+        field(6; "Sort Order"; Option)
+        {
+            Caption = 'Sort Order';
+            OptionCaption = 'ascending,descending';
+            OptionMembers = "ascending","descending";
+        }
+        field(7; "Sort Key"; Option)
+        {
+            Caption = 'Sort Key';
+            OptionCaption = 'Item No.,Main Waregroup,Item Category,Sales Quantity,Sales Value,Sales Margin,Inventory Quantity,Gross Profit,LUG';
+            OptionMembers = "Item No.","Main Waregroup","Item Category","Sales Quantity","Sales Value","Sales Margin","Inventory Quantity","Gross Profit",LUG;
+        }
+        field(8; Processed; Boolean)
         {
             Caption = 'Processed';
         }
@@ -56,6 +73,18 @@ table 5407610 "Param. Brief Info by Month"
         field(17; "Vendor Filter Text"; Text[250])
         {
             Caption = 'Vendor Filter Text';
+        }
+        field(18; "Customer Filter Text"; Text[250])
+        {
+            Caption = 'Customer Filter Text';
+        }
+        field(19; "Order Type Filter Text"; Text[250])
+        {
+            Caption = 'Order Type Filter Text';
+        }
+        field(20; "Agent Filter Text"; Text[250])
+        {
+            Caption = 'Agent Filter Text';
         }
     }
 

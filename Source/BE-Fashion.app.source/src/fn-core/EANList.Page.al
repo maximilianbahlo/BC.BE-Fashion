@@ -68,7 +68,7 @@ page 5079221 "EAN List"
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture Part")
+            part(Control1902175407; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;

@@ -324,6 +324,7 @@ codeunit 5079403 "Purchase Line Functions"
     procedure CheckItemVariantExists_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
+        ItemVariantNotExistErr: Label 'Item Variant %1 %2 %3 %4 not existing.', Comment = '%1 %2 %3 %4';
     begin
         // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         // Fashion BEDAV FD 29.04.16 Colour_P Code10 -> Code35
@@ -334,12 +335,13 @@ codeunit 5079403 "Purchase Line Functions"
         ItemVariant_PT.SetRange(Size, SizeCode_P);
         ItemVariant_PT.SetRange(Colour, ColourCode_P);
         if ThrowError_P then begin
-            ItemVariant_PT.FindFirst();
+            if not ItemVariant_PT.FindFirst() then
+                Error(ItemVariantNotExistErr, ItemNo_P, SizeRunCode_P, SizeCode_P, ColourCode_P);
             if ItemVariant_PT.Next() <> 0 then
                 Error(MultipleVariantsExistErr, ItemVariant_PT.FieldCaption("Item No."), ItemVariant_PT."Item No.",
-                  ItemVariant_PT.FieldCaption("Size Run"), ItemVariant_PT."Size Run",
-                  ItemVariant_PT.FieldCaption(Size), ItemVariant_PT.Size,
-                  ItemVariant_PT.FieldCaption(Colour), ItemVariant_PT.Colour);
+                                                ItemVariant_PT.FieldCaption("Size Run"), ItemVariant_PT."Size Run",
+                                                ItemVariant_PT.FieldCaption(Size), ItemVariant_PT.Size,
+                                                ItemVariant_PT.FieldCaption(Colour), ItemVariant_PT.Colour);
         end else
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
@@ -780,11 +782,11 @@ codeunit 5079403 "Purchase Line Functions"
                                                             PurchaseLine_PT.Size,
                                                             PurchaseLine_PT.Colour,
                                                             Vendor_LT."Purchase only allowed Variants")  // BEDAV USC 08.11.15, BEDAV CLI 08.09.15 Ticket 260
-                                                                                                        //NOT FashionSetup_LT."Purchase only allowed variants")
-                                                                                                        // statt:
-                                                                                                        // IF NOT CheckItemVariantExists_FN(ItemVariant_LT,PurchaseLine_PT."No.",PurchaseLine_PT."Size Run",PurchaseLine_PT.Size,
-                                                                                                        //    PurchaseLine_PT.Colour,FALSE)
-                                                                                                        // ... BEDAV MTH 30.06.15
+                                                                                                         //NOT FashionSetup_LT."Purchase only allowed variants")
+                                                                                                         // statt:
+                                                                                                         // IF NOT CheckItemVariantExists_FN(ItemVariant_LT,PurchaseLine_PT."No.",PurchaseLine_PT."Size Run",PurchaseLine_PT.Size,
+                                                                                                         //    PurchaseLine_PT.Colour,FALSE)
+                                                                                                         // ... BEDAV MTH 30.06.15
                         then
                             ItemVariant_LT.Code := CreateVariantsAndMore_LC.CreateNewVariant(PurchaseLine_PT."No.", PurchaseLine_PT.Colour, PurchaseLine_PT."Size Run", PurchaseLine_PT.Size);
                     end else
@@ -1229,7 +1231,7 @@ codeunit 5079403 "Purchase Line Functions"
                                 // ...beterna CLI 08.08.19
                                 OrderLine_PT."Variant Code" := FashionCreateNewVariants_LC.CreateNewVariant(OrderLine_PT."No.", OrderLine_PT.Colour, OrderLine_PT."Size Run", OrderLine_PT.Size);
                         end;
-                    
+
                     case CurrFieldNo_P of
                         FieldNo(Size):
                             begin

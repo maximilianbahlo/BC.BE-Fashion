@@ -19,7 +19,7 @@ table 5079466 "IN INVRPT Line"
         {
             Caption = 'Has Error';
         }
-        field(4; "Error Text"; Text[80])
+        field(4; "Error Text"; Text[250])
         {
             CalcFormula = Lookup ("EDI Error Codes Assigned"."Error Description" WHERE("Source Type" = CONST(5079466),
                                                                                        "Source No." = FIELD("Document No."),

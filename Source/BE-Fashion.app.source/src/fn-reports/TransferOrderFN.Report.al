@@ -93,7 +93,7 @@ report 5079397 "Transfer Order FN"
                     column(TransferFromCaption_G; TransferFromLbl)
                     {
                     }
-                    column(DocNoAsBarcodeNew_G; BarcodeTempBlob_GTT.Blob)
+                    column(DocNoAsBarcodeNew_G; TempBarcodeTenantMedia_GTT.Content)
                     {
                     }
 
@@ -202,7 +202,7 @@ report 5079397 "Transfer Order FN"
                     column(ColourDescription_TransferLine; "Colour Description")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(ItemNo_TransLine2_G; "Item No. 2")
@@ -216,7 +216,7 @@ report 5079397 "Transfer Order FN"
                     column(TotalQuantityText_G; TotalLbl)
                     {
                     }
-                    column(EANAsBarcodeNew_G; EANBarcodeTempBlob_GTT.Blob)
+                    column(EANAsBarcodeNew_G; TempEANBarcodeTenantMedia_GTT.Content)
                     {
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -270,10 +270,14 @@ report 5079397 "Transfer Order FN"
                     trigger OnAfterGetRecord()
                     var
                         SizesAssigned_LT: Record "Sizes Assigned";
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                         // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
+                        EANBarcodeOutStream_L: OutStream; 
+                        EANBarcodeInStream_L: InStream;
                     begin
                         if PrintMatrix_G then
                             CurrReport.Break();
@@ -281,16 +285,23 @@ report 5079397 "Transfer Order FN"
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
                         //BEDAV SF 20.05.16...
-                        EANBarcodeTempBlob_GTT.Reset();
-                        EANBarcodeTempBlob_GTT.DeleteAll();
+                        Clear(EANBarcodeTempBlob_GC);
+                        TempEANBarcodeTenantMedia_GTT.Reset();
+                        TempEANBarcodeTenantMedia_GTT.DeleteAll();
+
                         if "EAN-Code" <> '' then begin
                             Clear(BarcodeScanMgt_LC);
-                            BarcodeScanMgt_LC.GenerateEANBarcodeFromString(EANBarcodeTempBlob_GTT,
+                            BarcodeScanMgt_LC.GenerateEANBarcodeFromString(EANBarcodeTempBlob_GC,
                                                                           "EAN-Code",
                                                                           true,
                                                                           300, //Width
                                                                           70 //Height
                                                                           );
+                            if EANBarcodeTempBlob_GC.HasValue() then begin
+                                EANBarcodeTempBlob_GC.CreateInStream(EANBarcodeInStream_L);
+                                TempEANBarcodeTenantMedia_GTT.Content.CreateOutStream(EANBarcodeOutStream_L);
+                                CopyStream(EANBarcodeOutStream_L, EANBarcodeInStream_L);
+                            end;
                         end;
 
                         //...BEDAV SF 20.05.16
@@ -315,18 +326,18 @@ report 5079397 "Transfer Order FN"
                         end;
 
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
+
                         if Item_GT.Get("Item No.") then
                             if PrintItemPicture_G then begin
                                 RecRef_LTR.GetTable(Item_GT);
-                                if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; // begin
-                                    //BEDAV HW 12.09.16...
-                                    /*statt:
-                                      //Item_GT.CALCFIELDS(Picture);
-                                      //TempBlob_GTT.Blob := Item_GT.Picture;
-                                    */
-                                    FashionDocumentMgt_LT.GetPictureFromItem(RecRef_LTR, TempBlob_GTT);
-                                    //...BEDAV HW 12.09.16
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
                             end;
 
                         if SizesAssigned_LT.Get("Size Run", Size) then
@@ -602,7 +613,7 @@ report 5079397 "Transfer Order FN"
                     column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
                     {
                     }
-                    column(MatrixLine_Picture_Item; TempBlob_GTT.Blob)
+                    column(MatrixLine_Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(PrintSecondMatrixLine; PrintSecondMatrixLine_G)
@@ -696,8 +707,10 @@ report 5079397 "Transfer Order FN"
 
                     trigger OnAfterGetRecord()
                     var
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                     begin
                         if Number = 1 then
                             TempPrintMatrixContainer_GTT.FindSet()
@@ -709,19 +722,18 @@ report 5079397 "Transfer Order FN"
                         PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 19.06.18
 
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
+
                         if Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                             if PrintItemPicture_G then begin
                                 RecRef_LTR.GetTable(Item_GT);
-                                if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; //begin
-                                    //BEDAV HW 12.09.16...
-                                    /*statt:
-                                      //Item_GT.CALCFIELDS(Picture);
-                                      //TempBlob_GTT.Blob := Item_GT.Picture;
-                                    */
-                                    FashionDocumentMgt_LT.GetPictureFromItem(RecRef_LTR, TempBlob_GTT);
-                                    //...BEDAV HW 12.09.16
-                                //end;
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
                             end;
 
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, '');
@@ -762,6 +774,8 @@ report 5079397 "Transfer Order FN"
             var
                 CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
+                OutStream_L: OutStream; 
+                InStream_L: InStream;
             begin
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
                 FormatAddr.TransferHeaderTransferFrom(TransferFromAddr, "Transfer Header");
@@ -771,15 +785,21 @@ report 5079397 "Transfer Order FN"
                     ShipmentMethod.Init();
 
                 //BEDAV SF 20.05.16...
-                BarcodeTempBlob_GTT.Reset();
-                BarcodeTempBlob_GTT.DeleteAll();
+                Clear(BarcodeTempBlob_GC);
                 Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GTT,
+                TempBarcodeTenantMedia_GTT.Reset();
+                TempBarcodeTenantMedia_GTT.DeleteAll();
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
                                                                     "No.",
                                                                     false,
                                                                     1200, //Width
                                                                     300 //Height
                                                                     );
+                if BarcodeTempBlob_GC.HasValue() then begin
+                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                    TempEANBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                end;                                     
                 //...BEDAV SF 20.05.16
 
                 // FN TB 25.06.14 ...
@@ -894,13 +914,16 @@ report 5079397 "Transfer Order FN"
         ShipmentMethod: Record "Shipment Method";
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        BarcodeTempBlob_GTT: Record TempBlob temporary;
-        EANBarcodeTempBlob_GTT: Record TempBlob temporary;
-        TempPrintMatrixContainer_GTT: Record "Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
         TransferLine_GT: Record "Transfer Line";
         Item_GT: Record Item;
-        TempBlob_GTT: Record TempBlob temporary;
+        TempPrintMatrixContainer_GTT: Record "Print Matrix Container" temporary;
+        TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempEANBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
+        BarcodeTempBlob_GC: Codeunit "Temp Blob";
+        EANBarcodeTempBlob_GC: Codeunit "Temp Blob";
+        TempBlob_GC: Codeunit "Temp Blob";
         FormatAddr: Codeunit "Format Address";
         TransferFromAddr: array[8] of Text[50];
         TransferToAddr: array[8] of Text[50];

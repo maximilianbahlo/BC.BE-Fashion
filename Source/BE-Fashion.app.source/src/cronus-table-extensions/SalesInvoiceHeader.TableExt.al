@@ -237,7 +237,7 @@ tableextension 5232705 "Sales Invoice Header Ext" extends "Sales Invoice Header"
             Description = 'FN';
             Editable = false;
         }
-        field(5079490; "Payment Terms Description"; Text[50])
+        field(5079490; "Payment Terms Description"; Text[100])
         {
             CalcFormula = Lookup ("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
             Caption = 'Payment Terms Description';
@@ -245,7 +245,7 @@ tableextension 5232705 "Sales Invoice Header Ext" extends "Sales Invoice Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079491; "Shipment Method Description"; Text[50])
+        field(5079491; "Shipment Method Description"; Text[100])
         {
             CalcFormula = Lookup ("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
             Caption = 'Shipment Method Description';
@@ -253,7 +253,7 @@ tableextension 5232705 "Sales Invoice Header Ext" extends "Sales Invoice Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079492; "Payment Method Description"; Text[50])
+        field(5079492; "Payment Method Description"; Text[100])
         {
             CalcFormula = Lookup ("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
             Caption = 'Payment Method Description';

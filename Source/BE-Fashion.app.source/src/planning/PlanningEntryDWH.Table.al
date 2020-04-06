@@ -107,7 +107,7 @@ table 5138634 "Planning Entry (DWH)"
             Caption = 'Planning Document No.';
             TableRelation = "Planning Document";
         }
-        field(102; "Planning Type"; Code[10])
+        field(102; "Planning Type"; Code[20])
         {
             Caption = 'Planning Type';
             Description = 'BEDAV ASH 151230';

@@ -39,7 +39,7 @@ page 5079284 "Prod. BOM Colour Variants"
         }
         area(factboxes)
         {
-            part(Control50000; "Item Picture Part")
+            part(Control50000; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Model No.");
                 SubPageView = SORTING("No.");

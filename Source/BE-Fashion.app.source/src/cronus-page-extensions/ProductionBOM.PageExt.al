@@ -24,7 +24,7 @@ pageextension 5407867 "Production BOM Ext" extends "Production BOM"
 
         addfirst(factboxes)
         {
-            part(Control5079205; "Item Picture Part")
+            part(Control5079205; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Model No.");
             }

@@ -38,7 +38,7 @@ table 5079306 "Whole Sale Availability"
         {
             Caption = 'Line No.';
         }
-        field(7; "Item Category Code"; Code[10])
+        field(7; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
         }
@@ -47,7 +47,7 @@ table 5079306 "Whole Sale Availability"
             Caption = 'Location Code';
             TableRelation = Location;
         }
-        field(9; "Item Description"; Text[50])
+        field(9; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
         }
@@ -59,16 +59,21 @@ table 5079306 "Whole Sale Availability"
         {
             Caption = 'Document No.';
         }
-        field(13; "Item No. 2"; Code[20])
+        field(13; "Item No. 2 FlowField"; Code[20])
         {
             CalcFormula = Lookup (Item."No. 2" WHERE("No." = FIELD("Item No.")));
             Caption = 'Item No. 2';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(29; "Colour Description"; Text[50])
+        field(18; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
+        }
+        field(29; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            TableRelation = Item;
         }
         field(30; Negative; Boolean)
         {

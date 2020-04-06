@@ -517,7 +517,7 @@ page 5079316 "Inventory Matrix"
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture Part")
+            part(Control1902175407; "Item Picture")
             {
                 Provider = SubForm;
                 SubPageLink = "No." = FIELD("Item No.");

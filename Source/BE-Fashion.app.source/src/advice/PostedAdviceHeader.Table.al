@@ -229,7 +229,7 @@ table 5079419 "Posted Advice Header"
             Caption = 'Transport Method';
             TableRelation = "Transport Method";
         }
-        field(75; "Transport Method Desc."; Text[50])
+        field(75; "Transport Method Desc."; Text[100])
         {
             CalcFormula = Lookup ("Transport Method".Description WHERE(Code = FIELD("Transport Method")));
             Caption = 'Transport Method Description';

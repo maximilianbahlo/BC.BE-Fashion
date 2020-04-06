@@ -85,7 +85,7 @@ page 5079257 "Retail Action"
         }
         area(factboxes)
         {
-            part(Control50792015; "Item Picture Part")
+            part(Control50792015; "Item Picture")
             {
                 Provider = VerteilZei;
                 SubPageLink = "No." = FIELD("Item No.");

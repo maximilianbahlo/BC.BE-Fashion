@@ -62,7 +62,7 @@ table 5407803 "Inventory Restacking Lines"
             Caption = 'Vendor Item Form';
             Description = 'AC FLB 220207';
         }
-        field(63405; Colour; Code[10])
+        field(63405; Colour; Code[35])
         {
             Caption = 'Colour';
             Description = 'AC FLB 220207';
@@ -89,7 +89,7 @@ table 5407803 "Inventory Restacking Lines"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(63409; "Vendor Name"; Text[30])
+        field(63409; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
@@ -97,7 +97,7 @@ table 5407803 "Inventory Restacking Lines"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(63410; "Item Description"; Text[30])
+        field(63410; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
@@ -110,7 +110,7 @@ table 5407803 "Inventory Restacking Lines"
             Caption = 'User ID';
             Description = 'AC FLB 270207, beterna CLI 05.10.18';
             NotBlank = true;
-            TableRelation = User;
+            TableRelation = User."User Name";
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

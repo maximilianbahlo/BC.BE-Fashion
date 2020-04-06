@@ -112,7 +112,7 @@ table 5079351 "Stockt. Depr.% Item C./Period"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(11; Description; Text[30])
+        field(11; Description; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Description';

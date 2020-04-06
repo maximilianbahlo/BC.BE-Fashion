@@ -368,7 +368,7 @@ report 5079402 "Sales - Shipment FN"
                     column(ColourDescription_SalesShipmentLine; "Colour Description")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(TotalAmountCaption; TotalAmountCaption_G)
@@ -489,8 +489,10 @@ report 5079402 "Sales - Shipment FN"
                     trigger OnAfterGetRecord()
                     var
                         SizesAssigned_LT: Record "Sizes Assigned";
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                     begin
                         if not ShowCorrectionLines and Correction then
                             CurrReport.Skip();
@@ -515,15 +517,18 @@ report 5079402 "Sales - Shipment FN"
                         // FN TB 12.08.14 ...
                         //BEDAV HW 09.09.16
                         Clear(Item_GT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if Type = Type::Item then
                             if Item_GT.Get("No.") then
                                 if PrintItemPicture_G then begin
                                     RecRef_LTR.GetTable(Item_GT);
-                                    if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                        //BEDAV HW 12.09.16...
-                                        //        statt
-                                        //        Item_GT.CALCFIELDS(Picture);
-                                        //        TempBlob_GTT.Blob := Item_GT.Picture;
+                                    if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                        TempBlob_GC.CreateInStream(InStream_L);
+                                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                        CopyStream(OutStream_L, InStream_L);
+                                    end;
                                 end;
                         // ... FN TB 12.08.14
 
@@ -872,7 +877,7 @@ report 5079402 "Sales - Shipment FN"
                     column(MatrixLine_ColourDescription; TempPrintMatrixContainer_GTT."Colour Description")
                     {
                     }
-                    column(MatrixLine_Picture_Item; TempBlob_GTT.Blob)
+                    column(MatrixLine_Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(MatrixLine_QuantityCaption; QuantityLbl)
@@ -1064,8 +1069,10 @@ report 5079402 "Sales - Shipment FN"
 
                     trigger OnAfterGetRecord()
                     var
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
                         if Number = 1 then begin
@@ -1100,16 +1107,18 @@ report 5079402 "Sales - Shipment FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then
                             if Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                                 if PrintItemPicture_G then begin
                                     RecRef_LTR.GetTable(Item_GT);
-                                    if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; //begin
-                                        //BEDAV HW 12.09.16...
-                                        //        statt
-                                        //        Item_GT.CALCFIELDS(Picture);
-                                        //        TempBlob_GTT.Blob := Item_GT.Picture;
-                                    // end;
+                                    if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                        TempBlob_GC.CreateInStream(InStream_L);
+                                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                        CopyStream(OutStream_L, InStream_L);
+                                    end;
                                 end;
                         // ... FN TB 12.08.14
 
@@ -1561,8 +1570,9 @@ report 5079402 "Sales - Shipment FN"
         Customer_GT: Record Customer;
         Item_GT: Record Item;
         SalesShipmentLine_GT: Record "Sales Shipment Line";
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
         ItemTrackingAppendix: Report "Item Tracking Appendix";
+        TempBlob_GC: Codeunit "Temp Blob";
         ShptCountPrinted: Codeunit "Sales Shpt.-Printed";
         SegManagement: Codeunit SegManagement;
         ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";

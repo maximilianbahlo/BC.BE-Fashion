@@ -577,7 +577,7 @@ page 5232687 "Item View Matrix"
         }
         area(factboxes)
         {
-            part(Control1117300004; "Item Picture Part")
+            part(Control1117300004; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
             }

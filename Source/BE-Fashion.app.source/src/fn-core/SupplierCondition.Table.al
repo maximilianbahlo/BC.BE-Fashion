@@ -162,7 +162,7 @@ table 5079255 "Supplier Condition"
         {
             Caption = 'Vendor Labelling';
         }
-        field(31; "Program"; Code[10])
+        field(31; "Program"; Code[20])
         {
             Caption = 'Program';
             TableRelation = "Programs Assigned".Program WHERE("Vendor No." = FIELD("Source No."));

@@ -11,7 +11,7 @@ tableextension 5232679 "Shipping Agent Ext" extends "Shipping Agent"
 
     fields
     {
-        field(5079206; "Resource No."; Code[10])
+        field(5079206; "Resource No."; Code[20])
         {
             Caption = 'Resource No.';
             Description = 'FN';

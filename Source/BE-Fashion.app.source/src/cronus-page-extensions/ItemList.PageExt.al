@@ -1,6 +1,5 @@
 pageextension 5407713 "Item List Ext" extends "Item List"
 {
-    // beterna SKe 17.02.2020 "Attachment Preview Part", auskommentiert -> Client stürzt in AL ab
 
     layout
     {
@@ -79,20 +78,6 @@ pageextension 5407713 "Item List Ext" extends "Item List"
 
         addfirst(factboxes)
         {
-            part(Control5079260; "Item Picture Part")
-            {
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.");
-                // Visible = (NOT ShowColourPicture_G);
-            }
-            // part(AttachmentPreviewPart; "Attachment Preview Part")
-            // {
-            //     Caption = 'Preview';
-            //     Provider = Control5079206;
-            //     SubPageLink = "Item Filter" = FIELD("Item No."),
-            //                  "Colour Filter" = FIELD("Colour Code");
-            //     Visible = ShowColourPicture_G;
-            // }
             part(Control5079261; "Fashion Item Detail Part")
             {
                 SubPageLink = "No." = FIELD("No."),
@@ -346,19 +331,4 @@ pageextension 5407713 "Item List Ext" extends "Item List"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        // beterna DAN 27.07.17..
-        // CalcFields("No. of Colours");
-        // ShowColourPicture_G := "No. of Colours" <> 0;
-        // .. beterna DAN 27.07.17
-    end;
-
-    trigger OnOpenPage()
-    begin
-        // CurrPage.AttachmentPreviewPart.Page.SetFlowFilterMode(true); // beterna DAN 27.07.17
-    end;
-
-    var
-    // ShowColourPicture_G: Boolean;
 }

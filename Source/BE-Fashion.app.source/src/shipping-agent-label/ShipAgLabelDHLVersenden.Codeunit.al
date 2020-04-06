@@ -73,7 +73,7 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         ResponseText_L: BigText;
         HttpMethod_L: Option GET,POST;
-        RequestFileName_L: Text;
+        RequestFileName_L: Text[250];
         ResponseFileName_L: Text;
         URL_L: Text;
         Parameter_L: Text;
@@ -143,7 +143,7 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
         RequestText_L: BigText;
         ResponseText_L: BigText;
         HttpMethod_L: Option GET,POST;
-        RequestFileName_L: Text;
+        RequestFileName_L: Text[250];
         ResponseFileName_L: Text;
         URL_L: Text;
         ContentType_L: Text;
@@ -414,7 +414,7 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
         if SalHeader_GTT."DHL Add. Insurance" then begin
             EmptyNode(Buffer_PTT, 'AdditionalInsurance');
             SetAttrib(Buffer_PTT, 'active="1"');
-            SetAttrib(Buffer_PTT, 'insuranceAmount="' + SalMgt_LC.DecUsFormat(SalHeader_GTT."Insurance Amount") + '"');
+            SetAttrib(Buffer_PTT, CopyStr('insuranceAmount="' + SalMgt_LC.DecUsFormat(SalHeader_GTT."Insurance Amount") + '"', 1, 250));
         end;
 
         if SalHeader_GTT."DHL Return Label" then begin
@@ -426,7 +426,7 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
             EmptyNode(Buffer_PTT, 'CashOnDelivery');
             SetAttrib(Buffer_PTT, 'active="1"');
             SetAttrib(Buffer_PTT, 'addFee="0"');
-            SetAttrib(Buffer_PTT, 'codAmount="' + SalMgt_LC.DecUsFormat(SalHeader_GTT."COD Amount") + '"');
+            SetAttrib(Buffer_PTT, CopyStr('codAmount="' + SalMgt_LC.DecUsFormat(SalHeader_GTT."COD Amount") + '"', 1, 250));
             // SalHeader_GTT."COD Currency Code"
         end;
 
@@ -887,7 +887,7 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
 
         xPath_L := '//sequenceNumber[text()=' + Format(SalLine_GTT."Line No.") + ']/following-sibling::LabelData/shipmentNumber';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
-            SalLine_GTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText();
+            SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
             SalLine_GTT."Response - Shipment Number" := SalLine_GTT."Request - Shipment Number";
         end else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'shipmentNumber');
@@ -1024,7 +1024,7 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
                         SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
 
                         if SalMgt_LC.FindAttribute(DotNet_XmlNode2_LC, DotNet_XmlAttribute_LC, 'event-short-status') then
-                            SalTracking_GTT."Tracking Status" := DotNet_XmlAttribute_LC.Value();
+                            SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlAttribute_LC.Value(), 1, 250);
 
                         if SalMgt_LC.FindAttribute(DotNet_XmlNode2_LC, DotNet_XmlAttribute_LC, 'event-timestamp') then begin
                             // z.B. 17.03.2016 11:44
@@ -1036,16 +1036,16 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
 
                         //SalMgt_LC.FindAttribute(DetailNode_L,Attribute_L,'recipient-city');
                         if SalMgt_LC.FindAttribute(DotNet_XmlNode_LC, DotNet_XmlAttribute_LC, 'event-location') then
-                            SalTracking_GTT."Tracking City" := DotNet_XmlAttribute_LC.Value();
+                            SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlAttribute_LC.Value(), 1, 100);
 
                         if SalMgt_LC.FindAttribute(DotNet_XmlNode2_LC, DotNet_XmlAttribute_LC, 'event-country') then
-                            SalTracking_GTT."Tracking Country" := DotNet_XmlAttribute_LC.Value();
+                            SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlAttribute_LC.Value(), 1, 30);
 
                         if SalMgt_LC.FindAttribute(DotNet_XmlNode2_LC, DotNet_XmlAttribute_LC, 'ice') then
-                            SalTracking_GTT."Event Code" := DotNet_XmlAttribute_LC.Value();
+                            SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlAttribute_LC.Value(), 1, 20);
 
-                        SalTracking_GTT."Tracking Recipient" := RecipientName_L;
-                        SalTracking_GTT."Tracking Recipient Descr." := RecipientIdText_L;
+                        SalTracking_GTT."Tracking Recipient" := CopyStr(RecipientName_L, 1, 50);
+                        SalTracking_GTT."Tracking Recipient Descr." := CopyStr(RecipientIdText_L, 1, 100);
                         SalTracking_GTT.Insert();
                     end;
             end
@@ -1115,7 +1115,7 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
 
     end;
 
-    local procedure GetDate(Date_P: Date): Text
+    local procedure GetDate(Date_P: Date): Text[250]
     begin
         exit(Format(Date_P, 0, '<Year4>-<Month,2>-<Day,2>'));
     end;
@@ -1184,27 +1184,27 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
             until SalTracking_GTT.Next() = 0;
     end;
 
-    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Start, NodeName_P, '');
     end;
 
-    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::"End", NodeName_P, '');
     end;
 
-    local procedure EmptyNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EmptyNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Empty, NodeName_P, '');
     end;
 
-    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text; Value_P: Text)
+    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250]; Value_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Value, NodeName_P, Value_P);
     end;
 
-    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text; Value_P: Text)
+    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text[250]; Value_P: Text[250])
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin

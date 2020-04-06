@@ -362,7 +362,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
         }
         area(factboxes)
         {
-            part(Control5079202; "Item Picture Part")
+            part(Control5079202; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Model No.");
                 SubPageView = SORTING("No.");

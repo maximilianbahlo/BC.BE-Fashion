@@ -82,7 +82,7 @@ pageextension 5079391 "Purchase Invoice Ext" extends "Purchase Invoice"
 
         addafter(ApprovalFactBox)
         {
-            part(Control5079202; "Item Picture Part")
+            part(Control5079202; "Item Picture")
             {
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");

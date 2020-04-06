@@ -66,7 +66,7 @@ page 5079270 "Redistribution Document"
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture Part")
+            part(Control1902175407; "Item Picture")
             {
                 Provider = RedistrSubform;
                 SubPageLink = "No." = FIELD("Item No.");

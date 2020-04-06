@@ -1,8 +1,6 @@
-table 5407658 "Param. Daily Sales Comparison"
+table 5407610 "Param. Brief Info by Month"
 {
-    // FN CLI 22.02.16 Objekt angelegt
-
-    Caption = 'Param. Daily Sales Comparison';
+    Caption = 'Parameter Brief Info by Months';
 
     fields
     {
@@ -13,13 +11,16 @@ table 5407658 "Param. Daily Sales Comparison"
         field(2; "List ID"; Integer)
         {
             Caption = 'List ID';
-            TableRelation = "Dynamic Attribute Assigned"."Item No.";
         }
-        field(3; "Key Date"; Date)
+        field(3; "Start Date"; Date)
         {
-            Caption = 'Key Date';
+            Caption = 'Start Date';
         }
-        field(4; Processed; Boolean)
+        field(4; "End Date"; Date)
+        {
+            Caption = 'End Date';
+        }
+        field(5; Processed; Boolean)
         {
             Caption = 'Processed';
         }

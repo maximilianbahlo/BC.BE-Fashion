@@ -1,15 +1,5 @@
 page 5138707 "Fashion Documents"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
-    // BEDAV SF 19.02.16 Mehrfachauswahl Dateien
-    // BEDAV DAN 08.11.16 Neue Funktion zum Aufnehmen von Bildern
-    // beterna DAN 18.05.17 #896 Anpassungen FN-Dokumentverwaltung
-    // beterna KWE 12.06.18 FileUploadArea FactBox hinzugefügt
-    // beterna CLI 06.12.18 - Globale Variable CameraProvider Version angepasst (13.0.0.0)
-    //                      - Lokale Variable CameraOptions in Fkt. TakePicture Version angepasst (13.0.0.0)
-    // beterna KWE 04.04.19 - CameraInteraction auf P1910 umgestellt
-    // beterna KWE 23.04.19 - Code-Isolierung: FileUploadArea Factbox entfernt
-    //                                         Import und Export von Dateien umgestellt
 
     AutoSplitKey = true;
     Caption = 'Fashion Documents';
@@ -32,6 +22,7 @@ page 5138707 "Fashion Documents"
                 field("Attachment Type"; "Attachment Type")
                 {
                     Visible = HasDocType_G;
+                    ToolTip = 'Specifies the attachment type for the fashion document.';
 
                     trigger OnValidate()
                     begin
@@ -41,94 +32,111 @@ page 5138707 "Fashion Documents"
                 field("Attachment Type Description"; "Attachment Type Description")
                 {
                     Visible = HasDocType_G;
+                    ToolTip = 'Specifies the attachment type description for the fashion document.';
                 }
-                field("Show on Card"; "Show on Card")
+                field("Default Picture"; "Default Picture")
                 {
+                    ToolTip = 'Specifies if this picture is used as default picture, e.g. on item card.';
                 }
-                field("Use for Scrolling"; "Use for Scrolling")
+                field("Use for Factbox Scrolling"; "Use for Factbox Scrolling")
                 {
+                    ToolTip = 'Specifies is picture is used for scrolling from a factbox, e.g. on the item card.';
                 }
                 field(Description; Description)
                 {
+                    ToolTip = 'Specifies the description of this fashion document.';
                 }
                 field("Colour Code"; "Colour Code")
                 {
                     Visible = ShowColour_G;
+                    ToolTip = 'Specifies the colour code where the fashion document is assigned to, e.g. a picture in a specific colour.';
                 }
                 field("Show in Colours Assigned"; "Show in Colours Assigned")
                 {
                     Visible = ShowColour_G;
+                    ToolTip = 'Specifies if picture is used on assigned colours as default picture.';
                 }
                 field("Output Sequence"; "Output Sequence")
                 {
                     Visible = ShowOutputSequence_G;
+                    ToolTip = 'Specifies the output seqeuence of the picture, e.g. on reports.';
                 }
                 field("Storage Type"; "Storage Type")
                 {
                     Editable = false;
+                    ToolTip = 'Specifies the storage type of the file. Files can be stored embedded in the database or can be referenced by url.';
                 }
                 field("Storage Pointer"; "Storage Pointer")
                 {
-                    Editable = IsHyperlink_G;
+                    Editable = IsExternal_G;
+                    ToolTip = 'Specifies the url of an external stored file.';
                 }
                 field("File Name"; "File Name")
                 {
                     Editable = false;
                     Visible = false;
+                    ToolTip = 'Specifies the file name of the picture.';
                 }
                 field("Read Only"; "Read Only")
                 {
                     Editable = false;
                     Visible = false;
-                }
-                field("File Extension"; "File Extension")
-                {
-                    Editable = false;
+                    ToolTip = 'Specifies if fashion document can be edited.';
                 }
                 field("Original File Name"; "Original File Name")
                 {
                     Editable = false;
+                    ToolTip = 'Specifies the original file name of the picture.';
                 }
                 field("Entry No."; "Entry No.")
                 {
+                    ToolTip = 'Specifies the entry no. of the fashion document.';
                 }
                 field("Source Table"; "Source Table")
                 {
+                    ToolTip = 'Specifies the source table of the fashion document.';
                 }
                 field("Source Field 1"; "Source Field 1")
                 {
                     CaptionClass = SourceArray_G[1] [2];
                     Visible = Source1Visible_G;
+                    ToolTip = 'Specifies the primary key field 1 of the source table.';
                 }
                 field("Source Field 2"; "Source Field 2")
                 {
                     CaptionClass = SourceArray_G[2] [2];
                     Visible = Source2Visible_G;
+                    ToolTip = 'Specifies the primary key field 2 of the source table.';
                 }
                 field("Source Field 3"; "Source Field 3")
                 {
                     CaptionClass = SourceArray_G[3] [2];
                     Visible = Source3Visible_G;
+                    ToolTip = 'Specifies the primary key field 3 of the source table.';
                 }
                 field("Source Field 4"; "Source Field 4")
                 {
                     CaptionClass = SourceArray_G[4] [2];
                     Visible = Source4Visible_G;
+                    ToolTip = 'Specifies the primary key field 4 of the source table.';
                 }
                 field("Last Date Modified"; "Last Date Modified")
                 {
+                    ToolTip = 'Specifies the last modification date.';
                 }
                 field("Last Time Modified"; "Last Time Modified")
                 {
+                    ToolTip = 'Specifies the last modification time.';
                 }
                 field("Last User Modified"; "Last User Modified")
                 {
+                    ToolTip = 'Specifies the last modification user.';
                 }
             }
         }
         area(factboxes)
         {
-            part(Control5079200; "Attachment Preview Part")
+            part(Control5079200; "Fashion Doc. Preview Part")
             {
                 SubPageLink = "Entry No." = FIELD("Entry No.");
             }
@@ -147,133 +155,130 @@ page 5138707 "Fashion Documents"
     {
         area(processing)
         {
-            group("&Attachment")
+            action(MovePictures)
             {
-                Caption = '&Attachment';
-                action(TakePicture)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Take';
-                    Image = Camera;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    ToolTip = 'Activate the camera on the device.';
+                ApplicationArea = All;
+                Caption = 'Move Pictures';
+                trigger OnAction()
+                var
+                    FashionDocumentMgt: Codeunit "Fashion Document Mgt.";
+                begin
+                    FashionDocumentMgt.MovePictures();
+                end;
+            }
+            action(TakePicture)
+            {
+                ApplicationArea = All;
+                Caption = 'Take Picture';
+                Image = Camera;
+                ToolTip = 'Activate the camera on the device.';
 
-                    trigger OnAction()
-                    var
-                        CameraInteraction_LP: Page "Camera Interaction";
-                        InStream_L: InStream;
-                        OutStream_L: OutStream;
-                    begin
-                        CameraInteraction_LP.AllowEdit(true);
-                        CameraInteraction_LP.Quality(100);
-                        CameraInteraction_LP.EncodingType('PNG');
+                trigger OnAction()
+                var
+                    CameraInteraction_LP: Page "Camera Interaction";
+                    InStream_L: InStream;
+                    OutStream_L: OutStream;
+                begin
+                    CameraInteraction_LP.AllowEdit(true);
+                    CameraInteraction_LP.Quality(100);
+                    CameraInteraction_LP.EncodingType('PNG');
 
-                        CameraInteraction_LP.RunModal();
+                    CameraInteraction_LP.RunModal();
 
-                        if CameraInteraction_LP.GetPicture(InStream_L) then begin
-                            Attachment.CreateOutStream(OutStream_L);
-                            CopyStream(OutStream_L, InStream_L);
-                        end;
+                    if CameraInteraction_LP.GetPicture(InStream_L) then begin
+                        Attachment.CreateOutStream(OutStream_L);
+                        CopyStream(OutStream_L, InStream_L);
                     end;
-                }
-                action("Import File")
-                {
-                    Caption = 'Import File';
-                    Ellipsis = true;
-                    Image = Import;
-                    Promoted = true;
-                    PromotedCategory = Category4;
+                end;
+            }
+            action("Upload File")
+            {
+                Caption = 'Upload';
+                Ellipsis = true;
+                Image = Import;
+                ToolTip = 'Upload file and store as embedded fashion document.';
 
-                    trigger OnAction()
-                    var
-                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                    begin
-                        FashionDocumentMgt_LC.ImportNewFileWithSourceArray(SourceArray_G, TableNo_G, '');
-                        CurrPage.Update();
-                    end;
-                }
-                action("Import From Local Path")
-                {
-                    Caption = 'Import From Local Path';
-                    Ellipsis = true;
-                    Image = Import;
-                    Promoted = true;
-                    PromotedCategory = Category4;
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                begin
+                    FashionDocumentMgt_LC.ImportNewFileWithSourceArray(SourceArray_G, TableNo_G);
+                    CurrPage.Update();
+                end;
+            }
+            action("Upload Camera Dir.")
+            {
+                Caption = 'Upload Camera Dir.';
+                Ellipsis = true;
+                Image = Import;
+                ToolTip = 'Upload all files that are stored in the defined photo camera directory.';
 
-                    trigger OnAction()
-                    var
-                        UserSetup_LT: Record "User Setup";
-                        Photos_LP: Page Photos;
-                        ItemNo_L: Code[20];
-                        VendItemNo_L: Code[35];
-                    begin
-                        ItemNo_L := "Source Field 1";
-                        VendItemNo_L := 'Test';
-                        Photos_LP.ParamTrans(ItemNo_L, VendItemNo_L, '', true);
-                        UserSetup_LT.Get(UserId());
-                        if UserSetup_LT."Photo Camera Path" <> '' then
-                            Photos_LP.ParamTransFNDoc(TableNo_G, SourceArray_G[1] [3], SourceArray_G[2] [3], SourceArray_G[3] [3], SourceArray_G[4] [3], true)
-                        else
-                            Photos_LP.ParamTransFNDoc(TableNo_G, SourceArray_G[1] [3], SourceArray_G[2] [3], SourceArray_G[3] [3], SourceArray_G[4] [3], false);
-                        Photos_LP.RunModal();
-                    end;
-                }
-                action("E&xport")
-                {
-                    Caption = 'E&xport';
-                    Ellipsis = true;
-                    Image = Export;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    ShortCutKey = 'Shift+Ctrl+L';
-                    Visible = true;
+                trigger OnAction()
+                var
+                    UserSetup_LT: Record "User Setup";
+                    Photos_LP: Page Photos;
+                    ItemNo_L: Code[20];
+                    VendItemNo_L: Code[35];
+                begin
+                    ItemNo_L := "Source Field 1";
+                    VendItemNo_L := 'Test';
+                    Photos_LP.ParamTrans(ItemNo_L, VendItemNo_L, '', true);
+                    UserSetup_LT.Get(UserId());
+                    if UserSetup_LT."Photo Camera Path" <> '' then
+                        Photos_LP.ParamTransFNDoc(TableNo_G, SourceArray_G[1] [3], SourceArray_G[2] [3], SourceArray_G[3] [3], SourceArray_G[4] [3], true)
+                    else
+                        Photos_LP.ParamTransFNDoc(TableNo_G, SourceArray_G[1] [3], SourceArray_G[2] [3], SourceArray_G[3] [3], SourceArray_G[4] [3], false);
+                    Photos_LP.RunModal();
+                end;
+            }
+            action("E&xport")
+            {
+                Caption = 'E&xport';
+                Ellipsis = true;
+                Image = Export;
+                ShortCutKey = 'Shift+Ctrl+L';
+                ToolTip = 'Export embedded file.';
 
-                    trigger OnAction()
-                    var
-                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                    begin
-                        if "Storage Type" = "Storage Type"::Embedded then begin
-                            CalcFields(Attachment);
-                            if Attachment.HasValue() then
-                                FashionDocumentMgt_LC.ExportDocumentToClientFile(Rec);
-                        end;
-                    end;
-                }
-                action(Remove)
-                {
-                    Caption = 'Remove';
-                    Ellipsis = true;
-                    Image = Delete;
-                    Promoted = true;
-                    PromotedCategory = Category4;
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                begin
+                    FashionDocumentMgt_LC.ExportDocumentToClientFile(Rec);
+                end;
+            }
+            action(Remove)
+            {
+                Caption = 'Remove';
+                Ellipsis = true;
+                Image = Delete;
+                ToolTip = 'Remove fashion document.';
 
-                    trigger OnAction()
-                    var
-                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                    begin
-                        FashionDocumentMgt_LC.RemoveDocument(Rec, true);
-                    end;
-                }
-                action("Neue Zeile für Hyperlink erstellen")
-                {
-                    Caption = 'Neue Zeile für Hyperlink erstellen';
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                begin
+                    FashionDocumentMgt_LC.RemoveDocument(Rec, true);
+                end;
+            }
+            action("New Ext. File Doc.")
+            {
+                Caption = 'New (External)';
+                Image = New;
+                ToolTip = 'Create new fashion document that is stored external (URL).';
 
-                    trigger OnAction()
-                    var
-                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                    begin
-                        FashionDocumentMgt_LC.CreateNewDocWithSourceArrayForHyperlink(SourceArray_G, TableNo_G, '');
-                    end;
-                }
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                begin
+                    FashionDocumentMgt_LC.CreateNewFNDocWithSourceArrayForExternalFile(SourceArray_G, TableNo_G, '');
+                end;
             }
         }
     }
 
     trigger OnAfterGetCurrRecord()
     begin
-        IsHyperlink_G := "Storage Type" = "Storage Type"::Hyperlink;
+        IsExternal_G := "Storage Type" = "Storage Type"::External;
     end;
 
     trigger OnInit()
@@ -294,7 +299,7 @@ page 5138707 "Fashion Documents"
         ShowColour_G: Boolean;
         ShowOutputSequence_G: Boolean;
         Caption_G: Text;
-        IsHyperlink_G: Boolean;
+        IsExternal_G: Boolean;
 
     local procedure Caption(): Text
     begin
@@ -367,8 +372,6 @@ page 5138707 "Fashion Documents"
                     SetRange("Source Field 4", SourceArray_G[i] [3]);
             end;
 
-        //Todo Prüfen, ob die Felder auf der Tabelle notwendig sind
-        //SetSource(SourceArray_G,TableNo_G);
         SetVisibility();
     end;
 

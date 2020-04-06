@@ -194,7 +194,7 @@ codeunit 5079201 "Availability Calc. Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetFullAvailDate(var FullAvailDate_P: Date; var PlanCode_P: Code[20]; ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisionCode_P: Code[10]; ItemCatCode_P: Code[10]; SeasonCode_P: Code[10]; NextWeek_P: Date; CompanyName_P: Text[30])
+    procedure GetFullAvailDate(var FullAvailDate_P: Date; var PlanCode_P: Code[20]; ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisionCode_P: Code[10]; ItemCatCode_P: Code[20]; SeasonCode_P: Code[10]; NextWeek_P: Date; CompanyName_P: Text[30])
     var
         Item_LT: Record Item;
         ProductPlanning_LT: Record "Product Planning";

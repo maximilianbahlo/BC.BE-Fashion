@@ -697,44 +697,32 @@ page 5079318 "Bundle List"
                     {
                         Caption = 'Posted Whs. Shipments';
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = Process;
                         RunObject = Page "Posted Whse. Shipment Lines";
                         RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
                     }
                     action("Sales Shipments")
                     {
                         Caption = 'Sales Shipments';
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = Process;
                         RunObject = Page "Posted Sales Shipment Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                     action("Posted Invoices")
                     {
                         Caption = 'Posted Invoices';
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = Process;
                         RunObject = Page "Posted Sales Invoice Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", "Variant Code", "Bill-to Customer No.", Type);
                     }
                     action("Posted Credit Memos")
                     {
                         Caption = 'Posted Credit Memos';
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = Process;
                         RunObject = Page "Posted Sales Credit Memo Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                 }
             }
@@ -819,7 +807,6 @@ page 5079318 "Bundle List"
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.", "Qty. Rcd. Not Invoiced", "Posting Date");
                     }
                     action(Action1117300009)
                     {
@@ -837,7 +824,6 @@ page 5079318 "Bundle List"
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                 }
             }

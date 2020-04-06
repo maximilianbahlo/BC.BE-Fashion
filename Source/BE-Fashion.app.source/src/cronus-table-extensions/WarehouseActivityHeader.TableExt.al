@@ -67,7 +67,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
             Description = 'FN WHS';
             Editable = false;
         }
-        field(5232653; "Created by user"; Code[20])
+        field(5232653; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
             Description = 'FN WHS';

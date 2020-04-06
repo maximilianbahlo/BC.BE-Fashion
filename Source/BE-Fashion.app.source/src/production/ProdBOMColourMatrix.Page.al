@@ -256,8 +256,9 @@ page 5079336 "Prod. BOM Colour Matrix"
         }
         area(factboxes)
         {
-            part(ItemPicturePart; "Item Picture Part")
+            part(ItemPicturePart; "Item Picture")
             {
+                SubPageLink = "No." = field("Model No.");
                 SubPageView = SORTING("No.");
             }
             systempart(Control5079201; Links)
@@ -359,8 +360,6 @@ page 5079336 "Prod. BOM Colour Matrix"
         MATRIX_CurrentColumnOrdinal_L: Integer;
     begin
         ProdBomHeader_GT.CalcFields("Model Description");
-        CurrPage.ItemPicturePart.Page.SetItemFilter(ProdBomHeader_GT."Model No.");
-
         for MATRIX_CurrentColumnOrdinal_L := 1 to MATRIX_ColCount do
             MATRIX_OnAfterGetRecord(MATRIX_CurrentColumnOrdinal_L);
     end;

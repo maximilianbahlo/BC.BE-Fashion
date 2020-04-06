@@ -436,7 +436,7 @@ report 5079320 "Purchase - Order FN"
                     column(Purchase_Header___VAT_Base_Discount___; "Purchase Header"."VAT Base Discount %")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(CrossRef_Caption; CrossReferenceNoCaption_G)
@@ -513,8 +513,10 @@ report 5079320 "Purchase - Order FN"
                     var
                         SizesAssigned_LT: Record "Sizes Assigned";
                         VendorColoursAssigned_LT: Record "Vendor Colours Assigned";
-                        // FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                        // RecRef_LTR: RecordRef;
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                        RecRef_LTR: RecordRef;
+                        InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if Number = 1 then
                             PurchLine.Find('-')
@@ -534,19 +536,20 @@ report 5079320 "Purchase - Order FN"
                         TotalAmount += "Purchase Line".Amount;
 
                         // FN TB 12.08.14 ...
-                        Clear(TempBlob_GTT);
-                        if "Purchase Line".Type = "Purchase Line".Type::Item then
-                            Item_GT.Get("Purchase Line"."No.")
-                            //BEDAV HB 12.09.16...
-                            // statt:  IF PrintItemPicture_G THEN BEGIN
-                            //    RecRef_LTR.GETTABLE(Item_GT);
-                            //    IF NOT FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT,RecRef_LTR) THEN BEGIN
-                            //      Item_GT.CALCFIELDS(Picture);
-                            //      TempBlob_GTT.Blob := Item_GT.Picture;
-                            //    END;
-                            //  END;
-                            //...BEDAV HW 12.09.16
-                        else
+                        Clear (TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
+                        if "Purchase Line".Type = "Purchase Line".Type::Item then begin
+                            Item_GT.Get("Purchase Line"."No.");
+                            if PrintItemPicture_G then begin
+                                RecRef_LTR.GetTable(Item_GT);
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
+                            end;
+                        end else
                             Clear(Item_GT);
                         // ... FN TB 12.08.14
 
@@ -1053,7 +1056,7 @@ report 5079320 "Purchase - Order FN"
                     column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
                     {
                     }
-                    column(MatrixLine_Item_Picture; TempBlob_GTT.Blob)
+                    column(MatrixLine_Item_Picture; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(MatrixLine_LineAmount_Caption; AmountLbl)
@@ -1312,9 +1315,11 @@ report 5079320 "Purchase - Order FN"
                     trigger OnAfterGetRecord()
                     var
                         VendorColoursAssigned_LT: Record "Vendor Colours Assigned";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                        RecRef_LTR: RecordRef;
+                        InStream_L: InStream;
+                        OutStream_L: OutStream;
                         LastLineWasItemLine_L: Boolean;
-                        // FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                        // RecRef_LTR: RecordRef;
                     begin
                         // FN TB 27.05.14 ...
                         if Number = 1 then begin
@@ -1327,19 +1332,19 @@ report 5079320 "Purchase - Order FN"
                         end;
 
                         // FN TB 12.08.14 ...
-                        Clear(TempBlob_GTT);
-                        if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then
-                            Item_GT.Get(TempPrintMatrixContainer_GTT."No.")
-                            //BEDAV HW 12.09.16...
-                            //  statt IF PrintItemPicture_G THEN BEGIN
-                            //    RecRef_LTR.GETTABLE(Item_GT);
-                            //    IF NOT FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT,RecRef_LTR) THEN BEGIN
-                            //      Item_GT.CALCFIELDS(Picture);
-                            //      TempBlob_GTT.Blob := Item_GT.Picture;
-                            //    END;
-                            //  END;
-                            //...BEDAV HW 12.09.16
-                        else begin
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
+                        if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then begin
+                            if PrintItemPicture_G then begin
+                                RecRef_LTR.GetTable(Item_GT);
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
+                            end;
+                        end else begin
                             Clear(Item_GT);
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
                         end;
@@ -2212,7 +2217,8 @@ report 5079320 "Purchase - Order FN"
         TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
         Vendor_GT: Record Vendor;
         Item_GT: Record Item;
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
         FashionLayoutMgt_GC: Codeunit "Fashion Layout Mgt.";
         MatrixMgt_GC: Codeunit "Matrix Mgt.";
         PurchCountPrinted: Codeunit "Purch.Header-Printed";

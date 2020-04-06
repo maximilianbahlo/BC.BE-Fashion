@@ -55,11 +55,14 @@ codeunit 5407595 "Ftp Management"
     [Scope('OnPrem')]
     procedure DownloadFile(var ResponseText_P: Text; WorkingDirectory_P: Text; Filename_P: Text; DownloadDirectory_P: Text; Username_P: Text; Password_P: Text)
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         FtpWebRequestMgt_LC: Codeunit "Ftp Web Request Mgt.";
-        OutStream_L: OutStream;
         InStream_L: InStream;
         Uri_L: Text;
+        DialogTitle_L: Text;
+        ToFolder_L: Text;
+        ToFilter_L: Text;
+        ToFile_L: Text;
     begin
         if Filename_P = '' then
             Error(FilenameMustNotBeEmptyErr);
@@ -73,20 +76,18 @@ codeunit 5407595 "Ftp Management"
         FtpWebRequestMgt_LC.SetMethod('RETR');
         FtpWebRequestMgt_LC.SetUseBinary(true);
         FtpWebRequestMgt_LC.SetKeepAlive(true);
-        TempBlob_LTT.Init();
-        TempBlob_LTT.Blob.CreateInStream(InStream_L);
+        TempBlob_LC.CreateInStream(InStream_L);
         FtpWebRequestMgt_LC.GetResponseStream(InStream_L);
-        TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
-        CopyStream(OutStream_L, InStream_L);
 
         Filename_P := DownloadDirectory_P + Filename_P;
-        TempBlob_LTT.Blob.Export(Filename_P);
+        ToFile_L := Filename_P;
+        DownloadFromStream(InStream_L, DialogTitle_L, ToFolder_L, ToFilter_L, ToFile_L);
     end;
 
     [Scope('OnPrem')]
     procedure DownloadFileToStream(var ResponseText_P: Text; var OutStream_P: OutStream; Directory_P: Text; Filename_P: Text; Username_P: Text; Password_P: Text)
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         FtpWebRequestMgt_LC: Codeunit "Ftp Web Request Mgt.";
         InStream_L: InStream;
         Uri_L: Text;
@@ -103,8 +104,7 @@ codeunit 5407595 "Ftp Management"
         FtpWebRequestMgt_LC.SetMethod('RETR');
         FtpWebRequestMgt_LC.SetUseBinary(true);
         FtpWebRequestMgt_LC.SetKeepAlive(true);
-        TempBlob_LTT.Init();
-        TempBlob_LTT.Blob.CreateInStream(InStream_L);
+        TempBlob_LC.CreateInStream(InStream_L);
         FtpWebRequestMgt_LC.GetResponseStream(InStream_L);
         CopyStream(OutStream_P, InStream_L);
     end;
@@ -182,7 +182,7 @@ codeunit 5407595 "Ftp Management"
     [Scope('OnPrem')]
     procedure MakeDirectory(var ResponseText_P: Text; WorkingDirectory_P: Text; Directory_P: Text; Username_P: Text; Password_P: Text)
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         FtpWebRequestMgt_LC: Codeunit "Ftp Web Request Mgt.";
         InStream_L: InStream;
         Uri_L: Text;
@@ -194,7 +194,7 @@ codeunit 5407595 "Ftp Management"
         FtpWebRequestMgt_LC.Create(Uri_L);
         FtpWebRequestMgt_LC.AddBasicAuthentication(Username_P, Password_P);
         FtpWebRequestMgt_LC.SetMethod('MKD');
-        TempBlob_LTT.Blob.CreateInStream(InStream_L);
+        TempBlob_LC.CreateInStream(InStream_L);
         FtpWebRequestMgt_LC.GetResponseStream(InStream_L);
     end;
 
@@ -239,7 +239,7 @@ codeunit 5407595 "Ftp Management"
     [Scope('OnPrem')]
     procedure UploadFile(var ResponseText_P: Text; WorkingDirectory_P: Text; UploadDirectory_P: Text; UploadFile_P: Text; Username_P: Text; Password_P: Text)
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         FtpWebRequestMgt_LC: Codeunit "Ftp Web Request Mgt.";
         InStream_L: InStream;
         OutStream_L: OutStream;
@@ -255,17 +255,17 @@ codeunit 5407595 "Ftp Management"
         FtpWebRequestMgt_LC.SetKeepAlive(true);
         FtpWebRequestMgt_LC.SetUseBinary(true);
         FtpWebRequestMgt_LC.SetUsePassive(true);
-        TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_LC.CreateOutStream(OutStream_L);
         CopyStream(OutStream_L, InStream_L);
 
-        FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LTT);
+        FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 
     [Scope('OnPrem')]
     procedure UploadFileDialog(var ResponseText_P: Text; WorkingDirectory_P: Text; UploadDirectory_P: Text; UploadFile_P: Text; Username_P: Text; Password_P: Text)
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         FtpWebRequestMgt_LC: Codeunit "Ftp Web Request Mgt.";
         InStream_L: InStream;
         OutStream_L: OutStream;
@@ -292,9 +292,9 @@ codeunit 5407595 "Ftp Management"
             FtpWebRequestMgt_LC.SetKeepAlive(true);
             FtpWebRequestMgt_LC.SetUseBinary(true);
             FtpWebRequestMgt_LC.SetUsePassive(true);
-            TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
+            TempBlob_LC.CreateOutStream(OutStream_L);
             CopyStream(OutStream_L, InStream_L);
-            FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LTT);
+            FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
             FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
         end else
             Error(FileuploadFailedErr);
@@ -303,7 +303,7 @@ codeunit 5407595 "Ftp Management"
     [Scope('OnPrem')]
     procedure UploadFileFromStream(var ResponseText_P: Text; InStream_P: InStream; Directory_P: Text; Filename_P: Text; Username_P: Text; Password_P: Text)
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         FtpWebRequestMgt_LC: Codeunit "Ftp Web Request Mgt.";
         OutStream_L: OutStream;
         Uri_L: Text;
@@ -321,10 +321,10 @@ codeunit 5407595 "Ftp Management"
         FtpWebRequestMgt_LC.SetKeepAlive(true);
         FtpWebRequestMgt_LC.SetUseBinary(true);
         FtpWebRequestMgt_LC.SetUsePassive(true);
-        TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_LC.CreateOutStream(OutStream_L);
         CopyStream(OutStream_L, InStream_P);
 
-        FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LTT);
+        FtpWebRequestMgt_LC.AddBodyBlob(TempBlob_LC);
         FtpWebRequestMgt_LC.GetResponseText(ResponseText_P);
     end;
 

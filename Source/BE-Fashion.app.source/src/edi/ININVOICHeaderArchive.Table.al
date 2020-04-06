@@ -514,7 +514,7 @@ table 5079477 "IN INVOIC Header Archive"
         {
             Caption = 'Konsignationswarelieferant';
         }
-        field(5407714; "Buy-From Vendor Name (int.)"; Text[50])
+        field(5407714; "Buy-From Vendor Name (int.)"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Buy-from Vendor No.")));
             Caption = 'Buy-From Vendor Name (int.)';

@@ -50,11 +50,10 @@ table 5079278 "Branch Ranking Lines"
         {
             Caption = 'Last Document No.';
         }
-        field(9; Name; Text[50])
+        field(9; Name; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Name';
-            Description = 'MTH 29.06.15 30->50';
             Editable = false;
             FieldClass = FlowField;
         }

@@ -23,7 +23,7 @@ table 5232655 "Zone assigned"
             NotBlank = true;
             TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
         }
-        field(4; "Zone Description"; Text[30])
+        field(4; "Zone Description"; Text[100])
         {
             CalcFormula = Lookup (Zone.Description WHERE("Location Code" = FIELD("Location Code"),
                                                          Code = FIELD("Zone Code")));

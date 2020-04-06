@@ -100,7 +100,7 @@ pageextension 5407824 "Posted Whse. Receipt Ext" extends "Posted Whse. Receipt"
 
         addfirst(factboxes)
         {
-            part(Control5079207; "Item Picture Part")
+            part(Control5079207; "Item Picture")
             {
                 Provider = PostedWhseRcptLines;
                 SubPageLink = "No." = FIELD("No.");

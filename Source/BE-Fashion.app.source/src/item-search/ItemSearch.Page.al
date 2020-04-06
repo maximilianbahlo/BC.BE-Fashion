@@ -368,7 +368,7 @@ page 5407520 "Item Search"
         }
         area(factboxes)
         {
-            part(Control5079203; "Item Picture Part")
+            part(Control5079203; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
             }

@@ -60,7 +60,7 @@ table 5407651 "Purch. Order Split Line"
                 Validate("Planned Shipment Date");
             end;
         }
-        field(13; "Item Descritption"; Text[50])
+        field(13; "Item Descritption"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Descritption';

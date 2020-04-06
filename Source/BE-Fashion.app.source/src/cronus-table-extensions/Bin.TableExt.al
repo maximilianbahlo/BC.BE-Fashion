@@ -38,12 +38,11 @@ tableextension 5407844 "Bin Ext" extends Bin
             Description = 'FN WHS';
             Editable = false;
         }
-        field(5232660; "Zone Description"; Text[50])
+        field(5232660; "Zone Description"; Text[100])
         {
             CalcFormula = Lookup (Zone.Description WHERE("Location Code" = FIELD("Location Code"),
                                                          Code = FIELD("Zone Code")));
             Caption = 'Zone Description';
-            Description = 'FN WHS, BEDAV USC 22.09.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

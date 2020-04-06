@@ -88,11 +88,10 @@ tableextension 5079295 "Production BOM Header Ext" extends "Production BOM Heade
         {
             Caption = 'Is Template';
         }
-        field(5138670; "Model Description"; Text[30])
+        field(5138670; "Model Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Model No.")));
             Caption = 'Model Description';
-            Description = 'FN BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

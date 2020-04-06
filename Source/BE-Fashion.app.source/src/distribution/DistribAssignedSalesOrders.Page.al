@@ -103,7 +103,6 @@ page 5079296 "Distrib. Assigned Sales Orders"
             part(SalesHeader; "Distrib. Assigned Sales Subf.")
             {
                 SubPageLink = "Attached to Block Order No." = FIELD("No.");
-                SubPageView = SORTING("Attached to Block Order No.");
             }
             group(Invoicing)
             {
@@ -354,7 +353,7 @@ page 5079296 "Distrib. Assigned Sales Orders"
     [Scope('OnPrem')]
     procedure UpdateAllowed(): Boolean
     var
-        UnableToExecuteErr: Label 'Unable to execute this function while in view only mode.';    
+        UnableToExecuteErr: Label 'Unable to execute this function while in view only mode.';
     begin
         if CurrPage.Editable() = false then
             Error(UnableToExecuteErr);

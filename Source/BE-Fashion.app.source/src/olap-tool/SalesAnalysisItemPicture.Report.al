@@ -165,7 +165,7 @@ report 5407614 "Sales Analysis Item Picture"
                 column(PY_KeyFigure_LUG_Results; "Results Sales Analysis Item"."PY LUG")
                 {
                 }
-                column(ItemPicture_Results; TempBlob_GTT.Blob)
+                column(ItemPicture_Results; TempTenantMedia_GTT.Content)
                 {
                 }
                 column(ShowPicture_Results; ShowPicture_G)
@@ -176,16 +176,25 @@ report 5407614 "Sales Analysis Item Picture"
                 var
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    OutStream_L: OutStream; 
+                    InStream_L: InStream;
                 begin
                     //Artikelbild
                     ShowPicture_G := false;
                     if "Item No." <> '' then begin
                         if LastItemNo_G <> "Item No." then begin
-                            Clear(TempBlob_GTT);
+                            Clear(TempBlob_GC);
+                            TempTenantMedia_GTT.Reset();
+                            TempTenantMedia_GTT.DeleteAll();
                             if Item_GT.Get("Item No.") then begin
                                 LastItemNo_G := "Item No.";
                                 RecRef_LTR.GetTable(Item_GT);
-                                ShowPicture_G := FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT, RecRef_LTR); //BEDAV HW 12.09.16 + ShowPicture_G statt IF  THEN SHowPicture_G
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                    ShowPicture_G := true;
+                                end;
                             end;
                         end;
                     end else
@@ -551,8 +560,9 @@ report 5407614 "Sales Analysis Item Picture"
         ResultsSalesAnalysisItem_GT: Record "Results Sales Analysis Item";
         ParamSalesAnalysisItem_GT: Record "Param. Sales Analysis Item";
         OLAPSetup_GT: Record "OLAP - Setup";
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
         Item_GT: Record Item;
+        TempBlob_GC: Codeunit "Temp Blob";
         OLAPManagement_GC: Codeunit "OLAP - Management";
         Apostrophe_G: Char;
         EndDate_G: Date;

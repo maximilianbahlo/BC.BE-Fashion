@@ -170,11 +170,10 @@ table 5079328 "Commission Calculation Line"
             BlankZero = true;
             Caption = 'Source Document Line No.';
         }
-        field(25; "Sell-to Customer Name"; Text[50])
+        field(25; "Sell-to Customer Name"; Text[100])
         {
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';
-            Description = 'USC 03.07.14 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -374,6 +373,7 @@ table 5079328 "Commission Calculation Line"
         field(103; "Agent No."; Code[10])
         {
             Caption = 'Agent No.';
+            TableRelation = Agent.Code;
         }
         field(104; "No Commission % found"; Boolean)
         {

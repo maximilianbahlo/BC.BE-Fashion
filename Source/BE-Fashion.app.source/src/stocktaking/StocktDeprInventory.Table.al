@@ -117,7 +117,7 @@ table 5079353 "Stockt. Depr. Inventory"
             Caption = 'Average Unit Cost';
             Editable = false;
         }
-        field(26; Description; Text[30])
+        field(26; Description; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Description';
@@ -147,11 +147,10 @@ table 5079353 "Stockt. Depr. Inventory"
         {
             Caption = 'Fashion Risk Group';
         }
-        field(40; "Vendor Name"; Text[50])
+        field(40; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Text';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -163,7 +162,7 @@ table 5079353 "Stockt. Depr. Inventory"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(43; "Item Category Text"; Text[30])
+        field(43; "Item Category Text"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Text';

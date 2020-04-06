@@ -44,14 +44,14 @@ table 5407712 "EDI Export Line"
             Caption = 'Colour Code';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
-        field(27; "Item Description"; Text[50])
+        field(27; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(28; "Colour Description"; Text[30])
+        field(28; "Colour Description"; Text[50])
         {
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
@@ -95,7 +95,7 @@ table 5407712 "EDI Export Line"
             Caption = 'Location Code';
             TableRelation = Location;
         }
-        field(51; "Location Name"; Text[50])
+        field(51; "Location Name"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';

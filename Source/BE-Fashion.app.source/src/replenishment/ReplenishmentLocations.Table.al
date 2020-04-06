@@ -35,7 +35,7 @@ table 5079373 "Replenishment Locations"
                 ReplenishmentMgt_LC.CheckStartEndDate("Starting Date", "Ending Date");
             end;
         }
-        field(4; "Location Name"; Text[50])
+        field(4; "Location Name"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';

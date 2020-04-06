@@ -496,7 +496,7 @@ report 5407613 "Short Term Profit"
 
         ParamShortTermProfit_GT.Init();
         ParamShortTermProfit_GT."Request ID" := RequestID_G;
-        ParamShortTermProfit_GT."List ID" := 1;
+        ParamShortTermProfit_GT."List ID" := ListID_G;
         ParamShortTermProfit_GT."Start Date" := StartDate_G;
         ParamShortTermProfit_GT."End Date" := EndDate_G;
         ParamShortTermProfit_GT."Brand Filter Text" := DelChr(BrandFilterText_G, '=', Format(Apostrophe_G));

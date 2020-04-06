@@ -19,15 +19,10 @@ codeunit 5079200 "Fashion Initialize"
 
             FashionSetup_GT.Insert();
         end;
-        if not FashionStatistic_GT.Get() then begin
-            FashionStatistic_GT.Init();
-            FashionStatistic_GT.Insert();
-        end;
     end;
 
     var
         FashionSetup_GT: Record "Fashion Setup";
-        FashionStatistic_GT: Record "Fashion Statistic";
         GIDNOTxt: Label 'G-IDNO';
         SIDNOTxt: Label 'S-IDNO';
         EANTxt: Label 'EAN';

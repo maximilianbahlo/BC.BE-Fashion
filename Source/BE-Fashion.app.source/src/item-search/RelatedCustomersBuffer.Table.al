@@ -16,7 +16,7 @@ table 5407521 "Related Customers Buffer"
             Caption = 'Customer No.';
             TableRelation = Customer;
         }
-        field(3; "Customer Name"; Text[50])
+        field(3; "Customer Name"; Text[100])
         {
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Customer No.")));
             Caption = 'Customer Name';

@@ -19,11 +19,10 @@ table 5079449 "EDI Brand Conversion"
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Vendor No. internal"));
         }
-        field(320; "Vendor Name"; Text[50])
+        field(320; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
             Caption = 'Vendor Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }

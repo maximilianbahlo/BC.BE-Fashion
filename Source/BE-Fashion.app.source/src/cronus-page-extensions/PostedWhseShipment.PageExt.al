@@ -137,7 +137,7 @@ pageextension 5407862 "Posted Whse. Shipment Ext" extends "Posted Whse. Shipment
 
         addfirst(factboxes)
         {
-            part(Control5079207; "Item Picture Part")
+            part(Control5079207; "Item Picture")
             {
                 Provider = WhseShptLines;
                 SubPageLink = "No." = FIELD("No.");

@@ -217,17 +217,6 @@ page 5079388 "Sales Zone"
                     }
                 }
             }
-            group("&Print")
-            {
-                Caption = '&Print';
-                action("Turnover by Sales Zones")
-                {
-                    Caption = 'Turnover by Sales Zones';
-                    Ellipsis = true;
-                    Image = WorkCenter;
-                    RunObject = Report "Sales Zone Turnover";
-                }
-            }
         }
     }
 

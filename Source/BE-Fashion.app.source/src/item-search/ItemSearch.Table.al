@@ -46,21 +46,21 @@ table 5407520 "Item Search"
             Caption = 'Division Code';
             TableRelation = Division;
         }
-        field(100; "Item Description"; Text[50])
+        field(100; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(101; "Vendor Name"; Text[50])
+        field(101; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(102; "Item Category Description"; Text[50])
+        field(102; "Item Category Description"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';

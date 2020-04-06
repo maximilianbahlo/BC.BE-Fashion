@@ -170,12 +170,11 @@ table 5079415 "Package Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(101; "Shipping Agent Service Descr."; Text[50])
+        field(101; "Shipping Agent Service Descr."; Text[100])
         {
             CalcFormula = Lookup ("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
                                                                               Code = FIELD("Shipping Agent Service Code")));
             Caption = 'Shipping Agent Service Description';
-            Description = 'FN, beterna USC 28.02.18 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

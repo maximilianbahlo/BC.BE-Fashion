@@ -117,7 +117,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
             ELSE
             IF ("Destination Type" = CONST(Location)) Location.Code;
         }
-        field(5079218; "Customer Name"; Text[50])
+        field(5079218; "Customer Name"; Text[100])
         {
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Destination No.")));
             Caption = 'Customer Name';
@@ -441,7 +441,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5407520; "Shipment Method Description"; Text[30])
+        field(5407520; "Shipment Method Description"; Text[100])
         {
             CalcFormula = Lookup ("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
             Caption = 'Shipment Method Description';

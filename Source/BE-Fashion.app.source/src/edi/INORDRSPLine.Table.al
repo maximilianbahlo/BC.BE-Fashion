@@ -247,7 +247,7 @@ table 5079470 "IN ORDRSP Line"
             Caption = 'Customer Order No. (int.)';
             Description = 'BEDAV CZ 12.02.16';
         }
-        field(5407708; "Location Name (int.)"; Text[80])
+        field(5407708; "Location Name (int.)"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name (int.)';

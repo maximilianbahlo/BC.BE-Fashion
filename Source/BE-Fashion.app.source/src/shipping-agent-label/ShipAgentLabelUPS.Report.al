@@ -7,11 +7,12 @@ report 5232728 "Ship. Agent Label UPS"
 
     dataset
     {
-        dataitem(TempBlob; TempBlob)
+        dataitem(TempBlob; "Tenant Media")
         {
-            DataItemTableView = SORTING("Primary Key") WHERE("Primary Key" = CONST(1));
+            // DataItemTableView = SORTING("Primary Key") WHERE("Primary Key" = CONST(1));
+            DataItemTableView = SORTING(ID);
             MaxIteration = 1;
-            column(Blob_TempBlob; TempBlob.Blob)
+            column(Blob_TempBlob; TempBlob.Content)
             {
             }
         }
@@ -48,8 +49,9 @@ report 5232728 "Ship. Agent Label UPS"
             TempBlob.Reset();
             TempBlob.DeleteAll();
             TempBlob.Init();
-            TempBlob."Primary Key" := 1;
-            TempBlob.Blob.CreateOutStream(OutStream_L);
+            // TempBlob."Primary Key" := 1;
+            // TempBlob.Blob.CreateOutStream(OutStream_L);
+            TempBlob.Content.CreateOutStream(OutStream_L);
             CopyStream(OutStream_L, InStream_L);
             TempBlob.Insert();
 

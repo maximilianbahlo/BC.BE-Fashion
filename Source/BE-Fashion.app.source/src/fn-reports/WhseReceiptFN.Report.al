@@ -40,7 +40,7 @@ report 5079232 "Whse. - Receipt FN"
                 column(DocNoAsBarcode; DocNoAsBarcode_G)
                 {
                 }
-                column(DocNoAsBarcodeNew_G; BarcodeTempBlob_GTT.Blob)
+                column(DocNoAsBarcodeNew_G; TempBarcodeTenantMedia_GTT.Content)
                 {
                 }
             }
@@ -97,7 +97,7 @@ report 5079232 "Whse. - Receipt FN"
                 column(UnitofMeasureCode_WhseRcptLine; "Unit of Measure Code")
                 {
                 }
-                column(Picture_Item; TempBlob_GTT.Blob)
+                column(Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
 
@@ -107,6 +107,8 @@ report 5079232 "Whse. - Receipt FN"
                     CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    OutStream_L: OutStream; 
+                    InStream_L: InStream;
                 begin
                     if "EAN-Code" <> '' then
                         EANAsBarcode_G := CreateVariantsandmore_LC.CodeEAN("EAN-Code")
@@ -117,9 +119,17 @@ report 5079232 "Whse. - Receipt FN"
                         if SizesAssigned_LT."Print Size" <> '' then
                             Size := SizesAssigned_LT."Print Size";
 
+                    Clear(TempBlob_GC);
+                    TempTenantMedia_GTT.Reset();
+                    TempTenantMedia_GTT.DeleteAll();
+
                     Item_GT.Get("Item No.");
                     RecRef_LTR.GetTable(Item_GT);
-                    FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT, RecRef_LTR);//BEDAV HW 12.09.16
+                    if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                        TempBlob_GC.CreateInStream(InStream_L);
+                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                        CopyStream(OutStream_L, InStream_L);
+                    end;
 
                     ReportItemNo_G := GetReportItemNo("Warehouse Receipt Line"."Item No."); //BEDAV SF 17.04.15
                 end;
@@ -406,7 +416,7 @@ report 5079232 "Whse. - Receipt FN"
                 column(PrintFourthMatrixLine; PrintFourthMatrixLine_G)
                 {
                 }
-                column(MatrixLine_Picture_Item; TempBlob_GTT.Blob)
+                column(MatrixLine_Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
                 dataitem("Print Matrix Entry Loop"; "Integer")
@@ -467,17 +477,26 @@ report 5079232 "Whse. - Receipt FN"
             trigger OnAfterGetRecord()
             var
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
+                OutStream_L: OutStream; 
+                InStream_L: InStream;
             begin
                 //FN ROP 19.06.18...
-                BarcodeTempBlob_GTT.Reset();
-                BarcodeTempBlob_GTT.DeleteAll();
+                Clear(TempBlob_GC);
                 Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GTT,
+                TempBarcodeTenantMedia_GTT.Reset();
+                TempBarcodeTenantMedia_GTT.DeleteAll();                                                    
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
                                                                     "No.",
                                                                     false,
                                                                     1200, //Width
                                                                     300 //Height
                                                                     );
+                
+                if BarcodeTempBlob_GC.HasValue() then begin
+                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                end;
                 //Statt:DocNoAsBarcode_G := CreateVariantsandmore_LC.Code39("No.");
                 // ...FN ROP 19.06.18
 
@@ -587,8 +606,10 @@ report 5079232 "Whse. - Receipt FN"
         TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
         Item_GT: Record Item;
         WarehouseReceiptLine_GT: Record "Warehouse Receipt Line";
-        TempBlob_GTT: Record TempBlob temporary;
-        BarcodeTempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
+        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         DocNoAsBarcode_G: Text[25];
         EANAsBarcode_G: Text[20];
         [InDataSet]

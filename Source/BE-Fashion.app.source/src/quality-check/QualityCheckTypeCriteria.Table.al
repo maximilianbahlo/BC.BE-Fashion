@@ -6,7 +6,7 @@ table 5407594 "Quality Check Type Criteria"
 
     fields
     {
-        field(1; "Quality Check Type"; Code[10])
+        field(1; "Quality Check Type"; Code[20])
         {
             Caption = 'Quality Check Type';
             TableRelation = "Quality Check Type";

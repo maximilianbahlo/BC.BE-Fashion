@@ -1,10 +1,6 @@
 page 5232583 "Item Picture Part"
 {
-    // BEDAV USC 25.01.2013 Item Picture Card und Model Picture Part zusammengeführt
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
-    // BEDAV DAN 08.11.16 Bildanzeige vereinheitlicht, Verwendung neues Feld "Preview Picture"
-    // beterna FD 21.06.17  - ShowCaption von "Preview Picture" auf No gesetzt
-    // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung
+    // Show default picture for item. Use "Picture"-field on item table or fashion documents.
 
     Caption = 'Item Picture';
     DeleteAllowed = false;
@@ -19,70 +15,79 @@ page 5232583 "Item Picture Part"
     {
         area(content)
         {
-            field(Picture; "Preview Picture")
+            field(Picture; Picture)
             {
                 ShowCaption = false;
+                ToolTip = 'Specifies the picture of the item.';
+            }
+            field(NoOfPicturesText; NoOfPicturesText_G)
+            {
+                ShowCaption = false;
+                ToolTip = 'Specifies the no. of pictures assigned to the item.';
+
+                trigger OnDrillDown()
+                begin
+                    OpenFashionDocumentsForItem();
+                end;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
-            action(Prev)
+            action(OpenFashionDocumentsForItemAction)
             {
-                Caption = 'Last';
-                Enabled = ScrollingEnabled_G;
-                Image = PreviousRecord;
+                ApplicationArea = All;
+                Caption = 'Show Item Pictures';
+                Image = Documents;
+                ToolTip = 'Show all pictures for this item.';
 
                 trigger OnAction()
                 begin
-                    // beterna DAN 27.07.17 erstellt
-                    GetNextPicture(true);
+                    OpenFashionDocumentsForItem();
                 end;
             }
-            action(Next)
+            action(OpenFashionDocumentsForColoursAssignedAction)
             {
-                Caption = 'Next';
-                Enabled = ScrollingEnabled_G;
-                Image = NextRecord;
+                ApplicationArea = All;
+                Caption = 'Show Assigned Colours Pictures';
+                Image = Documents;
+                ToolTip = 'Show all pictures for colours that are assigned to this item.';
 
                 trigger OnAction()
                 begin
-                    // beterna DAN 27.07.17 erstellt
-                    GetNextPicture(false);
+                    OpenFashionDocumentsForColoursAssigned();
+                end;
+            }
+            action(EditFashionDocuments)
+            {
+                ApplicationArea = All;
+                Image = Edit;
+                Caption = 'Edit Fashion Documents';
+                ToolTip = 'Edit Fashion Documents for this item, e.g. set a new default picture.';
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                    RecRef_LRR: RecordRef;
+                begin
+                    RecRef_LRR.GetTable(Rec);
+                    FashionDocumentMgt_LC.EditFashionDocuments(RecRef_LRR);
                 end;
             }
         }
     }
 
-    trigger OnAfterGetRecord()
-    var
-        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-        RecRef_LTR: RecordRef;
+    trigger OnAfterGetCurrRecord()
     begin
-        //BEDAV DAN 08.11.16..
-        if not UserHideAttachment_G then begin
-            // beterna DAN 27.07.17..
-            //Rücksetzen der EntryNo_G, wenn neuer Datensatz (z.B. bei Artikelliste)
-            if CurrItem_G <> "No." then begin
-                EntryNo_G := 0;
-                CurrItem_G := "No.";
-            end;
-            //EntryNo_G wird beim Blättern gesetzt, in dem Fall darf nicht das Standardbild neu geholt werden
-            if EntryNo_G = 0 then begin
-                // ..beterna DAN 27.07.17
-                Clear(TempBlob_GTT);
-                RecRef_LTR.GetTable(Rec);
-                FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT, RecRef_LTR);
-                "Preview Picture" := TempBlob_GTT.Blob;
-                // beterna DAN 27.07.17..
-                ScrollingEnabled_G := FashionDocumentMgt_LC.GetNoOfScrollDocuments(RecRef_LTR) > 1;
-            end;
-            // ..beterna DAN 27.07.17
-        end;
-        //..BEDAV DAN 08.11.16
+        NoOfPicturesText_G := GetNoOfPicturesText();
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        GetPicture();
     end;
 
     trigger OnOpenPage()
@@ -94,30 +99,102 @@ page 5232583 "Item Picture Part"
     end;
 
     var
-        TempBlob_GTT: Record TempBlob temporary;
         UserHideAttachment_G: Boolean;
-        ScrollingEnabled_G: Boolean;
-        EntryNo_G: Integer;
-        CurrItem_G: Code[20];
+        HideAttachment_G: Boolean;
+        NoOfPicturesText_G: Text[30];
 
-    [Scope('OnPrem')]
-    procedure SetItemFilter(ItemNo_P: Code[20])
+    procedure SetHideAttachment(HideAttachment_P: Boolean)
     begin
-        SetRange("No.", ItemNo_P);
-        CurrPage.Update(false);
+        HideAttachment_G := HideAttachment_P;
     end;
 
-    local procedure GetNextPicture(PrevPicture_P: Boolean)
+    local procedure GetNoOfPicturesText(): Text
     var
-        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-        RecRef_LTR: RecordRef;
+        FashionDocument_LT: Record "Fashion Document";
+        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1';
     begin
-        // beterna DAN 27.07.17 Funktion holt das vorherige oder nächste Bild für den Artikel
-        Clear(TempBlob_GTT);
-        RecRef_LTR.GetTable(Rec);
-        FashionDocumentMgt_LC.GetNextPicture(TempBlob_GTT, RecRef_LTR, EntryNo_G, PrevPicture_P);
-        "Preview Picture" := TempBlob_GTT.Blob;
-        CurrPage.Update();
+
+        // Get no. of pictures for current item
+        FashionDocument_LT.Reset();
+        FashionDocument_LT.SetRange("Source Table", Database::Item);
+        FashionDocument_LT.SetRange("Source Field 1", "No.");
+        FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
+        exit(StrSubstNo(NoOfPicturesTextLbl, FashionDocument_LT.Count()));
+    end;
+
+    local procedure GetPicture()
+    var
+        FashionDocument_LT: Record "Fashion Document";
+    begin
+        // Get image for item
+        if UserHideAttachment_G then
+            exit;
+        // Show MediaSet field from item
+        if IsNullGuid(Rec.Picture.MediaId()) then begin
+            // Use fashion documents if item has no image
+            FashionDocument_LT.Reset();
+            FashionDocument_LT.SetRange("Source Table", Database::Item);
+            FashionDocument_LT.SetRange("Source Field 1", "No.");
+            FashionDocument_LT.SetRange("Default Picture", true);
+
+            if FashionDocument_LT.FindFirst() then
+                Rec.Picture.Insert(FashionDocument_LT.Media.MediaId());
+        end;
+    end;
+
+    local procedure OpenFashionDocumentsForColoursAssigned()
+    var
+        FashionDocument_LT: Record "Fashion Document";
+        FashionDocumentsPictures_LP: Page "Fashion Documents Pictures";
+        IsHandled_L: Boolean;
+    begin
+        // Show pictures for assigned colours
+        IsHandled_L := false;
+        OnBeforeOpenFashionDocumentsForItem(Rec, IsHandled_L);
+        if IsHandled_L then
+            exit;
+
+        FilterGroup(2);
+        FashionDocument_LT.Reset();
+        FashionDocument_LT.SetCurrentKey("Output Sequence");
+        FashionDocument_LT.SetRange("Source Table", Database::"Colours Assigned");
+        FashionDocument_LT.SetRange("Source Field 1", "No.");
+        FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
+        FashionDocumentsPictures_LP.SetTableView(FashionDocument_LT);
+        FashionDocumentsPictures_LP.SetShowColour(true);
+        FashionDocumentsPictures_LP.Run();
+    end;
+
+    local procedure OpenFashionDocumentsForItem()
+    var
+        FashionDocument_LT: Record "Fashion Document";
+        FashionDocumentsPictures_LP: Page "Fashion Documents Pictures";
+        IsHandled_L: Boolean;
+    begin
+        // Show pictures for item
+        IsHandled_L := false;
+        OnBeforeOpenFashionDocumentsForItem(Rec, IsHandled_L);
+        if IsHandled_L then
+            exit;
+
+        FilterGroup(2);
+        FashionDocument_LT.Reset();
+        FashionDocument_LT.SetCurrentKey("Output Sequence");
+        FashionDocument_LT.SetRange("Source Table", Database::Item);
+        FashionDocument_LT.SetRange("Source Field 1", "No.");
+        FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
+        FashionDocumentsPictures_LP.SetTableView(FashionDocument_LT);
+        FashionDocumentsPictures_LP.SetShowColour(false);
+        FashionDocumentsPictures_LP.Run();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOpenFashionDocumentsForItem(Item_PT: Record "Item"; var IsHandled_L: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforOpenFashionDocumentsForColoursAssigned(Item_PT: Record "Item"; var IsHandled_L: Boolean)
+    begin
     end;
 }
-

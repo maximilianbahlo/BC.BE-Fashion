@@ -451,7 +451,7 @@ report 5079406 "Purchase - Credit Memo FN"
                     column(PricesInclVAT_PurchCrMemoHdr; "Purch. Cr. Memo Hdr."."Prices Including VAT")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(SizeRun_PurchCrMemoLineCaption; SrLbl)
@@ -547,6 +547,8 @@ report 5079406 "Purchase - Credit Memo FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                     begin
                         if (Type = Type::"G/L Account") and (not ShowInternalInfo) then
                             "No." := '';
@@ -576,18 +578,18 @@ report 5079406 "Purchase - Credit Memo FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if Type = Type::Item then
                             if Item_GT.Get("No.") then
                                 if PrintItemPicture_G then begin
                                     RecRef_LTR.GetTable(Item_GT);
-                                    if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                        //BEDAV HW 12.09.16...
-                                        //      statt:
-                                        //        //Item_GT.CALCFIELDS(Picture);
-                                        //        //TempBlob_GTT.Blob := Item_GT.Picture;
-
-                                        //...BEDAV HW 12.09.16
+                                    if FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                        TempBlob_GC.CreateInStream(InStream_L);
+                                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                        CopyStream(OutStream_L, InStream_L);
+                                    end;
                                 end;
                         // ... FN TB 12.08.14
 
@@ -1070,7 +1072,7 @@ report 5079406 "Purchase - Credit Memo FN"
                     column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
                     {
                     }
-                    column(MatrixLine_Item_Picture; TempBlob_GTT.Blob)
+                    column(MatrixLine_Item_Picture; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(MatrixLine_LineAmount_Caption; AmountLbl)
@@ -1274,6 +1276,8 @@ report 5079406 "Purchase - Credit Memo FN"
                         FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
                         LastLineWasItemLine_L: Boolean;
+                        InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         // FN TB 11.07.14 ...
                         if Number = 1 then begin
@@ -1287,18 +1291,18 @@ report 5079406 "Purchase - Credit Memo FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then begin
                             if Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                                 if PrintItemPicture_G then begin
                                     RecRef_LTR.GetTable(Item_GT);
-                                    if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                        //BEDAV HW 12.09.16...
-                                        //statt:
-                                        //        //Item_GT.CALCFIELDS(Picture);
-                                        //        //TempBlob_GTT.Blob := Item_GT.Picture;
-
-                                        //...BEDAV HW 12.09.16
+                                    if FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                        TempBlob_GC.CreateInStream(InStream_L);
+                                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                        CopyStream(OutStream_L, InStream_L);
+                                    end;
                                 end;
                         end else
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
@@ -1752,7 +1756,7 @@ report 5079406 "Purchase - Credit Memo FN"
             LogInteractionEnable := LogInteraction;
 
             //beterna LS 22.06.2018
-            if ShowInternalInfo then 
+            if ShowInternalInfo then
                 PrintMatrix_G := false;
 
             PrintReferenceSize_G := true;//FN ROP 29.06.18
@@ -1794,7 +1798,8 @@ report 5079406 "Purchase - Credit Memo FN"
         PurchCrMemoLine_GT: Record "Purch. Cr. Memo Line";
         TempPrintMatrixContainer_GTT: Record "Print Matrix Container" temporary;
         TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
         MatrixMgt_GC: Codeunit "Matrix Mgt.";
         PurchCrMemoCountPrinted: Codeunit "PurchCrMemo-Printed";
         FormatAddr: Codeunit "Format Address";
@@ -1897,12 +1902,12 @@ report 5079406 "Purchase - Credit Memo FN"
         FooterArray_G: array[4, 4] of Text[50];
         CrossReferenceNoCaption_G: Text[50];
         PrintReferenceSize_G: Boolean;
-        AppliesToLbl: Label '(Applies to %1 %2)', Comment ='%1 %2';
+        AppliesToLbl: Label '(Applies to %1 %2)', Comment = '%1 %2';
         CopyLbl: Label 'COPY';
-        // Text000: Label 'Purchaser';
-        // Text001: Label 'Total %1';
-        // Text002: Label 'Total %1 Incl. VAT';
-        // Text007: Label 'Total %1 Excl. VAT';
+    // Text000: Label 'Purchaser';
+    // Text001: Label 'Total %1';
+    // Text002: Label 'Total %1 Incl. VAT';
+    // Text007: Label 'Total %1 Excl. VAT';
 
     [Scope('OnPrem')]
     procedure InitLogInteraction()

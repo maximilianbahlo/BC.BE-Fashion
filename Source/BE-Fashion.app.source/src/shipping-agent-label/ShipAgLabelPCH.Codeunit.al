@@ -83,7 +83,7 @@ codeunit 5232723 "Ship. Ag. Label PCH"
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         RequestText_L: BigText;
         ResponseText_L: BigText;
-        RequestFileName_L: Text;
+        RequestFileName_L: Text[250];
         ResponseFileName_L: Text;
         HttpMethod_L: Option GET,POST;
         URL_L: Text;
@@ -384,7 +384,7 @@ codeunit 5232723 "Ship. Ag. Label PCH"
                     LenServiceCode_L := StrLen(ShippingAgentServices_LT."PCH Basic Sevice Code");
                     Number_L := 1;
                     while Len_L < LenServiceCode_L do begin
-                        PCHBasicServiceCode_L := SelectStr(Number_L, ShippingAgentServices_LT."PCH Basic Sevice Code");
+                        PCHBasicServiceCode_L := CopyStr(SelectStr(Number_L, ShippingAgentServices_LT."PCH Basic Sevice Code"), 1, 50);
                         ValueNode(Buffer_PTT, 'typ:PRZL', PCHBasicServiceCode_L);          // !!! Dienstleistungscode. Alle existierende Codes kann man mit 'ReadBasicServices' bekommen.
                         Number_L += 1;
                         Len_L := Len_L + StrLen(PCHBasicServiceCode_L) + 1;
@@ -628,27 +628,27 @@ codeunit 5232723 "Ship. Ag. Label PCH"
             until SalLine_GTT.Next() = 0;
     end;
 
-    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Start, NodeName_P, '');
     end;
 
-    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::"End", NodeName_P, '');
     end;
 
-    local procedure EmptNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EmptNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Empty, NodeName_P, '');
     end;
 
-    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text; Value_P: Text)
+    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250]; Value_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Value, NodeName_P, Value_P);
     end;
 
-    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text; Value_P: Text)
+    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text[250]; Value_P: Text[250])
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin

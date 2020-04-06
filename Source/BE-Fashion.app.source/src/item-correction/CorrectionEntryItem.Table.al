@@ -29,15 +29,14 @@ table 5079417 "Correction Entry Item"
             Caption = 'New Value';
             Description = 'BEDAV USC 30.10.13 Length 50';
         }
-        field(50; "Item Description"; Text[50])
+        field(50; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
-            Description = 'BEDAV USC 08.12.14 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(51; "Field Name"; Text[50])
+        field(51; "Field Name"; Text[80])
         {
             CalcFormula = Lookup (Field."Field Caption" WHERE(TableNo = CONST(27),
                                                               "No." = FIELD("Change Field")));
@@ -49,7 +48,7 @@ table 5079417 "Correction Entry Item"
         {
             Caption = 'Change From User';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
-            TableRelation = User;
+            TableRelation = User."User Name";
         }
         field(101; "Change Date"; Date)
         {
@@ -67,7 +66,7 @@ table 5079417 "Correction Entry Item"
         {
             Caption = 'Corrcetion Done From User';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
-            TableRelation = User;
+            TableRelation = User."User Name";
         }
         field(105; "Corrcetion Done Date"; Date)
         {

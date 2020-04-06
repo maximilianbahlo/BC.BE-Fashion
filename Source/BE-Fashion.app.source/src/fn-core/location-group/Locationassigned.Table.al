@@ -14,7 +14,7 @@ table 5079409 "Location assigned"
             Caption = 'Location Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
-        field(3; "Location Name"; Text[50])
+        field(3; "Location Name"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';

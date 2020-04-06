@@ -23,11 +23,10 @@ table 5079257 "Retail Action Assigned"
             NotBlank = true;
             TableRelation = Campaign;
         }
-        field(3; Description; Text[50])
+        field(3; Description; Text[100])
         {
             CalcFormula = Lookup (Campaign.Description WHERE("No." = FIELD(Action)));
             Caption = 'Description';
-            Description = 'BE-terna TKU 18.09.18 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -35,11 +34,10 @@ table 5079257 "Retail Action Assigned"
         {
             Caption = 'Page';
         }
-        field(5; "Item Description"; Text[50])
+        field(5; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

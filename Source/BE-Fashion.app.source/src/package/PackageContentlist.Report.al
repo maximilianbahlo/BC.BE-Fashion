@@ -108,7 +108,7 @@ report 5079414 "Package Contentlist"
                 column(DocNoBarcode; DocNoBarcode_G)
                 {
                 }
-                column(DocNoAsBarcodeNew_G; BarcodeTempBlob_GTT.Blob)
+                column(DocNoAsBarcodeNew_G; TempBarcodeTenantMedia_GTT.Content)
                 {
                 }
                 column(ShipNo_PackageLine; TempPackageLine_GTT."Shipment No.")
@@ -174,15 +174,17 @@ report 5079414 "Package Contentlist"
                 {
                     DecimalPlaces = 0 : 5;
                 }
-                column(Picture_Item; TempBlob_GTT.Blob)
+                column(Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
 
                 trigger OnAfterGetRecord()
                 var
                     SizesAssigned_LT: Record "Sizes Assigned";
-                    FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    OutStream_L: OutStream; 
+                    InStream_L: InStream;
                 begin
                     if Number = 1 then
                         TempPackageLine_GTT.FindSet()
@@ -191,18 +193,17 @@ report 5079414 "Package Contentlist"
 
                     // FN TB 12.08.14 ...
                     Clear(Item_GT);
-                    Clear(TempBlob_GTT);
+                    Clear(TempBlob_GC);
+                    TempTenantMedia_GTT.Reset();
+                    TempTenantMedia_GTT.DeleteAll();
                     if Item_GT.Get(TempPackageLine_GTT."Item No.") then
                         if PrintItemPicture_G then begin
                             RecRef_LTR.GetTable(Item_GT);
-                            if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; // begin
-                                //BEDAV HW 12.09.16...
-                                /*statt:
-                                  //Item_GT.CALCFIELDS(Picture);
-                                  //TempBlob_GTT.Blob := Item_GT.Picture;
-                                */
-                                //...BEDAV HW 12.09.16
-                            //end;
+                            if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                TempBlob_GC.CreateInStream(InStream_L);
+                                TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                CopyStream(OutStream_L, InStream_L);
+                            end;
                         end;
                     // ... FN TB 12.08.14
 
@@ -516,7 +517,7 @@ report 5079414 "Package Contentlist"
                 {
                     DecimalPlaces = 0 : 5;
                 }
-                column(MatrixLine_Picture_Item; TempBlob_GTT.Blob)
+                column(MatrixLine_Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
                 column(PrintSecondMatrixLine; PrintSecondMatrixLine_G)
@@ -531,8 +532,10 @@ report 5079414 "Package Contentlist"
 
                 trigger OnAfterGetRecord()
                 var
-                    FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    OutStream_L: OutStream; 
+                    InStream_L: InStream;
                 begin
                     if Number = 1 then
                         TempPrintMatrixContainer_GTT.FindSet()
@@ -541,18 +544,17 @@ report 5079414 "Package Contentlist"
 
                     // FN TB 12.08.14 ...
                     Clear(Item_GT);
-                    Clear(TempBlob_GTT);
+                    Clear(TempBlob_GC);
+                    TempTenantMedia_GTT.Reset();
+                    TempTenantMedia_GTT.DeleteAll();
                     if Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                         if PrintItemPicture_G then begin
                             RecRef_LTR.GetTable(Item_GT);
-                            if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; // begin
-                                //BEDAV HW 12.09.16...
-                                /*statt:
-                                  //Item_GT.CALCFIELDS(Picture);
-                                  //TempBlob_GTT.Blob := Item_GT.Picture;
-                                */
-                                //...BEDAV HW 12.09.16
-                            //end;
+                            if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                TempBlob_GC.CreateInStream(InStream_L);
+                                TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                CopyStream(OutStream_L, InStream_L);
+                            end;
                         end;
                     // ... FN TB 12.08.14
 
@@ -584,6 +586,8 @@ report 5079414 "Package Contentlist"
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                 FormatAddressFunctions_LC: Codeunit "Format Address Functions";
                 Language_LC: Codeunit Language;
+                OutStream_L: OutStream; 
+                InStream_L: InStream;
             begin
                 WhsShipHeader_GT.Get("Shipment No.");
 
@@ -602,15 +606,21 @@ report 5079414 "Package Contentlist"
                 TotalQty_G := 0;
 
                 //FN ROP 25.06.18...
-                BarcodeTempBlob_GTT.Reset();
-                BarcodeTempBlob_GTT.DeleteAll();
+                Clear(TempBlob_GC);
                 Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GTT,
+                TempBarcodeTenantMedia_GTT.Reset();
+                TempBarcodeTenantMedia_GTT.DeleteAll();
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
                                                                     "No.",
                                                                     false,
                                                                     1200, //Width
                                                                     300 //Height
                                                                     );
+                if BarcodeTempBlob_GC.HasValue() then begin
+                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                end;
 
                 //statt:DocNoBarcode_G := CreateVariants_GC.Code39("No.");
                 // ...FN ROP 25.06.18
@@ -723,8 +733,10 @@ report 5079414 "Package Contentlist"
         WhsShipHeader_GT: Record "Warehouse Shipment Header";
         TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
         TempPrintMatrixContainer_GTT: Record "Print Matrix Container" temporary;
-        TempBlob_GTT: Record TempBlob temporary;
-        BarcodeTempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
+        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         CreateVariants_GC: Codeunit "Create Variants and more";
         ShipToAddr: array[8] of Text[50];
         CompanyAddr_G: array[8] of Text[50];

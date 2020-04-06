@@ -70,7 +70,7 @@ table 5079322 "Printjob Entry"
             Caption = 'Size Sequence';
             Description = 'beterna MTH 15.02.17';
         }
-        field(114; "Item Category Code"; Code[10])
+        field(114; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
         }

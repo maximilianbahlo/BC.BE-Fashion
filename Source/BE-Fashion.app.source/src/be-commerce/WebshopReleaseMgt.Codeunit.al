@@ -41,9 +41,9 @@ codeunit 5407545 "Webshop Release Mgt."
         WebshopItemSelection_LT: Record "Webshop Item Selection";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         CheckItemsLbl: Label 'Check Items';
-        StartReleaseOfItemQst: Label 'Do you want to start the release of item %1 for the webshop?\Continue.', Comment = '%1';
+        StartReleaseOfItemQst: Label 'Do you want to release item %1 for the webshop?\Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Cancelled by User.';
-        ReleaseProcessedMsg: Label 'Release is being processed.';
+        ReleaseProcessedMsg: Label 'Release is processed.';
     begin
         if SingleCall_P then
             if not Confirm(StartReleaseOfItemQst, false, Item_PT."No.") then

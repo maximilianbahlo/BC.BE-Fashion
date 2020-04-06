@@ -93,7 +93,7 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
         RequestText_L: BigText;
         ResponseText_L: BigText;
         HttpMethod_L: Option GET,POST;
-        RequestFileName_L: Text;
+        RequestFileName_L: Text[250];
         ResponseFileName_L: Text;
         Retoure_L: Text;
         URL_L: Text;
@@ -810,7 +810,7 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
 
         xPath_L := '//ShipmentIdentificationNumber';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-            SalLine_GTT."Response - Shipment Number" := DotNet_XmlNode_LC.InnerText()
+            SalLine_GTT."Response - Shipment Number" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'ShipmentIdentificationNumber');
             xPath_L := '//Notification/Message';
@@ -822,7 +822,7 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
 
         xPath_L := '//PackagesResult/PackageResult[@number=''' + Format(SalLine_GTT."Line No.") + ''']/TrackingNumber';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-            SalLine_GTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText()
+            SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'TrackingNumber');
             xPath_L := '//Notification/Message';
@@ -899,21 +899,21 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
 
                 xPath_L := 'ServiceEvent/EventCode';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'ServiceEvent/Description';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'ServiceArea/Description';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
                     if StrLen(SalTracking_GTT."Tracking City") > 3 then begin
                         Rpos_L := SalMgt_LC.StrRScan(SalTracking_GTT."Tracking City", '-');
                         if Rpos_L > 0 then
                             if (StrLen(SalTracking_GTT."Tracking City") - Rpos_L) <= 3 then begin
-                                SalTracking_GTT."Tracking Country" := CopyStr(SalTracking_GTT."Tracking City", Rpos_L + 1);
-                                SalTracking_GTT."Tracking City" := CopyStr(SalTracking_GTT."Tracking City", 1, Rpos_L - 1);
+                                SalTracking_GTT."Tracking Country" := CopyStr(CopyStr(SalTracking_GTT."Tracking City", Rpos_L + 1), 1, 30);
+                                SalTracking_GTT."Tracking City" := CopyStr(CopyStr(SalTracking_GTT."Tracking City", 1, Rpos_L - 1), 1, 100);
                             end;
                     end;
                 end;
@@ -990,17 +990,17 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
 
     end;
 
-    local procedure GetDate(Date_P: Date): Text
+    local procedure GetDate(Date_P: Date): Text[250]
     begin
         exit(Format(Date_P, 0, '<Year4>-<Month,2>-<Day,2>'));
     end;
 
-    local procedure GetTimeStamp(DateTime_P: DateTime): Text
+    local procedure GetTimeStamp(DateTime_P: DateTime): Text[250]
     begin
         exit(Format(DateTime_P, 0, '<Year4>-<Month,2>-<Day,2>T<Hours24,2>:<Minutes,2>:<Seconds,2>.<Thousands>Z'));
     end;
 
-    local procedure GetDateTime(DateTime_P: DateTime): Text
+    local procedure GetDateTime(DateTime_P: DateTime): Text[250]
     begin
         exit(Format(DateTime_P, 0, '<Year4>-<Month,2>-<Day,2>T<Hours24,2>:<Minutes,2>:<Seconds,2>GMT+01:00'));
     end;
@@ -1069,27 +1069,27 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
             until SalTracking_GTT.Next() = 0;
     end;
 
-    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Start, NodeName_P, '');
     end;
 
-    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::"End", NodeName_P, '');
     end;
 
-    local procedure EmptyNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EmptyNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Empty, NodeName_P, '');
     end;
 
-    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text; Value_P: Text)
+    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250]; Value_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Value, NodeName_P, Value_P);
     end;
 
-    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text; Value_P: Text)
+    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text[250]; Value_P: Text[250])
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin

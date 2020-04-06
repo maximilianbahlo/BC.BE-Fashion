@@ -69,7 +69,7 @@ table 5079280 "Warehouse Receipt Line Matrix"
         {
             Caption = 'Document No.';
         }
-        field(13; "Location Name"; Text[50])
+        field(13; "Location Name"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';

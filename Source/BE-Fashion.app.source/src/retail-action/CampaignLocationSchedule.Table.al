@@ -73,14 +73,14 @@ table 5407732 "Campaign Location Schedule"
         {
             Caption = 'Description';
         }
-        field(10; "Location Name"; Text[30])
+        field(10; "Location Name"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(11; "Campaign Description"; Text[50])
+        field(11; "Campaign Description"; Text[100])
         {
             CalcFormula = Lookup (Campaign.Description WHERE("No." = FIELD("Campaign No.")));
             Caption = 'Campaign Description';

@@ -77,7 +77,7 @@ page 5079252 "Price Management"
         }
         area(factboxes)
         {
-            part(Control5079210; "Item Picture Part")
+            part(Control5079210; "Item Picture")
             {
                 Provider = Subpage;
                 SubPageLink = "No." = FIELD("Item No.");

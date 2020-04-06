@@ -47,11 +47,10 @@ table 5079443 "EDI Item Category Conversion"
         {
             Caption = 'BTE Standard Item Category';
         }
-        field(320; "Vendor Name"; Text[50])
+        field(320; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
             Caption = 'Vendor Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }

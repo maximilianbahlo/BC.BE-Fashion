@@ -228,7 +228,7 @@ pageextension 5079235 "Warehouse Shipment Ext" extends "Warehouse Shipment"
 
         addfirst(factboxes)
         {
-            part(Control5079227; "Item Picture Part")
+            part(Control5079227; "Item Picture")
             {
                 Provider = WhseShptLines;
                 SubPageLink = "No." = FIELD("Item No.");

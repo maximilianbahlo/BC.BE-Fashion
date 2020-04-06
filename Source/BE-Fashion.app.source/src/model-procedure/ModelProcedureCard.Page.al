@@ -122,7 +122,7 @@ page 5138687 "Model Procedure Card"
         }
         area(factboxes)
         {
-            part(Control1117300001; "Item Picture Part")
+            part(Control1117300001; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
             }

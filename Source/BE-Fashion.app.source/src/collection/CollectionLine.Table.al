@@ -123,11 +123,10 @@ table 5138709 "Collection Line"
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
-        field(16; "Buy-from Vendor Name"; Text[50])
+        field(16; "Buy-from Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Buy-from Vendor No.")));
             Caption = 'Buy-from Vendor Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }

@@ -103,7 +103,7 @@ table 5079329 "Colour Entry Buffer"
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = true;
         }
-        field(5; "Item Description"; Text[50])
+        field(5; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';

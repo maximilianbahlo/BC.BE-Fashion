@@ -516,7 +516,7 @@ tableextension 5232700 "Sales Line Archive Ext" extends "Sales Line Archive"
             Description = 'FN für Lieferung';
             Enabled = false;
         }
-        field(5079417; "Return Reason Description"; Text[50])
+        field(5079417; "Return Reason Description"; Text[100])
         {
             CalcFormula = Lookup ("Return Reason".Description WHERE(Code = FIELD("Return Reason Code")));
             Caption = 'Return Reason Description';

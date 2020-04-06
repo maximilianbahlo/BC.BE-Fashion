@@ -116,7 +116,7 @@ page 5079363 Replenishment
         }
         area(factboxes)
         {
-            part(Control5079231; "Item Picture Part")
+            part(Control5079231; "Item Picture")
             {
                 Provider = Control5079209;
                 SubPageLink = "No." = FIELD("Item No.");
@@ -169,7 +169,6 @@ page 5079363 Replenishment
                     RunObject = Page "Purchase List";
                     RunPageLink = "Document Type" = CONST(Order),
                                   "Replenishment No." = FIELD("No.");
-                    RunPageView = SORTING("Replenishment No.");
                 }
                 action("Transfer Orders")
                 {
@@ -178,7 +177,6 @@ page 5079363 Replenishment
                     RunObject = Page "Transfer Orders";
                     RunPageLink = "Source Type" = CONST(5079396),
                                   "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Source No.", "Source Subtype", "Transfer-from Code", "Transfer-to Code", Status);
                 }
             }
         }

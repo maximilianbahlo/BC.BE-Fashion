@@ -86,7 +86,7 @@ table 5407557 "Webshop Properties Assigned"
                     "Freight Charge No." := '';
             end;
         }
-        field(50001; "Freight Charge No."; Code[10])
+        field(50001; "Freight Charge No."; Code[20])
         {
             Caption = 'Freight Charge No.';
             TableRelation = IF ("Freight Charge Type" = CONST("G/L Account")) "G/L Account"
@@ -105,7 +105,7 @@ table 5407557 "Webshop Properties Assigned"
                     "Voucher No." := '';
             end;
         }
-        field(50003; "Voucher No."; Code[10])
+        field(50003; "Voucher No."; Code[20])
         {
             Caption = 'Voucher No.';
             TableRelation = IF ("Voucher Type" = CONST("G/L Account")) "G/L Account"
@@ -124,7 +124,7 @@ table 5407557 "Webshop Properties Assigned"
                     "Discount No." := '';
             end;
         }
-        field(50005; "Discount No."; Code[10])
+        field(50005; "Discount No."; Code[20])
         {
             Caption = 'Discount No.';
             TableRelation = IF ("Discount Type" = CONST("G/L Account")) "G/L Account"

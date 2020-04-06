@@ -20,7 +20,7 @@ table 5407727 "Agencies Assigned"
             NotBlank = true;
             TableRelation = Vendor WHERE("Vendor Type" = CONST(Agency));
         }
-        field(3; "Agency Name"; Text[50])
+        field(3; "Agency Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Agency No.")));
             Caption = 'Agency Name';

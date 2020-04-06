@@ -102,7 +102,7 @@ table 5232726 "Picking Proposal Pres. Filter"
             FieldClass = FlowFilter;
             TableRelation = Currency;
         }
-        field(208; "Customer Group"; Code[10])
+        field(208; "Customer Group"; Code[20])
         {
             Caption = 'Customer Group';
             Description = 'beterna MTH 26.09.18';

@@ -50,7 +50,7 @@ table 5138692 "Admeas. Prod. Development"
                 TransferTemplate(Rec);
             end;
         }
-        field(5; "Template Description"; Text[30])
+        field(5; "Template Description"; Text[50])
         {
             CalcFormula = Lookup ("Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Template Description';

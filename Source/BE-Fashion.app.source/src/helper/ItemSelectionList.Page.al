@@ -335,20 +335,6 @@ page 5407703 "Item Selection List"
         }
         area(factboxes)
         {
-            part(Control5079260; "Item Picture Part")
-            {
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.");
-                Visible = (NOT ShowColourPicture_G);
-            }
-            part(AttachmentPreviewPart; "Attachment Preview Part")
-            {
-                Caption = 'Preview';
-                Provider = Control5079206;
-                SubPageLink = "Item Filter" = FIELD("Item No."),
-                              "Colour Filter" = FIELD("Colour Code");
-                Visible = ShowColourPicture_G;
-            }
             part(Control5079261; "Fashion Item Detail Part")
             {
                 SubPageLink = "No." = FIELD("No."),
@@ -2333,11 +2319,6 @@ page 5407703 "Item Selection List"
 
         SetWorkflowManagementEnabledState();
 
-        // Fashion beterna DAN 27.07.17..
-        CalcFields("No. of Colours");
-        ShowColourPicture_G := "No. of Colours" <> 0;
-        // ..Fashion beterna DAN 27.07.17
-
         // Contextual Power BI FactBox: send data to filter the report in the FactBox
         CurrPage."Power BI Report FactBox".Page.SetCurrentListSelection("No.", false, PowerBIVisible);
     end;
@@ -2391,7 +2372,6 @@ page 5407703 "Item Selection List"
             SocialListeningSetupVisible := Get() and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
         IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled();
         SetWorkflowManagementEnabledState();
-        CurrPage.AttachmentPreviewPart.Page.SetFlowFilterMode(true); // beterna DAN 27.07.17
         IsOnPhone := ClientTypeMgt.GetCurrentClientType() = ClientType::Phone;
     end;
 
@@ -2418,7 +2398,6 @@ page 5407703 "Item Selection List"
         IsOnPhone: Boolean;
         RunOnTempRec: Boolean;
         EventFilter: Text;
-        ShowColourPicture_G: Boolean;
         PowerBIVisible: Boolean;
         CanRequestApprovalForFlow: Boolean;
         CanCancelApprovalForFlow: Boolean;

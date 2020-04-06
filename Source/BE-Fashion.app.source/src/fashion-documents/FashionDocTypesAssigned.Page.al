@@ -1,9 +1,7 @@
 page 5232723 "Fashion Doc. Types Assigned"
 {
-    // BEDAV DAN 15.04.2014 Erstellt für FDOC
-    // beterna DAN 18.05.17 #896 Vorgabe für Blättern anzeigen
 
-    Caption = 'Fashion Document Types Assigned';
+    Caption = 'Fashion Document Assigned Attachment Types';
     PageType = List;
     SourceTable = "Fashion Doc. Types Assigned";
 
@@ -17,27 +15,28 @@ page 5232723 "Fashion Doc. Types Assigned"
                 {
                     Editable = false;
                     Visible = false;
+                    ToolTip = 'Specifies the source table id where the fashion documents are assigned to.';
                 }
                 field("Attachment Type"; "Attachment Type")
                 {
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
+                    ToolTip = 'Specifies the attachment type that is assigned to the source table.';
                 }
                 field("Attachment Type Description"; "Attachment Type Description")
                 {
                     Importance = Additional;
+                    ToolTip = 'Specifies the description of the attachment type.';
                 }
                 field(Description; Description)
                 {
+                    ToolTip = 'Specifies the description. Can be used for additional description of the assignment.';
                 }
                 field("Output Sequence"; "Output Sequence")
                 {
+                    ToolTip = 'Specifies the output sequence of the attached files, e.g. on reports.';
                 }
-                field("Set Use for Scrolling"; "Set Use for Scrolling")
+                field("Set Use for Factbox Scrolling"; "Set Use for Factbox Scrolling")
                 {
+                    ToolTip = 'Specifies if the use for factbox scrolling is set by default for this attachment type.';
                 }
             }
         }

@@ -648,32 +648,32 @@ codeunit 5079472 "Barcode Scan Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GenerateEANBarcodeFromString(var TempBlob_PTT: Record TempBlob temporary; Barcode_P: Code[20]; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
+    procedure GenerateEANBarcodeFromString(var TempBlob_PC: Codeunit "Temp Blob"; Barcode_P: Code[20]; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
     var
         BarcodeManagement_LC: Codeunit "Barcode Management";
     begin
         //BEDAV SF 20.05.16 Ticket 681  //Allgemein gültige Funktion
         if Barcode_P <> '' then
-            BarcodeManagement_LC.EncodeEAN13(Barcode_P, IncludeLabel_P, 5, TempBlob_PTT);
+            BarcodeManagement_LC.EncodeEAN13(Barcode_P, IncludeLabel_P, 5, TempBlob_PC);
     end;
 
     [Scope('OnPrem')]
-    procedure GenerateDocumentBarcodeFromString(var TempBlob_PTT: Record TempBlob temporary; Barcode_P: Code[20]; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
+    procedure GenerateDocumentBarcodeFromString(var TempBlob_PC: Codeunit "Temp Blob"; Barcode_P: Code[20]; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
     var
         BarcodeManagement_LC: Codeunit "Barcode Management";
     begin
         //BEDAV SF 20.05.16 Ticket 681  //Allgemein gültige Funktion
         if Barcode_P <> '' then
-            BarcodeManagement_LC.EncodeCode39(Barcode_P, IncludeLabel_P, 5, TempBlob_PTT);
+            BarcodeManagement_LC.EncodeCode39(Barcode_P, IncludeLabel_P, 5, TempBlob_PC);
     end;
 
     [Scope('OnPrem')]
-    procedure Generate128BarcodeFromStringToTempBlob(var TempBlob_PTT: Record TempBlob temporary; BarCodeString_P: Text; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
+    procedure Generate128BarcodeFromStringToTempBlob(var TempBlob_PC: Codeunit "Temp Blob"; BarCodeString_P: Text; IncludeLabel_P: Boolean; Width_P: Integer; Height_P: Integer)
     var
         BarcodeManagement_LC: Codeunit "Barcode Management";
     begin
         if BarCodeString_P <> '' then
-            BarcodeManagement_LC.EncodeCode128(BarCodeString_P, IncludeLabel_P, 5, TempBlob_PTT);
+            BarcodeManagement_LC.EncodeCode128(BarCodeString_P, IncludeLabel_P, 5, TempBlob_PC);
     end;
 
     [Scope('OnPrem')]

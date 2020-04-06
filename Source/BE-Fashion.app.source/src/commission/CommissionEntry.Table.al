@@ -110,11 +110,10 @@ table 5079324 "Commission Entry"
             DecimalPlaces = 0 : 15;
             Description = 'beterna MTH 02.05.18';
         }
-        field(23; "Sell-to Customer Name"; Text[50])
+        field(23; "Sell-to Customer Name"; Text[100])
         {
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Sell-To Customer No.")));
             Caption = 'Sell-to Customer Name';
-            Description = 'USC 03.07.14 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -176,7 +175,7 @@ table 5079324 "Commission Entry"
         field(100; "Created by"; Code[50])
         {
             Caption = 'Created by';
-            TableRelation = User;
+            TableRelation = User."User Name";
         }
         field(101; "Creating Date"; DateTime)
         {
@@ -250,9 +249,11 @@ table 5079324 "Commission Entry"
     trigger OnInsert()
     var
         CommissionEntry_LT: Record "Commission Entry";
+        User: Record User;
     begin
         "Creating Date" := CurrentDateTime();
-        "Created by" := UserId();
+        User.Get(UserSecurityId());
+        "Created by" := User."User Name";
 
         CommissionEntry_LT.Reset();
         if CommissionEntry_LT.FindLast() then;

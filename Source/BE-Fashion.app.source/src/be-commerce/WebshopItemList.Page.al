@@ -67,7 +67,7 @@ page 5407557 "Webshop Item List"
         }
         area(factboxes)
         {
-            part(Control5079205; "Item Picture Part")
+            part(Control5079205; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("No.");
             }

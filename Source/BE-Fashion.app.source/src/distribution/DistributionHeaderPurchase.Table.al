@@ -206,11 +206,10 @@ table 5079311 "Distribution Header Purchase"
                     ItemDistributionMgt_LC.CreateDistrLines(Rec);
             end;
         }
-        field(25; "Item Description"; Text[50])
+        field(25; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

@@ -23,7 +23,7 @@ table 5079352 "Stockt. Depr. Item Category"
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
-        field(4; Description; Text[30])
+        field(4; Description; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Description';

@@ -1044,16 +1044,20 @@ codeunit 5079245 "Create Printjob"
     [Scope('OnPrem')]
     procedure GenerateAndInsertEANBarcodeFromStringToBarcodeMedia(var PrintjobEntry_PT: Record "Printjob Entry"; IncludeLabel_P: Boolean)
     var
-        TempBlob_LTT: Record TempBlob temporary;
+        TempBlob_LC: Codeunit "Temp Blob";
         BarcodeManagement_LC: Codeunit "Barcode Management";
+        InStream_L: InStream;
+        OutStream_L: OutStream;
         Barcode_L: Text;
     begin
         //BEDAV TK 19.04.2016 Ticket 669
         case PrintjobEntry_PT."Ident Numbers Type" of
             PrintjobEntry_PT."Ident Numbers Type"::EAN:
                 if PrintjobEntry_PT."EAN-Code" <> '' then begin
-                    BarcodeManagement_LC.EncodeEAN13(PrintjobEntry_PT."EAN-Code", IncludeLabel_P, 5, TempBlob_LTT);
-                    PrintjobEntry_PT."Barcode Picture" := TempBlob_LTT.Blob;
+                    BarcodeManagement_LC.EncodeEAN13(PrintjobEntry_PT."EAN-Code", IncludeLabel_P, 5, TempBlob_LC);
+                    PrintjobEntry_PT."Barcode Picture".CreateOutStream(OutStream_L);
+                    TempBlob_LC.CreateInStream(InStream_L);
+                    CopyStream(OutStream_L, InStream_L);
                 end;
             PrintjobEntry_PT."Ident Numbers Type"::"Group Ident":
                 if PrintjobEntry_PT."Lot No." <> '' then begin
@@ -1062,8 +1066,10 @@ codeunit 5079245 "Create Printjob"
                     while StrLen(Barcode_L) < 9 do
                         Barcode_L := '0' + Barcode_L;
 
-                    BarcodeManagement_LC.EncodeCode128(Barcode_L, IncludeLabel_P, 5, TempBlob_LTT);
-                    PrintjobEntry_PT."Barcode Picture" := TempBlob_LTT.Blob;
+                    BarcodeManagement_LC.EncodeCode128(Barcode_L, IncludeLabel_P, 5, TempBlob_LC);
+                    PrintjobEntry_PT."Barcode Picture".CreateOutStream(OutStream_L);
+                    TempBlob_LC.CreateInStream(InStream_L);
+                    CopyStream(OutStream_L, InStream_L);
                 end;
             PrintjobEntry_PT."Ident Numbers Type"::"Single Ident":
                 if PrintjobEntry_PT."Lot No." <> '' then begin
@@ -1072,8 +1078,10 @@ codeunit 5079245 "Create Printjob"
                     while StrLen(Barcode_L) < 9 do
                         Barcode_L := '0' + Barcode_L;
 
-                    BarcodeManagement_LC.EncodeCode128(Barcode_L, IncludeLabel_P, 5, TempBlob_LTT);
-                    PrintjobEntry_PT."Barcode Picture" := TempBlob_LTT.Blob;
+                    BarcodeManagement_LC.EncodeCode128(Barcode_L, IncludeLabel_P, 5, TempBlob_LC);
+                    PrintjobEntry_PT."Barcode Picture".CreateOutStream(OutStream_L);
+                    TempBlob_LC.CreateInStream(InStream_L);
+                    CopyStream(OutStream_L, InStream_L);
                 end;
         end;
     end;

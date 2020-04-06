@@ -87,7 +87,7 @@ table 5079338 "Posted Doc. Commission Line"
         field(100; "Changed by"; Code[50])
         {
             Caption = 'Changed by';
-            TableRelation = User;
+            TableRelation = User."User Name";
         }
         field(101; "Changing Date"; DateTime)
         {

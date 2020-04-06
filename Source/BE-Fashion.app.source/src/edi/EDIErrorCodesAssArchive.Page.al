@@ -6,7 +6,6 @@ page 5407757 "EDI Error Codes Ass. Archive"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "EDI Error Codes Ass. Archive";
-    SourceTableView = SORTING("Source Type", "Source No.", "Source Line No.", "Error Code");
 
     layout
     {

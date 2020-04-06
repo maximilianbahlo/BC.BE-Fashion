@@ -167,14 +167,6 @@ tableextension 5079438 "Value Entry Ext" extends "Value Entry"
             Description = 'FN, beterna USC 28.02.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
-        field(5079202; "Product Group Code"; Code[10])
-        {
-            Caption = 'Product Group Code';
-            Description = 'FN';
-            // TableRelation = "Product Group";
-            ObsoleteState = Removed;
-            ObsoleteReason = 'Table Product Group is removed. Reason: Product Groups became first level children of Item Categories.';
-        }
         field(5079204; "Ident Numbers Type"; Option)
         {
             Caption = 'Ident Numbers Type';

@@ -223,7 +223,7 @@ table 5079482 "IN DESADV Line"
             Caption = 'Vendor Order No. (int.)';
             Description = 'BEDAV CZ 12.02.16';
         }
-        field(5407712; "Location Name (int.)"; Text[80])
+        field(5407712; "Location Name (int.)"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code (internal)")));
             Caption = 'Location Name (int.)';

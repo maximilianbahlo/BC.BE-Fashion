@@ -102,10 +102,10 @@ report 5407507 "Package Label"
             column(Absender_Caption; Absender_CaptionLbl)
             {
             }
-            column(WhseShptNoBarcode; WhseShptNoTempBlob_GTT.Blob)
+            column(WhseShptNoBarcode; TempWhseShptNoTenantMedia_GTT.Content)
             {
             }
-            column(PackageNoBarcode; PackageNoTempBlob_GTT.Blob)
+            column(PackageNoBarcode; TempPackageNoTenantMedia_GTT.Content)
             {
             }
 
@@ -116,25 +116,44 @@ report 5407507 "Package Label"
                 Location_LT: Record Location;
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                 FormatAddress_LC: Codeunit "Format Address Functions";
+                WhseShptNoOutStream_L: OutStream; 
+                WhseShptNoInStream_L: InStream;
+                PackageNoOutStream_L: OutStream; 
+                PackageNoInStream_L: InStream;
                 VatIdNoLbl: Label 'VAT-ID No.: ';
                 PackageFromLbl: Label 'Package %1 from %2', Comment = '%1';
             begin
                 BarcodePackageNo_G := CreateVariants_GC.Code39("No.");
                 WhsNo_G := CreateVariants_GC.Code39("Shipment No.");
                 Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(WhseShptNoTempBlob_GTT,
+                TempWhseShptNoTenantMedia_GTT.Reset();
+                TempWhseShptNoTenantMedia_GTT.DeleteAll();
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(WhseShptNoTempBlob_GC,
                                                               "Shipment No.",
                                                               false,
                                                               300, //Width
                                                               70 //Height
                                                               );
+                if WhseShptNoTempBlob_GC.HasValue() then begin
+                    WhseShptNoTempBlob_GC.CreateInStream(WhseShptNoInStream_L);
+                    TempWhseShptNoTenantMedia_GTT.Content.CreateOutStream(WhseShptNoOutStream_L);
+                    CopyStream(WhseShptNoOutStream_L, WhseShptNoInStream_L);
+                end;
+
                 Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(PackageNoTempBlob_GTT,
+                TempPackageNoTenantMedia_GTT.Reset();
+                TempPackageNoTenantMedia_GTT.DeleteAll();
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(PackageNoTempBlob_GC,
                                                               "No.",
                                                               false,
                                                               300, //Width
                                                               70 //Height
                                                               );
+                if PackageNoTempBlob_GC.HasValue() then begin
+                    PackageNoTempBlob_GC.CreateInStream(PackageNoInStream_L);
+                    TempPackageNoTenantMedia_GTT.Content.CreateOutStream(PackageNoOutStream_L);
+                    CopyStream(PackageNoOutStream_L, PackageNoInStream_L);
+                end;                                              
 
                 WhseShipmentHeader_GT.Get("Shipment No.");
 
@@ -200,8 +219,10 @@ report 5407507 "Package Label"
         WhseShipmentHeader_GT: Record "Warehouse Shipment Header";
         CompanyInfo_GT: Record "Company Information";
         Customer_GT: Record Customer;
-        WhseShptNoTempBlob_GTT: Record TempBlob temporary;
-        PackageNoTempBlob_GTT: Record TempBlob temporary;
+        TempWhseShptNoTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempPackageNoTenantMedia_GTT: Record "Tenant Media" temporary;
+        WhseShptNoTempBlob_GC: Codeunit "Temp Blob";
+        PackageNoTempBlob_GC: Codeunit "Temp Blob";
         CreateVariants_GC: Codeunit "Create Variants and more";
         FormatAddr: Codeunit "Format Address";
         BarcodePackageNo_G: Code[20];

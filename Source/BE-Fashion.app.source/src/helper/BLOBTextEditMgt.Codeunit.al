@@ -17,8 +17,10 @@ codeunit 5407543 "BLOB TextEdit Mgt."
     [Scope('OnPrem')]
     procedure EditBLOB(var BLOBTable_P: RecordRef; EditBLOBFieldNo_P: Integer; RunTrigger_P: Boolean; DontModify_P: Boolean; UseInternalEditor_P: Boolean; Caption_P: Text; ConfirmTypeConversion_P: Boolean): Boolean
     var
-        TempBLOB_LTT: Record TempBlob temporary;
+        TempBLOB_LC: Codeunit "Temp Blob";
         FieldRef_L: FieldRef;
+        InStream_L: InStream;
+        Text_L: Text;
     begin
         // BLOB Feld als Langtext editieren
         IsEmptyBLOBText_G := false;
@@ -28,15 +30,20 @@ codeunit 5407543 "BLOB TextEdit Mgt."
         if not DontModify_P then
             FieldRef_L.CalcField(); // sicher ist sicher
 
-        TempBLOB_LTT.Blob := FieldRef_L.Value();
+        TempBLOB_LC.FromRecordRef(BLOBTable_P, EditBLOBFieldNo_P);
 
         if not UseInternalEditor_P then
             exit(false)
         else
-            if not ShowInternalEditor(Caption_P, TempBLOB_LTT) then
+            if not ShowInternalEditor(Caption_P, TempBLOB_LC) then
                 exit(false);
 
-        FieldRef_L.Value := TempBLOB_LTT.Blob;
+
+        TempBLOB_LC.CreateInStream(InStream_L);
+        while not InStream_L.EOS() do
+           InStream_L.ReadText(Text_L);
+
+        FieldRef_L.Value(Text_L);
 
         if not DontModify_P then
             BLOBTable_P.Modify(RunTrigger_P);
@@ -47,7 +54,7 @@ codeunit 5407543 "BLOB TextEdit Mgt."
     [Scope('OnPrem')]
     procedure BLOBtoText(var BLOBText_P: BigText; BLOBTable_P: RecordRef; BLOBFieldNo_P: Integer; DontModify_P: Boolean)
     var
-        TempBLOB_LTT: Record TempBlob temporary;
+        TempBLOB_LC: Codeunit "Temp Blob";
         FieldRef_L: FieldRef;
         InStream_L: InStream;
     begin
@@ -57,11 +64,11 @@ codeunit 5407543 "BLOB TextEdit Mgt."
         if not DontModify_P then
             FieldRef_L.CalcField(); // sicher ist sicher
 
-        TempBLOB_LTT.Blob := FieldRef_L.Value();
-
+        TempBLOB_LC.FromRecordRef(BLOBTable_P, BLOBFieldNo_P);
+        
         Clear(BLOBText_P);
-        if TempBLOB_LTT.Blob.HasValue() then begin
-            TempBLOB_LTT.Blob.CreateInStream(InStream_L);
+        if TempBLOB_LC.HasValue() then begin
+            TempBLOB_LC.CreateInStream(InStream_L);
             BLOBText_P.Read(InStream_L);
         end;
     end;
@@ -170,17 +177,13 @@ codeunit 5407543 "BLOB TextEdit Mgt."
     [Scope('OnPrem')]
     procedure TextToBlob(var RecordRef_PRR: RecordRef; BlobFieldNo_P: Integer; BigText_P: BigText; DontModify_P: Boolean; RunTrigger_P: Boolean)
     var
-        TempBlob_LTT: Record TempBlob temporary;
         FieldRefBlobField_LFR: FieldRef;
-        OutStream_L: OutStream;
     begin
         // BigText in Blob übernehmen
         FieldRefBlobField_LFR := RecordRef_PRR.Field(BlobFieldNo_P);
         FieldRefBlobField_LFR.CalcField();
 
-        TempBlob_LTT.Blob.CreateOutStream(OutStream_L);
-        BigText_P.Write(OutStream_L);
-        FieldRefBlobField_LFR.Value := TempBlob_LTT.Blob;
+        FieldRefBlobField_LFR.Value(BigText_P);
 
         if not DontModify_P then
             RecordRef_PRR.Modify(RunTrigger_P);
@@ -253,7 +256,7 @@ codeunit 5407543 "BLOB TextEdit Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure ShowInternalEditor(Caption_P: Text; var TempBlob_PTT: Record TempBlob): Boolean
+    procedure ShowInternalEditor(Caption_P: Text; var TempBlob_PC: Codeunit "Temp Blob"): Boolean
     var
         BigtextDialog_LP: Page "Bigtext Dialog";
         BigText_L: BigText;
@@ -266,8 +269,8 @@ codeunit 5407543 "BLOB TextEdit Mgt."
         // internen Editor anzeigen
         Clear(BigText_L);
 
-        if TempBlob_PTT.Blob.HasValue() then begin
-            TempBlob_PTT.Blob.CreateInStream(InStream_L);
+        if TempBlob_PC.HasValue() then begin
+            TempBlob_PC.CreateInStream(InStream_L);
             BigText_L.Read(InStream_L);
         end;
 
@@ -282,8 +285,8 @@ codeunit 5407543 "BLOB TextEdit Mgt."
             IsEmptyBLOBText_G := true;
         end;
 
-        Clear(TempBlob_PTT.Blob);
-        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
+        Clear(TempBlob_PC);
+        TempBlob_PC.CreateOutStream(OutStream_L);
         BigText_L.Write(OutStream_L);
 
         exit(true);

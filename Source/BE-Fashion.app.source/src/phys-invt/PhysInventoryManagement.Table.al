@@ -32,7 +32,7 @@ table 5407531 "Phys. Inventory Management"
                         "In-Transit" := false;
             end;
         }
-        field(3; "Location Name"; Text[50])
+        field(3; "Location Name"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';

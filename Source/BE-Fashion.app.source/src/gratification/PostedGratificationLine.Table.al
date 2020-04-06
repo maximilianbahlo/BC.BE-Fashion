@@ -42,7 +42,7 @@ table 5079243 "Posted Gratification Line"
         {
             Caption = 'Creation Date';
         }
-        field(10; Name; Text[30])
+        field(10; Name; Text[100])
         {
             CalcFormula = Lookup (Contact.Name WHERE("No." = FIELD("Contact No.")));
             Caption = 'Name';

@@ -46,7 +46,7 @@ table 5079304 "Sales Price Liste Export"
                                             "Size Run" = FIELD("Size Run"),
                                             Size = FIELD(Size));
         }
-        field(21; "Item Description"; Text[50])
+        field(21; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';

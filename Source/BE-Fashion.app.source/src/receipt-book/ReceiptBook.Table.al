@@ -44,11 +44,10 @@ table 5079390 "Receipt Book"
                 CalcFields(Name);
             end;
         }
-        field(5; Name; Text[50])
+        field(5; Name; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor/Customer No.")));
             Caption = 'Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }

@@ -21,7 +21,6 @@ page 5138671 "Model Card"
     // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung - Anzeige Artikel- oder Farbbild
     // beterna MTH 11.09.18 KBS div. Felder eingeblendet
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
-    // beterna SKe 24.02.2020 "Attachment Preview Part", "Item Picture Part" auskommentiert -> Client stürzt in AL ab
 
     Caption = 'Model Card';
     DataCaptionFields = "No.", Description;
@@ -351,20 +350,11 @@ page 5138671 "Model Card"
         }
         area(factboxes)
         {
-            part(Control1117300138; "Item Picture Part")
+            part(Control1117300138; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");
-                // Visible = (NOT ShowColourPicture_G);
             }
-            // part(AttachmentPreviewPart; "Attachment Preview Part")
-            // {
-            //     Caption = 'Preview';
-            //     Provider = Control1117300010;
-            //     SubPageLink = "Item Filter" = FIELD("Item No."),
-            //                   "Colour Filter" = FIELD("Colour Code");
-            //     Visible = ShowColourPicture_G;
-            // }
             part(Control1901181707; "Model Variants FactBox")
             {
                 SubPageLink = "No." = FIELD("No.");
@@ -1123,7 +1113,6 @@ page 5138671 "Model Card"
                         Image = AssemblyOrder;
                         RunObject = Page "Assembly Orders";
                         RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Variant Code", "Location Code", Status, "Due Date", Colour);
                     }
                     action("Assembly Lines")
                     {
@@ -1348,11 +1337,8 @@ page 5138671 "Model Card"
                         Caption = 'Posted Whs. Shipments';
                         Image = PostedShipment;
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = Process;
                         RunObject = Page "Posted Whse. Shipment Lines";
                         RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
                     }
                     action("Sales Shipments")
                     {
@@ -1360,18 +1346,14 @@ page 5138671 "Model Card"
                         Image = PostedShipment;
                         RunObject = Page "Posted Sales Shipment Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                     action("Posted Invoices")
                     {
                         Caption = 'Posted Invoices';
                         Image = PostedTaxInvoice;
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = Process;
                         RunObject = Page "Posted Sales Invoice Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", "Variant Code", "Bill-to Customer No.", Type);
                     }
                     action("Posted Credit Memos")
                     {
@@ -1379,7 +1361,6 @@ page 5138671 "Model Card"
                         Image = PostedCreditMemo;
                         RunObject = Page "Posted Sales Credit Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                 }
             }
@@ -1484,7 +1465,6 @@ page 5138671 "Model Card"
                         Image = ShipmentLines;
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.", "Qty. Rcd. Not Invoiced", "Posting Date");
                     }
                     action(Action1117300071)
                     {
@@ -1500,7 +1480,6 @@ page 5138671 "Model Card"
                         Image = PostedCreditMemo;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
-                        RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
                     }
                     action("Posted Advices")
                     {
@@ -1508,7 +1487,6 @@ page 5138671 "Model Card"
                         Image = ViewDocumentLine;
                         RunObject = Page "Posted Advice Lines";
                         RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size);
                     }
                 }
             }
@@ -1601,14 +1579,6 @@ page 5138671 "Model Card"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        // // beterna DAN 27.07.17..
-        // CalcFields("No. of Colours");
-        // ShowColourPicture_G := "No. of Colours" <> 0;
-        // // ..beterna DAN 27.07.17
-    end;
-
     trigger OnAfterGetRecord()
     begin
         ItemCostMgt_GC.CalculateAverageCost(Rec, AverageCostLCY_G, AverageCostACY_G);
@@ -1645,11 +1615,6 @@ page 5138671 "Model Card"
     begin
         Ingredient := false;
         "Item Type" := "Item Type"::Production;
-    end;
-
-    trigger OnOpenPage()
-    begin
-        // CurrPage.AttachmentPreviewPart.Page.SetFlowFilterMode(true); // beterna DAN 27.07.17
     end;
 
     var
@@ -1753,7 +1718,6 @@ page 5138671 "Model Card"
         [InDataSet]
         BOMVisible_G: Boolean;
         DimCaption_G: array[10] of Text[30];
-        // ShowColourPicture_G: Boolean;
 
     [Scope('OnPrem')]
     procedure EnablePlanningControls()

@@ -57,7 +57,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         RequestText_L: BigText;
         ResponseText_L: BigText;
         HttpMethod_L: Option GET,POST;
-        RequestFileName_L: Text;
+        RequestFileName_L: Text[250];
         ResponseFileName_L: Text;
         URL_L: Text;
         NoResponseErr: Label 'Received no response for %1.', Comment = '%1';
@@ -573,7 +573,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
     begin
         xPath_L := '//shipmentNumber[text()=''' + SalLine_GTT."Request - Shipment Number" + ''']/following::Labelurl[1]';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
-            SalLine_GTT."Label Url" := DotNet_XmlNode_LC.InnerText();
+            SalLine_GTT."Label Url" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 250);
             SalLine_GTT."Label Path" := LabelFileName_P + Format(SalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Label File Type Intras.");
             //  SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
             if SalHeader_GTT."Print Label" then
@@ -601,7 +601,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
 
         xPath_L := '//SequenceNumber[text()=' + Format(SalLine_GTT."Line No.") + ']/following-sibling::ShipmentNumber/shipmentNumber';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-            SalLine_GTT."Response - Shipment Number" := DotNet_XmlNode_LC.InnerText()
+            SalLine_GTT."Response - Shipment Number" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'shipmentNumber');
             exit(ErrorMsg_P = '');
@@ -617,10 +617,10 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                     if Loop2_L > 1 then begin
                         SalLine_LTT.Copy(SalLine_GTT, true);
                         SalLine_LTT.Next(Loop2_L - 1);
-                        SalLine_LTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText();
+                        SalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                         SalLine_LTT.Modify();
                     end else
-                        SalLine_GTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText();
+                        SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                 end;
             end else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'licensePlate');
@@ -628,7 +628,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
             end;
         end else
             if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-                SalLine_GTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText()
+                SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
             else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'licensePlate');
                 exit(ErrorMsg_P = '');
@@ -636,7 +636,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
 
         xPath_L := '//SequenceNumber[text()=' + Format(SalLine_GTT."Line No.") + ']/following-sibling::Labelurl';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
-            SalLine_GTT."Label Url" := DotNet_XmlNode_LC.InnerText();
+            SalLine_GTT."Label Url" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 250);
             SalLine_GTT."Label Path" := LabelFileName_P + Format(SalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Label File Type Intras.");
             //  SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
 
@@ -707,7 +707,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
 
     end;
 
-    local procedure GetDate(Date_P: Date): Text
+    local procedure GetDate(Date_P: Date): Text[250]
     begin
         exit(Format(Date_P, 0, '<Year4>-<Month,2>-<Day,2>'));
     end;
@@ -761,27 +761,27 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
             until SalLine_GTT.Next() = 0;
     end;
 
-    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Start, NodeName_P, '');
     end;
 
-    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::"End", NodeName_P, '');
     end;
 
-    local procedure EmptNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EmptNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Empty, NodeName_P, '');
     end;
 
-    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text; Value_P: Text)
+    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250]; Value_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Value, NodeName_P, Value_P);
     end;
 
-    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text; Value_P: Text)
+    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text[250]; Value_P: Text[250])
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin

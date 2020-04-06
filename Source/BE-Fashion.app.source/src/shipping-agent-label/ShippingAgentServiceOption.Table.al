@@ -20,7 +20,7 @@ table 5232667 "Shipping Agent Service Option"
             NotBlank = true;
             TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
         }
-        field(3; Description; Text[50])
+        field(3; Description; Text[100])
         {
             CalcFormula = Lookup ("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
                                                                               Code = FIELD(Code)));

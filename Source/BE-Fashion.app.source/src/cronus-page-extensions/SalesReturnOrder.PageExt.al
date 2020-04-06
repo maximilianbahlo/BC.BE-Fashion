@@ -184,7 +184,7 @@ pageextension 5079207 "Sales Return Order Ext" extends "Sales Return Order"
 
         addfirst(factboxes)
         {
-            part(Control5079217; "Item Picture Part")
+            part(Control5079217; "Item Picture")
             {
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");

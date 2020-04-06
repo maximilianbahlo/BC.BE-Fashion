@@ -167,6 +167,7 @@ codeunit 5079437 "Sales-Post Functions"
     var
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         Language_LC: Codeunit Language;
         InsertedFreeTextLine_L: Boolean;
         WindowsLanguage_L: Integer;
@@ -200,11 +201,13 @@ codeunit 5079437 "Sales-Post Functions"
                 // wenn eindeutig, dann auch die Vorauszahlungsrechnung!
                 if "Shipment No." <> '' then
                     if SalesShipmentHeader_LT.Get("Shipment No.") and (SalesShipmentHeader_LT."Order No." <> '') then begin
+                        PostedWhseShipmentHeader_LT.GET("Posted Whs. Shipm. No.");
                         SalesInvoiceHeader_LT.Reset();
                         SalesInvoiceHeader_LT.SetCurrentKey("Prepayment Order No.", "Prepayment Invoice");
                         SalesInvoiceHeader_LT.SetRange("Prepayment Invoice", true);
                         SalesInvoiceHeader_LT.SetRange("Prepayment Order No.", SalesShipmentHeader_LT."Order No.");
-                        if SalesInvoiceHeader_LT.FindFirst() and (SalesInvoiceHeader_LT.Next() = 0) then begin
+                        SalesInvoiceHeader_LT.SetRange("Prepayment for Whse.Shipm.",PostedWhseShipmentHeader_LT."Whse. Shipment No.");
+                        if SalesInvoiceHeader_LT.FindLast() THEN BEGIN
                             TempPrepmtSalesLine_PT.Init();
                             TempPrepmtSalesLine_PT."Document Type" := SalesHeader_PT."Document Type";
                             TempPrepmtSalesLine_PT."Document No." := SalesHeader_PT."No.";

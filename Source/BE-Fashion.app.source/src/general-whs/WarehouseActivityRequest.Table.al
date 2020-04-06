@@ -278,14 +278,14 @@ table 5407674 "Warehouse Activity Request"
                 end;
             end;
         }
-        field(7310; "Location Name"; Text[50])
+        field(7310; "Location Name"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Target Location Name';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(7311; "Zone Description"; Text[30])
+        field(7311; "Zone Description"; Text[100])
         {
             CalcFormula = Lookup (Zone.Description WHERE("Location Code" = FIELD("Location Code"),
                                                          Code = FIELD("Zone Code")));
@@ -293,7 +293,7 @@ table 5407674 "Warehouse Activity Request"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(7312; "Bin Description"; Text[30])
+        field(7312; "Bin Description"; Text[100])
         {
             CalcFormula = Lookup (Bin.Description WHERE("Location Code" = FIELD("Location Code"),
                                                         Code = FIELD("Bin Code")));
@@ -393,9 +393,10 @@ table 5407674 "Warehouse Activity Request"
                 end;
             end;
         }
-        field(5232656; "Create from user"; Code[20])
+        field(5232656; "Create from user"; Code[50])
         {
             Caption = 'Create from user';
+            TableRelation = User."User Name";
         }
         field(5232657; "Create Date"; Date)
         {
@@ -436,8 +437,10 @@ table 5407674 "Warehouse Activity Request"
     trigger OnInsert()
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
+        User: Record User;
     begin
-        "Create from user" := UserId();
+        User.Get(UserSecurityId());
+        "Create from user" := User."User Name";
         "Create Date" := Today();
         "Create Time" := Time();
 

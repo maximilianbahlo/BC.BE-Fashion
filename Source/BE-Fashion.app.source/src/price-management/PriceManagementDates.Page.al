@@ -1,7 +1,5 @@
 page 5232627 "Price Management Dates"
 {
-    // BEDAV CZ komplett überarbeitet
-    // BEDAV USC 13.06.13 Anpassungen für Entw-DB vorgenommen
 
     Caption = 'Price Management Dates';
     Editable = false;

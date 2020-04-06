@@ -212,7 +212,7 @@ page 5232671 "Quality Check"
         }
         area(factboxes)
         {
-            part(Control5079204; "Item Picture Part")
+            part(Control5079204; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
             }

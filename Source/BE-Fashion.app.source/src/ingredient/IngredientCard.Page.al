@@ -351,7 +351,7 @@ page 5138672 "Ingredient Card"
         }
         area(factboxes)
         {
-            part(Control5079227; "Item Picture Part")
+            part(Control5079227; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");

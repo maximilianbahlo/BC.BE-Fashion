@@ -439,7 +439,7 @@ page 5232545 "Item Availability Matrix"
         }
         area(factboxes)
         {
-            part(Control5079203; "Item Picture Part")
+            part(Control5079203; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;

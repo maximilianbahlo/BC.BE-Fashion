@@ -49,7 +49,7 @@ tableextension 5232574 "Warehouse Receipt Header Ext" extends "Warehouse Receipt
                     "Currency Code" := '';
             end;
         }
-        field(5079292; Name; Text[50])
+        field(5079292; Name; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Name';
@@ -228,13 +228,13 @@ tableextension 5232574 "Warehouse Receipt Header Ext" extends "Warehouse Receipt
                 // ...Fashion BEDAV FD 15.03.16
             end;
         }
-        field(5079314; "Destination Name"; Text[50])
+        field(5079314; "Destination Name"; Text[100])
         {
             Caption = 'Destination Name';
             Description = 'FN BEDAV FD 15.03.16';
             Editable = false;
         }
-        field(5079315; "Transport Methode Desc."; Text[50])
+        field(5079315; "Transport Method Desc."; Text[100])
         {
             CalcFormula = Lookup ("Transport Method".Description WHERE(Code = FIELD("Transport Method")));
             Caption = 'Transport Method Description';

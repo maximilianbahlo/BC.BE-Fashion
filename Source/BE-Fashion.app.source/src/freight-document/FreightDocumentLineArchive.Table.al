@@ -60,7 +60,7 @@ table 5079494 "Freight Document Line Archive"
             DataClassification = ToBeClassified;
             Editable = false;
         }
-        field(12; "Destination Name"; Text[50])
+        field(12; "Destination Name"; Text[100])
         {
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Destination No.")));
             Caption = 'Destination Name';

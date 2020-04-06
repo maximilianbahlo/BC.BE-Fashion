@@ -18,33 +18,32 @@ codeunit 5079252 "Price Management Mgt."
         SourceParameter_G: Integer;
         ReductionDate_G: Date;
 
-    [Scope('OnPrem')]
     procedure DeleteDetailLines(PriceManagementLine_PT: Record "Price Management Line")
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
         PriceManagement_LT: Record "Price Management";
     begin
+        // Delete existing price management details line for given price management line
         if PriceManagement_LT.Get(PriceManagementLine_PT."Document No.") then
             PriceManagement_LT.TestModStatus();
 
         PriceMgtDetailLine_LT.Reset();
         PriceMgtDetailLine_LT.SetRange("Document No.", PriceManagementLine_PT."Document No.");
         PriceMgtDetailLine_LT.SetRange("Line No.", PriceManagementLine_PT."Line No.");
+        PriceMgtDetailLine_LT.LockTable();
         if not PriceMgtDetailLine_LT.IsEmpty() then
             PriceMgtDetailLine_LT.DeleteAll(true);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertDetailLines(PriceManagementLine_PT: Record "Price Management Line"; var Item_PT: Record Item)
     var
         ItemVariant_LT: Record "Item Variant";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
-        LastNo_L: Integer;
+        LastEntryNo_L: Integer;
         CalculateTxt: Label 'Calculate';
     begin
-        Clear(DialogMgt_LC);
-
-        LastNo_L := GetLastEntryNo(PriceManagementLine_PT);
+        // Insert price management detail lines for item variants. Filters are defined by the reduction method of the given price management line
+        LastEntryNo_L := GetLastEntryNo(PriceManagementLine_PT);
 
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
@@ -58,7 +57,7 @@ codeunit 5079252 "Price Management Mgt."
             repeat
                 InsertItemVariant(ItemVariant_LT,
                                   PriceManagementLine_PT,
-                                  LastNo_L);
+                                  LastEntryNo_L);
                 if not HideDialog_G then
                     DialogMgt_LC.UpdateDialog(0);
             until ItemVariant_LT.Next() = 0;
@@ -67,28 +66,33 @@ codeunit 5079252 "Price Management Mgt."
             DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
     procedure InsertItemVariant(ItemVariant_PT: Record "Item Variant"; PriceManagementLine_PT: Record "Price Management Line"; var LastNo_P: Integer)
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
         Item_LT: Record Item;
         SalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
+        Notification_L: Notification;
         HideDialog_L: Boolean;
-        ItemVariantAlreadyIncludedInOtherDocumentErr: Label 'Item Variant %1 %2 already included in other Document.', Comment = '%1 %2';
+        ItemVariantAlreadyIncludedInOtherDocumentErr: Label 'Item Variant %1 %2 is already included in Price Management %3 line %4.', Comment = '%1 %2';
     begin
+        // Insert a single price management detail line for an item variant
+        // Check if item variant is already recorded in another document
         PriceMgtDetailLine_LT.Reset();
         PriceMgtDetailLine_LT.SetCurrentKey("Item No.", "Variant Code");
         PriceMgtDetailLine_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
         PriceMgtDetailLine_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-        if not PriceMgtDetailLine_LT.IsEmpty() then
-            if not HideDialog_L then
-                Message(ItemVariantAlreadyIncludedInOtherDocumentErr, ItemVariant_PT."Item No.", ItemVariant_PT.Code);
+        if PriceMgtDetailLine_LT.FindFirst() then
+            if not HideDialog_L then begin
+                Notification_L.Message := StrSubstNo(ItemVariantAlreadyIncludedInOtherDocumentErr, ItemVariant_PT."Item No.", ItemVariant_PT.Code, PriceMgtDetailLine_LT."Document No.", PriceMgtDetailLine_LT."Line No.");
+                Notification_L.Scope := NotificationScope::LocalScope;
+                Notification_L.Send();
+            end;
 
         Item_LT.Get(ItemVariant_PT."Item No.");
-        LastNo_P := LastNo_P + 10000;
         PriceMgtDetailLine_LT.Init();
         PriceMgtDetailLine_LT."Document No." := PriceManagementLine_PT."Document No.";
+        LastNo_P := LastNo_P + 10000;
         PriceMgtDetailLine_LT."Line No." := PriceManagementLine_PT."Line No.";
         PriceMgtDetailLine_LT."Entry No." := LastNo_P;
         PriceMgtDetailLine_LT.Prepared := PriceManagementLine_PT.Prepared;
@@ -123,33 +127,27 @@ codeunit 5079252 "Price Management Mgt."
         if PriceManagementLine_PT.Value = 0 then
             PriceMgtDetailLine_LT.Value := SalesLine_LTT."Unit Price";
 
-        PriceMgtDetailLine_LT."Customer Price Group" := PriceManagementLine_PT."Customer Price Group"; // beterna TK 13.09.2017 #1003
+        PriceMgtDetailLine_LT."Customer Price Group" := PriceManagementLine_PT."Customer Price Group";
         RecalcDetailLine(PriceMgtDetailLine_LT, PriceManagementLine_PT);
-        //PriceMgtDetailLine_LT."Customer Price Group" := PriceManagementLine_PT."Default Customer Price Group"; beterna TK 13.09.2017 #1003
 
         OnBeforeInsertItemVariant(PriceManagementLine_PT, PriceMgtDetailLine_LT);
         PriceMgtDetailLine_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure RecalcDetailLine(var PriceMgtDetailLine_PT: Record "Price Management Detail Line"; PriceManagementLine_PT: Record "Price Management Line")
     var
         ItemInventoryQuantPriceGroup_LQ: Query "Item InventoryQuantPriceGroup";
         ItemInventoryStockVPriceGroup_LQ: Query "Item InventoryStockVPriceGroup";
         IsHandled: Boolean;
     begin
+        // Calculcate quantities, amounts and sales prices for existing price management detail line
         IsHandled := false;
         OnBeforeRecalcDetailLine(PriceMgtDetailLine_PT, PriceManagementLine_PT, IsHandled);
         if IsHandled then
             exit;
 
         with PriceMgtDetailLine_PT do begin
-            // beterna TK #1003 Preisverwaltung beachtet Preisgruppe nicht ...
-            //Item_LT.GET("Item No.");
-            //Item_LT.SETRANGE("Variant Filter","Variant Code");
-            //Item_LT.CALCFIELDS(Inventory,"Warehouse Value Sale");
-            //"Expected Quantity" := Item_LT.Inventory;
-            //"Exp. Inventory Sales Value" := Item_LT."Warehouse Value Sale";
+            // Calculate "Expected Quantity"
             "Expected Quantity" := 0;
             ItemInventoryQuantPriceGroup_LQ.SetRange(Item_No, "Item No.");
             ItemInventoryQuantPriceGroup_LQ.SetRange(Variant_Code, "Variant Code");
@@ -159,6 +157,7 @@ codeunit 5079252 "Price Management Mgt."
                 "Expected Quantity" += ItemInventoryQuantPriceGroup_LQ.Sum_Quantity;
             ItemInventoryQuantPriceGroup_LQ.Close();
 
+            // Calculate "Exp. Inventory Sales Value"
             "Exp. Inventory Sales Value" := 0;
             ItemInventoryStockVPriceGroup_LQ.SetRange(Item_No, "Item No.");
             ItemInventoryStockVPriceGroup_LQ.SetRange(Variant_Code, "Variant Code");
@@ -167,27 +166,24 @@ codeunit 5079252 "Price Management Mgt."
             while ItemInventoryStockVPriceGroup_LQ.Read() do
                 "Exp. Inventory Sales Value" += ItemInventoryStockVPriceGroup_LQ.Sum_Sales_Stock_Value;
             ItemInventoryStockVPriceGroup_LQ.Close();
-            //... beterna TK #1003 Preisverwaltung beachtet Preisgruppe nicht
-
 
             "Change Gross Sales Prices" := PriceManagementLine_PT."Change Gross Sales Prices";
             "Change Sales Price Table" := PriceManagementLine_PT."Change Sales Price Table";
             "Change Item Cards" := PriceManagementLine_PT."Change Item Cards";
             "Change Label Prices" := PriceManagementLine_PT."Change Label Prices";
 
+            // Calculate "Inventory Sales Value Price"
             if "Expected Quantity" <> 0 then
                 "Inventory Sales Value Price" := "Exp. Inventory Sales Value" / "Expected Quantity"
             else
                 "Inventory Sales Value Price" := 0;
 
+            // Calculate "New Gross Sales Price (LCY)"
             case "Reduction Method" of
                 "Reduction Method"::"New Gross Sales Price":
                     "New Gross Sales Price (LCY)" := Value;
                 "Reduction Method"::"Reduction %":
-                    // beterna FN TB 04.01.18 #1072 ...
-                    //"New Gross Sales Price (LCY)" := "Curr. Gross Sales Price (LCY)" - ("Inventory Sales Value Price" * Value / 100);
                     "New Gross Sales Price (LCY)" := "Curr. Gross Sales Price (LCY)" * ((100 - Value) / 100);
-                // ... beterna FN TB 04.01.18 #1072
                 "Reduction Method"::"Reduction Amount":
                     if "Expected Quantity" <> 0 then
                         "New Gross Sales Price (LCY)" := ("Exp. Inventory Sales Value" - Value) / "Expected Quantity"
@@ -204,14 +200,11 @@ codeunit 5079252 "Price Management Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetRoundedPrice(Price_P: Decimal; PriceMgtDetailLine_PT: Record "Price Management Detail Line"): Decimal
     var
         RoundedPricesLine_LT: Record "Rounded Prices Line";
-        Item_LT: Record Item;
     begin
-        Item_LT.Get(PriceMgtDetailLine_PT."Item No.");
-
+        // Get rounded price for new sales price 
         RoundedPricesLine_LT.Reset();
         RoundedPricesLine_LT.SetCurrentKey("Rounded Price Code", "Price To");
         RoundedPricesLine_LT.SetFilter("Price To", '>=%1', Price_P);
@@ -221,12 +214,13 @@ codeunit 5079252 "Price Management Mgt."
             exit(Price_P);
     end;
 
-    [Scope('OnPrem')]
+
     procedure UpdateDetailLines(PriceManagementLine_PT: Record "Price Management Line"; FieldNo_P: Integer)
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
         PriceManagement_LT: Record "Price Management";
     begin
+        // Update detail lines for price management line
         if PriceManagement_LT.Get(PriceManagementLine_PT."Document No.") then
             PriceManagement_LT.TestField(Status, PriceManagement_LT.Status::Open);
 
@@ -260,13 +254,11 @@ codeunit 5079252 "Price Management Mgt."
         OnAfterUpdateDetailLines(PriceManagementLine_PT, PriceMgtDetailLine_LT, FieldNo_P);
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateStatisticTable(PriceMgtDetailLine_PT: Record "Price Management Detail Line")
     var
         PriceManagementDate_LT: Record "Price Management Date";
@@ -303,7 +295,6 @@ codeunit 5079252 "Price Management Mgt."
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure ReleasePriceManagement(var PriceManagement_PT: Record "Price Management")
     var
         PriceManagementLine_LT: Record "Price Management Line";
@@ -316,6 +307,7 @@ codeunit 5079252 "Price Management Mgt."
         ProcessingHasToBeFinishedMsg: Label 'Processing of %1 %2 has to be finished.', Comment = '%1, %2';
         CalculateTxt: Label 'Calculate: ';
     begin
+        // Release price management
         IsHandled := false;
         OnBeforeReleasePriceManagement(PriceManagement_PT, IsHandled);
         if IsHandled then
@@ -331,9 +323,11 @@ codeunit 5079252 "Price Management Mgt."
                         if not Confirm(StrSubstNo(DoYouWantToReleaseQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
                             exit;
 
+                    // Check if new sales price = 0 for item exists 
                     if not CheckIfZeroPosting(PriceManagement_PT) then
                         exit;
 
+                    // Check if price management contains at least one item to reduce
                     PriceManagementLine_LT.Reset();
                     PriceManagementLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
                     PriceManagementLine_LT.SetRange("Perform Reduction", true);
@@ -347,12 +341,13 @@ codeunit 5079252 "Price Management Mgt."
                     PriceMgtDetailLine_LT.SetCurrentKey("Document No.");
                     PriceMgtDetailLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
                     if PriceMgtDetailLine_LT.FindSet() then begin
-                        Clear(DialogMgt_LC);
                         DialogMgt_LC.OpenDialog(PriceMgtDetailLine_LT.Count(), CalculateTxt);
                         repeat
-                            FillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_LT);
+                            // Create location notifications
+                            CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_LT);
+                            // Create sales prices
                             UpdatePriceTable(PriceMgtDetailLine_LT);
-                            DialogMgt_LC.UpdateDialog(0);
+                            DialogMgt_LC.UpdateDialog(10);
                         until PriceMgtDetailLine_LT.Next() = 0;
                         DialogMgt_LC.CloseDialog();
                     end;
@@ -363,7 +358,6 @@ codeunit 5079252 "Price Management Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ReopenPriceManagement(var PriceManagement_PT: Record "Price Management")
     var
         PriceManagementLine_LT: Record "Price Management Line";
@@ -371,6 +365,7 @@ codeunit 5079252 "Price Management Mgt."
         IsAlreadyReleasedErr: Label '%1 %2 is already released.', Comment = '%1 %2';
         ChangeStatusQst: Label 'Do you really want to change the status from %1 to %2?', Comment = '%1 %2';
     begin
+        // Reopen price management
         IsHandled := false;
         OnBeforeReopenPriceManagement(PriceManagement_PT, IsHandled);
         if IsHandled then
@@ -388,24 +383,23 @@ codeunit 5079252 "Price Management Mgt."
                     PriceManagementLine_LT.Reset();
                     PriceManagementLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
                     PriceManagementLine_LT.SetRange("All Variants Included", true);
+                    PriceManagementLine_LT.LockTable();
                     if not PriceManagementLine_LT.IsEmpty() then
                         PriceManagementLine_LT.ModifyAll("All Variants Included", false);
-
                 end;
             PriceManagement_PT.Status::Released:
                 Error(IsAlreadyReleasedErr, PriceManagement_PT.TableCaption(), PriceManagement_PT."No.");
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure FinishProcessing(var PriceManagement_PT: Record "Price Management")
     var
         PriceManagementLine_LT: Record "Price Management Line";
-        PriceManagementLine2_LT: Record "Price Management Line";
         IsHandled: Boolean;
         AlreadyReleasedErr: Label '%1 %2 is already released.', Comment = '%1 %2';
         FinishProcessingQst: Label 'Do you really want to finish the processing of %1 %2?', Comment = '%1 %2';
     begin
+        // Finish price management
         IsHandled := false;
         OnBeforeFinishProcessing(PriceManagement_PT, IsHandled);
         if IsHandled then
@@ -417,30 +411,24 @@ codeunit 5079252 "Price Management Mgt."
                     if not Confirm(StrSubstNo(FinishProcessingQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
                         exit;
 
+                    // Check if new sales price = 0 for item exists 
                     if not CheckIfZeroPosting(PriceManagement_PT) then
                         exit;
 
                     PriceManagement_PT.Status := PriceManagement_PT.Status::Processed;
                     PriceManagement_PT.Modify();
 
+                    // Set "All Variants Included" if price management contains all variants of an item variant
                     PriceManagementLine_LT.Reset();
                     PriceManagementLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
                     PriceManagementLine_LT.SetRange("Perform Reduction", true);
-                    if not PriceManagementLine_LT.IsEmpty() then begin
-                        PriceManagementLine_LT.FindSet();
+                    if PriceManagementLine_LT.FindSet(true, false) then
                         repeat
                             if CheckVariantsIncluded(PriceManagementLine_LT) then begin
-                                PriceManagementLine2_LT.Reset();
-                                PriceManagementLine2_LT.SetRange("Document No.", PriceManagementLine_LT."Document No.");
-                                PriceManagementLine2_LT.SetRange("Line No.", PriceManagementLine_LT."Line No.");
-                                if PriceManagementLine2_LT.FindSet(true, false) then
-                                    repeat
-                                        PriceManagementLine2_LT."All Variants Included" := true;
-                                        PriceManagementLine2_LT.Modify();
-                                    until PriceManagementLine2_LT.Next() = 0;
+                                PriceManagementLine_LT."All Variants Included" := true;
+                                PriceManagementLine_LT.Modify();
                             end;
                         until PriceManagementLine_LT.Next() = 0;
-                    end;
 
                 end;
             PriceManagement_PT.Status::Processed:
@@ -452,8 +440,7 @@ codeunit 5079252 "Price Management Mgt."
         OnAfterFinishProcessing(PriceManagement_PT);
     end;
 
-    [Scope('OnPrem')]
-    procedure FillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT: Record "Price Management Detail Line")
+    procedure CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "Price Management Detail Line")
     var
         FashionSetup_LT: Record "Fashion Setup";
         Location_LT: Record Location;
@@ -464,10 +451,15 @@ codeunit 5079252 "Price Management Mgt."
         TransferInventory_L: Decimal;
         IsHandled: Boolean;
     begin
+        // Fill location notifications (shop notifications). Creates a notifications for each location that is a shop
+        // Each notification contains information about current inventory, old price, new price etc. for a single item
         IsHandled := false;
         OnBeforeFillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT, IsHandled);
         if IsHandled then
             exit;
+
+        FashionSetup_LT.Get();
+        FashionSetup_LT.TestField("Central Warehouse Retail");
 
         Location_LT.Reset();
         Location_LT.SetRange("Use As In-Transit", false);
@@ -486,7 +478,7 @@ codeunit 5079252 "Price Management Mgt."
                                                PriceMgtDetailLine_PT."Item No.",
                                                PriceMgtDetailLine_PT."Colour Code")
                 then begin
-                    // Bestand
+                    // Calculate inventory for location
                     Clear(Inventory_L);
                     ValueEntry_LT.SetRange("Location Code", Location_LT.Code);
                     if not ValueEntry_LT.IsEmpty() then begin
@@ -494,10 +486,8 @@ codeunit 5079252 "Price Management Mgt."
                         Inventory_L := ValueEntry_LT."Item Ledger Entry Quantity";
                     end;
 
-                    // prüfe ob ggf. Transitbestand
+                    // Check if transfer inventory exists
                     Clear(TransferInventory_L);
-                    FashionSetup_LT.Get();
-                    FashionSetup_LT.TestField("Central Warehouse Retail");
                     if TransferRoute_LT.Get(FashionSetup_LT."Central Warehouse Retail", Location_LT.Code) and
                        (TransferRoute_LT."In-Transit Code" <> '')
                     then begin
@@ -509,6 +499,7 @@ codeunit 5079252 "Price Management Mgt."
                         end;
                     end;
 
+                    // Create notification row if (transfer-) inventory exists
                     if (Inventory_L > 0) or (TransferInventory_L > 0) then begin
                         PriceMgtLocation_LT.Init();
                         PriceMgtLocation_LT."Document No." := PriceMgtDetailLine_PT."Document No.";
@@ -528,12 +519,12 @@ codeunit 5079252 "Price Management Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfZeroPosting(PriceManagement_PT: Record "Price Management"): Boolean
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
         PerformItemReductionQst: Label 'This document contain items which will be reduced to 0.\\Is this correct and shall the reduction be performed?';
     begin
+        // Check if new sales price = 0 for item exists 
         PriceMgtDetailLine_LT.Reset();
         PriceMgtDetailLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
         PriceMgtDetailLine_LT.SetRange(Value, 0);
@@ -549,53 +540,49 @@ codeunit 5079252 "Price Management Mgt."
             exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure SetHideValidationDialog(Set_P: Boolean)
     begin
         HideDialog_G := Set_P;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePriceMgtFromItem(Item_PT: Record Item)
     var
         PriceManagement_LT: Record "Price Management";
         PriceManagementLine_LT: Record "Price Management Line";
         ColoursAssigned_LT: Record "Colours Assigned";
         CreateRedLines_LR: Report "Create Price Management Lines";
-        ItemIsAlreadyInAnotherPriceManagementDocumentMsg: Label 'Item %1 is already in another Price Management Document.', Comment = '%1';
+        ItemIsAlreadyInAnotherPriceManagementDocumentMsg: Label 'Item %1 is already recorded in Price Management document %2 line %3.', Comment = '%1 %2 %3';
     begin
+        // Create price management for item
         Item_PT.SetRecFilter();
-
         PriceManagementLine_LT.Reset();
         PriceManagementLine_LT.SetCurrentKey("Item No.", "Colour Code");
         PriceManagementLine_LT.SetRange("Item No.", Item_PT."No.");
+
+        // Check if item is alread in another price management documnent
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Item No.", Item_PT."No.");
-        if ColoursAssigned_LT.Find('-') then
+        if ColoursAssigned_LT.FindSet() then
             repeat
                 PriceManagementLine_LT.SetRange("Colour Code", ColoursAssigned_LT."Colour Code");
-                if not PriceManagementLine_LT.IsEmpty() then begin
-                    Message(ItemIsAlreadyInAnotherPriceManagementDocumentMsg, Item_PT."No.");
-                    exit;
-                end;
+                if PriceManagementLine_LT.FindFirst() then
+                    Error(ItemIsAlreadyInAnotherPriceManagementDocumentMsg, Item_PT."No.", PriceManagementLine_LT."Document No.", PriceManagementLine_LT."Line No.");
+                
             until ColoursAssigned_LT.Next() = 0
         else
-            if not PriceManagementLine_LT.IsEmpty() then begin
-                Message(ItemIsAlreadyInAnotherPriceManagementDocumentMsg, Item_PT."No.");
-                exit;
-            end;
+            if PriceManagementLine_LT.FindFirst() then
+                Error(ItemIsAlreadyInAnotherPriceManagementDocumentMsg, Item_PT."No.", PriceManagementLine_LT."Document No.", PriceManagementLine_LT."Line No.");
 
+        // Create header
         PriceManagement_LT.Reset();
         PriceManagement_LT.Init();
         PriceManagement_LT."No." := '';
         PriceManagement_LT.Insert(true);
 
-        Commit();
-
         PriceManagement_LT.Find();
         PriceManagement_LT.SetRecFilter();
 
-        Clear(CreateRedLines_LR);
+        // Create lines
         CreateRedLines_LR.SetTableView(PriceManagement_LT);
         CreateRedLines_LR.SetTableView(Item_PT);
         CreateRedLines_LR.UseRequestPage(false);
@@ -604,7 +591,6 @@ codeunit 5079252 "Price Management Mgt."
         Page.Run(Page::"Price Management", PriceManagement_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure UpdatePriceTable(var PriceMgtDetailLine_PT: Record "Price Management Detail Line")
     var
         PriceMgtLine_LT: Record "Price Management Line";
@@ -613,6 +599,7 @@ codeunit 5079252 "Price Management Mgt."
         Item_LT: Record Item;
         IsHandled: Boolean;
     begin
+        // Update sales prices for item. Modify existing sales price or create new sales prices and set ending date on old sales prices.
         IsHandled := false;
         OnBeforeUpdatePriceTable(PriceMgtDetailLine_PT, IsHandled);
         if IsHandled then
@@ -620,19 +607,18 @@ codeunit 5079252 "Price Management Mgt."
 
         if PriceMgtDetailLine_PT."Change Sales Price Table" then begin
             Item_LT.Get(PriceMgtDetailLine_PT."Item No.");
-            PriceMgtLine_LT.Get(PriceMgtDetailLine_PT."Document No.", PriceMgtDetailLine_PT."Line No."); //BEDAV FD 18.12.15
+            PriceMgtLine_LT.Get(PriceMgtDetailLine_PT."Document No.", PriceMgtDetailLine_PT."Line No.");
 
-            // Enddatum für Debitorenpreisgruppe setzen
+            // Set Ending Date for Customer Price Group
             SalesPrice_LT.LockTable();
             SalesPrice_LT.Reset();
             SalesPrice_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
             SalesPrice_LT.SetFilter("Starting Date", '<%1', PriceMgtDetailLine_PT."Reduction Date");
             SalesPrice_LT.SetFilter("Ending Date", '%1|>=%2', 0D, PriceMgtDetailLine_PT."Reduction Date");
-            //SalesPrice_LT.SETFILTER("Variant Code",'%1|%2','',PriceMgtDetailLine_PT."Variant Code"); //BEDAV FD 18.12.15
-            if not PriceMgtLine_LT."All Variants Included" then                                        //BEDAV FD 18.12.15
-                SalesPrice_LT.SetRange("Variant Code", PriceMgtDetailLine_PT."Variant Code")              //BEDAV FD 18.12.15
-            else                                                                                       //BEDAV FD 18.12.15
-                SalesPrice_LT.SetFilter("Variant Code", '%1|%2', '', PriceMgtDetailLine_PT."Variant Code"); //BEDAV FD 18.12.15
+            if not PriceMgtLine_LT."All Variants Included" then
+                SalesPrice_LT.SetRange("Variant Code", PriceMgtDetailLine_PT."Variant Code")
+            else
+                SalesPrice_LT.SetFilter("Variant Code", '%1|%2', '', PriceMgtDetailLine_PT."Variant Code");
             SalesPrice_LT.SetRange("Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
             SalesPrice_LT.SetRange("Sales Code", PriceMgtDetailLine_PT."Customer Price Group");
             if SalesPrice_LT.FindSet(true, false) then
@@ -641,7 +627,7 @@ codeunit 5079252 "Price Management Mgt."
                     SalesPrice_LT.Modify(true);
                 until SalesPrice_LT.Next() = 0;
 
-            // Preiszeilen einfügen
+            // Create or modify Sales Price lines
             SalesPrice_LT.LockTable();
             SalesPrice_LT.Reset();
             SalesPrice_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
@@ -653,8 +639,8 @@ codeunit 5079252 "Price Management Mgt."
             if not SalesPrice_LT.FindLast() then
                 InsertPriceLine(SalesPrice_LT, Item_LT, PriceMgtDetailLine_PT)
             else
-                if SalesPrice_LT."Starting Date" = PriceMgtDetailLine_PT."Reduction Date" then begin
-
+                if (SalesPrice_LT."Starting Date" = PriceMgtDetailLine_PT."Reduction Date") and CheckNewVariantPrices(PriceMgtDetailLine_PT) then begin
+                    // keep existing price line for item without variant and update price
                     if not SalesPrice_LT."Price Includes VAT" then begin
                         VATPostingSetup_LT.Get(Item_LT."VAT Bus. Posting Gr. (Price)", Item_LT."VAT Prod. Posting Group");
                         if VATPostingSetup_LT."VAT Calculation Type" = VATPostingSetup_LT."VAT Calculation Type"::"Normal VAT" then
@@ -670,7 +656,6 @@ codeunit 5079252 "Price Management Mgt."
         OnAfterUpdatePriceTable(PriceMgtDetailLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastEntryNo(PriceManagementLine_PT: Record "Price Management Line"): Integer
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
@@ -683,12 +668,12 @@ codeunit 5079252 "Price Management Mgt."
         exit(0);
     end;
 
-    [Scope('OnPrem')]
     procedure InsertPriceLine(var SalesPrice_PT: Record "Sales Price"; Item_PT: Record Item; PriceMgtDetailLine_PT: Record "Price Management Detail Line")
     var
         PriceManagementLine_LT: Record "Price Management Line";
         IsHandled: Boolean;
     begin
+        // Insert new sales price line
         IsHandled := false;
         OnBeforeInsertPriceLine(SalesPrice_PT, Item_PT, PriceMgtDetailLine_PT, IsHandled);
         if IsHandled then
@@ -710,14 +695,13 @@ codeunit 5079252 "Price Management Mgt."
 
         SalesPrice_PT."Starting Date" := PriceMgtDetailLine_PT."Reduction Date";
         SalesPrice_PT."Unit Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
-        SalesPrice_PT."Price Includes VAT" := Item_PT."Price Includes VAT";
+        // SalesPrice_PT."Price Includes VAT" := Item_PT."Price Includes VAT"; // Use setting on customer price group
 
         OnBeforeSalesPriceInsert(SalesPrice_PT, Item_PT, PriceMgtDetailLine_PT);
         SalesPrice_PT.Insert();
         OnAfterSalesPriceInsert(SalesPrice_PT, Item_PT, PriceMgtDetailLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVariantPrices(var PriceManagementLine_PT: Record "Price Management Line"): Boolean
     var
         SalesPrice_LT: Record "Sales Price";
@@ -726,6 +710,7 @@ codeunit 5079252 "Price Management Mgt."
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         VariantPriceExists_L: Boolean;
     begin
+        // Check if all variants have the same sale price or individual variant prices exist.
         SalesPrice_LT.Reset();
         SalesPrice_LT.SetRange("Item No.", PriceManagementLine_PT."Item No.");
         SalesPrice_LT.SetFilter("Starting Date", '<%1', PriceManagementLine_PT."Reduction Date");
@@ -743,11 +728,11 @@ codeunit 5079252 "Price Management Mgt."
         exit(VariantPriceExists_L);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckNewVariantPrices(var PriceMgtDetailLine_PT: Record "Price Management Detail Line"): Boolean
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
     begin
+        // Check if all variants have the same new sale price or individual variant prices exist.
         PriceMgtDetailLine_LT.Reset();
         PriceMgtDetailLine_LT.SetRange("Document No.", PriceMgtDetailLine_PT."Document No.");
         PriceMgtDetailLine_LT.SetRange("Line No.", PriceMgtDetailLine_PT."Line No.");
@@ -757,12 +742,12 @@ codeunit 5079252 "Price Management Mgt."
         exit(PriceMgtDetailLine_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVariantsIncluded(var PriceManagementLine_PT: Record "Price Management Line"): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
     begin
+        // Check if all variants are included in price management
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", PriceManagementLine_PT."Item No.");
         if ItemVariant_LT.FindSet() then
@@ -778,23 +763,17 @@ codeunit 5079252 "Price Management Mgt."
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePriceMatrixFromPriceLine(PriceMgtLine_PT: Record "Price Management Line")
     var
         MatrixBuffer_LTT: Record "Matrix Buffer" temporary;
         PriceManagementMatrix_LP: Page "Price Management Matrix";
     begin
-        MatrixBuffer_LTT.Reset();
-        MatrixBuffer_LTT.DeleteAll();
-
         CalcPriceMatrix(PriceMgtLine_PT, MatrixBuffer_LTT);
 
-        Clear(PriceManagementMatrix_LP);
         PriceManagementMatrix_LP.SetTableView(MatrixBuffer_LTT);
         PriceManagementMatrix_LP.Run();
     end;
 
-    [Scope('OnPrem')]
     procedure CalcPriceMatrix(PriceMgtLine_PT: Record "Price Management Line"; var MatrixBuffer_PTT: Record "Matrix Buffer" temporary)
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
@@ -811,8 +790,6 @@ codeunit 5079252 "Price Management Mgt."
         Item_LT.Get(PriceMgtLine_PT."Item No.");
         Clear(EntryNo_L);
 
-        ColoursAssigned_LTT.Reset();
-        ColoursAssigned_LTT.DeleteAll();
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Item No.", PriceMgtLine_PT."Item No.");
         if ColoursAssigned_LT.FindSet() then
@@ -827,8 +804,6 @@ codeunit 5079252 "Price Management Mgt."
 
         PriceMgtDetailLine_LT.SetRange("Colour Code");
 
-        SizeRunsAssigned_LTT.Reset();
-        SizeRunsAssigned_LTT.DeleteAll();
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", PriceMgtLine_PT."Item No.");
         if SizeRunsAssigned_LT.FindSet() then
@@ -865,7 +840,6 @@ codeunit 5079252 "Price Management Mgt."
             until ColoursAssigned_LTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertHeaderIntoPriceMatrix(var MatrixBuffer_PTT: Record "Matrix Buffer" temporary; PriceMgtDetailLine_PT: Record "Price Management Detail Line"; var EntryNo_P: Integer; SizeRunGroup_P: Code[10])
     var
         ColoursAssigned_LT: Record "Colours Assigned";
@@ -895,7 +869,6 @@ codeunit 5079252 "Price Management Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertOldPriceIntoPriceMatrix(var MatrixBuffer_PTT: Record "Matrix Buffer" temporary; PriceMgtDetailLine_PT: Record "Price Management Detail Line"; var EntryNo_P: Integer; SizeRunGroup_P: Code[10])
     var
         ColoursAssigned_LT: Record "Colours Assigned";
@@ -918,7 +891,7 @@ codeunit 5079252 "Price Management Mgt."
             MatrixBuffer_PTT.Description := OldPriceTxt;
             MatrixBuffer_PTT."Description 2" := PriceMgtDetailLine_PT."Size Run";
             MatrixBuffer_PTT."Description 3" := SizeRunGroup_P;
-            MatrixBuffer_PTT."Source Subtype" := MatrixBuffer_PTT."Source Subtype"::"0";  // alte Preiszeile
+            MatrixBuffer_PTT."Source Subtype" := MatrixBuffer_PTT."Source Subtype"::"0";  // old price line
             MatrixBuffer_PTT."Line Type" := MatrixBuffer_PTT."Line Type"::Price;
             MatrixBuffer_PTT."Item No." := PriceMgtDetailLine_PT."Item No.";
             MatrixBuffer_PTT.Colour := PriceMgtDetailLine_PT."Colour Code";
@@ -931,7 +904,6 @@ codeunit 5079252 "Price Management Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertNewPriceIntoPriceMatrix(var MatrixBuffer_PTT: Record "Matrix Buffer" temporary; PriceMgtDetailLine_PT: Record "Price Management Detail Line"; var EntryNo_P: Integer; SizeRunGroup_P: Code[10])
     var
         ColoursAssigned_LT: Record "Colours Assigned";
@@ -954,7 +926,7 @@ codeunit 5079252 "Price Management Mgt."
             MatrixBuffer_PTT.Description := NewPriceTxt;
             MatrixBuffer_PTT."Description 2" := PriceMgtDetailLine_PT."Size Run";
             MatrixBuffer_PTT."Description 3" := SizeRunGroup_P;
-            MatrixBuffer_PTT."Source Subtype" := MatrixBuffer_PTT."Source Subtype"::"1";  // neue Preiszeile
+            MatrixBuffer_PTT."Source Subtype" := MatrixBuffer_PTT."Source Subtype"::"1";  // new price line
             MatrixBuffer_PTT."Line Type" := MatrixBuffer_PTT."Line Type"::Price;
             MatrixBuffer_PTT."Item No." := PriceMgtDetailLine_PT."Item No.";
             MatrixBuffer_PTT.Colour := PriceMgtDetailLine_PT."Colour Code";
@@ -968,7 +940,6 @@ codeunit 5079252 "Price Management Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InsertFooterIntoPriceMatrix(var MatrixBuffer_PTT: Record "Matrix Buffer" temporary; PriceMgtDetailLine_PT: Record "Price Management Detail Line"; var EntryNo_P: Integer; SizeRunGroup_P: Code[10])
     var
         ColoursAssigned_LT: Record "Colours Assigned";
@@ -998,7 +969,6 @@ codeunit 5079252 "Price Management Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure SetSizePrice(var MatrixBuffer_PTT: Record "Matrix Buffer" temporary; PriceMgtDetailLine_PT: Record "Price Management Detail Line")
     var
         SizesAssigned_LT: Record "Sizes Assigned";
@@ -1041,7 +1011,6 @@ codeunit 5079252 "Price Management Mgt."
         OnAfterSetSizePrice(MatrixBuffer_PTT, PriceMgtDetailLine_PT);
     end;
 
-    [Scope('OnPrem')]
     procedure DisbandPriceMatrixIntoDetLine(var MatrixBuffer_PTT: Record "Matrix Buffer"; PriceMgtLine_PT: Record "Price Management Line")
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
@@ -1097,7 +1066,6 @@ codeunit 5079252 "Price Management Mgt."
             until MatrixBuffer_PTT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckIfOldPriceExist(var MatrixBuffer_PTT: Record "Matrix Buffer"; var FieldNo_P: Integer): Boolean
     var
         RecRef_LTR: RecordRef;
@@ -1112,7 +1080,6 @@ codeunit 5079252 "Price Management Mgt."
         exit(Format(FieldRef_L) <> '');
     end;
 
-    [Scope('OnPrem')]
     procedure UpdateSizePricesFromColourPrice(var MatrixBuffer_PTT: Record "Matrix Buffer")
     var
         SizesAssigned_LT: Record "Sizes Assigned";
@@ -1146,7 +1113,6 @@ codeunit 5079252 "Price Management Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CreatePriceMgtDoc(ItemNo_P: Code[20]; VariantCode_P: Code[10]; SalesPrice_P: Decimal; SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; FinishProcessing_P: Boolean; ReleaseDocument_P: Boolean)
     var
         PriceManagement_LT: Record "Price Management";
@@ -1154,19 +1120,16 @@ codeunit 5079252 "Price Management Mgt."
         PriceManagementDetailLine_LT: Record "Price Management Detail Line";
         ItemVariant_LT: Record "Item Variant";
         Item_LT: Record Item;
-        PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
         EntryNo_L: Integer;
         LineNo_L: Integer;
         IsHandled: Boolean;
     begin
+        // Generic function to create a price management document for an item.
         IsHandled := false;
         OnBeforeCreatePriceMgtDoc(ItemNo_P, VariantCode_P, SalesPrice_P, SourceType_P, SourceSubType_P, SourceNo_P, FinishProcessing_P, ReleaseDocument_P, IsHandled);
         if IsHandled then
             exit;
-
-        // BEDAV CZ 12.02.16
-        Clear(PriceManagementMgt_LC);
-        PriceManagementMgt_LC.SetHideDialog(true);
+        SetHideDialog(true);
 
         Item_LT.Get(ItemNo_P);
 
@@ -1219,7 +1182,7 @@ codeunit 5079252 "Price Management Mgt."
 
         if not PriceManagementLine_LT.FindFirst() then begin
             if PriceManagement_LT.Status <> PriceManagement_LT.Status::Open then
-                PriceManagementMgt_LC.ReopenPriceManagement(PriceManagement_LT);
+                ReopenPriceManagement(PriceManagement_LT);
             PriceManagementLine_LT.Init();
             PriceManagementLine_LT."Document No." := PriceManagement_LT."No.";
             LineNo_L := GetLastLineNo(PriceManagement_LT);
@@ -1241,19 +1204,19 @@ codeunit 5079252 "Price Management Mgt."
         PriceManagementDetailLine_LT.SetRange("Variant Code", VariantCode_P);
         if PriceManagementDetailLine_LT.IsEmpty() then begin
             if PriceManagement_LT.Status <> PriceManagement_LT.Status::Open then
-                PriceManagementMgt_LC.ReopenPriceManagement(PriceManagement_LT);
+                ReopenPriceManagement(PriceManagement_LT);
 
             Clear(EntryNo_L);
             ItemVariant_LT.Get(ItemNo_P, VariantCode_P);
-            EntryNo_L := PriceManagementMgt_LC.GetLastEntryNo(PriceManagementLine_LT);
-            PriceManagementMgt_LC.InsertItemVariant(ItemVariant_LT, PriceManagementLine_LT, EntryNo_L);
+            EntryNo_L := GetLastEntryNo(PriceManagementLine_LT);
+            InsertItemVariant(ItemVariant_LT, PriceManagementLine_LT, EntryNo_L);
 
             PriceManagementDetailLine_LT.Get(PriceManagementLine_LT."Document No.", PriceManagementLine_LT."Line No.", EntryNo_L);
 
             PriceManagementDetailLine_LT."New Label Price (LCY)" := SalesPrice_P;
             PriceManagementDetailLine_LT."New Gross Sales Price (LCY)" := SalesPrice_P;
             PriceManagementDetailLine_LT.Value := SalesPrice_P;
-            PriceManagementMgt_LC.RecalcDetailLine(PriceManagementDetailLine_LT, PriceManagementLine_LT);
+            RecalcDetailLine(PriceManagementDetailLine_LT, PriceManagementLine_LT);
             PriceManagementDetailLine_LT.Modify();
 
             if not PriceManagementLine_LT."Perform Reduction" then
@@ -1263,28 +1226,25 @@ codeunit 5079252 "Price Management Mgt."
 
         if (PriceManagement_LT.Status = PriceManagement_LT.Status::Open)
             and FinishProcessing_P then
-            PriceManagementMgt_LC.FinishProcessing(PriceManagement_LT);
+            FinishProcessing(PriceManagement_LT);
 
         if (PriceManagement_LT.Status = PriceManagement_LT.Status::Processed)
             and ReleaseDocument_P then
-            PriceManagementMgt_LC.ReleasePriceManagement(PriceManagement_LT);
+            ReleasePriceManagement(PriceManagement_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure SetCreatedFromParameter(SourceParameter_P: Integer)
     begin
         // BEDAV CZ 12.02.16
         SourceParameter_G := SourceParameter_P;
     end;
 
-    [Scope('OnPrem')]
     procedure SetReductionDate(ReductionDate_P: Date)
     begin
         // BEDAV CZ 12.02.16
         ReductionDate_G := ReductionDate_P;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastLineNo(PriceManagement_PT: Record "Price Management"): Integer
     var
         PriceManagementLine_PT: Record "Price Management Line";
@@ -1295,234 +1255,6 @@ codeunit 5079252 "Price Management Mgt."
         if PriceManagementLine_PT.FindLast() then
             exit(PriceManagementLine_PT."Line No.");
         exit(0);
-    end;
-
-    [Scope('OnPrem')]
-    procedure SetNewItemPrices(ItemVariant_PT: Record "Item Variant"; StartingDate_P: Date; SalesPrice_PT: Record "Sales Price"; PurchasePrice_PT: Record "Purchase Price")
-    var
-        ColoursAssigned_LT: Record "Colours Assigned";
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        NewPurchasePrice_LT: Record "Purchase Price";
-        NewSalesPrice_LT: Record "Sales Price";
-        VendorNo_L: Code[20];
-        NoItemVariantsFoundErr: Label 'No item variants found.';
-        NoStartingDateSetErr: Label 'No starting date set.';
-        NoNewPricesSetErr: Label 'No new prices set.';
-        PastStartingDateQst: Label 'The starting date is past. Continue?';
-    begin
-        Item_LT.Get(ItemVariant_PT."Item No.");
-
-        if PurchasePrice_PT."Vendor No." <> '' then
-            VendorNo_L := PurchasePrice_PT."Vendor No."
-        else begin
-            Item_LT.TestField("Vendor No.");
-            VendorNo_L := Item_LT."Vendor No.";
-        end;
-
-        ItemVariant_LT.Reset();
-        ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
-        if ItemVariant_PT.Colour <> '' then begin
-            ColoursAssigned_LT.Get(Item_LT."No.", ItemVariant_PT.Colour);
-            ItemVariant_LT.SetRange(Colour, ColoursAssigned_LT."Colour Code");
-        end;
-        if ItemVariant_PT.Size <> '' then begin
-            ItemVariant_LT.SetRange("Size Run", ItemVariant_PT."Size Run");
-            ItemVariant_LT.SetRange(Size, ItemVariant_PT.Size);
-        end;
-
-        if StartingDate_P = 0D then
-            Error(NoStartingDateSetErr);
-        if (PurchasePrice_PT."Direct Unit Cost" = 0) and (SalesPrice_PT."Unit Price" = 0) then
-            Error(NoNewPricesSetErr);
-
-        if StartingDate_P < WorkDate() then
-            if not Confirm(PastStartingDateQst, false) then
-                Error('');
-
-        if not ItemVariant_LT.IsEmpty() then begin
-            ItemVariant_LT.FindSet(true, false);
-            repeat
-                if PurchasePrice_PT."Direct Unit Cost" <> 0 then begin
-                    Clear(NewPurchasePrice_LT);
-                    CreatePurchasePrice(NewPurchasePrice_LT,
-                                        VendorNo_L,
-                                        ItemVariant_LT."Item No.",
-                                        ItemVariant_LT.Code,
-                                        StartingDate_P,
-                                        PurchasePrice_PT."Direct Unit Cost");
-                    ClosePurchasePrices(NewPurchasePrice_LT);
-                end;
-                if SalesPrice_PT."Unit Price" <> 0 then begin
-                    SalesPrice_PT."Item No." := ItemVariant_LT."Item No.";
-                    SalesPrice_PT."Variant Code" := ItemVariant_LT.Code;
-                    SalesPrice_PT."Starting Date" := StartingDate_P;
-                    Clear(NewSalesPrice_LT);
-                    CreateSalesPrice(NewSalesPrice_LT,
-                                     SalesPrice_PT,
-                                     false);
-                    CloseSalesPrices(NewSalesPrice_LT);
-                end;
-            until ItemVariant_LT.Next() = 0;
-        end else
-            Message(NoItemVariantsFoundErr);
-    end;
-
-    local procedure ClosePurchasePrices(BasePurchasePrice_PT: Record "Purchase Price")
-    var
-        PurchasePrice_LT: Record "Purchase Price";
-    begin
-        //Schließen der Einkaufspreise mit Endedatum passend zum übergebenen Paramater
-        BasePurchasePrice_PT.TestField("Item No.");
-        BasePurchasePrice_PT.TestField("Vendor No.");
-        BasePurchasePrice_PT.TestField("Starting Date");
-
-        PurchasePrice_LT.Reset();
-        PurchasePrice_LT.SetRange("Item No.", BasePurchasePrice_PT."Item No.");
-        PurchasePrice_LT.SetRange("Vendor No.", BasePurchasePrice_PT."Vendor No.");
-        PurchasePrice_LT.SetFilter("Starting Date", '<%1', BasePurchasePrice_PT."Starting Date");
-        PurchasePrice_LT.SetRange("Currency Code", BasePurchasePrice_PT."Currency Code");
-        PurchasePrice_LT.SetRange("Variant Code", BasePurchasePrice_PT."Variant Code");
-        PurchasePrice_LT.SetRange("Unit of Measure Code", BasePurchasePrice_PT."Unit of Measure Code");
-        PurchasePrice_LT.SetRange("Minimum Quantity", BasePurchasePrice_PT."Minimum Quantity");
-        PurchasePrice_LT.SetRange("Ending Date", 0D);
-        if not PurchasePrice_LT.IsEmpty() then
-            PurchasePrice_LT.ModifyAll("Ending Date", CalcDate('<-1D>', BasePurchasePrice_PT."Starting Date"));
-    end;
-
-    local procedure CloseSalesPrices(BaseSalesPrice_PT: Record "Sales Price")
-    var
-        SalesPrice_LT: Record "Sales Price";
-    begin
-        //Schließen der Verkaufspreise mit Endedatum passend zum übergebenen Paramater
-        BaseSalesPrice_PT.TestField("Item No.");
-        BaseSalesPrice_PT.TestField("Starting Date");
-
-        SalesPrice_LT.Reset();
-        SalesPrice_LT.SetRange("Item No.", BaseSalesPrice_PT."Item No.");
-        SalesPrice_LT.SetRange("Sales Type", BaseSalesPrice_PT."Sales Type");
-        SalesPrice_LT.SetRange("Sales Code", BaseSalesPrice_PT."Sales Code");
-        SalesPrice_LT.SetFilter("Starting Date", '<%1', BaseSalesPrice_PT."Starting Date");
-        SalesPrice_LT.SetRange("Currency Code", BaseSalesPrice_PT."Currency Code");
-        SalesPrice_LT.SetRange("Variant Code", BaseSalesPrice_PT."Variant Code");
-        SalesPrice_LT.SetRange("Unit of Measure Code", BaseSalesPrice_PT."Unit of Measure Code");
-        SalesPrice_LT.SetRange("Minimum Quantity", BaseSalesPrice_PT."Minimum Quantity");
-        SalesPrice_LT.SetRange("Ending Date", 0D);
-        if not SalesPrice_LT.IsEmpty() then
-            SalesPrice_LT.ModifyAll("Ending Date", CalcDate('<-1D>', BaseSalesPrice_PT."Starting Date"));
-    end;
-
-    local procedure CreatePurchasePrice(var NewPurchasePrice_PT: Record "Purchase Price"; VendorNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; StartingDate_P: Date; PurchasePrice_P: Decimal)
-    var
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        Vendor_LT: Record Vendor;
-    begin
-        //Anlage eines Einkaufspreises mit den übergebenen Parametern
-        Item_LT.Get(ItemNo_P);
-        Clear(ItemVariant_LT);
-        if VariantCode_P <> '' then
-            ItemVariant_LT.Get(Item_LT."No.", VariantCode_P);
-        Vendor_LT.Get(VendorNo_P);
-
-        if not NewPurchasePrice_PT.Get(Item_LT."No.",
-                                       Vendor_LT."No.",
-                                       StartingDate_P,
-                                       Vendor_LT."Currency Code",
-                                       ItemVariant_LT.Code,
-                                       '',
-                                       0)
-        then begin
-            NewPurchasePrice_PT.Init();
-
-            //Schlüsselfelder
-            NewPurchasePrice_PT."Item No." := Item_LT."No.";
-            NewPurchasePrice_PT."Vendor No." := Vendor_LT."No.";
-            NewPurchasePrice_PT."Starting Date" := StartingDate_P;
-            NewPurchasePrice_PT."Currency Code" := Vendor_LT."Currency Code";
-            NewPurchasePrice_PT."Variant Code" := ItemVariant_LT.Code;
-            NewPurchasePrice_PT."Unit of Measure Code" := '';
-            NewPurchasePrice_PT."Minimum Quantity" := 0;
-            NewPurchasePrice_PT.Insert();
-        end;
-
-        NewPurchasePrice_PT."Direct Unit Cost" := PurchasePrice_P;
-        NewPurchasePrice_PT."Ending Date" := 0D;
-        NewPurchasePrice_PT.Modify();
-    end;
-
-    local procedure CreateSalesPrice(var NewSalesPrice_PT: Record "Sales Price"; ToCreateSalesPrice_PT: Record "Sales Price"; NoEntryCheck_P: Boolean)
-    var
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        ItemHasEntriesErr: Label 'The item %1 has entries, yet. The retail sales prices have to be changed with price management.', Comment = '%1';
-        VariantFromItemHasEntriesErr: Label 'The variant %1 from item %2 has entries, yet. The retail sales prices have to be changed with price management.', Comment = '%1 %2';
-    begin
-        //Anlage eines Verkaufspreises mit den übergebenen Parametern
-        Item_LT.Get(ToCreateSalesPrice_PT."Item No.");
-
-        Clear(ItemVariant_LT);
-        if ToCreateSalesPrice_PT."Variant Code" <> '' then
-            ItemVariant_LT.Get(Item_LT."No.", ToCreateSalesPrice_PT."Variant Code");
-
-        if not NoEntryCheck_P then
-            if ItemHasEntries(Item_LT, ItemVariant_LT, false) then
-                if ItemVariant_LT.Code = '' then
-                    Error(ItemHasEntriesErr, Item_LT."No.")
-                else
-                    Error(VariantFromItemHasEntriesErr, ItemVariant_LT.Code, Item_LT."No.");
-
-        if not NewSalesPrice_PT.Get(Item_LT."No.",
-                                    ToCreateSalesPrice_PT."Sales Type",
-                                    ToCreateSalesPrice_PT."Sales Code",
-                                    ToCreateSalesPrice_PT."Starting Date",
-                                    ToCreateSalesPrice_PT."Currency Code",
-                                    ItemVariant_LT.Code,
-                                    Item_LT."Sales Unit of Measure",
-                                    0)
-        then begin
-            NewSalesPrice_PT.Init();
-
-            //Schlüsselfelder
-            NewSalesPrice_PT.Validate("Item No.", Item_LT."No.");
-            NewSalesPrice_PT."Sales Type" := ToCreateSalesPrice_PT."Sales Type";
-            NewSalesPrice_PT.Validate("Sales Code", ToCreateSalesPrice_PT."Sales Code");
-            NewSalesPrice_PT.Validate("Starting Date", ToCreateSalesPrice_PT."Starting Date");
-            NewSalesPrice_PT.Validate("Currency Code", ToCreateSalesPrice_PT."Currency Code");
-            NewSalesPrice_PT."Variant Code" := ItemVariant_LT.Code;
-            NewSalesPrice_PT."Minimum Quantity" := 0;
-            NewSalesPrice_PT.Insert();
-        end;
-
-        NewSalesPrice_PT."Price Includes VAT" := ToCreateSalesPrice_PT."Price Includes VAT";
-        NewSalesPrice_PT."Allow Invoice Disc." := true;
-        NewSalesPrice_PT."Allow Line Disc." := true;
-        NewSalesPrice_PT."Unit Price" := ToCreateSalesPrice_PT."Unit Price";
-        NewSalesPrice_PT."Suggested Retail Price" := NewSalesPrice_PT."Unit Price";
-        NewSalesPrice_PT."Origin Price incl. VAT" := NewSalesPrice_PT."Unit Price";
-        NewSalesPrice_PT.Modify();
-    end;
-
-    local procedure ItemHasEntries(Item_PT: Record Item; ItemVariant_PT: Record "Item Variant"; ShowError_P: Boolean): Boolean
-    var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        ItemHasEntriesErr: Label 'Item %1 has entries, yet.', Comment = '%1';
-        VariantOfItemHasEntriesErr: Label 'Variant %1 of item %2 has entries, yet.', Comment = '%1 %2';
-    begin
-        //prüft für den angegebenen Artikel, ob es bereits Artikelposten gibt - optional gefehlert
-        ItemLedgerEntry_LT.Reset();
-        ItemLedgerEntry_LT.SetCurrentKey("Item No.");
-        ItemLedgerEntry_LT.SetRange("Item No.", Item_PT."No.");
-        if ItemVariant_PT.Code <> '' then
-            ItemLedgerEntry_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-        if ShowError_P then
-            if not ItemLedgerEntry_LT.IsEmpty() then
-                if ItemVariant_PT.Code = '' then
-                    Error(ItemHasEntriesErr, Item_PT."No.")
-                else
-                    Error(VariantOfItemHasEntriesErr, ItemVariant_PT.Code, Item_PT."No.");
-
-        exit(not ItemLedgerEntry_LT.IsEmpty());
     end;
 
     [IntegrationEvent(false, false)]

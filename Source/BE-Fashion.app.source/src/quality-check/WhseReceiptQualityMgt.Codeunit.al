@@ -276,7 +276,7 @@ codeunit 5079235 "Whse. Receipt Quality Mgt."
     var
         AssQualityCheckLineCrit_LT: Record "Ass. Quality Check Line Crit.";
         QualityCheckSetup_LT: Record "Quality Check Setup";
-        OpenChecksErr: Label 'There still are open checks.';
+        OpenChecksErr: Label 'There are still open checks.';
     begin
         QualityCheckSetup_LT.Get();
         AssQualityCheckLineCrit_LT.Reset();

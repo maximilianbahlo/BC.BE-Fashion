@@ -53,10 +53,9 @@ table 5079313 "Availability Matrix Line"
             Caption = 'Location';
             TableRelation = Location;
         }
-        field(9; "Item Description"; Text[50])
+        field(9; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(10; Text; Text[50])
         {
@@ -106,7 +105,7 @@ table 5079313 "Availability Matrix Line"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(22; "Item Category Description"; Text[30])
+        field(22; "Item Category Description"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';

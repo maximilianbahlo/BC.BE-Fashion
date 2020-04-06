@@ -1,6 +1,5 @@
 pageextension 5079203 "Item Card Ext" extends "Item Card"
 {
-    // beterna SKe 17.02.2020 "Attachment Preview Part", "Item Picture Part" auskommentiert -> CLient stürzt in AL ab
 
     layout
     {
@@ -198,10 +197,17 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                 }
             }
         }
-        //factboxes
+        // factboxes
         modify(ItemPicture)
         {
-            Visible = false; // disable Cronus Image factbox
+            Visible = false; // disable Cronus picture factbox
+        }
+        addafter(ItemPicture)
+        {
+            part(ItemPicturePart; "Item Picture Part")
+            {
+                SubPageLink = "No." = FIELD("No.");
+            }
         }
         modify(ItemAttributesFactbox)
         {
@@ -209,20 +215,6 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
         }
         addlast(factboxes)
         {
-            part(Control1902175407; "Item Picture Part")
-            {
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.");
-                // Visible = (NOT ShowColourPicture_G);
-            }
-            // part(AttachmentPreviewPart; "Attachment Preview Part")
-            // {
-            //     Caption = 'Preview';
-            //     Provider = Control5079226;
-            //     SubPageLink = "Item Filter" = FIELD("Item No."),
-            //                   "Colour Filter" = FIELD("Colour Code");
-            //     Visible = ShowColourPicture_G;
-            // }
             part(Control1907416307; "Fashion Item Detail Part")
             {
                 SubPageLink = "No." = FIELD("No.");
@@ -346,7 +338,6 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                 var
                     CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
                 begin
-                    Clear(CorrectionMgtItem_LC);
                     CorrectionMgtItem_LC.StartItemCorrection("No.", true);
                 end;
             }
@@ -358,6 +349,18 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                 RunPageLink = "No." = FIELD("No.");
                 RunPageView = SORTING("No.")
                                   ORDER(Ascending);
+            }
+            action(CreatePriceManagement)
+            {
+                Caption = 'Create Price Management';
+
+                trigger OnAction()
+                var
+                    PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
+                begin
+                    // Create price management for current item
+                    PriceManagementMgt_LC.CreatePriceMgtFromItem(Rec);
+                end;
             }
         }
         addlast(ItemActionGroup)
@@ -580,6 +583,21 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                     AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR, true);
                 end;
             }
+            action(EditFashionDocuments)
+            {
+                Caption = 'Fashion Documents';
+                Image = Documents;
+                ToolTip = 'Edit Fashion Documents for this item, e.g. set a new default picture.';
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    RecordRef_LRR.GetTable(Rec);
+                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                end;
+            }
             group(Montage)
             {
                 Caption = 'Montage';
@@ -590,7 +608,6 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                     Image = AssemblyOrder;
                     RunObject = Page "Assembly Orders";
                     RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.", "Variant Code", "Location Code", Status, "Due Date", Colour);
                 }
                 action("Assembly Lines")
                 {
@@ -651,34 +668,22 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
             {
                 Caption = 'Posted Whs. Shipments';
                 Image = PostedShipment;
-                Promoted = false;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
                 RunObject = Page "Posted Whse. Shipment Lines";
                 RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
             }
             action("Sales Shipments")
             {
                 Caption = 'Posted Sales Shipments';
                 Image = PostedShipment;
-                Promoted = false;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
                 RunObject = Page "Posted Sales Shipment Lines";
                 RunPageLink = "No." = FIELD("No.");
-                RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
             }
             action("Posted Invoices")
             {
                 Caption = 'Posted Invoices';
                 Image = PostedTaxInvoice;
-                Promoted = false;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
                 RunObject = Page "Posted Sales Invoice Lines";
                 RunPageLink = "No." = FIELD("No.");
-                RunPageView = SORTING("No.", "Variant Code", "Bill-to Customer No.", Type);
             }
             action("Posted Credit Memos")
             {
@@ -689,7 +694,6 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                 //PromotedCategory = Process;
                 RunObject = Page "Posted Sales Credit Memo Lines";
                 RunPageLink = "No." = FIELD("No.");
-                RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
             }
         }
         addafter("Ven&dors")
@@ -759,7 +763,6 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                 Image = ShipmentLines;
                 RunObject = Page "Posted Purchase Receipt Lines";
                 RunPageLink = "No." = FIELD("No.");
-                RunPageView = SORTING(Type, "No.", "Qty. Rcd. Not Invoiced", "Posting Date");
             }
             action(Action1117300104)
             {
@@ -775,7 +778,6 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                 Image = PostedCreditMemo;
                 RunObject = Page "Posted Purchase Cr. Memo Lines";
                 RunPageLink = "No." = FIELD("No.");
-                RunPageView = SORTING("No.", Colour, "Size Run", Size, "Posting Date");
             }
         }
         addbefore("Co&mments")
@@ -798,12 +800,6 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
         //EnablePlanningControls;
         //EnableCostingControls;
         ShowDim_FN();
-    end;
-
-    trigger OnAfterGetCurrRecord()
-    begin
-        // CalcFields("No. of Colours");
-        // ShowColourPicture_G := "No. of Colours" <> 0;
     end;
 
     var

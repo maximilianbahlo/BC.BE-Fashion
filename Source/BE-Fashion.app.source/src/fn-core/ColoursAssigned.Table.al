@@ -93,7 +93,7 @@ table 5079216 "Colours Assigned"
             Caption = 'Colour Description';
             Description = 'Text30=>Text50';
         }
-        field(5; "Item Description"; Text[50])
+        field(5; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
@@ -233,10 +233,9 @@ table 5079216 "Colours Assigned"
                 ValidateColour("RGB Value");
             end;
         }
-        field(54; "Picture (Media)"; MediaSet)
+        field(54; "Picture (Media)"; Media)
         {
             Caption = 'Picture (Media)';
-            Description = '#896';
         }
         field(5138670; "RGB Value"; Integer)
         {
@@ -343,9 +342,9 @@ table 5079216 "Colours Assigned"
     // var
     //     WebshopMgt_LC: Codeunit "Webshop Mgt.";
     // begin
-        // beterna OST 12.01.18
-        // jetzt über Events
-        // WebshopMgt_LC.CallUpdateItemFromColour(Rec,xRec,'');   // BE.Commerce
+    // beterna OST 12.01.18
+    // jetzt über Events
+    // WebshopMgt_LC.CallUpdateItemFromColour(Rec,xRec,'');   // BE.Commerce
     // end;
 
     trigger OnRename()
@@ -390,7 +389,7 @@ table 5079216 "Colours Assigned"
         FashCheckMgt_GC: Codeunit "Fashion Check Mgt.";
         ColorFunctions_GC: Codeunit ColorFunctions_FN;
         RecRefToCheck_GTR: RecordRef;
-        
+
     [Scope('OnPrem')]
     procedure ValidateColour(Color_P: Integer)
     var

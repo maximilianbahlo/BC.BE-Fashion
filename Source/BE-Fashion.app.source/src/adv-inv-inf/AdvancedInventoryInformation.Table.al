@@ -456,7 +456,7 @@ table 5079282 "Advanced Inventory Information"
             NotBlank = false;
             TableRelation = Vendor;
         }
-        field(311; "Vendor Name"; Text[50])
+        field(311; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';

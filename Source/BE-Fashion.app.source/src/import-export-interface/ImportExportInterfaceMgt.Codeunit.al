@@ -18,7 +18,6 @@ codeunit 5407539 "Import/Export Interface Mgt."
 
         ImportExportPath_LT.Get(Code_P);
 
-        FashionSetup_LT.LockTable();
         FashionSetup_LT.Get();
         if FashionSetup_LT."Test Database" then begin
             ImportExportPath_LT.TestField("Test Path");

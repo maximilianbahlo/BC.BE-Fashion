@@ -236,14 +236,12 @@ table 5079253 "Price Management Detail Line"
 
     trigger OnDelete()
     var
-        // Text001_L: Label 'The entries can not be deleted from %1. The status of the document %2 is %3.';
-        EntriesCannotBeDeletedErr: Label 'The entries can not be deleted from %1.', Comment = '%1';
-        // PriceManagment_LT: Record "Price Management";
+        PriceManagment_LT: Record "Price Management";
+        EntriesCannotBeDeletedErr: Label 'The price management detail line %1 cannot be deleted. The status of the document %2 is %3.', Comment = '%1';
     begin
-        // if PriceManagment_LT.Get("Document No.") then begin
-        //     if not (PriceManagment_LT.Status in [PriceManagment_LT.Status::Open, PriceManagment_LT.Status::"3"]) then
-        Error(StrSubstNo(EntriesCannotBeDeletedErr, TableCaption()));
-        // end;
+        PriceManagment_LT.Get("Document No.");
+        if not (PriceManagment_LT.Status in [PriceManagment_LT.Status::Open]) then
+            Error(EntriesCannotBeDeletedErr, Rec."Entry No.", PriceManagment_LT."No.", format(PriceManagment_LT.Status));
     end;
 
     trigger OnRename()

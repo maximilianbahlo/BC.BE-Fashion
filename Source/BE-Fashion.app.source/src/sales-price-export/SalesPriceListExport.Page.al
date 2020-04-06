@@ -78,7 +78,7 @@ page 5079304 "Sales Price List Export"
         }
         area(factboxes)
         {
-            part(Control5079204; "Item Picture Part")
+            part(Control5079204; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
             }

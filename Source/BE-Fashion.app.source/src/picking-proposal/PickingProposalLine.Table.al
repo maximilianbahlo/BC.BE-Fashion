@@ -235,11 +235,11 @@ table 5232715 "Picking Proposal Line"
         {
             Caption = 'Ship-to Code';
         }
-        field(70; "Item Category Code"; Code[10])
+        field(70; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
         }
-        field(80; "Item Category Description"; Text[30])
+        field(80; "Item Category Description"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';

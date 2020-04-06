@@ -170,7 +170,6 @@ page 5407834 "Component Providing Card"
                 Image = ItemInvoice;
                 RunObject = Page "Posted Sales Invoices";
                 RunPageLink = "Comp. Prov. Document No." = FIELD("No.");
-                RunPageView = SORTING("Comp. Prov. Document No.");
             }
         }
     }

@@ -463,7 +463,7 @@ tableextension 5232709 "Sales Shipment Line Ext" extends "Sales Shipment Line"
             Caption = 'Posted Whs. Shipm. Line No.';
             Description = 'FN für Lieferung';
         }
-        field(5079417; "Return Reason Description"; Text[50])
+        field(5079417; "Return Reason Description"; Text[100])
         {
             CalcFormula = Lookup ("Return Reason".Description WHERE(Code = FIELD("Return Reason Code")));
             Caption = 'Return Reason Description';

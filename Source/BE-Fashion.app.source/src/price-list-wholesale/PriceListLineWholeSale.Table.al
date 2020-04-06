@@ -335,11 +335,10 @@ table 5079393 "Price List Line Whole Sale"
             OptionCaption = ' ,Sea,Air,FOB';
             OptionMembers = " ",Sea,Air,FOB;
         }
-        field(101; "Vendor Name"; Text[50])
+        field(101; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }

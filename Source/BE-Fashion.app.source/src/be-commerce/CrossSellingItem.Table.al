@@ -206,7 +206,7 @@ table 5407554 "Cross Selling Item"
                 end;
             end;
         }
-        field(1000; "Cross Item Description"; Text[50])
+        field(1000; "Cross Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Cross Item No.")));
             Caption = 'Cross Item Description';

@@ -84,7 +84,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
             ELSE
             IF ("Destination Type" = CONST(Location)) Location.Code;
         }
-        field(5079218; "Customer Name"; Text[50])
+        field(5079218; "Customer Name"; Text[100])
         {
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Destination No.")));
             Caption = 'Customer Name';

@@ -40,7 +40,7 @@ table 5407565 "Webshop Payment ID"
                     "Payment Cost No." := '';
             end;
         }
-        field(101; "Payment Cost No."; Code[10])
+        field(101; "Payment Cost No."; Code[20])
         {
             Caption = 'Payment Cost No.';
             TableRelation = IF ("Payment Cost Type" = CONST("G/L Account")) "G/L Account"

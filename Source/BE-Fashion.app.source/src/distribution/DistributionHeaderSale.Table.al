@@ -143,11 +143,10 @@ table 5079291 "Distribution Header Sale"
                     end;
             end;
         }
-        field(25; "Item Description"; Text[50])
+        field(25; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -250,7 +249,7 @@ table 5079291 "Distribution Header Sale"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(108; "Sell-to Customer Name"; Text[50])
+        field(108; "Sell-to Customer Name"; Text[100])
         {
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';

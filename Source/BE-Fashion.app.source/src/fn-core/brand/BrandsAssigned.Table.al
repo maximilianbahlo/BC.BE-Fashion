@@ -20,11 +20,10 @@ table 5079227 "Brands Assigned"
             NotBlank = true;
             TableRelation = Brand;
         }
-        field(3; "Vendor Name"; Text[50])
+        field(3; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }

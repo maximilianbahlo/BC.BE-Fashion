@@ -80,7 +80,7 @@ table 5407711 "EDI Export Header"
             Caption = 'OUT INVRPT Document No.';
             TableRelation = IF ("OUT INVRPT Type" = CONST(Transfer)) "Transfer Receipt Header"
             ELSE
-            IF ("OUT INVRPT Type" = CONST(Inventory)) "Post. Phys. Invt. Order Header";
+            IF ("OUT INVRPT Type" = CONST(Inventory)) "Pstd. Phys. Invt. Order Hdr";
         }
         field(403; "Transfer from Location Code"; Code[10])
         {

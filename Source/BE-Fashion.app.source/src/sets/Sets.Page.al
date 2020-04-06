@@ -66,7 +66,6 @@ page 5079362 Sets
                     Caption = 'Set Variants';
                     RunObject = Page "Item Variants";
                     RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.", "Size Run", Size, Colour);
                 }
             }
         }

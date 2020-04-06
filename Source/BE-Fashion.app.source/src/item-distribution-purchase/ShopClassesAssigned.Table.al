@@ -14,7 +14,7 @@ table 5079314 "Shop Classes Assigned"
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = Location.Code WHERE(Shop = CONST(true));
         }
-        field(2; "Item Category Code"; Code[10])
+        field(2; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
@@ -35,7 +35,7 @@ table 5079314 "Shop Classes Assigned"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(101; "Item Category Description"; Text[50])
+        field(101; "Item Category Description"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
@@ -212,7 +212,7 @@ table 5079314 "Shop Classes Assigned"
         DialogMgt_LC.CloseDialog();
     end;
 
-    local procedure CreateClassification(ItemCatCode_P: Code[10])
+    local procedure CreateClassification(ItemCatCode_P: Code[20])
     var
         ShopClass_LT: Record "Shop Class";
         ShopClassesAssigned_LT: Record "Shop Classes Assigned";

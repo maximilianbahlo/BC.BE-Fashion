@@ -71,7 +71,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         RequestText_L: BigText;
         ResponseText_L: BigText;
-        RequestFileName_L: Text;
+        RequestFileName_L: Text[250];
         ResponseFileName_L: Text;
         HttpMethod_L: Option GET,POST;
         RunNextLine_L: Boolean;
@@ -296,9 +296,9 @@ codeunit 5232717 "Ship. Ag. Label UPS"
     local procedure CreateRequest_ShipConfirm(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; SalSetup_PT: Record "Ship. Ag. Label Setup")
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
-        RefText_L: Text;
+        RefText_L: Text[250];
         AddrLine_L: array[3] of Text[35];
-        AddrTemp_L: Text;
+        AddrTemp_L: Text[35];
     begin
         StartNode(Buffer_PTT, 'soapenv:Envelope');
         SetAttrib(Buffer_PTT, 'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
@@ -358,7 +358,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
             if SalHeader_GTT."Ship. Reference No." <> '' then begin
                 StartNode(Buffer_PTT, 'v11:ReferenceNumber');
                 //ValueNode(Buffer_PTT,'v11:Code','');
-                ValueNode(Buffer_PTT, 'v11:Value', ConvChar(SalHeader_GTT."Ship. Reference No."));
+                ValueNode(Buffer_PTT, 'v11:Value', CopyStr(ConvChar(SalHeader_GTT."Ship. Reference No."), 1, 250));
                 EndinNode(Buffer_PTT, 'v11:ReferenceNumber');
             end;
 
@@ -371,13 +371,13 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
         StartNode(Buffer_PTT, 'v11:Shipper');
         if SalHeader_GTT."From Name 2" <> '' then
-            ValueNode(Buffer_PTT, 'v11:Name', ConvChar(SalHeader_GTT."From Name" + ' ' + SalHeader_GTT."From Name 2"))
+            ValueNode(Buffer_PTT, 'v11:Name', CopyStr(ConvChar(SalHeader_GTT."From Name" + ' ' + SalHeader_GTT."From Name 2"), 1, 250))
         else
-            ValueNode(Buffer_PTT, 'v11:Name', ConvChar(SalHeader_GTT."From Name"));
+            ValueNode(Buffer_PTT, 'v11:Name', CopyStr(ConvChar(SalHeader_GTT."From Name"), 1, 250));
         if SalHeader_GTT."From Name 2" <> '' then
-            ValueNode(Buffer_PTT, 'v11:AttentionName', ConvChar(SalHeader_GTT."From Name" + ' ' + SalHeader_GTT."From Name 2"))
+            ValueNode(Buffer_PTT, 'v11:AttentionName', CopyStr(ConvChar(SalHeader_GTT."From Name" + ' ' + SalHeader_GTT."From Name 2"), 1, 250))
         else
-            ValueNode(Buffer_PTT, 'v11:AttentionName', ConvChar(SalHeader_GTT."From Name"));
+            ValueNode(Buffer_PTT, 'v11:AttentionName', CopyStr(ConvChar(SalHeader_GTT."From Name"), 1, 250));
         if SalHeader_GTT."From Phone" <> '' then begin
             StartNode(Buffer_PTT, 'v11:Phone');
             ValueNode(Buffer_PTT, 'v11:Number', SalHeader_GTT."From Phone");
@@ -405,39 +405,39 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
         StartNode(Buffer_PTT, 'v11:ShipTo');
         if SalHeader_GTT."To Name 2" <> '' then
-            ValueNode(Buffer_PTT, 'v11:Name', ConvChar(SalHeader_GTT."To Name" + ' ' + SalHeader_GTT."To Name 2"))
+            ValueNode(Buffer_PTT, 'v11:Name', CopyStr(ConvChar(SalHeader_GTT."To Name" + ' ' + SalHeader_GTT."To Name 2"), 1, 250))
         else
-            ValueNode(Buffer_PTT, 'v11:Name', ConvChar(SalHeader_GTT."To Name"));
+            ValueNode(Buffer_PTT, 'v11:Name', CopyStr(ConvChar(SalHeader_GTT."To Name"), 1, 250));
         if SalHeader_GTT."To Name 2" <> '' then
-            ValueNode(Buffer_PTT, 'v11:AttentionName', ConvChar(SalHeader_GTT."To Name" + ' ' + SalHeader_GTT."To Name 2"))
+            ValueNode(Buffer_PTT, 'v11:AttentionName', CopyStr(ConvChar(SalHeader_GTT."To Name" + ' ' + SalHeader_GTT."To Name 2"), 1, 250))
         else
-            ValueNode(Buffer_PTT, 'v11:AttentionName', ConvChar(SalHeader_GTT."To Name"));
+            ValueNode(Buffer_PTT, 'v11:AttentionName', CopyStr(ConvChar(SalHeader_GTT."To Name"), 1, 250));
         if SalHeader_GTT."To Phone" <> '' then begin
             StartNode(Buffer_PTT, 'v11:Phone');
-            ValueNode(Buffer_PTT, 'v11:Number', ConvChar(SalHeader_GTT."To Phone"));
+            ValueNode(Buffer_PTT, 'v11:Number', CopyStr(ConvChar(SalHeader_GTT."To Phone"), 1, 250));
             if SalHeader_GTT."To Phone Ext." <> '' then
-                ValueNode(Buffer_PTT, 'v11:Extension', ConvChar(SalHeader_GTT."To Phone Ext."));
+                ValueNode(Buffer_PTT, 'v11:Extension', CopyStr(ConvChar(SalHeader_GTT."To Phone Ext."), 1, 250));
             EndinNode(Buffer_PTT, 'v11:Phone');
         end;
         if SalHeader_GTT."To Fax. No." <> '' then
             ValueNode(Buffer_PTT, 'v11:FaxNumber', SalHeader_GTT."To Fax. No.");
         if SalHeader_GTT."To Email" <> '' then
-            ValueNode(Buffer_PTT, 'v11:EMailAddress', ConvChar(SalHeader_GTT."To Email"));
+            ValueNode(Buffer_PTT, 'v11:EMailAddress', CopyStr(ConvChar(SalHeader_GTT."To Email"), 1, 250));
         StartNode(Buffer_PTT, 'v11:Address');
 
         // max. 3 Adresszeilen sind bei UPS möglich
         Clear(AddrLine_L);
-        AddrTemp_L := SalMgt_LC.XmlEncodeSpecialChars(ConvChar(SalHeader_GTT."To Address"));
+        AddrTemp_L := CopyStr(SalMgt_LC.XmlEncodeSpecialChars(ConvChar(SalHeader_GTT."To Address")), 1, 35);
         if StrLen(AddrTemp_L) > 35 then begin
             AddrLine_L[1] := CopyStr(AddrTemp_L, 1, 35);
-            AddrLine_L[2] := CopyStr(AddrTemp_L, 36);
+            AddrLine_L[2] := CopyStr(AddrTemp_L, 36, 35);
         end else
             AddrLine_L[1] := AddrTemp_L;
-        AddrTemp_L := SalMgt_LC.XmlEncodeSpecialChars(ConvChar(SalHeader_GTT."To Address 2"));
+        AddrTemp_L := CopyStr(SalMgt_LC.XmlEncodeSpecialChars(ConvChar(SalHeader_GTT."To Address 2")), 1, 35);
         if AddrLine_L[2] = '' then begin
             if StrLen(AddrTemp_L) > 35 then begin
                 AddrLine_L[2] := CopyStr(AddrTemp_L, 1, 35);
-                AddrLine_L[3] := CopyStr(AddrTemp_L, 36);
+                AddrLine_L[3] := CopyStr(AddrTemp_L, 36, 35);
             end else
                 AddrLine_L[2] := AddrTemp_L;
         end else
@@ -449,10 +449,10 @@ codeunit 5232717 "Ship. Ag. Label UPS"
             ValueNode(Buffer_PTT, 'v11:AddressLine', AddrLine_L[2]);
         ValueNode(Buffer_PTT, 'v11:AddressLine', AddrLine_L[1]);
 
-        ValueNode(Buffer_PTT, 'v11:City', ConvChar(SalHeader_GTT."To City"));
+        ValueNode(Buffer_PTT, 'v11:City', CopyStr(ConvChar(SalHeader_GTT."To City"), 1, 250));
         if SalHeader_GTT."To County" <> '' then
-            ValueNode(Buffer_PTT, 'v11:StateProvinceCode', ConvChar(SalHeader_GTT."To County"));
-        ValueNode(Buffer_PTT, 'v11:PostalCode', ConvChar(SalHeader_GTT."To Post Code"));
+            ValueNode(Buffer_PTT, 'v11:StateProvinceCode', CopyStr(ConvChar(SalHeader_GTT."To County"), 1, 250));
+        ValueNode(Buffer_PTT, 'v11:PostalCode', CopyStr(ConvChar(SalHeader_GTT."To Post Code"), 1, 250));
         ValueNode(Buffer_PTT, 'v11:CountryCode', SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."To Country/Region Code"));
         EndinNode(Buffer_PTT, 'v11:Address');
         EndinNode(Buffer_PTT, 'v11:ShipTo');
@@ -595,7 +595,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
     local procedure CreateRequest_ShipAccept(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; SalSetup_PT: Record "Ship. Ag. Label Setup")
     var
         StreamRead_L: DotNet StreamReader;
-        Digest_L: Text;
+        Digest_L: Text[250];
         InStream_L: InStream;
     begin
         StartNode(Buffer_PTT, 'soapenv:Envelope');
@@ -918,7 +918,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
             xPath_L := '//ShipmentIdentificationNumber';
             if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-                SalLine_GTT."Response - Shipment Number" := DotNet_XmlNode_LC.InnerText()
+                SalLine_GTT."Response - Shipment Number" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
             else
                 Error(NodeNotFoundErr, 'ShipmentIdentificationNumber');
 
@@ -931,17 +931,17 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                         if Loop_L > 1 then begin
                             SalLine_LTT.Copy(SalLine_GTT, true);
                             SalLine_LTT.Next(Loop_L - 1);
-                            SalLine_LTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText();
+                            SalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                             SalLine_LTT."Response - Shipment Number" := SalLine_GTT."Response - Shipment Number";
                             SalLine_LTT.Modify();
                         end else
-                            SalLine_GTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText();
+                            SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                     end
                 else
                     Message(NodeNotFoundErr, 'TrackingNumber');
             end else
                 if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-                    SalLine_GTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText()
+                    SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
                 else
                     Message(NodeNotFoundErr, 'TrackingNumber');
 
@@ -1046,7 +1046,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
         xPath_L := '//shipmentNumber[text()=''' + SalLine_GTT."Request - Shipment Number" + ''']/following::Labelurl[1]';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
-            SalLine_GTT."Label Url" := DotNet_XmlNode_LC.InnerText();
+            SalLine_GTT."Label Url" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 250);
             SalLine_GTT."Label Path" := LabelFileName_P + Format(SalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."UPS Label File Type");
             //  SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
             if SalHeader_GTT."Print Label" then
@@ -1089,19 +1089,19 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
                     xPath_L := 'ActivityLocation/Address/City';
                     if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                        SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                        SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                     xPath_L := 'ActivityLocation/Address/CountryCode';
                     if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                        SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                        SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                     xPath_L := 'Status/Type';     // I=In Transit; D=Delivered; X=Exception; P=Pickup; M=Manifest Pickup
                     if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                        SalTracking_GTT."Event Code" := DotNet_XmlNode2_LC.InnerText();
+                        SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                     xPath_L := 'Status/Description';
                     if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                        SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                        SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                     xPath_L := 'Date';
                     if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
@@ -1120,11 +1120,11 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
                     xPath_L := 'ActivityLocation/SignedForByName';
                     if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                        SalTracking_GTT."Tracking Recipient" := DotNet_XmlNode2_LC.InnerText();
+                        SalTracking_GTT."Tracking Recipient" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 50);
 
                     xPath_L := 'ActivityLocation/Description';
                     if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                        SalTracking_GTT."Tracking Recipient Descr." := DotNet_XmlNode2_LC.InnerText();
+                        SalTracking_GTT."Tracking Recipient Descr." := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                     SalTracking_GTT.Insert();
 
@@ -1148,11 +1148,11 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
                             xPath_L := 'ActivityLocation/City';
                             if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                                SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                                SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                             xPath_L := 'ActivityLocation/CountryCode';
                             if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                                SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                                SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                             //xPath_L := 'Status/Type';     // I=In Transit; D=Delivered; X=Exception; P=Pickup; M=Manifest Pickup
                             //IF SalMgt_LC.FindNode(Node_L,xPath_L,DetailNode_L) THEN
@@ -1160,7 +1160,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
                             xPath_L := 'Description';
                             if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                                SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                                SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                             xPath_L := 'Date';
                             if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
@@ -1198,11 +1198,11 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
                                 xPath_L := 'ActivityLocation/City';
                                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                                    SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                                 xPath_L := 'ActivityLocation/CountryCode';
                                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                                    SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                                 //xPath_L := 'Status/Type';     // I=In Transit; D=Delivered; X=Exception; P=Pickup; M=Manifest Pickup
                                 //IF SalMgt_LC.FindNode(Node_L,xPath_L,DetailNode_L) THEN
@@ -1210,7 +1210,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
                                 xPath_L := 'Description';
                                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                                    SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                                 xPath_L := 'Date';
                                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
@@ -1499,7 +1499,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
         end;
     end;
 
-    local procedure GetReturnShipDescr(RetShipCode_P: Text[2]): Text[35]
+    local procedure GetReturnShipDescr(RetShipCode_P: Text[2]): Text[250]
     begin
         case RetShipCode_P of
             '2':
@@ -1626,30 +1626,30 @@ codeunit 5232717 "Ship. Ag. Label UPS"
     begin
         exit(
           ShipAgLabelMgt_LC.DeleteNonPrintableCharacters(
-            ShipAgLabelMgt_LC.ConvChar(Value_P, InterfaceType_L::UPS)));
+            ShipAgLabelMgt_LC.ConvChar(CopyStr(Value_P, 1, 50), InterfaceType_L::UPS)));
     end;
 
-    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Start, NodeName_P, '');
     end;
 
-    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::"End", NodeName_P, '');
     end;
 
-    local procedure EmptyNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EmptyNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Empty, NodeName_P, '');
     end;
 
-    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text; Value_P: Text)
+    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250]; Value_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Value, NodeName_P, Value_P);
     end;
 
-    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text; Value_P: Text)
+    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text[250]; Value_P: Text[250])
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin

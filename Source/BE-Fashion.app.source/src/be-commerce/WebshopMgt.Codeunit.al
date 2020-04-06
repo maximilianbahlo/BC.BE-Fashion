@@ -2384,17 +2384,16 @@ codeunit 5407541 "Webshop Mgt."
 
     local procedure CreateRequestForInternalSalesOrder()
     var
-        TempBlob_LTT: Record TempBlob temporary;
         SalesHeader_LT: Record "Sales Header";
+        TempBlob_LC: Codeunit "Temp Blob";
         DotNet_XmlDocument_LC: Codeunit DotNet_XmlDocument;
         SOAPWebServiceRequestMgt_LC: Codeunit "SOAP Web Service Request Mgt.";
         ExportSalesOrdersTEST_LX: XMLport "Export Sales Orders TEST";
         WriteStream_LOS: OutStream;
         ReadStream_LRS: InStream;
     begin
-        Clear(TempBlob_LTT);
-        TempBlob_LTT.Blob.CreateOutStream(WriteStream_LOS);
-
+        TempBlob_LC.CreateOutStream(WriteStream_LOS);
+        
         SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, '1369');
         SalesHeader_LT.SetRecFilter();
 
@@ -2402,8 +2401,7 @@ codeunit 5407541 "Webshop Mgt."
         ExportSalesOrdersTEST_LX.SetDestination(WriteStream_LOS);
         ExportSalesOrdersTEST_LX.Export();
 
-        TempBlob_LTT.CalcFields(Blob);
-        TempBlob_LTT.Blob.CreateInStream(ReadStream_LRS);
+        TempBlob_LC.CreateInStream(ReadStream_LRS);
 
         DotNet_XmlDocument_LC.InitXmlDocument();
         DotNet_XmlDocument_LC.Load(ReadStream_LRS);

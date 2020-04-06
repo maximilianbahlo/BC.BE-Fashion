@@ -278,7 +278,7 @@ report 5079231 "Sales - Return Receipt FN"
                     column(ColourDescription_ReturnReceiptLine; "Colour Description")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -345,6 +345,8 @@ report 5079231 "Sales - Return Receipt FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                     begin
                         if (not ShowCorrectionLines) and Correction then
                             CurrReport.Skip();
@@ -356,13 +358,21 @@ report 5079231 "Sales - Return Receipt FN"
                             "No." := '';
 
                         // HB TB 11.07.14 ...
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if Type = Type::Item then
                             if not Item_GT.Get("No.") then
                                 Clear(Item_GT)
                             //BEDAV HW 12.09.16...
                             else begin
                                 RecRef_LTR.GetTable(Item_GT);
-                                FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT, RecRef_LTR);
+                                FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR);
+                                If TempBlob_GC.HasValue() then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
                             end;
                         //...BEDAV HW 12.09.16
 
@@ -681,7 +691,7 @@ report 5079231 "Sales - Return Receipt FN"
                     column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
                     {
                     }
-                    column(MatrixLine_Item_Picture; TempBlob_GTT.Blob)
+                    column(MatrixLine_Item_Picture; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(PrintNonItemLineCaptions; PrintNonItemLineCaptions_G)
@@ -1122,7 +1132,8 @@ report 5079231 "Sales - Return Receipt FN"
         Item_GT: Record Item;
         ReturnReceiptLine_GT: Record "Return Receipt Line";
         Customer_GT: Record Customer;
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
         RcptCountPrinted: Codeunit "Return Receipt - Printed";
         FormatAddr: Codeunit "Format Address";
         SegManagement: Codeunit SegManagement;

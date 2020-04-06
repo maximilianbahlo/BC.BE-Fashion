@@ -69,21 +69,19 @@ table 5079413 "Sales Orders To Ship Statisti"
             Caption = 'Order Quantity invoiced';
             DecimalPlaces = 0 : 5;
         }
-        field(150; "Sell-to Customer Name"; Text[50])
+        field(150; "Sell-to Customer Name"; Text[100])
         {
             CalcFormula = Lookup ("Sales Header"."Sell-to Customer Name" WHERE("Document Type" = CONST(Order),
                                                                                "No." = FIELD("Document No.")));
             Caption = 'Sell-to Customer Name';
-            Description = 'BEDAV USC 01.10.14 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(151; "Bill-to Customer Name"; Text[50])
+        field(151; "Bill-to Customer Name"; Text[100])
         {
             CalcFormula = Lookup ("Sales Header"."Bill-to Name" WHERE("Document Type" = CONST(Order),
                                                                       "No." = FIELD("Document No.")));
             Caption = 'Bill-to Customer Name';
-            Description = 'BEDAV USC 01.10.14 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }

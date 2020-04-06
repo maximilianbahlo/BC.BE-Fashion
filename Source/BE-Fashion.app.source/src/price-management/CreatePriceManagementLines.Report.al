@@ -26,7 +26,6 @@ report 5079251 "Create Price Management Lines"
 
                     trigger OnAfterGetRecord()
                     begin
-                        //BEDAV FD 18.12.15
                         if FashionSetup_GT."Default Reduction Level" = FashionSetup_GT."Default Reduction Level"::"Item Colour" then begin
                             PriceManagementLine_GT.Init();
                             PriceManagementLine_GT."Document No." := PriceManagement."No.";
@@ -37,25 +36,21 @@ report 5079251 "Create Price Management Lines"
                             PriceManagementLine_GT.Insert(true);
                             PriceManagementLine_GT.Validate("Reduction Method", PriceManagementLine_GT."Reduction Method"::"New Gross Sales Price");
 
-                            // beterna FD 05.09.18...
                             if ProposeReductionValue_G > 0 then begin
                                 PriceManagementLine_GT.Value := ProposeReductionValue_G;
                                 PriceManagementLine_GT."New Label Price (LCY)" := PriceManagementLine_GT.Value;
                                 PriceManagementLine_GT.Validate("Perform Reduction", true);
                             end;
-                            // ...beterna FD 05.09.18
                             PriceManagementLine_GT.Modify(true);
                         end;
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        //BEDAV FD 31.01.17...
                         if FashionSetup_GT."Default Reduction Level" <> FashionSetup_GT."Default Reduction Level"::"Item Colour" then
                             CurrReport.Skip();
-                        //...BEDAV FD 31.01.17
 
-                        SetFilter("Colour Code", Item.GetFilter("Colour Filter"));  // beterna FD 05.09.18
+                        SetFilter("Colour Code", Item.GetFilter("Colour Filter"));
                     end;
                 }
 
@@ -70,13 +65,11 @@ report 5079251 "Create Price Management Lines"
                         PriceManagementLine_GT.Insert(true);
                         PriceManagementLine_GT.Validate("Reduction Method", PriceManagementLine_GT."Reduction Method"::"New Gross Sales Price");
 
-                        // beterna FD 05.09.18...
                         if ProposeReductionValue_G > 0 then begin
                             PriceManagementLine_GT.Value := ProposeReductionValue_G;
                             PriceManagementLine_GT."New Label Price (LCY)" := PriceManagementLine_GT.Value;
                             PriceManagementLine_GT.Validate("Perform Reduction", true);
                         end;
-                        // ...beterna FD 05.09.18
 
                         PriceManagementLine_GT.Modify(true);
                     end;
@@ -102,10 +95,8 @@ report 5079251 "Create Price Management Lines"
                     else
                         No_G := 0;
 
-                    // beterna FD 05.09.18...
                     if CalledWithItemFilters_G then
                         CopyFilters(Item_GT);
-                    // ...beterna FD 05.09.18
 
                     if not HideDialog_G then
                         DialogMgt_GC.OpenDialog(Item.Count(), CalculateLbl);
@@ -114,13 +105,13 @@ report 5079251 "Create Price Management Lines"
 
             trigger OnAfterGetRecord()
             begin
-                TestField(Status, Status::Open);  // beterna FD 05.09.18
+                TestField(Status, Status::Open);
             end;
 
             trigger OnPreDataItem()
             begin
                 Clear(DialogMgt_GC);
-                FashionSetup_GT.Get(); //BEDAV FD 18.12.15
+                FashionSetup_GT.Get();
             end;
         }
     }
@@ -167,7 +158,6 @@ report 5079251 "Create Price Management Lines"
     [Scope('OnPrem')]
     procedure SetItemFilters(var Item_PT: Record Item)
     begin
-        // beterna FD 05.09.18
         CalledWithItemFilters_G := true;
         Item_GT.CopyFilters(Item_PT);
     end;
@@ -175,7 +165,6 @@ report 5079251 "Create Price Management Lines"
     [Scope('OnPrem')]
     procedure SetProposeReductionValue(ReductionValue_P: Decimal)
     begin
-        // beterna FD 05.09.18
         ProposeReductionValue_G := ReductionValue_P;
     end;
 }

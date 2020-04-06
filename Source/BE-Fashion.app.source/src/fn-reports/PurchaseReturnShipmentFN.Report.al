@@ -270,7 +270,7 @@ report 5079407 "Purchase - Return Shipment FN"
                     column(ColourDescription_ReturnShipmentLine; "Colour Description")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(ReturnReasonDescription_ReturnShipmentLineCaption; ReturnReasonLbl)
@@ -343,8 +343,10 @@ report 5079407 "Purchase - Return Shipment FN"
                         VendorColoursAssigned_LT: Record "Vendor Colours Assigned";
                         ReturnReason_LT: Record "Return Reason";
                         SizesAssigned_LT: Record "Sizes Assigned";
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                     begin
                         if (not ShowCorrectionLines) and Correction then
                             CurrReport.Skip();
@@ -354,18 +356,18 @@ report 5079407 "Purchase - Return Shipment FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if Type = Type::Item then begin
                             if Item_GT.Get("No.") then
                                 if PrintItemPicture_G then begin
                                     RecRef_LTR.GetTable(Item_GT);
-                                    if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                        //BEDAV HW 12.09.16...
-                                        /*statt:
-                                          //Item_GT.CALCFIELDS(Picture);
-                                          //TempBlob_GTT.Blob := Item_GT.Picture;
-                                        */
-                                        //...BEDAV HW 12.09.16
+                                    if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                        TempBlob_GC.CreateInStream(InStream_L);
+                                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                        CopyStream(OutStream_L, InStream_L);
+                                    end;
                                 end;
 
                             if SizesAssigned_LT.Get("Size Run", Size) then
@@ -715,7 +717,7 @@ report 5079407 "Purchase - Return Shipment FN"
                     column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
                     {
                     }
-                    column(MatrixLine_Item_Picture; TempBlob_GTT.Blob)
+                    column(MatrixLine_Item_Picture; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(PrintNonItemLineCaptions; PrintNonItemLineCaptions_G)
@@ -849,8 +851,10 @@ report 5079407 "Purchase - Return Shipment FN"
                     var
                         VendorColoursAssigned_LT: Record "Vendor Colours Assigned";
                         ReturnReason_LT: Record "Return Reason";
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
                         // FN TB 16.07.14 ...
@@ -865,19 +869,18 @@ report 5079407 "Purchase - Return Shipment FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then
                             if Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                                 if PrintItemPicture_G then begin
                                     RecRef_LTR.GetTable(Item_GT);
-                                    if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then; //begin
-                                        //BEDAV HW 12.09.16...
-                                        /*statt:
-                                          //Item_GT.CALCFIELDS(Picture);
-                                          //TempBlob_GTT.Blob := Item_GT.Picture;
-                                        */
-                                        //...BEDAV HW 12.09.16
-                                    //end;
+                                    if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                        TempBlob_GC.CreateInStream(InStream_L);
+                                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                        CopyStream(OutStream_L, InStream_L);
+                                    end;
                                 end;
                         // ... FN TB 12.08.14
 
@@ -1180,7 +1183,8 @@ report 5079407 "Purchase - Return Shipment FN"
         Item_GT: Record Item;
         Vendor_GT: Record Vendor;
         ReturnShipmentLine_GT: Record "Return Shipment Line";
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
         ShptCountPrinted: Codeunit "Return Shipment - Printed";
         FormatAddr: Codeunit "Format Address";
         SegManagement: Codeunit SegManagement;

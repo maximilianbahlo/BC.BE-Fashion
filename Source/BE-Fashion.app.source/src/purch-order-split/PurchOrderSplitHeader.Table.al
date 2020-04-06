@@ -152,7 +152,7 @@ table 5407650 "Purch. Order Split Header"
                 TestField(Finished, false);
             end;
         }
-        field(19; "Shipping Agent Service Desc."; Text[50])
+        field(19; "Shipping Agent Service Desc."; Text[100])
         {
             CalcFormula = Lookup ("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
                                                                               Code = FIELD("Shipping Agent Service Code"),

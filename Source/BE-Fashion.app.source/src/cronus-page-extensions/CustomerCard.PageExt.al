@@ -186,9 +186,9 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
         }
         addlast("&Customer")
         {
-            action("&External Procedures")
+            action("&External Documents")
             {
-                Caption = '&External Procedures';
+                Caption = '&External Documents';
                 Image = ExternalDocument;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -198,10 +198,9 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecordRef_LRR: RecordRef;
                 begin
-                    // Fashion FDOC ...
+                    // Fashion FDOC
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                    // ...Fashion FDOC
                 end;
             }
             action("Customer Structure List")
@@ -230,7 +229,6 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
                 RunObject = Page "Warehouse Shipment List";
                 RunPageLink = "Destination Type" = CONST(Customer),
                                   "Destination No." = FIELD("No.");
-                RunPageView = SORTING("Destination Type", "Destination No.");
             }
         }
         addlast("Issued Documents")
@@ -252,7 +250,6 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
                     RunObject = Page "Posted Whse. Shipment List";
                     RunPageLink = "Destination Type" = CONST(Customer),
                                       "Destination No." = FIELD("No.");
-                    RunPageView = SORTING("Destination No.", "Destination Type");
                 }
                 action("Posted Sales Shipment")
                 {

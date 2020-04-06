@@ -124,7 +124,7 @@ table 5232718 "Picking Proposal Preselection"
         {
             Caption = 'Shipping Agent Name';
         }
-        field(30; "Customer Group"; Code[10])
+        field(30; "Customer Group"; Code[20])
         {
             Caption = 'Customer Group';
             DataClassification = ToBeClassified;

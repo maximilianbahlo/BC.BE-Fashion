@@ -803,7 +803,7 @@ codeunit 5407530 "Phys. Inventory Mgt."
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
-        PhysInventoryCommentLine_LT: Record "Phys. Inventory Comment Line";
+        PhysInventoryCommentLine_LT: Record "Phys. Invt. Comment Line";
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
         PstdPhysInvtRecordHdr_LT: Record "Pstd. Phys. Invt. Record Hdr";
         ExistingForErr: Label '%1 existing for %2 %3.', Comment = '%1 %2 %3';
@@ -877,7 +877,7 @@ codeunit 5407530 "Phys. Inventory Mgt."
     procedure CalcInventoryDeviances(PhysInventoryManagement_PT: Record "Phys. Inventory Management")
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
-        PostPhysInvtOrderHeader_LT: Record "Post. Phys. Invt. Order Header";
+        PstdPhysInvtOrderHdr_LT: Record "Pstd. Phys. Invt. Order Hdr";
         TempPhysInventoryDeviances_LP: Page "Phys. Inventory Deviances";
         NoInventoryDocumentCreatedMsg: Label 'Es wurde kein Inventurauftrag erstellt.';
     begin
@@ -889,10 +889,10 @@ codeunit 5407530 "Phys. Inventory Mgt."
         if not PhysInventoryManagement_PT."Phys. Inventory Posted" then
             PhysInventoryOrderHeader_LT.Get(PhysInventoryManagement_PT."Document No.")
         else
-            PostPhysInvtOrderHeader_LT.Get(PhysInventoryManagement_PT."Document No.");
+            PstdPhysInvtOrderHdr_LT.Get(PhysInventoryManagement_PT."Document No.");
 
         Clear(TempPhysInventoryDeviances_LP);
-        TempPhysInventoryDeviances_LP.SetSourceTypeAndDocFast(PhysInventoryOrderHeader_LT, PostPhysInvtOrderHeader_LT, 1);
+        TempPhysInventoryDeviances_LP.SetSourceTypeAndDocFast(PhysInventoryOrderHeader_LT, PstdPhysInvtOrderHdr_LT, 1);
         TempPhysInventoryDeviances_LP.Run();
     end;
 

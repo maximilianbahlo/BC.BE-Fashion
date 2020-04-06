@@ -71,7 +71,7 @@ table 5407832 "Component Providing Header"
         {
             Caption = 'Initial Shipment Date';
         }
-        field(50; "Vendor Name"; Text[50])
+        field(50; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';

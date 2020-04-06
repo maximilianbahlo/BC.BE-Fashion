@@ -64,10 +64,10 @@ table 5079444 "EDI Size Conversion"
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
-        field(42; "Item Category Description"; Text[80])
+        field(42; "Item Category Description"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
-            Caption = 'Item Description';
+            Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -85,11 +85,10 @@ table 5079444 "EDI Size Conversion"
             Caption = 'EDI Partner Code';
             TableRelation = "EDI Partner";
         }
-        field(320; "Vendor Name"; Text[50])
+        field(320; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
             Caption = 'Vendor Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }

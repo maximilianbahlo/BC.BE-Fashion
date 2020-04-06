@@ -15,7 +15,7 @@ page 5079232 "Material Picture Part"
     {
         area(content)
         {
-            field(Picture; TempBlob_GTT.Blob)
+            field(Picture; TempTenantMedia_GTT.Content)
             {
             }
         }
@@ -29,12 +29,23 @@ page 5079232 "Material Picture Part"
     var
         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
         RecRef_LTR: RecordRef;
+        OutStream_L: OutStream; 
+        InStream_L: InStream;
     begin
         // BEDAV USC 14.09.16..
         if not UserHideAttachment_G then begin
-            Clear(TempBlob_GTT);
+            Clear(TempBlob_GC);
+            TempTenantMedia_GTT.Reset();
+            TempTenantMedia_GTT.DeleteAll();
+
             RecRef_LTR.GetTable(Rec);
-            UserHideAttachment_G := FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT, RecRef_LTR)
+            // UserHideAttachment_G := FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR)
+            if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                TempBlob_GC.CreateInStream(InStream_L);
+                TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                CopyStream(OutStream_L, InStream_L);
+                UserHideAttachment_G := true;
+            end;
         end;
         // ..BEDAV USC 14.09.16
     end;
@@ -50,7 +61,8 @@ page 5079232 "Material Picture Part"
     end;
 
     var
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
         UserHideAttachment_G: Boolean;
 }
 

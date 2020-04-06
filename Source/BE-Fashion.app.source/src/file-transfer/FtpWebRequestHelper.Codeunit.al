@@ -58,12 +58,11 @@ codeunit 5407597 "Ftp Web Request Helper"
     [Scope('OnPrem')]
     procedure GetFtpWebRequestText(var FtpWebRequest: DotNet FtpWebRequest; var RequestText: Text)
     var
-        TempBlob: Record TempBlob temporary;
+        TempBlob: Codeunit "Temp Blob";
         RequestInStream: InStream;
         ChunkText: Text;
     begin
-        TempBlob.Init();
-        TempBlob.Blob.CreateInStream(RequestInStream);
+        TempBlob.CreateInStream(RequestInStream);
         FtpWebRequest.GetRequestStream().CopyTo(RequestInStream);
 
         while not RequestInStream.EOS() do begin
@@ -95,15 +94,14 @@ codeunit 5407597 "Ftp Web Request Helper"
     [Scope('OnPrem')]
     procedure GetFtpWebResponseText(var FtpWebRequest: DotNet FtpWebRequest; var ResponseText: Text)
     var
-        TempBlob: Record TempBlob;
+        TempBlob: Codeunit "Temp Blob";
         FtpWebResponse: DotNet FtpWebResponse;
         ResponseInputStream: InStream;
         ChunkText: Text;
         CRLF: Text[2];
     begin
         FtpWebResponse := FtpWebRequest.GetResponse();
-        TempBlob.Init();
-        TempBlob.Blob.CreateInStream(ResponseInputStream);
+        TempBlob.CreateInStream(ResponseInputStream);
         FtpWebResponse.GetResponseStream().CopyTo(ResponseInputStream);
 
         CRLF := 'xx';

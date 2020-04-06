@@ -347,7 +347,7 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
             //     SubPageLink = "Item Filter" = FIELD("No."),
             //                   "Colour Filter" = FIELD(Colour);
             // }
-            part(ItemPicturePart; "Item Picture Part")
+            part(ItemPicturePart; "Item Picture")
             {
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
@@ -486,7 +486,6 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
                     RunPageLink = "Document Type" = FIELD("Document Type"),
                                   "Attached to Block Order No." = FIELD("No.");
                     RunPageMode = View;
-                    RunPageView = SORTING("Attached to Block Order No.");
                 }
             }
             group(EDI)
@@ -781,11 +780,6 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
             }
         }
     }
-
-    trigger OnOpenPage()
-    begin
-        // CurrPage.AttachmentPreviewPart.Page.SetFlowFilterMode(true);  // beterna DAN 27.07.17
-    end;
 
     var
         LastScanItemNo_G: Code[20];

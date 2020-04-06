@@ -193,7 +193,7 @@ tableextension 5407865 "Item Variant Ext" extends "Item Variant"
     }
     keys
     {
-        key(Key1; Sequence)
+        key(Key1; "Size Run", Size, Colour, Sequence, "Sequence Size")
         {
         }
     }

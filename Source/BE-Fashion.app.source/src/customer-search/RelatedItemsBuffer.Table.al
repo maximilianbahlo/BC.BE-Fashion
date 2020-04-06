@@ -35,11 +35,10 @@ table 5407527 "Related Items Buffer"
         {
             Caption = 'Item No. 2';
         }
-        field(4; "Item Description"; Text[50])
+        field(4; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -63,14 +62,14 @@ table 5407527 "Related Items Buffer"
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
-        field(9; "Vendor Name"; Text[50])
+        field(9; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(10; "Item Category Description"; Text[30])
+        field(10; "Item Category Description"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';

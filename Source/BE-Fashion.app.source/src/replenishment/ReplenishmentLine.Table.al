@@ -94,7 +94,7 @@ table 5079397 "Replenishment Line"
         {
             Caption = 'Not to Replenish';
         }
-        field(27; "Location Name"; Text[50])
+        field(27; "Location Name"; Text[100])
         {
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';

@@ -1,6 +1,8 @@
-table 5407618 "Param. Short Term Profit"
+table 5407662 "Param. Net Sales Daily"
 {
-    Caption = 'Parameter Short Term Profit';
+    // FN CLI 23.02.16 Objekt erstellt
+
+    Caption = 'Param. Net Sales Daily';
 
     fields
     {
@@ -11,17 +13,12 @@ table 5407618 "Param. Short Term Profit"
         field(2; "List ID"; Integer)
         {
             Caption = 'List ID';
-            TableRelation = "OLAP - Setup"."List ID";
         }
-        field(3; "Start Date"; Date)
+        field(3; "Key Date"; Date)
         {
-            Caption = 'Start Date';
+            Caption = 'Key Date';
         }
-        field(4; "End Date"; Date)
-        {
-            Caption = 'End Date';
-        }
-        field(5; Processed; Boolean)
+        field(4; Processed; Boolean)
         {
             Caption = 'Processed';
         }

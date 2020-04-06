@@ -96,7 +96,7 @@ table 5079348 "Sales Bonus Item"
                     "Sub Code" := '';
             end;
         }
-        field(8; "Sub Code"; Code[10])
+        field(8; "Sub Code"; Code[20])
         {
             Caption = 'Sub Code';
             TableRelation = IF (Subtype = CONST(Division)) Division

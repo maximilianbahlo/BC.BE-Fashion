@@ -42,7 +42,7 @@ pageextension 5407872 "Purchase Credit Memo Ext" extends "Purchase Credit Memo"
 
         addfirst(factboxes)
         {
-            part(Control5079200; "Item Picture Part")
+            part(Control5079200; "Item Picture")
             {
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");

@@ -82,36 +82,6 @@ page 5232600 "Store Manager Role Center"
                 }
             }
         }
-        area(reporting)
-        {
-            action("Location Inventory and Sales")
-            {
-                Caption = 'Location Inventory and Sales';
-                RunObject = Report "Location Invent Sale with Res";
-            }
-            action("Inventory by Season and Location")
-            {
-                Caption = 'Inventory by Season and Location';
-                Image = "Report";
-                RunObject = Report "Inventory Season and Location";
-            }
-            action("Item Flow List")
-            {
-                Caption = 'Item Flow List';
-                Image = "Report";
-                RunObject = Report "Item Flow List";
-            }
-            action("Vendor KER")
-            {
-                Caption = 'Vendor KER';
-                RunObject = Report "Vendor KER";
-            }
-            action("KER Main Waregroup")
-            {
-                Caption = 'KER Main Waregroup';
-                RunObject = Report "Main Waregroup KER";
-            }
-        }
         area(embedding)
         {
             action("Control Lines WWS")

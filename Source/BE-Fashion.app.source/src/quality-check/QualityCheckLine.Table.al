@@ -144,7 +144,7 @@ table 5407591 "Quality Check Line"
         {
             Caption = 'Release Date';
         }
-        field(20; "Quality Check Type"; Code[10])
+        field(20; "Quality Check Type"; Code[20])
         {
             Caption = 'Quality Check Type';
             TableRelation = "Quality Check Type";
@@ -239,7 +239,7 @@ table 5407591 "Quality Check Line"
                 TestField("Post Neg. Adjustment");
             end;
         }
-        field(96; "Neg. Adj. Reason Descr."; Text[30])
+        field(96; "Neg. Adj. Reason Descr."; Text[100])
         {
             CalcFormula = Lookup ("Reason Code".Description WHERE(Code = FIELD("Neg. Adj. Reason Code")));
             Caption = 'Neg. Adj. Reason Descr.';
@@ -254,7 +254,7 @@ table 5407591 "Quality Check Line"
         {
             Caption = 'Released By User';
         }
-        field(100; "Item Description"; Text[50])
+        field(100; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
@@ -314,7 +314,7 @@ table 5407591 "Quality Check Line"
             DecimalPlaces = 3 : 3;
             Editable = false;
         }
-        field(110; "Release Reason Text"; Text[50])
+        field(110; "Release Reason Text"; Text[100])
         {
             CalcFormula = Lookup ("Reason Code".Description WHERE(Code = FIELD("Release Reason")));
             Caption = 'Release Reason Text';

@@ -109,7 +109,7 @@ page 5232713 "Order Proposal"
         }
         area(factboxes)
         {
-            part(Control5079204; "Item Picture Part")
+            part(Control5079204; "Item Picture")
             {
                 Provider = Sub;
                 SubPageLink = "No." = FIELD("Item No.");

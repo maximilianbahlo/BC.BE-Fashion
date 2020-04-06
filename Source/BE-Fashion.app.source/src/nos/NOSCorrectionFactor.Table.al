@@ -87,14 +87,14 @@ table 5079399 "NOS Correction Factor"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(102; "Item Category Description"; Text[50])
+        field(102; "Item Category Description"; Text[100])
         {
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(103; "Item Description"; Text[50])
+        field(103; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';

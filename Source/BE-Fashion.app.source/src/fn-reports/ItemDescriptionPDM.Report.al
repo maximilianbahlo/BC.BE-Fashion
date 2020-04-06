@@ -308,7 +308,7 @@ report 5407806 "Item Description PDM"
                     FashionDocument_LT.SetRange("Source Table", Database::"Colours Assigned");
                     FashionDocument_LT.SetRange("Source Field 1", ItemNo_P);
                     FashionDocument_LT.SetRange("Source Field 2", ColoursAssigned_LT."Colour Code");
-                    //FashionDocument_LT.SETRANGE("Show on Card",TRUE);
+                    //FashionDocument_LT.SETRANGE("Default Picture",TRUE);
                     if FashionDocument_LT.FindSet() then
                         repeat
                             GetPicture(FashionDocument_LT);
@@ -327,7 +327,7 @@ report 5407806 "Item Description PDM"
                     FashionDocument_LT.SetRange("Source Table", Database::Item);
                     FashionDocument_LT.SetRange("Source Field 1", ItemNo_P);
                     FashionDocument_LT.SetRange("Source Field 2", ColoursAssigned_LT."Colour Code");
-                    //FashionDocument_LT.SETRANGE("Show on Card",TRUE);
+                    //FashionDocument_LT.SETRANGE("Default Picture",TRUE);
                     FashionDocument_LT.SetRange("Show in Colours Assigned", true);
                     if FashionDocument_LT.FindSet() then
                         repeat
@@ -339,7 +339,7 @@ report 5407806 "Item Description PDM"
                     else begin
                         FashionDocument_LT.SetRange("Source Field 2");
                         FashionDocument_LT.SetRange("Show in Colours Assigned");
-                        FashionDocument_LT.SetRange("Show on Card", true);
+                        FashionDocument_LT.SetRange("Default Picture", true);
                         if FashionDocument_LT.FindFirst() then begin
                             GetPicture(FashionDocument_LT);
                             PictureAvailable_L := true;
@@ -356,14 +356,14 @@ report 5407806 "Item Description PDM"
             FashionDocument_LT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
             FashionDocument_LT.SetRange("Source Table", Database::Item);
             FashionDocument_LT.SetRange("Source Field 1", ItemNo_P);
-            FashionDocument_LT.SetRange("Show on Card", true);
+            FashionDocument_LT.SetRange("Default Picture", true);
             if FashionDocument_LT.FindFirst() then begin
                 GetPicture(FashionDocument_LT);
                 PictureAvailable_L := true;
                 //PictureCounter_L += 1;
                 //ColourCodeArray_G[PictureCounter_L] := ColoursAssigned_LT."Colour Code";
             end else begin
-                FashionDocument_LT.SetRange("Show on Card");
+                FashionDocument_LT.SetRange("Default Picture");
                 if FashionDocument_LT.FindFirst() then begin
                     GetPicture(FashionDocument_LT);
                     PictureAvailable_L := true;

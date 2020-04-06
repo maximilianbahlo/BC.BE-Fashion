@@ -673,7 +673,7 @@ report 5079401 "Sales - Invoice FN"
                     column(ColourDescription_SalesInvoiceLine; "Sales Invoice Line"."Colour Description")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(Item_TariffNo; Item_GT."Tariff No.")
@@ -831,8 +831,10 @@ report 5079401 "Sales - Invoice FN"
                     trigger OnAfterGetRecord()
                     var
                         SizesAssigned_LT: Record "Sizes Assigned";
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         PostedShipmentDate := 0D;
                         if Quantity <> 0 then
@@ -864,18 +866,18 @@ report 5079401 "Sales - Invoice FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if Type = Type::Item then
                             if Item_GT.Get("No.") then
                                 if PrintItemPicture_G then begin
                                     RecRef_LTR.GetTable(Item_GT);
-                                    if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                        //BEDAV HW 12.09.16...
-                                        //      statt:
-                                        //        //Item_GT.CALCFIELDS(Picture);
-                                        //        //TempBlob_GTT.Blob := Item_GT.Picture;
-
-                                        //...BEDAV HW 12.09.16
+                                    if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                        TempBlob_GC.CreateInStream(InStream_L);
+                                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                        CopyStream(OutStream_L, InStream_L);
+                                    end;
                                 end;
                         // ... FN TB 12.08.14
 
@@ -1522,7 +1524,7 @@ report 5079401 "Sales - Invoice FN"
                     column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
                     {
                     }
-                    column(MatrixLine_Item_Picture; TempBlob_GTT.Blob)
+                    column(MatrixLine_Item_Picture; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(MatrixLine_LineAmount; TempPrintMatrixContainer_GTT."Line Amount")
@@ -1830,8 +1832,10 @@ report 5079401 "Sales - Invoice FN"
 
                     trigger OnAfterGetRecord()
                     var
-                        FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
+                        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        InStream_L:InStream;
+                        OutStream_L:OutStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
                         // FN TB 10.06.14 ...
@@ -1849,18 +1853,18 @@ report 5079401 "Sales - Invoice FN"
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then begin
                             if Item_GT.Get(TempPrintMatrixContainer_GTT."No.") then
                                 if PrintItemPicture_G then begin
                                     RecRef_LTR.GetTable(Item_GT);
-                                    if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                        //BEDAV HW 12.09.16...
-                                        //      statt:
-                                        //        //Item_GT.CALCFIELDS(Picture);
-                                        //        //TempBlob_GTT.Blob := Item_GT.Picture;
-
-                                        //...BEDAV HW 12.09.16
+                                    if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                        TempBlob_GC.CreateInStream(InStream_L);
+                                        TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                        CopyStream(OutStream_L, InStream_L);
+                                    end;
                                 end;
                         end else
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
@@ -2533,9 +2537,10 @@ report 5079401 "Sales - Invoice FN"
         Item_GT: Record Item;
         SalesInvoiceLine_GT: Record "Sales Invoice Line";
         TariffBufferInvoiceLine_GTT: Record "Sales Invoice Line" temporary;
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TariffNumber_GT: Record "Tariff Number";
         CountryRegionOfOrigin_GT: Record "Country/Region";
+        TempBlob_GC: Codeunit "Temp Blob";
         FashionLayoutMgt_GC: Codeunit "Fashion Layout Mgt.";
         MatrixMgt_GC: Codeunit "Matrix Mgt.";
         SalesInvCountPrinted: Codeunit "Sales Inv.-Printed";

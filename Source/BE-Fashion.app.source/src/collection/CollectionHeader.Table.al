@@ -42,7 +42,7 @@ table 5138708 "Collection Header"
             Caption = 'Producer';
             TableRelation = Vendor;
         }
-        field(6; "Producer Name"; Text[30])
+        field(6; "Producer Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD(Producer)));
             Caption = 'Producer Name';

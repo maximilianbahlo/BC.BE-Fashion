@@ -239,7 +239,7 @@ pageextension 5079403 "Purchase Order Ext" extends "Purchase Order"
             //     SubPageLink = "Item Filter" = FIELD("No."),
             //                   "Colour Filter" = FIELD(Colour);
             // }
-            part(ItemPicturePart; "Item Picture Part")
+            part(ItemPicturePart; "Item Picture")
             {
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");
@@ -485,7 +485,6 @@ pageextension 5079403 "Purchase Order Ext" extends "Purchase Order"
                     PromotedIsBig = true;
                     RunObject = Page "Purchase Order List";
                     RunPageLink = "Attached to Order" = FIELD("No.");
-                    RunPageView = SORTING("Attached to Order");
                 }
             }
         }
@@ -658,8 +657,6 @@ pageextension 5079403 "Purchase Order Ext" extends "Purchase Order"
         ProvidingSetup_LT: Record "Providing Setup";
     begin
         ShowAllColours_G := true;
-
-        // CurrPage.AttachmentPreviewPart.Page.SetFlowFilterMode(true);  // beterna DAN 27.07.17
 
         // beterna MTH 25.07.18...
         if not ProvidingSetup_LT.Get() then

@@ -99,7 +99,7 @@ pageextension 5079204 "Sales Quote Ext" extends "Sales Quote"
 
         addfirst(factboxes)
         {
-            part(Control5079320; "Item Picture Part")
+            part(Control5079320; "Item Picture")
             {
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");

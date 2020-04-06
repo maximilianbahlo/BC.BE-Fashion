@@ -31,15 +31,19 @@ page 5232576 "Model Picture"
     var
         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
         RecRef_LTR: RecordRef;
+        InStream_L: InStream;
+        OutStream_L: OutStream;
     begin
-        Clear(TempBlob_GTT);
+        Clear(TempBlob_GC);
         RecRef_LTR.GetTable(Rec);
-        FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT, RecRef_LTR);
-        "Preview Picture" := TempBlob_GTT.Blob;
+        FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR);
+        "Preview Picture".CreateOutStream(OutStream_L);
+        TempBlob_GC.CreateInStream(InStream_L);
+        CopyStream(OutStream_L, InStream_L);
     end;
 
     var
-        TempBlob_GTT: Record TempBlob temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
 
     [Scope('OnPrem')]
     procedure SetItemFilter(ItemNo_P: Code[20])

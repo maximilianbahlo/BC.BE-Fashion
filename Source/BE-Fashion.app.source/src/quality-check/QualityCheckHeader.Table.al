@@ -141,17 +141,18 @@ table 5407590 "Quality Check Header"
         {
             Caption = 'Transfer Order QM Qty. Created';
         }
-        field(30; "Item Description"; Text[50])
+        field(30; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(31; "Vendor Name"; Text[50])
+        field(31; "Vendor Name"; Text[100])
         {
             Caption = 'Vendor Name';
             Editable = false;
+            TableRelation = Vendor;
         }
         field(32; "First Sales Shipment Date"; Date)
         {
@@ -179,7 +180,7 @@ table 5407590 "Quality Check Header"
             Description = 'beterna FD 09.03.17 Code50 < Code20';
             TableRelation = "Factories Assigned"."Factory No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
         }
-        field(36; "Factory Name"; Text[50])
+        field(36; "Factory Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Factory No.")));
             Caption = 'Factory Name';
@@ -232,7 +233,7 @@ table 5407590 "Quality Check Header"
             Description = 'beterna FD 09.03.17';
             TableRelation = "Agencies Assigned"."Agency No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
         }
-        field(48; "Agency Name"; Text[50])
+        field(48; "Agency Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Agency No.")));
             Caption = 'Agency Name';

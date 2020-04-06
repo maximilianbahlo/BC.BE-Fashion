@@ -14,7 +14,7 @@ codeunit 5407858 "Barcode Management"
         SizeMustBeBetweenOneAndFiveErr: Label 'The size must be between 1 and 5.';
         LabelIsCurrentlyNotSupportedErr: Label 'The label for this barcode is currently not supported.';
 
-    procedure EncodeEAN8(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PTT: Record TempBlob temporary)
+    procedure EncodeEAN8(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
         LabelText_L: BigText;
         Parity_L: array[10] of Text[6];
@@ -82,7 +82,7 @@ codeunit 5407858 "Barcode Management"
         Cols_L := BarcodeBinary_G.Length();
         Rows_L := 48;//ROUND(BarcodeBinary_G.Length()*0.5,1,'>');
 
-        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_PC.CreateOutStream(OutStream_L);
         CreateHeader(OutStream_L, Cols_L, Rows_L, Size_P, IncludeLabel_P);
 
         if IncludeLabel_P then begin
@@ -117,7 +117,7 @@ codeunit 5407858 "Barcode Management"
         CreateBarcode(OutStream_L, Cols_L, Rows_L, Size_P);
     end;
 
-    procedure EncodeEAN13(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PTT: Record TempBlob temporary)
+    procedure EncodeEAN13(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
         LabelText_L: BigText;
         OutStream_L: OutStream;
@@ -201,7 +201,7 @@ codeunit 5407858 "Barcode Management"
         Cols_L := BarcodeBinary_G.Length();
         Rows_L := 48;//ROUND(BarcodeBinary_G.Length()*0.5,1,'>');
 
-        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_PC.CreateOutStream(OutStream_L);
 
         CreateHeader(OutStream_L, Cols_L, Rows_L, Size_P, IncludeLabel_P);
 
@@ -239,7 +239,7 @@ codeunit 5407858 "Barcode Management"
         CreateBarcode(OutStream_L, Cols_L, Rows_L, Size_P);
     end;
 
-    procedure EncodeEAN14(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PTT: Record TempBlob temporary)
+    procedure EncodeEAN14(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
         DataLengthInvalidErr: Label 'EEAN14-1: Data length invalid. (Length must be 14)';
     begin
@@ -260,10 +260,10 @@ codeunit 5407858 "Barcode Management"
         // Add application identifier (GTIN)
         Code_P := '01' + Code_P;
 
-        EncodeCode128(Code_P, IncludeLabel_P, Size_P, TempBlob_PTT);
+        EncodeCode128(Code_P, IncludeLabel_P, Size_P, TempBlob_PC);
     end;
 
-    procedure EncodeCode39(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PTT: Record TempBlob temporary)
+    procedure EncodeCode39(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
         BarcodeHelper_LTT: Record "Barcode Helper" temporary;
         OutStream_L: OutStream;
@@ -272,7 +272,6 @@ codeunit 5407858 "Barcode Management"
         Rows_L: Integer;
     begin
         Clear(BarcodeBinary_G);
-        Clear(TempBlob_PTT);
         Clear(BarcodeHelper_LTT);
 
         // check size
@@ -309,12 +308,12 @@ codeunit 5407858 "Barcode Management"
         Cols_L := BarcodeBinary_G.Length();
         Rows_L := Round(BarcodeBinary_G.Length() * 0.25, 1, '>');
 
-        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_PC.CreateOutStream(OutStream_L);
         CreateHeader(OutStream_L, Cols_L, Rows_L, Size_P, IncludeLabel_P);
         CreateBarcode(OutStream_L, Cols_L, Rows_L, Size_P);
     end;
 
-    procedure EncodeCode128(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PTT: Record TempBlob temporary)
+    procedure EncodeCode128(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
         BarcodeHelper_LTT: Record "Barcode Helper" temporary;
         OutStream_L: OutStream;
@@ -332,7 +331,6 @@ codeunit 5407858 "Barcode Management"
         IsEAN14_L: Boolean;
     begin
         Clear(BarcodeBinary_G);
-        Clear(TempBlob_PTT);
         Clear(BarcodeHelper_LTT);
         BarcodeHelper_LTT.DeleteAll();
         Clear(Charset_L);
@@ -493,12 +491,12 @@ codeunit 5407858 "Barcode Management"
         Cols_L := BarcodeBinary_G.Length();
         Rows_L := Round(BarcodeBinary_G.Length() * 0.25, 1, '>');
 
-        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_PC.CreateOutStream(OutStream_L);
         CreateHeader(OutStream_L, Cols_L, Rows_L, Size_P, IncludeLabel_P);
         CreateBarcode(OutStream_L, Cols_L, Rows_L, Size_P);
     end;
 
-    procedure Encode2Of5(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PTT: Record TempBlob temporary)
+    procedure Encode2Of5(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
         OutStream_L: OutStream;
         Encoding_L: array[10] of Text;
@@ -557,12 +555,12 @@ codeunit 5407858 "Barcode Management"
         // end guard
         BarcodeBinary_G.AddText('111010111');
 
-        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_PC.CreateOutStream(OutStream_L);
         CreateHeader(OutStream_L, BarcodeBinary_G.Length(), Round(BarcodeBinary_G.Length() * 0.25, 1, '>'), Size_P, IncludeLabel_P);
         CreateBarcode(OutStream_L, BarcodeBinary_G.Length(), Round(BarcodeBinary_G.Length() * 0.25, 1, '>'), Size_P);
     end;
 
-    procedure Encode2Of5Interleaved(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PTT: Record TempBlob temporary)
+    procedure Encode2Of5Interleaved(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
         Encoding_L: array[10] of Text;
         I_L: Integer;
@@ -663,12 +661,12 @@ codeunit 5407858 "Barcode Management"
         Cols_L := BarcodeBinary_G.Length();
         Rows_L := Round(BarcodeBinary_G.Length() * 0.25, 1, '>');
 
-        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_PC.CreateOutStream(OutStream_L);
         CreateHeader(OutStream_L, Cols_L, Rows_L, Size_P, IncludeLabel_P);
         CreateBarcode(OutStream_L, Cols_L, Rows_L, Size_P);
     end;
 
-    procedure EncodePharmacode(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PTT: Record TempBlob temporary)
+    procedure EncodePharmacode(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
         OutStream_L: OutStream;
         Code_L: Integer;
@@ -735,7 +733,7 @@ codeunit 5407858 "Barcode Management"
         Cols_L := BarcodeBinary_G.Length();
         Rows_L := Round(BarcodeBinary_G.Length() * 0.25, 1, '>');
 
-        TempBlob_PTT.Blob.CreateOutStream(OutStream_L);
+        TempBlob_PC.CreateOutStream(OutStream_L);
         CreateHeader(OutStream_L, Cols_L, Rows_L, Size_P, IncludeLabel_P);
 
         CreateBarcode(OutStream_L, Cols_L, Rows_L, Size_P);

@@ -1,8 +1,6 @@
-table 5407612 "Param. Sales Analysis Item"
+table 5407614 "Param. Sales Analysis Dynamic"
 {
-    // BEDAV CLI 18.08.15 Felder 20, 21 hinzugefügt
-
-    Caption = 'Parameter Sales Analysis Item';
+    Caption = 'Parameter Sales Analysis Dynamic';
 
     fields
     {
@@ -13,7 +11,6 @@ table 5407612 "Param. Sales Analysis Item"
         field(2; "List ID"; Integer)
         {
             Caption = 'List ID';
-            TableRelation = "OLAP - Setup"."List ID";
         }
         field(3; "Start Date"; Date)
         {
@@ -43,45 +40,29 @@ table 5407612 "Param. Sales Analysis Item"
         {
             Caption = 'Processed';
         }
-        field(10; "Item Filter Text"; Text[250])
+        field(10; Detail; Text[250])
         {
-            Caption = 'Item Filter Text';
+            Caption = 'Details';
         }
-        field(11; "Brand Filter Text"; Text[250])
+        field(11; "Detail Filter"; Text[250])
         {
-            Caption = 'Brand Filter Text';
+            Caption = 'Detail Filter';
         }
-        field(12; "Location Filter Text"; Text[250])
+        field(12; "Filter 1"; Text[250])
         {
-            Caption = 'Location Filter Text';
+            Caption = 'Filter 1';
         }
-        field(13; "Season Filter Text"; Text[250])
+        field(13; "Filter Selection 1"; Text[250])
         {
-            Caption = 'Season Filter Text';
+            Caption = 'Filter Selection 1';
         }
-        field(14; "Item Category Filter Text"; Text[250])
+        field(14; "Filter 2"; Text[250])
         {
-            Caption = 'Item Category Filter Text';
+            Caption = 'Filter 2';
         }
-        field(15; "Main Waregroup Filter Text"; Text[250])
+        field(15; "Filter Selection 2"; Text[250])
         {
-            Caption = 'Main Waregroup Filter Text';
-        }
-        field(16; "Division Filter Text"; Text[250])
-        {
-            Caption = 'Division Filter Text';
-        }
-        field(17; "Vendor Filter Text"; Text[250])
-        {
-            Caption = 'Vendor Filter Text';
-        }
-        field(20; "Year Description"; Text[250])
-        {
-            Caption = 'Year';
-        }
-        field(21; "Month Description"; Text[250])
-        {
-            Caption = 'Month';
+            Caption = 'Filter Selection 2';
         }
     }
 

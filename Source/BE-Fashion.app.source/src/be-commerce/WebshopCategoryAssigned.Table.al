@@ -101,7 +101,7 @@ table 5407547 "Webshop Category Assigned"
                 end;
             end;
         }
-        field(7; "Item Description"; Text[50])
+        field(7; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';

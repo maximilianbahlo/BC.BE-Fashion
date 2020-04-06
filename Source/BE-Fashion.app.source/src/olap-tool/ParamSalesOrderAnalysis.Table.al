@@ -1,8 +1,8 @@
-table 5407660 "Param. Price Level Analysis"
+table 5407645 "Param. Sales Order Analysis"
 {
     // FN CLI 22.02.16 Objekt angelegt
 
-    Caption = 'Param. Price Level Analysis';
+    Caption = 'Param. Sales Order Analysis';
 
     fields
     {
@@ -13,13 +13,28 @@ table 5407660 "Param. Price Level Analysis"
         field(2; "List ID"; Integer)
         {
             Caption = 'List ID';
-            TableRelation = "Dynamic Attribute Assigned"."Item No.";
         }
-        field(3; "Key Date"; Date)
+        field(3; "Start Date"; Date)
         {
-            Caption = 'Key Date';
+            Caption = 'Start Date';
         }
-        field(4; Processed; Boolean)
+        field(4; "End Date"; Date)
+        {
+            Caption = 'End Date';
+        }
+        field(5; "Sort Order"; Option)
+        {
+            Caption = 'Sort Order';
+            OptionCaption = 'ascending,descending';
+            OptionMembers = "ascending","descending";
+        }
+        field(6; "Sort Key"; Option)
+        {
+            Caption = 'Sort Key';
+            OptionCaption = 'Item No.,Document No.,Customer No.,Agent,Shipment Date,Brand,Item Category,Main Waregroup';
+            OptionMembers = "Item No.","Document No.","Customer No.",Agent,"Shipment Date",Brand,"Item Category","Main Waregroup";
+        }
+        field(7; Processed; Boolean)
         {
             Caption = 'Processed';
         }
@@ -54,6 +69,18 @@ table 5407660 "Param. Price Level Analysis"
         field(17; "Vendor Filter Text"; Text[250])
         {
             Caption = 'Vendor Filter Text';
+        }
+        field(18; "Customer Filter Text"; Text[250])
+        {
+            Caption = 'Customer Filter Text';
+        }
+        field(19; "Order Type Filter Text"; Text[250])
+        {
+            Caption = 'Order Type Filter Text';
+        }
+        field(20; "Agent Filter Text"; Text[250])
+        {
+            Caption = 'Agent Filter Text';
         }
     }
 

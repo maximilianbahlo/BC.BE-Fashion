@@ -37,6 +37,7 @@ page 5079307 "Whole Sale Availability"
                 field(ItemNoFilterCtrl; ItemNoFilter)
                 {
                     Caption = 'Item No. Filter';
+                    ShowMandatory = true;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -81,24 +82,23 @@ page 5079307 "Whole Sale Availability"
                 field(ItemColourCtrl; ItemColour_G)
                 {
                     Caption = 'Item Colour';
+                    ShowMandatory = true;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         ColoursAssigned_LT: Record "Colours Assigned";
                     begin
-                        //BEDAV bg SF 13.04.15...
                         if ItemNoFilter <> '' then
                             ColoursAssigned_LT.SetRange("Item No.", ItemNoFilter);
                         if Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK then
                             ItemColour_G := ColoursAssigned_LT."Colour Code";
 
                         ItemColourFilterOnAfterValidate();
-                        //...BEDAV bg SF 13.04.15
                     end;
 
                     trigger OnValidate()
                     begin
-                        ItemColourFilterOnAfterValidate();//BEDAV bg SF 13.04.15
+                        ItemColourFilterOnAfterValidate();
                     end;
                 }
                 field("Current Season"; CurrentSeason_G)
@@ -113,7 +113,7 @@ page 5079307 "Whole Sale Availability"
                         Season_LT.Reset();
                         if Page.RunModal(0, Season_LT) = Action::LookupOK then begin
                             CurrentSeason_G := Season_LT.Code;
-                            StartFunction();
+                            Calculate();
                         end;
                     end;
 
@@ -231,12 +231,12 @@ page 5079307 "Whole Sale Availability"
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture Part")
+            part(Control1902175407; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = false;
             }
-            part(Control66003; "Attachment Preview Part")
+            part(Control66003; "Fashion Doc. Preview Part")
             {
                 Provider = Subform;
                 SubPageLink = "Source Table" = CONST(5079216),
@@ -262,7 +262,7 @@ page 5079307 "Whole Sale Availability"
                 trigger OnAction()
                 begin
                     GetNextLocation(1);  // 1=Rückwärts
-                    StartFunction();
+                    Calculate();
                 end;
             }
             action(Next10)
@@ -278,12 +278,12 @@ page 5079307 "Whole Sale Availability"
                 trigger OnAction()
                 begin
                     GetNextLocation(0);  // 0=Vorwärts
-                    StartFunction();
+                    Calculate();
                 end;
             }
             action(Calc)
             {
-                Caption = 'Calculate Availability';
+                Caption = 'Calculate Values';
                 Image = CalculateLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -291,8 +291,7 @@ page 5079307 "Whole Sale Availability"
 
                 trigger OnAction()
                 begin
-                    // USC 01.02.2011
-                    StartFunction();
+                    Calculate();
                 end;
             }
         }
@@ -336,13 +335,12 @@ page 5079307 "Whole Sale Availability"
 
         SetCompany();
 
-        AnalysType_G := AnalysType_G::Inventory;//BEDAV bg SF 13.04.15
+        AnalysType_G := AnalysType_G::Inventory;
     end;
 
     var
         FashionSetup_GT: Record "Fashion Setup";
         Item_GT: Record Item;
-        FashionStatistic_GT: Record "Fashion Statistic";
         Item2_Gt: Record Item;
         TempAvailDateBuffer_GT: Record "Availability Date Buffer" temporary;
         SizeRunsAssi_GT: Record "Size Runs Assigned";
@@ -395,7 +393,7 @@ page 5079307 "Whole Sale Availability"
         ItemColour_G: Code[35];
 
     [Scope('OnPrem')]
-    procedure StartFunction()
+    procedure Calculate()
     begin
         if (ItemColour_G = '') or (ItemNoFilter = '') then
             exit;
@@ -477,11 +475,14 @@ page 5079307 "Whole Sale Availability"
             LocationFilter_G := CheckLocationCode_G;
         end;
         SetCompany();
-        StartFunction();
+        Calculate();
     end;
 
     [Scope('OnPrem')]
     procedure GetAvailability()
+    var
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        CalculateLbl: Label 'Calculate';
     begin
         QtyLine_GT.DeleteAll();
         FromDate_G := CalcDate(CalcDateMinusCurrWeekTxt, WorkDate());
@@ -492,7 +493,8 @@ page 5079307 "Whole Sale Availability"
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
         FullAvailFrom_G := 0D;
-        if SizeRunsAssi_GT.Find('-') then
+        if SizeRunsAssi_GT.FindSet() then begin
+            DialogMgt_LC.OpenDialog(SizeRunsAssi_GT.Count(), CalculateLbl);
             repeat
                 GetSizeRun();
                 PlanCode_G := '';
@@ -502,7 +504,10 @@ page 5079307 "Whole Sale Availability"
                 CalculateInventory();
                 CalculateAvailability();
                 DeleteEmptyAvailLine();
+                DialogMgt_LC.UpdateDialog(0);
             until SizeRunsAssi_GT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -653,6 +658,9 @@ page 5079307 "Whole Sale Availability"
     [Scope('OnPrem')]
     procedure CalculateInventory()
     var
+        ValueEntry_LT: Record "Value Entry";
+        SalesLine_LT: Record "Sales Line";
+        PurchaseLine_LT: Record "Purchase Line";
         AvailCalcMgt_LC: Codeunit "Availability Calc. Mgt.";
         FirstReceipt_L: Boolean;
         NewCalculated_L: Boolean;
@@ -682,48 +690,62 @@ page 5079307 "Whole Sale Availability"
         SalesLocationFilter_L := CheckLocationCode_G;
         PurchaseLocationFilter_L := CheckLocationCode_G;
 
-        if CompName_G <> '' then
-            FashionStatistic_GT.ChangeCompany(CompName_G);
+        if CompName_G <> '' then begin
+            ValueEntry_LT.ChangeCompany(CompName_G);
+            SalesLine_LT.ChangeCompany(CompName_G);
+            PurchaseLine_LT.ChangeCompany(CompName_G);
+        end;
 
-        FashionStatistic_GT.Reset();
-        FashionStatistic_GT.Get();
-        FashionStatistic_GT.SetRange(ItemFT, Item2_Gt."No.");
-        FashionStatistic_GT.SetRange(SizeRunFT, SizeRunsAssi_GT."Size Run");
-        FashionStatistic_GT.SetRange(ColourFT, "Colour Code");
 
         for i_L := 1 to NosOfSizes_G do begin
-            FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
 
             // 1. Bestand (kein Datumsfilter)
-            FashionStatistic_GT.SetRange(DateFT);
+            ValueEntry_LT.Reset();
+            ValueEntry_LT.SetRange("Item No.", Item2_Gt."No.");
+            ValueEntry_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+            ValueEntry_LT.SetRange(Colour, "Colour Code");
+            ValueEntry_LT.SetRange(Size, G_G[i_L]);
+            ValueEntry_LT.SetFilter("Location Code", InventoryLocationFilter_L);
+            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
 
-            FashionStatistic_GT.SetFilter(LocFT, InventoryLocationFilter_L);
-            FashionStatistic_GT.CalcFields("Inventory Quantity");
-            B_G[i_L] := FashionStatistic_GT."Inventory Quantity" -
-              AvailCalcMgt_LC.GetAllocatedQuantity(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
-                FashionStatistic_GT.GetFilter(DateFT), SalesLocationFilter_L, '');
+            B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity" -
+            AvailCalcMgt_LC.GetAllocatedQuantity(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                '', SalesLocationFilter_L, '');
             if B_G[i_L] <> 0 then
                 BStr_G[i_L] := Format(B_G[i_L]);
             BG_G := BG_G + B_G[i_L];
 
             // 2. Verfallenen Orders in nächste Woche einordnen
-            FashionStatistic_GT.SetFilter(DateFT, '<=%1', ToDate_G);
-            FashionStatistic_GT.SetFilter(LocFT, PurchaseLocationFilter_L);
-            FashionStatistic_GT.CalcFields("Outst. Qty. in Purch. Order");
-            aO_G[i_L] := FashionStatistic_GT."Outst. Qty. in Purch. Order";
+            PurchaseLine_LT.Reset();
+            PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+            PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            PurchaseLine_LT.SetRange("No.", Item2_Gt."No.");
+            PurchaseLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+            PurchaseLine_LT.SetRange(Colour, "Colour Code");
+            PurchaseLine_LT.SetRange(Size, G_G[i_L]);
+            PurchaseLine_LT.SetFilter("Expected Receipt Date", '<=%1', ToDate_G);
+            PurchaseLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
+            PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
+            aO_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
             aOG_G := aOG_G + aO_G[i_L];
         end;
 
         if not TempAvailDateBuffer_GT.Find('-') then begin
             for i_L := 1 to NosOfSizes_G do begin
-                FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-                FashionStatistic_GT.SetRange(DateFT);
-                FashionStatistic_GT.SetFilter(LocFT, SalesLocationFilter_L);
-                FashionStatistic_GT.CalcFields("Outst. Quantity in Sales Order");
+                SalesLine_LT.Reset();
+                SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+                SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                SalesLine_LT.SetRange("No.", Item2_Gt."No.");
+                SalesLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                SalesLine_LT.SetRange(Colour, "Colour Code");
+                SalesLine_LT.SetRange(Size, G_G[i_L]);
+                SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
+                SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                A_G[i_L] := FashionStatistic_GT."Outst. Quantity in Sales Order" +
-                  AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
-                    FashionStatistic_GT.GetFilter(DateFT), '', SalesLocationFilter_L, '');
+                A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)" +
+                AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                    '', '', SalesLocationFilter_L, '');
+
                 AG_G := AG_G + A_G[i_L];
                 // Verfügbarkeit ohne WE bzw. Planung
                 F_G[i_L] := B_G[i_L] - A_G[i_L];
@@ -737,13 +759,21 @@ page 5079307 "Whole Sale Availability"
             // erster WE, alles vorher wird aus Bestand gedeckt
             // 3. Aufträge (Datum bis einen Tag vor dem ersten WE)
             for i_L := 1 to NosOfSizes_G do begin
-                FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-                FashionStatistic_GT.SetRange(DateFT, 0D, TempAvailDateBuffer_GT.Date - 1);
-                FashionStatistic_GT.SetFilter(LocFT, SalesLocationFilter_L);
-                FashionStatistic_GT.CalcFields("Outst. Quantity in Sales Order");
-                A_G[i_L] := FashionStatistic_GT."Outst. Quantity in Sales Order" +
+                SalesLine_LT.Reset();
+                SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+                SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                SalesLine_LT.SetRange("No.", Item2_Gt."No.");
+                SalesLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                SalesLine_LT.SetRange(Colour, "Colour Code");
+                SalesLine_LT.SetRange(Size, G_G[i_L]);
+                SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
+                SalesLine_LT.SetRange("Shipment Date", 0D, TempAvailDateBuffer_GT.Date - 1);
+                SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
+
+                A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)" +
                   AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
-                    FashionStatistic_GT.GetFilter(DateFT), '', SalesLocationFilter_L, '');
+                    SalesLine_LT.GetFilter("Shipment Date"), '', SalesLocationFilter_L, '');
+
                 AG_G := AG_G + A_G[i_L];
 
                 // 4. Verfügbarkeit aus Bestand
@@ -774,17 +804,33 @@ page 5079307 "Whole Sale Availability"
                         Clear(FStr_G);
                         // 3. Aufträge und Orders
                         for i_L := 1 to NosOfSizes_G do begin
-                            FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-                            FashionStatistic_GT.SetRange(DateFT, DateFromLoc_L, ToDate_G);
-                            FashionStatistic_GT.SetFilter(LocFT, SalesLocationFilter_L);
-                            FashionStatistic_GT.CalcFields("Outst. Quantity in Sales Order");
-                            FashionStatistic_GT.SetFilter(LocFT, PurchaseLocationFilter_L);
-                            FashionStatistic_GT.CalcFields("Outst. Qty. in Purch. Order");
-                            A_G[i_L] := FashionStatistic_GT."Outst. Quantity in Sales Order" +
-                              AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
-                                FashionStatistic_GT.GetFilter(DateFT), '', SalesLocationFilter_L, '');
+                            SalesLine_LT.Reset();
+                            SalesLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+                            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                            SalesLine_LT.SetRange("No.", Item2_Gt."No.");
+                            SalesLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                            SalesLine_LT.SetRange(Colour, "Colour Code");
+                            SalesLine_LT.SetRange(Size, G_G[i_L]);
+                            SalesLine_LT.SetRange("Shipment Date", DateFromLoc_L, ToDate_G);
+                            SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
+                            SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                            O_G[i_L] := FashionStatistic_GT."Outst. Qty. in Purch. Order";
+                            PurchaseLine_LT.Reset();
+                            PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+                            PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                            PurchaseLine_LT.SetRange("No.", Item2_Gt."No.");
+                            PurchaseLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                            PurchaseLine_LT.SetRange(Colour, "Colour Code");
+                            PurchaseLine_LT.SetRange(Size, G_G[i_L]);
+                            PurchaseLine_LT.SetRange("Expected Receipt Date", DateFromLoc_L, ToDate_G);
+                            PurchaseLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
+                            PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
+
+                            A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)" +
+                                        AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                                        SalesLine_LT.GetFilter("Shipment Date"), '', SalesLocationFilter_L, '');
+
+                            O_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
                             AG_G := AG_G + A_G[i_L];
                             OG_G := OG_G + O_G[i_L];
                             // 4. Verfügbarkeit
@@ -815,18 +861,34 @@ page 5079307 "Whole Sale Availability"
             Clear(O_G);
             Clear(FStr_G);
             DateFromLoc_L := TempAvailDateBuffer_GT.Date;
-            FashionStatistic_GT.SetFilter(DateFT, '>=%1', DateFromLoc_L);
             for i_L := 1 to NosOfSizes_G do begin
-                FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-                FashionStatistic_GT.SetFilter(LocFT, SalesLocationFilter_L);
-                FashionStatistic_GT.CalcFields("Outst. Quantity in Sales Order");
-                FashionStatistic_GT.SetFilter(LocFT, PurchaseLocationFilter_L);
-                FashionStatistic_GT.CalcFields("Outst. Qty. in Purch. Order");
-                A_G[i_L] := FashionStatistic_GT."Outst. Quantity in Sales Order" +
-                  AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
-                    FashionStatistic_GT.GetFilter(DateFT), '', SalesLocationFilter_L, '');
+                SalesLine_LT.Reset();
+                SalesLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+                SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                SalesLine_LT.SetRange("No.", Item2_Gt."No.");
+                SalesLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                SalesLine_LT.SetRange(Colour, "Colour Code");
+                SalesLine_LT.SetRange(Size, G_G[i_L]);
+                SalesLine_LT.SetFilter("Shipment Date", '>=%1', DateFromLoc_L);
+                SalesLine_LT.SetFilter("Location Code", SalesLocationFilter_L);
+                SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                O_G[i_L] := FashionStatistic_GT."Outst. Qty. in Purch. Order";
+                PurchaseLine_LT.Reset();
+                PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+                PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                PurchaseLine_LT.SetRange("No.", Item2_Gt."No.");
+                PurchaseLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                PurchaseLine_LT.SetRange(Colour, "Colour Code");
+                PurchaseLine_LT.SetRange(Size, G_G[i_L]);
+                PurchaseLine_LT.SetFilter("Expected Receipt Date", '>=%1', DateFromLoc_L);
+                PurchaseLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
+                PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
+
+                A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)" +
+                  AvailCalcMgt_LC.GetQtyFromSalesLineMatrix(Item2_Gt."No.", "Colour Code", SizeRunsAssi_GT."Size Run", G_G[i_L],
+                    SalesLine_LT.GetFilter("Shipment Date"), '', SalesLocationFilter_L, '');
+
+                O_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
                 AG_G := AG_G + A_G[i_L];
                 OG_G := OG_G + O_G[i_L];
                 // 4. Verfügbarkeit
@@ -905,7 +967,6 @@ page 5079307 "Whole Sale Availability"
             QtyLine_GT."Field 19" := Qty_P[19];
         if Qty_P[20] <> '' then
             QtyLine_GT."Field 20" := Qty_P[20];
-        // beterna CLI 18.11.2018...
         if Qty_P[21] <> '' then
             QtyLine_GT."Field 21" := Qty_P[21];
         if Qty_P[22] <> '' then
@@ -927,10 +988,7 @@ page 5079307 "Whole Sale Availability"
         if Qty_P[30] <> '' then
             QtyLine_GT."Field 30" := Qty_P[30];
         if Qty_P[31] <> '' then
-            // beterna CLI 11.07.2019 #1325...
-            //statt: QtyLine_GT."Field 31" :=Qty_P[21];
             QtyLine_GT."Field 31" := Qty_P[31];
-        // ...beterna CLI 11.07.2019
         if Qty_P[32] <> '' then
             QtyLine_GT."Field 32" := Qty_P[32];
         if Qty_P[33] <> '' then
@@ -949,7 +1007,6 @@ page 5079307 "Whole Sale Availability"
             QtyLine_GT."Field 39" := Qty_P[39];
         if Qty_P[40] <> '' then
             QtyLine_GT."Field 40" := Qty_P[40];
-        // ...beterna CLI 18.11.2018
         QtyLine_GT."Total Quantity" :=
           QtyLine_GT.CalculateSummary(QtyLine_GT);
         QtyLine_GT."Start Date" := FromDate_P;
@@ -986,10 +1043,7 @@ page 5079307 "Whole Sale Availability"
         if AvailLine_LT.Find('-') then
             repeat
                 AvailLineRef_LTR.GetTable(AvailLine_LT);
-                // beterna CLI 12.07.2019... #1325
-                // statt: FOR LocFieldNo_L := AvailLine_LT.FIELDNO(AvailLine_LT."Field 1") TO AvailLine_LT.FIELDNO(AvailLine_LT."Field 20") DO BEGIN
                 for LocFieldNo_L := AvailLine_LT.FieldNo(AvailLine_LT."Field 1") to AvailLine_LT.FieldNo(AvailLine_LT."Field 40") do begin
-                    // ...beterna CLI 12.07.2019
                     AvailFieldRef_L := AvailLineRef_LTR.Field(LocFieldNo_L);
                     if not Evaluate(Amount_L, Format(AvailFieldRef_L.Value())) then
                         Amount_L := 0;
@@ -1070,13 +1124,17 @@ page 5079307 "Whole Sale Availability"
 
     [Scope('OnPrem')]
     procedure TheoreticalInventory()
+    var
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        CalculateLbl: Label 'Calculate';
     begin
         QtyLine_GT.DeleteAll();
         LineNo_G := 0;
         Item2_Gt.Get("Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
-        if SizeRunsAssi_GT.Find('-') then
+        if SizeRunsAssi_GT.FindSet() then begin
+            DialogMgt_LC.OpenDialog(SizeRunsAssi_GT.Count(), CalculateLbl);
             repeat
                 GetSizeRun();
                 PlanCode_G := '';
@@ -1084,6 +1142,8 @@ page 5079307 "Whole Sale Availability"
                 FillDateBufferWithWeeks();
                 CalculateTheoreticalInventory();
             until SizeRunsAssi_GT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1140,15 +1200,19 @@ page 5079307 "Whole Sale Availability"
     [Scope('OnPrem')]
     procedure CalculateTheoreticalInventory()
     var
+        ValueEntry_LT: Record "Value Entry";
+        SalesLine_LT: Record "Sales Line";
+        PurchaseLine_LT: Record "Purchase Line";
         FoundNegative_L: Boolean;
         i_L: Integer;
         TheoInventoryTxt: Label 'Theo. Inventory';
     begin
-        if CompName_G <> '' then
-            FashionStatistic_GT.ChangeCompany(CompName_G);
+        if CompName_G <> '' then begin
+            ValueEntry_LT.ChangeCompany(CompName_G);
+            SalesLine_LT.ChangeCompany(CompName_G);
+            PurchaseLine_LT.ChangeCompany(CompName_G);
+        end;
 
-        FashionStatistic_GT.Reset();
-        FashionStatistic_GT.Get();
         TempAvailDateBuffer_GT.Reset();
         if TempAvailDateBuffer_GT.Find('-') then
             repeat
@@ -1159,18 +1223,40 @@ page 5079307 "Whole Sale Availability"
                 Clear(FStr_G);
                 FoundNegative_L := false;
                 for i_L := 1 to NosOfSizes_G do begin
-                    FashionStatistic_GT.SetRange(ItemFT, "Item No.");
-                    FashionStatistic_GT.SetRange(SizeRunFT, SizeRunsAssi_GT."Size Run");
-                    FashionStatistic_GT.SetRange(ColourFT, "Colour Code");
-                    FashionStatistic_GT.SetRange(LocFT, CheckLocationCode_G);
-                    FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-                    FashionStatistic_GT.SetRange(DateFT, 0D, TempAvailDateBuffer_GT."Last of week");
-                    FashionStatistic_GT.CalcFields("Outst. Quantity in Sales Order",
-                                                "Outst. Qty. in Purch. Order",
-                                                "Inventory Quantity");
-                    A_G[i_L] := FashionStatistic_GT."Outst. Quantity in Sales Order";
-                    O_G[i_L] := FashionStatistic_GT."Outst. Qty. in Purch. Order";
-                    B_G[i_L] := FashionStatistic_GT."Inventory Quantity";
+                    SalesLine_LT.Reset();
+                    SalesLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+                    SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                    SalesLine_LT.SetRange("No.", "Item No.");
+                    SalesLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                    SalesLine_LT.SetRange(Colour, "Colour Code");
+                    SalesLine_LT.SetRange(Size, G_G[i_L]);
+                    SalesLine_LT.SetRange("Shipment Date", 0D, TempAvailDateBuffer_GT."Last of week");
+                    SalesLine_LT.SetFilter("Location Code", CheckLocationCode_G);
+                    SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
+
+                    PurchaseLine_LT.Reset();
+                    PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+                    PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                    PurchaseLine_LT.SetRange("No.", "Item No.");
+                    PurchaseLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                    PurchaseLine_LT.SetRange(Colour, "Colour Code");
+                    PurchaseLine_LT.SetRange(Size, G_G[i_L]);
+                    PurchaseLine_LT.SetRange("Expected Receipt Date", 0D, TempAvailDateBuffer_GT."Last of week");
+                    PurchaseLine_LT.SetRange("Location Code", CheckLocationCode_G);
+                    PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
+
+                    ValueEntry_LT.Reset();
+                    ValueEntry_LT.SetRange("Item No.", "Item No.");
+                    ValueEntry_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+                    ValueEntry_LT.SetRange(Colour, "Colour Code");
+                    ValueEntry_LT.SetRange("Location Code", CheckLocationCode_G);
+                    ValueEntry_LT.SetRange(Size, G_G[i_L]);
+                    ValueEntry_LT.SetRange("Posting Date", 0D, TempAvailDateBuffer_GT."Last of week");
+                    ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+
+                    A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)";
+                    O_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
+                    B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity";
                     F_G[i_L] := B_G[i_L] + O_G[i_L] - A_G[i_L];
                     if F_G[i_L] < 0 then
                         FoundNegative_L := true;
@@ -1186,22 +1272,35 @@ page 5079307 "Whole Sale Availability"
 
     [Scope('OnPrem')]
     procedure Changes()
+    var
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        CalculateLbl: Label 'Calculate';
     begin
         QtyLine_GT.DeleteAll();
+
         LineNo_G := 0;
         Item2_Gt.Get("Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
-        if SizeRunsAssi_GT.Find('-') then
+        if SizeRunsAssi_GT.FindSet() then begin
+            DialogMgt_LC.OpenDialog(SizeRunsAssi_GT.Count(), CalculateLbl);
             repeat
                 GetSizeRun();
                 CalculateChanges();
+                DialogMgt_LC.UpdateDialog(0);
             until SizeRunsAssi_GT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+            ;
+        end;
     end;
 
     [Scope('OnPrem')]
     procedure CalculateChanges()
     var
+        ValueEntry_LT: Record "Value Entry";
+        SalesLine_LT: Record "Sales Line";
+        PurchaseLine_LT: Record "Purchase Line";
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         i_L: Integer;
         InventoryTxt: Label 'Inventory';
         AvailableTxt: Label 'Available';
@@ -1212,11 +1311,13 @@ page 5079307 "Whole Sale Availability"
         PackedTxt: Label '...Packed';
         NotAllocatedInventoryTxt: Label 'Not allocated Inventory';
     begin
-        if CompName_G <> '' then
-            FashionStatistic_GT.ChangeCompany(CompName_G);
+        if CompName_G <> '' then begin
+            ValueEntry_LT.ChangeCompany(CompName_G);
+            SalesLine_LT.ChangeCompany(CompName_G);
+            PurchaseLine_LT.ChangeCompany(CompName_G);
+            WarehouseShipmentLine_LT.ChangeCompany(CompName_G);
+        end;
 
-        FashionStatistic_GT.Reset();
-        FashionStatistic_GT.Get();
         TempAvailDateBuffer_GT.Reset();
         Clear(A_G);
         Clear(B_G);
@@ -1227,23 +1328,33 @@ page 5079307 "Whole Sale Availability"
         Clear(F_G);
         Clear(FStr_G);
 
-        FashionStatistic_GT.SetRange(ItemFT, "Item No.");
-        FashionStatistic_GT.SetRange(SizeRunFT, SizeRunsAssi_GT."Size Run");
-        FashionStatistic_GT.SetRange(ColourFT, "Colour Code");
-        FashionStatistic_GT.SetRange(LocFT, CheckLocationCode_G);
+        ValueEntry_LT.Reset();
+        ValueEntry_LT.SetRange("Item No.", "Item No.");
+        ValueEntry_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+        ValueEntry_LT.SetRange(Colour, "Colour Code");
+        ValueEntry_LT.SetRange("Location Code", CheckLocationCode_G);
+
         for i_L := 1 to NosOfSizes_G do begin
-            FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-            FashionStatistic_GT.CalcFields("Inventory Quantity");
-            B_G[i_L] := FashionStatistic_GT."Inventory Quantity";
+            ValueEntry_LT.SetRange(Size, G_G[i_L]);
+            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+            B_G[i_L] := ValueEntry_LT."Item Ledger Entry Quantity";
             if B_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(B_G[i_L]);
         end;
         CreateQtyLine(2, WorkDate(), FStr_G, 0D, 0D, InventoryTxt);         // Bestand
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
-            FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-            FashionStatistic_GT.CalcFields("Outst. Qty. in Purch. Order");
-            O_G[i_L] := FashionStatistic_GT."Outst. Qty. in Purch. Order";
+            PurchaseLine_LT.Reset();
+            PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+            PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            PurchaseLine_LT.SetRange("No.", "Item No.");
+            PurchaseLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+            PurchaseLine_LT.SetRange(Colour, "Colour Code");
+            PurchaseLine_LT.SetRange("Location Code", CheckLocationCode_G);
+            PurchaseLine_LT.SetRange(Size, G_G[i_L]);
+            PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
+
+            O_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
             if O_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(O_G[i_L]);
         end;
@@ -1251,9 +1362,17 @@ page 5079307 "Whole Sale Availability"
 
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
-            FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-            FashionStatistic_GT.CalcFields("Outst. Quantity in Sales Order");
-            A_G[i_L] := FashionStatistic_GT."Outst. Quantity in Sales Order";
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            SalesLine_LT.SetRange("No.", "Item No.");
+            SalesLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+            SalesLine_LT.SetRange(Colour, "Colour Code");
+            SalesLine_LT.SetRange(Size, G_G[i_L]);
+            SalesLine_LT.SetRange("Location Code", CheckLocationCode_G);
+            SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
+
+            A_G[i_L] := SalesLine_LT."Outstanding Qty. (Base)";
             if A_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(A_G[i_L]);
         end;
@@ -1261,27 +1380,42 @@ page 5079307 "Whole Sale Availability"
 
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
-            FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-            FashionStatistic_GT.CalcFields("Qty.Outst. in Whs.Shipm.Line");
-            L1_G[i_L] := FashionStatistic_GT."Qty.Outst. in Whs.Shipm.Line";
+            WarehouseShipmentLine_LT.Reset();
+            WarehouseShipmentLine_LT.SetRange("Item No.");
+            WarehouseShipmentLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+            WarehouseShipmentLine_LT.SetRange(Colour, "Colour Code");
+            WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
+            WarehouseShipmentLine_LT.SetRange(Size, G_G[i_L]);
+            WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
+            L1_G[i_L] := WarehouseShipmentLine_LT."Qty. Outstanding";
             if L1_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(L1_G[i_L]);
         end;
         CreateQtyLine(8, WorkDate(), FStr_G, 0D, 0D, AllocatedTxt);        // Zugeteilt, offen oder freigegeben
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
-            FashionStatistic_GT.SetRange(SizeFT, G_G[i_L]);
-            FashionStatistic_GT.CalcFields("ReleasdQty.Out. Whs.Shipm.Line");
-            L2_G[i_L] := FashionStatistic_GT."ReleasdQty.Out. Whs.Shipm.Line";
+            WarehouseShipmentLine_LT.Reset();
+            WarehouseShipmentLine_LT.SetRange("Item No.");
+            WarehouseShipmentLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+            WarehouseShipmentLine_LT.SetRange(Colour, "Colour Code");
+            WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
+            WarehouseShipmentLine_LT.SetRange(Size, G_G[i_L]);
+            WarehouseShipmentLine_LT.SetRange("Header Status", WarehouseShipmentLine_LT."Header Status"::Released);
+            WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
             if L2_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(L2_G[i_L]);
         end;
         CreateQtyLine(4, WorkDate(), FStr_G, 0D, 0D, ReleasedTxt);       // Zugeteilt und freigegeben
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
-            FashionStatistic_GT.SetRange(FashionStatistic_GT.SizeFT, G_G[i_L]);
-            FashionStatistic_GT.CalcFields(FashionStatistic_GT."Picked Qty. in Whs.Shipm.Line");
-            L3_G[i_L] := FashionStatistic_GT."Picked Qty. in Whs.Shipm.Line";
+            WarehouseShipmentLine_LT.Reset();
+            WarehouseShipmentLine_LT.SetRange("Item No.");
+            WarehouseShipmentLine_LT.SetRange("Size Run", SizeRunsAssi_GT."Size Run");
+            WarehouseShipmentLine_LT.SetRange(Colour, "Colour Code");
+            WarehouseShipmentLine_LT.SetRange("Location Code", CheckLocationCode_G);
+            WarehouseShipmentLine_LT.SetRange(Size, G_G[i_L]);
+            WarehouseShipmentLine_LT.CalcSums("Qty. to Ship");
+            L3_G[i_L] := WarehouseShipmentLine_LT."Qty. to Ship";
             if L3_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(L3_G[i_L]);
         end;
@@ -1302,6 +1436,9 @@ page 5079307 "Whole Sale Availability"
 
     [Scope('OnPrem')]
     procedure Orders()
+    var
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        CalculateLbl: Label 'Calculate';
     begin
         SetCompany();
         QtyLine_GT.DeleteAll();
@@ -1309,11 +1446,15 @@ page 5079307 "Whole Sale Availability"
         Item2_Gt.Get("Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
-        if SizeRunsAssi_GT.Find('-') then
+        if SizeRunsAssi_GT.FindSet() then begin
+            DialogMgt_LC.OpenDialog(SizeRunsAssi_GT.Count(), CalculateLbl);
             repeat
                 GetSizeRun();
                 GetOrders();
+                DialogMgt_LC.UpdateDialog(0);
             until SizeRunsAssi_GT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1446,7 +1587,6 @@ page 5079307 "Whole Sale Availability"
             QtyLine_GT."Field 19" := Format(A_G[19]);
         if A_G[20] <> 0 then
             QtyLine_GT."Field 20" := Format(A_G[20]);
-        // beterna CLI 18.11.2018...
         if A_G[21] <> 0 then
             QtyLine_GT."Field 21" := Format(A_G[21]);
         if A_G[22] <> 0 then
@@ -1486,17 +1626,16 @@ page 5079307 "Whole Sale Availability"
         if A_G[39] <> 0 then
             QtyLine_GT."Field 39" := Format(A_G[39]);
         if A_G[40] <> 0 then
-            // beterna CLI 11.07.2019 #1325...
-            //statt: QtyLine_GT."Field 40"     :=FORMAT(A_G[30]);
             QtyLine_GT."Field 40" := Format(A_G[40]);
-        // ...beterna CLI 11.07.2019
-        // ...beterna CLI 18.11.2018
         QtyLine_GT."Total Quantity" := QtyLine_GT.CalculateSummary(QtyLine_GT);
         QtyLine_GT.Insert();
     end;
 
     [Scope('OnPrem')]
     procedure PurchOrders()
+    var
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        CalculateLbl: Label 'Calculate';
     begin
         SetCompany();
         QtyLine_GT.DeleteAll();
@@ -1504,11 +1643,15 @@ page 5079307 "Whole Sale Availability"
         Item2_Gt.Get("Item No.");
         SizeRunsAssi_GT.SetCurrentKey("Item No.");
         SizeRunsAssi_GT.SetRange("Item No.", Item2_Gt."No.");
-        if SizeRunsAssi_GT.Find('-') then
+        if SizeRunsAssi_GT.FindSet() then begin
+            DialogMgt_LC.OpenDialog(SizeRunsAssi_GT.Count(), CalculateLbl);
             repeat
                 GetSizeRun();
                 GetPurchOrders();
+                DialogMgt_LC.UpdateDialog(0);
             until SizeRunsAssi_GT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1645,7 +1788,6 @@ page 5079307 "Whole Sale Availability"
             QtyLine_GT."Field 19" := Format(A_G[19]);
         if A_G[20] <> 0 then
             QtyLine_GT."Field 20" := Format(A_G[20]);
-        // beterna CLI 18.11.2018...
         if A_G[21] <> 0 then
             QtyLine_GT."Field 21" := Format(A_G[21]);
         if A_G[22] <> 0 then
@@ -1685,18 +1827,14 @@ page 5079307 "Whole Sale Availability"
         if A_G[39] <> 0 then
             QtyLine_GT."Field 39" := Format(A_G[39]);
         if A_G[40] <> 0 then
-            // beterna CLI 11.07.2019 #1325...
-            //statt: QtyLine_GT."Field 40"     :=FORMAT(A_G[30]);
             QtyLine_GT."Field 40" := Format(A_G[40]);
-        // ...beterna CLI 11.07.2019
-        // ...beterna CLI 18.11.2018
         QtyLine_GT."Total Quantity" := QtyLine_GT.CalculateSummary(QtyLine_GT);
         QtyLine_GT.Insert();
     end;
 
     local procedure LocationFilterGOnAfterValidate()
     begin
-        StartFunction();
+        Calculate();
         //CurrPage.UPDATE;
     end;
 
@@ -1708,7 +1846,7 @@ page 5079307 "Whole Sale Availability"
             CurrentSeason_G := FashionSetup_GT."Current Sales Season"
         else
             Season_LT.Get(CurrentSeason_G);
-        StartFunction();
+        Calculate();
     end;
 
     local procedure OnlyNegatGOnPush()
@@ -1730,27 +1868,27 @@ page 5079307 "Whole Sale Availability"
 
     local procedure SalesOrderAnalysTypeGOnPush()
     begin
-        StartFunction();
+        Calculate();
     end;
 
     local procedure TheoInventoryAnalysTypeGOnPush()
     begin
-        StartFunction();
+        Calculate();
     end;
 
     local procedure AvailabilityAnalysTypeGOnPush()
     begin
-        StartFunction();
+        Calculate();
     end;
 
     local procedure InventoryAnalysTypeGOnPush()
     begin
-        StartFunction();
+        Calculate();
     end;
 
     local procedure OrderAnalysTypeGOnPush()
     begin
-        StartFunction();
+        Calculate();
     end;
 
     local procedure InventoryAnalysTypeGOnValidate()
@@ -1785,18 +1923,16 @@ page 5079307 "Whole Sale Availability"
     begin
         Clear(ItemNo2Filter);
 
-        //BEDAV CLI 16.12.15 ...
         //Herausfiltern der Hochkomma aus Filterstring
         Apostrophe_L := 39;
         ItemNoFilter := DelChr(ItemNoFilter, '=', Format(Apostrophe_L));
-        //... BEDAV CLI 16.12.15
 
         if ItemNoFilter <> '' then begin
             Item_LT.Get(ItemNoFilter);
             ItemNo2Filter := Item_LT."No. 2";
         end;
         if (ItemColour_G <> '') and (ItemNoFilter <> '') then
-            StartFunction();
+            Calculate();
 
         //CurrPage.SAVERECORD;
     end;
@@ -1808,11 +1944,9 @@ page 5079307 "Whole Sale Availability"
     begin
         Clear(ItemNoFilter);
 
-        //BEDAV CLI 16.12.15 ...
         //Herausfiltern der Hochkomma aus Filterstring
         Apostrophe_L := 39;
         ItemNo2Filter := DelChr(ItemNo2Filter, '=', Format(Apostrophe_L));
-        //... BEDAV CLI 16.12.15
 
         if ItemNo2Filter <> '' then begin
             Item_LT.Reset();
@@ -1825,7 +1959,7 @@ page 5079307 "Whole Sale Availability"
         end;
 
         if (ItemColour_G <> '') and (ItemNoFilter <> '') then
-            StartFunction();
+            Calculate();
 
         //CurrPage.SAVERECORD;
     end;
@@ -1833,7 +1967,7 @@ page 5079307 "Whole Sale Availability"
     local procedure ItemColourFilterOnAfterValidate()
     begin
         if (ItemColour_G <> '') and (ItemNoFilter <> '') then
-            StartFunction();
+            Calculate();
         CurrPage.Update(false);
     end;
 }

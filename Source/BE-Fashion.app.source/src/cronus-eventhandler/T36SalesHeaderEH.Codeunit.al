@@ -92,7 +92,8 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
     begin
         // beterna SFI 13.08.18 set modification fields
-        SalesHeaderFunctions_LC.SetModificationFieldsOnSalesHeader_FN(Rec);
+        if RunTrigger then
+            SalesHeaderFunctions_LC.SetModificationFieldsOnSalesHeader_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Promised Delivery Date', false, false)]

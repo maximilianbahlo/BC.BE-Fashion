@@ -21,7 +21,6 @@ codeunit 5232589 "Stock Value Entries Mgt."
     var
         FashionSetup_GT: Record "Fashion Setup";
         StockValueEntry_GT: Record "Stock Value Entry";
-        NextEntryNo_G: Integer;
 
     [Scope('OnPrem')]
     procedure InsertEntriesFromItemLedgerEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
@@ -37,15 +36,17 @@ codeunit 5232589 "Stock Value Entries Mgt."
 
     [Scope('OnPrem')]
     procedure InitGrossSalesValueEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
+    var
+        NextEntryNo_L: Integer;
     begin
-        NextEntryNo_G := 1;
+        NextEntryNo_L := 1;
         StockValueEntry_GT.Reset();
         StockValueEntry_GT.LockTable();
         if StockValueEntry_GT.FindLast() then
-            NextEntryNo_G := StockValueEntry_GT."Entry No." + 1;
+            NextEntryNo_L := StockValueEntry_GT."Entry No." + 1;
 
         StockValueEntry_GT.Init();
-        StockValueEntry_GT."Entry No." := NextEntryNo_G;
+        StockValueEntry_GT."Entry No." := NextEntryNo_L;
         StockValueEntry_GT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
         StockValueEntry_GT."Item No." := ItemLedgerEntry_PT."Item No.";
         StockValueEntry_GT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
@@ -250,9 +251,9 @@ codeunit 5232589 "Stock Value Entries Mgt."
 
                         // Hier können zu einem späteren Zeitpunkt die Differenzen behandelt werden zw. Abgebendem und empfangenden Lagerort....
                         // if TotalStockValue_L <> OldTotalStockValue_L then begin
-                            //...
-                            //...
-                            //...
+                        //...
+                        //...
+                        //...
                         // end;
                     end;
                 end;
@@ -311,18 +312,14 @@ codeunit 5232589 "Stock Value Entries Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure InsertEntriesFromReduction(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20])
+    procedure InsertEntriesFromReduction(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20]; var NextEntryNo_P: Integer)
     begin
         // VK-Lagerwertposten aus Brutto-Preisabschrift
-        NextEntryNo_G := 1;
         with StockValueEntry_GT do begin
-            Reset();
-            LockTable();
-            if FindLast() then
-                NextEntryNo_G := "Entry No." + 1;
 
             Init();
-            "Entry No." := NextEntryNo_G;
+            "Entry No." := NextEntryNo_P;
+            NextEntryNo_P := NextEntryNo_P + 1;
             "Posting Date" := PostingDate_P;
             "Item No." := ItemLedgerEntry_PT."Item No.";
             "Variant Code" := ItemLedgerEntry_PT."Variant Code";
@@ -340,17 +337,13 @@ codeunit 5232589 "Stock Value Entries Mgt."
             Expected := true;
             "Equation Location Code" := ItemLedgerEntry_PT."Equation Location Code";
             "Document No." := DocumentNo_P;
-            //BEDAV SF 22.04.15...
             "Size Run" := ItemLedgerEntry_PT."Size Run";
             Size := ItemLedgerEntry_PT.Size;
             Colour := ItemLedgerEntry_PT.Colour;
             "EAN-Code" := ItemLedgerEntry_PT."EAN-Code";
-            //...BEDAV SF 22.04.15
-            //beterna MTH 15.02.17...
             "Ident Numbers Type" := ItemLedgerEntry_PT."Ident Numbers Type";
             "Serial No." := ItemLedgerEntry_PT."Serial No.";
             "Lot No." := ItemLedgerEntry_PT."Lot No.";
-            //...beterna MTH 15.02.17
             Insert();
         end;
     end;
@@ -422,6 +415,54 @@ codeunit 5232589 "Stock Value Entries Mgt."
                         end;
                     until ItemApplicationEntry_LT.Next() = 0;
             end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var PriceMgtDetailLine_PT: Record "Price Management Detail Line"; PstdPriceManagement_PT: Record "Posted Price Management"; var NextStockValueEntryNo_P: Integer)
+    var
+        StockValueEntry_LT: Record "Stock Value Entry";
+        OldValuationPrice_L: Decimal;
+        NewValuationPrice_L: Decimal;
+    begin
+        // Insert stock value entries for posted price mgt detail line.
+        StockValueEntry_LT.Reset();
+        StockValueEntry_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_PT."Entry No.");
+        if not StockValueEntry_LT.IsEmpty() then begin
+            StockValueEntry_LT.CalcSums("Valuation Price");
+            OldValuationPrice_L := StockValueEntry_LT."Valuation Price";
+        end else
+            Clear(OldValuationPrice_L);
+
+        NewValuationPrice_L := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" - OldValuationPrice_L;
+
+        PriceMgtDetailLine_PT.Quantity := PriceMgtDetailLine_PT.Quantity + ItemLedgerEntry_PT."Remaining Quantity";
+
+        PriceMgtDetailLine_PT."Inventory Sales Value" := PriceMgtDetailLine_PT."Inventory Sales Value"
+                                                          + OldValuationPrice_L * ItemLedgerEntry_PT."Remaining Quantity";
+        PriceMgtDetailLine_PT."New Inventory Sales Value" := PriceMgtDetailLine_PT."New Inventory Sales Value"
+                                                              + (PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" * ItemLedgerEntry_PT."Remaining Quantity");
+
+        PriceMgtDetailLine_PT."Reduction Amount" := PriceMgtDetailLine_PT."Reduction Amount"
+                                                    - (NewValuationPrice_L * ItemLedgerEntry_PT."Remaining Quantity");
+
+        if NewValuationPrice_L <> 0 then
+            InsertEntriesFromReduction(ItemLedgerEntry_PT, WorkDate(), NewValuationPrice_L, PstdPriceManagement_PT."No.", NextStockValueEntryNo_P);
+    end;
+
+
+    procedure GetLastStockValueEntryNo(): Decimal
+    var
+        StockValueEntry_LT: Record "Stock Value Entry";
+    begin
+        // Get last stock value entry no
+        with StockValueEntry_LT do begin
+            Reset();
+            LockTable();
+            if FindLast() then
+                exit("Entry No." + 1)
+            else
+                exit(1);
+        end;
     end;
 }
 

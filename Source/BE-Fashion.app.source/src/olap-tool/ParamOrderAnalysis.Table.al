@@ -1,8 +1,8 @@
-table 5407645 "Param. Sales Order Analysis"
+table 5407649 "Param. Order Analysis"
 {
     // FN CLI 22.02.16 Objekt angelegt
 
-    Caption = 'Param. Sales Order Analysis';
+    Caption = 'Param. Order Analysis';
 
     fields
     {
@@ -13,27 +13,22 @@ table 5407645 "Param. Sales Order Analysis"
         field(2; "List ID"; Integer)
         {
             Caption = 'List ID';
-            TableRelation = "Dynamic Attribute Assigned"."Item No.";
         }
-        field(3; "Start Date"; Date)
+        field(3; "Delivery Date from"; Date)
         {
-            Caption = 'Start Date';
+            Caption = 'Delivery Date from';
         }
-        field(4; "End Date"; Date)
+        field(4; "Delivery Date to"; Date)
         {
-            Caption = 'End Date';
+            Caption = 'Delivery Date to';
         }
-        field(5; "Sort Order"; Option)
+        field(5; "Order Date from"; Date)
         {
-            Caption = 'Sort Order';
-            OptionCaption = 'ascending,descending';
-            OptionMembers = "ascending","descending";
+            Caption = 'Order Date from';
         }
-        field(6; "Sort Key"; Option)
+        field(6; "Order Date to"; Date)
         {
-            Caption = 'Sort Key';
-            OptionCaption = 'Item No.,Document No.,Customer No.,Agent,Shipment Date,Brand,Item Category,Main Waregroup';
-            OptionMembers = "Item No.","Document No.","Customer No.",Agent,"Shipment Date",Brand,"Item Category","Main Waregroup";
+            Caption = 'Order Date to';
         }
         field(7; Processed; Boolean)
         {
@@ -71,17 +66,9 @@ table 5407645 "Param. Sales Order Analysis"
         {
             Caption = 'Vendor Filter Text';
         }
-        field(18; "Customer Filter Text"; Text[250])
-        {
-            Caption = 'Customer Filter Text';
-        }
         field(19; "Order Type Filter Text"; Text[250])
         {
             Caption = 'Order Type Filter Text';
-        }
-        field(20; "Agent Filter Text"; Text[250])
-        {
-            Caption = 'Agent Filter Text';
         }
     }
 

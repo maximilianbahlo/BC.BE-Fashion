@@ -32,11 +32,11 @@ page 5138701 "Admeasurement Template List"
         }
         area(factboxes)
         {
-            part(Control5079200; "Attachment Preview Part")
+            part(Control5079200; "Fashion Doc. Preview Part")
             {
                 SubPageLink = "Source Table" = CONST(5138697),
                               "Source Field 1" = FIELD("Template Name"),
-                              "Show on Card" = CONST(true);
+                              "Default Picture" = CONST(true);
                 SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
             }
             systempart(Control1900383207; Links)

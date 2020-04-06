@@ -707,7 +707,7 @@ table 5407606 "In-Season Controlling Matrix"
             Editable = false;
             TableRelation = Campaign;
         }
-        field(523; "Campaign Description"; Text[50])
+        field(523; "Campaign Description"; Text[100])
         {
             CalcFormula = Lookup (Campaign.Description WHERE("No." = FIELD("Campaign No.")));
             Caption = 'Description';

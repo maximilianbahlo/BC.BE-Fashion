@@ -78,7 +78,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         RequestText_L: BigText;
         ResponseText_L: BigText;
         HttpMethod_L: Option GET,POST;
-        RequestFileName_L: Text;
+        RequestFileName_L: Text[250];
         URL_L: Text;
         ContentType_L: Text;
         ReceivedNoResponseErr: Label 'Received no response for %1.', Comment = '%1';
@@ -409,7 +409,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
         xPath_L := '//ParcelNo';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-            SalLine_GTT."Response - Tracking-ID" := DotNet_XmlNode_LC.InnerText()
+            SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'ParcelNo');
 
@@ -475,11 +475,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
@@ -491,11 +491,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                 SalTracking_GTT.Insert();
             end;
@@ -522,11 +522,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
@@ -538,11 +538,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                 SalTracking_GTT.Insert();
             end;
@@ -569,11 +569,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
@@ -585,11 +585,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                 SalTracking_GTT.Insert();
             end;
@@ -616,11 +616,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
@@ -632,11 +632,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                 SalTracking_GTT.Insert();
             end;
@@ -663,11 +663,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
@@ -679,11 +679,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                 SalTracking_GTT.Insert();
             end;
@@ -710,11 +710,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
@@ -726,11 +726,11 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := DotNet_XmlNode2_LC.InnerText();
+                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
                 SalTracking_GTT.Insert();
             end;
@@ -790,7 +790,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
     end;
 
-    local procedure GetDate(Date_P: Date): Text
+    local procedure GetDate(Date_P: Date): Text[250]
     begin
         exit(Format(Date_P, 0, '<Year4>-<Month,2>-<Day,2>') + 'T00:00:00');
     end;
@@ -859,27 +859,27 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
             until SalTracking_GTT.Next() = 0;
     end;
 
-    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Start, NodeName_P, '');
     end;
 
-    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EndinNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::"End", NodeName_P, '');
     end;
 
-    local procedure EmptyNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text)
+    local procedure EmptyNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Empty, NodeName_P, '');
     end;
 
-    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text; Value_P: Text)
+    local procedure ValueNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250]; Value_P: Text[250])
     begin
         InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Value, NodeName_P, Value_P);
     end;
 
-    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text; Value_P: Text)
+    local procedure InsNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; LineType_P: Integer; NodeName_P: Text[250]; Value_P: Text[250])
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin

@@ -3695,7 +3695,7 @@ codeunit 5407520 "Search Mgt."
     var
         PurchLine_LT: Record "Purchase Line";
         Copy_L: Boolean;
-        PurchaseOrderLbl: Label 'Purchase order %1';
+        PurchaseOrderLbl: Label 'Purchase Order %1';
     begin
         Copy_L := true;
 
@@ -3751,7 +3751,7 @@ codeunit 5407520 "Search Mgt."
         PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
         PurchLine_LT: Record "Purchase Line Archive";
         Copy_L: Boolean;
-        ArchivedPurchaseOrderLbl: Label 'Arch. purchase order %1', Comment = '%1';
+        ArchivedPurchaseOrderLbl: Label 'Arch. purchase Order %1', Comment = '%1';
     begin
         Copy_L := true;
 
@@ -3813,7 +3813,7 @@ codeunit 5407520 "Search Mgt."
         PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
-        PurchaseInvoiceLbl: Label 'Purchase invoice %1';
+        PurchaseInvoiceLbl: Label 'Purchase Invoice %1';
     begin
         Copy_L := true;
 
@@ -3887,7 +3887,7 @@ codeunit 5407520 "Search Mgt."
         PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
-        PostedPurchaseInvoiceLbl: Label 'Posted purchase invoice %1', Comment = '%1';
+        PostedPurchaseInvoiceLbl: Label 'Posted Purchase Invoice %1', Comment = '%1';
     begin
         Copy_L := true;
 
@@ -3960,7 +3960,7 @@ codeunit 5407520 "Search Mgt."
         PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
-        PurchaseReceiptLbl: Label 'Purchase receipt %1', Comment = '%1';
+        PurchaseReceiptLbl: Label 'Purchase Receipt %1', Comment = '%1';
     begin
         Copy_L := true;
 
@@ -4257,7 +4257,7 @@ codeunit 5407520 "Search Mgt."
         PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
-        PostedAdviceLbl: Label 'Posted advice %1', Comment = '%1';
+        PostedAdviceLbl: Label 'Posted Advice %1', Comment = '%1';
     begin
         Copy_L := true;
 
@@ -4422,7 +4422,7 @@ codeunit 5407520 "Search Mgt."
     var
         PurchLine_LT: Record "Purchase Line";
         Copy_L: Boolean;
-        PurchaseReturnOrderLbl: Label 'Purchase return order %1', Comment = '%1';
+        PurchaseReturnOrderLbl: Label 'Purchase Return Order %1', Comment = '%1';
     begin
         Copy_L := true;
 
@@ -4445,7 +4445,6 @@ codeunit 5407520 "Search Mgt."
         Window_G.Update(4, GettingPurchaseCreditMemosLbl);
 
         if Copy_L then
-
             InsertDocumentSearch(PurchHeader_PT."No.",
                                 DocumentSearch_PT."Document Type"::"Purchase Return Order",
                                 0,
@@ -4471,7 +4470,7 @@ codeunit 5407520 "Search Mgt."
     var
         ReturnShipmentLine_LT: Record "Return Shipment Line";
         Copy_L: Boolean;
-        PostedPurchaseReturnOrderLbl: Label 'Posted purchase return order %1', Comment = '%1';
+        PostedPurchaseReturnOrderLbl: Label 'Posted Purchase Return Order %1', Comment = '%1';
     begin
         Copy_L := true;
 
@@ -4493,7 +4492,6 @@ codeunit 5407520 "Search Mgt."
         Window_G.Update(4, GettingPostedPurchaseCreditMemosLbl);
 
         if Copy_L then
-
             InsertDocumentSearch(ReturnShipmentHeader_PT."No.",
                                 DocumentSearch_PT."Document Type"::"Posted Purchase Return Order",
                                 0,
@@ -4823,8 +4821,8 @@ codeunit 5407520 "Search Mgt."
     [Scope('OnPrem')]
     procedure InsertPurchHeader(var DocumentSearch_PT: Record "Document Search"; var PurchHeaderTemp_PT: Record "Purchase Header" temporary; RootDocNo_P: Code[20]; IsArchive_P: Boolean)
     var
-        PurchaseOrderLbl: Label 'Purchase order %1', Comment = '%1';
-        ArchivedPurchaseOrderLbl: Label 'Arch. purchase order %1', Comment = '%1';
+        PurchaseOrderLbl: Label 'Purchase Order %1', Comment = '%1';
+        ArchivedPurchaseOrderLbl: Label 'Arch. Purchase Order %1', Comment = '%1';
     begin
         DocumentSearch_PT.Init();
         DocumentSearch_PT."Document No." := RootDocNo_P;

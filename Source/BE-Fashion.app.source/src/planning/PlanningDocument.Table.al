@@ -34,7 +34,7 @@ table 5138642 "Planning Document"
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser".Code WHERE("Purchaser Y/N" = CONST(true));
         }
-        field(4; "Purchaser Name"; Text[30])
+        field(4; "Purchaser Name"; Text[50])
         {
             CalcFormula = Lookup ("Salesperson/Purchaser".Name WHERE(Code = FIELD("Purchaser Code")));
             Caption = 'Purchaser Name';

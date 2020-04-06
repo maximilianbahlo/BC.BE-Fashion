@@ -70,7 +70,7 @@ report 5079409 "Picking Document FN"
                 column(Name_ShippingAgent; ShippingAgent_GT.Name)
                 {
                 }
-                column(DocNoBarcodeNew; BarcodeTempBlob_GTT.Blob)
+                column(DocNoBarcodeNew; TempBarcodeTenantMedia_GTT.Content)
                 {
                 }
             }
@@ -138,10 +138,10 @@ report 5079409 "Picking Document FN"
                 column(Description_UnitofMeasure; UnitofMeasure_GT.Description)
                 {
                 }
-                column(Picture_Item; TempBlob_GTT.Blob)
+                column(Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
-                column(EANBarcode_WarehouseShipmentLine; EANBarcodeTempBlob_GTT.Blob)
+                column(EANBarcode_WarehouseShipmentLine; TempEANBarcodeTenantMedia_GTT.Content)
                 {
                 }
                 dataitem(WarehouseCommentLine2; "Integer")
@@ -176,6 +176,8 @@ report 5079409 "Picking Document FN"
                     FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                     BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                     RecRef_LTR: RecordRef;
+                    OutStream_L: OutStream; 
+                    InStream_L: InStream;
                 begin
                     if not UnitofMeasure_GT.Get("Unit of Measure Code") then
                         Clear(UnitofMeasure_GT);
@@ -185,16 +187,23 @@ report 5079409 "Picking Document FN"
                             Size := SizesAssigned_LT."Print Size";
 
                     //BEDAV SF 20.05.16...
-                    EANBarcodeTempBlob_GTT.Reset();
-                    EANBarcodeTempBlob_GTT.DeleteAll();
+                    Clear(EANBarcodeTempBlob_GC);
+                    TempEANBarcodeTenantMedia_GTT.Reset();
+                    TempEANBarcodeTenantMedia_GTT.DeleteAll();
                     if "EAN-Code" <> '' then begin
                         Clear(BarcodeScanMgt_LC);
-                        BarcodeScanMgt_LC.GenerateEANBarcodeFromString(EANBarcodeTempBlob_GTT,
+                        BarcodeScanMgt_LC.GenerateEANBarcodeFromString(EANBarcodeTempBlob_GC,
                                                                       "EAN-Code",
                                                                       true,
                                                                       300, //Width
                                                                       70 //Height
                                                                       );
+                        if EANBarcodeTempBlob_GC.HasValue() then begin
+                            EANBarcodeTempBlob_GC.CreateInStream(InStream_L);
+                            TempEANBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                            CopyStream(OutStream_L, InStream_L);
+                        end;
+
                     end;
 
                     //...BEDAV SF 20.05.16
@@ -204,11 +213,11 @@ report 5079409 "Picking Document FN"
                         EANBarcode_G := '';
 
                     // FN TB 12.08.14 ...
-                    Clear(TempBlob_GTT);
+                    Clear(TempBlob_GC);
                     Item_GT.Get("Item No.");
                     if PrintItemPicture_G then begin
                         RecRef_LTR.GetTable(Item_GT);
-                        if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
+                        if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then;
                     end;
                     // ... FN TB 12.08.14
                 end;
@@ -495,7 +504,7 @@ report 5079409 "Picking Document FN"
                 column(PrintFourthMatrixLine; PrintFourthMatrixLine_G)
                 {
                 }
-                column(MatrixLine_Picture_Item; TempBlob_GTT.Blob)
+                column(MatrixLine_Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
                 dataitem("Print Matrix Entry Loop"; "Integer")
@@ -556,6 +565,8 @@ report 5079409 "Picking Document FN"
                 var
                     FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    OutStream_L: OutStream; 
+                    InStream_L: InStream;
                 begin
                     if Number = 1 then
                         TempPrintMatrixContainer_GTT.FindSet()
@@ -573,15 +584,16 @@ report 5079409 "Picking Document FN"
 
                     // FN TB 12.08.14 ...
                     Item_GT.Get(TempPrintMatrixContainer_GTT."No.");
-                    Clear(TempBlob_GTT);
+                    Clear(TempBlob_GC);
+                    TempTenantMedia_GTT.Reset();
+                    TempTenantMedia_GTT.DeleteAll();
                     if PrintItemPicture_G then begin
                         RecRef_LTR.GetTable(Item_GT);
-                        if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                            //BEDAV HW 12.09.16...
-                            /*statt:
-                            Item_GT.CALCFIELDS(Picture);
-                            TempBlob_GTT.Blob := Item_GT.Picture;
-                            */
+                        if FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                            TempBlob_GC.CreateInStream(InStream_L);
+                            TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                            CopyStream(OutStream_L, InStream_L);
+                        end;
                     end;
                     // ... FN TB 12.08.14
 
@@ -602,6 +614,8 @@ report 5079409 "Picking Document FN"
                 FormatAddress_LC: Codeunit "Format Address Functions";
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                 // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
+                OutStream_L: OutStream; 
+                InStream_L: InStream;
             begin
                 FormatAddress_LC.WhsShipmentAddr_FN(ShipToAddr_G, "Warehouse Shipment Header", CustAddr_G);  //BEDAV HW 12.09.16 +CustAddr_G
 
@@ -612,15 +626,21 @@ report 5079409 "Picking Document FN"
                     Clear(ShippingAgent_GT);
 
                 //BEDAV SF 20.05.16...
-                BarcodeTempBlob_GTT.Reset();
-                BarcodeTempBlob_GTT.DeleteAll();
+                TempBarcodeTenantMedia_GTT.Reset();
+                TempBarcodeTenantMedia_GTT.DeleteAll();
+                Clear(BarcodeTempBlob_GC);                
                 Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GTT,
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
                                                                     "No.",
                                                                     false,
                                                                     1200, //Width
                                                                     300 //Height
                                                                     );
+                if BarcodeTempBlob_GC.HasValue() then begin    
+                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                end;
                 //...BEDAV SF 20.05.16
                 //STATT:
                 //DocNoBarcode_G := CreateVariantsandmore_LC.Code39("No.");
@@ -751,9 +771,12 @@ report 5079409 "Picking Document FN"
         UnitofMeasure_GT: Record "Unit of Measure";
         WarehouseShipmentLine_GT: Record "Warehouse Shipment Line";
         Item_GT: Record Item;
-        TempBlob_GTT: Record TempBlob temporary;
-        BarcodeTempBlob_GTT: Record TempBlob temporary;
-        EANBarcodeTempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempEANBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
+        BarcodeTempBlob_GC: Codeunit "Temp Blob";
+        EANBarcodeTempBlob_GC: Codeunit "Temp Blob";
         SizeFromComment_G: Code[10];
         ShipToAddr_G: array[8] of Text[50];
         EANBarcode_G: Text[20];

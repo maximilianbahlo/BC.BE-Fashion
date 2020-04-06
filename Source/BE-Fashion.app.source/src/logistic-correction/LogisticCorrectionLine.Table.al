@@ -140,7 +140,7 @@ table 5407654 "Logistic Correction Line"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(14; "Item Description"; Text[50])
+        field(14; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
@@ -175,7 +175,7 @@ table 5407654 "Logistic Correction Line"
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
         }
-        field(17; "Reason Description"; Text[50])
+        field(17; "Reason Description"; Text[100])
         {
             CalcFormula = Lookup ("Reason Code".Description WHERE(Code = FIELD("Reason Code")));
             Caption = 'Reason Description';

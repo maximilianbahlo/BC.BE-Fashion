@@ -1,5 +1,7 @@
 page 5232573 "Create Item Prices"
 {
+    // Create Purchase and Sales Prices from item card
+
     // beterna MTH 27.11.17 aus camano
 
     Caption = 'Create Item Prices';
@@ -246,7 +248,7 @@ page 5232573 "Create Item Prices"
                 trigger OnAction()
                 var
                     ItemVariant_LT: Record "Item Variant";
-                    PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
+                    CreateItemPricesMgt_LC: Codeunit "Create Item Prices Mgt.";
                 begin
                     if SizesAssigned_GT.Size <> '' then
                         SizeRunsAssigned_GT.TestField("Size Run");
@@ -263,8 +265,7 @@ page 5232573 "Create Item Prices"
                     ItemVariant_LT."Size Run" := SizeRunsAssigned_GT."Size Run";
                     ItemVariant_LT.Size := SizesAssigned_GT.Size;
 
-                    Clear(PriceManagementMgt_LC);
-                    PriceManagementMgt_LC.SetNewItemPrices(ItemVariant_LT, StartingDate_G, SalesPrice_GT, PurchasePrice_GT);
+                    CreateItemPricesMgt_LC.SetNewItemPrices(ItemVariant_LT, StartingDate_G, SalesPrice_GT, PurchasePrice_GT);
                 end;
             }
         }

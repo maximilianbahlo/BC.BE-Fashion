@@ -180,7 +180,7 @@ report 5079404 "Return Order Confirmation FN"
                     column(ExternalDocumentNo_SalesHeader; "Sales Header"."External Document No.")
                     {
                     }
-                    column(DocNoBarcode_HeaderNew; BarcodeTempBlob_GTT.Blob)
+                    column(DocNoBarcode_HeaderNew; TempBarcodeTenantMedia_GTT.Content)
                     {
                     }
                 }
@@ -409,7 +409,7 @@ report 5079404 "Return Order Confirmation FN"
                     column(ColourDescription_SalesLine; "Sales Line"."Colour Description")
                     {
                     }
-                    column(Picture_Item; TempBlob_GTT.Blob)
+                    column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(TotalLineAmount; TotalLineAmount_G)
@@ -491,6 +491,8 @@ report 5079404 "Return Order Confirmation FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                     begin
                         if Number = 1 then
                             SalesLine.Find('-')
@@ -507,17 +509,18 @@ report 5079404 "Return Order Confirmation FN"
                         SalesLineLineNo := "Sales Line"."Line No.";
 
                         // FN TB 12.08.14 ...
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if "Sales Line".Type = "Sales Line".Type::Item then begin
                             Item_GT.Get("Sales Line"."No.");
                             if PrintItemPicture_G then begin
-                                RecRef_LTR.GetTable(Item_GT);
-                                if not FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                    //BEDAV HW 12.09.16...
-                                    /*statt:
-                                      //Item_GT.CALCFIELDS(Picture);
-                                      //TempBlob_GTT.Blob := Item_GT.Picture;
-                                    */
-                                    //...BEDAV HW 12.09.16
+                                RecRef_LTR.GetTable(Item_GT);                                
+                                if FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
                             end;
                         end else
                             Clear(Item_GT);
@@ -864,7 +867,7 @@ report 5079404 "Return Order Confirmation FN"
                     column(MatrixLine_Sum; TempPrintMatrixContainer_GTT.Sum)
                     {
                     }
-                    column(MatrixLine_Item_Picture; TempBlob_GTT.Blob)
+                    column(MatrixLine_Item_Picture; TempTenantMedia_GTT.Content)
                     {
                     }
                     column(MatrixLine_LineAmountCaption; AmountLbl)
@@ -1060,6 +1063,8 @@ report 5079404 "Return Order Confirmation FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
+                        OutStream_L: OutStream; 
+                        InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
                         // FN TB 22.07.14 ...
@@ -1073,18 +1078,18 @@ report 5079404 "Return Order Confirmation FN"
                         end;
 
                         // FN TB 12.08.14 ...
-                        Clear(TempBlob_GTT);
+                        Clear(TempBlob_GC);
+                        TempTenantMedia_GTT.Reset();
+                        TempTenantMedia_GTT.DeleteAll();
                         if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then begin
                             Item_GT.Get(TempPrintMatrixContainer_GTT."No.");
                             if PrintItemPicture_G then begin
                                 RecRef_LTR.GetTable(Item_GT);
-                                if not FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT, RecRef_LTR) then;
-                                    //BEDAV HW 12.09.16...
-                                    /*statt:
-                                      //Item_GT.CALCFIELDS(Picture);
-                                      //TempBlob_GTT.Blob := Item_GT.Picture;
-                                    */
-                                    //...BEDAV HW 12.09.16
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
                             end;
                         end else begin
                             Clear(Item_GT);
@@ -1334,6 +1339,8 @@ report 5079404 "Return Order Confirmation FN"
                 SalesPost: Codeunit "Sales-Post";
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                 Language_LC: Codeunit Language;
+                InStream_L: InStream;
+                OutStream_L: OutStream;
             begin
                 // FN TB 22.07.14 ...
                 Customer_GT.Get("Sell-to Customer No.");
@@ -1431,15 +1438,21 @@ report 5079404 "Return Order Confirmation FN"
                 // ... FN TB 22.07.14
 
                 // BEDAV SF 20.05.16...
-                BarcodeTempBlob_GTT.Reset();
-                BarcodeTempBlob_GTT.DeleteAll();
                 Clear(BarcodeScanMgt_LC);
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GTT,
+                Clear(BarcodeTempBlob_GC);
+                TempBarcodeTenantMedia_GTT.Reset();
+                TempBarcodeTenantMedia_GTT.DeleteAll();
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
                                                                     "No.",
                                                                     false,
                                                                     1200, //Width
                                                                     300 //Height
                                                                     );
+                if BarcodeTempBlob_GC.HasValue() then begin
+                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                end;
                 //...BEDAV SF 20.05.16
             end;
         }
@@ -1599,9 +1612,11 @@ report 5079404 "Return Order Confirmation FN"
         TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
         Customer_GT: Record Customer;
         Item_GT: Record Item;
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
         CurrExchRate: Record "Currency Exchange Rate";
-        BarcodeTempBlob_GTT: Record TempBlob temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
+        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         SalesCountPrinted: Codeunit "Sales-Printed";
         FormatAddr: Codeunit "Format Address";
         SegManagement: Codeunit SegManagement;

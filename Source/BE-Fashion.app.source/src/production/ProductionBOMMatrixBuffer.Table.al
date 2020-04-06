@@ -75,7 +75,7 @@ table 5138664 "Production BOM Matrix Buffer"
         {
             Caption = 'Entry No. Size';
         }
-        field(503; "Item Description"; Text[50])
+        field(503; "Item Description"; Text[100])
         {
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Ingredient No.")));
             Caption = 'Item Description';

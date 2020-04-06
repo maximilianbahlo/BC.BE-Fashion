@@ -849,21 +849,6 @@ codeunit 5079473 "Ident No. Mgmt."
             ReservationEntry_LT.Delete(true);
     end;
 
-    [Scope('OnPrem')]
-    procedure ShowBarcode(IdentCard_PT: Record "Ident Card")
-    var
-        TempBlob_LTT: Record TempBlob temporary;
-        BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
-        AttachmentPreviewPart_LP: Page "Attachment Preview Part";
-    begin
-        BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(TempBlob_LTT, IdentCard_PT."No.", false, 500, 150);
-        if TempBlob_LTT.Blob.HasValue() then
-            TempBlob_LTT.CalcFields(Blob);
-
-        AttachmentPreviewPart_LP.SetPictureFromTempBlob(TempBlob_LTT);
-        AttachmentPreviewPart_LP.RunModal();
-    end;
-
     local procedure CreateIdentCard(ItemJournalLine_PT: Record "Item Journal Line")
     var
         IdentCard_LT: Record "Ident Card";

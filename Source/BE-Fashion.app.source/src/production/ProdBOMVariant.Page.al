@@ -111,7 +111,7 @@ page 5079428 "Prod. BOM Variant"
         }
         area(factboxes)
         {
-            part("<Item Picture Part>"; "Item Picture Part")
+            part("<Item Picture Part>"; "Item Picture")
             {
                 SubPageLink = "No." = FIELD("Model No.");
                 SubPageView = SORTING("No.");

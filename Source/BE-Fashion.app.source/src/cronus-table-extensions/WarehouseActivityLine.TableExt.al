@@ -140,7 +140,7 @@ tableextension 5232573 "Warehouse Activity Line Ext" extends "Warehouse Activity
                 // ...Fashion WHS
             end;
         }
-        field(5232656; "Create from user"; Code[20])
+        field(5232656; "Create from user"; Code[50])
         {
             Caption = 'Create from user';
             Description = 'FN WHS';

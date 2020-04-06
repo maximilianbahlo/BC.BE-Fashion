@@ -1116,124 +1116,125 @@ codeunit 5138647 "Planning Functions"
         if CurrentView_PT."Planning Document Level" > 5 then
             PlanView_RT.SetFilter("Index 6", IndexFilter6_R);
 
-        if Direction_P = 1 then begin        //### nächsthöhere Ebene
+        case Direction_P of
+            1:
+                //### nächsthöhere Ebene
+                begin
+                    PlanView_RT.SetRange("Planning Document Level", Vert_L - Direction_P);
 
-            PlanView_RT.SetRange("Planning Document Level", Vert_L - Direction_P);
+                    //### autom. Filterung bei Ebenenwechsel
+                    if PlanDoc_PT."Auto Filter On Level Changing" then
+                        case CurrentView_PT."Planning Document Level" of
+                            1:
+                                begin
+                                    Clear(IndexFilter1_R);
+                                    PlanView_RT.SetRange("Index 1");
+                                end;
+                            2:
+                                if not DateFilterActivated_R then begin
+                                    Clear(IndexFilter1_R);
+                                    PlanView_RT.SetRange("Index 1");
+                                    Clear(IndexFilter2_R);
+                                    PlanView_RT.SetRange("Index 2");
+                                end else begin
+                                    Clear(IndexFilter2_R);
+                                    PlanView_RT.SetRange("Index 2");
+                                end;
+                            3:
+                                if not DateFilterActivated_R then begin
+                                    Clear(IndexFilter2_R);
+                                    PlanView_RT.SetRange("Index 2");
+                                    Clear(IndexFilter3_R);
+                                    PlanView_RT.SetRange("Index 3");
+                                end else begin
+                                    Clear(IndexFilter3_R);
+                                    PlanView_RT.SetRange("Index 3");
+                                end;
+                            4:
+                                if not DateFilterActivated_R then begin
+                                    Clear(IndexFilter3_R);
+                                    PlanView_RT.SetRange("Index 3");
+                                    Clear(IndexFilter4_R);
+                                    PlanView_RT.SetRange("Index 4");
+                                end else begin
+                                    Clear(IndexFilter4_R);
+                                    PlanView_RT.SetRange("Index 4");
+                                end;
+                            5:
+                                if not DateFilterActivated_R then begin
+                                    Clear(IndexFilter4_R);
+                                    PlanView_RT.SetRange("Index 4");
+                                    Clear(IndexFilter5_R);
+                                    PlanView_RT.SetRange("Index 5");
+                                end else begin
+                                    Clear(IndexFilter5_R);
+                                    PlanView_RT.SetRange("Index 5");
+                                end;
+                            6:
+                                begin
+                                    Clear(IndexFilter5_R);
+                                    PlanView_RT.SetRange("Index 5");
+                                    Clear(IndexFilter6_R);
+                                    PlanView_RT.SetRange("Index 6");
+                                end;
+                        end
+                    else begin
 
-            //### autom. Filterung bei Ebenenwechsel
-            if PlanDoc_PT."Auto Filter On Level Changing" then
-                case CurrentView_PT."Planning Document Level" of
-                    1:
-                        begin
-                            Clear(IndexFilter1_R);
+                        //### alte Filter verwerfen
+                        if CurrentView_PT."Planning Document Level" < 2 then begin
+                            IndexFilter1_R := '';
                             PlanView_RT.SetRange("Index 1");
+                            if QuickAccess_R = 2 then
+                                QuickAccess_R := QuickAccess_R::" ";
                         end;
-                    2:
-                        if not DateFilterActivated_R then begin
-                            Clear(IndexFilter1_R);
-                            PlanView_RT.SetRange("Index 1");
-                            Clear(IndexFilter2_R);
+                        if CurrentView_PT."Planning Document Level" < 3 then begin
+                            IndexFilter2_R := '';
                             PlanView_RT.SetRange("Index 2");
-                        end else begin
-                            Clear(IndexFilter2_R);
-                            PlanView_RT.SetRange("Index 2");
+                            if QuickAccess_R = 3 then
+                                QuickAccess_R := QuickAccess_R::" ";
                         end;
-                    3:
-                        if not DateFilterActivated_R then begin
-                            Clear(IndexFilter2_R);
-                            PlanView_RT.SetRange("Index 2");
-                            Clear(IndexFilter3_R);
+                        if CurrentView_PT."Planning Document Level" < 4 then begin
+                            IndexFilter3_R := '';
                             PlanView_RT.SetRange("Index 3");
-                        end else begin
-                            Clear(IndexFilter3_R);
-                            PlanView_RT.SetRange("Index 3");
+                            if QuickAccess_R = 4 then
+                                QuickAccess_R := QuickAccess_R::" ";
                         end;
-                    4:
-                        if not DateFilterActivated_R then begin
-                            Clear(IndexFilter3_R);
-                            PlanView_RT.SetRange("Index 3");
-                            Clear(IndexFilter4_R);
+                        if CurrentView_PT."Planning Document Level" < 5 then begin
+                            IndexFilter4_R := '';
                             PlanView_RT.SetRange("Index 4");
-                        end else begin
-                            Clear(IndexFilter4_R);
-                            PlanView_RT.SetRange("Index 4");
+                            if QuickAccess_R = 5 then
+                                QuickAccess_R := QuickAccess_R::" ";
                         end;
-                    5:
-                        if not DateFilterActivated_R then begin
-                            Clear(IndexFilter4_R);
-                            PlanView_RT.SetRange("Index 4");
-                            Clear(IndexFilter5_R);
+                        if CurrentView_PT."Planning Document Level" < 6 then begin
+                            IndexFilter5_R := '';
                             PlanView_RT.SetRange("Index 5");
-                        end else begin
-                            Clear(IndexFilter5_R);
-                            PlanView_RT.SetRange("Index 5");
+                            if QuickAccess_R = 6 then
+                                QuickAccess_R := QuickAccess_R::" ";
                         end;
-                    6:
-                        begin
-                            Clear(IndexFilter5_R);
-                            PlanView_RT.SetRange("Index 5");
-                            Clear(IndexFilter6_R);
+                        if CurrentView_PT."Planning Document Level" < 7 then begin
+                            IndexFilter6_R := '';
                             PlanView_RT.SetRange("Index 6");
+                            if QuickAccess_R = 7 then
+                                QuickAccess_R := QuickAccess_R::" ";
                         end;
-                end
-            else begin
+                    end;
 
-                //### alte Filter verwerfen
-                if CurrentView_PT."Planning Document Level" < 2 then begin
-                    IndexFilter1_R := '';
-                    PlanView_RT.SetRange("Index 1");
-                    if QuickAccess_R = 2 then
-                        QuickAccess_R := QuickAccess_R::" ";
-                end;
-                if CurrentView_PT."Planning Document Level" < 3 then begin
-                    IndexFilter2_R := '';
-                    PlanView_RT.SetRange("Index 2");
-                    if QuickAccess_R = 3 then
-                        QuickAccess_R := QuickAccess_R::" ";
-                end;
-                if CurrentView_PT."Planning Document Level" < 4 then begin
-                    IndexFilter3_R := '';
-                    PlanView_RT.SetRange("Index 3");
-                    if QuickAccess_R = 4 then
-                        QuickAccess_R := QuickAccess_R::" ";
-                end;
-                if CurrentView_PT."Planning Document Level" < 5 then begin
-                    IndexFilter4_R := '';
-                    PlanView_RT.SetRange("Index 4");
-                    if QuickAccess_R = 5 then
-                        QuickAccess_R := QuickAccess_R::" ";
-                end;
-                if CurrentView_PT."Planning Document Level" < 6 then begin
-                    IndexFilter5_R := '';
-                    PlanView_RT.SetRange("Index 5");
-                    if QuickAccess_R = 6 then
-                        QuickAccess_R := QuickAccess_R::" ";
-                end;
-                if CurrentView_PT."Planning Document Level" < 7 then begin
-                    IndexFilter6_R := '';
-                    PlanView_RT.SetRange("Index 6");
-                    if QuickAccess_R = 7 then
-                        QuickAccess_R := QuickAccess_R::" ";
-                end;
-            end;
+                    PlanView_RT.SetRange("Planning Document Level", Vert_L - Direction_P);
 
-            PlanView_RT.SetRange("Planning Document Level", Vert_L - Direction_P);
-
-            //### ist die Ebene eine Datumsebene, dann wird der Datumsfilter übergeben
-            //### (alle Ebenen sind immer entweder mit Datum oder alle ohne Datum)
-            if DateFilterActivated_R then
-                if PlanDocLevel_LT."Activate Date Level" then
-                    PlanView_RT.SetFilter(Date, '<>%1', 0D)
-                else begin
-                    DateFilterActivated_R := false;
-                    PlanView_RT.SetRange(Date, 0D);
-                end
-            else
-                PlanView_RT.SetRange(Date, 0D);
-        end
-
-        else
-            if Direction_P = 0 then //### Start
+                    //### ist die Ebene eine Datumsebene, dann wird der Datumsfilter übergeben
+                    //### (alle Ebenen sind immer entweder mit Datum oder alle ohne Datum)
+                    if DateFilterActivated_R then
+                        if PlanDocLevel_LT."Activate Date Level" then
+                            PlanView_RT.SetFilter(Date, '<>%1', 0D)
+                        else begin
+                            DateFilterActivated_R := false;
+                            PlanView_RT.SetRange(Date, 0D);
+                        end
+                    else
+                        PlanView_RT.SetRange(Date, 0D);
+                end;
+            0:
+                //### Start
                 if DateFilterActivated_R then
                     if DateFilter_P <> '' then
                         PlanView_RT.SetFilter(Date, DateFilter_P)
@@ -1273,7 +1274,7 @@ codeunit 5138647 "Planning Functions"
                 else
                     PlanView_RT.SetRange(Date, 0D);
             end;
-
+        end;
         // ### nur, wenn es auch wirklich diese Ebene gibt, werden die Filter auch gesetzt, damit
         // ### sparen wir uns das Zurücksetzen im Fehlerfall
         if PlanView_RT.FindFirst() then begin

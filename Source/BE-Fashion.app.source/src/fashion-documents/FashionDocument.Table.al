@@ -34,20 +34,16 @@ table 5232722 "Fashion Document"
         field(4; "Storage Type"; Option)
         {
             Caption = 'Storage Type';
-            OptionCaption = 'Embedded,Disk File,Exchange Storage,Hyperlink';
-            OptionMembers = Embedded,"Disk File","Exchange Storage",Hyperlink;
+            OptionCaption = 'Embedded,External';
+            OptionMembers = Embedded,External;
         }
         field(5; "Storage Pointer"; Text[250])
-        {
+        {   // #todo rename url
             Caption = 'Storage Pointer';
         }
         field(6; "File Name"; Text[150])
         {
             Caption = 'File Name';
-        }
-        field(7; "File Extension"; Text[250])
-        {
-            Caption = 'File Extension';
         }
         field(8; "Original File Name"; Text[150])
         {
@@ -122,7 +118,6 @@ table 5232722 "Fashion Document"
                     end else
                         Colour_LT.Get("Colour Code");
 
-                // beterna DAN 18.05.17..
                 if "Show in Colours Assigned" and ("Colour Code" = '') then
                     Error(FieldMustNotBeSetErr, FieldCaption("Show in Colours Assigned"));
             end;
@@ -135,43 +130,39 @@ table 5232722 "Fashion Document"
         {
             Caption = 'Delete Not Allowed';
         }
-        field(18; "Show on Card"; Boolean)
+        field(18; "Default Picture"; Boolean)
         {
-            Caption = 'Show on Card';
+            Caption = 'Default Picture';
 
             trigger OnValidate()
             var
                 FashionDocument_LT: Record "Fashion Document";
                 FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures of type *.jpg and *.png.', Comment = '%1';
+                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
             begin
-                if "Show on Card" then
-                    // beterna DAN 18.05.17..
-                    //IF (UPPERCASE("File Extension") <> 'JPG') AND (UPPERCASE("File Extension") <> 'PNG') THEN
-                    if not IsPicture() then
-                        // ..beterna DAN 18.05.17
-                        Error(OptionNotAllowedErr, FieldCaption("Show on Card"));
+                if "Default Picture" then
+                    if not FashionDocumentMgt_LC.IsPicture(Rec) then
+                        Error(OptionNotAllowedErr, FieldCaption("Default Picture"));
 
-                    "Use for Scrolling" := true;  //beterna DAN 27.07.17
+                // Picture on Item card must always be used for scroling
+                "Use for Factbox Scrolling" := true;
 
-                if "Show on Card" then begin
+                // Reset "Show in Item Card" for all other pictures
+                if "Default Picture" then begin
                     FashionDocument_LT.Reset();
-                    // beterna CLI 05.11.2018 #1062...
-                    //FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
                     FashionDocument_LT.SetCurrentKey("Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table");
-                    // ...beterna CLI 05.11.2018
                     FashionDocument_LT.SetFilter("Entry No.", '<>%1', "Entry No.");
                     FashionDocument_LT.SetRange("Source Table", "Source Table");
                     FashionDocument_LT.SetRange("Source Field 1", "Source Field 1");
                     FashionDocument_LT.SetRange("Source Field 2", "Source Field 2");
                     FashionDocument_LT.SetRange("Source Field 3", "Source Field 3");
                     FashionDocument_LT.SetRange("Source Field 4", "Source Field 4");
-                    FashionDocument_LT.SetRange("Show on Card", true);
+                    FashionDocument_LT.SetRange("Default Picture", true);
                     if not FashionDocument_LT.IsEmpty() then
-                        FashionDocument_LT.ModifyAll("Show on Card", false);
+                        FashionDocument_LT.ModifyAll("Default Picture", false);
                 end;
 
-                //BEDAV DAN 11.11.16 MediaSet auf Artikel pflegen (Funktion prüft passende Tabellen)
+                // Update media field on source table
                 FashionDocumentMgt_LC.UpdateMediaOnSourceTable(Rec);
             end;
         }
@@ -183,13 +174,12 @@ table 5232722 "Fashion Document"
             trigger OnValidate()
             var
                 FashionDocTypesAssigned_LT: Record "Fashion Doc. Types Assigned";
+                FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
             begin
-                // beterna DAN 18.05.17..
-                "Use for Scrolling" := false;
-                if IsPicture() then
+                "Use for Factbox Scrolling" := false;
+                if FashionDocumentMgt_LC.IsPicture(Rec) then
                     if FashionDocTypesAssigned_LT.Get("Source Table", "Attachment Type") then
-                        "Use for Scrolling" := FashionDocTypesAssigned_LT."Set Use for Scrolling";
-                // ..beterna DAN 18.05.17
+                        "Use for Factbox Scrolling" := FashionDocTypesAssigned_LT."Set Use for Factbox Scrolling";
             end;
         }
         field(20; "Attachment Type Description"; Text[50])
@@ -223,18 +213,16 @@ table 5232722 "Fashion Document"
         field(25; "Show in Colours Assigned"; Boolean)
         {
             Caption = 'Show in Colours Assigned';
-            Description = '#896';
 
             trigger OnValidate()
             var
                 FashionDocument_LT: Record "Fashion Document";
                 FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures of type *.jpg and *.png.', Comment = '%1';
+                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
                 ChooseColourCodeErr: Label 'Please choose Colour Code first.';
             begin
-                //beterna DAN 18.05.17
                 if "Show in Colours Assigned" then begin
-                    if not IsPicture() then
+                    if not FashionDocumentMgt_LC.IsPicture(Rec) then
                         Error(OptionNotAllowedErr, FieldCaption("Show in Colours Assigned"));
 
                     if "Colour Code" = '' then
@@ -251,37 +239,40 @@ table 5232722 "Fashion Document"
                     FashionDocument_LT.SetRange("Colour Code", "Colour Code");
                     FashionDocument_LT.SetRange("Show in Colours Assigned", true);
                     if not FashionDocument_LT.IsEmpty() then
-                        FashionDocument_LT.ModifyAll("Show on Card", false);
+                        FashionDocument_LT.ModifyAll("Default Picture", false);
                 end;
 
-                FashionDocumentMgt_LC.UpdateMediaItemColour(Rec);
+                // Update media field on colours assigned table
+                FashionDocumentMgt_LC.UpdateMediaOnColoursAssigned(Rec);
             end;
         }
-        field(26; "Use for Scrolling"; Boolean)
+        field(26; "Use for Factbox Scrolling"; Boolean)
         {
             Caption = 'Use for Scrolling';
-            Description = '#896';
+            InitValue = false;
 
             trigger OnValidate()
             var
+                FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                 OnlyAllowedForTypeErr: Label 'The option ''%1'' is only allowed for pictures of type *.jpg and *.png.', Comment = '%1';
             begin
-                //beterna DAN 18.05.17
-                if "Use for Scrolling" then
-                    if not IsPicture() then
-                        Error(OnlyAllowedForTypeErr, FieldCaption("Use for Scrolling"));
+                if "Use for Factbox Scrolling" then
+                    if not FashionDocumentMgt_LC.IsPicture(Rec) then
+                        Error(OnlyAllowedForTypeErr, FieldCaption("Use for Factbox Scrolling"));
             end;
+        }
+        field(27; Media; Media)
+        {
+            Caption = 'Media';
         }
         field(100; "Item Filter"; Code[20])
         {
             Caption = 'Artikelfilter';
-            Description = '#896';
             FieldClass = FlowFilter;
         }
         field(101; "Colour Filter"; Code[10])
         {
             Caption = 'Farbfilter';
-            Description = '#896';
             FieldClass = FlowFilter;
         }
         field(5032700; "Tracking-ID"; Text[30])
@@ -297,10 +288,10 @@ table 5232722 "Fashion Document"
         {
             Clustered = true;
         }
-        key(Key2; "Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4")
+        key(Key2; "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table")
         {
         }
-        key(Key3; "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table")
+        key(Key3; "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table", "Default Picture", "Show in Colours Assigned", "Output Sequence")
         {
         }
     }
@@ -310,20 +301,13 @@ table 5232722 "Fashion Document"
     }
 
     trigger OnDelete()
-    // var
-    //     WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
         TestField("Delete Not Allowed", false);
-
-        // beterna OST 12.01.18
-        // jetzt über Events
-        // WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec,xRec,'');//BEDAV bg SF 17.04.15
     end;
 
     trigger OnInsert()
     var
         FashionDocument_LT: Record "Fashion Document";
-        // WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
         if "Entry No." = 0 then begin
             FashionDocument_LT.LockTable();
@@ -336,97 +320,13 @@ table 5232722 "Fashion Document"
         "Last Date Modified" := Today();
         "Last Time Modified" := Time();
         "Last User Modified" := UserId();
-
-        // beterna OST 12.01.18
-        // jetzt über Events
-        // WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec,xRec,'');//BEDAV bg SF 17.04.15
     end;
 
     trigger OnModify()
-    // var
-    //     WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
         "Last Date Modified" := Today();
         "Last Time Modified" := Time();
         "Last User Modified" := UserId();
-
-        // beterna OST 12.01.18
-        // jetzt über Events
-        // WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec,xRec,'');//BEDAV bg SF 17.04.15
-    end;
-
-    [Scope('OnPrem')]
-    procedure SetSourceFromOption(SourceArray_P: array[4, 3] of Text; TableNo_P: Integer)
-    var
-        i: Integer;
-    begin
-        //Setzt Source Felder anhand übergebenem Array aus der Page
-        //TODO prüfen der andern Source Field Felder
-        for i := 1 to ArrayLen(SourceArray_P) do
-            case i of
-                1:
-                        //"Source Field 1 Name" := SourceArray_P[i][1];
-                        //"Source Field 1 Caption" := SourceArray_P[i][2];
-                        "Source Field 1" := SourceArray_P[i] [3];
-                2:
-                        //"Source Field 2 Name" := SourceArray_P[i][1];
-                        //"Source Field 2 Caption" := SourceArray_P[i][2];
-                        "Source Field 2" := SourceArray_P[i] [3];
-                3:
-                        //"Source Field 3 Name" := SourceArray_P[i][1];
-                        //"Source Field 3 Caption" := SourceArray_P[i][2];
-                        "Source Field 3" := SourceArray_P[i] [3];
-                4:
-                        //"Source Field 4 Name" := SourceArray_P[i][1];
-                        //"Source Field 4 Caption" := SourceArray_P[i][2];
-                        "Source Field 4" := SourceArray_P[i] [3];
-            end;
-
-        "Source Table" := TableNo_P;
-    end;
-
-    [Scope('OnPrem')]
-    procedure SetSourceFromRecRef(RecRef_PRR: RecordRef; var FashionDocument_PT: Record "Fashion Document")
-    var
-        ConfigValidateManagement_LC: Codeunit "Config. Validate Management";
-        FieldRef_LFR: FieldRef;
-        KeyRef_LKR: KeyRef;
-        i: Integer;
-        Value_L: Text;
-        OptionValue_L: Integer;
-    begin
-        //Setzt Source Felder anhand übergebenem RecRef
-        FashionDocument_PT."Source Table" := RecRef_PRR.Number();
-
-        KeyRef_LKR := RecRef_PRR.KeyIndex(1);
-
-        for i := 1 to KeyRef_LKR.FieldCount() do begin
-            FieldRef_LFR := KeyRef_LKR.FieldIndex(i);
-            case Format(FieldRef_LFR.Type()) of
-                'Option':
-                    begin
-                        OptionValue_L := ConfigValidateManagement_LC.GetOptionNo(Format(FieldRef_LFR.Value()), FieldRef_LFR);
-                        Value_L := Format(OptionValue_L);
-                    end;
-                else
-                    Value_L := Format(FieldRef_LFR.Value());
-            end;
-            case i of
-                1:
-                    FashionDocument_PT."Source Field 1" := Value_L;
-                2:
-                    FashionDocument_PT."Source Field 2" := Value_L;
-                3:
-                    FashionDocument_PT."Source Field 3" := Value_L;
-                4:
-                    FashionDocument_PT."Source Field 4" := Value_L;
-            end;
-        end;
-    end;
-
-    procedure IsPicture(): Boolean
-    begin
-        exit((UpperCase("File Extension") = 'JPG') or (UpperCase("File Extension") = 'PNG'));
     end;
 }
 

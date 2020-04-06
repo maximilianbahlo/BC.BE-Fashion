@@ -11,11 +11,11 @@ pageextension 5407719 "Physical Inventory Order Ext" extends "Physical Inventory
 
                 trigger OnAction()
                 var
-                    PostPhysInvtOrderHeader_LT: Record "Post. Phys. Invt. Order Header";
+                    PstdPhysInvtOrderHdr_LT: Record "Pstd. Phys. Invt. Order Hdr";
                     TempPhysInventoryDeviances_LP: Page "Phys. Inventory Deviances";
                 begin
                     Clear(TempPhysInventoryDeviances_LP);
-                    TempPhysInventoryDeviances_LP.SetSourceTypeAndDocFast(Rec, PostPhysInvtOrderHeader_LT, 1);
+                    TempPhysInventoryDeviances_LP.SetSourceTypeAndDocFast(Rec, PstdPhysInvtOrderHdr_LT, 1);
                     TempPhysInventoryDeviances_LP.Run();
                 end;
             }

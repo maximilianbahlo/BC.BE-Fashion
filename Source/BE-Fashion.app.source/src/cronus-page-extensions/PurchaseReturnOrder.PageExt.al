@@ -65,7 +65,7 @@ pageextension 5407882 "Purchase Return Order Ext" extends "Purchase Return Order
         }
         addfirst(factboxes)
         {
-            part(Control5079207; "Item Picture Part")
+            part(Control5079207; "Item Picture")
             {
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");

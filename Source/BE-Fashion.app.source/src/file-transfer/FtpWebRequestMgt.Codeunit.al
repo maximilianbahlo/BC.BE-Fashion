@@ -66,16 +66,16 @@ codeunit 5407596 "Ftp Web Request Mgt."
         FileStream.CopyTo(FtpWebRequest.GetRequestStream());
     end;
 
-    procedure AddBodyBlob(var TempBlob: Record TempBlob temporary)
+    procedure AddBodyBlob(var TempBlob: Codeunit "Temp Blob")
     var
         RequestStr: DotNet Stream;
         BlobStr: InStream;
     begin
-        if not TempBlob.Blob.HasValue() then
+        if not TempBlob.HasValue() then
             exit;
 
         RequestStr := FtpWebRequest.GetRequestStream();
-        TempBlob.Blob.CreateInStream(BlobStr);
+        TempBlob.CreateInStream(BlobStr);
         CopyStream(RequestStr, BlobStr);
         RequestStr.Flush();
         RequestStr.Close();

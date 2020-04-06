@@ -58,13 +58,16 @@ table 5079336 "Document Commission Line"
             TableRelation = Commission;
 
             trigger OnValidate()
+            var
+                User: Record User;
             begin
                 "Commission %" := 0;
 
                 if not "Manual Commission" then begin
                     "Manual Commission" := true;
                     "Changing Date" := CurrentDateTime();
-                    "Changed by" := UserId();
+                    User.Get(UserSecurityId());
+                    "Changed by" := User."User Name";
                 end else
                     if "Original Commission Code" = "Commission Code" then begin
                         "Manual Commission" := false;
@@ -80,13 +83,16 @@ table 5079336 "Document Commission Line"
             Caption = 'Commission %';
 
             trigger OnValidate()
+            var
+                USer: Record User;
             begin
                 "Commission Code" := '';
 
                 if not "Manual Commission" then begin
                     "Manual Commission" := true;
                     "Changing Date" := CurrentDateTime();
-                    "Changed by" := UserId();
+                    User.Get(UserSecurityId());
+                    "Changed by" := User."User Name";
                 end else
                     if "Original Commission %" = "Commission %" then begin
                         "Manual Commission" := false;
@@ -118,7 +124,7 @@ table 5079336 "Document Commission Line"
         field(100; "Changed by"; Code[50])
         {
             Caption = 'Changed by';
-            TableRelation = User;
+            TableRelation = User."User Name";
         }
         field(101; "Changing Date"; DateTime)
         {

@@ -33,7 +33,7 @@ table 5079327 "Commission Calculation Header"
             Caption = 'Created by User';
             Editable = false;
         }
-        field(5; "Agent No."; Code[10])
+        field(5; "Agent No."; Code[20])
         {
             Caption = 'Agent No.';
             TableRelation = Agent.Code;

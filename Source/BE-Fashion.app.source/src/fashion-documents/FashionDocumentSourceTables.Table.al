@@ -14,23 +14,11 @@ table 5232724 "Fashion Document Source Tables"
             NotBlank = true;
             TableRelation = Object.ID WHERE(Type = CONST(Table));
         }
-        field(2; "Path per Record Key"; Boolean)
-        {
-            Caption = 'Path per Record Key';
-        }
         field(3; "Document Storage Type"; Option)
         {
             Caption = 'Attachment Storage Type';
             OptionCaption = 'Embedded,Disk File,,Hyperlink';
             OptionMembers = Embedded,"Disk File",,Hyperlink;
-        }
-        field(4; "Path for Attachments"; Text[250])
-        {
-            Caption = 'Path for Attachments';
-        }
-        field(5; "Save with original file name"; Boolean)
-        {
-            Caption = 'Save with original file name';
         }
         field(6; "Show Colour Code"; Boolean)
         {
@@ -44,9 +32,9 @@ table 5232724 "Fashion Document Source Tables"
         {
             Caption = 'Use Media on Source Table';
         }
-        field(11; "Delete Tenant Media Blob"; Boolean)
+        field(11; "Shrink Media on Source Table"; Boolean)
         {
-            Caption = 'Delete Tenant Media Blob';
+            Caption = 'Shrink Media on Source Table';
         }
     }
 

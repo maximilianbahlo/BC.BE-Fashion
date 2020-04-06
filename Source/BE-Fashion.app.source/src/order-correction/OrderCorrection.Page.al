@@ -133,7 +133,7 @@ page 5079261 "Order Correction"
         }
         area(factboxes)
         {
-            part(Control5079204; "Item Picture Part")
+            part(Control5079204; "Item Picture")
             {
                 Provider = DocLines;
                 SubPageLink = "No." = FIELD("Item No.");
@@ -178,7 +178,6 @@ page 5079261 "Order Correction"
                     CorrectionDocInfoBuffer_LTT: Record "Order Correction Buffer" temporary;
                     OrderCorrectionMgt_LC: Codeunit "Order Correction Mgt.";
                 begin
-                    CorrectionDocInfoBuffer_LTT.DeleteAll();
                     OrderCorrectionMgt_LC.CreateStatisticBuffer(Rec, OrderCorrectionLine_LT, CorrectionDocInfoBuffer_LTT, 0, true);
                 end;
             }
@@ -195,7 +194,6 @@ page 5079261 "Order Correction"
                     CorrectionDocInfoBuffer_LTT: Record "Order Correction Buffer" temporary;
                     OrderCorrectionMgt_LC: Codeunit "Order Correction Mgt.";
                 begin
-                    CorrectionDocInfoBuffer_LTT.DeleteAll();
                     OrderCorrectionMgt_LC.CreateStatisticBuffer(Rec, OrderCorrectionLine_LT, CorrectionDocInfoBuffer_LTT, 1, true);
                 end;
             }

@@ -19,10 +19,12 @@ table 5079251 "Price Management"
             Caption = 'No.';
 
             trigger OnValidate()
+            var
+                FashionSetup_LT: Record "Fashion Setup";
             begin
                 if "No." <> xRec."No." then begin
-                    FashionSetup_GT.Get();
-                    NoSeriesMgmt_GC.TestManual(FashionSetup_GT."Retail Price Reductions");
+                    FashionSetup_LT.Get();
+                    NoSeriesMgmt_GC.TestManual(FashionSetup_LT."Retail Price Reductions");
                     "No. Series" := '';
                 end;
             end;
@@ -35,21 +37,25 @@ table 5079251 "Price Management"
             var
                 PriceManagementLine_LT: Record "Price Management Line";
                 PriceMgtDetailLine_LT: Record "Price Management Detail Line";
-                AllAttributesProtectedErr: Label 'The state of reduction is %1 -  all attributes are protected.', Comment = '%1';
+                AllAttributesProtectedErr: Label 'The status of this price management is %1. Changes are not allowed.', Comment = '%1';
             begin
                 if "Reduction Date" <> xRec."Reduction Date" then begin
 
                     if (Status <> Status::Open) and (Status <> Status::Processed) then
                         Error(StrSubstNo(AllAttributesProtectedErr, Status::Released));  // beterna CLI 25.10.2018
 
+                    // Update price management lines
                     PriceManagementLine_LT.Reset();
                     PriceManagementLine_LT.SetRange("Document No.", "No.");
-                    if PriceManagementLine_LT.FindSet(true, false) then
+                    PriceManagementLine_LT.LockTable();
+                    if not PriceManagementLine_LT.IsEmpty() then
                         PriceManagementLine_LT.ModifyAll("Reduction Date", "Reduction Date");
 
+                    // Update price management detail lines
                     PriceMgtDetailLine_LT.Reset();
                     PriceMgtDetailLine_LT.SetRange("Document No.", "No.");
-                    if PriceMgtDetailLine_LT.FindSet(true, false) then
+                    PriceMgtDetailLine_LT.LockTable();
+                    if not PriceMgtDetailLine_LT.IsEmpty() then
                         PriceMgtDetailLine_LT.ModifyAll("Reduction Date", "Reduction Date");
                 end;
             end;
@@ -57,7 +63,6 @@ table 5079251 "Price Management"
         field(4; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
         }
@@ -172,32 +177,26 @@ table 5079251 "Price Management"
         {
             Caption = 'From In-Season Controlling';
             DataClassification = ToBeClassified;
-            Description = 'beterna FD 05.09.18 Kopplung In-Season <> Preisverwaltung';
         }
         field(5407700; "Source Type"; Integer)
         {
             Caption = 'Source Type';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407701; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407702; "Source No."; Code[20])
         {
             Caption = 'Source No.';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407703; "Source Line No."; Integer)
         {
             Caption = 'Source Line No.';
-            Description = 'BEDAV CZ 12.02.16';
         }
         field(5407704; "Source Entry No."; Integer)
         {
             Caption = 'Source Entry No.';
-            Description = 'BEDAV CZ 12.02.16';
         }
     }
 
@@ -218,33 +217,37 @@ table 5079251 "Price Management"
     }
 
     trigger OnDelete()
+    var
+        PriceManagementLine_LT: Record "Price Management Line";
+        PriceManagementLocation_LT: Record "Price Management Location";
     begin
         TestModStatus();
 
-        PriceManagementLine_GT.Reset();
-        PriceManagementLine_GT.SetRange("Document No.", "No.");
-        PriceManagementLine_GT.DeleteAll(true);
+        PriceManagementLine_LT.Reset();
+        PriceManagementLine_LT.SetRange("Document No.", "No.");
+        PriceManagementLine_LT.DeleteAll(true);
 
-        PriceManagementLocation_GT.Reset();
-        PriceManagementLocation_GT.SetRange("Document No.", "No.");
-        PriceManagementLocation_GT.DeleteAll(true);
+        PriceManagementLocation_LT.Reset();
+        PriceManagementLocation_LT.SetRange("Document No.", "No.");
+        PriceManagementLocation_LT.DeleteAll(true);
     end;
 
     trigger OnInsert()
+    var
+        FashionSetup_LT: Record "Fashion Setup";
     begin
+        FashionSetup_LT.Get();
         if "No." = '' then begin
-            FashionSetup_GT.Get();
-            FashionSetup_GT.TestField("Retail Price Reductions");
-            NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Retail Price Reductions", xRec."No. Series", 0D, "No.", "No. Series");
+            FashionSetup_LT.TestField("Retail Price Reductions");
+            NoSeriesMgmt_GC.InitSeries(FashionSetup_LT."Retail Price Reductions", xRec."No. Series", 0D, "No.", "No. Series");
         end;
 
         "Reduction Date" := WorkDate() + 1;
         "Created by User" := UserId();
         "Creation Date" := WorkDate();
 
-        FashionSetup_GT.Get();
-        FashionSetup_GT.TestField("Retail Price Group");
-        "Customer Price Group" := FashionSetup_GT."Retail Price Group";
+        if FashionSetup_LT."Retail Price Group" <> '' then
+            "Customer Price Group" := FashionSetup_LT."Retail Price Group";
     end;
 
     trigger OnModify()
@@ -260,11 +263,9 @@ table 5079251 "Price Management"
     end;
 
     var
-        FashionSetup_GT: Record "Fashion Setup";
-        PriceManagementLine_GT: Record "Price Management Line";
-        PriceManagementLocation_GT: Record "Price Management Location";
+
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
-        
+
     [Scope('OnPrem')]
     procedure AssistEdit(PriceManagement_PT: Record "Price Management"): Boolean
     var
@@ -277,7 +278,6 @@ table 5079251 "Price Management"
                                               PriceManagement_PT."No. Series",
                                               "No. Series")
         then begin
-            FashionSetup_LT.Get();
             NoSeriesManagement_LC.SetSeries("No.");
             exit(true);
         end;
@@ -286,7 +286,7 @@ table 5079251 "Price Management"
     [Scope('OnPrem')]
     procedure TestModStatus()
     var
-        DocumentFinishedErr: Label 'This document is finished. No more changes are allowed.';
+        DocumentFinishedErr: Label 'This document is finished. Changes are not allowed.';
     begin
         if not (Status = Status::Open) then
             Error(DocumentFinishedErr);

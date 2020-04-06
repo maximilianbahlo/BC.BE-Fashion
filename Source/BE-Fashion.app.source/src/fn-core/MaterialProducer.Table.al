@@ -20,11 +20,10 @@ table 5138705 "Material Producer"
             //TestTableRelation = false;
             ValidateTableRelation = false;
         }
-        field(4; "Buy-From Vendor Name"; Text[50])
+        field(4; "Buy-From Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Buy-From Vendor No.")));
             Caption = 'Buy-From Vendor Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }

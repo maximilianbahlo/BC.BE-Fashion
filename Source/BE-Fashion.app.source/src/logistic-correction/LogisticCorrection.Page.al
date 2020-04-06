@@ -170,7 +170,7 @@ page 5407658 "Logistic Correction"
         }
         area(factboxes)
         {
-            part(Control63016; "Item Picture Part")
+            part(Control63016; "Item Picture")
             {
                 Provider = Lines;
                 SubPageLink = "No." = FIELD("Item No.");

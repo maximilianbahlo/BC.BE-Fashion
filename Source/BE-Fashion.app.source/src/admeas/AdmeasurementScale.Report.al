@@ -41,7 +41,7 @@ report 5138645 "Admeasurement Scale"
             column(HidePicture; HidePicture_G)
             {
             }
-            column(ItemPicture; TempBlob_GTT.Blob)
+            column(ItemPicture; TempTenantMedia_GTT.Content)
             {
             }
             dataitem("Admeasurement Scale Line"; "Admeasurement Scale Line")
@@ -252,10 +252,20 @@ report 5138645 "Admeasurement Scale"
             var
                 FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                 RecRef_LT: RecordRef;
+                OutStream_L: OutStream; 
+                InStream_L: InStream;
             begin
-                Clear(TempBlob_GTT);
+                Clear(TempBlob_GC);
+                TempTenantMedia_GTT.Reset();
+                TempTenantMedia_GTT.DeleteAll();
                 RecRef_LT.GetTable("Admeasurement Scale");
-                HidePicture_G := not FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GTT, RecRef_LT);
+                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LT) then begin
+                    TempBlob_GC.CreateInStream(InStream_L);
+                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                    HidePicture_G := false;
+                end else
+                    HidePicture_G := true;
             end;
         }
     }
@@ -278,7 +288,8 @@ report 5138645 "Admeasurement Scale"
 
     var
         Item_GT: Record Item;
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempBlob_GC: Codeunit "Temp Blob";
         a: Code[10];
         b: Code[10];
         c: Code[10];

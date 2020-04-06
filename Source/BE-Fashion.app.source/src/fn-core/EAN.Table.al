@@ -201,11 +201,10 @@ table 5079220 EAN
                 // .. BEDAV USC 14.10.15
             end;
         }
-        field(23; "Vendor Name"; Text[50])
+        field(23; "Vendor Name"; Text[100])
         {
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
-            Description = '30->50';
             Editable = false;
             FieldClass = FlowField;
         }
