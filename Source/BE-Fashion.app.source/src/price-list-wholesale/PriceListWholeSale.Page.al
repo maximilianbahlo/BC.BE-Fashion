@@ -13,6 +13,8 @@ page 5079397 "Price List Whole Sale"
                 Caption = 'General';
                 field("Price List Code"; "Price List Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price List Code.';
 
                     trigger OnAssistEdit()
                     begin
@@ -22,32 +24,49 @@ page 5079397 "Price List Whole Sale"
                 }
                 field("Price List Type"; "Price List Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price List Type.';
                     Editable = "Price List TypeEditable";
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Price Group"; "Price Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Price Group.';
                 }
                 field("Calculation Model"; "Calculation Model")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Model.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Verifying Date"; "Verifying Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Verifying Date.';
                 }
                 field("Verified by User ID"; "Verified by User ID")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Verified by User ID.';
                 }
             }
             part(Subform; "Price List Whole Sale Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Price List Code" = FIELD("Price List Code");
             }
         }
@@ -55,10 +74,12 @@ page 5079397 "Price List Whole Sale"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -73,7 +94,9 @@ page 5079397 "Price List Whole Sale"
                 Caption = '&Line';
                 action("&Calculation")
                 {
+                    ApplicationArea = All;
                     Caption = '&Calculation';
+                    Tooltip = '&Calculation';
                     ShortCutKey = 'Shift+F7';
 
                     trigger OnAction()
@@ -91,7 +114,9 @@ page 5079397 "Price List Whole Sale"
                 Caption = 'F&unctions';
                 action("Create Price List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Price List';
+                    Tooltip = 'Create Price List';
 
                     trigger OnAction()
                     begin
@@ -105,7 +130,9 @@ page 5079397 "Price List Whole Sale"
                 }
                 action("&Renumbering")
                 {
+                    ApplicationArea = All;
                     Caption = '&Renumbering';
+                    Tooltip = '&Renumbering';
 
                     trigger OnAction()
                     begin
@@ -117,7 +144,9 @@ page 5079397 "Price List Whole Sale"
                 }
                 action("Update Prices a.s.o.")
                 {
+                    ApplicationArea = All;
                     Caption = 'Update Prices a.s.o.';
+                    Tooltip = 'Update Prices a.s.o.';
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -139,7 +168,9 @@ page 5079397 "Price List Whole Sale"
             }
             action("&Print")
             {
+                ApplicationArea = All;
                 Caption = '&Print';
+                Tooltip = '&Print';
                 Image = Print;
                 Promoted = true;
                 PromotedCategory = Process;

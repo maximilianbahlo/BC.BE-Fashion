@@ -7,7 +7,7 @@ codeunit 5232642 T_7354_Bin_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7354, 'OnBeforeValidateEvent', 'Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Bin, 'OnBeforeValidateEvent', 'Code', false, false)]
     local procedure OnBeforeValidateCode(var Rec: Record Bin; var xRec: Record Bin; CurrFieldNo: Integer)
     var
         BinFunctions_LC: Codeunit "Bin Functions";

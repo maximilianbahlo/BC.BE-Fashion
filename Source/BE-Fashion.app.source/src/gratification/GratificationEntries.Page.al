@@ -17,24 +17,38 @@ page 5232702 "Gratification Entries"
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("Contact No."; "Contact No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Contact No.';
                 }
                 field("Item Ledger Entry No."; "Item Ledger Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Sales (LCY)"; "Sales (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales (LCY).';
                 }
                 field("Item Ledger Entry Posting Date"; "Item Ledger Entry Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Ledger Entry Posting Date.';
                 }
                 field("Gratification Amount (Exp.)"; "Gratification Amount (Exp.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gratification Amount (Exp.).';
                 }
                 field("Gratification Amount (Actual)"; "Gratification Amount (Actual)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gratification Amount (Actual).';
                 }
             }
         }
@@ -42,10 +56,12 @@ page 5232702 "Gratification Entries"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -60,7 +76,9 @@ page 5232702 "Gratification Entries"
                 Caption = 'Detail Line';
                 action("Item Ledger Entry")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Ledger Entry';
+                    Tooltip = 'Item Ledger Entry';
                     Image = ItemLedger;
                     Promoted = true;
                     PromotedCategory = Process;

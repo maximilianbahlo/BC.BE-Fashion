@@ -9,29 +9,34 @@ table 5232726 "Picking Proposal Pres. Filter"
     {
         field(1; "Picking Proposal No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Picking Proposal No.';
             TableRelation = "Picking Proposal Header"."No.";
         }
         field(100; "Item No."; Code[20])
         {
+
             Caption = 'Item No.';
             FieldClass = FlowFilter;
             TableRelation = Item;
         }
         field(101; "Item No. 2"; Code[20])
         {
+
             Caption = 'Item No. 2';
             FieldClass = FlowFilter;
             TableRelation = Item."No. 2";
         }
         field(102; "Location Code"; Code[10])
         {
+
             Caption = 'Location Code';
             FieldClass = FlowFilter;
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(103; Colour; Code[35])
         {
+
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
@@ -39,71 +44,83 @@ table 5232726 "Picking Proposal Pres. Filter"
         }
         field(104; "Shipment Date"; Date)
         {
+
             Caption = 'Shipment Date';
             FieldClass = FlowFilter;
         }
         field(105; "Size Run"; Code[10])
         {
+
             Caption = 'Size Run Code';
             FieldClass = FlowFilter;
             TableRelation = "Size Runs Total";
         }
         field(106; Size; Code[10])
         {
+
             Caption = 'Size';
             FieldClass = FlowFilter;
             TableRelation = "Sizes Total";
         }
         field(200; "Sales Document No."; Code[20])
         {
+
             Caption = 'No.';
             FieldClass = FlowFilter;
             TableRelation = "Sales Header"."No." WHERE("Document Type" = FILTER(Order));
         }
         field(201; "Sell-to Customer No."; Code[20])
         {
+
             Caption = 'Sell-to Customer No.';
             FieldClass = FlowFilter;
             TableRelation = Customer;
         }
         field(202; "Shipment Method Code"; Code[10])
         {
+
             Caption = 'Shipment Method Code';
             FieldClass = FlowFilter;
             TableRelation = "Shipment Method";
         }
         field(203; "Ship-to Country/Region Code"; Code[10])
         {
+
             Caption = 'Ship-to Country/Region Code';
             FieldClass = FlowFilter;
             TableRelation = "Country/Region";
         }
         field(204; "Shipping Agent Code"; Code[10])
         {
+
             Caption = 'Shipping Agent Code';
             FieldClass = FlowFilter;
             TableRelation = "Shipping Agent";
         }
         field(205; "Order Season"; Code[10])
         {
+
             Caption = 'Order Season Code';
             FieldClass = FlowFilter;
             TableRelation = Season;
         }
         field(206; "Order Type (variable)"; Code[10])
         {
+
             Caption = 'Order Type (variable)';
             FieldClass = FlowFilter;
             TableRelation = "Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(207; "Currency Code"; Code[10])
         {
+
             Caption = 'Currency Code';
             FieldClass = FlowFilter;
             TableRelation = Currency;
         }
         field(208; "Customer Group"; Code[20])
         {
+
             Caption = 'Customer Group';
             Description = 'beterna MTH 26.09.18';
             FieldClass = FlowFilter;
@@ -111,12 +128,14 @@ table 5232726 "Picking Proposal Pres. Filter"
         }
         field(209; Priority; Integer)
         {
+
             Caption = 'Priority';
             Description = 'beterna MTH 26.09.18';
             FieldClass = FlowFilter;
         }
         field(210; "Salesperson Code"; Code[20])
         {
+
             Caption = 'Salesperson Code';
             Description = 'beterna MTH 26.09.18';
             FieldClass = FlowFilter;

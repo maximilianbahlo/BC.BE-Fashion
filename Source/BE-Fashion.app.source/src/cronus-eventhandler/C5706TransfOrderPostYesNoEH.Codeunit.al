@@ -8,7 +8,7 @@ codeunit 5407877 C_5706_TransfOrderPostYesNo_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5706, 'OnBeforePost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post (Yes/No)", 'OnBeforePost', '', false, false)]
     local procedure OnBeforePost_FN(var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
     var
         TransfOrderPostYesNoFun_LC: Codeunit "TransfOrder-Post (Yes/No) Fun.";

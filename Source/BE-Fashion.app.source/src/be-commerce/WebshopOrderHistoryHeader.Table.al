@@ -10,44 +10,53 @@ table 5407566 "Webshop Order History Header"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             Editable = false;
         }
         field(8; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             NotBlank = true;
             TableRelation = "Webshop Channel".Code;
         }
         field(9; "Webshop Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Order No.';
         }
         field(10; "Sales Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order No.';
             TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(11; "Created at"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created at';
         }
         field(12; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = ',Cancel,Ship,Return,Credit,Invoice';
             OptionMembers = ,Cancel,Ship,Return,Credit,Invoice;
         }
         field(13; "Posted Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Document No.';
         }
         field(14; "Tracking No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Tracking No.';
         }
         field(15; "Package No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Package No.';
             TableRelation = "Package Header";
         }

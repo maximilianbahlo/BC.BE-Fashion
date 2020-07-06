@@ -184,6 +184,7 @@ report 5407611 "Sales Analysis Dynamic"
                     Caption = 'Evaluation Period';
                     field(From; StartDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
                         NotBlank = true;
 
@@ -195,6 +196,7 @@ report 5407611 "Sales Analysis Dynamic"
                     }
                     field("To"; EndDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'To';
                         NotBlank = true;
 
@@ -206,11 +208,13 @@ report 5407611 "Sales Analysis Dynamic"
                     }
                     field(Details; Detail_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Details';
                         OptionCaption = ',Item,Item Category,Main Waregroup,Vendor,Location,Brand,Customer,Agent';
                     }
                     field("Detail Filter"; DetailFilter_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Detail Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -231,11 +235,13 @@ report 5407611 "Sales Analysis Dynamic"
                     Caption = 'Filter';
                     field("Filter 1"; Filter1_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Filter 1';
                         OptionCaption = '(no),Item,Item Category,Main Waregroup,Vendor,Location,Brand,Customer,Agent';
                     }
                     field("Filter Selection 1"; FilterSelection1_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Filter Selection 1';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -252,11 +258,13 @@ report 5407611 "Sales Analysis Dynamic"
                     }
                     field("Filter 2"; Filter2_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Filter 2';
                         OptionCaption = '(no),Item,Item Category,Main Waregroup,Vendor,Location,Brand,Customer,Agent';
                     }
                     field("Filter Selection 2"; FilterSelection2_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Filter Selection 2';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -277,15 +285,18 @@ report 5407611 "Sales Analysis Dynamic"
                     Caption = 'Options';
                     field(Top; Top_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Top';
                     }
                     field("Sort Key"; SortKey_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Sort Key';
                         OptionCaption = 'Code,Description,Sales Quantity,Sales Value,Inventory Qty.,Inventory,Value,Sales Quote %,Margin %,Inventory Turnover';
                     }
                     field("Sort Order"; SortOrder_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Sort Order';
                         OptionCaption = 'ascending,descending';
                     }

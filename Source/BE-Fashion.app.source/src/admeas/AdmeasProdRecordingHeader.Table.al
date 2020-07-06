@@ -10,14 +10,17 @@ table 5407729 "Admeas. Prod. Recording Header"
     {
         field(1; "Admeas. Prod. Dev. Doc. No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Prod. Dev. Doc. No.';
         }
         field(2; "Recording No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recording No.';
         }
         field(3; "Sample Type"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sample Type';
             TableRelation = "Sample Type";
 
@@ -31,15 +34,18 @@ table 5407729 "Admeas. Prod. Recording Header"
         }
         field(4; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; "Admeasurement Scale No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeasurement Scale No.';
             Editable = false;
         }
         field(6; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Finished';
@@ -47,28 +53,34 @@ table 5407729 "Admeas. Prod. Recording Header"
         }
         field(7; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(8; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(10; "Last Date/Time Modified"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Date/Time Modified';
         }
         field(11; "Last Modified by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Modified by User';
         }
         field(12; "Creation Date/Time"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date/Time';
         }
         field(13; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by User';
         }
     }

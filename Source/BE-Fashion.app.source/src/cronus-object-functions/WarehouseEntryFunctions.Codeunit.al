@@ -132,7 +132,7 @@ codeunit 5138667 "Warehouse Entry Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure UpdateBinIsEmpty(WhseEntry_PT: Record "Warehouse Entry"; Bin_PT: Record Bin; var IsHandled_P: Boolean)
+    procedure UpdateBinIsEmpty(WhseEntry_PT: Record "Warehouse Entry"; var Bin_PT: Record Bin; var IsHandled_P: Boolean)
     var
         WhseEntry2_LT: Record "Warehouse Entry";
     begin

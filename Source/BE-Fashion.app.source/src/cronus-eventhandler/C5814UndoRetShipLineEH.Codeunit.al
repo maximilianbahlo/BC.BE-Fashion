@@ -7,7 +7,7 @@ codeunit 5407748 C_5814_UndoRetShipLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5814, 'OnAfterCopyItemJnlLineFromReturnShpt', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Shipment Line", 'OnAfterCopyItemJnlLineFromReturnShpt', '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromReturnShpt_FN(var ItemJournalLine: Record "Item Journal Line"; ReturnShipmentHeader: Record "Return Shipment Header"; ReturnShipmentLine: Record "Return Shipment Line")
     var
         UndoRetShipLineFunctions_LC: Codeunit "Undo Ret. Ship. Line Functions";

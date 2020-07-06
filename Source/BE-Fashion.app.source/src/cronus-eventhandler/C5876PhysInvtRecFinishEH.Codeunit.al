@@ -7,7 +7,7 @@ codeunit 5407896 C_5876_PhysInvtRecFinish_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5876, 'OnAfterOnRun', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", 'OnAfterOnRun', '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
     var
         PhysInvtRecFinishFunct_LC: Codeunit "Phys. Invt. Rec.-Finish Funct.";
@@ -17,7 +17,7 @@ codeunit 5407896 C_5876_PhysInvtRecFinish_EH
         PhysInvtRecFinishFunct_LC.UpdatePhysInventoryManagement(PhysInvtRecordHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5876, 'OnBeforePhysInvtOrderLineModify', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", 'OnBeforePhysInvtOrderLineModify', '', false, false)]
     local procedure OnBeforePhysInvtOrderLineModify_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line")
     var
         PhysInvtRecFinishFunct_LC: Codeunit "Phys. Invt. Rec.-Finish Funct.";

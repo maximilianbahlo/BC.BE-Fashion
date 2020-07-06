@@ -19,6 +19,8 @@ page 5232557 Advice
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Importance = Promoted;
 
                     trigger OnAssistEdit()
@@ -29,39 +31,57 @@ page 5232557 Advice
                 }
                 field("Buy-from Vendor No."; "Buy-from Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor No.';
                     Editable = BuyfromVendorNoEditable;
                     Importance = Promoted;
                 }
                 field("Buy-from Vendor Name"; "Buy-from Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor Name.';
                     Editable = BuyFromVendorNameEditable;
                     Importance = Promoted;
                 }
                 field("Currency Code"; "Currency Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
                     Editable = CurrencyCodeEditable;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Editable = LocationCodeEditable;
                     Importance = Promoted;
                 }
                 field("Vendor Shipment No."; "Vendor Shipment No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Shipment No.';
                     Editable = VendorShipmentNoEditable;
                 }
                 field("Vendor Invoice No."; "Vendor Invoice No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Invoice No.';
                     Editable = VendorInvoiceNoEditable;
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
                 field("Created by User"; "Created by User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creating user.';
                 }
                 field("Expected Receipt Date"; "Expected Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Receipt Date.';
                     Importance = Promoted;
 
                     trigger OnValidate()
@@ -71,27 +91,41 @@ page 5232557 Advice
                 }
                 field("Automatically created"; "Automatically created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if document is created automatically.';
                     Editable = false;
                 }
                 field("Target Location Code"; "Target Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Target Location Code.';
                 }
                 field("Transf. posted to targ. loc."; "Transf. posted to targ. loc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transf. posted to targ. loc.';
                     Editable = false;
                 }
                 field("Order Type (variable)"; "Order Type (variable)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type (variable).';
                     Editable = false;
                 }
                 field("Purchaser Code"; "Purchaser Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Code.';
                 }
                 field("Purchaser Name"; "Purchaser Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Name.';
                 }
                 field("First Order No."; "First Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the First Order No.';
                     Editable = false;
                 }
                 group(Information)
@@ -99,23 +133,35 @@ page 5232557 Advice
                     Caption = 'Information';
                     field(Quantity; Quantity)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity.';
                     }
                     field("Qty. Outstanding"; "Qty. Outstanding")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the outstanding quantity.';
                     }
                     field("Quantity Received"; "Quantity Received")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the received quantity.';
                     }
                     field(Canceled; Canceled)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if Advice is canceled.';
                         Editable = false;
                     }
                     field("Cancel Date"; "Cancel Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Cancel Date.';
                         Editable = false;
                     }
                     field("Canceled by"; "Canceled by")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the cancelling user.';
                         Editable = false;
                     }
                 }
@@ -125,52 +171,83 @@ page 5232557 Advice
                 Caption = 'Advice Information';
                 field("Transport Method"; "Transport Method")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transport Method.';
                 }
                 field("Transport Method Desc."; "Transport Method Desc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description of the Transport Method.';
                 }
                 field("Transport Reference"; "Transport Reference")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transport Reference.';
                 }
                 field("Est. Time of Departure ETD"; "Est. Time of Departure ETD")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "Est. Time of Departure ETD".';
                 }
                 field("Port of Departure"; "Port of Departure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Port of Departure.';
                 }
                 field("Estimated Time of Arrival ETA"; "Estimated Time of Arrival ETA")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "Estimated Time of Arrival ETA".';
                 }
                 field("Port of Arrival"; "Port of Arrival")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Port of Arrival.';
                 }
                 field("Container Type"; "Container Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Container Type.';
                 }
                 field("Bill of Lading No."; "Bill of Lading No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill of Lading No.';
                 }
                 field("Container No."; "Container No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Container No.';
                 }
                 field("No. of Boxes"; "No. of Boxes")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Boxes.';
                 }
                 field("Type of shipment"; "Type of shipment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type of shipment.';
                 }
                 field("Unit Volume"; "Unit Volume")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Volume.';
                 }
                 field(Weight; Weight)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Weight.';
                 }
                 field("Customs Registration No."; "Customs Registration No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customs Registration No.';
                 }
             }
             part(SubLines; "Advice Lines Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
         }
@@ -178,10 +255,12 @@ page 5232557 Advice
         {
             systempart(Control5079210; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079209; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -196,14 +275,18 @@ page 5232557 Advice
                 Caption = '&Advice';
                 action("Posted Advices")
                 {
+                    ApplicationArea = All;
                     Caption = 'Posted Advices';
+                    Tooltip = 'Posted Advices';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Advice List";
                     RunPageLink = "Source Advice No." = FIELD("No.");
                 }
                 action("Whse. Receipt Lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Whse. Receipt Lines';
+                    Tooltip = 'Whse. Receipt Lines';
                     Image = ReceiptLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -221,7 +304,9 @@ page 5232557 Advice
                 Caption = 'Functions';
                 action("Create Whs. Receipt")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Whs. Receipt';
+                    Tooltip = 'Create Whs. Receipt';
                     Image = CreateWhseLoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -236,7 +321,9 @@ page 5232557 Advice
                 }
                 action("Canceled Advice")
                 {
+                    ApplicationArea = All;
                     Caption = 'Canceled Advice';
+                    Tooltip = 'Canceled Advice';
                     Image = Cancel;
 
                     trigger OnAction()
@@ -249,7 +336,9 @@ page 5232557 Advice
                 }
                 action("Lagerbewegung erstellen")
                 {
+                    ApplicationArea = All;
                     Caption = 'Lagerbewegung erstellen';
+                    Tooltip = 'Lagerbewegung erstellen';
                     Image = Warehouse;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -268,7 +357,9 @@ page 5232557 Advice
                 Caption = 'P&osting';
                 action("Post (Qty. to ship)")
                 {
+                    ApplicationArea = All;
                     Caption = 'Post (Qty. to ship)';
+                    Tooltip = 'Post (Qty. to ship)';
                     Image = Post;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -288,7 +379,9 @@ page 5232557 Advice
                 }
                 action("Finish Advice")
                 {
+                    ApplicationArea = All;
                     Caption = 'Finish Advice';
+                    Tooltip = 'Finish Advice';
                     Image = Close;
                     Promoted = true;
                     PromotedCategory = Process;

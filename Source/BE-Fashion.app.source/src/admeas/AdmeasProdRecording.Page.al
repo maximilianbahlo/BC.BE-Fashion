@@ -17,29 +17,43 @@ page 5407795 "Admeas. Prod. Recording"
                     ShowCaption = false;
                     field("Admeas. Prod. Dev. Doc. No."; "Admeas. Prod. Dev. Doc. No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Admeas. Prod. Dev. Doc. No.';
                         Editable = false;
                     }
                     field("Recording No."; "Recording No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Recording No.';
                         Editable = false;
                     }
                     field("Sample Type"; "Sample Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sample Type.';
                         ShowMandatory = true;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Size Run"; "Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                     }
                     field("Admeasurement Scale No."; "Admeasurement Scale No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Admeasurement Scale No.';
                     }
                 }
                 group(Control5079218)
@@ -47,27 +61,38 @@ page 5407795 "Admeas. Prod. Recording"
                     ShowCaption = false;
                     field(Status; Status)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Status.';
                     }
                     field("Last Date/Time Modified"; "Last Date/Time Modified")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
                     field("Last Modified by User"; "Last Modified by User")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the modifying user.';
                         Editable = false;
                     }
                     field("Creation Date/Time"; "Creation Date/Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
                     field("Created by User"; "Created by User")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creating user.';
                         Editable = false;
                     }
                 }
             }
             part(Lines_Ctrl; "Admeas. Prod. Recording Line")
             {
+                ApplicationArea = All;
                 SubPageLink = "Admeas. Prod. Dev. Doc. No." = FIELD("Admeas. Prod. Dev. Doc. No."),
                               "Recording No." = FIELD("Recording No."),
                               "Line Type" = CONST(Admeasurement);
@@ -77,6 +102,7 @@ page 5407795 "Admeas. Prod. Recording"
         {
             part(Control5079230; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138689),
                               "Source Field 1" = FIELD("Admeas. Prod. Dev. Doc. No."),
                               "Default Picture" = CONST(true);
@@ -84,9 +110,11 @@ page 5407795 "Admeas. Prod. Recording"
             }
             systempart(Control5079215; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079216; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -100,14 +128,18 @@ page 5407795 "Admeas. Prod. Recording"
                 Caption = 'Admeasurement Scale';
                 action("Admeasurement Scale (Model)")
                 {
+                    ApplicationArea = All;
                     Caption = 'Admeasurement Scale (Model)';
+                    Tooltip = 'Admeasurement Scale (Model)';
                     Image = ViewPage;
                     RunObject = Page "Admeasurement Scale";
                     RunPageLink = "No." = FIELD("Admeasurement Scale No.");
                 }
                 action(Text)
                 {
+                    ApplicationArea = All;
                     Caption = 'Text';
+                    Tooltip = 'Text';
                     Image = Text;
                     RunObject = Page "Admeas. Prod. Rec. Text";
                     RunPageLink = "Admeas. Prod. Dev. Doc. No." = FIELD("Admeas. Prod. Dev. Doc. No."),
@@ -122,7 +154,9 @@ page 5407795 "Admeas. Prod. Recording"
                 Caption = 'F&unctions';
                 action("Show References")
                 {
+                    ApplicationArea = All;
                     Caption = 'Show References';
+                    Tooltip = 'Show References';
                     Image = ShowMatrix;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -134,7 +168,9 @@ page 5407795 "Admeas. Prod. Recording"
                 }
                 action("New &Recording")
                 {
+                    ApplicationArea = All;
                     Caption = 'New &Recording';
+                    Tooltip = 'New &Recording';
                     Image = NewToDo;
                     Promoted = true;
                     PromotedIsBig = true;
@@ -156,7 +192,9 @@ page 5407795 "Admeas. Prod. Recording"
                 }
                 action(Release)
                 {
+                    ApplicationArea = All;
                     Caption = 'Release';
+                    Tooltip = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -170,7 +208,9 @@ page 5407795 "Admeas. Prod. Recording"
                 }
                 action("Reset Status")
                 {
+                    ApplicationArea = All;
                     Caption = 'Reset Status';
+                    Tooltip = 'Reset Status';
                     Image = ReOpen;
                     Promoted = true;
                     PromotedCategory = Process;

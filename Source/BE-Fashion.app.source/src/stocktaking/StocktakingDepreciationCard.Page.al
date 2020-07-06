@@ -13,6 +13,8 @@ page 5079359 "Stocktaking Depreciation Card"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -22,37 +24,59 @@ page 5079359 "Stocktaking Depreciation Card"
                 }
                 field("Stocktaking Date"; "Stocktaking Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Stocktaking Date.';
                 }
                 field("Calculation Base"; "Calculation Base")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Base.';
                     Editable = "Calculation BaseEditable";
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Depreciation Type"; "Depreciation Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Depreciation Type.';
                 }
                 field("Number of Item Categories"; "Number of Item Categories")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Number of Item Categories.';
                 }
                 field("No. of Divisions"; "No. of Divisions")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Divisions.';
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                 }
                 field("Value before Depreciation"; "Value before Depreciation")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value before Depreciation.';
                 }
                 field("Value after Depreciation"; "Value after Depreciation")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value after Depreciation.';
                 }
                 field("Depreciation Amount"; "Depreciation Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Depreciation Amount.';
                 }
             }
         }
@@ -67,20 +91,26 @@ page 5079359 "Stocktaking Depreciation Card"
                 Caption = '&Stockt. Depreciation';
                 action("&Division")
                 {
+                    ApplicationArea = All;
                     Caption = '&Division';
+                    Tooltip = '&Division';
                     RunObject = Page "Stockt. Depr. Division List";
                     RunPageLink = "No." = FIELD("No.");
                 }
                 action("Item &Category")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item &Category';
+                    Tooltip = 'Item &Category';
                     RunObject = Page "Stockt. Depr. Item Cat. List";
                     RunPageLink = "No." = FIELD("No."),
                                   "Stocktaking Date" = FIELD("Stocktaking Date");
                 }
                 action("&Items")
                 {
+                    ApplicationArea = All;
                     Caption = '&Items';
+                    Tooltip = '&Items';
                     RunObject = Page "Stockt. Depr. Inventory";
                     RunPageLink = "No." = FIELD("No.");
                 }
@@ -93,7 +123,9 @@ page 5079359 "Stocktaking Depreciation Card"
                 Caption = 'F&unctions';
                 action("Prepare Evaluation")
                 {
+                    ApplicationArea = All;
                     Caption = 'Prepare Evaluation';
+                    Tooltip = 'Prepare Evaluation';
                     Ellipsis = true;
 
                     trigger OnAction()
@@ -108,7 +140,9 @@ page 5079359 "Stocktaking Depreciation Card"
                 }
                 action("&Calculate Values")
                 {
+                    ApplicationArea = All;
                     Caption = '&Calculate Values';
+                    Tooltip = '&Calculate Values';
                     Ellipsis = true;
 
                     trigger OnAction()
@@ -123,7 +157,9 @@ page 5079359 "Stocktaking Depreciation Card"
                 Caption = '&Print';
                 action("&Print Stocktaking")
                 {
+                    ApplicationArea = All;
                     Caption = '&Print Stocktaking';
+                    Tooltip = '&Print Stocktaking';
                     Ellipsis = true;
 
                     trigger OnAction()
@@ -135,7 +171,9 @@ page 5079359 "Stocktaking Depreciation Card"
                 }
                 action("Print &Stocktaking Item Category/Season")
                 {
+                    ApplicationArea = All;
                     Caption = 'Print &Stocktaking Item Category/Season';
+                    Tooltip = 'Print &Stocktaking Item Category/Season';
                     Ellipsis = true;
 
                     trigger OnAction()

@@ -8,6 +8,7 @@ table 5079392 "Price List Whole Sale"
     {
         field(1; "Price List Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price List Code';
 
             trigger OnValidate()
@@ -21,19 +22,23 @@ table 5079392 "Price List Whole Sale"
         }
         field(2; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(3; Description; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
         field(5; "Season Text"; Text[30])
         {
+
             CalcFormula = Lookup (Season.Description WHERE(Code = FIELD(Season)));
             Caption = 'Season Text';
             Editable = false;
@@ -41,6 +46,7 @@ table 5079392 "Price List Whole Sale"
         }
         field(6; "Price Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Group';
             TableRelation = "Customer Price Group";
 
@@ -58,16 +64,19 @@ table 5079392 "Price List Whole Sale"
         }
         field(7; "No. Series"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
         }
         field(8; "Price List Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price List Type';
             OptionCaption = 'Item,Variant';
             OptionMembers = Item,Variant;
         }
         field(14; Collection; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Collection';
 
             trigger OnValidate()
@@ -84,6 +93,7 @@ table 5079392 "Price List Whole Sale"
         }
         field(300; "Calculation Model"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Model';
             TableRelation = "Calculation Regulation";
 
@@ -101,17 +111,20 @@ table 5079392 "Price List Whole Sale"
         }
         field(301; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Confirmed';
             OptionMembers = Open,Confirmed;
         }
         field(302; "Verifying Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Verifying Date';
             Editable = false;
         }
         field(303; "Verified by User ID"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Verified by User ID';
             Editable = false;
         }

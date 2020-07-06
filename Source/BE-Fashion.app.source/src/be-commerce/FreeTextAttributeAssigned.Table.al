@@ -9,6 +9,7 @@ table 5407553 "Free Text Attribute Assigned"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item."No.";
@@ -26,11 +27,13 @@ table 5407553 "Free Text Attribute Assigned"
         }
         field(2; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(3; "Free Text Attribute Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Free Text Attribute Code';
             NotBlank = true;
             TableRelation = "Free Text Attribute".Code;
@@ -66,11 +69,13 @@ table 5407553 "Free Text Attribute Assigned"
         }
         field(5; "Sort Order"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sort Order';
         }
         field(6; "Free Text Attribute Descr."; Text[100])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407552),
                                                                  Code = FIELD("Free Text Attribute Code"),
                                                                  "Language Code" = FIELD("Language Filter"),
@@ -81,6 +86,7 @@ table 5407553 "Free Text Attribute Assigned"
         }
         field(7; "Free Text"; Text[250])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407553),
                                                                  Code = FIELD("Item No."),
                                                                  "Code 2" = FIELD("Webshop Channel Code"),
@@ -94,6 +100,7 @@ table 5407553 "Free Text Attribute Assigned"
         }
         field(8; "Language Filter"; Code[10])
         {
+
             Caption = 'Language Filter';
             FieldClass = FlowFilter;
             TableRelation = Language.Code;
@@ -101,6 +108,7 @@ table 5407553 "Free Text Attribute Assigned"
         }
         field(9; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
 
             trigger OnLookup()

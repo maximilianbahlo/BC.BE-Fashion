@@ -19,26 +19,40 @@ page 5079244 "Gratification Document"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Evaluation Period"; "Evaluation Period")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Evaluation Period.';
                         Enabled = false;
                         Visible = false;
                     }
                     field(Status; Status)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Status.';
                     }
                     field("Starting Date"; "Starting Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Starting Date.';
                     }
                     field("Ending Date"; "Ending Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ending Date.';
                     }
                     field("Gratification Type"; "Gratification Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Gratification Type.';
                         Enabled = false;
                         Visible = false;
                     }
@@ -48,30 +62,44 @@ page 5079244 "Gratification Document"
                     ShowCaption = false;
                     field("Created by"; "Created by")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Created by.';
                         Editable = false;
                     }
                     field("Creation Date"; "Creation Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creation Date.';
                         Editable = false;
                     }
                     field("No. Lines"; "No. Lines")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No. Lines.';
                     }
                     field("No. with Gratification"; "No. with Gratification")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No. with Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("No. without Gratification"; "No. without Gratification")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No. without Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("Calculated Grat. Amount (LCY)"; "Calculated Grat. Amount (LCY)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
                     }
                     field("Create Voucher"; "Create Voucher")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if Voucher is created.';
                         Enabled = false;
                         Visible = false;
                     }
@@ -79,6 +107,7 @@ page 5079244 "Gratification Document"
             }
             part(SubForm; "Gratification Lines Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
                 SubPageView = SORTING("Document No.", "Contact No.");
             }
@@ -87,10 +116,12 @@ page 5079244 "Gratification Document"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -105,7 +136,9 @@ page 5079244 "Gratification Document"
                 Caption = '&Gratification';
                 action("Gratification Steps")
                 {
+                    ApplicationArea = All;
                     Caption = 'Gratification Steps';
+                    Tooltip = 'Gratification Steps';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -119,7 +152,9 @@ page 5079244 "Gratification Document"
                 Caption = 'Documents';
                 action("Posted Gratification Document")
                 {
+                    ApplicationArea = All;
                     Caption = 'Posted Gratification Document';
+                    Tooltip = 'Posted Gratification Document';
                     Image = PostedVoucherGroup;
                     RunObject = Page "Posted Gratification Document";
                     RunPageLink = "Source Document No." = FIELD("No.");
@@ -130,7 +165,9 @@ page 5079244 "Gratification Document"
         {
             action(Release)
             {
+                ApplicationArea = All;
                 Caption = 'Release';
+                Tooltip = 'Release';
                 Image = ReleaseDoc;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -143,7 +180,9 @@ page 5079244 "Gratification Document"
             }
             action(Reopen)
             {
+                ApplicationArea = All;
                 Caption = 'Reopen';
+                Tooltip = 'Reopen';
                 Image = ReOpen;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -159,7 +198,9 @@ page 5079244 "Gratification Document"
                 Caption = 'F&unctions';
                 action("Create Gratification Detail Lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Gratification Detail Lines';
+                    Tooltip = 'Create Gratification Detail Lines';
                     Image = GetEntries;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -182,7 +223,9 @@ page 5079244 "Gratification Document"
                 Caption = '&Posting';
                 action("&Post")
                 {
+                    ApplicationArea = All;
                     Caption = '&Post';
+                    Tooltip = 'Post Gratification Document';
                     Image = Post;
                     Promoted = true;
                     PromotedCategory = Process;

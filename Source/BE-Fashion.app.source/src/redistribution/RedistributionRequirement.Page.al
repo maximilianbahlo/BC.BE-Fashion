@@ -15,39 +15,63 @@ page 5079274 "Redistribution Requirement"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("Sales (Quantity)"; "Sales (Quantity)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales (Quantity).';
                 }
                 field("Sales (Total)"; "Sales (Total)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales (Total).';
                 }
                 field(Requirement; Requirement)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Requirement.';
                 }
                 field(Inventory; Inventory)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory.';
                 }
                 field("Quantity to receive"; "Quantity to receive")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity to receive.';
                 }
                 field("Quantity to give away"; "Quantity to give away")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity to give away.';
                 }
                 field("New Inventory"; NewInventory_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the New Inventory.';
                     BlankZero = true;
                     Caption = 'New Inventory';
                     DecimalPlaces = 0 : 3;
@@ -58,10 +82,12 @@ page 5079274 "Redistribution Requirement"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -76,7 +102,9 @@ page 5079274 "Redistribution Requirement"
                 Caption = '&Redistribution';
                 action("Redistribute &to Location")
                 {
+                    ApplicationArea = All;
                     Caption = 'Redistribute &to Location';
+                    Tooltip = 'Redistribute &to Location';
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
@@ -91,7 +119,9 @@ page 5079274 "Redistribution Requirement"
                 }
                 action("Redistribute &from Location")
                 {
+                    ApplicationArea = All;
                     Caption = 'Redistribute &from Location';
+                    Tooltip = 'Redistribute &from Location';
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;

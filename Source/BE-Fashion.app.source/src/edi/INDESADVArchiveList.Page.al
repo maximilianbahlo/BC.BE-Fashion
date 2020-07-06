@@ -22,93 +22,153 @@ page 5079433 "IN DESADV Archive List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Version No."; "Version No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Version No.';
                 }
                 field("Has Error"; "Has Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; "Error Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
                 }
                 field("Document created"; "Document created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Document has been created.';
                 }
                 field("Document Creation Date"; "Document Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Creation Date.';
                 }
                 field("Document Creation Time"; "Document Creation Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Creation Time.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("Posted Document No."; "Posted Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posted Document No.';
                 }
                 field("Manual Archived"; "Manual Archived")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document was manually archived.';
                 }
                 field("Date Archived"; "Date Archived")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Archive Date.';
                 }
                 field("Time Archived"; "Time Archived")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Archive Time.';
                 }
                 field("Archived By"; "Archived By")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the archiving user.';
                 }
                 field("Import Date"; "Import Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; "Import Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
                 }
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
                 field("GLN Vendor (internal)"; "GLN Vendor (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("Delivery Receipt No. (int.)"; "Delivery Receipt No. (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Receipt No. (internal).';
                 }
                 field("Buy-from Vendor No."; "Buy-from Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor No.';
                 }
                 field("Delivery Receipt Date (int.)"; "Delivery Receipt Date (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Receipt Date (internal).';
                 }
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                 }
                 field("EDI Partner Description"; "EDI Partner Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Participant Name"; "GLN Participant Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Participant Name.';
                 }
                 field("Record Key"; "Record Key")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; "Message Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; "ID Receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; "Receiver Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; "ID Sender")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender ID.';
                 }
             }
         }
@@ -116,10 +176,12 @@ page 5079433 "IN DESADV Archive List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -131,7 +193,9 @@ page 5079433 "IN DESADV Archive List"
         {
             action("Öffne Geb. Wareneingänge")
             {
+                ApplicationArea = All;
                 Caption = 'Öffne Geb. Wareneingänge';
+                Tooltip = 'Öffne Geb. Wareneingänge';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedCategory = Process;

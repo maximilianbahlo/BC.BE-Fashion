@@ -281,6 +281,7 @@ report 5407612 "Brief Info Dynamic"
                     Caption = 'Evaluation Period';
                     field(From; StartDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
                         NotBlank = true;
 
@@ -292,6 +293,7 @@ report 5407612 "Brief Info Dynamic"
                     }
                     field("To"; EndDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'To';
                         NotBlank = true;
 
@@ -303,6 +305,7 @@ report 5407612 "Brief Info Dynamic"
                     }
                     field(Details; Detail_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Details';
                         OptionCaption = ',Vendor,Location,Item Category,Main Waregroup,Brand,Season';
 
@@ -318,6 +321,7 @@ report 5407612 "Brief Info Dynamic"
                     }
                     field("Detail Filter"; DetailFilter_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Detail Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -338,11 +342,13 @@ report 5407612 "Brief Info Dynamic"
                     Caption = 'Filter';
                     field("Filter 1"; Filter1_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Filter 1';
                         OptionCaption = '(nothing),Vendor,Location,Item Category,Main Waregroup,Brand,Season';
                     }
                     field("Filter Selection 1"; FilterSelection1_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Filter Selection 1';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -359,11 +365,13 @@ report 5407612 "Brief Info Dynamic"
                     }
                     field("Filter 2"; Filter2_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Filter 2';
                         OptionCaption = '(nothing),Vendor,Location,Item Category,Main Waregroup,Brand,Season';
                     }
                     field("Filter Selection 2"; FilterSelection2_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Filter Selection 2';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -380,6 +388,7 @@ report 5407612 "Brief Info Dynamic"
                     }
                     field(Grouping; Grouping_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Grouping';
                         OptionCaption = ',Vendor,Location,Item Category,Main Waregroup,Brand,Season';
 
@@ -395,6 +404,7 @@ report 5407612 "Brief Info Dynamic"
                     }
                     field("Grouping Filter"; GroupingFilter_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Grouping Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -415,14 +425,17 @@ report 5407612 "Brief Info Dynamic"
                     Caption = 'Options';
                     field("Show Quota"; ShowQuota_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Quota in %';
                     }
                     field("Show Previous Year"; ShowPrevYear_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Prev. Year';
                     }
                     field("Show Prev. Year Rate"; ShowQuotaPrevYear_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Prev. Year in %';
                     }
                 }
@@ -821,7 +834,7 @@ report 5407612 "Brief Info Dynamic"
                     GroupText_G := DelStr(StrSubstNo('%1 %2', Season_LT.Code, Season_LT.Description), 30);
                 end;
 
-            else 
+            else
                 GroupText_G := '';
         end;
     end;

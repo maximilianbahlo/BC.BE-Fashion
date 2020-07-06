@@ -12,18 +12,26 @@ page 5407606 "Webshop Doc. Header Factbox"
         {
             field(TotalAmount; TotalAmount_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Total Amount.';
                 Caption = 'Total Amount';
             }
             field(subtotal; Subtotal_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the subtotal.';
                 Caption = 'Sub Total';
             }
             field(ShippingCosts; ShippingCosts_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Shipping Costs.';
                 Caption = 'Shipping costs';
             }
             field(VoucherTotal; VoucherTotal_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Voucher Total.';
                 Caption = 'VoucherTotal';
 
                 trigger OnDrillDown()
@@ -94,7 +102,7 @@ page 5407606 "Webshop Doc. Header Factbox"
                 repeat
                     if not WebshopDocumentImportMgt_LC.EvaluateValue(VoucherSinglePrize_L, WebshopDocumentLine_LT.singlePrice, WebshopDocumentHeader_LT."Currency Code") then
                         VoucherSinglePrize_L := 0;
-                        
+
                     VoucherTotal_G := VoucherTotal_G + VoucherSinglePrize_L;
                 until WebshopDocumentLine_LT.Next() = 0;
         end else
@@ -113,7 +121,7 @@ page 5407606 "Webshop Doc. Header Factbox"
                     repeat
                         if not WebshopDocumentImportMgt_LC.EvaluateValue(VoucherSinglePrize_L, WebshopDocumentLineArch_LT.singlePrice, WebshopDocumentHeaderArch_LT."Currency Code") then
                             VoucherSinglePrize_L := 0;
-                        
+
                         VoucherTotal_G := VoucherTotal_G + VoucherSinglePrize_L;
                     until WebshopDocumentLineArch_LT.Next() = 0;
             end;

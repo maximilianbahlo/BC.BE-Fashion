@@ -24,6 +24,8 @@ page 5079412 "Sales per Location an Period"
             {
                 field("Branch Filter"; BranchFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Branch Filter.';
                     Caption = 'Branch Filter';
                     TableRelation = Location WHERE(Active = CONST(true));
 
@@ -35,6 +37,8 @@ page 5079412 "Sales per Location an Period"
                 }
                 field("Item Category Filter"; ItemCategoryFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     TableRelation = "Item Category";
 
@@ -45,6 +49,8 @@ page 5079412 "Sales per Location an Period"
                 }
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
                     TableRelation = Item;
 
@@ -55,6 +61,8 @@ page 5079412 "Sales per Location an Period"
                 }
                 field("Date Filter"; DateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
@@ -67,6 +75,8 @@ page 5079412 "Sales per Location an Period"
                 }
                 field("Period Type"; PeriodType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Period Type.';
                     Caption = 'View by';
                     OptionCaption = 'Day,Week,Month,Quarter,Year,Accounting Period';
 
@@ -77,6 +87,8 @@ page 5079412 "Sales per Location an Period"
                 }
                 field("Qty. Type"; QtyType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Type.';
                     Caption = 'View as';
                     OptionCaption = 'Net Change,Balance at Date';
 
@@ -87,6 +99,8 @@ page 5079412 "Sales per Location an Period"
                 }
                 field("Value Type"; ValueType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value Type.';
                     Caption = 'Umsatz anzeigen als';
                     OptionCaption = 'Gross,Net';
 
@@ -97,6 +111,8 @@ page 5079412 "Sales per Location an Period"
                 }
                 field("Show Column Name"; ShowColumnName_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Show Column Name.';
                     Caption = 'Show Column Name';
 
                     trigger OnValidate()
@@ -113,20 +129,30 @@ page 5079412 "Sales per Location an Period"
                     ShowCaption = false;
                     field("Code"; Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Code.';
                     }
                     field(Name; Name)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Name.';
                     }
                     field(Address; Address)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Address.';
                         Visible = false;
                     }
                     field(City; City)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the City.';
                         Visible = false;
                     }
                     field(Field1; MATRIX_CellData_G[1])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 1.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[1];
                         DecimalPlaces = 0 : 5;
@@ -140,6 +166,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field2; MATRIX_CellData_G[2])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 2.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[2];
                         DecimalPlaces = 0 : 5;
@@ -153,6 +181,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field3; MATRIX_CellData_G[3])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 3.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[3];
                         DecimalPlaces = 0 : 5;
@@ -166,6 +196,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field4; MATRIX_CellData_G[4])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 4.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[4];
                         DecimalPlaces = 0 : 5;
@@ -179,6 +211,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field5; MATRIX_CellData_G[5])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 5.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[5];
                         DecimalPlaces = 0 : 5;
@@ -192,6 +226,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field6; MATRIX_CellData_G[6])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 6.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[6];
                         DecimalPlaces = 0 : 5;
@@ -205,6 +241,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field7; MATRIX_CellData_G[7])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 7.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[7];
                         DecimalPlaces = 0 : 5;
@@ -218,6 +256,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field8; MATRIX_CellData_G[8])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 8.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[8];
                         DecimalPlaces = 0 : 5;
@@ -231,6 +271,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field9; MATRIX_CellData_G[9])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 9.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[9];
                         DecimalPlaces = 0 : 5;
@@ -244,6 +286,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field10; MATRIX_CellData_G[10])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 10.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[10];
                         DecimalPlaces = 0 : 5;
@@ -257,6 +301,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field11; MATRIX_CellData_G[11])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 11.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[11];
                         DecimalPlaces = 0 : 5;
@@ -270,6 +316,8 @@ page 5079412 "Sales per Location an Period"
                     }
                     field(Field12; MATRIX_CellData_G[12])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 12.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[12];
                         DecimalPlaces = 0 : 5;
@@ -297,6 +345,7 @@ page 5079412 "Sales per Location an Period"
             }
             action("Previous Set")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
                 Promoted = true;
@@ -311,7 +360,9 @@ page 5079412 "Sales per Location an Period"
             }
             action("Previous Column")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Column';
+                Tooltip = 'Previous Column';
                 Image = PreviousRecord;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -324,7 +375,9 @@ page 5079412 "Sales per Location an Period"
             }
             action("Next Column")
             {
+                ApplicationArea = All;
                 Caption = 'Next Column';
+                Tooltip = 'Next Column';
                 Image = NextRecord;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -337,6 +390,7 @@ page 5079412 "Sales per Location an Period"
             }
             action("Next Set")
             {
+                ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
                 Promoted = true;

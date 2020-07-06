@@ -9,12 +9,14 @@ table 5079227 "Brands Assigned"
     {
         field(1; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(2; "Brand Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             NotBlank = true;
@@ -22,6 +24,7 @@ table 5079227 "Brands Assigned"
         }
         field(3; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
@@ -29,6 +32,7 @@ table 5079227 "Brands Assigned"
         }
         field(4; "Brand Name"; Text[30])
         {
+
             CalcFormula = Lookup (Brand.Description WHERE(Code = FIELD("Brand Code")));
             Caption = 'Brand Name';
             Description = 'USC 23.10.13';

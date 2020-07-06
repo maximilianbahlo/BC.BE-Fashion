@@ -9,6 +9,7 @@ table 5407732 "Campaign Location Schedule"
     {
         field(1; "Campaign No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Campaign No.';
             Editable = false;
             NotBlank = true;
@@ -16,6 +17,7 @@ table 5407732 "Campaign Location Schedule"
         }
         field(2; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             NotBlank = true;
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false),
@@ -23,6 +25,7 @@ table 5407732 "Campaign Location Schedule"
         }
         field(3; "Starting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Starting Date';
             NotBlank = true;
 
@@ -47,6 +50,7 @@ table 5407732 "Campaign Location Schedule"
         }
         field(4; "Ending Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ending Date';
             NotBlank = true;
 
@@ -71,10 +75,12 @@ table 5407732 "Campaign Location Schedule"
         }
         field(5; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; "Location Name"; Text[100])
         {
+
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Editable = false;
@@ -82,6 +88,7 @@ table 5407732 "Campaign Location Schedule"
         }
         field(11; "Campaign Description"; Text[100])
         {
+
             CalcFormula = Lookup (Campaign.Description WHERE("No." = FIELD("Campaign No.")));
             Caption = 'Campaign Description';
             Editable = false;
@@ -89,6 +96,7 @@ table 5407732 "Campaign Location Schedule"
         }
         field(102; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released,Finished';
@@ -96,6 +104,7 @@ table 5407732 "Campaign Location Schedule"
         }
         field(103; Canceled; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Canceled';
 
             trigger OnValidate()

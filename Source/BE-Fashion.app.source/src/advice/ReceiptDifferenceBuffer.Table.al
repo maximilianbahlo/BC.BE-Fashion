@@ -10,39 +10,47 @@ table 5407691 "Receipt Difference Buffer"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; Indentation; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Indentation';
         }
         field(3; "Buy-From Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Buy-From Vendor No.';
             TableRelation = Vendor;
         }
         field(4; "Pay-To Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Pay-To Vendor No.';
             TableRelation = Vendor;
         }
         field(5; "Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order No.';
             TableRelation = "Purchase Header"."No.";
         }
         field(6; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(7; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(8; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -50,12 +58,14 @@ table 5407691 "Receipt Difference Buffer"
         }
         field(9; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 19.04.16 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(10; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
@@ -65,47 +75,57 @@ table 5407691 "Receipt Difference Buffer"
         }
         field(11; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(12; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(13; "Qty. Overshipment"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. Overshipment';
             DecimalPlaces = 0 : 5;
         }
         field(14; "Qty. Undershipment"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. Undershipment';
             DecimalPlaces = 0 : 5;
         }
         field(15; "Total Difference"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Total Difference';
             DecimalPlaces = 0 : 5;
         }
         field(16; "Cr. Memo Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Cr. Memo Created';
         }
         field(17; Finished; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finished';
         }
         field(18; "Create Cr. Memo"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Cr. Memo';
         }
         field(19; "Diff. Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Diff. Entry No.';
         }
         field(20; Invoiced; Boolean)
         {
+
             CalcFormula = Exist ("Purch. Inv. Line" WHERE("Order No." = FIELD("Order No."),
                                                           Type = CONST(Item),
                                                           "No." = FIELD("Item No."),
@@ -116,78 +136,94 @@ table 5407691 "Receipt Difference Buffer"
         }
         field(21; "Total Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Total Amount';
         }
         field(22; "Currency Factor"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Factor';
         }
         field(23; "Currency Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code';
         }
         field(24; "Buy-From Vendor Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Buy-From Vendor Name';
         }
         field(25; "Whse. Receipt Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Whse. Receipt Date';
         }
         field(26; "Pay-To Vendor Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Pay-To Vendor Name';
         }
         field(27; "Item Ledger Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry No.';
             TableRelation = "Item Ledger Entry";
         }
         field(28; "Cost Amount (Actual)"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Cost Amount (Actual)';
             Editable = false;
         }
         field(29; "Total Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Total Amount (LCY)';
         }
         field(30; Comment; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
         field(1000; "Order No. Filter"; Code[20])
         {
+
             Caption = 'Order No. Filter';
             FieldClass = FlowFilter;
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(1001; "Buy-from Vendor No. Filter"; Code[20])
         {
+
             Caption = 'Buy-from Vendor No. Filter';
             FieldClass = FlowFilter;
             TableRelation = Vendor;
         }
         field(1002; "Pay-to Vendor No. Filter"; Code[20])
         {
+
             Caption = 'Pay-to Vendor No. Filter';
             FieldClass = FlowFilter;
             TableRelation = Vendor;
         }
         field(1003; "Item No. Filter"; Code[20])
         {
+
             Caption = 'Item No. Filter';
             FieldClass = FlowFilter;
             TableRelation = Item;
         }
         field(1004; "Date Filter"; Text[30])
         {
+
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
         }
         field(1005; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
             TableRelation = Item;
         }

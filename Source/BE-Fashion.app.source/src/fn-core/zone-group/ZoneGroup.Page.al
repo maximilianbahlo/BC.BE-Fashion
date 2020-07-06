@@ -12,12 +12,15 @@ page 5232656 "Zone Group"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                 }
                 field("No. of Zones assigned"; "No. of Zones assigned")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -29,6 +32,7 @@ page 5232656 "Zone Group"
         {
             action(AllocatedZones)
             {
+                ApplicationArea = All;
                 Caption = 'Allocated Zones';
                 Image = Line;
                 Promoted = true;

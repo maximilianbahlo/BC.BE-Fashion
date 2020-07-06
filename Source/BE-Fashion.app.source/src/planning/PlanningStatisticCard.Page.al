@@ -17,6 +17,8 @@ page 5138664 "Planning Statistic Card"
                 Caption = 'Filters';
                 field("Date Filter"; DateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Filter.';
                     Caption = 'Date filter';
 
                     trigger OnValidate()
@@ -27,6 +29,8 @@ page 5138664 "Planning Statistic Card"
                 }
                 field("Country Filter"; CountryFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country Filter.';
                     Caption = 'Country filter';
                     TableRelation = "Country/Region";
 
@@ -37,6 +41,8 @@ page 5138664 "Planning Statistic Card"
                 }
                 field("Location Filter"; LocFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location filter';
                     TableRelation = Location;
 
@@ -47,6 +53,8 @@ page 5138664 "Planning Statistic Card"
                 }
                 field("Brand Filter"; BrandFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand Filter.';
                     Caption = 'Brand filter';
                     TableRelation = Brand;
 
@@ -57,6 +65,8 @@ page 5138664 "Planning Statistic Card"
                 }
                 field("Division Filter"; DivisFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Division Filter.';
                     Caption = 'Division filter';
                     TableRelation = Division;
 
@@ -67,6 +77,8 @@ page 5138664 "Planning Statistic Card"
                 }
                 field("Main WG Filter"; MainWGFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main WG Filter.';
                     Caption = 'Main waregroup filter';
                     TableRelation = "Main Waregroup";
 
@@ -77,6 +89,8 @@ page 5138664 "Planning Statistic Card"
                 }
                 field("Item Cat. Filter"; ItemCatFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the item category filter.';
                     Caption = 'Warengruppenfilter';
                     TableRelation = "Item Category";
 
@@ -87,6 +101,8 @@ page 5138664 "Planning Statistic Card"
                 }
                 field("Season Filter"; SeasonFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Filter.';
                     Caption = ' Season filter';
                     TableRelation = Season;
 
@@ -104,30 +120,40 @@ page 5138664 "Planning Statistic Card"
                     Caption = 'VK';
                     field("OTB Gross Sales Amount"; "OTB Gross Sales Amount")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Gross Sales Amount.';
                         Caption = 'Gross Sales Amount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Sales Am. Purchase"; "OTB Sales Am. Purchase")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Sales Am. Purchase.';
                         Caption = 'Sales Am. Purchase';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Sales Closing Inv."; "OTB Sales Closing Inv.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Sales Closing Inv.';
                         Caption = 'Sales Closing Inv.';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Gross Sales Pr. Reduction"; "OTB Gross Sales Pr. Reduction")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Gross Sales Pr. Reduction.';
                         Caption = 'Gross Sales Pr. Reduction';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Sal. Am. Discount"; "OTB Sal. Am. Discount")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Sal. Am. Discount.';
                         Caption = 'Sal. Am. Discount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
@@ -138,18 +164,24 @@ page 5138664 "Planning Statistic Card"
                     Caption = 'EK';
                     field("OTB Cost Of Sales"; "OTB Cost Of Sales")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Cost Of Sales.';
                         Caption = 'Cost Of Sales';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Cost Am. Purchase"; "OTB Cost Am. Purchase")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Cost Am. Purchase.';
                         Caption = 'Cost Am. Purchase';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Cost Closing Inv."; "OTB Cost Closing Inv.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Cost Closing Inv.';
                         Caption = 'Cost Closing Inv.';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
@@ -160,16 +192,22 @@ page 5138664 "Planning Statistic Card"
                     Caption = 'Planning Entries';
                     field("OTB Sales Quantity"; "OTB Sales Quantity")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Sales Quantity.';
                         Caption = 'Sale Quantity';
                         Editable = false;
                     }
                     field("OTB Qty. Purchase"; "OTB Qty. Purchase")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Qty. Purchase.';
                         Caption = 'Qty. Purchase';
                         Editable = false;
                     }
                     field("OTB Qty. Closing Inv."; "OTB Qty. Closing Inv.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OTB Qty. Closing Inv.';
                         Caption = 'Qty. Closing Inv.';
                         Editable = false;
                     }
@@ -184,62 +222,86 @@ page 5138664 "Planning Statistic Card"
                     Caption = 'Statistic Entries';
                     field("FSE Sale Quantity"; PlanStat_GTT."FSE Sale Quantity")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Sale Quantity.';
                         Caption = 'FSE sale quantity';
                         Editable = false;
                     }
                     field("FSE Sale Value (Cost)"; PlanStat_GTT."FSE Sale Value (Cost)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Sale Value (Cost).';
                         Caption = 'FSE sale value (cost)';
                         Editable = false;
                     }
                     field("FSE Sale Value"; PlanStat_GTT."FSE Sale Value")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Sale Value.';
                         Caption = 'FSE sale value';
                         Editable = false;
                     }
                     field("FSE Purchase Quantity"; PlanStat_GTT."FSE Purchase Quantity")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Purchase Quantity.';
                         Caption = 'FSE purchase quantity';
                         Editable = false;
                     }
                     field("FSE Purchase Value (Cost)"; PlanStat_GTT."FSE Purchase Value (Cost)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Purchase Value (Cost).';
                         Caption = 'FSE purchase value (cost)';
                         Editable = false;
                     }
                     field("FSE Purchase Value"; PlanStat_GTT."FSE Purchase Value")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Purchase Value.';
                         Caption = 'FSE purchase value';
                         Editable = false;
                     }
                     field("FSE Inventory Quantity"; PlanStat_GTT."FSE Inventory Quantity")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Inventory Quantity.';
                         Caption = 'FSE inventory quantity';
                         Editable = false;
                     }
                     field("FSE Inventory Value (Cost)"; PlanStat_GTT."FSE Inventory Value (Cost)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Inventory Value (Cost).';
                         Caption = 'FSE inventory value (cost)';
                         Editable = false;
                     }
                     field("FSE Inventory Value"; PlanStat_GTT."FSE Inventory Value")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Inventory Value.';
                         Caption = 'FSE inventory value';
                         Editable = false;
                     }
                     field("FSE Gross Discount"; PlanStat_GTT."FSE Gross Discount")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Gross Discount.';
                         Caption = 'FSE gross discount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("FSE G.S.P. Reduction"; PlanStat_GTT."FSE G.S.P. Reduction")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE G.S.P. Reduction.';
                         Caption = 'FSE reduction';
                         Editable = false;
                     }
                     field("FSE Change in GS-Prices"; PlanStat_GTT."FSE Change in GS-Prices")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FSE Change in GS-Prices.';
                         Caption = 'FSE change gross sales in prices';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
@@ -250,18 +312,24 @@ page 5138664 "Planning Statistic Card"
                     Caption = 'Order Statistic';
                     field("PSE Outstanding Qty."; "PSE Outstanding Qty.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the PSE Outstanding Qty.';
                         Caption = 'PSE outstanding qty.';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("PSE Outst. Gross Sal. Amt."; "PSE Outst. Gross Sal. Amt.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the PSE Outst. Gross Sal. Amt.';
                         Caption = 'PSE oustanding gross sales amount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("PSE Outstanding Amount"; "PSE Outstanding Amount")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the PSE Outstanding Amount.';
                         Caption = 'PSE outstanding amount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;

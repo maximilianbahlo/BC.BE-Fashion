@@ -8,15 +8,18 @@ table 5407725 "EDI Charge Sign "
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; "Charge Sign"; Text[3])
         {
+            DataClassification = CustomerContent;
             Caption = 'Charge Sign';
         }
         field(99999; "Decimal Buffer"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Decimal Buffer';
             Description = 'Temporär';
         }

@@ -15,51 +15,69 @@ page 5079309 "Phys. Inv. Recording Barcode"
                 ShowCaption = false;
                 field(JournalTemplateName; JournalTemplateName_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the JournalTemplateName.';
                     Caption = 'Journal Template Name';
                     Editable = false;
                     Visible = JournalTemplateNameVisible;
                 }
                 field(OrderNo; OrderNo_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the OrderNo.';
                     Caption = 'Order No.';
                     Editable = false;
                     Visible = OrderNoVisible;
                 }
                 field(JournalBatchName; JournalBatchName_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the JournalBatchName.';
                     Caption = 'Journal Batch Name';
                     Editable = false;
                     Visible = JournalBatchNameVisible;
                 }
                 field(RecordingNo; RecordingNo_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RecordingNo.';
                     Caption = 'Recording No.';
                     Editable = false;
                     Visible = RecordingNoVisible;
                 }
                 field(LocationCode; LocationCode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the LocationCode.';
                     Caption = 'Location Code';
                     Editable = false;
                     TableRelation = Location;
                 }
                 field(Protocol; ProtocolNo_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Protocol.';
                     Caption = 'Protocol No.';
                     Editable = false;
                 }
                 field("Area"; Shelf_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Area.';
                     Caption = 'Area';
                     Editable = false;
                 }
                 field("Input Type"; InputType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Input Type.';
                     Caption = 'Document No.';
                     OptionCaption = 'Location,Shelf,Multiplicator,Barcode';
                 }
                 field(Input; Input_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Input.';
                     ShowCaption = false;
 
                     trigger OnValidate()
@@ -69,42 +87,58 @@ page 5079309 "Phys. Inv. Recording Barcode"
                 }
                 field("Current Multiplicator"; CurrentMultiplicator_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Current Multiplicator.';
                     Caption = 'Multiplicator';
                     DecimalPlaces = 0 : 5;
                     Editable = false;
                 }
                 field(Barcode; Barcode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Barcode.';
                     Caption = 'Barcode';
                     Editable = false;
                 }
                 field("Item No."; ItemNo_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Caption = 'Item No.';
                     Editable = false;
                 }
                 field(Description; Description_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Caption = 'Description';
                     Editable = false;
                 }
                 field("Colour Code"; ColourCode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                     Caption = 'Colour';
                     Editable = false;
                 }
                 field("Size Run Code"; SizeRunCode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Code.';
                     Caption = 'Size Run';
                     Editable = false;
                 }
                 field("Size Code"; SizeCode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Code.';
                     Caption = 'Size';
                     Editable = false;
                 }
                 field("Current Quantity"; CurrentQuantity_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Current Quantity.';
                     BlankZero = true;
                     Caption = 'Current quantity';
                     DecimalPlaces = 0 : 5;
@@ -112,6 +146,8 @@ page 5079309 "Phys. Inv. Recording Barcode"
                 }
                 field("Sum Quantity"; SumQuantity_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sum Quantity.';
                     BlankZero = true;
                     Caption = 'Sum quantity';
                     DecimalPlaces = 0 : 5;
@@ -119,24 +155,32 @@ page 5079309 "Phys. Inv. Recording Barcode"
                 }
                 field(Counter; Counter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Counter.';
                     BlankZero = true;
                     Caption = 'Scans';
                     Editable = false;
                 }
                 field("Error Counter"; ErrorCounter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Counter.';
                     BlankZero = true;
                     Caption = 'Errors';
                     Editable = false;
                 }
                 field("Confirmed Error Counter"; ConfirmedErrorCounter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Confirmed Error Counter.';
                     BlankZero = true;
                     Caption = 'Confirmed errors';
                     Editable = false;
                 }
                 field("Block Until Confirmation"; BlockUntilConfirmation_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Block Until Confirmation.';
                     Caption = 'Block until confirmation';
                 }
             }
@@ -145,10 +189,12 @@ page 5079309 "Phys. Inv. Recording Barcode"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -163,7 +209,9 @@ page 5079309 "Phys. Inv. Recording Barcode"
                 Caption = 'F&unctions';
                 action("New count")
                 {
+                    ApplicationArea = All;
                     Caption = 'New count';
+                    Tooltip = 'New count';
 
                     trigger OnAction()
                     begin
@@ -176,7 +224,9 @@ page 5079309 "Phys. Inv. Recording Barcode"
                 }
                 action("Barcode confirmation")
                 {
+                    ApplicationArea = All;
                     Caption = 'Barcode confirmation';
+                    Tooltip = 'Barcode confirmation';
 
                     trigger OnAction()
                     begin

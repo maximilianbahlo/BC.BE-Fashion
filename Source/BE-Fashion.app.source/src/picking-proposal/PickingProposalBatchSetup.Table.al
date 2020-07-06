@@ -10,15 +10,18 @@ table 5407839 "Picking Proposal Batch Setup"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(5; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; "Order Type (variable) Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Type (variable) Filter';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Sale));
             //This property is currently not supported
@@ -27,6 +30,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(11; "Shipment Date Formula"; DateFormula)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date Formula';
 
             trigger OnValidate()
@@ -35,6 +39,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(12; "Location Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Filter';
             TableRelation = Location;
             //This property is currently not supported
@@ -43,6 +48,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(13; "Sell-to Customer Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer Filter';
             TableRelation = Customer;
             //This property is currently not supported
@@ -51,6 +57,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(14; "Customer Group Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Customer Group Filter';
             TableRelation = "Customer Group";
             //This property is currently not supported
@@ -59,6 +66,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(15; "Salesperson Code Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Salesperson Code Filter';
             TableRelation = "Salesperson/Purchaser";
             //This property is currently not supported
@@ -67,6 +75,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(16; "Shipping Agent Code Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Code Filter';
             TableRelation = "Shipping Agent";
             //This property is currently not supported
@@ -75,6 +84,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(17; "Shipment Method Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Method Code Filter';
             TableRelation = "Shipment Method";
             //This property is currently not supported
@@ -83,6 +93,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(18; "Currency Code Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code Filter';
             TableRelation = Currency;
             //This property is currently not supported
@@ -91,6 +102,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(19; "Ship-to Country Code Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Country/Region Code Filter';
             TableRelation = "Country/Region";
             //This property is currently not supported
@@ -99,6 +111,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(20; "Order Priority Filter"; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Priority Filter';
 
             trigger OnValidate()
@@ -120,6 +133,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(100; Interval; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Interval';
             InitValue = Daily;
             OptionCaption = 'Daily,Weekly,Decade,Monthly';
@@ -132,6 +146,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(101; "Special Day"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Spezial Day';
             OptionCaption = '1.,2.,3.,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.,14.,15.,16.,17.,18.,19.,20.,21.,22.,23.,24.,25.,26.,27.,28.,29.,30.,31.';
             OptionMembers = "1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31";
@@ -143,6 +158,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(102; "Monthly Interval"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Monthly Interval';
             OptionCaption = 'First Day,Last Day,Special Day,Mid and end of month';
             OptionMembers = "First Day","Last Day","Special Day",MidEndMonth;
@@ -154,11 +170,13 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(103; NextDocumentDate; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Next Document Date';
             Editable = false;
         }
         field(104; Monday; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Monday';
 
             trigger OnValidate()
@@ -168,6 +186,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(105; Tuesday; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Tuesday';
 
             trigger OnValidate()
@@ -177,6 +196,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(106; Wednesday; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Wednesday';
 
             trigger OnValidate()
@@ -186,6 +206,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(107; Thursday; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Thursday';
 
             trigger OnValidate()
@@ -195,6 +216,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(108; Friday; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Friday';
 
             trigger OnValidate()
@@ -204,6 +226,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(109; Saturday; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Saturday';
 
             trigger OnValidate()
@@ -213,6 +236,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(110; Sunday; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sunday';
 
             trigger OnValidate()
@@ -222,6 +246,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(111; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             InitValue = Customer;
             OptionCaption = 'Customer,Template';
@@ -229,6 +254,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(112; "Create Whse.Ship for till %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Create Whse.Ship for till %';
             MaxValue = 100;
@@ -236,6 +262,7 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(120; Active; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Active';
 
             trigger OnValidate()
@@ -245,18 +272,21 @@ table 5407839 "Picking Proposal Batch Setup"
         }
         field(121; "Processing Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Processing Type';
             OptionCaption = 'Allocation Proposal,Alloc. Prop. & Create Whse. Shipments';
             OptionMembers = "Allocation Proposal","Alloc. Prop. and Create Whse. Shipments";
         }
         field(122; Sequence; Integer)
         {
+
             Caption = 'Sequence';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             MinValue = 0;
         }
         field(200; "Last Executing"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last executing';
         }
     }

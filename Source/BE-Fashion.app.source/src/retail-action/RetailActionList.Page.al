@@ -16,28 +16,44 @@ page 5079289 "Retail Action List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Salesperson Code"; "Salesperson Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Salesperson Code.';
                     Caption = 'Purchaser Code';
                 }
                 field("Status Code"; "Status Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status Code.';
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
                 field("Action Type"; "Action Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Action Type.';
                 }
                 field("Price relevant"; "Price relevant")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price relevant.';
                 }
             }
         }
@@ -45,10 +61,12 @@ page 5079289 "Retail Action List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -64,7 +82,9 @@ page 5079289 "Retail Action List"
                 Image = Campaign;
                 action(Card)
                 {
+                    ApplicationArea = All;
                     Caption = 'Card';
+                    Tooltip = 'Card';
                     Image = Card;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -73,7 +93,9 @@ page 5079289 "Retail Action List"
                 }
                 action("E&ntries")
                 {
+                    ApplicationArea = All;
                     Caption = 'E&ntries';
+                    Tooltip = 'E&ntries';
                     Image = Entries;
                     RunObject = Page "Campaign Entries";
                     RunPageLink = "Campaign No." = FIELD("No.");
@@ -82,7 +104,9 @@ page 5079289 "Retail Action List"
                 }
                 action("Co&mments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Co&mments';
+                    Tooltip = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Rlshp. Mgt. Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Campaign),
@@ -91,7 +115,9 @@ page 5079289 "Retail Action List"
                 }
                 action(Statistics)
                 {
+                    ApplicationArea = All;
                     Caption = 'Statistics';
+                    Tooltip = 'Statistics';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -105,7 +131,9 @@ page 5079289 "Retail Action List"
                     Image = Dimensions;
                     action("Dimensions-Single")
                     {
+                        ApplicationArea = All;
                         Caption = 'Dimensions-Single';
+                        Tooltip = 'Dimensions-Single';
                         Image = Dimensions;
                         RunObject = Page "Default Dimensions";
                         RunPageLink = "Table ID" = CONST(5071),
@@ -114,7 +142,9 @@ page 5079289 "Retail Action List"
                     }
                     action("Dimensions-&Multiple")
                     {
+                        ApplicationArea = All;
                         Caption = 'Dimensions-&Multiple';
+                        Tooltip = 'Dimensions-&Multiple';
                         Image = DimensionSets;
 
                         trigger OnAction()
@@ -130,7 +160,9 @@ page 5079289 "Retail Action List"
                 }
                 action("T&o-dos")
                 {
+                    ApplicationArea = All;
                     Caption = 'T&o-dos';
+                    Tooltip = 'T&o-dos';
                     Image = TaskList;
                     RunObject = Page "Task List";
                     RunPageLink = "Campaign No." = FIELD("No."),
@@ -139,7 +171,9 @@ page 5079289 "Retail Action List"
                 }
                 action("S&egments")
                 {
+                    ApplicationArea = All;
                     Caption = 'S&egments';
+                    Tooltip = 'S&egments';
                     Image = Segment;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -154,7 +188,9 @@ page 5079289 "Retail Action List"
                     Image = OpportunityList;
                     action(List)
                     {
+                        ApplicationArea = All;
                         Caption = 'List';
+                        Tooltip = 'List';
                         Image = OpportunitiesList;
                         RunObject = Page "Opportunity List";
                         RunPageLink = "Campaign No." = FIELD("No.");
@@ -163,7 +199,9 @@ page 5079289 "Retail Action List"
                 }
                 action("Sales &Prices")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales &Prices';
+                    Tooltip = 'Sales &Prices';
                     Image = SalesPrices;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Sales Type" = CONST(Campaign),
@@ -172,7 +210,9 @@ page 5079289 "Retail Action List"
                 }
                 action("Sales &Line Discounts")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales &Line Discounts';
+                    Tooltip = 'Sales &Line Discounts';
                     Image = SalesLineDisc;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = "Sales Type" = CONST(Campaign),
@@ -189,7 +229,9 @@ page 5079289 "Retail Action List"
                 Image = "Action";
                 action("&Activate Sales Prices/Line Discounts")
                 {
+                    ApplicationArea = All;
                     Caption = '&Activate Sales Prices/Line Discounts';
+                    Tooltip = '&Activate Sales Prices/Line Discounts';
                     Image = ActivateDiscounts;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -201,7 +243,9 @@ page 5079289 "Retail Action List"
                 }
                 action("&Deactivate Sales Prices/Line Discounts")
                 {
+                    ApplicationArea = All;
                     Caption = '&Deactivate Sales Prices/Line Discounts';
+                    Tooltip = '&Deactivate Sales Prices/Line Discounts';
                     Image = DeactivateDiscounts;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -217,7 +261,9 @@ page 5079289 "Retail Action List"
         {
             action("Campaign Details")
             {
+                ApplicationArea = All;
                 Caption = 'Campaign Details';
+                Tooltip = 'Campaign Details';
                 Image = "Report";
                 Promoted = false;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'

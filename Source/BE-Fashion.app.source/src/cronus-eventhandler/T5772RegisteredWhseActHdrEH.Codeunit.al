@@ -7,7 +7,7 @@ codeunit 5407753 T_5772_RegisteredWhseActHdr_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5772, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Registered Whse. Activity Hdr.", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsertEvent_FN(var Rec: Record "Registered Whse. Activity Hdr."; RunTrigger: Boolean)
     var
         RegWhseActHdrFunctions_LC: Codeunit "Reg. Whse. Act. Hdr. Functions";

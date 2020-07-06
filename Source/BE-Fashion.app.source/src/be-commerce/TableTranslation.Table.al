@@ -11,30 +11,36 @@ table 5407544 "Table Translation"
     {
         field(1; "Table ID"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Table ID';
             TableRelation = Object.ID WHERE(Type = CONST(Table));
         }
         field(2; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(3; "Code 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code 2';
         }
         field(4; "Code 3"; Code[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code 3';
         }
         field(5; "Language Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Language Code';
             NotBlank = true;
             TableRelation = Language.Code WHERE("Webshop Description Language" = CONST(true));
         }
         field(6; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Table ID,Shipment,DDP,Reduction,Handling Fee,Meta Title,Short Description,Long Description';
             OptionMembers = "Table ID",Shipment,DDP,Reduction,"Handling Fee","Meta Title","Short Description","Long Description";
@@ -51,14 +57,17 @@ table 5407544 "Table Translation"
         }
         field(7; "Field No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Field No.';
         }
         field(100; Text; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(101; "Formatted Text"; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Formatted Text';
         }
     }

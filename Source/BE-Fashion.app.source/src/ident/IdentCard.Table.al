@@ -16,61 +16,73 @@ table 5079201 "Ident Card"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             NotBlank = true;
         }
         field(2; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(3; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
             Editable = false;
         }
         field(4; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(5; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
-        field(6; Description; Text[30])
+        field(6; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(7; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(8; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(9; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(10; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
         }
         field(11; "Location Filter"; Code[10])
         {
+
             Caption = 'Location Filter';
             FieldClass = FlowFilter;
             TableRelation = Location;
         }
         field(12; "Sum Inventory"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -83,6 +95,7 @@ table 5079201 "Ident Card"
         }
         field(13; "Sum Purchases (Qty.)"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -96,6 +109,7 @@ table 5079201 "Ident Card"
         }
         field(14; "Sum Sales (Qty.)"; Decimal)
         {
+
             CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                  "Posting Date" = FIELD("Date Filter"),
                                                                                  "Location Code" = FIELD("Location Filter"),
@@ -109,20 +123,24 @@ table 5079201 "Ident Card"
         }
         field(18; "Vendor Item No."; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
         }
         field(20; "Main Ident No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Main Ident No.';
         }
         field(21; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(22; "Serial No. Inventory"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -135,6 +153,7 @@ table 5079201 "Ident Card"
         }
         field(23; "Serial No. Purchases (Qty.)"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -147,6 +166,7 @@ table 5079201 "Ident Card"
         }
         field(24; "Serial No. Sales (Qty.)"; Decimal)
         {
+
             CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                  "Posting Date" = FIELD("Date Filter"),
                                                                                  "Location Code" = FIELD("Location Filter"),
@@ -159,6 +179,7 @@ table 5079201 "Ident Card"
         }
         field(26; "Sum Pos Adjmt. (Qty.)"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -172,6 +193,7 @@ table 5079201 "Ident Card"
         }
         field(27; "Sum Neg Adjmt. (Qty.)"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -185,6 +207,7 @@ table 5079201 "Ident Card"
         }
         field(28; "Serial No. Pos Adjmt. (Qty)"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -198,6 +221,7 @@ table 5079201 "Ident Card"
         }
         field(29; "Serial No. Neg Adjmt. (Qty)"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -211,6 +235,7 @@ table 5079201 "Ident Card"
         }
         field(30; "Sum Transfer (Qty.)"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -224,6 +249,7 @@ table 5079201 "Ident Card"
         }
         field(31; "Serial No. Transfer (Qty.)"; Decimal)
         {
+
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -237,18 +263,22 @@ table 5079201 "Ident Card"
         }
         field(50; "Unit Cost (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Cost (LCY)';
         }
         field(51; "Gross Sales Price (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Gross Sales Amount (LCY)';
         }
         field(52; "Label Price (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
         }
         field(54; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
@@ -256,17 +286,20 @@ table 5079201 "Ident Card"
         }
         field(55; "Inventory Posting Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Inventory Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Inventory Posting Group";
         }
         field(56; "Label Type"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Type';
             TableRelation = "Label Type";
         }
         field(57; "Ident Numbers Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             Editable = false;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
@@ -274,18 +307,21 @@ table 5079201 "Ident Card"
         }
         field(58; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             Editable = false;
             TableRelation = Season;
         }
         field(59; "Campaign No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Campaign No.';
             Editable = false;
             TableRelation = Campaign;
         }
         field(60; Brand; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand';
             Description = 'USC 30.11.11 Text => Code';
             Editable = false;
@@ -293,72 +329,86 @@ table 5079201 "Ident Card"
         }
         field(61; FDim1; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 1 Code';
             TableRelation = "Fashion Dimension 1";
         }
         field(62; FDim2; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 2 Code';
             TableRelation = "Fashion Dimension 2";
         }
         field(63; FDim3; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 3 Code';
             TableRelation = "Fashion Dimension 3";
         }
         field(64; FDim4; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 4 Code';
             TableRelation = "Fashion Dimension 4";
         }
         field(65; FDim5; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 5 Code';
             TableRelation = "Fashion Dimension 5";
         }
         field(66; FDim6; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 6 Code';
             TableRelation = "Fashion Dimension 6";
         }
         field(67; FDim7; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 7 Code';
             TableRelation = "Fashion Dimension 7";
         }
         field(68; FDim8; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 8 Code';
             TableRelation = "Fashion Dimension 8";
         }
         field(69; FDim9; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 9 Code';
             TableRelation = "Fashion Dimension 9";
         }
         field(70; FDim10; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "Fashion Dimension 10";
         }
         field(80; Division; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             Editable = false;
             TableRelation = Division;
         }
         field(81; "Main Waregroup"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
             Editable = false;
             TableRelation = "Main Waregroup";
         }
         field(99; "Transfer To Cash Reg."; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer To Cash Reg.';
         }
         field(102; Canceled; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Canceled';
         }
     }

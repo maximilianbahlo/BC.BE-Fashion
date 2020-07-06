@@ -18,16 +18,20 @@ page 5079226 "Brands List"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
                 }
                 field("Own Brand"; "Own Brand")
                 {
+                    ApplicationArea = All;
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -35,15 +39,18 @@ page 5079226 "Brands List"
         {
             part(Control1906398807; "Brand Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = Code = FIELD(Code);
                 Visible = true;
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -58,6 +65,7 @@ page 5079226 "Brands List"
                 Caption = '&Brands';
                 action("&Vendors")
                 {
+                    ApplicationArea = All;
                     Caption = '&Vendors';
                     Image = Vendor;
                     Promoted = true;
@@ -69,6 +77,7 @@ page 5079226 "Brands List"
                 }
                 action("&Picture")
                 {
+                    ApplicationArea = All;
                     Caption = '&Picture';
                     Image = Picture;
                     Promoted = true;

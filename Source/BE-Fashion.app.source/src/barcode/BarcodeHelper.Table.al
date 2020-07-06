@@ -7,28 +7,33 @@ table 5407858 "Barcode Helper"
     {
         field(1; CharA; Text[10])
         {
+
             Caption = 'CharA';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(2; CharB; Text[10])
         {
+
             Caption = 'CharB';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(3; CharC; Text[10])
         {
+
             Caption = 'CharC';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(4; Value; Code[3])
         {
+
             Caption = 'Value';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(5; Encoding; Code[12])
         {
+
             Caption = 'Encoding';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
     }
 

@@ -17,13 +17,16 @@ page 5407578 "Assigned Colours Webshop"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Webshop Description"; WebshopDescription_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Webshop Description';
                     Editable = false;
 
@@ -34,35 +37,45 @@ page 5407578 "Assigned Colours Webshop"
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Nos. Seasons"; "Nos. Seasons")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Last Season"; "Last Season")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field(NOS; NOS)
                 {
+                    ApplicationArea = All;
                 }
                 field("Restocking by"; "Restocking by")
                 {
+                    ApplicationArea = All;
                 }
                 field("NOS Starting Date"; "NOS Starting Date")
                 {
+                    ApplicationArea = All;
                 }
                 field("NOS Ending Date"; "NOS Ending Date")
                 {
+                    ApplicationArea = All;
                 }
                 field("RGB Value"; "RGB Value")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
             }
@@ -71,10 +84,12 @@ page 5407578 "Assigned Colours Webshop"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -89,6 +104,7 @@ page 5407578 "Assigned Colours Webshop"
                 Caption = 'Colour';
                 action(Season)
                 {
+                    ApplicationArea = All;
                     Caption = 'Season';
                     Image = Category;
                     RunObject = Page "Season Colour";
@@ -98,6 +114,7 @@ page 5407578 "Assigned Colours Webshop"
                 }
                 action("External Documents")
                 {
+                    ApplicationArea = All;
                     Caption = 'External Documents';
                     Image = Text;
 

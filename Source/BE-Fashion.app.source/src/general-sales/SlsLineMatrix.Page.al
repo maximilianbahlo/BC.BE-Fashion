@@ -27,21 +27,29 @@ page 5079313 "Sls. Line Matrix"
                 Caption = 'General';
                 field("No."; SalesHeader_GT."No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Caption = 'No.';
                     Editable = false;
                 }
                 field("Sell-to Customer No."; SalesHeader_GT."Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer No.';
                     Caption = 'Customer No.';
                     Editable = false;
                 }
                 field("Sell-to Customer Name"; SalesHeader_GT."Sell-to Customer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer Name.';
                     Caption = 'Customer Name';
                     Editable = false;
                 }
                 field(IgnoreAvail; SuspendAvailCheck_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the availability is ignored.';
                     Caption = 'Ignore availability';
                     Visible = SubFormVisible;
                 }
@@ -52,6 +60,7 @@ page 5079313 "Sls. Line Matrix"
                 Visible = SubFormVisible;
                 part(SubForm; "Availability Information")
                 {
+                    ApplicationArea = All;
                     SubPageView = SORTING("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run", Colour, "Line No.")
                                   WHERE("Line Type" = FILTER(<> Size));
                     Visible = SubFormVisible;
@@ -66,16 +75,22 @@ page 5079313 "Sls. Line Matrix"
                     FreezeColumn = "Line Type";
                     field(ItemNo; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                         Visible = ItemNoVisible;
                     }
                     field(ItemDescription; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Description.';
                         Editable = false;
                         Visible = ItemDescriptionVisible;
                     }
                     field(Colour; Colour)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour.';
                         Editable = false;
                         Width = 8;
 
@@ -91,38 +106,54 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Description 2"; "Description 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Description.';
                         Caption = 'Colour Description';
                         Editable = false;
                         Width = 15;
                     }
                     field("Size Run"; "Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                     }
                     field("Location Code"; "Location Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Location Code.';
                         Editable = false;
                     }
                     field("Delivery Date"; "Delivery Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Delivery Date.';
                         Editable = false;
                     }
                     field(Price; Price)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Price.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Discount %"; "Discount %")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Discount %.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Line Type"; "Line Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Line Type.';
                         Editable = false;
                     }
                     field("Field 1"; "Field 1")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 1.';
                         CaptionClass = GetCaptionClassValue(1);
                         Editable = FieldEditable1_G;
                         Style = Strong;
@@ -137,6 +168,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 2"; "Field 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 2.';
                         CaptionClass = GetCaptionClassValue(2);
                         Editable = FieldEditable2_G;
                         Style = Strong;
@@ -152,6 +185,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 3"; "Field 3")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 3.';
                         CaptionClass = GetCaptionClassValue(3);
                         Editable = FieldEditable3_G;
                         Style = Strong;
@@ -167,6 +202,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 4"; "Field 4")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 4.';
                         CaptionClass = GetCaptionClassValue(4);
                         Editable = FieldEditable4_G;
                         Style = Strong;
@@ -182,6 +219,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 5"; "Field 5")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 5.';
                         CaptionClass = GetCaptionClassValue(5);
                         Editable = FieldEditable5_G;
                         Style = Strong;
@@ -197,6 +236,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 6"; "Field 6")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 6.';
                         CaptionClass = GetCaptionClassValue(6);
                         Editable = FieldEditable6_G;
                         Style = Strong;
@@ -212,6 +253,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 7"; "Field 7")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 7.';
                         CaptionClass = GetCaptionClassValue(7);
                         Editable = FieldEditable7_G;
                         Style = Strong;
@@ -227,6 +270,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 8"; "Field 8")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 8.';
                         CaptionClass = GetCaptionClassValue(8);
                         Editable = FieldEditable8_G;
                         Style = Strong;
@@ -242,6 +287,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 9"; "Field 9")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 9.';
                         CaptionClass = GetCaptionClassValue(9);
                         Editable = FieldEditable9_G;
                         Style = Strong;
@@ -257,6 +304,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 10"; "Field 10")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 10.';
                         CaptionClass = GetCaptionClassValue(10);
                         Editable = FieldEditable10_G;
                         Style = Strong;
@@ -272,6 +321,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 11"; "Field 11")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 11.';
                         CaptionClass = GetCaptionClassValue(11);
                         Editable = FieldEditable11_G;
                         Style = Strong;
@@ -287,6 +338,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 12"; "Field 12")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 12.';
                         CaptionClass = GetCaptionClassValue(12);
                         Editable = FieldEditable12_G;
                         Style = Strong;
@@ -302,6 +355,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 13"; "Field 13")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 13.';
                         CaptionClass = GetCaptionClassValue(13);
                         Editable = FieldEditable13_G;
                         Style = Strong;
@@ -317,6 +372,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 14"; "Field 14")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 14.';
                         CaptionClass = GetCaptionClassValue(14);
                         Editable = FieldEditable14_G;
                         Style = Strong;
@@ -332,6 +389,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 15"; "Field 15")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 15.';
                         CaptionClass = GetCaptionClassValue(15);
                         Editable = FieldEditable15_G;
                         Style = Strong;
@@ -347,6 +406,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 16"; "Field 16")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 16.';
                         CaptionClass = GetCaptionClassValue(16);
                         Editable = FieldEditable16_G;
                         Style = Strong;
@@ -362,6 +423,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 17"; "Field 17")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 17.';
                         CaptionClass = GetCaptionClassValue(17);
                         Editable = FieldEditable17_G;
                         Style = Strong;
@@ -377,6 +440,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 18"; "Field 18")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 18.';
                         CaptionClass = GetCaptionClassValue(18);
                         Editable = FieldEditable18_G;
                         Style = Strong;
@@ -392,6 +457,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 19"; "Field 19")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 19.';
                         CaptionClass = GetCaptionClassValue(19);
                         Editable = FieldEditable19_G;
                         Style = Strong;
@@ -407,6 +474,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 20"; "Field 20")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 20.';
                         CaptionClass = GetCaptionClassValue(20);
                         Editable = FieldEditable20_G;
                         Style = Strong;
@@ -422,6 +491,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 21"; "Field 21")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 21.';
                         CaptionClass = GetCaptionClassValue(21);
                         Editable = FieldEditable21_G;
                         Style = Strong;
@@ -437,6 +508,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 22"; "Field 22")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 22.';
                         CaptionClass = GetCaptionClassValue(22);
                         Editable = FieldEditable22_G;
                         Style = Strong;
@@ -452,6 +525,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 23"; "Field 23")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 23.';
                         CaptionClass = GetCaptionClassValue(23);
                         Editable = FieldEditable23_G;
                         Style = Strong;
@@ -467,6 +542,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 24"; "Field 24")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 24.';
                         CaptionClass = GetCaptionClassValue(24);
                         Editable = FieldEditable24_G;
                         Style = Strong;
@@ -482,6 +559,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 25"; "Field 25")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 25.';
                         CaptionClass = GetCaptionClassValue(25);
                         Editable = FieldEditable25_G;
                         Style = Strong;
@@ -497,6 +576,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 26"; "Field 26")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 26.';
                         CaptionClass = GetCaptionClassValue(26);
                         Editable = FieldEditable26_G;
                         Style = Strong;
@@ -512,6 +593,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 27"; "Field 27")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 27.';
                         CaptionClass = GetCaptionClassValue(27);
                         Editable = FieldEditable27_G;
                         Style = Strong;
@@ -527,6 +610,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 28"; "Field 28")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 28.';
                         CaptionClass = GetCaptionClassValue(28);
                         Editable = FieldEditable28_G;
                         Style = Strong;
@@ -542,6 +627,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 29"; "Field 29")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 29.';
                         CaptionClass = GetCaptionClassValue(29);
                         Editable = FieldEditable29_G;
                         Style = Strong;
@@ -557,6 +644,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 30"; "Field 30")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 30.';
                         CaptionClass = GetCaptionClassValue(30);
                         Editable = FieldEditable30_G;
                         Style = Strong;
@@ -572,6 +661,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 31"; "Field 31")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 31.';
                         CaptionClass = GetCaptionClassValue(31);
                         Editable = FieldEditable31_G;
                         Style = Strong;
@@ -587,6 +678,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 32"; "Field 32")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 32.';
                         CaptionClass = GetCaptionClassValue(32);
                         Editable = FieldEditable32_G;
                         Style = Strong;
@@ -602,6 +695,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 33"; "Field 33")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 33.';
                         CaptionClass = GetCaptionClassValue(33);
                         Editable = FieldEditable33_G;
                         Style = Strong;
@@ -617,6 +712,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 34"; "Field 34")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 34.';
                         CaptionClass = GetCaptionClassValue(34);
                         Editable = FieldEditable34_G;
                         Style = Strong;
@@ -632,6 +729,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 35"; "Field 35")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 35.';
                         CaptionClass = GetCaptionClassValue(35);
                         Editable = FieldEditable35_G;
                         Style = Strong;
@@ -647,6 +746,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 36"; "Field 36")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 36.';
                         CaptionClass = GetCaptionClassValue(36);
                         Editable = FieldEditable36_G;
                         Style = Strong;
@@ -662,6 +763,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 37"; "Field 37")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 37.';
                         CaptionClass = GetCaptionClassValue(37);
                         Editable = FieldEditable37_G;
                         Style = Strong;
@@ -677,6 +780,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 38"; "Field 38")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 38.';
                         CaptionClass = GetCaptionClassValue(38);
                         Editable = FieldEditable38_G;
                         Style = Strong;
@@ -692,6 +797,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 39"; "Field 39")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 39.';
                         CaptionClass = GetCaptionClassValue(39);
                         Editable = FieldEditable39_G;
                         Style = Strong;
@@ -707,6 +814,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Field 40"; "Field 40")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 40.';
                         CaptionClass = GetCaptionClassValue(40);
                         Editable = FieldEditable40_G;
                         Style = Strong;
@@ -722,6 +831,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Quantity Total"; "Quantity Total")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the total quantity.';
                         BlankZero = true;
                         Editable = false;
                         Style = Strong;
@@ -730,6 +841,8 @@ page 5079313 "Sls. Line Matrix"
                     }
                     field("Amount Total"; "Amount Total")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Amount Total.';
                         Editable = false;
                         Style = Strong;
                         StyleExpr = AmountTotalEmphasize_G;
@@ -739,22 +852,26 @@ page 5079313 "Sls. Line Matrix"
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture")
+            part(Control1902175407; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = false;
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = false;
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -766,7 +883,9 @@ page 5079313 "Sls. Line Matrix"
         {
             action(AvailabilityBtn)
             {
+                ApplicationArea = All;
                 Caption = 'Availability';
+                Tooltip = 'Availability';
                 Image = ItemAvailbyLoc;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -793,7 +912,9 @@ page 5079313 "Sls. Line Matrix"
                 Visible = FnBtnVisible;
                 action("Delete quantities for date")
                 {
+                    ApplicationArea = All;
                     Caption = 'Delete quantities for date';
+                    Tooltip = 'Delete quantities for date';
                     Image = DeleteQtyToHandle;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -806,7 +927,9 @@ page 5079313 "Sls. Line Matrix"
                 }
                 action("Disband Matrix")
                 {
+                    ApplicationArea = All;
                     Caption = 'Disband Matrix';
+                    Tooltip = 'Disband Matrix';
                     Image = CalculateLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -842,9 +965,9 @@ page 5079313 "Sls. Line Matrix"
         MatrixMgt_GC.UpdateSizeCaptions(SizeCaptions_G, MatrixBufferForProcesses_GTT);
 
         if GetPosition() <> MatrixBuffer_GT.GetPosition() then begin
-            if (("Item No." <> MatrixBuffer_GT."Item No.") or (Colour <> MatrixBuffer_GT.Colour) or 
+            if (("Item No." <> MatrixBuffer_GT."Item No.") or (Colour <> MatrixBuffer_GT.Colour) or
                 // beterna THK 07.07.17...
-                ("Location Code" <> MatrixBuffer_GT."Location Code") or 
+                ("Location Code" <> MatrixBuffer_GT."Location Code") or
                 // ...beterna THK 07.07.17
                 ("Size Run" <> MatrixBuffer_GT."Size Run")) and not IsWithoutAvailability() then
                 CallAvailabilityInfo('', Rec, SalesLine_GT, false);

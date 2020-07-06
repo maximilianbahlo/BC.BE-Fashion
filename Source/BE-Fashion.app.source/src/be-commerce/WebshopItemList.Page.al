@@ -19,60 +19,90 @@ page 5407557 "Webshop Item List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("No. 2"; "No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No. 2.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Webshop Item"; "Webshop Item")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is a webshop item.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Item Category Description"; "Item Category Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Description.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Tariff No."; "Tariff No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Tariff No.';
                     Visible = false;
                 }
                 field("Search Description"; "Search Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Search Description.';
                 }
                 field(Blocked; Blocked)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is blocked.';
                     Visible = false;
                 }
             }
         }
         area(factboxes)
         {
-            part(Control5079205; "Item Picture")
+            part(Control5079205; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No.");
             }
             part(Control5079204; "Fashion Item Detail Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No."),
                               "Date Filter" = FIELD("Date Filter"),
                               "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
@@ -86,10 +116,12 @@ page 5407557 "Webshop Item List"
             }
             systempart(Control5079203; Links)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control5079202; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -101,7 +133,9 @@ page 5407557 "Webshop Item List"
         {
             action("Item Card")
             {
+                ApplicationArea = All;
                 Caption = 'Item Card';
+                Tooltip = 'Item Card';
                 Image = ViewPage;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -127,7 +161,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Items b&y Location")
                 {
+                    ApplicationArea = All;
                     Caption = 'Items b&y Location';
+                    Tooltip = 'Items by Location';
                     Image = ItemAvailbyLoc;
 
                     trigger OnAction()
@@ -140,7 +176,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Items b&y colours and sizes")
                 {
+                    ApplicationArea = All;
                     Caption = 'Items b&y colours and sizes';
+                    Tooltip = 'Items by colours and sizes';
                     Image = ItemTrackingLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -164,7 +202,9 @@ page 5407557 "Webshop Item List"
                     Image = AvailableToPromise;
                     action("<Action5>")
                     {
+                        ApplicationArea = All;
                         Caption = 'Event';
+                        Tooltip = 'Event';
                         Image = "Event";
 
                         trigger OnAction()
@@ -174,7 +214,9 @@ page 5407557 "Webshop Item List"
                     }
                     action(Period)
                     {
+                        ApplicationArea = All;
                         Caption = 'Period';
+                        Tooltip = 'Period';
                         Image = ItemAvailabilitybyPeriod;
                         RunObject = Page "Item Availability by Periods";
                         RunPageLink = "No." = FIELD("No."),
@@ -186,7 +228,9 @@ page 5407557 "Webshop Item List"
                     }
                     action(Variant)
                     {
+                        ApplicationArea = All;
                         Caption = 'Variant';
+                        Tooltip = 'Variant';
                         Image = ItemAvailability;
                         RunObject = Page "Item Availability by Variant";
                         RunPageLink = "No." = FIELD("No."),
@@ -198,7 +242,9 @@ page 5407557 "Webshop Item List"
                     }
                     action(Location)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
+                        Tooltip = 'Location';
                         Image = ItemAvailbyLoc;
                         RunObject = Page "Item Availability by Location";
                         RunPageLink = "No." = FIELD("No."),
@@ -210,7 +256,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("BOM Level")
                     {
+                        ApplicationArea = All;
                         Caption = 'BOM Level';
+                        Tooltip = 'BOM Level';
                         Image = BOMLevel;
 
                         trigger OnAction()
@@ -220,7 +268,9 @@ page 5407557 "Webshop Item List"
                     }
                     action(Timeline)
                     {
+                        ApplicationArea = All;
                         Caption = 'Timeline';
+                        Tooltip = 'Timeline';
                         Image = Timeline;
 
                         trigger OnAction()
@@ -230,7 +280,9 @@ page 5407557 "Webshop Item List"
                     }
                     action(Calculated)
                     {
+                        ApplicationArea = All;
                         Caption = 'Calculated';
+                        Tooltip = 'Calculated';
                         Image = ItemAvailability;
                         RunObject = Page "Whole Sale Availability";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -238,7 +290,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Item Availibilitymatrix")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Availibilitymatrix';
+                        Tooltip = 'Item Availibilitymatrix';
                         Image = Reconcile;
 
                         trigger OnAction()
@@ -258,7 +312,9 @@ page 5407557 "Webshop Item List"
                 Image = DataEntry;
                 action("&Units of Measure")
                 {
+                    ApplicationArea = All;
                     Caption = '&Units of Measure';
+                    Tooltip = 'Units of Measure';
                     Image = UnitOfMeasure;
                     RunObject = Page "Item Units of Measure";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -269,7 +325,9 @@ page 5407557 "Webshop Item List"
                     Image = Dimensions;
                     action("Dimensions-Single")
                     {
+                        ApplicationArea = All;
                         Caption = 'Dimensions-Single';
+                        Tooltip = 'Dimensions-Single';
                         Image = Dimensions;
                         RunObject = Page "Default Dimensions";
                         RunPageLink = "Table ID" = CONST(27),
@@ -278,7 +336,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Dimensions-&Multiple")
                     {
+                        ApplicationArea = All;
                         Caption = 'Dimensions-&Multiple';
+                        Tooltip = 'Dimensions-&Multiple';
                         Image = DimensionSets;
 
                         trigger OnAction()
@@ -294,7 +354,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Substituti&ons")
                 {
+                    ApplicationArea = All;
                     Caption = 'Substituti&ons';
+                    Tooltip = 'Substitutions';
                     Image = ItemSubstitution;
                     RunObject = Page "Item Substitution Entry";
                     RunPageLink = Type = CONST(Item),
@@ -302,14 +364,18 @@ page 5407557 "Webshop Item List"
                 }
                 action("Cross Re&ferences")
                 {
+                    ApplicationArea = All;
                     Caption = 'Cross Re&ferences';
+                    Tooltip = 'Cross References';
                     Image = Change;
                     RunObject = Page "Item Cross Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action(AdvancedTexts)
                 {
+                    ApplicationArea = All;
                     Caption = 'Advanced Texts';
+                    Tooltip = 'Advanced Texts';
                     Image = Text;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -325,7 +391,9 @@ page 5407557 "Webshop Item List"
                 }
                 action(Translations)
                 {
+                    ApplicationArea = All;
                     Caption = 'Translations';
+                    Tooltip = 'Translations';
                     Image = Translations;
                     RunObject = Page "Item Translations";
                     RunPageLink = "Item No." = FIELD("No."),
@@ -333,9 +401,11 @@ page 5407557 "Webshop Item List"
                 }
                 action("&Picture")
                 {
+                    ApplicationArea = All;
                     Caption = '&Picture';
+                    Tooltip = 'Picture';
                     Image = Picture;
-                    RunObject = Page "Item Picture";
+                    RunObject = Page "Item Picture Part";
                     RunPageLink = "No." = FIELD("No."),
                                   "Date Filter" = FIELD("Date Filter"),
                                   "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
@@ -346,7 +416,9 @@ page 5407557 "Webshop Item List"
                 }
                 action(Identifiers)
                 {
+                    ApplicationArea = All;
                     Caption = 'Identifiers';
+                    Tooltip = 'Identifiers';
                     Image = BarCode;
                     RunObject = Page "Item Identifiers";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -354,7 +426,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Webshop Item Selection")
                 {
+                    ApplicationArea = All;
                     Caption = 'Webshop Item Selection';
+                    Tooltip = 'Webshop Item Selection';
                     Image = ItemLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -368,7 +442,9 @@ page 5407557 "Webshop Item List"
                 Visible = false;
                 action(Structure)
                 {
+                    ApplicationArea = All;
                     Caption = 'Structure';
+                    Tooltip = 'Structure';
                     Image = Hierarchy;
 
                     trigger OnAction()
@@ -381,7 +457,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Cost Shares")
                 {
+                    ApplicationArea = All;
                     Caption = 'Cost Shares';
+                    Tooltip = 'Cost Shares';
                     Image = CostBudget;
 
                     trigger OnAction()
@@ -398,14 +476,18 @@ page 5407557 "Webshop Item List"
                     Image = AssemblyBOM;
                     action("<Action32>")
                     {
+                        ApplicationArea = All;
                         Caption = 'Assembly BOM';
+                        Tooltip = 'Assembly BOM';
                         Image = BOM;
                         RunObject = Page "Assembly BOM";
                         RunPageLink = "Parent Item No." = FIELD("No.");
                     }
                     action("Where-Used")
                     {
+                        ApplicationArea = All;
                         Caption = 'Where-Used';
+                        Tooltip = 'Where-Used';
                         Image = Track;
                         RunObject = Page "Where-Used List";
                         RunPageLink = Type = CONST(Item),
@@ -414,7 +496,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Calc. Stan&dard Cost")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Stan&dard Cost';
+                        Tooltip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -424,7 +508,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Calc. Unit Price")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Unit Price';
+                        Tooltip = 'Calc. Unit Price';
                         Image = SuggestItemPrice;
 
                         trigger OnAction()
@@ -439,14 +525,18 @@ page 5407557 "Webshop Item List"
                     Image = Production;
                     action("Production BOM")
                     {
+                        ApplicationArea = All;
                         Caption = 'Production BOM';
+                        Tooltip = 'Production BOM';
                         Image = BOM;
                         RunObject = Page "Production BOM";
                         RunPageLink = "No." = FIELD("No.");
                     }
                     action(Action5079281)
                     {
+                        ApplicationArea = All;
                         Caption = 'Where-Used';
+                        Tooltip = 'Where-Used';
                         Image = "Where-Used";
 
                         trigger OnAction()
@@ -459,7 +549,9 @@ page 5407557 "Webshop Item List"
                     }
                     action(Action5079280)
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Stan&dard Cost';
+                        Tooltip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -479,7 +571,9 @@ page 5407557 "Webshop Item List"
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Ledger E&ntries';
+                        Tooltip = 'Ledger E&ntries';
                         Image = ItemLedger;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -491,7 +585,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("&Reservation Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Reservation Entries';
+                        Tooltip = '&Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
                         RunPageLink = "Reservation Status" = CONST(Reservation),
@@ -500,7 +596,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("&Phys. Inventory Ledger Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Phys. Inventory Ledger Entries';
+                        Tooltip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -508,7 +606,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("&Value Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Value Entries';
+                        Tooltip = 'Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -516,7 +616,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Stock Value Entry")
                     {
+                        ApplicationArea = All;
                         Caption = 'Stock Value Entry';
+                        Tooltip = 'Stock Value Entry';
                         Image = CostLedger;
                         RunObject = Page "Stock Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -524,7 +626,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Item &Tracking Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item &Tracking Entries';
+                        Tooltip = 'Item Tracking Entries';
                         Image = ItemTrackingLedger;
 
                         trigger OnAction()
@@ -536,7 +640,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("&Warehouse Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Warehouse Entries';
+                        Tooltip = '&Warehouse Entries';
                         Image = BinLedger;
                         RunObject = Page "Warehouse Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -544,7 +650,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Deducer Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Deducer Entries';
+                        Tooltip = 'Deducer Entries';
                         Image = ValueLedger;
                         RunObject = Page "Price Management Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -552,14 +660,18 @@ page 5407557 "Webshop Item List"
                     }
                     action("Sales Bonus Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Bonus Entries';
+                        Tooltip = 'Sales Bonus Entries';
                         Image = EntriesList;
                         RunObject = Page "Sales Bonus Entries";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("Correction Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Correction Entries';
+                        Tooltip = 'Correction Entries';
                         Image = EntriesList;
                         RunObject = Page "Correction Entry Item";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -567,7 +679,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("NOS Sales Entry to Replenish")
                     {
+                        ApplicationArea = All;
                         Caption = 'NOS Sales Entry to Replenish';
+                        Tooltip = 'NOS Sales Entry to Replenish';
                         Image = EntriesList;
                         RunObject = Page "NOS Sales Entry to Replenish";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -580,7 +694,9 @@ page 5407557 "Webshop Item List"
                     Image = Statistics;
                     action(Action5079265)
                     {
+                        ApplicationArea = All;
                         Caption = 'Statistics';
+                        Tooltip = 'Statistics';
                         Image = Statistics;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -596,7 +712,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Entry Statistics")
                     {
+                        ApplicationArea = All;
                         Caption = 'Entry Statistics';
+                        Tooltip = 'Entry Statistics';
                         Image = EntryStatistics;
                         RunObject = Page "Item Entry Statistics";
                         RunPageLink = "No." = FIELD("No."),
@@ -609,7 +727,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("T&urnover")
                     {
+                        ApplicationArea = All;
                         Caption = 'T&urnover';
+                        Tooltip = 'Turnover';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
                         RunPageLink = "No." = FIELD("No."),
@@ -622,7 +742,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Co&mments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Co&mments';
+                    Tooltip = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Item),
@@ -635,7 +757,9 @@ page 5407557 "Webshop Item List"
                 Image = Sales;
                 action(Prices)
                 {
+                    ApplicationArea = All;
                     Caption = 'Prices';
+                    Tooltip = 'Prices';
                     Image = SalesPrices;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -643,7 +767,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Line Discounts")
                 {
+                    ApplicationArea = All;
                     Caption = 'Line Discounts';
+                    Tooltip = 'Line Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = Type = CONST(Item),
@@ -652,14 +778,18 @@ page 5407557 "Webshop Item List"
                 }
                 action("Prepa&yment Percentages")
                 {
+                    ApplicationArea = All;
                     Caption = 'Prepa&yment Percentages';
+                    Tooltip = 'Prepa&yment Percentages';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Sales Prepayment Percentages";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action(Orders)
                 {
+                    ApplicationArea = All;
                     Caption = 'Orders';
+                    Tooltip = 'Orders';
                     Image = Document;
                     RunObject = Page "Sales Orders";
                     RunPageLink = Type = CONST(Item),
@@ -668,7 +798,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Returns Orders")
                 {
+                    ApplicationArea = All;
                     Caption = 'Returns Orders';
+                    Tooltip = 'Returns Orders';
                     Image = ReturnOrder;
                     RunObject = Page "Sales Return Orders";
                     RunPageLink = Type = CONST(Item),
@@ -682,7 +814,9 @@ page 5407557 "Webshop Item List"
                 Image = Purchasing;
                 action("Ven&dors")
                 {
+                    ApplicationArea = All;
                     Caption = 'Ven&dors';
+                    Tooltip = 'Vendors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -690,7 +824,9 @@ page 5407557 "Webshop Item List"
                 }
                 action(Action5079253)
                 {
+                    ApplicationArea = All;
                     Caption = 'Prices';
+                    Tooltip = 'Prices';
                     Image = ResourcePrice;
                     RunObject = Page "Purchase Prices";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -698,7 +834,9 @@ page 5407557 "Webshop Item List"
                 }
                 action(Action5079252)
                 {
+                    ApplicationArea = All;
                     Caption = 'Line Discounts';
+                    Tooltip = 'Line Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Purchase Line Discounts";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -706,14 +844,18 @@ page 5407557 "Webshop Item List"
                 }
                 action(Action5079251)
                 {
+                    ApplicationArea = All;
                     Caption = 'Prepa&yment Percentages';
+                    Tooltip = 'Prepa&yment Percentages';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Purchase Prepmt. Percentages";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action(Action5079250)
                 {
+                    ApplicationArea = All;
                     Caption = 'Orders';
+                    Tooltip = 'Orders';
                     Image = Document;
                     RunObject = Page "Purchase Orders";
                     RunPageLink = Type = CONST(Item),
@@ -722,7 +864,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Return Orders")
                 {
+                    ApplicationArea = All;
                     Caption = 'Return Orders';
+                    Tooltip = 'Return Orders';
                     Image = ReturnOrder;
                     RunObject = Page "Purchase Return Orders";
                     RunPageLink = Type = CONST(Item),
@@ -731,7 +875,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Nonstoc&k Items")
                 {
+                    ApplicationArea = All;
                     Caption = 'Nonstoc&k Items';
+                    Tooltip = 'Nonstock Items';
                     Image = NonStockItem;
                     RunObject = Page "Catalog Item List";
                 }
@@ -742,7 +888,9 @@ page 5407557 "Webshop Item List"
                 Image = Warehouse;
                 action("&Bin Contents")
                 {
+                    ApplicationArea = All;
                     Caption = '&Bin Contents';
+                    Tooltip = '&Bin Contents';
                     Image = BinContent;
                     RunObject = Page "Item Bin Contents";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -750,7 +898,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Stockkeepin&g Units")
                 {
+                    ApplicationArea = All;
                     Caption = 'Stockkeepin&g Units';
+                    Tooltip = 'Stockkeepin&g Units';
                     Image = SKU;
                     RunObject = Page "Stockkeeping Unit List";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -764,7 +914,9 @@ page 5407557 "Webshop Item List"
                 Visible = false;
                 action("Ser&vice Items")
                 {
+                    ApplicationArea = All;
                     Caption = 'Ser&vice Items';
+                    Tooltip = 'Ser&vice Items';
                     Image = ServiceItem;
                     RunObject = Page "Service Items";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -772,7 +924,9 @@ page 5407557 "Webshop Item List"
                 }
                 action(Troubleshooting)
                 {
+                    ApplicationArea = All;
                     Caption = 'Troubleshooting';
+                    Tooltip = 'Troubleshooting';
                     Image = Troubleshoot;
 
                     trigger OnAction()
@@ -784,7 +938,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Troubleshooting Setup")
                 {
+                    ApplicationArea = All;
                     Caption = 'Troubleshooting Setup';
+                    Tooltip = 'Troubleshooting Setup';
                     Image = Troubleshoot;
                     RunObject = Page "Troubleshooting Setup";
                     RunPageLink = Type = CONST(Item),
@@ -801,7 +957,9 @@ page 5407557 "Webshop Item List"
                     Image = Resource;
                     action("Resource &Skills")
                     {
+                        ApplicationArea = All;
                         Caption = 'Resource &Skills';
+                        Tooltip = 'Resource &Skills';
                         Image = ResourceSkills;
                         RunObject = Page "Resource Skills";
                         RunPageLink = Type = CONST(Item),
@@ -809,7 +967,9 @@ page 5407557 "Webshop Item List"
                     }
                     action("Skilled R&esources")
                     {
+                        ApplicationArea = All;
                         Caption = 'Skilled R&esources';
+                        Tooltip = 'Skilled R&esources';
                         Image = ResourceSkills;
 
                         trigger OnAction()
@@ -829,14 +989,18 @@ page 5407557 "Webshop Item List"
                 Image = Sales;
                 action(Action5079235)
                 {
+                    ApplicationArea = All;
                     Caption = 'Availability';
+                    Tooltip = 'Availability';
                     Image = ItemAvailability;
                     RunObject = Page "Webshop Availabilities";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action(Price)
                 {
+                    ApplicationArea = All;
                     Caption = 'Price';
+                    Tooltip = 'Price';
                     Image = SalesPrices;
                     RunObject = Page "Webshop Daily Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -851,7 +1015,9 @@ page 5407557 "Webshop Item List"
                 Image = "Action";
                 action("Copy Webshop Properties to Channel (Item Selection)")
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy Webshop Properties to Channel (Item Selection)';
+                    Tooltip = 'Copy Webshop Properties to Channel (Item Selection)';
                     Image = Copy;
                     Promoted = true;
 
@@ -867,7 +1033,9 @@ page 5407557 "Webshop Item List"
                 }
                 action(Export)
                 {
+                    ApplicationArea = All;
                     Caption = 'Export';
+                    Tooltip = 'Export';
                     Image = XMLFile;
 
                     trigger OnAction()
@@ -884,7 +1052,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Export List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Export List';
+                    Tooltip = 'Export List';
                     Image = XMLFile;
 
                     trigger OnAction()
@@ -901,7 +1071,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Export Inventory")
                 {
+                    ApplicationArea = All;
                     Caption = 'Export Inventory';
+                    Tooltip = 'Export Inventory';
                     Image = XMLFile;
 
                     trigger OnAction()
@@ -918,7 +1090,9 @@ page 5407557 "Webshop Item List"
                 }
                 action(Action5079227)
                 {
+                    ApplicationArea = All;
                     Caption = 'Export Inventory';
+                    Tooltip = 'Export Inventory';
                     Image = XMLFile;
 
                     trigger OnAction()
@@ -935,7 +1109,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("Export Sales Prices")
                 {
+                    ApplicationArea = All;
                     Caption = 'Export Sales Prices';
+                    Tooltip = 'Export Sales Prices';
                     Image = XMLFile;
 
                     trigger OnAction()
@@ -952,7 +1128,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("&Create Stockkeeping Unit")
                 {
+                    ApplicationArea = All;
                     Caption = '&Create Stockkeeping Unit';
+                    Tooltip = 'Create Stockkeeping Unit';
                     Image = CreateSKU;
 
                     trigger OnAction()
@@ -965,7 +1143,9 @@ page 5407557 "Webshop Item List"
                 }
                 action("C&alculate Counting Period")
                 {
+                    ApplicationArea = All;
                     Caption = 'C&alculate Counting Period';
+                    Tooltip = 'Calculate Counting Period';
                     Image = CalculateCalendar;
 
                     trigger OnAction()
@@ -977,7 +1157,9 @@ page 5407557 "Webshop Item List"
                 }
                 action(CopyItem)
                 {
+                    ApplicationArea = All;
                     Caption = 'C&opy Item';
+                    Tooltip = 'Copy Item';
                     Image = ItemSubstitution;
 
                     trigger OnAction()
@@ -995,7 +1177,9 @@ page 5407557 "Webshop Item List"
             }
             action("Sales Prices")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Prices';
+                Tooltip = 'Sales Prices';
                 Image = SalesPrices;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -1005,7 +1189,9 @@ page 5407557 "Webshop Item List"
             }
             action("Sales Line Discounts")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Line Discounts';
+                Tooltip = 'Sales Line Discounts';
                 Image = SalesLineDisc;
                 Promoted = false;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'

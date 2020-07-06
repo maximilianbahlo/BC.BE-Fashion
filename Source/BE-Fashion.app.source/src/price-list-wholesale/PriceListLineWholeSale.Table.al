@@ -15,14 +15,17 @@ table 5079393 "Price List Line Whole Sale"
     {
         field(1; "Price List Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price List Code';
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -65,12 +68,14 @@ table 5079393 "Price List Line Whole Sale"
                 end;
             end;
         }
-        field(4; Description; Text[50])
+        field(4; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -84,144 +89,177 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(6; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 29.10.15 Text30 => Text50';
         }
         field(7; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(8; "Pos."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pos.';
         }
         field(9; "Production Calculation"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Production Calculation';
         }
         field(10; "Calculation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Type';
             OptionCaption = 'Compl. Purchase,Purchase Work and Material,Purchase Work';
             OptionMembers = "Compl. Purchase","Purchase Work and Material","Purchase Work";
         }
         field(11; "Order Proposal"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Proposal';
             Editable = false;
         }
         field(12; "Vendor Item No."; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
         }
         field(13; "Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(14; Collection; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Collection';
         }
         field(15; "Price Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Group';
             TableRelation = "Customer Price Group";
         }
         field(16; "Gen. Prod. Posting Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gen. Prod. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Product Posting Group";
         }
         field(17; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(21; "Size 1"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 1';
         }
         field(22; "Size 2"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 2';
         }
         field(23; "Size 3"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 3';
         }
         field(24; "Size 4"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 4';
         }
         field(25; "Size 5"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 5';
         }
         field(26; "Size 6"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 6';
         }
         field(27; "Size 7"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 7';
         }
         field(28; "Size 8"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 8';
         }
         field(29; "Size 9"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 9';
         }
         field(30; "Size 10"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 10';
         }
         field(31; "Size 11"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 11';
         }
         field(32; "Size 12"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 12';
         }
         field(33; "Size 13"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 13';
         }
         field(34; "Size 14"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 14';
         }
         field(35; "Size 15"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 15';
         }
         field(36; "Size 16"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 16';
         }
         field(37; "Size 17"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 17';
         }
         field(38; "Size 18"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 18';
         }
         field(39; "Size 19"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 19';
         }
         field(40; "Size 20"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 20';
         }
         field(46; "Cost of Material"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Cost of Material';
 
             trigger OnValidate()
@@ -232,6 +270,7 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(47; "Cost of Work per Minute"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Cost of Work per minute';
 
             trigger OnValidate()
@@ -242,6 +281,7 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(48; "Run Time (min)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Run Time (min)';
 
             trigger OnValidate()
@@ -252,6 +292,7 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(49; "Cost of Work"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Cost of Work';
 
             trigger OnValidate()
@@ -262,16 +303,19 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(50; "Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Price';
             Description = 'EK-Preis des Händlers';
         }
         field(60; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
         field(80; "Currency Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
 
@@ -283,10 +327,12 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(81; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(82; "Direct Unit Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Direct Unit Cost';
             DecimalPlaces = 2 : 5;
             MinValue = 0;
@@ -320,23 +366,27 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(83; "Delivery Time"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Delivery Time';
             DateFormula = true;
         }
         field(84; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(100; "Price Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Type';
             OptionCaption = ' ,Sea,Air,FOB';
             OptionMembers = " ",Sea,Air,FOB;
         }
         field(101; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
@@ -344,23 +394,28 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(102; "Unit Cost (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Cost (LCY)';
             Editable = false;
         }
         field(103; "Currency Factor"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Factor';
         }
         field(104; "Main Supplier"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Main Supplier';
         }
         field(107; Text; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(300; "Calculation Model"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Model';
             Description = 'Großhandel Kalkulation';
             TableRelation = "Calculation Regulation";
@@ -373,6 +428,7 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(302; "Exchange Rate (Planned)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Exchange Rate (Planned)';
             DecimalPlaces = 1 : 6;
             Description = 'Großhandel Kalkulation';
@@ -385,143 +441,172 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(610; "Trader %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Trader %';
             Editable = false;
         }
         field(620; "Insurance %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Insurance %';
             Editable = false;
         }
         field(630; "Foreign Transport %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Foreign Transport %';
             Editable = false;
         }
         field(640; "Duty %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Duty %';
             Editable = false;
         }
         field(650; "Quota (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quota (LCY)';
             Editable = false;
         }
         field(660; "National Transport %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'National Transport %';
             Editable = false;
         }
         field(670; "Finishing (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finishing (LCY)';
             Editable = false;
         }
         field(680; "Other Costs %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Other Costs %';
             Editable = false;
         }
         field(681; "Other Costs Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Other Costs Description';
             Editable = false;
         }
         field(690; "Plan Profit Wholesalel %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit Wholesalel %';
             Editable = false;
         }
         field(700; "Plan Surcharge Retail %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Surcharge Retail %';
             Editable = false;
         }
         field(710; "Plan Profit Tetail DIS %>"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit Tetail DIS %>';
             Editable = false;
         }
         field(720; "Plan Surcharge Retail DIS %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Surcharge Retail DIS %';
             Editable = false;
         }
         field(721; "Control Profit DIS %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Control Profit DIS %';
             Editable = false;
         }
         field(730; "Plan Profit DIS FOB %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit DIS FOB %';
         }
         field(731; "Plan Profit DIS Non EU %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit DIS Non EU %';
         }
         field(732; "Plan Profit DIS EU %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit DIS EU %';
         }
         field(1010; "Pr. incl. Trader"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pr. incl. Trader';
             Editable = false;
         }
         field(1020; "Pr. incl. Trader,Insuranc"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pr. incl. Trader,Insuranc';
             Editable = false;
         }
         field(1030; "Pr. incl. Trader,Insur. (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pr. incl. Trader,Insur. (LCY)';
             Editable = false;
         }
         field(1040; "Pr.inc.Trad,Ins.,For.Tr.(LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pr. incl. Trad,Insur.,For.Trans.(LCY)';
             Editable = false;
         }
         field(1050; "Pr.inc.Trd,Ins,ForTr,Duty(LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pr. incl. Trader,Insur.,Foreign Trans. ,Duty (LCY)';
             Editable = false;
         }
         field(1060; "Pr. in State (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pr. in State (LCY)';
             Editable = false;
         }
         field(1070; "Pr.inState(LCY)inclNat.Trs."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pr. in State (LCY) incl. Nat. Trans.';
             Editable = false;
         }
         field(1080; "Pr.inState(LCY)inclNat.Trs.,Fs"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pr. in State (LCY) incl. Nat. Trans.,Finishing';
             Editable = false;
         }
         field(1090; "Landed Cost (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Landed Cost (LCY)';
             Editable = false;
         }
         field(1100; "Calc. Reseller Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calc. Reseller Unit Price';
             Editable = false;
         }
         field(1110; "RdCalc.ResellerUnitPrice"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Rounded Calc. Reseller Unit Price';
             Editable = false;
         }
         field(1112; "Man. Calc. Reseller Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Man. Calc. Reseller Unit Price';
 
             trigger OnValidate()
@@ -538,71 +623,85 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(1120; "Reseller Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Reseller Unit Price';
             Editable = false;
         }
         field(1130; "Calc. Gross Sales Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calc. Gross Sales Price';
             Editable = false;
         }
         field(1140; "Retail rounded Price (smaller)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Retail rounded Price (smaller)';
             Editable = false;
         }
         field(1150; "Retail rounded Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Retail rounded Price';
             Editable = false;
         }
         field(1160; "Retail rounded Price (bigger)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Retail rounded Price (bigger)';
             Editable = false;
         }
         field(1170; "DIS Retail Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'DIS Retail Price';
             Editable = false;
         }
         field(1180; "DIS Retail/Whole Sale"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'DIS Retail/Whole Sale';
             Editable = false;
         }
         field(1190; "DIS Duty paid"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'DIS Duty paid';
             Editable = false;
         }
         field(1200; "DIS Duty paiDIS Duty paid"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'DIS Duty paiDIS Duty paid';
             Editable = false;
         }
         field(1205; "Price 21"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price 21';
             Editable = false;
         }
         field(1210; "Calc. DIS FOB"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calc. DIS FOB';
             Editable = false;
         }
         field(1220; "Calc. DIS Non EU"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calc. DIS Non EU';
             Editable = false;
         }
         field(1230; "Calc. DIS EU"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calc. DIS EU';
             Editable = false;
         }
         field(1240; "Man. DIS FOB"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Man. DIS FOB';
 
             trigger OnValidate()
@@ -618,6 +717,7 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(1250; "Man. DIS Non EU"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Man. DIS Non EU';
 
             trigger OnValidate()
@@ -633,6 +733,7 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(1260; "Man. DIS EU"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Man. DIS EU';
 
             trigger OnValidate()
@@ -648,99 +749,119 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(1270; "DIS FOB"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'DIS FOB';
             Editable = false;
         }
         field(1290; "DIS Non EU"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'DIS Non EU';
             Editable = false;
         }
         field(1300; "DIS EU"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'DIS EU';
             Editable = false;
         }
         field(1310; "Unit Price incl. Duty"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Price incl. Duty';
         }
         field(1311; "Unit Price excl. Duty"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Price excl. Duty';
         }
         field(2010; "Recalc. Unit Cost (ACY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost (ACY)';
             Editable = false;
         }
         field(2020; "Recalc. Unit Cost incl. Trader"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost incl. Trader';
             Editable = false;
         }
         field(2030; "Recalc.UC incl.Trader,Insur."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost incl. Trader,Insur.';
             Editable = false;
         }
         field(2040; "Recalc.UC incl.Trdr,Insur(LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost incl. Trader,Insur.(LCY)';
             Editable = false;
         }
         field(2050; "Rc.UC incl.Trdr,Insur(LCY)F.Tr"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost incl. Trader,Insur.(LCY),For. Transp.';
             Editable = false;
         }
         field(2060; "Rc.UCinclTrdrInsurLCYF.Tr,Duty"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost incl. Trader,Insur.(LCY),For. Transp.,Duty';
             Editable = false;
         }
         field(2070; "Recalc. Unit Cost in State"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost in State';
             Editable = false;
         }
         field(2080; "Rc.UCinState(LCY),inclNat.Tr."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost in State (LCY), incl Nation. Transport';
             Editable = false;
         }
         field(2090; "Rc.UCinStateLCY,inclNat.Tr.,Fs"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost in State (LCY), incl Nation. Transport,Finish.';
             Editable = false;
         }
         field(2100; "Recalc. Unit Cost in House"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Unit Cost in House';
             Editable = false;
         }
         field(2110; "Recalc. Price 11"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Price 11';
             Editable = false;
         }
         field(2120; "Recalc. Resellers Unit Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Resellers Unit Cost';
             Editable = false;
         }
         field(2130; "Recalc. Whole Sale Profit %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Whole Sale Profit %';
             Editable = false;
         }
         field(2140; "Recalc. Price 14"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Price 14';
             Editable = false;
         }
         field(2150; "Recalc. Gross Sales Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Gross Sales Price';
 
             trigger OnValidate()
@@ -751,68 +872,81 @@ table 5079393 "Price List Line Whole Sale"
         }
         field(2160; "Recalc. Price 16"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Price 16';
             Editable = false;
         }
         field(2170; "Recalc. Price 17"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Price 17';
             Editable = false;
         }
         field(2180; "Recalc. Price 18"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Price 18';
             Editable = false;
         }
         field(2190; "Recalc. DIS Duty paid"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. DIS Duty paid';
             Editable = false;
         }
         field(2200; "Recalc. DIS Duty unpaid"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. DIS Duty unpaid';
             Editable = false;
         }
         field(2210; "Recalc. Price 21"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Price 21';
             Editable = false;
         }
         field(2220; "Recalc. Price 22"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Price 22';
             Editable = false;
         }
         field(2400; "Recalc. Surcharge 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Surcharge 1';
             DecimalPlaces = 0 : 0;
             Editable = false;
         }
         field(2410; "Recalc. Surcharge 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Surcharge 2';
             DecimalPlaces = 0 : 0;
             Editable = false;
         }
         field(2420; "Recalc. Surcharge 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Surcharge 3';
             DecimalPlaces = 0 : 0;
             Editable = false;
         }
         field(2430; "Recalc. Surcharge 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Surcharge 4';
             Editable = false;
         }
         field(2440; "Recalc. Surcharge 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Surcharge 5';
         }
         field(2450; "Recalc. Surcharge 6"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recalc. Surcharge 6';
         }
     }

@@ -42,6 +42,8 @@ page 5232687 "Item View Matrix"
                 Caption = 'General';
                 field(CompressionType; InSeasonControllingMatrix_GT."Compression Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Compression Type.';
                     Caption = 'Compression Type';
                     Importance = Promoted;
 
@@ -53,6 +55,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(CompanyFilter; InSeasonControllingMatrix_GT."Company Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Company Filter.';
                     Caption = 'Company Filter';
                     Enabled = false;
                     Importance = Additional;
@@ -74,6 +78,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(ItemCategoryFilter; InSeasonControllingMatrix_GT."Item Category Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     Importance = Additional;
 
@@ -96,6 +102,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(ItemFilter; InSeasonControllingMatrix_GT."Item No. Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Filter.';
                     Caption = 'Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -125,6 +133,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(ColourFilter; InSeasonControllingMatrix_GT."Colour Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Filter.';
                     Caption = 'Colour Filter';
                     Importance = Additional;
 
@@ -149,6 +159,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(SeasonFilter; InSeasonControllingMatrix_GT."Season Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Filter.';
                     Caption = 'Season Filter';
                     Importance = Promoted;
 
@@ -172,6 +184,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(VendorFilter; InSeasonControllingMatrix_GT."Vendor Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Filter.';
                     Caption = 'Vendor Filter';
                     Importance = Promoted;
 
@@ -195,6 +209,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(LocationFilter; InSeasonControllingMatrix_GT."Location Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     Importance = Additional;
 
@@ -218,6 +234,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(PriceGroupFilter; InSeasonControllingMatrix_GT."Price Group Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price Group Filter.';
                     Caption = 'Price Group Filter';
                     Importance = Additional;
 
@@ -238,6 +256,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(DateFilter; InSeasonControllingMatrix_GT."Date Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Filter.';
                     Caption = 'Start Date Filter';
 
                     trigger OnValidate()
@@ -247,6 +267,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(SeasonTypeFilter; InSeasonControllingMatrix_GT."Season Type Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Type Filter.';
                     Caption = 'Saison Type';
 
                     trigger OnValidate()
@@ -256,6 +278,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(ReducedFilter; InSeasonControllingMatrix_GT."Reduced Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduced Filter.';
                     Caption = 'Reduced Filter';
                     OptionCaption = 'All Items,Reduced,Not Reduced';
 
@@ -276,6 +300,8 @@ page 5232687 "Item View Matrix"
                 }
                 field(SalesRateTo; InSeasonControllingMatrix_GT."Sales Rate To Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Rate To.';
                     BlankZero = true;
                     Caption = 'Sales Rate to';
 
@@ -286,6 +312,8 @@ page 5232687 "Item View Matrix"
                 }
                 field("Reduction Sum"; ReductionSum_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Open Reduction Amount.';
                     BlankZero = true;
                     Caption = 'Open Reduction Amount';
                     Editable = false;
@@ -298,23 +326,33 @@ page 5232687 "Item View Matrix"
                 Caption = 'Settings';
                 field("Show Ignored Items"; InSeasonControllingMatrix_GT."Show Ignored Items")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Ignored Items are used.';
                     Caption = 'Ignored Items (Yes/No)';
                 }
                 field(OnlyWithInventory; InSeasonControllingMatrix_GT."Only With Inventory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if only Items with Inventory are used.';
                     Caption = 'Only Items with Inventory';
                 }
                 field("Gross Sales Profit Cumulative"; InSeasonControllingMatrix_GT."Gross Sales Profit Cumulative")
                 {
-                    Caption = 'Gross Margin Cummulated';
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Gross Margin is cumulated.';
+                    Caption = 'Gross Margin Cumulated';
                     Visible = false;
                 }
                 field("Calc. No. Of Branches"; CalcNoOfBranches_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of branches with inventory.';
                     Caption = 'Calc. No. of Branches with Inventory';
                 }
                 field("Calc. With Swimming Loc."; CalcWithSwimmingLoc_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the advice location will be included in the calculation.';
                     Caption = 'Calc. with Advice Location';
                 }
             }
@@ -324,80 +362,120 @@ page 5232687 "Item View Matrix"
                 FreezeColumn = Description;
                 field("Main Waregroup"; "Main Waregroup")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main Waregroup.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                     Editable = false;
                 }
                 field("Last Order No."; "Last Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Order No.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = ItemNoVisible_G;
                 }
                 field("No. 2"; "No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No. 2.';
                     Visible = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
                 field("Vendor Country/Region Code"; "Vendor Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region Code of the vendor.';
                     Visible = false;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Vendor Item Description"; "Vendor Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item Description.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                     Visible = ColourCodeVisible_G;
                 }
                 field("Colour Text"; "Colour Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Text.';
                     Visible = ColourTextVisible_G;
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Season Code"; "Season Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Season Type"; "Season Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Type.';
                     Visible = false;
                 }
                 field("From Date"; "From Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("To Date"; "To Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
                 field("Total Stock Turnover"; "Total Stock Turnover")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Stock Turnover.';
                 }
                 field("Total Sales Rate"; "Total Sales Rate")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Sales Rate.';
                     BlankZero = true;
                     DrillDown = true;
                     DrillDownPageID = "In-Season Loc. Cont. Matrix";
@@ -410,6 +488,8 @@ page 5232687 "Item View Matrix"
                 }
                 field("Total Sales Quantity"; "Total Sales Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Sales Quantity.';
 
                     trigger OnDrillDown()
                     begin
@@ -418,63 +498,95 @@ page 5232687 "Item View Matrix"
                 }
                 field("Purchase Amount Sales (LCY)"; "Purchase Amount Sales (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Amount Sales (LCY).';
                     Visible = false;
                 }
                 field("Sales Amount (LCY)"; "Sales Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Amount (LCY).';
                     Visible = false;
                 }
                 field("Sales Qty. Curr. Calendar Week"; "Sales Qty. Curr. Calendar Week")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales quantity of the current Calendar Week".';
                     CaptionClass = WeekCaption_G[100];
                 }
                 field("Sales Qty. Last Calendar Week"; "Sales Qty. Last Calendar Week")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales quantity of the Last Calendar Week".';
                     CaptionClass = WeekCaption_G[1];
                 }
                 field("2Sales Qty. Last Calendar Week"; "2Sales Qty. Last Calendar Week")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales quantity of the Last Calendar Week".';
                     CaptionClass = WeekCaption_G[2];
                 }
                 field("3Sales Qty. Last Calendar Week"; "3Sales Qty. Last Calendar Week")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales quantity of the Last Calendar Week".';
                     CaptionClass = WeekCaption_G[3];
                 }
                 field("4Sales Qty. Last Calendar Week"; "4Sales Qty. Last Calendar Week")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales quantity of the Last Calendar Week".';
                     CaptionClass = WeekCaption_G[4];
                 }
                 field("Warehouse Ending Iventory"; "Warehouse Ending Iventory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the ending inventory of the warehouse.';
                     Enabled = false;
                     Visible = false;
                 }
                 field("Total Ending Inventory"; "Total Ending Inventory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the total closing inventory.';
                 }
                 field("Transfer Receipt Qty. Branch"; "Transfer Receipt Qty. Branch")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the total quantity in transfer receipts for shops.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Branch Ending Inventory"; "Branch Ending Inventory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the ending inventory of the shop.';
                 }
                 field("Item Runtime Since"; "Item Runtime Since")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the runtime of the item in weeks".';
                 }
                 field("First Gross Sales Price"; "First Gross Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the First Gross Sales Price.';
                     Editable = false;
                 }
                 field("Current Gr. Sales Price"; "Current Gr. Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the current Gross Sales Price.';
                 }
                 field("Av. Gr. SalesPr. (all colours)"; "Av. Gr. SalesPr. (all colours)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the average Gross Sales Price for all colours.';
                 }
                 field("New Gr. Sales Price"; "New Gr. Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the New Gross Sales Price.';
                     BlankZero = true;
                     Editable = NOT NewGrSalesPriceEdit_G;
                     Style = Attention;
@@ -514,6 +626,8 @@ page 5232687 "Item View Matrix"
                 }
                 field("Total Reduction Amount"; "Total Reduction Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Reduction Amount.';
                     BlankZero = true;
                     Editable = false;
                     Style = AttentionAccent;
@@ -527,48 +641,70 @@ page 5232687 "Item View Matrix"
                 }
                 field("Current Rest Range in Weeks"; "Current Rest Range in Weeks")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Current Rest Range in Weeks.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                 }
                 field("Last Receipt Date"; "Last Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Receipt Date.';
                 }
                 field("Last Receipt Quantity"; "Last Receipt Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Receipt Quantity.';
                     DecimalPlaces = 0 : 5;
                 }
                 field("Exp. Shipment Cur. Month"; "Exp. Shipment Cur. Month")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the expected shipments of the current month".';
                     CaptionClass = MonthCaption_G[1];
                     DecimalPlaces = 0 : 5;
                 }
                 field("Exp. Shipment Next Month"; "Exp. Shipment Next Month")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the expected shipments of the Next month".';
                     CaptionClass = MonthCaption_G[2];
                     DecimalPlaces = 0 : 5;
                 }
                 field("Exp. Shipment o.t.n. Month"; "Exp. Shipment o.t.n. Month")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the expected shipments of the next month".';
                     CaptionClass = MonthCaption_G[3];
                     DecimalPlaces = 0 : 5;
                 }
                 field("Exp. Shipment Foll. Month"; "Exp. Shipment Foll. Month")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the expected shipments of the following month';
                     CaptionClass = MonthCaption_G[4];
                     DecimalPlaces = 0 : 5;
                 }
                 field("Reference Price"; "Reference Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reference Price.';
                     Visible = false;
                 }
                 field("Last Reduction Date"; "Last Reduction Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Reduction Date.';
                 }
                 field("Gross Sales Profit %"; "Gross Sales Profit %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Sales Profit %.';
                 }
                 field("Average Inventory"; AverageInventory_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Average Inventory.';
                     BlankZero = true;
                     Caption = 'Ø-Inventory per Location';
                     Editable = false;
@@ -577,12 +713,14 @@ page 5232687 "Item View Matrix"
         }
         area(factboxes)
         {
-            part(Control1117300004; "Item Picture")
+            part(Control1117300004; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
             }
             part(InSeasonSubpage; "In-Season Subpage")
             {
+                ApplicationArea = All;
                 SubPageLink = "Entry No." = FIELD("Entry No.");
             }
         }
@@ -597,7 +735,9 @@ page 5232687 "Item View Matrix"
                 Caption = 'F&unctions';
                 action(Calculate)
                 {
+                    ApplicationArea = All;
                     Caption = '&Calculate';
+                    Tooltip = '&Calculate';
                     Image = CalculateLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -610,7 +750,9 @@ page 5232687 "Item View Matrix"
                 }
                 action("Create Reductions")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create New Reductions';
+                    Tooltip = 'Create New Reductions';
                     Image = Discount;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -635,7 +777,7 @@ page 5232687 "Item View Matrix"
                         ControllingMatrix2_LTT.Copy(Rec, true);
 
                         if ControllingMatrixMgt_LC.CheckIfNewPriceIsZero(ControllingMatrix2_LTT) then
-                            Error(StrSubstNo(ContinueQst, ControllingMatrix_LTT.FieldCaption("New Gr. Sales Price")));
+                            Error(ContinueQst, ControllingMatrix_LTT.FieldCaption("New Gr. Sales Price"));
 
                         ControllingMatrix_LTT.SetFilter("New Gr. Sales Price", '>%1', 0);
 
@@ -690,7 +832,9 @@ page 5232687 "Item View Matrix"
                 }
                 // action("Create Restack")
                 // {
+                //    ApplicationArea = All;
                 //     Caption = '&Propose Restacking';
+                //     Tooltip = '&Propose Restacking';
                 //     Image = NewWarehouseShipment;
                 //     Promoted = true;
                 //     PromotedCategory = Process;
@@ -716,7 +860,7 @@ page 5232687 "Item View Matrix"
                 //          ControllingMatrix_LTT.COPY(Rec,TRUE);
                 //          ControllingMatrix_LTT.GET("Entry No.");
                 //          ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
-                        
+
                 //          //ML CZ 11.09.12 ...
                 //          IF CONFIRM(Text002_L,TRUE) THEN BEGIN
                 //           ItemRestackSelLine_LT.RESET;
@@ -742,14 +886,18 @@ page 5232687 "Item View Matrix"
             {
                 action("&Open Gr. Sales Price Reduction List")
                 {
+                    ApplicationArea = All;
                     Caption = '&Open Gr. Sales Price Reduction List';
+                    Tooltip = 'Open Gr. Sales Price Reduction List';
                     Image = SalesPrices;
                     RunObject = Page "Price Management List";
                     RunPageLink = "From In-Season Controlling" = CONST(true);
                 }
                 action("&Open Item Restack List")
                 {
+                    ApplicationArea = All;
                     Caption = '&Open Item Restack List';
+                    Tooltip = 'Open Item Restack List';
                     Image = Shipment;
                     RunObject = Page "Inventory Restacking Lines";
                     Visible = false;

@@ -1314,10 +1314,12 @@ report 5079370 "Item Information List"
                     Caption = 'Options';
                     field("First Period"; FirstPeriod_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'First period of time';
                     }
                     field("Second Period"; SecondPeriod_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Second period of time';
                     }
                 }

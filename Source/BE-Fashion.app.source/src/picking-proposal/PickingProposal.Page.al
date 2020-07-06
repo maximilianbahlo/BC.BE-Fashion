@@ -16,6 +16,8 @@ page 5232717 "Picking Proposal"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -25,17 +27,25 @@ page 5232717 "Picking Proposal"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Pick. Prop. Template Code"; "Pick. Prop. Template Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picking Proposal Template Code.';
                 }
                 field("Max. Outst. Amount Filter"; "Max. Outst. Amount Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the filter for the maximum outstanding amount.';
                     BlankZero = true;
                     Editable = StatusOpenEditable_G;
                 }
                 field("Allocation sequence"; "Allocation sequence")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocation sequence.';
                     Editable = AllocationSequenceEditable_G;
 
                     trigger OnValidate()
@@ -46,19 +56,25 @@ page 5232717 "Picking Proposal"
                 }
                 field("Whs. Shipments for User"; "Whs. Shipments for User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the user.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
             }
             part(PickingProposalCustOrderSub; "Picking Prpsl. CustOrder Subf.")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
                 SubPageView = SORTING("Document No.");
                 Visible = CustOrderVisible_G;
             }
             part(PickingProposalOrderSub; "Picking Prpsl. Order Subf.")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
                 SubPageView = SORTING("Document No.");
                 Visible = OrderVisible_G;
@@ -68,16 +84,24 @@ page 5232717 "Picking Proposal"
                 Caption = 'Information';
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
                 field("Created by User"; "Created by User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creating user.';
                 }
                 field("Selected Filter"; "Selected Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Selected Filter.';
                     Editable = false;
                 }
                 field("Created From Batch"; "Created From Batch")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Document has been created from a batch process.';
                 }
             }
         }
@@ -85,14 +109,17 @@ page 5232717 "Picking Proposal"
         {
             part(Control5079204; "Picking Proposal Details")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No.");
             }
             systempart(Control5079203; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -107,7 +134,9 @@ page 5232717 "Picking Proposal"
                 Caption = 'Picking Proposal';
                 action(Statistics)
                 {
+                    ApplicationArea = All;
                     Caption = 'Statistics';
+                    Tooltip = 'Statistics';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -120,7 +149,9 @@ page 5232717 "Picking Proposal"
                 }
                 action("Whse. Shipments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Whse. Shipments';
+                    Tooltip = 'Whse. Shipments';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -136,7 +167,9 @@ page 5232717 "Picking Proposal"
                 Caption = 'F&unctions';
                 action("Kom. Vorschl. Input")
                 {
+                    ApplicationArea = All;
                     Caption = 'Picking Proposal Preselection';
+                    Tooltip = 'Picking Proposal Preselection';
                     Image = PostedInventoryPick;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -146,7 +179,9 @@ page 5232717 "Picking Proposal"
                 }
                 action("Set Filters")
                 {
+                    ApplicationArea = All;
                     Caption = 'Set Filters';
+                    Tooltip = 'Set Filters';
                     Image = GetSourceDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -192,7 +227,9 @@ page 5232717 "Picking Proposal"
                 }
                 action(Finish)
                 {
+                    ApplicationArea = All;
                     Caption = 'Finish';
+                    Tooltip = 'Finish';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -221,7 +258,7 @@ page 5232717 "Picking Proposal"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        "Allocation sequence" := "Allocation sequence"::"Order     Sort:Priority/Order Date";
+        "Allocation sequence" := "Allocation sequence"::"Order sorted by Priority and Order Date";
     end;
 
     var
@@ -250,12 +287,12 @@ page 5232717 "Picking Proposal"
     procedure SetVisibleSubform()
     begin
         case "Allocation sequence" of
-            "Allocation sequence"::"Customer+Order     Sort: Max. Shipment Amount":
+            "Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
                 begin
                     CustOrderVisible_G := true;
                     OrderVisible_G := false;
                 end;
-            "Allocation sequence"::"Order     Sort:Priority/Order Date":
+            "Allocation sequence"::"Order sorted by Priority and Order Date":
                 begin
                     CustOrderVisible_G := false;
                     OrderVisible_G := true;

@@ -21,6 +21,7 @@ page 5407507 Scanpage
                     ShowCaption = false;
                     label("The following scan functions are available:")
                     {
+                        ApplicationArea = All;
                         Caption = 'The following scan functions are available:';
                         Editable = false;
                         Enabled = false;
@@ -29,36 +30,44 @@ page 5407507 Scanpage
                     }
                     label("- Control scanning in packages of goods issue")
                     {
+                        ApplicationArea = All;
                         Caption = '- Control scanning in packages of goods issue';
                     }
                     label("- Create package for goods issue")
                     {
+                        ApplicationArea = All;
                         Caption = '- Create package for goods issue';
                         Enabled = false;
                         StyleExpr = TRUE;
                     }
                     label("- Unpack from package")
                     {
+                        ApplicationArea = All;
                         Caption = '- Unpack from package';
                     }
                     label("- Weigh the package")
                     {
+                        ApplicationArea = All;
                         Caption = '- Weigh the package';
                     }
                     label("- Scan Tracking")
                     {
+                        ApplicationArea = All;
                         Caption = '- Scan Tracking';
                     }
                     label("- Package Statistic")
                     {
+                        ApplicationArea = All;
                         Caption = '- Package Statistic';
                     }
                     label("- Warehouse Shipment Statistic")
                     {
+                        ApplicationArea = All;
                         Caption = '- Warehouse Shipment Statistic';
                     }
                     label("- Post Warehouse Shipment")
                     {
+                        ApplicationArea = All;
                         Caption = '- Post Warehouse Shipment';
                     }
                 }
@@ -67,6 +76,8 @@ page 5407507 Scanpage
                     ShowCaption = false;
                     field(Picture; Picture)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Picture.';
                         Editable = false;
                     }
                 }
@@ -80,7 +91,9 @@ page 5407507 Scanpage
         {
             action(ControlScan_N)
             {
+                ApplicationArea = All;
                 Caption = 'Main Scanpage';
+                Tooltip = 'Main Scanpage';
                 Image = BarCode;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -94,7 +107,9 @@ page 5407507 Scanpage
             }
             action(CreatePackage_N)
             {
+                ApplicationArea = All;
                 Caption = '&Create Package';
+                Tooltip = '&Create Package';
                 Image = NewItem;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -108,7 +123,9 @@ page 5407507 Scanpage
             }
             action(RetoureScan_N)
             {
+                ApplicationArea = All;
                 Caption = '&Retoure Scanning';
+                Tooltip = '&Retoure Scanning';
                 Image = Delete;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -122,7 +139,9 @@ page 5407507 Scanpage
             }
             action(PackageWeighing_N)
             {
+                ApplicationArea = All;
                 Caption = '&Weighing Package';
+                Tooltip = '&Weighing Package';
                 Image = Balance;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -136,7 +155,9 @@ page 5407507 Scanpage
             }
             action(PackageTracking_N)
             {
+                ApplicationArea = All;
                 Caption = 'Scan &Tracking';
+                Tooltip = 'Scan &Tracking';
                 Image = Track;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -150,7 +171,9 @@ page 5407507 Scanpage
             }
             action(PStatistic_N)
             {
+                ApplicationArea = All;
                 Caption = '&Pack. Statistic';
+                Tooltip = '&Pack. Statistic';
                 Image = Statistics;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -164,7 +187,9 @@ page 5407507 Scanpage
             }
             action(Statistic_N)
             {
+                ApplicationArea = All;
                 Caption = '&WS Statistic';
+                Tooltip = '&WS Statistic';
                 Image = Statistics;
                 Promoted = true;
                 PromotedCategory = Category5;
@@ -178,7 +203,9 @@ page 5407507 Scanpage
             }
             action(PostWhse_N)
             {
+                ApplicationArea = All;
                 Caption = 'Post WS';
+                Tooltip = 'Post WS';
                 Image = PostedOrder;
                 Promoted = true;
                 PromotedCategory = Category5;

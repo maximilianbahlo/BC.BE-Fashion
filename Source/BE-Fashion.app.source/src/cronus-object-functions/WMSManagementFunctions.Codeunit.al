@@ -85,26 +85,5 @@ codeunit 5079433 "WMS Management Functions"
             "Created by user" := UserId();
         end;
     end;
-
-    [Scope('OnPrem')]
-    procedure OnBeforeDeleteRelatedWhseActivLines_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; CalledFromHeader_P: Boolean)
-    var
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-    begin
-        // beterna KWE 20.08.2019
-        // Übernommen aus TAB5766 "Warehouse Activity Header" DeleteWhseActivHeader().
-
-        with WarehouseActivityLine_PT do begin
-            WarehouseActivityHeader_LT.Get("Activity Type", "No.");
-            // Fashion WHS...
-            // beterna CLI 09.08.19...
-            // SetDontShowDeleteMessage_FN(TRUE);
-            // WhseActivLine2.SetDontShowMessage_FN(DontShowDeleteMessage_G);
-            WarehouseActivityHeader_LT."Do not show Delete Message" := true;
-            Modify();
-            // ...beterna CLI 09.08.19
-            // ...Fashion WHS
-        end;
-    end;
 }
 

@@ -125,6 +125,7 @@ report 5079393 "Price List Whole Sale"
                     Caption = 'Options';
                     field(Selection; Selection_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Selection';
                         OptionCaption = 'Whole Sale,Retail,Other';
                     }

@@ -19,6 +19,8 @@ page 5407514 "Scanpage Pack. Statistic"
                 Caption = 'Statistic';
                 field(InputPack_N; PackageHeader_GT."No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Input Package No.';
                     Caption = 'Input Packagenno.';
                     TableRelation = "Package Header";
 
@@ -40,16 +42,22 @@ page 5407514 "Scanpage Pack. Statistic"
                     ShowCaption = false;
                     field(CustNo_N; Customer_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer No.';
                         Caption = 'Customer No.';
                         Editable = false;
                     }
                     field(CustName_N; Customer_GT.Name)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field(PackageWeight_N; PWeight_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package weight.';
                         BlankZero = true;
                         Caption = 'Packageweight';
                         DecimalPlaces = 0 : 2;
@@ -57,6 +65,8 @@ page 5407514 "Scanpage Pack. Statistic"
                     }
                     field(TotalQuantity_N; PQuantity_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Quantity.';
                         BlankZero = true;
                         Caption = 'Total Quantity';
                         DecimalPlaces = 0 : 2;
@@ -64,6 +74,8 @@ page 5407514 "Scanpage Pack. Statistic"
                     }
                     field(NumberPackge_N; NumberOfPackage_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Number of Packages.';
                         BlankZero = true;
                         Caption = 'Total Number of Packages WS';
                         //The DecimalPlaces property is only supported on fields of type Decimal.
@@ -72,6 +84,8 @@ page 5407514 "Scanpage Pack. Statistic"
                     }
                     field("Tracking ID"; PackageHeader_GT."Tracking ID")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Tracking ID.';
                         Caption = 'Tracking ID';
                         Editable = false;
                     }
@@ -86,7 +100,9 @@ page 5407514 "Scanpage Pack. Statistic"
         {
             action("&Details")
             {
+                ApplicationArea = All;
                 Caption = '&Details';
+                Tooltip = '&Details';
                 Image = Statistics;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -120,8 +136,8 @@ page 5407514 "Scanpage Pack. Statistic"
         CustFromCompany_G: Text[30];
         NumberOfLines_G: Integer;
         NumberOfPackage_G: Integer;
-        TotalWeight_G: Decimal;        
-        TotalPQuantity_G: Decimal;        
+        TotalWeight_G: Decimal;
+        TotalPQuantity_G: Decimal;
         PQuantity_G: Decimal;
         PWeight_G: Decimal;
         [InDataSet]

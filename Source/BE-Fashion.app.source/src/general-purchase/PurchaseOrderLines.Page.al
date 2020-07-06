@@ -21,63 +21,93 @@ page 5232582 "Purchase Order Lines"
                 ShowCaption = false;
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                     Visible = false;
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Visible = false;
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G = FALSE;
                 }
                 field("Unit of Measure"; "Unit of Measure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit of Measure.';
                     Visible = false;
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }

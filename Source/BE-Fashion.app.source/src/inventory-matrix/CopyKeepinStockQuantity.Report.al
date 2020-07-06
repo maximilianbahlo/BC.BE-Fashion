@@ -42,6 +42,7 @@ report 5079389 "Copy Keep in Stock Quantity"
                     Caption = 'Options';
                     field(LocationFilter; LocationFilter_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From Location filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -56,10 +57,12 @@ report 5079389 "Copy Keep in Stock Quantity"
                     }
                     field(IgnoreColours; IgnoreColours_P)
                     {
+                        ApplicationArea = All;
                         Caption = 'Ignore Colours';
                     }
                     field(DeleteExistingKeepInStockQty; DeleteExistingKeepInStockQty_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'For item selection delete keep in stock quantities at beginning.';
                     }
                 }

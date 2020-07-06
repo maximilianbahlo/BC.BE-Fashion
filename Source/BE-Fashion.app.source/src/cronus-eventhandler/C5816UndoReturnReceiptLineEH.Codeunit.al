@@ -7,7 +7,7 @@ codeunit 5407881 C_5816_UndoReturnReceiptLine
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5816, 'OnAfterCopyItemJnlLineFromReturnRcpt', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Receipt Line", 'OnAfterCopyItemJnlLineFromReturnRcpt', '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromReturnRcpt_FN(var ItemJournalLine: Record "Item Journal Line"; ReturnReceiptHeader: Record "Return Receipt Header"; ReturnReceiptLine: Record "Return Receipt Line")
     var
         UndoReturnReceiptLineFcts_LC: Codeunit "Undo Return Receipt Line Fcts.";

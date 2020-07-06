@@ -14,20 +14,30 @@ page 5232716 "Picking Proposal Statistics"
                 Caption = 'General';
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                 }
                 field("Source Quantity"; "Source Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Quantity.';
                 }
                 field("Outst. Qty. in Whse. Shipment"; "Outst. Qty. in Whse. Shipment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Qty. in Warehouse Shipments.';
                 }
                 field("Qty. not allocated"; "Qty. not allocated")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the not allocated Quantity.';
                     Style = Attention;
                     StyleExpr = "Qty. not allocatedAttention";
                 }
                 field("Whse. Shipments"; "Whse. Shipments")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Warehouse Shipments.';
                 }
             }
         }

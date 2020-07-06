@@ -19,29 +19,45 @@ page 5079247 "Gratification List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Evaluation Period"; "Evaluation Period")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Evaluation Period.';
                     Enabled = false;
                     Visible = false;
                 }
                 field("Calculated Grat. Amount (LCY)"; "Calculated Grat. Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
             }
         }
@@ -49,10 +65,12 @@ page 5079247 "Gratification List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

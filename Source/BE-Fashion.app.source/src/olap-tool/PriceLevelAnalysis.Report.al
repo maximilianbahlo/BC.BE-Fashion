@@ -178,6 +178,7 @@ report 5407619 "Price Level Analysis"
                     Caption = 'Evaluation Period';
                     field("Key Date"; KeyDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Key Date';
                         NotBlank = true;
 
@@ -193,6 +194,7 @@ report 5407619 "Price Level Analysis"
                     Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
                         Editable = true;
                         HideValue = false;
@@ -216,6 +218,7 @@ report 5407619 "Price Level Analysis"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -237,6 +240,7 @@ report 5407619 "Price Level Analysis"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -258,6 +262,7 @@ report 5407619 "Price Level Analysis"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -279,6 +284,7 @@ report 5407619 "Price Level Analysis"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -300,6 +306,7 @@ report 5407619 "Price Level Analysis"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -321,6 +328,7 @@ report 5407619 "Price Level Analysis"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -342,6 +350,7 @@ report 5407619 "Price Level Analysis"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean

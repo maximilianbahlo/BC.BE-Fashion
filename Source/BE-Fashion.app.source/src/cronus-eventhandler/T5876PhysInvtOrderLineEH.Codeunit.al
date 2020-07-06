@@ -11,7 +11,7 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5876, 'OnAfterValidateEvent', 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Item No.', false, false)]
     local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line"; CurrFieldNo: Integer)
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
@@ -20,7 +20,7 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
         PhysInvtOrderLineFunct_LC.OnAfterValidateItemNo_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5876, 'OnAfterValidateEvent', 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
     local procedure OnAfterValidateVariantCode_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line"; CurrFieldNo: Integer)
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
@@ -29,7 +29,7 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
         PhysInvtOrderLineFunct_LC.OnAfterValidateVariantCode_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5876, 'OnAfterValidateEvent', 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line"; CurrFieldNo: Integer)
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
@@ -38,7 +38,7 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
         PhysInvtOrderLineFunct_LC.OnAfterValidateLocationCode_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5876, 'OnAfterValidateEvent', 'Unit Cost', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Unit Cost', false, false)]
     local procedure OnAfterValidateUnitCost_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line"; CurrFieldNo: Integer)
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
@@ -47,7 +47,7 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
         PhysInvtOrderLineFunct_LC.OnAfterValidateUnitCost_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5876, 'OnAfterValidateEvent', 'Pos. Qty. (Base)', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Pos. Qty. (Base)', false, false)]
     local procedure OnAfterValidatePosQtyBase_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line"; CurrFieldNo: Integer)
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
@@ -56,7 +56,7 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
         PhysInvtOrderLineFunct_LC.OnAfterValidatePosQtyBase_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5876, 'OnAfterValidateEvent', 'Neg. Qty. (Base)', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Neg. Qty. (Base)', false, false)]
     local procedure OnAfterValidateNegQtyBase_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line"; CurrFieldNo: Integer)
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
@@ -65,7 +65,7 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
         PhysInvtOrderLineFunct_LC.OnAfterValidatePosQtyBase_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5876, 'OnAfterCreateDimTableIDs', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterCreateDimTableIDs', '', false, false)]
     local procedure OnAfterCreateDimTableIDs(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; CurrentFieldID: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";

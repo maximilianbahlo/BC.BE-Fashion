@@ -14,14 +14,20 @@ page 5407792 "Agencies Assigned"
             {
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
                 field("Agency No."; "Agency No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agency No.';
 
                     trigger OnValidate()
                     begin
@@ -30,9 +36,13 @@ page 5407792 "Agencies Assigned"
                 }
                 field("Agency Name"; "Agency Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agency Name.';
                 }
                 field(Default; Default)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the default agency.';
                 }
             }
         }
@@ -40,9 +50,11 @@ page 5407792 "Agencies Assigned"
         {
             systempart(Control5079208; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079209; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

@@ -14,9 +14,13 @@ page 5138716 "Ingredient Content"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -24,10 +28,12 @@ page 5138716 "Ingredient Content"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

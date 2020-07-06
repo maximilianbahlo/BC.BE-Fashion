@@ -10,26 +10,31 @@ table 5079314 "Shop Classes Assigned"
     {
         field(1; "Location Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = Location.Code WHERE(Shop = CONST(true));
         }
         field(2; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
         }
         field(5; "Shop Class Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shop Class Code';
             TableRelation = "Shop Class";
         }
         field(50; "Location Turnover"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Turnover';
         }
         field(100; "Location Active"; Boolean)
         {
+
             CalcFormula = Lookup (Location.Active WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Activ';
             Editable = false;
@@ -37,6 +42,7 @@ table 5079314 "Shop Classes Assigned"
         }
         field(101; "Item Category Description"; Text[100])
         {
+
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;

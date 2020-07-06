@@ -9,6 +9,7 @@ table 5407554 "Cross Selling Item"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
@@ -26,22 +27,26 @@ table 5407554 "Cross Selling Item"
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(10; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             NotBlank = true;
             TableRelation = "Webshop Channel".Code;
         }
         field(11; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Item,Colour,Size,Item Variant';
             OptionMembers = Item,Colour,Size,"Item Variant";
         }
         field(12; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 20.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -53,6 +58,7 @@ table 5407554 "Cross Selling Item"
         }
         field(13; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -63,6 +69,7 @@ table 5407554 "Cross Selling Item"
         }
         field(14; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
@@ -73,6 +80,7 @@ table 5407554 "Cross Selling Item"
         }
         field(15; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -83,12 +91,14 @@ table 5407554 "Cross Selling Item"
         }
         field(16; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 20.10.15 Text30 => Text50';
             Editable = false;
         }
         field(17; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
 
             trigger OnLookup()
@@ -120,6 +130,7 @@ table 5407554 "Cross Selling Item"
         }
         field(20; "Cross Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cross Item No.';
             TableRelation = Item."No.";
 
@@ -136,6 +147,7 @@ table 5407554 "Cross Selling Item"
         }
         field(21; "Cross Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cross Colour Code';
             Description = 'BEDAV USC 20.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Cross Item No."));
@@ -147,6 +159,7 @@ table 5407554 "Cross Selling Item"
         }
         field(22; "Cross Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cross Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Cross Item No."));
 
@@ -157,6 +170,7 @@ table 5407554 "Cross Selling Item"
         }
         field(23; "Cross Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cross Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Cross Size Run"));
 
@@ -167,6 +181,7 @@ table 5407554 "Cross Selling Item"
         }
         field(24; "Cross Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cross Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Cross Item No."));
 
@@ -177,6 +192,7 @@ table 5407554 "Cross Selling Item"
         }
         field(25; "Cross Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cross Item No. 2';
 
             trigger OnLookup()
@@ -208,6 +224,7 @@ table 5407554 "Cross Selling Item"
         }
         field(1000; "Cross Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Cross Item No.")));
             Caption = 'Cross Item Description';
             Description = 'Flow';
@@ -216,6 +233,7 @@ table 5407554 "Cross Selling Item"
         }
         field(1001; "Cross Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cross Colour Description';
             Description = 'BEDAV USC 20.10.15 Text30 => Text50';
             Editable = false;

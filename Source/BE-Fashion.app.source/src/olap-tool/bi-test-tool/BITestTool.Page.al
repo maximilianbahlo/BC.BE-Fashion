@@ -13,6 +13,7 @@ page 5407618 "BI Test Tool"
                 Caption = 'General';
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
 
                     trigger OnValidate()
                     begin
@@ -22,6 +23,7 @@ page 5407618 "BI Test Tool"
                 }
                 field("End Date"; "End Date")
                 {
+                    ApplicationArea = All;
 
                     trigger OnValidate()
                     begin
@@ -31,6 +33,7 @@ page 5407618 "BI Test Tool"
                 }
                 field("Item Filter"; "Item Filter")
                 {
+                    ApplicationArea = All;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -52,6 +55,7 @@ page 5407618 "BI Test Tool"
                 }
                 field("Location Filter"; "Location Filter")
                 {
+                    ApplicationArea = All;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -72,6 +76,7 @@ page 5407618 "BI Test Tool"
                 }
                 field("Brand Filter"; "Brand Filter")
                 {
+                    ApplicationArea = All;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -92,6 +97,7 @@ page 5407618 "BI Test Tool"
                 }
                 field("Season Filter"; "Season Filter")
                 {
+                    ApplicationArea = All;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -112,6 +118,7 @@ page 5407618 "BI Test Tool"
                 }
                 field("Item Category Filter"; "Item Category Filter")
                 {
+                    ApplicationArea = All;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -132,6 +139,7 @@ page 5407618 "BI Test Tool"
                 }
                 field("Main Waregroup Filter"; "Main Waregroup Filter")
                 {
+                    ApplicationArea = All;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -152,6 +160,7 @@ page 5407618 "BI Test Tool"
                 }
                 field("Division Filter"; "Division Filter")
                 {
+                    ApplicationArea = All;
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -173,16 +182,19 @@ page 5407618 "BI Test Tool"
             }
             part(Control5079217; "BI Test Tool Listpart")
             {
+                ApplicationArea = All;
                 SubPageLink = "Request ID" = FIELD("Request ID");
             }
             part(Control5079221; "BI Test Tool CardPart")
             {
+                ApplicationArea = All;
                 Provider = Control5079217;
                 SubPageLink = "Rec ID" = FIELD("Rec ID"),
                               "Request ID" = FIELD("Request ID");
             }
             part(Control5079222; "BI Test Tool Card Part 2")
             {
+                ApplicationArea = All;
                 Provider = Control5079217;
                 SubPageLink = "Rec ID" = FIELD("Rec ID"),
                               "Request ID" = FIELD("Request ID");
@@ -196,6 +208,7 @@ page 5407618 "BI Test Tool"
         {
             action("Start Comparison")
             {
+                ApplicationArea = All;
                 Caption = 'Start Comparison';
                 Image = Start;
                 Promoted = true;

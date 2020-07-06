@@ -274,9 +274,9 @@ report 5079397 "Transfer Order FN"
                         BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                         // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
-                        EANBarcodeOutStream_L: OutStream; 
+                        EANBarcodeOutStream_L: OutStream;
                         EANBarcodeInStream_L: InStream;
                     begin
                         if PrintMatrix_G then
@@ -709,7 +709,7 @@ report 5079397 "Transfer Order FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         if Number = 1 then
@@ -774,7 +774,7 @@ report 5079397 "Transfer Order FN"
             var
                 CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
-                OutStream_L: OutStream; 
+                OutStream_L: OutStream;
                 InStream_L: InStream;
             begin
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
@@ -799,7 +799,7 @@ report 5079397 "Transfer Order FN"
                     BarcodeTempBlob_GC.CreateInStream(InStream_L);
                     TempEANBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
                     CopyStream(OutStream_L, InStream_L);
-                end;                                     
+                end;
                 //...BEDAV SF 20.05.16
 
                 // FN TB 25.06.14 ...
@@ -835,14 +835,17 @@ report 5079397 "Transfer Order FN"
                     Caption = 'Options';
                     field("Number of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -855,6 +858,7 @@ report 5079397 "Transfer Order FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Editable = PrintMatrix_G;
 
@@ -868,6 +872,7 @@ report 5079397 "Transfer Order FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -881,11 +886,13 @@ report 5079397 "Transfer Order FN"
                     }
                     field(PrintQuantityType; PrintQuantityType_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Quantity Type';
                         OptionCaption = 'Quantity,Qty. to Ship,Qty. to Receive,Quantity Shipped,Quantity Received';
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                 }

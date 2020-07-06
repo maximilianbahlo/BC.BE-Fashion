@@ -13,23 +13,27 @@ table 5407654 "Logistic Correction Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Logistic Correction Header";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             AutoIncrement = true;
             Caption = 'Line No.';
             Editable = false;
         }
         field(4; "Entry Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry Type';
             OptionCaption = 'Positive Adjmt.,Negative Adjmt.';
             OptionMembers = "Positive Adjmt.","Negative Adjmt.";
         }
         field(5; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -63,6 +67,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(6; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -75,6 +80,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(7; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
 
@@ -87,12 +93,14 @@ table 5407654 "Logistic Correction Line"
         }
         field(8; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
         field(9; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = IF ("Item No." = FILTER(<> '')) "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
             ELSE
@@ -105,6 +113,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(10; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
@@ -115,6 +124,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(11; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV FD 29.04.16 Code10 -> Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -126,6 +136,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(12; "Colour Text"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Text';
@@ -135,6 +146,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(13; "Vendor Item No."; Text[35])
         {
+
             CalcFormula = Lookup (Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));
             Caption = 'Vendor Item No.';
             Editable = false;
@@ -142,6 +154,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(14; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -149,6 +162,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(15; "EAN-Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'EAN-Code';
             TableRelation = IF ("Item No." = FILTER(<> ''),
                                 "Variant Code" = FILTER(= '')) EAN WHERE("Item No." = FIELD("Item No."))
@@ -172,11 +186,13 @@ table 5407654 "Logistic Correction Line"
         }
         field(16; "Reason Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
         }
         field(17; "Reason Description"; Text[100])
         {
+
             CalcFormula = Lookup ("Reason Code".Description WHERE(Code = FIELD("Reason Code")));
             Caption = 'Reason Description';
             Editable = false;
@@ -184,6 +200,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(18; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
 
             trigger OnLookup()
@@ -218,21 +235,25 @@ table 5407654 "Logistic Correction Line"
         }
         field(19; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(20; "Gen. Bus. Posting Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
         }
         field(21; "Unit Cost (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Unit Cost (LCY)';
         }
         field(22; "Dimension Set ID"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension Set ID';
             Editable = false;
             TableRelation = "Dimension Set Entry";
@@ -244,6 +265,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(23; "Shortcut Dimension 1 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
@@ -255,6 +277,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(24; "Shortcut Dimension 2 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
@@ -266,6 +289,7 @@ table 5407654 "Logistic Correction Line"
         }
         field(25; "Unit of Measure Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -281,23 +305,25 @@ table 5407654 "Logistic Correction Line"
         }
         field(100; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
-        field(101; "Source Subtype"; Option)
+        field(101; "Source Subtype"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(102; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(103; "Source Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Line No.';
             Editable = false;

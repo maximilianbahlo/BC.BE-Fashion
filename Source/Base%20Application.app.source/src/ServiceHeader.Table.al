@@ -695,7 +695,6 @@ table 5900 "Service Header"
             var
                 ServLine: Record "Service Line";
                 Currency: Record Currency;
-                ConfirmManagement: Codeunit "Confirm Management";
                 RecalculatePrice: Boolean;
             begin
                 if "Prices Including VAT" <> xRec."Prices Including VAT" then begin
@@ -718,12 +717,7 @@ table 5900 "Service Header"
                     ServLine.SetFilter("Unit Price", '<>%1', 0);
                     ServLine.SetFilter("VAT %", '<>%1', 0);
                     if ServLine.Find('-') then begin
-                        RecalculatePrice :=
-                          ConfirmManagement.GetResponseOrDefault(
-                            StrSubstNo(
-                              Text055,
-                              FieldCaption("Prices Including VAT"), ServLine.FieldCaption("Unit Price")),
-                            true);
+                        RecalculatePrice := ConfirmRecalculatePrice();
                         ServLine.SetServHeader(Rec);
 
                         if "Currency Code" = '' then
@@ -2787,11 +2781,12 @@ table 5900 "Service Header"
         TempServLine: Record "Service Line" temporary;
         ServDocReg: Record "Service Document Register";
         TempServDocReg: Record "Service Document Register" temporary;
+        TempServiceCommentLine: Record "Service Comment Line" temporary;
         ConfirmManagement: Codeunit "Confirm Management";
         ExtendedTextAdded: Boolean;
         IsHandled: Boolean;
     begin
-        if ServLineExists then begin
+        if ServLineExists() then begin
             if HideValidationDialog then
                 Confirmed := true
             else
@@ -2839,6 +2834,7 @@ table 5900 "Service Header"
                                 TempServDocReg.Insert();
                             until ServDocReg.Next() = 0;
                     end;
+                    StoreServiceCommentLineToTemp(TempServiceCommentLine);
                     ServLine.DeleteAll(true);
 
                     if "Document Type" = "Document Type"::Invoice then begin
@@ -2850,12 +2846,41 @@ table 5900 "Service Header"
                     end;
 
                     CreateServiceLines(TempServLine, ExtendedTextAdded);
+                    RestoreServiceCommentLineFromTemp(TempServiceCommentLine);
                     TempServLine.SetRange(Type);
                     TempServLine.DeleteAll();
                 end;
             end else
                 Error('');
         end;
+    end;
+
+    local procedure StoreServiceCommentLineToTemp(var TempServiceCommentLine: Record "Service Comment Line" temporary)
+    var
+        ServiceCommentLine: Record "Service Comment Line";
+    begin
+        ServiceCommentLine.SetRange("Table Name", ServiceCommentLine."Table Name"::"Service Header");
+        ServiceCommentLine.SetRange("Table Subtype", "Document Type");
+        ServiceCommentLine.SetRange("No.", "No.");
+        if ServiceCommentLine.FindSet() then
+            repeat
+                TempServiceCommentLine := ServiceCommentLine;
+                TempServiceCommentLine.Insert();
+            until ServiceCommentLine.Next() = 0;
+    end;
+
+    local procedure RestoreServiceCommentLineFromTemp(var TempServiceCommentLine: Record "Service Comment Line" temporary)
+    var
+        ServiceCommentLine: Record "Service Comment Line";
+    begin
+        TempServiceCommentLine.SetRange("Table Name", TempServiceCommentLine."Table Name"::"Service Header");
+        TempServiceCommentLine.SetRange("Table Subtype", "Document Type");
+        TempServiceCommentLine.SetRange("No.", "No.");
+        if TempServiceCommentLine.FindSet() then
+            repeat
+                ServiceCommentLine := TempServiceCommentLine;
+                ServiceCommentLine.Insert();
+            until TempServiceCommentLine.Next() = 0;
     end;
 
     local procedure ConfirmUpdateCurrencyFactor()
@@ -4109,6 +4134,19 @@ table 5900 "Service Header"
         FullDocTypeTxt := SelectStr("Document Type" + 1, FullServiceTypesTxt);
     end;
 
+    local procedure ConfirmRecalculatePrice() Result: Boolean
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeConfirmRecalculatePrice(Rec, HideValidationDialog, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
+        Result := ConfirmManagement.GetResponseOrDefault(StrSubstNo(Text055, FieldCaption("Prices Including VAT"), ServLine.FieldCaption("Unit Price")), true);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetFullDocTypeTxt(var ServiceHeader: Record "Service Header"; var FullDocTypeTxt: Text; var IsHandled: Boolean)
     begin
@@ -4241,6 +4279,11 @@ table 5900 "Service Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateShipToCodeOnBeforeDleereLines(var ServiceHeader: Record "Service Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConfirmRecalculatePrice(ServiceHeader: Record "Service Header"; var HideValidationDialog: Boolean; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

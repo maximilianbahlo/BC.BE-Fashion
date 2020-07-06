@@ -520,7 +520,7 @@ report 5079405 "Purchase - Invoice FN"
                             VATAmountLine_GTT.InsertLine();
 
                             AllowVATDisctxt_G := Format("Purch. Inv. Line"."Allow Invoice Disc.");
-                            PurchInLineTypeNo_G := "Purch. Inv. Line".Type;
+                            PurchInLineTypeNo_G := "Purch. Inv. Line".Type.AsInteger();
 
                             TotalSubTotal_G := TotalSubTotal_G + "Line Amount";
                             TotalInvoiceDiscountAmount_G := TotalInvoiceDiscountAmount_G - "Inv. Discount Amount";
@@ -1036,19 +1036,23 @@ report 5079405 "Purchase - Invoice FN"
                     Caption = 'Options';
                     field("No. Of Copies"; NoOfCopies_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Info"; ShowInternalInfo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
                     }
                     field(LogInteraction; LogInteraction_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable_G;
                     }
                     field(PrintReferenceSize; PrintReferenceSize_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Reference Size';
                     }
                 }

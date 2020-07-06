@@ -30,16 +30,22 @@ page 5079373 "Purch. Line Matrix"
                     ShowCaption = false;
                     field("Purch. Order No."; PurchaseHeader_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the purchase order no.';
                         Caption = 'Purchase Order No.';
                         Editable = false;
                     }
                     field("Buy-from Vendor No."; PurchaseHeader_GT."Buy-from Vendor No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Buy-from Vendor No.';
                         Caption = 'Vendor No.';
                         Editable = false;
                     }
                     field("Buy-from Vendor Name"; PurchaseHeader_GT."Buy-from Vendor Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Buy-from Vendor Name.';
                         Caption = 'Name';
                         Editable = false;
                     }
@@ -49,16 +55,22 @@ page 5079373 "Purch. Line Matrix"
                     ShowCaption = false;
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                         Visible = ItemNoVisible_G;
                     }
                     field("Description 3"; "Description 3")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description 3.';
                         Editable = false;
                         Visible = false;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Editable = false;
                         Visible = ItemDescriptionVisible_G;
                     }
@@ -66,6 +78,7 @@ page 5079373 "Purch. Line Matrix"
             }
             part(ColourBuffer_Ctrl; "Colour Entry Buffer")
             {
+                ApplicationArea = All;
                 Caption = 'Farben';
                 ShowFilter = false;
                 UpdatePropagation = SubPart;
@@ -76,27 +89,37 @@ page 5079373 "Purch. Line Matrix"
                 FreezeColumn = "Line Type";
                 field(ItemNo; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = ItemLineNoVisible_G;
                 }
                 field(ItemDescription; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                     Editable = false;
                     Visible = ItemLineDescriptionVisible_G;
                     Width = 30;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                     Visible = false;
                     Width = 5;
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                     Editable = false;
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                     Caption = 'Colour Description';
                     Editable = false;
                     Style = Favorable;
@@ -110,41 +133,55 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                     HideValue = SizeRunHide_G;
                     Width = 5;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Editable = false;
                     Enabled = false;
                     Visible = false;
                 }
                 field("Delivery Date"; "Delivery Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Date.';
                     Editable = false;
                     Enabled = false;
                     Visible = false;
                 }
                 field(Price; Price)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = false;
                 }
                 field("Discount %"; "Discount %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Discount %.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = LineTypeEmphasize_G;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Field1Editable_G;
                     Style = Strong;
@@ -162,6 +199,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Field2Editable_G;
                     Style = Strong;
@@ -179,6 +218,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Field3Editable_G;
                     Style = Strong;
@@ -196,6 +237,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Field4Editable_G;
                     Style = Strong;
@@ -213,6 +256,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Field5Editable_G;
                     Style = Strong;
@@ -230,6 +275,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Field6Editable_G;
                     Style = Strong;
@@ -247,6 +294,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Field7Editable_G;
                     Style = Strong;
@@ -264,6 +313,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Field8Editable_G;
                     Style = Strong;
@@ -281,6 +332,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Field9Editable_G;
                     Style = Strong;
@@ -298,6 +351,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Field10Editable_G;
                     Style = Strong;
@@ -315,6 +370,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Field11Editable_G;
                     Style = Strong;
@@ -332,6 +389,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Field12Editable_G;
                     Style = Strong;
@@ -349,6 +408,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Field13Editable_G;
                     Style = Strong;
@@ -366,6 +427,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Field14Editable_G;
                     Style = Strong;
@@ -383,6 +446,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Field15Editable_G;
                     Style = Strong;
@@ -400,6 +465,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Field16Editable_G;
                     Style = Strong;
@@ -417,6 +484,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Field17Editable_G;
                     Style = Strong;
@@ -434,6 +503,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Field18Editable_G;
                     Style = Strong;
@@ -451,6 +522,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Field19Editable_G;
                     Style = Strong;
@@ -468,6 +541,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Field20Editable_G;
                     Style = Strong;
@@ -485,6 +560,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 21"; "Field 21")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Field21Editable_G;
                     Style = Strong;
@@ -502,6 +579,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 22"; "Field 22")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Field22Editable_G;
                     Style = Strong;
@@ -519,6 +598,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 23"; "Field 23")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Field23Editable_G;
                     Style = Strong;
@@ -536,6 +617,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 24"; "Field 24")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Field24Editable_G;
                     Style = Strong;
@@ -553,6 +636,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 25"; "Field 25")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Field25Editable_G;
                     Style = Strong;
@@ -570,6 +655,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 26"; "Field 26")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Field26Editable_G;
                     Style = Strong;
@@ -587,6 +674,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 27"; "Field 27")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Field27Editable_G;
                     Style = Strong;
@@ -604,6 +693,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 28"; "Field 28")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Field28Editable_G;
                     Style = Strong;
@@ -621,6 +712,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 29"; "Field 29")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Field29Editable_G;
                     Style = Strong;
@@ -638,6 +731,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 30"; "Field 30")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Field30Editable_G;
                     Style = Strong;
@@ -655,6 +750,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 31"; "Field 31")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = Field31Editable_G;
                     Style = Strong;
@@ -672,6 +769,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 32"; "Field 32")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = Field32Editable_G;
                     Style = Strong;
@@ -689,6 +788,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 33"; "Field 33")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = Field33Editable_G;
                     Style = Strong;
@@ -706,6 +807,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 34"; "Field 34")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = Field34Editable_G;
                     Style = Strong;
@@ -723,6 +826,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 35"; "Field 35")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = Field35Editable_G;
                     Style = Strong;
@@ -740,6 +845,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 36"; "Field 36")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = Field36Editable_G;
                     Style = Strong;
@@ -757,6 +864,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 37"; "Field 37")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = Field37Editable_G;
                     Style = Strong;
@@ -774,6 +883,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 38"; "Field 38")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = Field38Editable_G;
                     Style = Strong;
@@ -791,6 +902,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 39"; "Field 39")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = Field39Editable_G;
                     Style = Strong;
@@ -808,6 +921,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Field 40"; "Field 40")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = Field40Editable_G;
                     Style = Strong;
@@ -825,6 +940,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Lot Code"; "Lot Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot Code.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = TRUE;
@@ -832,6 +949,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Lot Quantity"; "Lot Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot Quantity.';
                     Editable = LotCountEditable_G;
                     Width = 8;
 
@@ -842,6 +961,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Quantity Total"; "Quantity Total")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the total quantity.';
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
@@ -850,6 +971,8 @@ page 5079373 "Purch. Line Matrix"
                 }
                 field("Amount Total"; "Amount Total")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount Total.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = AmountTotalEmphasize_G;
@@ -867,7 +990,9 @@ page 5079373 "Purch. Line Matrix"
                 Caption = 'F&unctions';
                 action("Disband Matrix")
                 {
+                    ApplicationArea = All;
                     Caption = 'Disband Matrix';
+                    Tooltip = 'Disband Matrix';
                     Image = RefreshLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -908,7 +1033,9 @@ page 5079373 "Purch. Line Matrix"
                 Caption = 'Refresh';
                 action("Refresh Matrix")
                 {
+                    ApplicationArea = All;
                     Caption = 'Refresh Matrix';
+                    Tooltip = 'Refresh Matrix';
                     Image = EditLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -925,7 +1052,9 @@ page 5079373 "Purch. Line Matrix"
                 Caption = 'Create';
                 action("Used Lots")
                 {
+                    ApplicationArea = All;
                     Caption = 'Used Lots';
+                    Tooltip = 'Used Lots';
                     Image = ChangeToLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -938,7 +1067,9 @@ page 5079373 "Purch. Line Matrix"
                 }
                 action("New Lot Single Colour")
                 {
+                    ApplicationArea = All;
                     Caption = 'New Lot Single Colour';
+                    Tooltip = 'New Lot Single Colour';
                     Image = NewLotProperties;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -951,7 +1082,9 @@ page 5079373 "Purch. Line Matrix"
                 }
                 action("New Lot Multi Colour")
                 {
+                    ApplicationArea = All;
                     Caption = 'New Lot Multi Colour';
+                    Tooltip = 'New Lot Multi Colour';
                     Image = NewLotProperties;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -964,7 +1097,9 @@ page 5079373 "Purch. Line Matrix"
                 }
                 action("New Lot per Colour")
                 {
+                    ApplicationArea = All;
                     Caption = 'New Lot per Colour';
+                    Tooltip = 'New Lot per Colour';
                     Image = NewLotProperties;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -1136,7 +1271,7 @@ page 5079373 "Purch. Line Matrix"
                 if not LotHeader_LT.IsEmpty() then
                     MatrixMgt_GC.GetLotHeader(PurchaseLine_GT, Rec);
             end;
-            //... BEDAV CLI 09.03.16
+        //... BEDAV CLI 09.03.16
 
         MatrixBufferTemp_GTT.Copy(Rec, true);
         SetupMatrixForm();

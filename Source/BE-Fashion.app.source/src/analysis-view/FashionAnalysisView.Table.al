@@ -6,31 +6,38 @@ table 5079342 "Fashion Analysis View"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Name; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Name';
         }
         field(4; "Last Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Entry No.';
         }
         field(5; "Last Budget Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Budget Entry No.';
         }
         field(6; "Last Date Updated"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Date Updated';
         }
         field(7; "Update on Posting"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Update on Posting';
         }
         field(8; Blocked; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Blocked';
 
             trigger OnValidate()
@@ -44,6 +51,7 @@ table 5079342 "Fashion Analysis View"
         }
         field(11; "Starting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Starting Date';
 
             trigger OnValidate()
@@ -57,6 +65,7 @@ table 5079342 "Fashion Analysis View"
         }
         field(12; "Date Compression"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date Compression';
             OptionCaption = 'None,Day,Week,Month,Quarter,Year,Period';
             OptionMembers = "None",Day,Week,Month,Quarter,Year,Period;
@@ -72,6 +81,7 @@ table 5079342 "Fashion Analysis View"
         }
         field(13; "Dimension 1 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension 1 Code';
             TableRelation = Dimension;
 
@@ -86,6 +96,7 @@ table 5079342 "Fashion Analysis View"
         }
         field(14; "Dimension 2 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension 2 Code';
             TableRelation = Dimension;
 
@@ -100,6 +111,7 @@ table 5079342 "Fashion Analysis View"
         }
         field(15; "Dimension 3 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension 3 Code';
             TableRelation = Dimension;
 
@@ -114,6 +126,7 @@ table 5079342 "Fashion Analysis View"
         }
         field(16; "Dimension 4 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension 4 Code';
             TableRelation = Dimension;
 
@@ -128,6 +141,7 @@ table 5079342 "Fashion Analysis View"
         }
         field(18; "Refresh When Unblocked"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Refresh When Unblocked';
         }
     }

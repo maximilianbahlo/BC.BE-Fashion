@@ -16,39 +16,63 @@ page 5407568 "Webshop Event Journal"
             {
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
                 field("Event Date"; "Event Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Date.';
                 }
                 field("Event Time"; "Event Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Time.';
                 }
                 field("Webshop Channel Code"; "Webshop Channel Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Channel Code.';
                 }
                 field("Event Type"; "Event Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Type.';
                 }
                 field("Has Error"; "Has Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; "Error Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                 }
                 field("Source No."; "Source No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Filter"; Filter)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Filter.';
                 }
                 field("Error Checked"; "Error Checked")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Checked.';
                     Editable = false;
                 }
             }
@@ -57,10 +81,12 @@ page 5407568 "Webshop Event Journal"
         {
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -72,7 +98,9 @@ page 5407568 "Webshop Event Journal"
         {
             action("Marked Record set as Checked")
             {
+                ApplicationArea = All;
                 Caption = 'Marked Record set as Checked';
+                Tooltip = 'Marked Record set as Checked';
                 Image = Check;
                 Promoted = true;
                 PromotedCategory = Process;

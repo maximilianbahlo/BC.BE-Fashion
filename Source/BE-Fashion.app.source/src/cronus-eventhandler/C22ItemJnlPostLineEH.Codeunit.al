@@ -23,7 +23,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     // beterna CLI 13.08.2019 - Funktionsname (alt: OnBeforeInsertItemApplnEntry), Event und Parameter angepasst
 
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnBeforePostItemJnlLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforePostItemJnlLine', '', false, false)]
     local procedure OnBeforePostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -32,7 +32,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.CheckBeforePostItemJnlLine_FN(ItemJournalLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnAfterInitItemLedgEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnAfterInitItemLedgEntry', '', false, false)]
     local procedure OnAfterInitItemLedgEntry_FN(var NewItemLedgEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -41,7 +41,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInitItemLedgEntry(NewItemLedgEntry, ItemJournalLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnAfterInsertItemLedgEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnAfterInsertItemLedgEntry', '', false, false)]
     local procedure OnAfterInsertItemLedgEntry_FN(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
     var
         ReplenishmentLineDummy_LT: Record "Replenishment Line";
@@ -71,7 +71,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         InSeasonControllingMgt_LC.InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry);  // beterna FD 05.09.18
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnBeforeInsertTransferEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeInsertTransferEntry', '', false, false)]
     local procedure OnBeforeInsertTransferEntry_FN(var NewItemLedgerEntry: Record "Item Ledger Entry"; var OldItemLedgerEntry: Record "Item Ledger Entry"; var ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -80,7 +80,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertTransferEntry(NewItemLedgerEntry, OldItemLedgerEntry, ItemJournalLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnBeforeInsertValueEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeInsertValueEntry', '', false, false)]
     local procedure OnBeforeInsertValueEntry_FN(var ValueEntry: Record "Value Entry"; ItemJournalLine: Record "Item Journal Line"; var ItemLedgerEntry: Record "Item Ledger Entry"; var ValueEntryNo: Integer; var InventoryPostingToGL: Codeunit "Inventory Posting To G/L")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -89,7 +89,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertValueEntry(ValueEntry, ItemJournalLine, ItemLedgerEntry);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnAfterInsertCorrItemLedgEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnAfterInsertCorrItemLedgEntry', '', false, false)]
     local procedure OnAfterInsertCorrItemLedgEntry_FN(var NewItemLedgerEntry: Record "Item Ledger Entry"; var ItemJournalLine: Record "Item Journal Line")
     var
         StockValueEntriesMgt_LC: Codeunit "Stock Value Entries Mgt.";
@@ -98,7 +98,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         StockValueEntriesMgt_LC.InsertEntriesFromItemLedgerEntry(NewItemLedgerEntry);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnBeforeInsertCorrValueEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeInsertCorrValueEntry', '', false, false)]
     local procedure OnBeforeInsertCorrValueEntry_FN(var NewValueEntry: Record "Value Entry"; OldValueEntry: Record "Value Entry"; var ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -107,7 +107,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertCorrValueEntry(NewValueEntry, OldValueEntry);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnBeforeInsertPhysInvtLedgEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeInsertPhysInvtLedgEntry', '', false, false)]
     local procedure OnBeforeInsertPhysInvtLedgEntry_FN(var PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -120,7 +120,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         OUTINVRPTMgt_LC.CreateOutInvrptEntryPhysInventoryFromPhysEntry(PhysInventoryLedgerEntry);  // BEDAV CZ 22.02.16
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnBeforeInsertCapValueEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeInsertCapValueEntry', '', false, false)]
     local procedure OnBeforeInsertCapValueEntry_FN(var ValueEntry: Record "Value Entry"; ItemJnlLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -130,7 +130,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertCapValueEntry(ValueEntry, ItemJnlLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnApplyItemLedgEntryOnBeforeOldItemLedgEntryModify', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnApplyItemLedgEntryOnBeforeOldItemLedgEntryModify', '', false, false)]
     local procedure OnApplyItemLedgEntryOnBeforeOldItemLedgEntryModify_FN(ItemLedgerEntry: Record "Item Ledger Entry"; var OldItemLedgerEntry: Record "Item Ledger Entry")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -140,7 +140,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.FillFNFieldsInApplyItemLedgEntry(ItemLedgerEntry, OldItemLedgerEntry);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnBeforeInsertItemLedgEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeInsertItemLedgEntry', '', false, false)]
     local procedure OnBeforeInsertItemLedgEntry_FN(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -150,7 +150,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.CheckIfNegativInventoryallowed(ItemLedgerEntry, ItemJournalLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnAfterInitValueEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnAfterInitValueEntry', '', false, false)]
     local procedure OnAfterInitValueEntry_FN(var ValueEntry: Record "Value Entry"; ItemJournalLine: Record "Item Journal Line"; var ValueEntryNo: Integer)
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
@@ -169,7 +169,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC.CheckItemTrackingInfo_FN(ItemJnlLine_PT, TrackingSpecification_PT, SNInfoRequired_P, LotInfoRequired_P);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 22, 'OnBeforeItemApplnEntryInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeItemApplnEntryInsert', '', false, false)]
     local procedure OnBeforeItemApplnEntryInsert_FN(var ItemApplicationEntry: Record "Item Application Entry"; GlobalItemLedgerEntry: Record "Item Ledger Entry"; OldItemLedgerEntry: Record "Item Ledger Entry")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";

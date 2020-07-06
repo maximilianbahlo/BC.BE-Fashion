@@ -19,27 +19,39 @@ page 5138696 "Admeas. Prod. Development Line"
                 ShowCaption = false;
                 field("Admeasurement Code"; "Admeasurement Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Admeasurement Code.';
                     Width = 5;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Hinweis; Hinweis)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Hinweis.';
                     Width = 10;
                 }
                 field("Default Value"; "Default Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Default Value.';
                     Width = 6;
                 }
                 field(Tolerance; Tolerance)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Tolerance.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Width = 4;
                 }
                 field("1"; "1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 1.';
                     //The property BlankZero is only supported on fields of type BigInteger, Boolean, Integer, Decimal, Duration, Enum, and Option.
                     //BlankZero = true;
                     CaptionClass = SizeCaption[1];
@@ -49,12 +61,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 1"; "Difference 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 1.';
                     Editable = false;
                     StyleExpr = DiffSize01Style_G;
                     Width = 4;
                 }
                 field("2"; "2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 2.';
                     CaptionClass = SizeCaption[2];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -62,12 +78,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 2"; "Difference 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 2.';
                     Editable = false;
                     StyleExpr = DiffSize02Style_G;
                     Width = 4;
                 }
                 field("3"; "3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 3.';
                     CaptionClass = SizeCaption[3];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -75,12 +95,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 3"; "Difference 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 3.';
                     Editable = false;
                     StyleExpr = DiffSize03Style_G;
                     Width = 4;
                 }
                 field("4"; "4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 4.';
                     CaptionClass = SizeCaption[4];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -88,12 +112,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 4"; "Difference 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 4.';
                     Editable = false;
                     StyleExpr = DiffSize04Style_G;
                     Width = 4;
                 }
                 field("5"; "5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 5.';
                     CaptionClass = SizeCaption[5];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -101,12 +129,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 5"; "Difference 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 5.';
                     Editable = false;
                     StyleExpr = DiffSize05Style_G;
                     Width = 4;
                 }
                 field("6"; "6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 6.';
                     CaptionClass = SizeCaption[6];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -114,12 +146,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 6"; "Difference 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 6.';
                     Editable = false;
                     StyleExpr = DiffSize06Style_G;
                     Width = 4;
                 }
                 field("7"; "7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 7.';
                     CaptionClass = SizeCaption[7];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -127,12 +163,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 7"; "Difference 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 7.';
                     Editable = false;
                     StyleExpr = DiffSize07Style_G;
                     Width = 4;
                 }
                 field("8"; "8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 8.';
                     CaptionClass = SizeCaption[8];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -140,12 +180,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 8"; "Difference 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 8.';
                     Editable = false;
                     StyleExpr = DiffSize08Style_G;
                     Width = 4;
                 }
                 field("9"; "9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 9.';
                     CaptionClass = SizeCaption[9];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -153,12 +197,16 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 9"; "Difference 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 9.';
                     Editable = false;
                     StyleExpr = DiffSize09Style_G;
                     Width = 4;
                 }
                 field("10"; "10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 10.';
                     CaptionClass = SizeCaption[10];
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -166,6 +214,8 @@ page 5138696 "Admeas. Prod. Development Line"
                 }
                 field("Difference 10"; "Difference 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference 10.';
                     Editable = false;
                     StyleExpr = DiffSize10Style_G;
                     Width = 4;

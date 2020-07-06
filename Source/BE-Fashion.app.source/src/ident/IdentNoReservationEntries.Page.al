@@ -17,54 +17,78 @@ page 5079283 "Ident No. Reservation Entries"
                 ShowCaption = false;
                 field("Reservation Status"; "Reservation Status")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reservation Status.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Variant Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Editable = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field("Serial No."; "Serial No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Serial No.';
                     Editable = false;
                 }
                 field("Lot No."; "Lot No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot No.';
                     Editable = false;
                 }
                 field("Expected Receipt Date"; "Expected Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Quantity (Base)"; "Quantity (Base)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity (Base).';
                     Editable = false;
 
                     trigger OnValidate()
@@ -75,43 +99,61 @@ page 5079283 "Ident No. Reservation Entries"
                 }
                 field(Printed; Printed)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the entry was printed.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Visible = false;
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Subtype"; "Source Subtype")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Subtype.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source ID"; "Source ID")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source ID.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Batch Name"; "Source Batch Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Batch Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Ref. No."; "Source Ref. No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Ref. No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Entry No."; "Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                     Editable = false;
                     Visible = false;
                 }
@@ -121,10 +163,12 @@ page 5079283 "Ident No. Reservation Entries"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

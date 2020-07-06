@@ -20,36 +20,54 @@ page 5232579 "Model Assigned Colours FactBox"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     Visible = false;
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field("RGB Value"; "RGB Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value.';
                     Visible = false;
                 }
                 field("RGB Value (Red)"; "RGB Value (Red)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Red).';
                     Visible = false;
                 }
                 field("RGB Value (Green)"; "RGB Value (Green)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Green).';
                     Visible = false;
                 }
                 field("RGB Value (Blue)"; "RGB Value (Blue)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Blue).';
                     Visible = false;
                 }
             }
@@ -65,7 +83,9 @@ page 5232579 "Model Assigned Colours FactBox"
                 Caption = '&Colour';
                 action(New)
                 {
+                    ApplicationArea = All;
                     Caption = 'New';
+                    Tooltip = 'New';
                     RunObject = Page "Model Assigned Colours";
                     RunPageLink = "Item No." = FIELD("Item No.");
                     RunPageMode = Create;
@@ -73,7 +93,9 @@ page 5232579 "Model Assigned Colours FactBox"
                 }
                 action(Edit)
                 {
+                    ApplicationArea = All;
                     Caption = 'Edit';
+                    Tooltip = 'Edit';
                     RunObject = Page "Model Assigned Colours";
                     RunPageLink = "Item No." = FIELD("Item No.");
                 }
@@ -82,7 +104,9 @@ page 5232579 "Model Assigned Colours FactBox"
                 }
                 action("&Season")
                 {
+                    ApplicationArea = All;
                     Caption = '&Season';
+                    Tooltip = '&Season';
                     RunObject = Page "Season Colour";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Colour Code" = FIELD("Colour Code");

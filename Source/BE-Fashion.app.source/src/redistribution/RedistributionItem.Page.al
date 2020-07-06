@@ -15,30 +15,48 @@ page 5079272 "Redistribution Item"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                 }
                 field(Inventory; Inventory)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory.';
                 }
                 field("Sales (Quantity)"; "Sales (Quantity)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales (Quantity).';
                 }
                 field("Redistribution (Quantity)"; "Redistribution (Quantity)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Redistribution (Quantity).';
                 }
                 field("Redistribution Date"; "Redistribution Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Redistribution Date.';
                 }
             }
         }
@@ -53,7 +71,9 @@ page 5079272 "Redistribution Item"
                 Caption = '&Line';
                 action("&Ranking")
                 {
+                    ApplicationArea = All;
                     Caption = '&Ranking';
+                    Tooltip = '&Ranking';
 
                     trigger OnAction()
                     begin
@@ -62,7 +82,9 @@ page 5079272 "Redistribution Item"
                 }
                 action("&Variants")
                 {
+                    ApplicationArea = All;
                     Caption = '&Variants';
+                    Tooltip = '&Variants';
 
                     trigger OnAction()
                     begin
@@ -75,7 +97,9 @@ page 5079272 "Redistribution Item"
                 Caption = 'Re&distribution';
                 action("&All Redistributions")
                 {
+                    ApplicationArea = All;
                     Caption = '&All Redistributions';
+                    Tooltip = '&All Redistributions';
 
                     trigger OnAction()
                     begin

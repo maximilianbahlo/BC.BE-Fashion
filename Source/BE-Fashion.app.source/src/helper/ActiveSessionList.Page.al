@@ -18,16 +18,22 @@ page 5407613 "Active Session List"
             {
                 field(SessionIdText; SessionIdText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Session ID.';
                     Caption = 'Session ID';
                     Editable = false;
                 }
                 field("User ID"; "User ID")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the User ID.';
                     Caption = 'User ID';
                     Editable = false;
                 }
                 field(IsSQLTracing; IsSQLTracing_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the SQL Tracing.';
                     Caption = 'SQL Tracing';
 
                     trigger OnValidate()
@@ -37,21 +43,29 @@ page 5407613 "Active Session List"
                 }
                 field("Client Type"; ClientTypeText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Client Type.';
                     Caption = 'Client Type';
                     Editable = false;
                 }
                 field("Login Datetime"; "Login Datetime")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Login Date.';
                     Caption = 'Login Date';
                     Editable = false;
                 }
                 field("Server Computer Name"; "Server Computer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Server Computer Name.';
                     Caption = 'Server Computer Name';
                     Editable = false;
                 }
                 field("Server Instance Name"; "Server Instance Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Server Instance Name.';
                     Caption = 'Server Instance Name';
                     Editable = false;
                 }
@@ -65,7 +79,9 @@ page 5407613 "Active Session List"
         {
             action("Kill Session")
             {
+                ApplicationArea = All;
                 Caption = 'Kill Session';
+                Tooltip = 'Kill Session';
                 Image = Close;
 
                 trigger OnAction()

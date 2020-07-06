@@ -7,7 +7,7 @@ codeunit 5407856 C_316_SalesCrMemoPrinted_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 316, 'OnBeforeModify', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Cr. Memo-Printed", 'OnBeforeModify', '', false, false)]
     local procedure OnBeforeModify(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     var
         SalesCrMemoHeaderFunctions_LC: Codeunit "Sales Cr.Memo Header Functions";

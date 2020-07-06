@@ -17,85 +17,124 @@ page 5079304 "Sales Price List Export"
             {
                 field("Entry No."; "Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry No.';
                     Visible = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Visible = VariantIsVisible_G;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Visible = SizeRunIsVisible_G;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Visible = SizeIsVisible_G;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Visible = ColourIsVisible_G;
                 }
                 field("EAN-Code"; "EAN-Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EAN-Code.';
                     Visible = EANIsVisible_G;
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     Visible = ColourTextIsVisible_G;
                 }
                 field("Sequence Size"; "Sequence Size")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sequence Size.';
                     Visible = false;
                 }
                 field("Cust. Price Group 1"; "Cust. Price Group 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Price Group 1.';
                 }
                 field("Cust. Price Group 1 Currency"; "Cust. Price Group 1 Currency")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency of Customer Price Group 1.';
                 }
                 field("Cust. Price Group 1 Price"; "Cust. Price Group 1 Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price of Customer Price Group 1.';
                 }
                 field("Cust. Price Group 2"; "Cust. Price Group 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Price Group 2.';
                 }
                 field("Cust. Price Group 2 Currency"; "Cust. Price Group 2 Currency")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency of Customer Price Group 2.';
                 }
                 field("Cust. Price Group 2 Price"; "Cust. Price Group 2 Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price of Customer Price Group 2.';
                 }
             }
         }
         area(factboxes)
         {
-            part(Control5079204; "Item Picture")
+            part(Control5079204; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
             }
             part(Control5079203; "Model Assigned Colours FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("Item No.");
             }
             part(Control5079202; "Model Variants FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
             }
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -106,7 +145,9 @@ page 5079304 "Sales Price List Export"
         {
             action("Model Card")
             {
+                ApplicationArea = All;
                 Caption = 'Model Card';
+                Tooltip = 'Model Card';
                 Image = Item;
                 Promoted = true;
                 PromotedCategory = Process;

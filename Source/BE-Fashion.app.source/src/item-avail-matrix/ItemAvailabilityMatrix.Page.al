@@ -21,6 +21,7 @@ page 5232545 "Item Availability Matrix"
                 Caption = 'General';
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Item No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -42,6 +43,7 @@ page 5232545 "Item Availability Matrix"
                 }
                 field("Item No.2 Filter"; ItemNo2Filter_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Item No. 2 Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -63,6 +65,7 @@ page 5232545 "Item Availability Matrix"
                 }
                 field("Colour Filter"; ColourFilter_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Colour Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -93,6 +96,7 @@ page 5232545 "Item Availability Matrix"
                 }
                 field("Size Run Filter"; SizeRunFilter_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Size Run Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -125,6 +129,7 @@ page 5232545 "Item Availability Matrix"
                 }
                 field("Location Code"; LocationCode_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Location Code';
                     TableRelation = Location;
 
@@ -147,6 +152,7 @@ page 5232545 "Item Availability Matrix"
                 }
                 field(AllColours; ShowAllColours_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'All colours (else act. colour season)';
 
                     trigger OnValidate()
@@ -161,276 +167,326 @@ page 5232545 "Item Availability Matrix"
                 ShowCaption = false;
                 field("Loc. Code"; "Location Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
                 }
                 field(DateCol; Date)
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 field(WeekCol; Week_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Week';
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
+                    ApplicationArea = All;
                     BlankZero = true;
                     Style = Attention;
                     StyleExpr = TotalQuantityAttention_G;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[1];
                     Style = Attention;
                     StyleExpr = FieldAttention1_G;
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[2];
                     Style = Attention;
                     StyleExpr = FieldAttention2_G;
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[3];
                     Style = Attention;
                     StyleExpr = FieldAttention3_G;
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[4];
                     Style = Attention;
                     StyleExpr = FieldAttention4_G;
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[5];
                     Style = Attention;
                     StyleExpr = FieldAttention5_G;
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[6];
                     Style = Attention;
                     StyleExpr = FieldAttention6_G;
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[7];
                     Style = Attention;
                     StyleExpr = FieldAttention7_G;
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[8];
                     Style = Attention;
                     StyleExpr = FieldAttention8_G;
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[9];
                     Style = Attention;
                     StyleExpr = FieldAttention9_G;
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[10];
                     Style = Attention;
                     StyleExpr = FieldAttention10_G;
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[11];
                     Style = Attention;
                     StyleExpr = FieldAttention11_G;
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[12];
                     Style = Attention;
                     StyleExpr = FieldAttention12_G;
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[13];
                     Style = Attention;
                     StyleExpr = FieldAttention13_G;
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[14];
                     Style = Attention;
                     StyleExpr = FieldAttention14_G;
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[15];
                     Style = Attention;
                     StyleExpr = FieldAttention15_G;
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[16];
                     Style = Attention;
                     StyleExpr = FieldAttention16_G;
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[17];
                     Style = Attention;
                     StyleExpr = FieldAttention17_G;
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[18];
                     Style = Attention;
                     StyleExpr = FieldAttention18_G;
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[19];
                     Style = Attention;
                     StyleExpr = FieldAttention19_G;
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[20];
                     Style = Attention;
                     StyleExpr = FieldAttention20_G;
                 }
                 field("Field 21"; "Field 21")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[21];
                     Style = Attention;
                     StyleExpr = FieldAttention21_G;
                 }
                 field("Field 22"; "Field 22")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[22];
                     Style = Attention;
                     StyleExpr = FieldAttention22_G;
                 }
                 field("Field 23"; "Field 23")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[23];
                     Style = Attention;
                     StyleExpr = FieldAttention23_G;
                 }
                 field("Field 24"; "Field 24")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[24];
                     Style = Attention;
                     StyleExpr = FieldAttention24_G;
                 }
                 field("Field 25"; "Field 25")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[25];
                     Style = Attention;
                     StyleExpr = FieldAttention25_G;
                 }
                 field("Field 26"; "Field 26")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[26];
                     Style = Attention;
                     StyleExpr = FieldAttention26_G;
                 }
                 field("Field 27"; "Field 27")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[27];
                     Style = Attention;
                     StyleExpr = FieldAttention27_G;
                 }
                 field("Field 28"; "Field 28")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[28];
                     Style = Attention;
                     StyleExpr = FieldAttention28_G;
                 }
                 field("Field 29"; "Field 29")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[29];
                     Style = Attention;
                     StyleExpr = FieldAttention29_G;
                 }
                 field("Field 30"; "Field 30")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[30];
                     Style = Attention;
                     StyleExpr = FieldAttention30_G;
                 }
                 field("Field 31"; "Field 31")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[31];
                     Style = Attention;
                     StyleExpr = FieldAttention31_G;
                 }
                 field("Field 32"; "Field 32")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[32];
                     Style = Attention;
                     StyleExpr = FieldAttention32_G;
                 }
                 field("Field 33"; "Field 33")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[33];
                     Style = Attention;
                     StyleExpr = FieldAttention33_G;
                 }
                 field("Field 34"; "Field 34")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[34];
                     Style = Attention;
                     StyleExpr = FieldAttention34_G;
                 }
                 field("Field 35"; "Field 35")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[35];
                     Style = Attention;
                     StyleExpr = FieldAttention35_G;
                 }
                 field("Field 36"; "Field 36")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[36];
                     Style = Attention;
                     StyleExpr = FieldAttention36_G;
                 }
                 field("Field 37"; "Field 37")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[37];
                     Style = Attention;
                     StyleExpr = FieldAttention37_G;
                 }
                 field("Field 38"; "Field 38")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[38];
                     Style = Attention;
                     StyleExpr = FieldAttention38_G;
                 }
                 field("Field 39"; "Field 39")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[39];
                     Style = Attention;
                     StyleExpr = FieldAttention39_G;
                 }
                 field("Field 40"; "Field 40")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[40];
                     Style = Attention;
                     StyleExpr = FieldAttention40_G;
@@ -439,22 +495,26 @@ page 5232545 "Item Availability Matrix"
         }
         area(factboxes)
         {
-            part(Control5079203; "Item Picture")
+            part(Control5079203; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             part(Control5079202; "Item Replenishment FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -469,6 +529,7 @@ page 5232545 "Item Availability Matrix"
                 Caption = 'F&unctions';
                 action(Calculate)
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate';
                     Image = Refresh;
                     Promoted = true;
@@ -483,6 +544,7 @@ page 5232545 "Item Availability Matrix"
                 }
                 action("Inventory Matrix")
                 {
+                    ApplicationArea = All;
                     Caption = 'Inventory Matrix';
                     Image = ShowMatrix;
                     Promoted = true;

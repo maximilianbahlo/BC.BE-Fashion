@@ -146,6 +146,8 @@ codeunit 13 "Gen. Jnl.-Post Batch"
         GenJnlLineVATInfoSource: Record "Gen. Journal Line";
         UpdateAnalysisView: Codeunit "Update Analysis View";
         ICOutboxExport: Codeunit "IC Outbox Export";
+        TypeHelper: Codeunit "Type Helper";
+        RecRef: RecordRef;
         ICLastDocNo: Code[20];
         CurrentICPartner: Code[20];
         LastLineNo: Integer;
@@ -216,6 +218,9 @@ codeunit 13 "Gen. Jnl.-Post Batch"
                 ICOutboxExport.ProcessAutoSendOutboxTransactionNo(ICTransactionNo);
 
             // Post reversing lines
+            RecRef.GetTable(TempGenJnlLine4);
+            TypeHelper.SortRecordRef(RecRef, CurrentKey, Ascending);
+            RecRef.SetTable(TempGenJnlLine4);
             PostReversingLines(TempGenJnlLine4);
 
             OnProcessLinesOnAfterPostGenJnlLines(GenJnlLine, GLReg, GLRegNo);
@@ -283,8 +288,11 @@ codeunit 13 "Gen. Jnl.-Post Batch"
         IsProcessingKeySet := false;
         OnBeforeProcessBalanceOfLines(GenJnlLine, GenJnlBatch, GenJnlTemplate, IsProcessingKeySet);
         if not IsProcessingKeySet then
-            if (GenJnlBatch."No. Series" = '') and (GenJnlBatch."Posting No. Series" = '') and GenJnlTemplate."Force Doc. Balance" then
-                GenJnlLine.SetCurrentKey("Document No.");
+            if GenJnlTemplate."Force Doc. Balance" then
+                if ((GenJnlBatch."No. Series" = '') and (GenJnlBatch."Posting No. Series" = '')) or
+                   GenJnlTemplate.Recurring
+                then
+                    GenJnlLine.SetCurrentKey("Document No.");
 
         LineCount := 0;
         LastDate := 0D;
@@ -426,6 +434,7 @@ codeunit 13 "Gen. Jnl.-Post Batch"
                         then begin
                             HandledICInboxTrans.LockTable();
                             HandledICInboxTrans.Status := HandledICInboxTrans.Status::Posted;
+                            OnProcessICLinesOnBeforeHandledICInboxTransModify(HandledICInboxTrans, GenJnlLine);
                             HandledICInboxTrans.Modify();
                         end
                 end
@@ -531,7 +540,13 @@ codeunit 13 "Gen. Jnl.-Post Batch"
     local procedure CheckRecurringLine(var GenJnlLine2: Record "Gen. Journal Line")
     var
         DummyDateFormula: DateFormula;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckRecurringLine(GenJnlLine2, GenJnlTemplate, IsHandled);
+        if IsHandled then
+            exit;
+
         with GenJnlLine2 do
             if "Account No." <> '' then
                 if GenJnlTemplate.Recurring then begin
@@ -812,6 +827,7 @@ codeunit 13 "Gen. Jnl.-Post Batch"
         GenJnlLine4.SetFilter(
           "Account Type", '%1|%2', GenJnlLine4."Account Type"::Customer, GenJnlLine4."Account Type"::Vendor);
         GenJnlLine4.SetRange("Bal. Account No.", '');
+        OnCopyFieldsOnAfterSetGenJnlFilters(GenJnlLine4, GenJnlLine6);
         CheckAndCopyBalancingData(GenJnlLine4, GenJnlLine6, TempGenJnlLine, false);
 
         GenJnlLine4.SetRange("Account Type");
@@ -958,6 +974,7 @@ codeunit 13 "Gen. Jnl.-Post Batch"
                     CheckAmount := 0;
                     repeat
                         if (GenJnlLine6."Account No." = '') <> (GenJnlLine6."Bal. Account No." = '') then begin
+                            OnCheckAndCopyBalancingDataOnBeforeCheckGenPostingType(GenJnlLine4, GenJnlLine6, AccountType);
                             CheckGenPostingType(GenJnlLine6, AccountType);
                             if GenJnlLine6."Bill-to/Pay-to No." = '' then begin
                                 TempGenJnlLine := GenJnlLine6;
@@ -1121,9 +1138,16 @@ codeunit 13 "Gen. Jnl.-Post Batch"
         exit((GenJournalLine."Expiration Date" = 0D) or (GenJournalLine."Expiration Date" >= GenJournalLine."Posting Date"));
     end;
 
-    local procedure IsPostingDateAllowed(GenJournalLine: Record "Gen. Journal Line"): Boolean
+    local procedure IsPostingDateAllowed(GenJournalLine: Record "Gen. Journal Line") IsAllowed: Boolean
+    var
+        IsHandled: Boolean;
     begin
-        exit(not GenJnlCheckLine.DateNotAllowed(GenJournalLine."Posting Date"));
+        IsHandled := false;
+        OnBeforeIsPostingDateAllowed(GenJournalLine, IsAllowed, IsHandled);
+        if IsHandled then
+            exit;
+
+        IsAllowed := not GenJnlCheckLine.DateNotAllowed(GenJournalLine."Posting Date");
     end;
 
     procedure SetPreviewMode(NewPreviewMode: Boolean)
@@ -1162,8 +1186,12 @@ codeunit 13 "Gen. Jnl.-Post Batch"
         TempGenJnlLine2: Record "Gen. Journal Line" temporary;
         OldVATAmount: Decimal;
         OldVATPct: Decimal;
+        IsHandled: Boolean;
     begin
-        OnBeforeUpdateAndDeleteLines(GenJnlLine, SuppressCommit);
+        IsHandled := false;
+        OnBeforeUpdateAndDeleteLines(GenJnlLine, SuppressCommit, IsHandled);
+        if IsHandled then
+            exit;
 
         ClearDataExchEntries(GenJnlLine);
         if GenJnlTemplate.Recurring then begin
@@ -1189,6 +1217,7 @@ codeunit 13 "Gen. Jnl.-Post Batch"
                 else
                     if (GenJnlLine2."VAT %" = OldVATPct) and (GenJnlLine2."VAT Amount" <> OldVATAmount) then
                         GenJnlLine2.Validate("VAT Amount", OldVATAmount);
+                OnUpdateAndDeleteLinesOnBeforeModifyRecurringLine(GenJnlLine2);
                 GenJnlLine2.Modify();
             until GenJnlLine2.Next = 0;
         end else begin
@@ -1204,15 +1233,7 @@ codeunit 13 "Gen. Jnl.-Post Batch"
             GenJnlLine3.SetRange("Journal Batch Name", GenJnlLine."Journal Batch Name");
             if GenJnlTemplate."Increment Batch Name" then
                 if not GenJnlLine3.FindLast then
-                    if IncStr(GenJnlLine."Journal Batch Name") <> '' then begin
-                        GenJnlBatch.Delete();
-                        if GenJnlTemplate.Type = GenJnlTemplate.Type::Assets then
-                            FAJnlSetup.IncGenJnlBatchName(GenJnlBatch);
-                        GenJnlBatch.Name := IncStr(GenJnlLine."Journal Batch Name");
-                        if GenJnlBatch.Insert() then;
-                        GenJnlLine."Journal Batch Name" := GenJnlBatch.Name;
-                        OnAfterIncrementBatchName(GenJnlBatch, GenJnlLine2."Journal Batch Name");
-                    end;
+                    IncrementBatchName(GenJnlLine);
 
             GenJnlLine3.SetRange("Journal Batch Name", GenJnlLine."Journal Batch Name");
             if (GenJnlBatch."No. Series" = '') and not GenJnlLine3.FindLast then begin
@@ -1368,6 +1389,26 @@ codeunit 13 "Gen. Jnl.-Post Batch"
         OnAfterIsNonZeroAmount(GenJournalLine, Result);
     end;
 
+    local procedure IncrementBatchName(var GenJnlLine: Record "Gen. Journal Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeIncrementBatchName(GenJnlBatch, IsHandled);
+        if IsHandled then
+            exit;
+
+        if IncStr(GenJnlLine."Journal Batch Name") <> '' then begin
+            GenJnlBatch.Delete();
+            if GenJnlTemplate.Type = GenJnlTemplate.Type::Assets then
+                FAJnlSetup.IncGenJnlBatchName(GenJnlBatch);
+            GenJnlBatch.Name := IncStr(GenJnlLine."Journal Batch Name");
+            if GenJnlBatch.Insert() then;
+            GenJnlLine."Journal Batch Name" := GenJnlBatch.Name;
+            OnAfterIncrementBatchName(GenJnlBatch, GenJnlLine2."Journal Batch Name");
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCode(var GenJournalLine: Record "Gen. Journal Line"; PreviewMode: Boolean)
     begin
@@ -1419,6 +1460,11 @@ codeunit 13 "Gen. Jnl.-Post Batch"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeIsPostingDateAllowed(var GenJournalLine: Record "Gen. Journal Line"; var IsAllowed: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforePostAllocations(var AllocateGenJnlLine: Record "Gen. Journal Line"; Reversing: Boolean; var IsHandled: Boolean)
     begin
     end;
@@ -1449,7 +1495,7 @@ codeunit 13 "Gen. Jnl.-Post Batch"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeUpdateAndDeleteLines(var GenJournalLine: Record "Gen. Journal Line"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforeUpdateAndDeleteLines(var GenJournalLine: Record "Gen. Journal Line"; CommitIsSuppressed: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -1535,6 +1581,36 @@ codeunit 13 "Gen. Jnl.-Post Batch"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterIsNonZeroAmount(GenJournalLine: Record "Gen. Journal Line"; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessICLinesOnBeforeHandledICInboxTransModify(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; GenJournalLine: Record "Gen. Journal Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckAndCopyBalancingDataOnBeforeCheckGenPostingType(GenJnlLine4: Record "Gen. Journal Line"; GenJnlLine6: Record "Gen. Journal Line"; AccountType: Enum "Gen. Journal Account Type");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFieldsOnAfterSetGenJnlFilters(var GenJnlLine4: Record "Gen. Journal Line"; var GenJnlLine6: Record "Gen. Journal Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckRecurringLine(GenJnlLine2: Record "Gen. Journal Line"; GenJnlTemplate: Record "Gen. Journal Template"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeIncrementBatchName(var GenJnlBatch: Record "Gen. Journal Batch"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateAndDeleteLinesOnBeforeModifyRecurringLine(var GenJnlLine: Record "Gen. Journal Line");
     begin
     end;
 }

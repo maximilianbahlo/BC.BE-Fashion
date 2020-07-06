@@ -19,6 +19,8 @@ page 5407534 "Phys. Inventory Deviances"
                 Caption = 'Allgemein';
                 field("Sort Order"; SortOrder_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sort Order.';
                     Caption = 'Sort Order';
                     OptionCaption = ' ,Location';
 
@@ -29,6 +31,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Starting Level"; StartingLevel_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Level.';
                     Caption = 'Starting Point';
                     OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
 
@@ -42,6 +46,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field(SourceTypeCol; SourceType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the SourceTypeCol.';
                     Caption = 'Document Type';
 
                     trigger OnValidate()
@@ -54,6 +60,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Document Filter"; DocumentFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Filter.';
                     Caption = 'Document Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -92,6 +100,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Location Filter"; LocationFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -108,6 +118,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Item Category Filter"; FilterTempPhysInventoryDeviances_GTT."Item Category Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -131,6 +143,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Item No. Filter"; FilterTempPhysInventoryDeviances_GTT."Item No. Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -154,6 +168,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Item No.2 Filter"; FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.2 Filter.';
                     Caption = 'Item No. 2 Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -177,10 +193,14 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Date Filter"; DateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter Inventory';
                 }
                 field("Level Filter"; LevelFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Level Filter.';
                     Caption = 'Filter Level';
                     OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
 
@@ -192,6 +212,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Difference Quantity"; DifferenceQuantity_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference Quantity.';
                     Caption = 'Filter Quantity';
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 0:5;
@@ -204,6 +226,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Difference Value"; DifferenceValue_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference Value.';
                     Caption = 'Filter Amount';
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 2:5;
@@ -216,6 +240,8 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 field("Has Difference"; HasDifference_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Has Difference.';
                     Caption = 'Show Differences';
 
                     trigger OnValidate()
@@ -232,54 +258,82 @@ page 5407534 "Phys. Inventory Deviances"
                 ShowCaption = false;
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field(Level; Level)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Level.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                 }
                 field("Source Doc. No"; "Source Doc. No")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Doc. No.';
                 }
                 field("Qty. Expected (Base)"; "Qty. Expected (Base)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Expected (Base).';
                     BlankZero = true;
                 }
                 field("Qty. Recorded (Base)"; "Qty. Recorded (Base)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Recorded (Base).';
                     BlankZero = true;
                 }
                 field(Deviance; Deviance)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Deviance.';
                     BlankZero = true;
                 }
                 field("Pos. Qty. (Base)"; "Pos. Qty. (Base)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Pos. Qty. (Base).';
                     BlankZero = true;
                 }
                 field("Neg. Qty. (Base)"; "Neg. Qty. (Base)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Neg. Qty. (Base).';
                     BlankZero = true;
                 }
                 field("Sales Quantity"; "Sales Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Quantity.';
                     BlankZero = true;
                 }
                 field("Purchase Amount"; "Purchase Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Amount.';
                     BlankZero = true;
                     Caption = 'Purchase Amount';
                 }
                 field(HasDifferenceCol; "Has Difference")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the HasDifferenceCol.';
                 }
             }
         }
@@ -291,7 +345,9 @@ page 5407534 "Phys. Inventory Deviances"
         {
             action("Calculate Inventory Deviance")
             {
+                ApplicationArea = All;
                 Caption = 'Calculate Inventory Deviance';
+                Tooltip = 'Calculate Inventory Deviance';
                 Image = Calculate;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -307,7 +363,9 @@ page 5407534 "Phys. Inventory Deviances"
             }
             // action("Set Difference Filter")
             // {
+            //    ApplicationArea = All;
             //     Caption = 'Set Difference Filter';
+            //     Tooltip = 'Set Difference Filter';
             // }
         }
         area(navigation)
@@ -317,7 +375,9 @@ page 5407534 "Phys. Inventory Deviances"
                 Caption = 'Item';
                 action("Item Card")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Card';
+                    Tooltip = 'Item Card';
                     Image = ViewPage;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -331,7 +391,9 @@ page 5407534 "Phys. Inventory Deviances"
                 Image = Entries;
                 action("Ledger E&ntries")
                 {
+                    ApplicationArea = All;
                     Caption = 'Ledger E&ntries';
+                    Tooltip = 'Ledger E&ntries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -341,7 +403,9 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 action("&Value Entries")
                 {
+                    ApplicationArea = All;
                     Caption = '&Value Entries';
+                    Tooltip = '&Value Entries';
                     Image = ValueLedger;
                     RunObject = Page "Value Entries";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -350,7 +414,9 @@ page 5407534 "Phys. Inventory Deviances"
                 }
                 action("Stock Value Entry")
                 {
+                    ApplicationArea = All;
                     Caption = 'Stock Value Entry';
+                    Tooltip = 'Stock Value Entry';
                     Image = CostLedger;
                     RunObject = Page "Stock Value Entries";
                     RunPageLink = "Item No." = FIELD("Item No."),

@@ -5,7 +5,7 @@ codeunit 5407799 P_344_Navigate_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Page, 344, 'OnAfterNavigateFindRecords', '', false, false)]
+    [EventSubscriber(ObjectType::Page, Page::Navigate, 'OnAfterNavigateFindRecords', '', false, false)]
     local procedure OnAfterNavigateFindRecords(var DocumentEntry: Record "Document Entry"; DocNoFilter: Text; PostingDateFilter: Text)
     begin
         // IF NOT DocumentEntry.IsTemporary() THEN BEGIN
@@ -14,7 +14,7 @@ codeunit 5407799 P_344_Navigate_EH
         // END;
     end;
 
-    [EventSubscriber(ObjectType::Page, 344, 'OnAfterNavigateShowRecords', '', false, false)]
+    [EventSubscriber(ObjectType::Page, Page::Navigate, 'OnAfterNavigateShowRecords', '', false, false)]
     local procedure OnAfterNavigateShowRecords(TableID: Integer; DocNoFilter: Text; PostingDateFilter: Text; ItemTrackingSearch: Boolean)
     begin
         if not ItemTrackingSearch then

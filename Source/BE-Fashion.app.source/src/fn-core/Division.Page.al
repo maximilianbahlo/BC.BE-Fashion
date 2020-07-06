@@ -18,12 +18,18 @@ page 5079243 Division
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Def. No. Series"; "Def. No. Series")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the default number series.';
                     Visible = false;
                 }
             }
@@ -32,10 +38,12 @@ page 5079243 Division
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -50,7 +58,9 @@ page 5079243 Division
                 Caption = 'Hierarchie';
                 action("&Hierarchy")
                 {
+                    ApplicationArea = All;
                     Caption = '&Hierarchy';
+                    Tooltip = 'Hierarchy';
                     Image = Hierarchy;
                     Promoted = true;
                     PromotedCategory = Process;

@@ -36,6 +36,8 @@ page 5079307 "Whole Sale Availability"
                 Caption = 'Settings';
                 field(ItemNoFilterCtrl; ItemNoFilter)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
                     ShowMandatory = true;
 
@@ -59,6 +61,8 @@ page 5079307 "Whole Sale Availability"
                 }
                 field(ItemNo2FilterCtrl; ItemNo2Filter)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2 Filter.';
                     Caption = 'Item No. 2 Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -81,6 +85,8 @@ page 5079307 "Whole Sale Availability"
                 }
                 field(ItemColourCtrl; ItemColour_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Colour.';
                     Caption = 'Item Colour';
                     ShowMandatory = true;
 
@@ -103,6 +109,8 @@ page 5079307 "Whole Sale Availability"
                 }
                 field("Current Season"; CurrentSeason_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Current Sales Season.';
                     Caption = 'Sales Season';
                     Importance = Promoted;
 
@@ -124,6 +132,8 @@ page 5079307 "Whole Sale Availability"
                 }
                 field("Location Filter"; LocationFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     Importance = Promoted;
 
@@ -154,6 +164,8 @@ page 5079307 "Whole Sale Availability"
                 }
                 field("Analys Type"; AnalysType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                     Caption = 'Show';
                     OptionCaption = ',Inventory,Availability,Theor. Inventory,Sales Orders,Purchase Orders';
 
@@ -173,6 +185,8 @@ page 5079307 "Whole Sale Availability"
                 }
                 field(MitPlanAnzeige; WithPlan_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifiesif Plan is inclusive.';
                     Caption = 'Plan inclusive';
                     Enabled = MitPlanAnzeigeEnable;
                     Visible = false;
@@ -184,6 +198,8 @@ page 5079307 "Whole Sale Availability"
                 }
                 field(NurNegativeWaehlen; OnlyNegat_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Only Negatives.';
                     Caption = 'Only Negative';
                     Enabled = NurNegativeWaehlenEnable;
                     Visible = false;
@@ -204,23 +220,34 @@ page 5079307 "Whole Sale Availability"
                     Editable = false;
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                     }
                     field("Item Description"; "Item Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Description.';
                     }
                     field("Colour Code"; "Colour Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Code.';
                     }
                     field("Colour Description"; "Colour Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Description.';
                     }
                     field("Statistic Colour Code"; "Statistic Colour Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Statistic Colour Code.';
                     }
                 }
             }
             part(Subform; "Whole Sale Avail. Subf.")
             {
+                ApplicationArea = All;
                 Caption = 'View';
                 SubPageLink = "Item No." = FIELD("Item No."),
                               Colour = FIELD("Colour Code");
@@ -231,13 +258,15 @@ page 5079307 "Whole Sale Availability"
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture")
+            part(Control1902175407; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = false;
             }
             part(Control66003; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 Provider = Subform;
                 SubPageLink = "Source Table" = CONST(5079216),
                               "Source Field 1" = FIELD("Item No."),
@@ -252,7 +281,9 @@ page 5079307 "Whole Sale Availability"
         {
             action(Prev10)
             {
+                ApplicationArea = All;
                 Caption = '&Prev. Location';
+                Tooltip = '&Prev. Location';
                 Image = PreviousSet;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -267,7 +298,9 @@ page 5079307 "Whole Sale Availability"
             }
             action(Next10)
             {
+                ApplicationArea = All;
                 Caption = '&Next Location';
+                Tooltip = '&Next Location';
                 Description = 'none';
                 Image = NextSet;
                 Promoted = true;
@@ -283,7 +316,9 @@ page 5079307 "Whole Sale Availability"
             }
             action(Calc)
             {
+                ApplicationArea = All;
                 Caption = 'Calculate Values';
+                Tooltip = 'Calculate Values';
                 Image = CalculateLines;
                 Promoted = true;
                 PromotedCategory = Process;

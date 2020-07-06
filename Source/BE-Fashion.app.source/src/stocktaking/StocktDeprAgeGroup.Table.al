@@ -8,14 +8,17 @@ table 5079346 "Stockt. Depr. Age Group"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
 
             trigger OnValidate()
@@ -25,6 +28,7 @@ table 5079346 "Stockt. Depr. Age Group"
         }
         field(4; "End Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'End Date';
 
             trigger OnValidate()
@@ -40,6 +44,7 @@ table 5079346 "Stockt. Depr. Age Group"
         }
         field(5; "Depreciation %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Depreciation %';
         }
     }

@@ -17,33 +17,49 @@ page 5079308 "Whole Sale Avail. Subf."
                 ShowCaption = false;
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Width = 6;
                 }
                 field("Source Document Type"; "Source Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Document Type.';
                     Visible = false;
                 }
                 field(SourceDocumentNo; "Source Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the SourceDocumentNo.';
                     Visible = SourceDocumentNoVisible;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Visible = false;
                 }
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Visible = false;
                 }
                 field(DatumSpalte; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the DatumSpalte.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = DatumSpalteEmphasize;
@@ -51,16 +67,22 @@ page 5079308 "Whole Sale Avail. Subf."
                 }
                 field(VonDatumSpalte; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the VonDatumSpalte.';
                     Editable = false;
                     Visible = VonDatumSpalteVisible;
                 }
                 field(BisDatumSpalte; "End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the BisDatumSpalte.';
                     Editable = false;
                     Visible = BisDatumSpalteVisible;
                 }
                 field(KWAngabe; Week_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the KWAngabe.';
                     Caption = 'Week_G';
                     Style = Strong;
                     StyleExpr = KWAngabeEmphasize;
@@ -69,218 +91,308 @@ page 5079308 "Whole Sale Avail. Subf."
                 }
                 field(DestinationNo; "Destination No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the DestinationNo.';
                     Visible = DestinationNoVisible;
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                     Editable = false;
                 }
                 field("<Line Type2>"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     Width = 8;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Width = 5;
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Width = 5;
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Width = 5;
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Width = 5;
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Width = 5;
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Width = 5;
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Width = 5;
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Width = 5;
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Width = 5;
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Width = 5;
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Width = 5;
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Width = 5;
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Width = 5;
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Width = 5;
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Width = 5;
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Width = 5;
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Width = 5;
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Width = 5;
                 }
                 field("Field 21"; "Field 21")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Width = 5;
                 }
                 field("Field 22"; "Field 22")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Width = 5;
                 }
                 field("Field 23"; "Field 23")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Width = 5;
                 }
                 field("Field 24"; "Field 24")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Width = 5;
                 }
                 field("Field 25"; "Field 25")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Width = 5;
                 }
                 field("Field 26"; "Field 26")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Width = 5;
                 }
                 field("Field 27"; "Field 27")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Width = 5;
                 }
                 field("Field 28"; "Field 28")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Width = 5;
                 }
                 field("Field 29"; "Field 29")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Width = 5;
                 }
                 field("Field 30"; "Field 30")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Width = 5;
                 }
                 field("Field 31"; "Field 31")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Width = 5;
                 }
                 field("Field 32"; "Field 32")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Width = 5;
                 }
                 field("Field 33"; "Field 33")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Width = 5;
                 }
                 field("Field 34"; "Field 34")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Width = 5;
                 }
                 field("Field 35"; "Field 35")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Width = 5;
                 }
                 field("Field 36"; "Field 36")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 36.';
                     CaptionClass = GetCaptionClassValue(36);
                 }
                 field("Field 37"; "Field 37")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 37.';
                     CaptionClass = GetCaptionClassValue(37);
                 }
                 field("Field 38"; "Field 38")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Width = 5;
                 }
                 field("Field 39"; "Field 39")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Width = 5;
                 }
                 field("Field 40"; "Field 40")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Width = 5;
                 }
@@ -294,7 +406,9 @@ page 5079308 "Whole Sale Avail. Subf."
         {
             action("Document Open")
             {
+                ApplicationArea = All;
                 Caption = 'Document Open';
+                Tooltip = 'Open Document';
                 Image = Document;
                 Promoted = true;
 
@@ -328,21 +442,21 @@ page 5079308 "Whole Sale Avail. Subf."
                                 SalesLines_LP.RunModal();
                             end;
                         "Line Type"::PurchOrder:
-                                if "Source Document No." <> '' then begin
-                                    Clear(FashionPurchaseOrder_LP);
-                                    PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, "Source Document No.");
-                                    FashionPurchaseOrder_LP.SetRecord(PurchaseHeader_LT);
-                                    FashionPurchaseOrder_LP.RunModal();
-                                end else begin
-                                    PurchaseLine_LT.Reset();
-                                    PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
-                                    PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-                                    PurchaseLine_LT.SetRange("No.", "Item No.");
-                                    PurchaseLine_LT.SetRange(Colour, Colour);
-                                    PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-                                    PurchaseLines_LP.SetTableView(PurchaseLine_LT);
-                                    PurchaseLines_LP.RunModal();
-                                end;
+                            if "Source Document No." <> '' then begin
+                                Clear(FashionPurchaseOrder_LP);
+                                PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, "Source Document No.");
+                                FashionPurchaseOrder_LP.SetRecord(PurchaseHeader_LT);
+                                FashionPurchaseOrder_LP.RunModal();
+                            end else begin
+                                PurchaseLine_LT.Reset();
+                                PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+                                PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
+                                PurchaseLine_LT.SetRange("No.", "Item No.");
+                                PurchaseLine_LT.SetRange(Colour, Colour);
+                                PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
+                                PurchaseLines_LP.SetTableView(PurchaseLine_LT);
+                                PurchaseLines_LP.RunModal();
+                            end;
                     end;
                     //...BEDAV bg SF 13.04.15
                 end;

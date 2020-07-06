@@ -18,15 +18,23 @@ page 5138657 "Planning Levels List"
                 ShowCaption = false;
                 field("Index Code"; "Index Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Code.';
                 }
                 field("Index Description"; "Index Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Description.';
                 }
                 field("Index Table No."; "Index Table No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Table No.';
                 }
                 field("Assigned to Index"; "Assigned to Index")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Assigned to Index.';
                 }
             }
         }

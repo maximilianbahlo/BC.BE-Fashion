@@ -18,6 +18,8 @@ page 5079217 "Bundle Card"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -27,12 +29,18 @@ page 5079217 "Bundle Card"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Division; Division)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Division.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
 
                     trigger OnValidate()
                     begin
@@ -41,21 +49,33 @@ page 5079217 "Bundle Card"
                 }
                 field("Ident Numbers Type"; "Ident Numbers Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ident Numbers Type.';
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Search Description"; "Search Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Search Description.';
                 }
                 field("Base Unit of Measure"; "Base Unit of Measure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Base Unit of Measure.';
                 }
                 field(Blocked; Blocked)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is blocked.';
                 }
                 field("Last Date Modified"; "Last Date Modified")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the last modification date.';
                 }
             }
             group(Invoicing)
@@ -63,12 +83,18 @@ page 5079217 "Bundle Card"
                 Caption = 'Invoicing';
                 field("Costing Method"; "Costing Method")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Costing Method.';
                 }
                 field("Cost is Adjusted"; "Cost is Adjusted")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the costs are adjusted.';
                 }
                 field("Average Cost LCY"; AverageCostLCY_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Average Cost (LCY).';
                     AutoFormatType = 2;
                     Caption = 'Average Cost (LCY)';
                     Editable = false;
@@ -80,54 +106,88 @@ page 5079217 "Bundle Card"
                 }
                 field("Standard Cost"; "Standard Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Standard Cost.';
                 }
                 field("Unit Cost"; "Unit Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost.';
                 }
                 field("Overhead Rate"; "Overhead Rate")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Overhead Rate.';
                 }
                 field("Indirect Cost %"; "Indirect Cost %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Indirect Cost %.';
                 }
                 field("Last Direct Cost"; "Last Direct Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Direct Cost.';
                 }
                 field("Price/Profit Calculation"; "Price/Profit Calculation")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price/Profit Calculation.';
                 }
                 field("Profit %"; "Profit %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Profit %.';
                 }
                 field("Unit Price"; "Unit Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price.';
                 }
                 field("Label Price (LCY)"; "Label Price (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Label Price (LCY).';
                 }
                 field("Gen. Prod. Posting Group"; "Gen. Prod. Posting Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the General Product Posting Group.';
                 }
                 field("VAT Prod. Posting Group"; "VAT Prod. Posting Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the VAT Product Posting Group.';
                 }
                 field("Inventory Posting Group"; "Inventory Posting Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory Posting Group.';
                 }
                 field("Net Invoiced Qty."; "Net Invoiced Qty.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Net Invoiced Qty.';
                 }
                 field("Allow Invoice Disc."; "Allow Invoice Disc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the if invoice discount is allowed.';
                 }
                 field("Item Disc. Group"; "Item Disc. Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Discount Group.';
                 }
                 field("Sales Unit of Measure"; "Sales Unit of Measure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Unit of Measure.';
                 }
                 field("Price Includes VAT"; "Price Includes VAT")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the price includes VAT.';
                 }
             }
             group(Replenishment)
@@ -135,27 +195,41 @@ page 5079217 "Bundle Card"
                 Caption = 'Replenishment';
                 field("Replenishment System"; "Replenishment System")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Replenishment System.';
                 }
                 group(Purchase)
                 {
                     Caption = 'Purchase';
                     field("Vendor No."; "Vendor No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor No.';
                     }
                     field("Vendor Item No."; "Vendor Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Item No.';
                     }
                     field("Purch. Unit of Measure"; "Purch. Unit of Measure")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Unit of Measure of purchases.';
                     }
                     field("Lead Time Calculation"; "Lead Time Calculation")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Lead Time Calculation.';
                     }
                     field("Purchase Type"; "Purchase Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Purchase Type.';
                     }
                     field("Sales Zone"; "Sales Zone")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sales Zone.';
                     }
                 }
                 group(Control230)
@@ -163,24 +237,38 @@ page 5079217 "Bundle Card"
                     Caption = 'Production';
                     field("Manufacturing Policy"; "Manufacturing Policy")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Manufacturing Policy.';
                     }
                     field("Routing No."; "Routing No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Routing Number of the item.';
                     }
                     field("Production BOM No."; "Production BOM No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Production BOM No.';
                     }
                     field("Rounding Precision"; "Rounding Precision")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Rounding Precision.';
                     }
                     field("Flushing Method"; "Flushing Method")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Flushing Method.';
                     }
                     field("Scrap %"; "Scrap %")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Scrap %.';
                     }
                     field("Lot Size"; "Lot Size")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Lot Size.';
                     }
                 }
             }
@@ -189,6 +277,8 @@ page 5079217 "Bundle Card"
                 Caption = 'Planning';
                 field("Reordering Policy"; "Reordering Policy")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reordering Policy.';
 
                     trigger OnValidate()
                     begin
@@ -197,6 +287,8 @@ page 5079217 "Bundle Card"
                 }
                 field("Include Inventory Enable"; IncludeInventoryEnable_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if inventory is included.';
                     Enabled = IncludeInventoryEnable_G;
 
                     trigger OnValidate()
@@ -206,46 +298,70 @@ page 5079217 "Bundle Card"
                 }
                 field(Reserve; Reserve)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reserve.';
                 }
                 field("Order Tracking Policy"; "Order Tracking Policy")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Tracking Policy.';
                 }
                 field("Stockkeeping Unit Exists"; "Stockkeeping Unit Exists")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a Stockkeeping Unit exists.';
                 }
                 field(Critical; Critical)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is included in availability calculations to promise a shipment date for its parent item.';
                 }
                 field("Safety Lead Time"; "Safety Lead Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Safety Lead Time.';
                     Enabled = SafetyLeadTimeEnable_G;
                 }
                 field("Safety Stock Quantity"; "Safety Stock Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Safety Stock Quantity.';
                     Enabled = SafetyStockQtyEnable_G;
                 }
                 field("Reorder Point"; "Reorder Point")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reorder Point.';
                     Enabled = ReorderPointEnable_G;
                 }
                 field("Reorder Quantity"; "Reorder Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reorder Quantity.';
                     Enabled = ReorderQtyEnable_G;
                 }
                 field("Maximum Inventory"; "Maximum Inventory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Maximum Inventory.';
                     Enabled = MaximumInventoryEnable_G;
                 }
                 field("Minimum Order Quantity"; "Minimum Order Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Minimum Order Quantity.';
                     Enabled = MinimumOrderQtyEnable_G;
                 }
                 field("Maximum Order Quantity"; "Maximum Order Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Maximum Order Quantity.';
                     Enabled = MaximumOrderQtyEnable_G;
                 }
                 field("Order Multiple"; "Order Multiple")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Multiple.';
                     Enabled = OrderMultipleEnable_G;
                 }
             }
@@ -254,15 +370,23 @@ page 5079217 "Bundle Card"
                 Caption = 'Foreign Trade';
                 field("Tariff No."; "Tariff No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Tariff No.';
                 }
                 field("Country/Region of Origin Code"; "Country/Region of Origin Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region of Origin Code.';
                 }
                 field("Net Weight"; "Net Weight")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Net Weight.';
                 }
                 field("Gross Weight"; "Gross Weight")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Weight.';
                 }
             }
             group("Item Tracking")
@@ -270,15 +394,23 @@ page 5079217 "Bundle Card"
                 Caption = 'Item Tracking';
                 field("Item Tracking Code"; "Item Tracking Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Tracking Code.';
                 }
                 field("Serial Nos."; "Serial Nos.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Serial number-series.';
                 }
                 field("Lot Nos."; "Lot Nos.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot number-series.';
                 }
                 field("Expiration Calculation"; "Expiration Calculation")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expiration Calculation.';
                 }
             }
             group(Warehouse)
@@ -286,27 +418,43 @@ page 5079217 "Bundle Card"
                 Caption = 'Warehouse';
                 field("Special Equipment Code"; "Special Equipment Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Special Equipment Code.';
                 }
                 field("Put-away Template Code"; "Put-away Template Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Put-away Template Code.';
                 }
                 field("Put-away Unit of Measure Code"; "Put-away Unit of Measure Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Put-away Unit of Measure Code.';
                 }
                 field("Phys Invt Counting Period Code"; "Phys Invt Counting Period Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Physical Inventory Counting Period Code.';
                 }
                 field("Last Phys. Invt. Date"; "Last Phys. Invt. Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Physical Inventory Date.';
                 }
                 field("Last Counting Period Update"; "Last Counting Period Update")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Counting Period Update.';
                 }
                 field("Identifier Code"; "Identifier Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Identifier Code.';
                 }
                 field("Use Cross-Docking"; "Use Cross-Docking")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if cross-docking is used.';
                 }
             }
             group(Dimensions)
@@ -314,77 +462,112 @@ page 5079217 "Bundle Card"
                 Caption = 'Dimensions';
                 field("Global Dimension 1 Code"; "Global Dimension 1 Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Global Dimension 1 Code.';
                 }
                 field("Global Dimension 2 Code"; "Global Dimension 2 Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Global Dimension 2 Code.';
                 }
                 field("Set Item"; "Set Item")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is a set item.';
                 }
                 field(Ingredient; Ingredient)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the items are ingredients.';
                 }
                 field("Item Type"; "Item Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Type.';
                 }
                 field("Model Status"; "Model Status")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Model Status.';
                 }
                 field(FDim1; FDim1)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = DimCaption_G[1];
                 }
                 field(FDim2; FDim2)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = DimCaption_G[2];
                 }
                 field(FDim3; FDim3)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 3.';
                     CaptionClass = DimCaption_G[3];
                 }
                 field(FDim4; FDim4)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 4.';
                     CaptionClass = DimCaption_G[4];
                 }
                 field(FDim5; FDim5)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 5.';
                     CaptionClass = DimCaption_G[5];
                 }
                 field(FDim6; FDim6)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 6.';
                     CaptionClass = DimCaption_G[6];
                 }
                 field(FDim7; FDim7)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 7.';
                     CaptionClass = DimCaption_G[7];
                 }
                 field(FDim8; FDim8)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 8.';
                     CaptionClass = DimCaption_G[8];
                 }
                 field(FDim9; FDim9)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 9.';
                     CaptionClass = DimCaption_G[9];
                 }
                 field(FDim10; FDim10)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 10.';
                     CaptionClass = DimCaption_G[10];
                 }
             }
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture")
+            part(Control1902175407; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -399,7 +582,9 @@ page 5079217 "Bundle Card"
                 Caption = '&Item';
                 action("Stockkeepin&g Units")
                 {
+                    ApplicationArea = All;
                     Caption = 'Stockkeepin&g Units';
+                    Tooltip = 'Stockkeepin&g Units';
                     Image = SKU;
                     RunObject = Page "Stockkeeping Unit List";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -411,7 +596,9 @@ page 5079217 "Bundle Card"
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Ledger E&ntries';
+                        Tooltip = 'Ledger E&ntries';
                         Image = ItemLedger;
                         RunObject = Page "Item Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -420,7 +607,9 @@ page 5079217 "Bundle Card"
                     }
                     action("&Reservation Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Reservation Entries';
+                        Tooltip = '&Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
                         RunPageLink = "Reservation Status" = CONST(Reservation),
@@ -429,7 +618,9 @@ page 5079217 "Bundle Card"
                     }
                     action("&Phys. Inventory Ledger Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Phys. Inventory Ledger Entries';
+                        Tooltip = '&Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -437,7 +628,9 @@ page 5079217 "Bundle Card"
                     }
                     action("&Value Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Value Entries';
+                        Tooltip = '&Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -445,7 +638,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Item &Tracking Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item &Tracking Entries';
+                        Tooltip = 'Item &Tracking Entries';
                         Image = ItemTrackingLedger;
 
                         trigger OnAction()
@@ -457,7 +652,9 @@ page 5079217 "Bundle Card"
                     }
                     action("&Warehouse Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Warehouse Entries';
+                        Tooltip = '&Warehouse Entries';
                         Image = BinLedger;
                         RunObject = Page "Warehouse Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -465,7 +662,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Application Worksheet")
                     {
+                        ApplicationArea = All;
                         Caption = 'Application Worksheet';
+                        Tooltip = 'Application Worksheet';
                         Image = ApplicationWorksheet;
                         RunObject = Page "Application Worksheet";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -475,7 +674,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Deducer Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Deducer Entries';
+                        Tooltip = 'Deducer Entries';
                         Image = ValueLedger;
                         RunObject = Page "Price Management Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -483,14 +684,18 @@ page 5079217 "Bundle Card"
                     }
                     action("Sales Bonus Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Bonus Entries';
+                        Tooltip = 'Sales Bonus Entries';
                         Image = EntriesList;
                         RunObject = Page "Sales Bonus Entries";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("Correction Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Correction Entries';
+                        Tooltip = 'Correction Entries';
                         Image = EntriesList;
                         RunObject = Page "Correction Entry Item";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -503,7 +708,9 @@ page 5079217 "Bundle Card"
                     Image = Statistics;
                     action(Statistics)
                     {
+                        ApplicationArea = All;
                         Caption = 'Statistics';
+                        Tooltip = 'Statistics';
                         Image = Statistics;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -519,7 +726,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Entry Statistics")
                     {
+                        ApplicationArea = All;
                         Caption = 'Entry Statistics';
+                        Tooltip = 'Entry Statistics';
                         Image = EntryStatistics;
                         RunObject = Page "Item Entry Statistics";
                         RunPageLink = "No." = FIELD("No."),
@@ -532,7 +741,9 @@ page 5079217 "Bundle Card"
                     }
                     action("T&urnover")
                     {
+                        ApplicationArea = All;
                         Caption = 'T&urnover';
+                        Tooltip = 'T&urnover';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
                         RunPageLink = "No." = FIELD("No."),
@@ -549,7 +760,9 @@ page 5079217 "Bundle Card"
                     Image = Inventory;
                     action("Items b&y Location")
                     {
+                        ApplicationArea = All;
                         Caption = 'Items b&y Location';
+                        Tooltip = 'Items b&y Location';
                         Image = ItemAvailbyLoc;
 
                         trigger OnAction()
@@ -562,7 +775,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Items b&y colours and sizes")
                     {
+                        ApplicationArea = All;
                         Caption = 'Items b&y colours and sizes';
+                        Tooltip = 'Items b&y colours and sizes';
                         Image = ItemTrackingLines;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -583,7 +798,9 @@ page 5079217 "Bundle Card"
                     Image = AvailableToPromise;
                     action("<Action110>")
                     {
+                        ApplicationArea = All;
                         Caption = 'Event';
+                        Tooltip = 'Event';
                         Image = "Event";
 
                         trigger OnAction()
@@ -593,7 +810,9 @@ page 5079217 "Bundle Card"
                     }
                     action(Period)
                     {
+                        ApplicationArea = All;
                         Caption = 'Period';
+                        Tooltip = 'Period';
                         Image = ItemAvailabilitybyPeriod;
                         RunObject = Page "Item Availability by Periods";
                         RunPageLink = "No." = FIELD("No."),
@@ -605,7 +824,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Item Variant")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Variant';
+                        Tooltip = 'Item Variant';
                         Image = ItemAvailability;
                         RunObject = Page "Item Availability by Variant";
                         RunPageLink = "No." = FIELD("No."),
@@ -617,7 +838,9 @@ page 5079217 "Bundle Card"
                     }
                     action(Location)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
+                        Tooltip = 'Location';
                         Image = ItemAvailbyLoc;
                         RunObject = Page "Item Availability by Location";
                         RunPageLink = "No." = FIELD("No."),
@@ -629,7 +852,9 @@ page 5079217 "Bundle Card"
                     }
                     action("BOM Level")
                     {
+                        ApplicationArea = All;
                         Caption = 'BOM Level';
+                        Tooltip = 'BOM Level';
                         Image = BOMLevel;
 
                         trigger OnAction()
@@ -639,7 +864,9 @@ page 5079217 "Bundle Card"
                     }
                     action(Timeline)
                     {
+                        ApplicationArea = All;
                         Caption = 'Timeline';
+                        Tooltip = 'Timeline';
                         Image = Timeline;
 
                         trigger OnAction()
@@ -649,7 +876,9 @@ page 5079217 "Bundle Card"
                     }
                     action(Calculated)
                     {
+                        ApplicationArea = All;
                         Caption = 'Calculated';
+                        Tooltip = 'Calculated';
                         Image = ItemAvailability;
                         RunObject = Page "Whole Sale Availability";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -657,7 +886,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Item Availibilitymatrix")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Availibilitymatrix';
+                        Tooltip = 'Item Availibilitymatrix';
                         Image = CalculateLines;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -674,7 +905,9 @@ page 5079217 "Bundle Card"
                 }
                 action("Co&mments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Co&mments';
+                    Tooltip = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Item),
@@ -686,7 +919,9 @@ page 5079217 "Bundle Card"
                     Image = ViewDetails;
                     action(EAN)
                     {
+                        ApplicationArea = All;
                         Caption = 'EAN';
+                        Tooltip = 'EAN';
                         Image = BarCode;
                         RunObject = Page "EAN List";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -694,7 +929,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Retail Actions")
                     {
+                        ApplicationArea = All;
                         Caption = 'Retail Actions';
+                        Tooltip = 'Retail Actions';
                         Image = "Action";
                         RunObject = Page "Retail Actions";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -703,21 +940,27 @@ page 5079217 "Bundle Card"
                 }
                 action("&Units of Measure")
                 {
+                    ApplicationArea = All;
                     Caption = '&Units of Measure';
+                    Tooltip = '&Units of Measure';
                     Image = UnitOfMeasure;
                     RunObject = Page "Item Units of Measure";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action("Cross Re&ferences")
                 {
+                    ApplicationArea = All;
                     Caption = 'Cross Re&ferences';
+                    Tooltip = 'Cross Re&ferences';
                     Image = Change;
                     RunObject = Page "Item Cross Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action("Substituti&ons")
                 {
+                    ApplicationArea = All;
                     Caption = 'Substituti&ons';
+                    Tooltip = 'Substituti&ons';
                     Image = ItemSubstitution;
                     RunObject = Page "Item Substitution Entry";
                     RunPageLink = Type = CONST(Item),
@@ -725,20 +968,26 @@ page 5079217 "Bundle Card"
                 }
                 action("Nonstoc&k Items")
                 {
+                    ApplicationArea = All;
                     Caption = 'Nonstoc&k Items';
+                    Tooltip = 'Nonstoc&k Items';
                     Image = NonStockItem;
                     RunObject = Page "Catalog Item List";
                 }
                 action(Translations)
                 {
+                    ApplicationArea = All;
                     Caption = 'Translations';
+                    Tooltip = 'Translations';
                     Image = Translations;
                     RunObject = Page "Item Translations";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action(AdvancedTexts)
                 {
+                    ApplicationArea = All;
                     Caption = 'Advanced Texts';
+                    Tooltip = 'Advanced Texts';
                     Image = Text;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -760,7 +1009,9 @@ page 5079217 "Bundle Card"
                 Image = Production;
                 action(Structure)
                 {
+                    ApplicationArea = All;
                     Caption = 'Structure';
+                    Tooltip = 'Structure';
                     Image = Hierarchy;
 
                     trigger OnAction()
@@ -773,7 +1024,9 @@ page 5079217 "Bundle Card"
                 }
                 action("Cost Shares")
                 {
+                    ApplicationArea = All;
                     Caption = 'Cost Shares';
+                    Tooltip = 'Cost Shares';
                     Image = CostBudget;
 
                     trigger OnAction()
@@ -790,14 +1043,18 @@ page 5079217 "Bundle Card"
                     Image = AssemblyBOM;
                     action(AssemblyBOM)
                     {
+                        ApplicationArea = All;
                         Caption = 'Assembly BOM';
+                        Tooltip = 'Assembly BOM';
                         Image = BOM;
                         RunObject = Page "Assembly BOM";
                         RunPageLink = "Parent Item No." = FIELD("No.");
                     }
                     action("Where-Used")
                     {
+                        ApplicationArea = All;
                         Caption = 'Where-Used';
+                        Tooltip = 'Where-Used';
                         Image = Track;
                         RunObject = Page "Where-Used List";
                         RunPageLink = Type = CONST(Item),
@@ -806,7 +1063,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Calc. Stan&dard Cost")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Stan&dard Cost';
+                        Tooltip = 'Calc. Stan&dard Cost';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -817,7 +1076,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Calc. Unit Price")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Unit Price';
+                        Tooltip = 'Calc. Unit Price';
                         Image = SuggestItemPrice;
 
                         trigger OnAction()
@@ -833,14 +1094,18 @@ page 5079217 "Bundle Card"
                     Image = Production;
                     action("Production BOM")
                     {
+                        ApplicationArea = All;
                         Caption = 'Production BOM';
+                        Tooltip = 'Production BOM';
                         Image = BOM;
                         RunObject = Page "Production BOM";
                         RunPageLink = "No." = FIELD("No.");
                     }
                     action(Action1117300078)
                     {
+                        ApplicationArea = All;
                         Caption = 'Where-Used';
+                        Tooltip = 'Where-Used';
                         Image = "Where-Used";
 
                         trigger OnAction()
@@ -853,7 +1118,9 @@ page 5079217 "Bundle Card"
                     }
                     action(Action1117300077)
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Stan&dard Cost';
+                        Tooltip = 'Calc. Stan&dard Cost';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -870,7 +1137,9 @@ page 5079217 "Bundle Card"
                 Image = Sales;
                 action(Prices)
                 {
+                    ApplicationArea = All;
                     Caption = 'Prices';
+                    Tooltip = 'Prices';
                     Image = SalesPrices;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -878,7 +1147,9 @@ page 5079217 "Bundle Card"
                 }
                 action("Line Discounts")
                 {
+                    ApplicationArea = All;
                     Caption = 'Line Discounts';
+                    Tooltip = 'Line Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = Type = CONST(Item),
@@ -887,7 +1158,9 @@ page 5079217 "Bundle Card"
                 }
                 action("Prepa&yment Percentages")
                 {
+                    ApplicationArea = All;
                     Caption = 'Prepa&yment Percentages';
+                    Tooltip = 'Prepa&yment Percentages';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Sales Prepayment Percentages";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -898,7 +1171,9 @@ page 5079217 "Bundle Card"
                     Image = Documents;
                     action(Orders)
                     {
+                        ApplicationArea = All;
                         Caption = 'Orders';
+                        Tooltip = 'Orders';
                         Image = "Order";
                         RunObject = Page "Sales Orders";
                         RunPageLink = Type = CONST(Item),
@@ -907,7 +1182,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Return Orders")
                     {
+                        ApplicationArea = All;
                         Caption = 'Return Orders';
+                        Tooltip = 'Return Orders';
                         Image = ReturnOrder;
                         RunObject = Page "Sales Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -920,7 +1197,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Whs. Shipments")
                     {
+                        ApplicationArea = All;
                         Caption = 'Whs. Shipments';
+                        Tooltip = 'Whs. Shipments';
                         Image = ShipmentLines;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -936,7 +1215,9 @@ page 5079217 "Bundle Card"
                     Image = PostBatch;
                     action("Posted Whs. Shipments")
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Whs. Shipments';
+                        Tooltip = 'Posted Whs. Shipments';
                         Image = PostedShipment;
                         Promoted = false;
                         RunObject = Page "Posted Whse. Shipment Lines";
@@ -944,7 +1225,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Sales Shipments")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Shipments';
+                        Tooltip = 'Sales Shipments';
                         Image = PostedShipment;
                         Promoted = false;
                         RunObject = Page "Posted Sales Shipment Lines";
@@ -953,7 +1236,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Posted Invoices")
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Invoices';
+                        Tooltip = 'Posted Invoices';
                         Image = PostedTaxInvoice;
                         Promoted = false;
                         RunObject = Page "Posted Sales Invoice Lines";
@@ -962,7 +1247,9 @@ page 5079217 "Bundle Card"
                     }
                     action("Posted Credit Memos")
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
+                        Tooltip = 'Posted Credit Memos';
                         Image = PostedCreditMemo;
                         Promoted = false;
                         RunObject = Page "Posted Sales Credit Memo Lines";
@@ -977,7 +1264,9 @@ page 5079217 "Bundle Card"
                 Image = Purchasing;
                 action("Ven&dors")
                 {
+                    ApplicationArea = All;
                     Caption = 'Ven&dors';
+                    Tooltip = 'Ven&dors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -985,7 +1274,9 @@ page 5079217 "Bundle Card"
                 }
                 action(Action1117300116)
                 {
+                    ApplicationArea = All;
                     Caption = 'Prices';
+                    Tooltip = 'Prices';
                     Image = ResourcePrice;
                     RunObject = Page "Purchase Prices";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -993,14 +1284,18 @@ page 5079217 "Bundle Card"
                 }
                 action(Action1117300115)
                 {
+                    ApplicationArea = All;
                     Caption = 'Line Discounts';
+                    Tooltip = 'Line Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Purchase Line Discounts";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action("Pla&nned Delivery Dates")
                 {
+                    ApplicationArea = All;
                     Caption = 'Pla&nned Delivery Dates';
+                    Tooltip = 'Pla&nned Delivery Dates';
                     Image = CalendarWorkcenter;
                     Visible = false;
 
@@ -1024,7 +1319,9 @@ page 5079217 "Bundle Card"
                     Image = Documents;
                     action(Action1117300111)
                     {
+                        ApplicationArea = All;
                         Caption = 'Orders';
+                        Tooltip = 'Orders';
                         Image = Document;
                         RunObject = Page "Purchase Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1033,7 +1330,9 @@ page 5079217 "Bundle Card"
                     }
                     action(Action1117300110)
                     {
+                        ApplicationArea = All;
                         Caption = 'Return Orders';
+                        Tooltip = 'Return Orders';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1048,14 +1347,18 @@ page 5079217 "Bundle Card"
                     Image = PostBatch;
                     action("Purchase Receipts")
                     {
+                        ApplicationArea = All;
                         Caption = 'Purchase Receipts';
+                        Tooltip = 'Purchase Receipts';
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
                     }
                     action(Action1117300103)
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Invoices';
+                        Tooltip = 'Posted Invoices';
                         Image = Invoice;
                         RunObject = Page "Posted Purchase Invoice Lines";
                         RunPageLink = Type = CONST(Item),
@@ -1064,7 +1367,9 @@ page 5079217 "Bundle Card"
                     }
                     action(Action1117300006)
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
+                        Tooltip = 'Posted Credit Memos';
                         Image = CreditMemo;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = Type = CONST(Item),
@@ -1080,7 +1385,9 @@ page 5079217 "Bundle Card"
                 Caption = 'F&unctions';
                 action("Create &Bundles")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &Bundles';
+                    Tooltip = 'Create &Bundles';
                     Image = New;
                     Promoted = true;
                     PromotedCategory = Process;

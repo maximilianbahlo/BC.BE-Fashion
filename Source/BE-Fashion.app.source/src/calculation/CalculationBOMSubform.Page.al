@@ -16,18 +16,28 @@ page 5138678 "Calculation BOM Subform"
                 ShowCaption = false;
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field("Component No."; "Component No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Component No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Unit of Measure"; "Unit of Measure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit of Measure.';
                 }
                 field(Currency; Currency)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency.';
                     Visible = false;
 
                     trigger OnValidate()
@@ -37,6 +47,8 @@ page 5138678 "Calculation BOM Subform"
                 }
                 field("Currency Factor"; "Currency Factor")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Factor.';
                     BlankZero = true;
                     Visible = false;
 
@@ -47,6 +59,8 @@ page 5138678 "Calculation BOM Subform"
                 }
                 field("Using 1"; "Using 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Using 1.';
                     BlankZero = true;
 
                     trigger OnValidate()
@@ -56,6 +70,8 @@ page 5138678 "Calculation BOM Subform"
                 }
                 field("Price 1"; "Price 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price 1.';
                     BlankZero = true;
 
                     trigger OnValidate()
@@ -65,12 +81,16 @@ page 5138678 "Calculation BOM Subform"
                 }
                 field("Amount 1"; "Amount 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount 1.';
                     BlankZero = true;
                     Editable = false;
                     Visible = false;
                 }
                 field("Amount (LCY) 1"; "Amount (LCY) 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount (LCY) 1.';
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
@@ -78,40 +98,56 @@ page 5138678 "Calculation BOM Subform"
                 }
                 field("Using 2"; "Using 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Using 2.';
                     BlankZero = true;
                 }
                 field("Price 2"; "Price 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price 2.';
                     BlankZero = true;
                 }
                 field("Amount 2"; "Amount 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount 2.';
                     BlankZero = true;
                     Editable = false;
                     Visible = false;
                 }
                 field("Amount (LCY) 2"; "Amount (LCY) 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount (LCY) 2.';
                     BlankZero = true;
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
                 field("Using 3"; "Using 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Using 3.';
                     BlankZero = true;
                 }
                 field("Price 3"; "Price 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price 3.';
                     BlankZero = true;
                 }
                 field("Amount 3"; "Amount 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount 3.';
                     BlankZero = true;
                     Editable = false;
                     Visible = false;
                 }
                 field("Amount (LCY) 3"; "Amount (LCY) 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount (LCY) 3.';
                     BlankZero = true;
                     Style = Strong;
                     StyleExpr = TRUE;

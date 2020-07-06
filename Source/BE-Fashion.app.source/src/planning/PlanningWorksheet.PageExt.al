@@ -6,12 +6,15 @@ pageextension 5407727 "Planning Worksheet Ext" extends "Planning Worksheet"
         {
             field(Colour; Colour)
             {
+                ApplicationArea = All;
             }
             field("Size Run"; "Size Run")
             {
+                ApplicationArea = All;
             }
             field(Size; Size)
             {
+                ApplicationArea = All;
             }
         }
     }

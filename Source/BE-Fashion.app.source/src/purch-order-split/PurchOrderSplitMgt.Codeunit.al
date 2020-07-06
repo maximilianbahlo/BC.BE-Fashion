@@ -85,7 +85,7 @@ codeunit 5079253 "Purch. Order Split Mgt."
         PurchaseOrderSplitEntry_LT: Record "Purch. Order Split Entry";
         PurchaseOrderSplitEntry_LTT: Record "Purch. Order Split Entry" temporary;
     begin
-        PurchaseHeader_PT.TestField(Status, PurchaseHeader_PT.Status::Open);
+        PurchaseHeader_PT.TestStatusOpen();
 
         PurchaseOrderSplitHeader_LT.Reset();
         PurchaseOrderSplitHeader_LT.SetCurrentKey("Source Document No.", Finished);
@@ -276,13 +276,13 @@ codeunit 5079253 "Purch. Order Split Mgt."
                 CommentLine_LT.Init();
                 //CommentLine_LT."Table Name" := CommentLine_LT."Table Name"::"17";
                 Error('Table Name option not implemented');
-                // CommentLine_LT."No." := PurchaseOrderSplitHeader_PT."No.";
-                // CommentLine_LT."Line No." := NextLineNo_L;
-                // NextLineNo_L := NextLineNo_L + 10000;
-                // CommentLine_LT.Date := PurchCommentLine_LT.Date;
-                // CommentLine_LT.Code := PurchCommentLine_LT.Code;
-                // CommentLine_LT.Comment := PurchCommentLine_LT.Comment;
-                // CommentLine_LT.Insert();
+            // CommentLine_LT."No." := PurchaseOrderSplitHeader_PT."No.";
+            // CommentLine_LT."Line No." := NextLineNo_L;
+            // NextLineNo_L := NextLineNo_L + 10000;
+            // CommentLine_LT.Date := PurchCommentLine_LT.Date;
+            // CommentLine_LT.Code := PurchCommentLine_LT.Code;
+            // CommentLine_LT.Comment := PurchCommentLine_LT.Comment;
+            // CommentLine_LT.Insert();
             until PurchCommentLine_LT.Next() = 0;
     end;
 

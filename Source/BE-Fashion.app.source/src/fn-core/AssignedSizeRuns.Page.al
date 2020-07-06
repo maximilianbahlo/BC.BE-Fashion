@@ -17,11 +17,15 @@ page 5079206 "Assigned Size Runs"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
 
                     trigger OnValidate()
                     begin
@@ -30,14 +34,20 @@ page 5079206 "Assigned Size Runs"
                 }
                 field(AllSizes_G; AllSizesText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sizes.';
                     Caption = 'Sizes';
                     Editable = false;
                 }
                 field("Size Run Group"; "Size Run Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Group.';
                 }
                 field("Size Run Group Sequence"; "Size Run Group Sequence")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Group Sequence.';
                 }
             }
         }
@@ -45,10 +55,12 @@ page 5079206 "Assigned Size Runs"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1117300000; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

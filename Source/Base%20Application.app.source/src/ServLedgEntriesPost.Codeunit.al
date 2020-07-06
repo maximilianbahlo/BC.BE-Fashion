@@ -634,6 +634,7 @@ codeunit 5912 "ServLedgEntries-Post"
             NewServLedgEntry := ServLedgEntry;
             NewServLedgEntry."Entry No." := NextServLedgerEntryNo;
             InvertServLedgEntry(NewServLedgEntry);
+            OnReverseServLedgEntryOnBeforeNewServLedgEntryInsert(NewServLedgEntry, ServLedgEntry);
             NewServLedgEntry.Insert();
             NextServLedgerEntryNo += 1;
         end;
@@ -664,6 +665,7 @@ codeunit 5912 "ServLedgEntries-Post"
             NewWarrantyLedgEntry := WarrantyLedgEntry;
             NewWarrantyLedgEntry."Entry No." := NextWarrantyLedgerEntryNo;
             InvertWarrantyLedgEntry(NewWarrantyLedgEntry);
+            OnReverseWarrantyEntryOnBeforeNewWarrantyLedgEntryInsert(NewWarrantyLedgEntry, WarrantyLedgEntry);
             NewWarrantyLedgEntry.Insert();
             NextWarrantyLedgerEntryNo += 1;
         end;
@@ -798,6 +800,7 @@ codeunit 5912 "ServLedgEntries-Post"
                           Round(
                             ("Amount (LCY)" + "Discount Amount") / Quantity, Currency."Unit-Amount Rounding Precision");
                         Description := ServLine.Description;
+                        OnCreateCreditEntryOnBeforeServLedgEntryInsertFromServiceHeader(ServLedgEntry, ServHeader, ServLine);
                         Insert;
 
                         NextServLedgerEntryNo += 1;
@@ -1062,6 +1065,11 @@ codeunit 5912 "ServLedgEntries-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCreateCreditEntryOnBeforeServLedgEntryInsertFromServiceHeader(var ServiceLedgerEntry: Record "Service Ledger Entry"; ServiceHeader: Record "Service Header"; ServiceLine: Record "Service Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCopyServicedInfoFromServiceItemLineOnAfterCopyServicedInfo(var ServiceLedgerEntry: Record "Service Ledger Entry"; ServiceItemLine: Record "Service Item Line")
     begin
     end;
@@ -1078,6 +1086,16 @@ codeunit 5912 "ServLedgEntries-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertServLedgerEntrySaleOnBeforeCloseEntries(var ServiceLedgerEntry: Record "Service Ledger Entry"; var ApplyToServLedgEntry: Record "Service Ledger Entry"; var ServiceLine: Record "Service Line"; var ServHeader: Record "Service Header");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnReverseWarrantyEntryOnBeforeNewWarrantyLedgEntryInsert(var NewWarrantyLedgerEntry: Record "Warranty Ledger Entry"; var WarrantyLedgerEntry: Record "Warranty Ledger Entry");
+    begin
+    end;
+    
+    [IntegrationEvent(false, false)]
+    local procedure OnReverseServLedgEntryOnBeforeNewServLedgEntryInsert(var NewServLedgEntry: Record "Service Ledger Entry"; var ServLedgEntry: Record "Service Ledger Entry")
     begin
     end;
 }

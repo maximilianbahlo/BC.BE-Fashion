@@ -18,20 +18,28 @@ page 5138692 "Admeasurement Scale Line"
                 ShowCaption = false;
                 field("Admeasurement Code"; "Admeasurement Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Admeasurement Code.';
                     Width = 5;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Width = 20;
                 }
                 field(Tolerance; Tolerance)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Tolerance.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Width = 5;
                 }
                 field("1"; "1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 1.';
                     //The property BlankZero is only supported on fields of type BigInteger, Boolean, Integer, Decimal, Duration, Enum, and Option.
                     //BlankZero = true;
                     CaptionClass = GetCaptionClassValue(1);
@@ -41,6 +49,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("2"; "2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -48,6 +58,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("3"; "3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -55,6 +67,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("4"; "4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -62,6 +76,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("5"; "5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -69,6 +85,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("6"; "6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -76,6 +94,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("7"; "7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -83,6 +103,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("8"; "8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -90,6 +112,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("9"; "9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -97,6 +121,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("10"; "10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -104,6 +130,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("11"; "11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -111,6 +139,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("12"; "12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 12.';
                     CaptionClass = GetCaptionClassValue(13);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -118,6 +148,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("13"; "13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -125,6 +157,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("14"; "14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -132,6 +166,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("15"; "15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -139,6 +175,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("16"; "16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -146,6 +184,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("17"; "17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -153,6 +193,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("18"; "18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -160,6 +202,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("19"; "19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;
@@ -167,6 +211,8 @@ page 5138692 "Admeasurement Scale Line"
                 }
                 field("20"; "20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 1:2;

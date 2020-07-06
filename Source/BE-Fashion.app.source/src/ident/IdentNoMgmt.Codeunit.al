@@ -159,7 +159,7 @@ codeunit 5079473 "Ident No. Mgmt."
         ReservationEntry_LT."Quantity Invoiced (Base)" := 0;
         ReservationEntry_LT."Creation Date" := WorkDate();
         ReservationEntry_LT."Created By" := UserId();
-        ReservationEntry_LT."Source Subtype" := PurchaseLine_PT."Document Type";
+        ReservationEntry_LT."Source Subtype" := PurchaseLine_PT."Document Type".AsInteger();
         ReservationEntry_LT."Source ID" := PurchaseLine_PT."Document No.";
         ReservationEntry_LT.Description := PurchaseLine_PT.Description;
         //ReservationEntry_LT.Positive := ReservationEntry_LT."Quantity (Base)" < 0;
@@ -278,7 +278,7 @@ codeunit 5079473 "Ident No. Mgmt."
         ReservationEntry_LT."Quantity Invoiced (Base)" := 0;
         ReservationEntry_LT."Creation Date" := WorkDate();
         ReservationEntry_LT."Created By" := UserId();
-        ReservationEntry_LT."Source Subtype" := SalesLine_PT."Document Type";
+        ReservationEntry_LT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
         ReservationEntry_LT."Source ID" := SalesLine_PT."Document No.";
         ReservationEntry_LT.Description := SalesLine_PT.Description;
         ReservationEntry_LT.Positive := ReservationEntry_LT."Quantity (Base)" > 0;

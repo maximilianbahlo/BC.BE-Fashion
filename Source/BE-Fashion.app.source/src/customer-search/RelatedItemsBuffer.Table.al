@@ -10,10 +10,12 @@ table 5407527 "Related Items Buffer"
     {
         field(1; "Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Customer No.';
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -33,37 +35,44 @@ table 5407527 "Related Items Buffer"
         }
         field(3; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
         field(4; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5; "Vendor Item No."; Code[20])
+        field(5; "Vendor Item No."; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
         }
         field(6; Brand; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand';
             TableRelation = Brand;
         }
         field(7; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(8; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(9; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
@@ -71,6 +80,7 @@ table 5407527 "Related Items Buffer"
         }
         field(10; "Item Category Description"; Text[100])
         {
+
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
@@ -78,6 +88,7 @@ table 5407527 "Related Items Buffer"
         }
         field(11; "No. of Orders"; Integer)
         {
+
             CalcFormula = Count ("Sales Line" WHERE("Sell-to Customer No." = FIELD("Customer No."),
                                                     Type = CONST(Item),
                                                     "No." = FIELD("Item No."),

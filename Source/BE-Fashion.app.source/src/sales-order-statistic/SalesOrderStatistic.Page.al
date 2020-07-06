@@ -15,121 +15,187 @@ page 5232541 "Sales Order Statistic"
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer No.';
                 }
                 field("Sell-to Customer Name"; "Sell-to Customer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer Name.';
                 }
                 field("Bill-to Customer No."; "Bill-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill-to Customer No.';
                     Visible = false;
                 }
                 field("Ship-to Code"; "Ship-to Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Code.';
                 }
                 field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Country/Region Code.';
                 }
                 field("Agent No."; "Agent No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent No.';
                 }
                 field("Order Season"; "Order Season")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Season.';
                 }
                 field("Order Type (variable)"; "Order Type (variable)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type (variable).';
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                 }
                 field("Latest Shipment Date"; "Latest Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Latest Shipment Date.';
                 }
                 field("Cancel Reason Code"; "Cancel Reason Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cancel Reason Code.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("No. 2"; "No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No. 2.';
                     Visible = false;
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY)"; "Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity Outst. Order"; "Quantity Outst. Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Outst. Order.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY) Outst. Order"; "Amount (LCY) Outst. Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount (LCY) Outst. Order.';
                     BlankZero = true;
                 }
                 field("Quantity Canceled Col"; "Quantity Canceled")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Canceled Col.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY) Canceled"; "Amount (LCY) Canceled")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the canceled Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity Shipped Col"; "Quantity Shipped")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Shipped Col.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY) Shipped"; "Amount (LCY) Shipped")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the shipped Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity Invoiced"; "Quantity Invoiced")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the quantity that is already invoiced.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY) Invoiced"; "Amount (LCY) Invoiced")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the invoiced Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity in Whs. Shipment"; "Quantity in Whs. Shipment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity in Warehouse Shipment.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY)  in Whs. Shipm."; "Amount (LCY)  in Whs. Shipm.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount (LCY) in Warehouse Shipment.';
                     BlankZero = true;
                 }
             }
@@ -144,6 +210,8 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Total';
                         field("Quantity Total"; QuantityTotal_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the total quantity.';
                             BlankZero = true;
                             Caption = 'Quantity';
                             DecimalPlaces = 0 : 2;
@@ -151,6 +219,8 @@ page 5232541 "Sales Order Statistic"
                         }
                         field("Amount LCY Total"; AmountLCYTotal_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the total Amount (LCY).';
                             BlankZero = true;
                             Caption = 'Amount (LCY)';
                             Editable = false;
@@ -161,12 +231,16 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Outst. Order';
                         field("Outst. Quantity Order"; OutstQuantityOrder_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the quantity of outstanding orders.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
                         }
                         field("Amount LCY Outst. Order"; AmountLCYOutstOrder_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Amount (LCY) of outstanding orders.';
                             BlankZero = true;
                             Editable = false;
                         }
@@ -176,12 +250,16 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Canceled';
                         field("Quantity Canceled"; QuantityCanceled_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the canceled quantity.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
                         }
                         field("Amount LCY Canceled"; AmountLCYCanceled_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the canceled Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
                         }
@@ -191,12 +269,16 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Shipped';
                         field("Quantity Shipped"; QuantityShipped_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the shipped Quantity.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
                         }
                         field("Amount LCY Shipped"; AmountLCYShipped_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the shipped Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
                         }
@@ -206,12 +288,16 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Invoiced';
                         field("Quantity Invoiced Col"; QuantityInvoiced_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Quantity Invoiced Col.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
                         }
                         field("Amount LCY Invoiced"; AmountLCYInvoiced_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the invoiced Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
                         }
@@ -221,12 +307,16 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Whs. Ship.';
                         field("Quantity In Whse. Shipm."; QuantityInWhsShipm_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Quantity in Warehouse Shipments.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
                         }
                         field("Amount LCY In Whse. Shipm."; AmountLCYInWhsShipm_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Amount (LCY) in Warehouse Shipments.';
                             BlankZero = true;
                             Editable = false;
                         }
@@ -245,7 +335,9 @@ page 5232541 "Sales Order Statistic"
                 Caption = '&Order Statistic';
                 action("Show Order")
                 {
+                    ApplicationArea = All;
                     Caption = 'Show Order';
+                    Tooltip = 'Show Order';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -264,7 +356,9 @@ page 5232541 "Sales Order Statistic"
                 }
                 action("Show Order Lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Show Order Lines';
+                    Tooltip = 'Show Order Lines';
                     Image = SourceDocLine;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -337,18 +431,18 @@ page 5232541 "Sales Order Statistic"
     [Scope('OnPrem')]
     procedure CreateLines(var SOStatTmp_PT: Record "Sales Order Statistic")
     var
-        // SalesLine_LT: Record "Sales Line";
-        // Customer_LT: Record Customer;
-        // Item_LT: Record Item;
-        // OrderType_LT: Record "Order Type";
-        // SalesOrderStatisticBuffer_LT: Record "Sales Order Statistic";
-        // Window_L: Dialog;
-        // EntryNo_L: Integer;
-        // Index_L: Integer;
-        // Count_L: Integer;
-        // DecimalBuffer_L: Decimal;
-        // CalcOrderStatLbl: Label 'Calculate Orderstatistic @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
-        // InsertFilterErr: Label 'Please insert a filter.';
+    // SalesLine_LT: Record "Sales Line";
+    // Customer_LT: Record Customer;
+    // Item_LT: Record Item;
+    // OrderType_LT: Record "Order Type";
+    // SalesOrderStatisticBuffer_LT: Record "Sales Order Statistic";
+    // Window_L: Dialog;
+    // EntryNo_L: Integer;
+    // Index_L: Integer;
+    // Count_L: Integer;
+    // DecimalBuffer_L: Decimal;
+    // CalcOrderStatLbl: Label 'Calculate Orderstatistic @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+    // InsertFilterErr: Label 'Please insert a filter.';
     begin
         Error('Procedure currently not used');
         // if SOStatTmp_PT.GetFilters() = '' then
@@ -502,82 +596,82 @@ page 5232541 "Sales Order Statistic"
     [Scope('OnPrem')]
     procedure CreateLinesFromPrecalculation(var SOStatTmp_PT: Record "Sales Order Statistic")
     var
-        // SalesOrderStatistic_LT: Record "Sales Order Statistic";
-        // SalesOrderStatisticBuffer_LT: Record "Sales Order Statistic";
-        // Window_L: Dialog;
-        // Index_L: Integer;
-        // Count_L: Integer;
-        // DecimalBuffer_L: Decimal;
-        // BooleanBuffer_L: Boolean;
-        // CalcOrderStatLbl: Label 'Calculate Orderstatistic @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+    // SalesOrderStatistic_LT: Record "Sales Order Statistic";
+    // SalesOrderStatisticBuffer_LT: Record "Sales Order Statistic";
+    // Window_L: Dialog;
+    // Index_L: Integer;
+    // Count_L: Integer;
+    // DecimalBuffer_L: Decimal;
+    // BooleanBuffer_L: Boolean;
+    // CalcOrderStatLbl: Label 'Calculate Orderstatistic @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         Error('Procedure currently not used');
-//         SalesOrderStatistic_LT.Reset();
-//         SalesOrderStatistic_LT.LockTable();
-//         BooleanBuffer_L := SalesOrderStatistic_LT.FindFirst();
+        //         SalesOrderStatistic_LT.Reset();
+        //         SalesOrderStatistic_LT.LockTable();
+        //         BooleanBuffer_L := SalesOrderStatistic_LT.FindFirst();
 
-//         Commit();
+        //         Commit();
 
-//         SalesOrderStatistic_LT.Reset();
+        //         SalesOrderStatistic_LT.Reset();
 
-//         SalesOrderStatistic_LT.SetFilter("Document No.", SOStatTmp_PT.GetFilter("Document No. Filter"));
-//         SalesOrderStatistic_LT.SetFilter("No.", SOStatTmp_PT.GetFilter("Item No. Filter"));
-//         SalesOrderStatistic_LT.SetFilter("Sell-to Customer No.", SOStatTmp_PT.GetFilter("Sell-to Customer No. Filter"));
-//         SalesOrderStatistic_LT.SetFilter("Location Code", SOStatTmp_PT.GetFilter("Location Code Filter"));
-//         SalesOrderStatistic_LT.SetFilter("Order Type (variable)", SOStatTmp_PT.GetFilter("Order Type (var.) Filter"));
-//         SalesOrderStatistic_LT.SetFilter("Shipment Date", SOStatTmp_PT.GetFilter("Whs. Shipment Date Filter"));
-//         SalesOrderStatistic_LT.SetFilter("Agent No.", SOStatTmp_PT.GetFilter("Agent Filter"));
-//         SalesOrderStatistic_LT.SetFilter("Order Season", SOStatTmp_PT.GetFilter("Order Season Filter"));
-//         SalesOrderStatistic_LT.SetFilter(Brand, SOStatTmp_PT.GetFilter("Brand Filter"));
-//         SalesOrderStatistic_LT.SetFilter("Latest Shipment Date", SOStatTmp_PT.GetFilter("LatestWhs. Shipment DateFilter"));
-//         SalesOrderStatistic_LT.SetFilter("Cancel Reason Code", SOStatTmp_PT.GetFilter("Cancel Reason Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("Document No.", SOStatTmp_PT.GetFilter("Document No. Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("No.", SOStatTmp_PT.GetFilter("Item No. Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("Sell-to Customer No.", SOStatTmp_PT.GetFilter("Sell-to Customer No. Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("Location Code", SOStatTmp_PT.GetFilter("Location Code Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("Order Type (variable)", SOStatTmp_PT.GetFilter("Order Type (var.) Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("Shipment Date", SOStatTmp_PT.GetFilter("Whs. Shipment Date Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("Agent No.", SOStatTmp_PT.GetFilter("Agent Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("Order Season", SOStatTmp_PT.GetFilter("Order Season Filter"));
+        //         SalesOrderStatistic_LT.SetFilter(Brand, SOStatTmp_PT.GetFilter("Brand Filter"));
+        //         SalesOrderStatistic_LT.SetFilter("Latest Shipment Date", SOStatTmp_PT.GetFilter("LatestWhs. Shipment DateFilter"));
+        //         SalesOrderStatistic_LT.SetFilter("Cancel Reason Code", SOStatTmp_PT.GetFilter("Cancel Reason Filter"));
 
-//         if Evaluate(SalesOrderStatisticBuffer_LT."Status Filter", SOStatTmp_PT.GetFilter("Status Filter")) then begin
-//             case SalesOrderStatisticBuffer_LT."Status Filter" of
-//                 SalesOrderStatisticBuffer_LT."Status Filter"::Open:
-//                     SalesOrderStatistic_LT.SetRange(Status,
-// SalesOrderStatistic_LT.Status::Open);
-//                 SalesOrderStatisticBuffer_LT."Status Filter"::Released:
-//                     SalesOrderStatistic_LT.SetRange(Status,
-// SalesOrderStatistic_LT.Status::Released);
-//             end;
-//         end;
+        //         if Evaluate(SalesOrderStatisticBuffer_LT."Status Filter", SOStatTmp_PT.GetFilter("Status Filter")) then begin
+        //             case SalesOrderStatisticBuffer_LT."Status Filter" of
+        //                 SalesOrderStatisticBuffer_LT."Status Filter"::Open:
+        //                     SalesOrderStatistic_LT.SetRange(Status,
+        // SalesOrderStatistic_LT.Status::Open);
+        //                 SalesOrderStatisticBuffer_LT."Status Filter"::Released:
+        //                     SalesOrderStatistic_LT.SetRange(Status,
+        // SalesOrderStatistic_LT.Status::Released);
+        //             end;
+        //         end;
 
-//         if SOStatTmp_PT.GetFilter("Agent Filter") <> '' then
-//             SalesOrderStatistic_LT.SetCurrentKey("Agent No.");
+        //         if SOStatTmp_PT.GetFilter("Agent Filter") <> '' then
+        //             SalesOrderStatistic_LT.SetCurrentKey("Agent No.");
 
-//         if SOStatTmp_PT.GetFilter("Item No. Filter") <> '' then
-//             SalesOrderStatistic_LT.SetCurrentKey("No.");
+        //         if SOStatTmp_PT.GetFilter("Item No. Filter") <> '' then
+        //             SalesOrderStatistic_LT.SetCurrentKey("No.");
 
-//         if SOStatTmp_PT.GetFilter("Sell-to Customer No. Filter") <> '' then
-//             SalesOrderStatistic_LT.SetCurrentKey("Sell-to Customer No.");
+        //         if SOStatTmp_PT.GetFilter("Sell-to Customer No. Filter") <> '' then
+        //             SalesOrderStatistic_LT.SetCurrentKey("Sell-to Customer No.");
 
-//         if SOStatTmp_PT.GetFilter("Document No. Filter") <> '' then
-//             SalesOrderStatistic_LT.SetCurrentKey("Document No.");
+        //         if SOStatTmp_PT.GetFilter("Document No. Filter") <> '' then
+        //             SalesOrderStatistic_LT.SetCurrentKey("Document No.");
 
-//         if SalesOrderStatistic_LT.Find('-') then begin
-//             Window_L.Open(CalcOrderStatLbl);
-//             Count_L := SalesOrderStatistic_LT.Count();
-//             repeat
-//                 SOStatTmp_GT.Init();
-//                 SOStatTmp_GT.TransferFields(SalesOrderStatistic_LT);
+        //         if SalesOrderStatistic_LT.Find('-') then begin
+        //             Window_L.Open(CalcOrderStatLbl);
+        //             Count_L := SalesOrderStatistic_LT.Count();
+        //             repeat
+        //                 SOStatTmp_GT.Init();
+        //                 SOStatTmp_GT.TransferFields(SalesOrderStatistic_LT);
 
-//                 DecimalBuffer_L := 0;
-//                 if SalesOrderStatistic_LT.Quantity <> 0 then
-//                     DecimalBuffer_L := SalesOrderStatistic_LT."Amount (LCY)" / SalesOrderStatistic_LT.Quantity;
+        //                 DecimalBuffer_L := 0;
+        //                 if SalesOrderStatistic_LT.Quantity <> 0 then
+        //                     DecimalBuffer_L := SalesOrderStatistic_LT."Amount (LCY)" / SalesOrderStatistic_LT.Quantity;
 
-//                 SOStatTmp_GT."Amount (LCY) Shipped" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Shipped";
-//                 SOStatTmp_GT."Amount (LCY) Invoiced" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Invoiced";
-//                 SOStatTmp_GT."Amount (LCY)  in Whs. Shipm." := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity in Whs. Shipment";
-//                 SOStatTmp_GT."Amount (LCY) Outst. Order" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Outst. Order";
-//                 SOStatTmp_GT.Insert();
+        //                 SOStatTmp_GT."Amount (LCY) Shipped" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Shipped";
+        //                 SOStatTmp_GT."Amount (LCY) Invoiced" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Invoiced";
+        //                 SOStatTmp_GT."Amount (LCY)  in Whs. Shipm." := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity in Whs. Shipment";
+        //                 SOStatTmp_GT."Amount (LCY) Outst. Order" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Outst. Order";
+        //                 SOStatTmp_GT.Insert();
 
-//                 Index_L := Index_L + 1;
-//                 if (Index_L / 100) = Round(Index_L / 100) then
-//                     Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
-//             until SalesOrderStatistic_LT.Next() = 0;
-//             Window_L.Close();
-//         end;
+        //                 Index_L := Index_L + 1;
+        //                 if (Index_L / 100) = Round(Index_L / 100) then
+        //                     Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+        //             until SalesOrderStatistic_LT.Next() = 0;
+        //             Window_L.Close();
+        //         end;
     end;
 
     [Scope('OnPrem')]

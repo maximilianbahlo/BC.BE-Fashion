@@ -16,25 +16,39 @@ page 5232704 "Control Line Company Setup"
             {
                 field("Company Name"; "Company Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Company Name.';
                     Editable = false;
                 }
                 field("Show in EDI Control Center"; "Show in EDI Control Center")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the control lines will be shown in the EDI Control Center.';
                 }
                 field("Show in IC Control Center"; "Show in IC Control Center")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the control lines will be shown in the IC Control Center.';
                 }
                 field("Show in Job Que Contol Center"; "Show in Job Que Contol Center")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the control lines will be shown in the Job Queue Control Center.';
                 }
                 field("Show in WWS Control Center"; "Show in WWS Control Center")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the control lines will be shown in the WWS Control Center.';
                 }
                 field("Show in POS Control Center"; "Show in POS Control Center")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the control lines will be shown in the POS Control Center.';
                 }
                 field("Show in FICO Control Center"; "Show in FICO Control Center")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the control lines will be shown in the FICO Control Center.';
                 }
             }
         }
@@ -42,9 +56,11 @@ page 5232704 "Control Line Company Setup"
         {
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

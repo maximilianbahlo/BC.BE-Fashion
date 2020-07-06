@@ -17,6 +17,8 @@ page 5407859 "Campaign Location Schedule"
                 Caption = 'General';
                 field("Filter Option"; FilterOption_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Filter Option.';
                     Caption = 'Filter Option';
                     OptionCaption = ' ,Area,,Location Group';
 
@@ -27,6 +29,8 @@ page 5407859 "Campaign Location Schedule"
                 }
                 field("Filter String"; FilterString_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Filter Expression.';
                     Caption = 'Filter Expression';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -74,25 +78,39 @@ page 5407859 "Campaign Location Schedule"
                 ShowCaption = false;
                 field("Campaign No."; "Campaign No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Campaign No.';
                     Visible = false;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Location Name"; "Location Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Name.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
                 field(Canceled; Canceled)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if document is canceled.';
                 }
             }
         }
@@ -104,7 +122,9 @@ page 5407859 "Campaign Location Schedule"
         {
             action("Add Locations")
             {
+                ApplicationArea = All;
                 Caption = 'Add Locations';
+                Tooltip = 'Add Locations';
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;

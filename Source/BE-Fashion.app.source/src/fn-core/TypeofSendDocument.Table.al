@@ -8,14 +8,17 @@ table 5079430 "Type of Send Document"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Beschreibung';
         }
         field(3; "In Package"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'In Package';
 
             trigger OnValidate()
@@ -25,18 +28,22 @@ table 5079430 "Type of Send Document"
         }
         field(4; Letter; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Letter';
         }
         field(5; "E-Mail"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'E-Mail';
         }
         field(6; EDI; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI';
         }
         field(7; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Invoice,Cr.Memo';
             OptionMembers = Invoice,"Cr.Memo";

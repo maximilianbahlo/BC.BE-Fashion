@@ -16,21 +16,29 @@ page 5138677 "Calculation Template Line"
                 ShowCaption = false;
                 field("Row No."; "Row No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Row No.';
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
                 field("Row Description"; "Row Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Row Description.';
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }
                 field(Totaling; Totaling)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Totaling.';
                     Style = Strong;
                     StyleExpr = TotalingEmphasize;
                 }
                 field("Template Amount 1"; "Template Amount 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Template Amount 1.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[1];
                     Editable = "Template Amount 1Editable";
@@ -39,6 +47,8 @@ page 5138677 "Calculation Template Line"
                 }
                 field("Template Amount 2"; "Template Amount 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Template Amount 2.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[2];
                     Editable = "Template Amount 2Editable";
@@ -47,6 +57,8 @@ page 5138677 "Calculation Template Line"
                 }
                 field("Template Amount 3"; "Template Amount 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Template Amount 3.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[3];
                     Editable = "Template Amount 3Editable";
@@ -55,6 +67,8 @@ page 5138677 "Calculation Template Line"
                 }
                 field("Template Amount 4"; "Template Amount 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Template Amount 4.';
                     Editable = "Template Amount 4Editable";
                     Style = Attention;
                     StyleExpr = "Template Amount 4Attention";
@@ -62,6 +76,8 @@ page 5138677 "Calculation Template Line"
                 }
                 field("Template Amount 5"; "Template Amount 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Template Amount 5.';
                     Editable = "Template Amount 5Editable";
                     Style = Attention;
                     StyleExpr = "Template Amount 5Attention";
@@ -69,11 +85,15 @@ page 5138677 "Calculation Template Line"
                 }
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Style = Strong;
                     StyleExpr = "Line TypeEmphasize";
                 }
                 field("Amount / %"; "Amount / %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount / %.';
                     BlankZero = true;
                     Editable = "Amount / %Editable";
                     Style = Strong;
@@ -81,37 +101,57 @@ page 5138677 "Calculation Template Line"
                 }
                 field(Currency; Currency)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency.';
                     Editable = CurrencyEditable;
                 }
                 field("Currency Factor"; "Currency Factor")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Factor.';
                     BlankZero = true;
                     Editable = "Currency FactorEditable";
                 }
                 field("Target Value"; "Target Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Target Value.';
                 }
                 field(Comment; Comment)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Comment.';
                     MultiLine = true;
                 }
                 field("Sales Type"; "Sales Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Type.';
                 }
                 field("Sales Code"; "Sales Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Code.';
                 }
                 field("For Calc.List is Purch Price"; "For Calc.List is Purch Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the For Calc.List is Purch Price.';
                 }
                 field("For Calc.List is Sales Price"; "For Calc.List is Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the For Calc.List is Sales Price.';
                 }
                 field("For Calc.List is GrSales Price"; "For Calc.List is GrSales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the For Calc.List is GrSales Price.';
                 }
                 field("For Calc.List is Margin"; "For Calc.List is Margin")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the For Calc.List is Margin.';
                 }
             }
         }

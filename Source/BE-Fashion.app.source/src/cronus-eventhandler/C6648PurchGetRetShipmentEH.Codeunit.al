@@ -7,7 +7,7 @@ codeunit 5407895 C_6648_PurchGetRetShipment_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6648, 'OnRunOnAfterSetReturnShptLineFilters', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Return Shipments", 'OnRunOnAfterSetReturnShptLineFilters', '', false, false)]
     local procedure OnRunOnAfterSetReturnShptLineFilters_FN(var ReturnShipmentLine: Record "Return Shipment Line"; PurchaseHeader: Record "Purchase Header")
     var
         PurchGetRetShipFunction_LC: Codeunit "Purch.-Get Ret. Ship. Function";

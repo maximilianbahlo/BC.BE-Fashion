@@ -11,15 +11,18 @@ table 5079239 Agent
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Commission %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Commission %';
 
@@ -30,6 +33,7 @@ table 5079239 Agent
         }
         field(4; "Commission Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Commission Code';
             TableRelation = Commission;
 
@@ -40,6 +44,7 @@ table 5079239 Agent
         }
         field(7; "Accounting Type"; Option)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Accounting Type';
             OptionCaption = ',Purchase Invoice,Sales Credit Memo';
@@ -52,6 +57,7 @@ table 5079239 Agent
         }
         field(8; "Assigned No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Assigned No.';
             TableRelation = IF ("Accounting Type" = CONST("Purchase Invoice")) Vendor
             ELSE
@@ -59,6 +65,7 @@ table 5079239 Agent
         }
         field(9; "No. of Sub Agents"; Integer)
         {
+
             CalcFormula = Count ("Agents Assigned" WHERE("Main Agent No." = FIELD(Code)));
             Caption = 'No. of Sub Agents';
             Editable = false;
@@ -66,26 +73,31 @@ table 5079239 Agent
         }
         field(10; "G/L Account Commission"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'G/L Account Commission';
             TableRelation = "G/L Account";
         }
         field(11; "Personal Accounting"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Personal Accounting';
             Description = 'Fashion PROV';
         }
         field(12; "Regard Cash Discount"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Regard Cash Discount';
             Description = 'Fashion PROV';
         }
         field(13; "No Commission"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'No Commission';
             Description = 'beterna MTH 07.03.18';
         }
         field(14; "Only Paid Documents"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Only Paid Documents';
             Description = 'beterna MTH 07.03.18';
         }

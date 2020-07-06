@@ -17,18 +17,28 @@ page 5079437 "Control Lines FICO"
             {
                 field(Company; Company)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Company.';
                 }
                 field("Allow Posting From"; "Allow Posting From")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allow Posting From Date.';
                 }
                 field("Allow Posting To"; "Allow Posting To")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allow Posting To Date.';
                 }
                 field("Last Open Inv. Period Name"; "Last Open Inv. Period Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Open Inv. Period Name.';
                 }
                 field("Last Open Inv. Period End Date"; "Last Open Inv. Period End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Open Inv. Period End Date.';
                 }
             }
         }
@@ -36,10 +46,12 @@ page 5079437 "Control Lines FICO"
         {
             systempart(Control5079206; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079207; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -51,7 +63,9 @@ page 5079437 "Control Lines FICO"
         {
             action("Update View")
             {
+                ApplicationArea = All;
                 Caption = 'Update View';
+                Tooltip = 'Update View';
                 Image = Recalculate;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -67,10 +81,10 @@ page 5079437 "Control Lines FICO"
         {
             action("Controll Line Company Setup")
             {
+                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
+                Tooltip = 'Controll Line Company Setup';
                 Image = SetupLines;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
                 RunObject = Page "Control Line Company Setup";
             }
         }

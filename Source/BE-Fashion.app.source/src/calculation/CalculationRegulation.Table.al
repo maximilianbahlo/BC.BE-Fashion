@@ -8,130 +8,160 @@ table 5079391 "Calculation Regulation"
     {
         field(1; "Calculation Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Code';
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Currency Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
         }
         field(4; "Creating Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creating Date';
         }
         field(5; "Currency Exchange Rate"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Exchange Rate';
         }
         field(6; "Calculation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Type';
             OptionCaption = 'Compl. Purchase,Purchase Work and Material,Purchase Work';
             OptionMembers = "Compl. Purchase","Purchase Work and Material","Purchase Work";
         }
         field(100; "Cost of Material"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Cost of Material';
         }
         field(101; "Cost of Work per Minute"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Cost of Work per minute';
         }
         field(102; "Run Time (min)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Run Time (min)';
         }
         field(110; "Cost of Work"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Cost of Work';
         }
         field(610; "Trader %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Trader %';
         }
         field(620; "Insurance %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Insurance %';
         }
         field(630; "Foreign Transport %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Foreign Transport %';
         }
         field(640; "Duty %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Duty %';
         }
         field(650; "Quota (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quota (LCY)';
         }
         field(660; "National Transport %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'National Transport %';
         }
         field(670; "Finishing (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finishing (LCY)';
         }
         field(680; "Other Costs %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Other Costs %';
         }
         field(681; "Other Costs Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Other Costs Description';
         }
         field(690; "Plan Profit Wholesalel %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit Wholesalel %';
         }
         field(700; "Plan Surcharge Retail %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Surcharge Retail %';
         }
         field(710; "Plan Profit Tetail DIS %>"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit Tetail DIS %>';
             Description = 'entfällt';
         }
         field(720; "Plan Surcharge Retail DIS %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Surcharge Retail DIS %';
             Description = 'entfällt';
         }
         field(721; "Control Profit DIS %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Control Profit DIS %';
             Description = 'entfällt';
         }
         field(730; "Plan Profit DIS FOB %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit DIS FOB %';
         }
         field(731; "Plan Profit DIS Non EU %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit DIS Non EU %';
         }
         field(732; "Plan Profit DIS EU %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Profit DIS EU %';
         }
         field(740; "Price Group DIS FOB"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Group DIS FOB';
             TableRelation = "Customer Price Group";
         }
         field(741; "Price Group DIS Non EU"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Group DIS Non EU';
             TableRelation = "Customer Price Group";
         }
         field(742; "Price Group DIS EU"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Group DIS EU';
             TableRelation = "Customer Price Group";
         }

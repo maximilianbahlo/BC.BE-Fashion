@@ -12,36 +12,43 @@ table 5079273 "Redistribution Variant"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(3; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code;
         }
         field(4; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(5; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(6; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(7; Inventory; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item No." = FIELD("Item No."),
                                                                                 Colour = FIELD(Colour),
@@ -54,6 +61,7 @@ table 5079273 "Redistribution Variant"
         }
         field(8; "Sales (Quantity)"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Sale),
                                                                                  "Item No." = FIELD("Item No."),
@@ -67,6 +75,7 @@ table 5079273 "Redistribution Variant"
         }
         field(9; "Redistribution (Quantity)"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Redistribution From To"."Redistribution (Quantity)" WHERE("Item No." = FIELD("Item No."),
                                                                                           Colour = FIELD(Colour),
@@ -79,6 +88,7 @@ table 5079273 "Redistribution Variant"
         }
         field(10; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";

@@ -18,18 +18,28 @@ page 5407524 "Related Customers"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Customer No."; "Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer No.';
                 }
                 field("Customer Name"; "Customer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Name.';
                 }
                 field("Outstanding Quantity"; "Outstanding Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Quantity.';
                 }
                 field("Outstanding Amount"; "Outstanding Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Amount.';
                 }
             }
         }
@@ -44,7 +54,9 @@ page 5407524 "Related Customers"
                 Caption = 'Customer';
                 action(OpenCard)
                 {
+                    ApplicationArea = All;
                     Caption = 'Card';
+                    Tooltip = 'Card';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;

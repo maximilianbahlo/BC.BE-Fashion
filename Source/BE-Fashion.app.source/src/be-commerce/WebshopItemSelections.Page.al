@@ -19,17 +19,23 @@ page 5407572 "Webshop Item Selections"
                 ShowAsTree = true;
                 field("Webshop Channel Code"; "Webshop Channel Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Channel Code.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Code 1"; "Source Code 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Code 1.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
@@ -37,6 +43,8 @@ page 5407572 "Webshop Item Selections"
                 }
                 field("Source Code 2"; "Source Code 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Code 2.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
@@ -44,6 +52,8 @@ page 5407572 "Webshop Item Selections"
                 }
                 field("Source Code 3"; "Source Code 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Code 3.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
@@ -51,70 +61,100 @@ page 5407572 "Webshop Item Selections"
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Variant Code.';
                     Editable = false;
                 }
                 field("Webshop Item"; "Webshop Item")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Item.';
                     Editable = true;
                 }
                 field("Release as from date"; "Release as from date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Release as from date.';
                     Editable = true;
                 }
                 field(Released; Released)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is released.';
                     Editable = false;
                 }
                 field("First Released Date"; "First Released Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the First Release Date.';
                     Editable = false;
                 }
                 field("Manually Reset Released"; "Manually Reset Released")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the release was manually reseted.';
                     Editable = true;
                 }
                 field("Manually Reset Released by"; "Manually Reset Released by")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the user of the manual reset.';
                     Editable = false;
                 }
                 field("Manually Reset Released at"; "Manually Reset Released at")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the timestamp of the manual reset.';
                     Editable = false;
                 }
             }
@@ -127,7 +167,9 @@ page 5407572 "Webshop Item Selections"
         {
             action("Webshop Item Card")
             {
+                ApplicationArea = All;
                 Caption = 'Webshop Item Card';
+                Tooltip = 'Webshop Item Card';
                 Image = ViewPage;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -136,7 +178,9 @@ page 5407572 "Webshop Item Selections"
             }
             action("Webshop Item Price")
             {
+                ApplicationArea = All;
                 Caption = 'Webshop Item Price';
+                Tooltip = 'Webshop Item Price';
                 Image = ViewPage;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -145,7 +189,9 @@ page 5407572 "Webshop Item Selections"
             }
             action("Verfügbarkeit Variante")
             {
+                ApplicationArea = All;
                 Caption = 'Verfügbarkeit Variante';
+                Tooltip = 'Verfügbarkeit Variante';
 
                 trigger OnAction()
                 var
@@ -163,7 +209,9 @@ page 5407572 "Webshop Item Selections"
         {
             action("Starte Freigabe für Webshop")
             {
+                ApplicationArea = All;
                 Caption = 'Starte Freigabe für Webshop';
+                Tooltip = 'Starte Freigabe für Webshop';
                 Image = Start;
                 Promoted = true;
 
@@ -179,7 +227,9 @@ page 5407572 "Webshop Item Selections"
             }
             action("Fehlerbericht Variantenfreigabe")
             {
+                ApplicationArea = All;
                 Caption = 'Fehlerbericht Variantenfreigabe';
+                Tooltip = 'Fehlerbericht Variantenfreigabe';
                 Image = EntriesList;
                 Promoted = true;
                 RunObject = Page "Item Event Journal";

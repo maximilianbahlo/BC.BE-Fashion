@@ -41,6 +41,8 @@ page 5138671 "Model Card"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                         Importance = Promoted;
 
                         trigger OnAssistEdit()
@@ -51,18 +53,26 @@ page 5138671 "Model Card"
                     }
                     field("No. 2"; "No. 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No. 2.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         ColumnSpan = 2;
                         Importance = Promoted;
                     }
                     field("Description 2"; "Description 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description 2.';
                         ColumnSpan = 2;
                     }
                     field("Item Type"; "Item Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Type.';
                     }
                 }
                 group(Control5079245)
@@ -70,15 +80,21 @@ page 5138671 "Model Card"
                     ShowCaption = false;
                     field("Search Description"; "Search Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Search Description.';
                         ColumnSpan = 2;
                         Importance = Promoted;
                     }
                 }
                 field(Blocked; Blocked)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if model is blocked.';
                 }
                 field("Last Date Modified"; "Last Date Modified")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the last modification date.';
                     Importance = Promoted;
                 }
             }
@@ -90,9 +106,13 @@ page 5138671 "Model Card"
                     Caption = 'Division';
                     field(Control5079233; Division)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Division.';
                     }
                     field("Division Description"; "Division Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Division Description.';
                         Importance = Promoted;
                     }
                 }
@@ -101,9 +121,13 @@ page 5138671 "Model Card"
                     Caption = 'Main Waregroup';
                     field(Control5079230; "Main Waregroup")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Main Waregroup.';
                     }
                     field("Main Waregroup Description"; "Main Waregroup Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Main Waregroup Description.';
                         Importance = Promoted;
                     }
                 }
@@ -112,9 +136,13 @@ page 5138671 "Model Card"
                     Caption = 'Item Category';
                     field("Item Category Code"; "Item Category Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Category Code.';
                     }
                     field("Item Category Description"; "Item Category Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Category Description.';
                         Importance = Promoted;
                     }
                 }
@@ -124,35 +152,55 @@ page 5138671 "Model Card"
                 Caption = 'Main Properties';
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                     Importance = Promoted;
                 }
                 field(Collection; Collection)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Collection.';
                 }
                 field("Collection Description"; "Collection Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Collection Description.';
                     Importance = Promoted;
                 }
                 field("Main Material"; "Main Material")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main Material.';
                 }
                 field("Ident Numbers Type"; "Ident Numbers Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Target Group"; "Target Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Target Group.';
                 }
                 field("Price Level"; "Price Level")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price Level.';
                 }
                 field("Set Item"; "Set Item")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is a set item.';
                 }
                 field(Ingredient; Ingredient)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is an ingredient.';
                 }
                 field("Model Status"; "Model Status")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Model Status.';
                     Importance = Promoted;
                 }
                 group(Brand)
@@ -160,11 +208,15 @@ page 5138671 "Model Card"
                     Caption = 'Brand';
                     field(Control5079214; Brand)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Brand.';
                         ColumnSpan = 2;
                         Importance = Promoted;
                     }
                     field("Brand Description"; "Brand Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Brand Description.';
                     }
                 }
             }
@@ -173,17 +225,25 @@ page 5138671 "Model Card"
                 Caption = 'Invoicing';
                 field("Costing Method"; "Costing Method")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Costing Method.';
                     Importance = Promoted;
                 }
                 field("Base Unit of Measure"; "Base Unit of Measure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Base Unit of Measure.';
                     Importance = Promoted;
                 }
                 field("Sales Unit of Measure"; "Sales Unit of Measure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit of Measure for Sales.';
                 }
                 field("Purch. Unit of Measure"; "Purch. Unit of Measure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit of Measure for Purchases.';
                 }
             }
             group(Replenishment)
@@ -191,28 +251,42 @@ page 5138671 "Model Card"
                 Caption = 'Replenishment';
                 field("Replenishment System"; "Replenishment System")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Replenishment System.';
                     Importance = Promoted;
                 }
                 field("Replenishment by"; "Replenishment by")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies how the item is Replenished.';
                 }
                 field("NOS Order Limit Quantity"; "NOS Order Limit Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS Order Limit Quantity.';
                 }
                 field("NOS Pick Quantity"; "NOS Pick Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS Pick Quantity.';
                 }
                 field("Depository Item"; "Depository Item")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item is a Depository Item.';
                 }
                 group(Control5079262)
                 {
                     Caption = 'Production';
                     field("Production BOM No."; "Production BOM No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Production BOM No.';
                     }
                     field("Providing Unit of Measure"; "Providing Unit of Measure")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Providing Unit of Measure.';
                         Editable = Ingredient;
                     }
                 }
@@ -221,16 +295,22 @@ page 5138671 "Model Card"
                     Caption = 'Vendor';
                     field("Vendor No."; "Vendor No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor No.';
                         ColumnSpan = 1;
                     }
                     field("Vendor Name"; "Vendor Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Name.';
                         Caption = 'Vendor Name';
                         ColumnSpan = 2;
                         Importance = Promoted;
                     }
                     field("Vendor Item No."; "Vendor Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Item No.';
                         ColumnSpan = 3;
                         Importance = Promoted;
                     }
@@ -241,21 +321,31 @@ page 5138671 "Model Card"
                 Caption = 'Foreign Trade';
                 field("Tariff No."; "Tariff No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Tariff No.';
                     Importance = Promoted;
                 }
                 field("Country/Region of Origin Code"; "Country/Region of Origin Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region of Origin Code.';
                     Importance = Promoted;
                 }
                 field("Country/Region Purchased Code"; "Country/Region Purchased Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region Purchased Code.';
                 }
                 field("Net Weight"; "Net Weight")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Net Weight.';
                     Importance = Promoted;
                 }
                 field("Gross Weight"; "Gross Weight")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Weight.';
                     Importance = Promoted;
                 }
             }
@@ -267,9 +357,13 @@ page 5138671 "Model Card"
                     ShowCaption = false;
                     field("Global Dimension 1 Code"; "Global Dimension 1 Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Global Dimension 1 Code.';
                     }
                     field("Global Dimension 2 Code"; "Global Dimension 2 Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Global Dimension 2 Code.';
                     }
                 }
                 group(Control1117300044)
@@ -277,108 +371,155 @@ page 5138671 "Model Card"
                     ShowCaption = false;
                     field(FDim1; FDim1)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 1.';
                         Editable = FDim1Editable;
                     }
                     field("FDim1 Description"; "FDim1 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 1 Description.';
                     }
                     field(FDim2; FDim2)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 2.';
                         Editable = FDim2Editable;
                     }
                     field("FDim2 Description"; "FDim2 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 2 Description.';
                     }
                     field(FDim3; FDim3)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 3.';
                         Editable = FDim3Editable;
                     }
                     field("FDim3 Description"; "FDim3 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 3 Description.';
                     }
                     field(FDim4; FDim4)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 4.';
                         Editable = FDim4Editable;
                     }
                     field("FDim4 Description"; "FDim4 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 4 Description.';
                     }
                     field(FDim5; FDim5)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 5.';
                         Editable = FDim5Editable;
                     }
                     field("FDim5 Description"; "FDim5 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 5 Description.';
                     }
                     field(FDim6; FDim6)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 6.';
                         Editable = FDim6Editable;
                     }
                     field("FDim6 Description"; "FDim6 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 6 Description.';
                     }
                     field(FDim7; FDim7)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 7.';
                         Editable = FDim7Editable;
                     }
                     field("FDim7 Description"; "FDim7 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 7 Description.';
                     }
                     field(FDim8; FDim8)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 8.';
                         Editable = FDim8Editable;
                     }
                     field("FDim8 Description"; "FDim8 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 8 Description.';
                     }
                     field(FDim9; FDim9)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 9.';
                         Editable = FDim9Editable;
                     }
                     field("FDim9 Description"; "FDim9 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 9 Description.';
                     }
                     field(FDim10; FDim10)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 10.';
                         Editable = FDim10Editable;
                     }
                     field("FDim10 Description"; "FDim10 Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Fashion Dimension 10 Description.';
                     }
                 }
             }
         }
         area(factboxes)
         {
-            part(Control1117300138; "Item Picture")
+            part(Control1117300138; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");
             }
             part(Control1901181707; "Model Variants FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No.");
                 Visible = true;
             }
             part(Control1117300010; "Model Assigned Colours FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("No.");
             }
             part(Control1117300018; "Ass. Washing Labels FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("No.");
             }
             part("Quality Checks"; "Quality Check Overview Factbox")
             {
+                ApplicationArea = All;
                 Caption = 'Quality Checks';
                 SubPageLink = "Item No." = FIELD("No.");
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -393,7 +534,9 @@ page 5138671 "Model Card"
                 Caption = '&Model';
                 action(ExtDocsNew)
                 {
+                    ApplicationArea = All;
                     Caption = '&External Documents';
+                    Tooltip = 'External Documents';
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -412,7 +555,9 @@ page 5138671 "Model Card"
                 }
                 action(ExtDocs)
                 {
+                    ApplicationArea = All;
                     Caption = '&External Documents';
+                    Tooltip = 'External Documents';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -431,7 +576,9 @@ page 5138671 "Model Card"
                 }
                 action(ProcessChainNew)
                 {
+                    ApplicationArea = All;
                     Caption = 'Process Chain';
+                    Tooltip = 'Process Chain';
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -456,7 +603,9 @@ page 5138671 "Model Card"
                 }
                 action(ProcessChain)
                 {
+                    ApplicationArea = All;
                     Caption = 'Process Chain';
+                    Tooltip = 'Process Chain';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -467,7 +616,9 @@ page 5138671 "Model Card"
                 }
                 action(PropertiesNew)
                 {
+                    ApplicationArea = All;
                     Caption = '&Properties';
+                    Tooltip = 'Properties';
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -478,7 +629,9 @@ page 5138671 "Model Card"
                 }
                 action(Properties)
                 {
+                    ApplicationArea = All;
                     Caption = '&Properties';
+                    Tooltip = 'Properties';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -489,7 +642,9 @@ page 5138671 "Model Card"
                 }
                 action(MaterialNew)
                 {
+                    ApplicationArea = All;
                     Caption = '&Main Material';
+                    Tooltip = 'Main Material';
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -502,7 +657,9 @@ page 5138671 "Model Card"
                 }
                 action(Material)
                 {
+                    ApplicationArea = All;
                     Caption = '&Main Material';
+                    Tooltip = 'Main Material';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -516,7 +673,9 @@ page 5138671 "Model Card"
                     Image = Category;
                     action(ColourPosNew)
                     {
+                        ApplicationArea = All;
                         Caption = 'Colour &Positions';
+                        Tooltip = 'Colour &Positions';
                         Image = NewSparkle;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -527,7 +686,9 @@ page 5138671 "Model Card"
                     }
                     action(ColourPos)
                     {
+                        ApplicationArea = All;
                         Caption = 'Colour &Positions';
+                        Tooltip = 'Colour Positions';
                         Image = Approve;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -538,7 +699,9 @@ page 5138671 "Model Card"
                     }
                     action(ColourMatrixNew)
                     {
+                        ApplicationArea = All;
                         Caption = 'Colour Matri&x';
+                        Tooltip = 'Colour Matrix';
                         Image = NewSparkle;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -549,7 +712,9 @@ page 5138671 "Model Card"
                     }
                     action(ColourMatrix)
                     {
+                        ApplicationArea = All;
                         Caption = 'Colour Matri&x';
+                        Tooltip = 'Colour Matrix';
                         Image = Approve;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -565,7 +730,9 @@ page 5138671 "Model Card"
                     Image = Column;
                     action(AdmScaleDesignNew)
                     {
+                        ApplicationArea = All;
                         Caption = '&Design';
+                        Tooltip = 'Design';
                         Image = NewSparkle;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -589,7 +756,9 @@ page 5138671 "Model Card"
                     }
                     action(AdmScaleDesign)
                     {
+                        ApplicationArea = All;
                         Caption = '&Design';
+                        Tooltip = 'Design';
                         Image = Approve;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -599,7 +768,9 @@ page 5138671 "Model Card"
                     }
                     action(AdmScaleMonitoringNew)
                     {
-                        Caption = '&Monitoring';
+                        ApplicationArea = All;
+                        Caption = 'Monitoring';
+                        Tooltip = 'Monitoring';
                         Image = NewSparkle;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -614,7 +785,9 @@ page 5138671 "Model Card"
                     }
                     action(AdmScaleMonitoring)
                     {
+                        ApplicationArea = All;
                         Caption = '&Monitoring';
+                        Tooltip = 'Monitoring';
                         Image = Approve;
                         Promoted = true;
                         PromotedCategory = Category4;
@@ -625,7 +798,9 @@ page 5138671 "Model Card"
                 }
                 action(CalcNew)
                 {
-                    Caption = '&Calculation';
+                    ApplicationArea = All;
+                    Caption = 'Calculation';
+                    Tooltip = 'Calculation';
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -650,7 +825,9 @@ page 5138671 "Model Card"
                 }
                 action(Calc)
                 {
+                    ApplicationArea = All;
                     Caption = '&Calculation';
+                    Tooltip = 'Calculation';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -662,10 +839,12 @@ page 5138671 "Model Card"
             }
             group("&Item")
             {
-                Caption = '&Item';
+                Caption = 'Item';
                 action("&Item Card")
                 {
+                    ApplicationArea = All;
                     Caption = '&Item Card';
+                    Tooltip = 'Item Card';
                     Image = ViewPage;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -674,7 +853,9 @@ page 5138671 "Model Card"
                 }
                 action("Show Picture")
                 {
+                    ApplicationArea = All;
                     Caption = 'Show Picture';
+                    Tooltip = 'Show Picture';
                     Image = Picture;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -687,7 +868,9 @@ page 5138671 "Model Card"
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Ledger E&ntries';
+                        Tooltip = 'Ledger E&ntries';
                         Image = ItemLedger;
                         RunObject = Page "Item Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -696,7 +879,9 @@ page 5138671 "Model Card"
                     }
                     action("&Reservation Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Reservation Entries';
+                        Tooltip = '&Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
                         RunPageLink = "Reservation Status" = CONST(Reservation),
@@ -705,7 +890,9 @@ page 5138671 "Model Card"
                     }
                     action("&Phys. Inventory Ledger Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Phys. Inventory Ledger Entries';
+                        Tooltip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -713,7 +900,9 @@ page 5138671 "Model Card"
                     }
                     action("&Value Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&Value Entries';
+                        Tooltip = 'Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -721,7 +910,9 @@ page 5138671 "Model Card"
                     }
                     action("Warehouse Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Warehouse Entries';
+                        Tooltip = 'Warehouse Entries';
                         Image = Warehouse;
                         RunObject = Page "Warehouse Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -729,7 +920,9 @@ page 5138671 "Model Card"
                     }
                     action("Stock Value Entry")
                     {
+                        ApplicationArea = All;
                         Caption = 'Stock Value Entry';
+                        Tooltip = 'Stock Value Entry';
                         Image = CostLedger;
                         RunObject = Page "Stock Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -737,7 +930,9 @@ page 5138671 "Model Card"
                     }
                     action("Item &Tracking Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item &Tracking Entries';
+                        Tooltip = 'Item Tracking Entries';
                         Image = ItemTrackingLedger;
 
                         trigger OnAction()
@@ -749,13 +944,17 @@ page 5138671 "Model Card"
                     }
                     action("Application Worksheet")
                     {
+                        ApplicationArea = All;
                         Caption = 'Application Worksheet';
+                        Tooltip = 'Application Worksheet';
                         Image = ApplicationWorksheet;
                         RunObject = Page "Application Worksheet";
                     }
                     action("Deducer Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Deducer Entries';
+                        Tooltip = 'Deducer Entries';
                         Image = ValueLedger;
                         RunObject = Page "Price Management Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -763,14 +962,18 @@ page 5138671 "Model Card"
                     }
                     action("Sales Bonus Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Bonus Entries';
+                        Tooltip = 'Sales Bonus Entries';
                         Image = EntriesList;
                         RunObject = Page "Sales Bonus Entries";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("Correction Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Correction Entries';
+                        Tooltip = 'Correction Entries';
                         Image = EntriesList;
                         RunObject = Page "Correction Entry Item";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -783,7 +986,9 @@ page 5138671 "Model Card"
                     Image = Statistics;
                     action(Action1117300147)
                     {
+                        ApplicationArea = All;
                         Caption = 'Statistics';
+                        Tooltip = 'Statistics';
                         Image = Statistics;
                         Promoted = true;
                         PromotedCategory = Category5;
@@ -799,7 +1004,9 @@ page 5138671 "Model Card"
                     }
                     action("Entry Statistics")
                     {
+                        ApplicationArea = All;
                         Caption = 'Entry Statistics';
+                        Tooltip = 'Entry Statistics';
                         Image = EntryStatistics;
                         RunObject = Page "Item Entry Statistics";
                         RunPageLink = "No." = FIELD("No."),
@@ -812,7 +1019,9 @@ page 5138671 "Model Card"
                     }
                     action("T&urnover")
                     {
+                        ApplicationArea = All;
                         Caption = 'T&urnover';
+                        Tooltip = 'Turnover';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
                         RunPageLink = "No." = FIELD("No."),
@@ -829,7 +1038,9 @@ page 5138671 "Model Card"
                     Image = Inventory;
                     action("Items by Location")
                     {
+                        ApplicationArea = All;
                         Caption = 'Items by Location';
+                        Tooltip = 'Items by Location';
                         Image = ItemAvailbyLoc;
 
                         trigger OnAction()
@@ -842,7 +1053,9 @@ page 5138671 "Model Card"
                     }
                     action("Items by colours and sizes")
                     {
+                        ApplicationArea = All;
                         Caption = 'Items by colours and sizes';
+                        Tooltip = 'Items by colours and sizes';
                         Image = ItemTrackingLines;
                         Promoted = true;
                         PromotedCategory = Category5;
@@ -852,7 +1065,9 @@ page 5138671 "Model Card"
                     }
                     action("Advanced Inventory Information")
                     {
+                        ApplicationArea = All;
                         Caption = 'Advanced Inventory Information';
+                        Tooltip = 'Advanced Inventory Information';
                         Image = ItemTracing;
                         Promoted = true;
                         PromotedCategory = Category5;
@@ -873,7 +1088,9 @@ page 5138671 "Model Card"
                     Image = AvailableToPromise;
                     action("<Action110>")
                     {
+                        ApplicationArea = All;
                         Caption = 'Event';
+                        Tooltip = 'Event';
                         Image = "Event";
 
                         trigger OnAction()
@@ -883,7 +1100,9 @@ page 5138671 "Model Card"
                     }
                     action(Period)
                     {
+                        ApplicationArea = All;
                         Caption = 'Period';
+                        Tooltip = 'Period';
                         Image = ItemAvailabilitybyPeriod;
                         RunObject = Page "Item Availability by Periods";
                         RunPageLink = "No." = FIELD("No."),
@@ -895,7 +1114,9 @@ page 5138671 "Model Card"
                     }
                     action("Item Variant")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Variant';
+                        Tooltip = 'Item Variant';
                         Image = ItemAvailability;
                         RunObject = Page "Item Availability by Variant";
                         RunPageLink = "No." = FIELD("No."),
@@ -907,7 +1128,9 @@ page 5138671 "Model Card"
                     }
                     action(Location)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
+                        Tooltip = 'Location';
                         Image = ItemAvailbyLoc;
                         RunObject = Page "Item Availability by Location";
                         RunPageLink = "No." = FIELD("No."),
@@ -919,7 +1142,9 @@ page 5138671 "Model Card"
                     }
                     action("BOM Level")
                     {
+                        ApplicationArea = All;
                         Caption = 'BOM Level';
+                        Tooltip = 'BOM Level';
                         Image = BOMLevel;
 
                         trigger OnAction()
@@ -929,7 +1154,9 @@ page 5138671 "Model Card"
                     }
                     action(Timeline)
                     {
+                        ApplicationArea = All;
                         Caption = 'Timeline';
+                        Tooltip = 'Timeline';
                         Image = Timeline;
 
                         trigger OnAction()
@@ -939,7 +1166,9 @@ page 5138671 "Model Card"
                     }
                     action(Calculated)
                     {
+                        ApplicationArea = All;
                         Caption = 'Calculated';
+                        Tooltip = 'Calculated';
                         Image = ItemAvailability;
                         Promoted = true;
                         PromotedCategory = Category5;
@@ -949,7 +1178,9 @@ page 5138671 "Model Card"
                     }
                     action("<Item Availibility Matrix>")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Availibility Matrix';
+                        Tooltip = 'Item Availibility Matrix';
                         Image = CalculateLines;
                         Promoted = true;
                         PromotedCategory = Category5;
@@ -966,7 +1197,9 @@ page 5138671 "Model Card"
                 }
                 action("Co&mments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Co&mments';
+                    Tooltip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Item),
@@ -978,21 +1211,27 @@ page 5138671 "Model Card"
                     Image = ViewDetails;
                     action(Colours)
                     {
+                        ApplicationArea = All;
                         Caption = 'Colours';
+                        Tooltip = 'Colours';
                         Image = Category;
                         RunObject = Page "Assigned Colours";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("Size Runs")
                     {
+                        ApplicationArea = All;
                         Caption = 'Size Runs';
+                        Tooltip = 'Size Runs';
                         Image = ShowMatrix;
                         RunObject = Page "Assigned Size Runs";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action(Lots)
                     {
+                        ApplicationArea = All;
                         Caption = 'Lots';
+                        Tooltip = 'Lots';
                         Image = Lot;
                         RunObject = Page "Lot List";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1000,7 +1239,9 @@ page 5138671 "Model Card"
                     }
                     action("Ident Nos.")
                     {
+                        ApplicationArea = All;
                         Caption = 'Ident Nos.';
+                        Tooltip = 'Ident Nos.';
                         Image = SerialNo;
                         RunObject = Page "Ident Numbers List";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1008,7 +1249,9 @@ page 5138671 "Model Card"
                     }
                     action(EAN)
                     {
+                        ApplicationArea = All;
                         Caption = 'EAN';
+                        Tooltip = 'EAN';
                         Image = BarCode;
                         RunObject = Page "EAN List";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1016,7 +1259,9 @@ page 5138671 "Model Card"
                     }
                     action("&Oversizes")
                     {
+                        ApplicationArea = All;
                         Caption = '&Oversizes';
+                        Tooltip = 'Oversizes';
                         Image = Segment;
                         RunObject = Page "Item Oversizes";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1024,7 +1269,9 @@ page 5138671 "Model Card"
                     }
                     action("Retail Actions")
                     {
+                        ApplicationArea = All;
                         Caption = 'Retail Actions';
+                        Tooltip = 'Retail Actions';
                         Image = "Action";
                         RunObject = Page "Retail Actions";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1032,28 +1279,36 @@ page 5138671 "Model Card"
                     }
                     action("&Units of Measure")
                     {
+                        ApplicationArea = All;
                         Caption = '&Units of Measure';
+                        Tooltip = 'Units of Measure';
                         Image = UnitOfMeasure;
                         RunObject = Page "Item Units of Measure";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("Va&riants")
                     {
+                        ApplicationArea = All;
                         Caption = 'Va&riants';
+                        Tooltip = 'Item Variants';
                         Image = ItemVariant;
                         RunObject = Page "Item Variants";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("Washing Labels")
                     {
+                        ApplicationArea = All;
                         Caption = 'Washing Labels';
+                        Tooltip = 'Washing Labels';
                         Image = Picture;
                         RunObject = Page "Assigned Washing Labels";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("&Keep in Stock Quantities")
                     {
+                        ApplicationArea = All;
                         Caption = '&Keep in Stock Quantities';
+                        Tooltip = 'Keep in Stock Quantities';
                         Image = SKU;
                         RunObject = Page "Keep in Stock Quantity List";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1061,14 +1316,18 @@ page 5138671 "Model Card"
                     }
                     action("Cross Re&ferences")
                     {
+                        ApplicationArea = All;
                         Caption = 'Cross Re&ferences';
+                        Tooltip = 'Cross References';
                         Image = Change;
                         RunObject = Page "Item Cross Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("Substituti&ons")
                     {
+                        ApplicationArea = All;
                         Caption = 'Substituti&ons';
+                        Tooltip = 'Substitutions';
                         Image = ItemSubstitution;
                         RunObject = Page "Item Substitution Entry";
                         RunPageLink = Type = CONST(Item),
@@ -1076,20 +1335,26 @@ page 5138671 "Model Card"
                     }
                     action("Nonstoc&k Items")
                     {
+                        ApplicationArea = All;
                         Caption = 'Nonstoc&k Items';
+                        Tooltip = 'Nonstock Items';
                         Image = NonStockItem;
                         RunObject = Page "Catalog Item List";
                     }
                     action("&Bin Contents")
                     {
+                        ApplicationArea = All;
                         Caption = '&Bin Contents';
+                        Tooltip = 'Bin Contents';
                         Image = BinContent;
                         RunObject = Page "Bin Content";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action(AdvancedTexts)
                     {
+                        ApplicationArea = All;
                         Caption = 'Advanced Texts';
+                        Tooltip = 'Advanced Texts';
                         Image = Text;
 
                         trigger OnAction()
@@ -1109,14 +1374,18 @@ page 5138671 "Model Card"
                     Image = AssemblyOrder;
                     action("Assembly Header")
                     {
+                        ApplicationArea = All;
                         Caption = 'Assembly Header';
+                        Tooltip = 'Assembly Header';
                         Image = AssemblyOrder;
                         RunObject = Page "Assembly Orders";
                         RunPageLink = "Item No." = FIELD("No.");
                     }
                     action("Assembly Lines")
                     {
+                        ApplicationArea = All;
                         Caption = 'Assembly Lines';
+                        Tooltip = 'Assembly Lines';
                         Image = AssemblyOrder;
                         RunObject = Page "Assembly Lines";
                         RunPageLink = "No." = FIELD("No."),
@@ -1126,14 +1395,18 @@ page 5138671 "Model Card"
                 }
                 action(Translations)
                 {
+                    ApplicationArea = All;
                     Caption = 'Translations';
+                    Tooltip = 'Translations';
                     Image = Translations;
                     RunObject = Page "Item Translations";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action(Identifiers)
                 {
+                    ApplicationArea = All;
                     Caption = 'Identifiers';
+                    Tooltip = 'Identifiers';
                     Image = BarCode;
                     RunObject = Page "Item Identifiers";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1146,7 +1419,9 @@ page 5138671 "Model Card"
                 Image = Production;
                 action(Structure)
                 {
+                    ApplicationArea = All;
                     Caption = 'Structure';
+                    Tooltip = 'Structure';
                     Image = Hierarchy;
 
                     trigger OnAction()
@@ -1159,7 +1434,9 @@ page 5138671 "Model Card"
                 }
                 action("Cost Shares")
                 {
+                    ApplicationArea = All;
                     Caption = 'Cost Shares';
+                    Tooltip = 'Cost Shares';
                     Image = CostBudget;
 
                     trigger OnAction()
@@ -1176,14 +1453,18 @@ page 5138671 "Model Card"
                     Image = AssemblyBOM;
                     action(AssemblyBOM)
                     {
+                        ApplicationArea = All;
                         Caption = 'Assembly BOM';
+                        Tooltip = 'Assembly BOM';
                         Image = BOM;
                         RunObject = Page "Assembly BOM";
                         RunPageLink = "Parent Item No." = FIELD("No.");
                     }
                     action("Where-Used")
                     {
+                        ApplicationArea = All;
                         Caption = 'Where-Used';
+                        Tooltip = 'Where-Used';
                         Image = Track;
                         RunObject = Page "Where-Used List";
                         RunPageLink = Type = CONST(Item),
@@ -1192,7 +1473,9 @@ page 5138671 "Model Card"
                     }
                     action("Calc. Stan&dard Cost")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Stan&dard Cost';
+                        Tooltip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -1203,7 +1486,9 @@ page 5138671 "Model Card"
                     }
                     action("Calc. Unit Price")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Unit Price';
+                        Tooltip = 'Calc. Unit Price';
                         Image = SuggestItemPrice;
 
                         trigger OnAction()
@@ -1219,14 +1504,18 @@ page 5138671 "Model Card"
                     Image = Production;
                     action("Production BOM")
                     {
+                        ApplicationArea = All;
                         Caption = 'Production BOM';
+                        Tooltip = 'Production BOM';
                         Image = BOM;
                         RunObject = Page "Production BOM";
                         RunPageLink = "No." = FIELD("Production BOM No.");
                     }
                     action(Action1117300014)
                     {
+                        ApplicationArea = All;
                         Caption = 'Where-Used';
+                        Tooltip = 'Where-Used';
                         Image = "Where-Used";
 
                         trigger OnAction()
@@ -1239,7 +1528,9 @@ page 5138671 "Model Card"
                     }
                     action(Action1117300012)
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc. Stan&dard Cost';
+                        Tooltip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -1256,7 +1547,9 @@ page 5138671 "Model Card"
                 Image = Sales;
                 action(Prices)
                 {
+                    ApplicationArea = All;
                     Caption = 'Prices';
+                    Tooltip = 'Prices';
                     Image = SalesPrices;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1264,13 +1557,17 @@ page 5138671 "Model Card"
                 }
                 action("Export Sales Price List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Export Sales Price List';
+                    Tooltip = 'Export Sales Price List';
                     Image = Export;
                     RunObject = Report "Sales Price List Export";
                 }
                 action("Line Discounts")
                 {
+                    ApplicationArea = All;
                     Caption = 'Line Discounts';
+                    Tooltip = 'Line Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = Type = CONST(Item),
@@ -1279,14 +1576,18 @@ page 5138671 "Model Card"
                 }
                 action("Prepa&yment Percentages")
                 {
+                    ApplicationArea = All;
                     Caption = 'Prepa&yment Percentages';
+                    Tooltip = 'Prepayment Percentages';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Sales Prepayment Percentages";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action("Sales Bonus")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales Bonus';
+                    Tooltip = 'Sales Bonus';
                     Image = TeamSales;
                     RunObject = Page "Sales Bonus Item";
                     RunPageLink = Type = CONST(Item),
@@ -1300,7 +1601,9 @@ page 5138671 "Model Card"
                     Image = Documents;
                     action(Orders)
                     {
+                        ApplicationArea = All;
                         Caption = 'Orders';
+                        Tooltip = 'Orders';
                         Image = "Order";
                         RunObject = Page "Sales Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1309,7 +1612,9 @@ page 5138671 "Model Card"
                     }
                     action("Return Orders")
                     {
+                        ApplicationArea = All;
                         Caption = 'Return Orders';
+                        Tooltip = 'Return Orders';
                         Image = ReturnOrder;
                         RunObject = Page "Sales Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1321,7 +1626,9 @@ page 5138671 "Model Card"
                     }
                     action("Whs. Shipments")
                     {
+                        ApplicationArea = All;
                         Caption = 'Whs. Shipments';
+                        Tooltip = 'Whs. Shipments';
                         Image = ShipmentLines;
                         RunObject = Page "Whse. Shipment Lines";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1334,7 +1641,9 @@ page 5138671 "Model Card"
                     Image = PostBatch;
                     action("Posted Whs. Shipments")
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Whs. Shipments';
+                        Tooltip = 'Posted Whs. Shipments';
                         Image = PostedShipment;
                         Promoted = false;
                         RunObject = Page "Posted Whse. Shipment Lines";
@@ -1342,14 +1651,18 @@ page 5138671 "Model Card"
                     }
                     action("Sales Shipments")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Shipments';
+                        Tooltip = 'Sales Shipments';
                         Image = PostedShipment;
                         RunObject = Page "Posted Sales Shipment Lines";
                         RunPageLink = "No." = FIELD("No.");
                     }
                     action("Posted Invoices")
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Invoices';
+                        Tooltip = 'Posted Invoices';
                         Image = PostedTaxInvoice;
                         Promoted = false;
                         RunObject = Page "Posted Sales Invoice Lines";
@@ -1357,7 +1670,9 @@ page 5138671 "Model Card"
                     }
                     action("Posted Credit Memos")
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
+                        Tooltip = 'Posted Credit Memos';
                         Image = PostedCreditMemo;
                         RunObject = Page "Posted Sales Credit Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
@@ -1370,7 +1685,9 @@ page 5138671 "Model Card"
                 Image = Purchasing;
                 action("Ven&dors")
                 {
+                    ApplicationArea = All;
                     Caption = 'Ven&dors';
+                    Tooltip = 'Vendors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1378,7 +1695,9 @@ page 5138671 "Model Card"
                 }
                 action(Action1117300091)
                 {
+                    ApplicationArea = All;
                     Caption = 'Prices';
+                    Tooltip = 'Prices';
                     Image = ResourcePrice;
                     RunObject = Page "Purchase Prices";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1386,21 +1705,27 @@ page 5138671 "Model Card"
                 }
                 action(Action1117300090)
                 {
+                    ApplicationArea = All;
                     Caption = 'Line Discounts';
+                    Tooltip = 'Line Discounts';
                     Image = LineDiscount;
                     RunObject = Page "Purchase Line Discounts";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action(Action1117300089)
                 {
+                    ApplicationArea = All;
                     Caption = 'Prepa&yment Percentages';
+                    Tooltip = 'Prepayment Percentages';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Purchase Prepmt. Percentages";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
                 action("Pla&nned Delivery Dates")
                 {
+                    ApplicationArea = All;
                     Caption = 'Pla&nned Delivery Dates';
+                    Tooltip = 'Planned Delivery Dates';
                     Image = CalendarWorkcenter;
 
                     trigger OnAction()
@@ -1423,7 +1748,9 @@ page 5138671 "Model Card"
                     Image = Documents;
                     action(Action1117300082)
                     {
+                        ApplicationArea = All;
                         Caption = 'Orders';
+                        Tooltip = 'Orders';
                         Image = Document;
                         RunObject = Page "Purchase Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1432,7 +1759,9 @@ page 5138671 "Model Card"
                     }
                     action(Action1117300081)
                     {
+                        ApplicationArea = All;
                         Caption = 'Return Orders';
+                        Tooltip = 'Return Orders';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
                         RunPageLink = Type = CONST(Item),
@@ -1441,7 +1770,9 @@ page 5138671 "Model Card"
                     }
                     action(Advices)
                     {
+                        ApplicationArea = All;
                         Caption = 'Advices';
+                        Tooltip = 'Advices';
                         Image = ViewDocumentLine;
                         RunObject = Page "Advice Lines";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1449,7 +1780,9 @@ page 5138671 "Model Card"
                     }
                     action("Quality Check Documents")
                     {
+                        ApplicationArea = All;
                         Caption = 'Quality Check Documents';
+                        Tooltip = 'Quality Check Documents';
                         Image = Documents;
                         RunObject = Page "Quality Checks";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1461,14 +1794,18 @@ page 5138671 "Model Card"
                     Image = PostBatch;
                     action("Purchase Receipts")
                     {
+                        ApplicationArea = All;
                         Caption = 'Purchase Receipts';
+                        Tooltip = 'Purchase Receipts';
                         Image = ShipmentLines;
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = "No." = FIELD("No.");
                     }
                     action(Action1117300071)
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Invoices';
+                        Tooltip = 'Posted Invoices';
                         Image = PostedVendorBill;
                         RunObject = Page "Posted Purchase Invoice Lines";
                         RunPageLink = "No." = FIELD("No.");
@@ -1476,14 +1813,18 @@ page 5138671 "Model Card"
                     }
                     action(Action1117300070)
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
+                        Tooltip = 'Posted Credit Memos';
                         Image = PostedCreditMemo;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
                     }
                     action("Posted Advices")
                     {
+                        ApplicationArea = All;
                         Caption = 'Posted Advices';
+                        Tooltip = 'Posted Advices';
                         Image = ViewDocumentLine;
                         RunObject = Page "Posted Advice Lines";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1499,7 +1840,9 @@ page 5138671 "Model Card"
                 Image = "Action";
                 action("C&opy Item")
                 {
+                    ApplicationArea = All;
                     Caption = 'C&opy Item';
+                    Tooltip = 'Copy Item';
                     Image = ItemSubstitution;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -1522,7 +1865,9 @@ page 5138671 "Model Card"
                 }
                 action("Create &Variants")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &Variants';
+                    Tooltip = 'Create Item Variants';
                     Image = ItemVariant;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -1546,7 +1891,9 @@ page 5138671 "Model Card"
                 }
                 action("Create &EAN Numbers")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &EAN Numbers';
+                    Tooltip = 'Create EAN Numbers';
                     Image = BarCode;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Category5;
@@ -1563,7 +1910,9 @@ page 5138671 "Model Card"
                 }
                 action("Create &Lots")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &Lots';
+                    Tooltip = 'Create &Lots';
                     Image = NewLotProperties;
 
                     trigger OnAction()

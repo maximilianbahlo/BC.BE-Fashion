@@ -17,6 +17,8 @@ page 5079232 "Material Picture Part"
         {
             field(Picture; TempTenantMedia_GTT.Content)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Picture.';
             }
         }
     }

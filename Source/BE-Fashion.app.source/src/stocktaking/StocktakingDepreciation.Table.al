@@ -12,6 +12,7 @@ table 5079350 "Stocktaking Depreciation"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -25,6 +26,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(2; "Stocktaking Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
 
             trigger OnValidate()
@@ -35,16 +37,19 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(3; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Division Filter"; Code[10])
         {
+
             Caption = 'Division Filter';
             FieldClass = FlowFilter;
             TableRelation = Division;
         }
         field(5; "Item Category Filter"; Code[20])
         {
+
             Caption = 'Item Category Filter';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             FieldClass = FlowFilter;
@@ -52,6 +57,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(6; "Number of Item Categories"; Integer)
         {
+
             CalcFormula = Count ("Stockt. Depr. Item Category" WHERE("No." = FIELD("No.")));
             Caption = 'Number of Item Categories';
             Editable = false;
@@ -59,6 +65,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(7; Quantity; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory".Quantity WHERE("No." = FIELD("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 0;
@@ -67,6 +74,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value before Depreciation" WHERE("No." = FIELD("No.")));
             Caption = 'Value before Depreciation';
             Editable = false;
@@ -74,6 +82,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value after Depreciation" WHERE("No." = FIELD("No.")));
             Caption = 'Value after Depreciation';
             Editable = false;
@@ -81,6 +90,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(10; "Depreciation Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Depreciation Amount" WHERE("No." = FIELD("No.")));
             Caption = 'Depreciation Amount';
             Editable = false;
@@ -88,6 +98,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(11; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'State';
             Editable = false;
             OptionCaption = 'Open,Prepared,Calculated,Closed';
@@ -103,6 +114,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(12; "No. of Divisions"; Integer)
         {
+
             CalcFormula = Count ("Stockt. Depr. Division" WHERE("No." = FIELD("No.")));
             Caption = 'No. of Divisions';
             Editable = false;
@@ -110,6 +122,7 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             TableRelation = "Item Category";
 
@@ -123,12 +136,14 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(15; "Season Filter"; Code[10])
         {
+
             Caption = 'Season Filter';
             FieldClass = FlowFilter;
             TableRelation = Season;
         }
         field(16; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -136,18 +151,21 @@ table 5079350 "Stocktaking Depreciation"
         }
         field(17; "Calculation Base"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Base';
             OptionCaption = 'Current Inventory,Inventory at Stocktaking Date,Phys. Inventory Ledger Entry';
             OptionMembers = "Current Inventory","Inventory at Stocktaking Date","Phys. Inventory Ledger Entry";
         }
         field(18; "Depreciation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
             OptionCaption = 'Season,Age Group';
             OptionMembers = Season,"Age Group";
         }
         field(19; "Age Group Filter"; Code[10])
         {
+
             Caption = 'Age Group Filter';
             FieldClass = FlowFilter;
             TableRelation = "Stockt. Depr. Age Group";

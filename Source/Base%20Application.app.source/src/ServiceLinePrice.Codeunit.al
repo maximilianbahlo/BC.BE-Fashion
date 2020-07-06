@@ -123,6 +123,7 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
         Resource: Record Resource;
         ServCost: Record "Service Cost";
     begin
+        PriceCalculationBuffer."Price Calculation Method" := ServiceLine."Price Calculation Method";
         case PriceCalculationBuffer."Asset Type" of
             PriceCalculationBuffer."Asset Type"::Item:
                 begin
@@ -226,7 +227,10 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
     begin
         case AmountType of
             AmountType::Discount:
-                ServiceLine.Validate("Line Discount %");
+                begin
+                    ServiceLine.TestField("Allow Line Disc.");
+                    ServiceLine.Validate("Line Discount %");
+                end;
             AmountType::Price:
                 ServiceLine.Validate("Unit Price");
         end;
@@ -234,7 +238,7 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
 
     procedure Update(AmountType: enum "Price Amount Type")
     begin
-        if not IsDiscountAllowed() then
+        if not ServiceLine."Allow Line Disc." then
             ServiceLine."Line Discount %" := 0;
     end;
 }

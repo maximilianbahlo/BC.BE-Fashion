@@ -16,18 +16,22 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 ShowCaption = false;
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
                 }
                 field(ColourValue; Picture)
                 {
+                    ApplicationArea = All;
                     Caption = 'Farbe';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -43,6 +47,7 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 Image = Line;
                 action("&Größenverbrauch")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sizes &Consumption';
                     Image = ConsumptionJournal;
 
@@ -62,6 +67,7 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 Caption = '&Functions';
                 action("&Copy quantities to a colour")
                 {
+                    ApplicationArea = All;
                     Caption = '&Copy quantities to a colour';
                     Image = CopyCostBudget;
 
@@ -77,6 +83,7 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 }
                 action("Copy quantities to &all colours")
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy quantities to &all colours';
                     Image = CopyCosttoGLBudget;
 

@@ -7,13 +7,14 @@ codeunit 5232645 T_5790_ShipAgServices_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5790, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Shipping Agent Services", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Shipping Agent Services"; RunTrigger: Boolean)
     var
         ShippingAgentServicesFcts_LC: Codeunit "Shipping Agent Services Fcts.";
     begin
         // beterna KWE 20.08.2019
-        ShippingAgentServicesFcts_LC.CheckIfDeletionIsAllowed(Rec);
+        if RunTrigger then
+            ShippingAgentServicesFcts_LC.CheckIfDeletionIsAllowed(Rec);
     end;
 }
 

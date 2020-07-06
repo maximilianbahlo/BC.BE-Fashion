@@ -16,39 +16,51 @@ page 5232575 "Sales Prices ListPart"
             {
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
                 }
                 field("Sales Type"; "Sales Type")
                 {
+                    ApplicationArea = All;
                 }
                 field("Sales Code"; "Sales Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Currency Code"; "Currency Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Colour Desription"; "Colour Desription")
                 {
+                    ApplicationArea = All;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
                 }
                 field("Unit Price"; "Unit Price")
                 {
+                    ApplicationArea = All;
                 }
                 field("Price Includes VAT"; "Price Includes VAT")
                 {
+                    ApplicationArea = All;
                 }
             }
         }

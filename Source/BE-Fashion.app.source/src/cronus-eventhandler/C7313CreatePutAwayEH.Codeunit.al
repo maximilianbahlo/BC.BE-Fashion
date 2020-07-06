@@ -7,7 +7,7 @@ codeunit 5407853 C_7313_CreatePutAway_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7313, 'OnBeforeWhseActivLineInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Put-away", 'OnBeforeWhseActivLineInsert', '', false, false)]
     local procedure OnBeforeWhseActivLineInsert(var WarehouseActivityLine: Record "Warehouse Activity Line"; PostedWhseRcptLine: Record "Posted Whse. Receipt Line")
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";

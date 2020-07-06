@@ -25,6 +25,8 @@ page 5138691 "Admeasurement Scale"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -36,17 +38,25 @@ page 5138691 "Admeasurement Scale"
                     }
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Size Run"; "Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Template Name"; "Template Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Template Name.';
 
                         trigger OnValidate()
                         begin
@@ -55,13 +65,19 @@ page 5138691 "Admeasurement Scale"
                     }
                     field("Template Description"; "Template Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Template Description.';
                     }
                     field("Gradin Size Run"; "Gradin Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Gradin Size Run.';
                         Lookup = false;
                     }
                     field("Gradin Reference Size"; "Gradin Reference Size")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Gradin Reference Size.';
                         Lookup = false;
                     }
                 }
@@ -70,35 +86,50 @@ page 5138691 "Admeasurement Scale"
                     ShowCaption = false;
                     field("Version No."; "Version No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Version No.';
                     }
                     field("Active Version"; "Active Version")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Active Version.';
                         Editable = false;
                     }
                     field(Status; Status)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Status.';
                         Editable = false;
                     }
                     field("Creation Date/Time"; "Creation Date/Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
                     field("Created by User"; "Created by User")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creating user.';
                         Editable = false;
                     }
                     field("Last Date/Time Modified"; "Last Date/Time Modified")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
                     field("Last Modified by User"; "Last Modified by User")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Last Modified User.';
                         Editable = false;
                     }
                 }
             }
             part(SubForm; "Admeasurement Scale Line")
             {
+                ApplicationArea = All;
                 Editable = PageEditable_G;
                 SubPageLink = "Document No." = FIELD("No."),
                               "Line Type" = CONST(Admeasurement);
@@ -108,6 +139,7 @@ page 5138691 "Admeasurement Scale"
         {
             part(Control5079201; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138689),
                               "Source Field 1" = FIELD("Item No."),
                               "Source Field 2" = FIELD("Size Run"),
@@ -116,10 +148,12 @@ page 5138691 "Admeasurement Scale"
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -134,14 +168,18 @@ page 5138691 "Admeasurement Scale"
                 Caption = '&Admeasurement Scale';
                 action(Text)
                 {
+                    ApplicationArea = All;
                     Caption = 'Text';
+                    Tooltip = 'Text';
                     Image = Text;
                     RunObject = Page "Admeasurement Scale Text";
                     RunPageLink = "Document No." = FIELD("No.");
                 }
                 action("&External Procedures")
                 {
+                    ApplicationArea = All;
                     Caption = '&External Procedures';
+                    Tooltip = '&External Procedures';
                     Image = ExternalDocument;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -164,7 +202,9 @@ page 5138691 "Admeasurement Scale"
                 Caption = 'F&unctions';
                 action("Create &New Version")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &New Version';
+                    Tooltip = 'Create &New Version';
                     Image = NewDocument;
                     Promoted = true;
                     PromotedIsBig = true;
@@ -178,7 +218,9 @@ page 5138691 "Admeasurement Scale"
                 }
                 action(Release)
                 {
+                    ApplicationArea = All;
                     Caption = 'Release';
+                    Tooltip = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -191,7 +233,9 @@ page 5138691 "Admeasurement Scale"
                 }
                 action("Reset Status")
                 {
+                    ApplicationArea = All;
                     Caption = 'Reset Status';
+                    Tooltip = 'Reset Status';
                     Image = ReOpen;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -206,7 +250,9 @@ page 5138691 "Admeasurement Scale"
             }
             action("&Print")
             {
+                ApplicationArea = All;
                 Caption = '&Print';
+                Tooltip = '&Print';
                 Image = Print;
                 Promoted = true;
                 PromotedCategory = Process;

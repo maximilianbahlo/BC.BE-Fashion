@@ -10,22 +10,26 @@ table 5138683 "Property Definitions"
     {
         field(1; Property; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Property';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Text,Number,Material,Accessoire';
             OptionMembers = Text,Number,Material,Accessoire;
         }
         field(7; "Property Class"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Property Class';
             TableRelation = IF (Type = CONST(Accessoire)) "Accessory Class"
             ELSE

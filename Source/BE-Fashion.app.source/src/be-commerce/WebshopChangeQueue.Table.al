@@ -10,47 +10,57 @@ table 5407556 "Webshop Change Queue"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             Editable = false;
         }
         field(2; "Table ID"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Table ID';
             TableRelation = Object.ID WHERE(Type = CONST(Table));
         }
         field(3; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(4; "Code 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code 2';
         }
         field(5; "Code 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code 3';
         }
         field(6; Date; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Request Date';
             Editable = false;
         }
         field(7; Time; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Request Time';
             Editable = false;
         }
         field(8; Skip; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Skip';
         }
         field(9; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(10; "Webshop Channel Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Webshop Channel".Description WHERE(Code = FIELD("Webshop Channel Code")));
             Caption = 'Webshop Channel Description';
             Editable = false;
@@ -58,21 +68,25 @@ table 5407556 "Webshop Change Queue"
         }
         field(1000; "Sent Count"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sent Count';
             Editable = false;
         }
         field(1001; "Last Date Sent"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Date Sent';
             Editable = false;
         }
         field(1002; "Last Time Sent"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Time Sent';
         }
         field(1003; Name; Text[50])
         {
+
             CalcFormula = Lookup (AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
                                                                            "Object ID" = FIELD("Table ID")));
             Editable = false;
@@ -80,15 +94,18 @@ table 5407556 "Webshop Change Queue"
         }
         field(1004; Request; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Request';
             TableRelation = "HTTP Request Command".Request;
         }
         field(1005; Response; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Response';
         }
         field(1006; "Date Time"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date Time';
         }
     }

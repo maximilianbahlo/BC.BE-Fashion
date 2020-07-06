@@ -17,6 +17,8 @@ page 5079404 "Item Journal Sale"
         {
             field("Current Jnl. Batch Name"; CurrentJnlBatchName_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Jorunal Batch Name.';
                 Caption = 'Batch Name';
                 Lookup = true;
 
@@ -38,53 +40,83 @@ page 5079404 "Item Journal Sale"
                 ShowCaption = false;
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                 }
                 field("Document Date"; "Document Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date.';
                     Visible = false;
                 }
                 field("Entry Type"; "Entry Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry Type.';
                     OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Visible = true;
                 }
                 field("Cash Register No."; "Cash Register No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cash Register No.';
                 }
                 field("Sale Time"; "Sale Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sale Time.';
                 }
                 field("Salespers./Purch. Code"; "Salespers./Purch. Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Salesperson Code or the Purchaser Code.';
                     Visible = false;
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                 }
                 field("Source No."; "Source No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
                 }
                 field("External Document No."; "External Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the External Document No.';
                     Visible = false;
                 }
                 field("Serial No."; "Serial No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Serial No.';
                 }
                 field("Lot No."; "Lot No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot No.';
                 }
                 field("EAN-Code"; "EAN-Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EAN-Code.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
 
                     trigger OnValidate()
                     begin
@@ -94,44 +126,70 @@ page 5079404 "Item Journal Sale"
                 }
                 field("Ident Numbers Type"; "Ident Numbers Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("Unit Amount"; "Unit Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Amount.';
                 }
                 field("Gross Sales Price (LCY)"; "Gross Sales Price (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Sales Price (LCY).';
                 }
                 field("Label Price (LCY)"; "Label Price (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Label Price (LCY).';
                 }
                 field("Realized Gross Sales Price (L."; "Realized Gross Sales Price (L.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Realized Gross Sales Price (LCY).';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension 1 Code.';
                     Visible = false;
                 }
                 field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension 2 Code.';
                     Visible = false;
                 }
                 field("ShortcutDimCode_G[3]"; ShortcutDimCode_G[3])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension Code 3.';
                     CaptionClass = '1,2,3';
                     Visible = false;
 
@@ -147,6 +205,8 @@ page 5079404 "Item Journal Sale"
                 }
                 field("ShortcutDimCode_G[4]"; ShortcutDimCode_G[4])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension Code 4.';
                     CaptionClass = '1,2,4';
                     Visible = false;
 
@@ -162,6 +222,8 @@ page 5079404 "Item Journal Sale"
                 }
                 field("ShortcutDimCode_G[5]"; ShortcutDimCode_G[5])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension Code 5.';
                     CaptionClass = '1,2,5';
                     Visible = false;
 
@@ -177,6 +239,8 @@ page 5079404 "Item Journal Sale"
                 }
                 field("ShortcutDimCode_G[6]"; ShortcutDimCode_G[6])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension Code 6.';
                     CaptionClass = '1,2,6';
                     Visible = false;
 
@@ -192,6 +256,8 @@ page 5079404 "Item Journal Sale"
                 }
                 field("ShortcutDimCode_G[7]"; ShortcutDimCode_G[7])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension Code 7.';
                     CaptionClass = '1,2,7';
                     Visible = false;
 
@@ -207,6 +273,8 @@ page 5079404 "Item Journal Sale"
                 }
                 field("ShortcutDimCode_G[8]"; ShortcutDimCode_G[8])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension Code 8.';
                     CaptionClass = '1,2,8';
                     Visible = false;
 
@@ -222,49 +290,75 @@ page 5079404 "Item Journal Sale"
                 }
                 field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the General Business Posting Group.';
                     Visible = false;
                 }
                 field("Gen. Prod. Posting Group"; "Gen. Prod. Posting Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the General Product Posting Group.';
                     Visible = false;
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                 }
                 field("Unit of Measure Code"; "Unit of Measure Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit of Measure Code.';
                 }
                 field(Amount; Amount)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount.';
                 }
                 field("Indirect Cost %"; "Indirect Cost %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Indirect Cost %.';
                     Visible = false;
                 }
                 field("Unit Cost"; "Unit Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost.';
                 }
                 field("Applies-to Entry"; "Applies-to Entry")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Applies-to Entry.';
                 }
                 field("Applies-from Entry"; "Applies-from Entry")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Applies-from Entry.';
                     Visible = false;
                 }
                 field("Transaction Type"; "Transaction Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transaction Type.';
                     Visible = false;
                 }
                 field("Transport Method"; "Transport Method")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transport Method.';
                     Visible = false;
                 }
                 field("Country/Region Code"; "Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region Code.';
                     Visible = false;
                 }
                 field("Reason Code"; "Reason Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reason Code.';
                     Visible = false;
                 }
             }
@@ -273,6 +367,8 @@ page 5079404 "Item Journal Sale"
                 ShowCaption = false;
                 field("Item Description"; ItemDescription_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                     Caption = 'Item Description';
                     Editable = false;
                 }
@@ -282,10 +378,12 @@ page 5079404 "Item Journal Sale"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -300,7 +398,9 @@ page 5079404 "Item Journal Sale"
                 Caption = '&Line';
                 action(Dimensions)
                 {
+                    ApplicationArea = All;
                     Caption = 'Dimensions';
+                    Tooltip = 'Dimensions';
                     Image = Dimensions;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -314,7 +414,9 @@ page 5079404 "Item Journal Sale"
                 }
                 action("Item &Tracking Lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item &Tracking Lines';
+                    Tooltip = 'Item &Tracking Lines';
                     Image = ItemTrackingLines;
 
                     trigger OnAction()
@@ -328,7 +430,9 @@ page 5079404 "Item Journal Sale"
                 Caption = '&Item';
                 action(Card)
                 {
+                    ApplicationArea = All;
                     Caption = 'Card';
+                    Tooltip = 'Card';
                     Image = EditLines;
                     RunObject = Page "Item Card";
                     RunPageLink = "No." = FIELD("Item No.");
@@ -336,7 +440,9 @@ page 5079404 "Item Journal Sale"
                 }
                 action("Ledger E&ntries")
                 {
+                    ApplicationArea = All;
                     Caption = 'Ledger E&ntries';
+                    Tooltip = 'Ledger E&ntries';
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Item No." = FIELD("Item No.");
                     RunPageView = SORTING("Item No.");
@@ -348,7 +454,9 @@ page 5079404 "Item Journal Sale"
                     Image = Timeline;
                     action("Event")
                     {
+                        ApplicationArea = All;
                         Caption = 'Event';
+                        Tooltip = 'Event';
                         Image = "Event";
 
                         trigger OnAction()
@@ -358,7 +466,9 @@ page 5079404 "Item Journal Sale"
                     }
                     action(Period)
                     {
+                        ApplicationArea = All;
                         Caption = 'Period';
+                        Tooltip = 'Period';
                         Image = Period;
 
                         trigger OnAction()
@@ -368,7 +478,9 @@ page 5079404 "Item Journal Sale"
                     }
                     action(Variant)
                     {
+                        ApplicationArea = All;
                         Caption = 'Variant';
+                        Tooltip = 'Variant';
                         Image = ItemVariant;
 
                         trigger OnAction()
@@ -378,7 +490,9 @@ page 5079404 "Item Journal Sale"
                     }
                     action(Location)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
+                        Tooltip = 'Location';
                         Image = Warehouse;
 
                         trigger OnAction()
@@ -388,7 +502,9 @@ page 5079404 "Item Journal Sale"
                     }
                     action("BOM Level")
                     {
+                        ApplicationArea = All;
                         Caption = 'BOM Level';
+                        Tooltip = 'BOM Level';
 
                         trigger OnAction()
                         begin
@@ -405,13 +521,17 @@ page 5079404 "Item Journal Sale"
                 Caption = 'F&unctions';
                 action("E&xplode BOM")
                 {
+                    ApplicationArea = All;
                     Caption = 'E&xplode BOM';
+                    Tooltip = 'E&xplode BOM';
                     Image = ExplodeBOM;
                     RunObject = Codeunit "Item Jnl.-Explode BOM";
                 }
                 action("&Calculate Whse. Adjustment")
                 {
+                    ApplicationArea = All;
                     Caption = '&Calculate Whse. Adjustment';
+                    Tooltip = '&Calculate Whse. Adjustment';
                     Ellipsis = true;
 
                     trigger OnAction()
@@ -427,7 +547,9 @@ page 5079404 "Item Journal Sale"
                 Caption = 'P&osting';
                 action("Test Report")
                 {
+                    ApplicationArea = All;
                     Caption = 'Test Report';
+                    Tooltip = 'Test Report';
                     Ellipsis = true;
                     Image = TestReport;
 
@@ -438,7 +560,9 @@ page 5079404 "Item Journal Sale"
                 }
                 action("P&ost")
                 {
+                    ApplicationArea = All;
                     Caption = 'P&ost';
+                    Tooltip = 'P&ost';
                     Image = Post;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -454,7 +578,9 @@ page 5079404 "Item Journal Sale"
                 }
                 action("Post and &Print")
                 {
+                    ApplicationArea = All;
                     Caption = 'Post and &Print';
+                    Tooltip = 'Post and &Print';
                     Image = PostPrint;
                     Promoted = true;
                     PromotedCategory = Process;

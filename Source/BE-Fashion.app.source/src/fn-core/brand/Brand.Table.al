@@ -10,20 +10,24 @@ table 5079226 Brand
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'USC 30.11.11 Text => Code, 30.04.2013 Property NotBlank YES';
             NotBlank = true;
         }
         field(2; "Own Brand"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Own Brand';
         }
         field(3; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
         }

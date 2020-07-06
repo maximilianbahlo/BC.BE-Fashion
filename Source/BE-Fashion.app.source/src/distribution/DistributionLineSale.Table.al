@@ -13,6 +13,7 @@ table 5079292 "Distribution Line Sale"
     {
         field(1; "Allocation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             Editable = false;
             OptionCaption = 'Inventory,Receivable';
@@ -20,45 +21,54 @@ table 5079292 "Distribution Line Sale"
         }
         field(2; "Distribution No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(3; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Size,Inventory,Distribute,Lot,Hold,Rest,Branch,Proposal, ,Item,Size Run,Colour,Branch Lot';
             OptionMembers = Size,Inventory,Distribute,Lot,Hold,Rest,Branch,Proposal," ",Item,"Size Run",Colour,"Branch Lot";
         }
         field(4; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(6; Ranking; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Ranking';
         }
         field(7; "Ranking %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Ranking %';
             Editable = false;
         }
         field(8; "Attached to"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Attached to';
         }
         field(9; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(10; "Ranking Total"; Decimal)
         {
+
             CalcFormula = Sum ("Distribution Line Sale".Ranking WHERE("Allocation Type" = FIELD("Allocation Type"),
                                                                       "Distribution No." = FIELD("Distribution No."),
                                                                       "Line Type" = FILTER(Branch),
@@ -69,6 +79,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(11; "Packing Units"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Packing Units';
 
@@ -97,25 +108,30 @@ table 5079292 "Distribution Line Sale"
         }
         field(12; Category; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Category';
             OptionCaption = ' ,F,A,B,L,E,D';
             OptionMembers = " ",F,A,B,L,E,D;
         }
         field(13; "Qty. (Distributed)"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. (Distributed)';
         }
         field(14; "Ship directly"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship directly';
         }
         field(15; "Order Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Order Created';
             Editable = false;
         }
         field(16; "Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Order No.';
             Editable = false;
             TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
@@ -135,6 +151,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(17; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
@@ -142,12 +159,14 @@ table 5079292 "Distribution Line Sale"
         }
         field(18; "Distribute from Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribute from Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(20; "Qty. Proposal"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. Proposal';
 
@@ -163,6 +182,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(21; "Numbers Of Qty. Proposal"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Numbers Of Qty. Proposal';
 
@@ -174,24 +194,29 @@ table 5079292 "Distribution Line Sale"
         }
         field(22; Sorting; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sorting';
         }
         field(23; "Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(24; "Branch No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Branch No.';
             Description = 'BEDAV AD 12.12.09 Table relation';
         }
         field(25; Description; Text[150])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'BEDAV AD 12.12.09 Länge erw.';
         }
         field(26; Lot; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot';
             TableRelation = "Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
 
@@ -202,6 +227,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(27; "Lot Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Quantity';
 
             trigger OnValidate()
@@ -212,6 +238,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(100; "Document Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
             OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
@@ -219,28 +246,33 @@ table 5079292 "Distribution Line Sale"
         }
         field(101; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
             TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
         }
         field(102; "Sell-to Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
             TableRelation = Customer;
         }
         field(103; "Item Allocation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Allocation Type';
             OptionCaption = 'Size,Lot';
             OptionMembers = Size,Lot,Branch;
         }
         field(199; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned" WHERE("Item No." = FIELD("Item No."));
         }
         field(200; "Field 1"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -256,6 +288,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(201; "Field 2"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -271,6 +304,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(202; "Field 3"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -286,6 +320,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(203; "Field 4"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -301,6 +336,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(204; "Field 5"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -316,6 +352,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(205; "Field 6"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -331,6 +368,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(206; "Field 7"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -346,6 +384,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(207; "Field 8"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -361,6 +400,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(208; "Field 9"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -376,6 +416,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(209; "Field 10"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -391,6 +432,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(210; "Field 11"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -406,6 +448,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(211; "Field 12"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -421,6 +464,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(212; "Field 13"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -436,6 +480,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(213; "Field 14"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 14';
 
             trigger OnValidate()
@@ -451,6 +496,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(214; "Field 15"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -466,6 +512,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(215; "Field 16"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -481,6 +528,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(216; "Field 17"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -496,6 +544,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(217; "Field 18"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -511,6 +560,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(218; "Field 19"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -526,6 +576,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(219; "Field 20"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 20';
 
             trigger OnValidate()
@@ -541,6 +592,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(220; "Field 21"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 21';
 
             trigger OnValidate()
@@ -556,6 +608,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(221; "Field 22"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 22';
 
             trigger OnValidate()
@@ -571,6 +624,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(222; "Field 23"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 23';
 
             trigger OnValidate()
@@ -586,6 +640,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(223; "Field 24"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 24';
 
             trigger OnValidate()
@@ -601,6 +656,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(224; "Field 25"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 25';
 
             trigger OnValidate()
@@ -616,6 +672,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(225; "Field 26"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 26';
 
             trigger OnValidate()
@@ -631,6 +688,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(226; "Field 27"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 27';
 
             trigger OnValidate()
@@ -646,6 +704,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(227; "Field 28"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 28';
 
             trigger OnValidate()
@@ -661,6 +720,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(228; "Field 29"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 29';
 
             trigger OnValidate()
@@ -676,6 +736,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(229; "Field 30"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 30';
 
             trigger OnValidate()
@@ -691,6 +752,7 @@ table 5079292 "Distribution Line Sale"
         }
         field(250; "Description 2"; Text[150])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
             Editable = false;
         }

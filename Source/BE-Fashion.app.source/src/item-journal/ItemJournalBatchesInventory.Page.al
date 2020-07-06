@@ -15,33 +15,53 @@ page 5232658 "Item Journal Batches Inventory"
                 ShowCaption = false;
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("No. Series"; "No. Series")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No. Series.';
                 }
                 field("Posting No. Series"; "Posting No. Series")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the posting number series.';
                 }
                 field("Reason Code"; "Reason Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reason Code.';
                 }
                 field("Stockout Warning"; "Stockout Warning")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Stockout Warning.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                 }
                 field("Inventory To Date"; "Inventory To Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory To Date.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
             }
         }
@@ -49,10 +69,12 @@ page 5232658 "Item Journal Batches Inventory"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -64,7 +86,9 @@ page 5232658 "Item Journal Batches Inventory"
         {
             action("Edit Journal")
             {
+                ApplicationArea = All;
                 Caption = 'Edit Journal';
+                Tooltip = 'Edit Journal';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -82,7 +106,9 @@ page 5232658 "Item Journal Batches Inventory"
                 Image = Post;
                 action("Test Report")
                 {
+                    ApplicationArea = All;
                     Caption = 'Test Report';
+                    Tooltip = 'Test Report';
                     Ellipsis = true;
                     Image = TestReport;
 
@@ -93,7 +119,9 @@ page 5232658 "Item Journal Batches Inventory"
                 }
                 action("P&ost")
                 {
+                    ApplicationArea = All;
                     Caption = 'P&ost';
+                    Tooltip = 'P&ost';
                     Image = Post;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -103,7 +131,9 @@ page 5232658 "Item Journal Batches Inventory"
                 }
                 action("Post and &Print")
                 {
+                    ApplicationArea = All;
                     Caption = 'Post and &Print';
+                    Tooltip = 'Post and &Print';
                     Image = PostPrint;
                     Promoted = true;
                     PromotedCategory = Process;

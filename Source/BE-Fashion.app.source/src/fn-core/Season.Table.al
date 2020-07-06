@@ -11,29 +11,35 @@ table 5079230 Season
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Starting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Starting Date';
         }
         field(4; "End Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'End Date';
         }
         field(5; "Season To Compare"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season To Compare';
             TableRelation = Season;
         }
         field(6; "Reduction %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Reduction %';
             DecimalPlaces = 1 : 1;
@@ -42,6 +48,7 @@ table 5079230 Season
         }
         field(9; "Season Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Type';
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;

@@ -17,12 +17,18 @@ page 5232581 "Ass. Washing Labels FactBox"
                 ShowCaption = false;
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
                 field("Washing Label Type"; "Washing Label Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Washing Label Type.';
                 }
                 field("Washing Label Description"; "Washing Label Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Washing Label Description.';
                     Caption = 'Description';
                 }
             }
@@ -38,7 +44,9 @@ page 5232581 "Ass. Washing Labels FactBox"
                 Caption = '&Washing Labels';
                 action("<Action1117300012>")
                 {
+                    ApplicationArea = All;
                     Caption = 'New';
+                    Tooltip = 'New';
                     Image = EditList;
                     RunObject = Page "Assigned Washing Labels";
                     RunPageLink = "Item No." = FIELD("Item No.");
@@ -47,7 +55,9 @@ page 5232581 "Ass. Washing Labels FactBox"
                 }
                 action(Edit)
                 {
+                    ApplicationArea = All;
                     Caption = 'Edit';
+                    Tooltip = 'Edit';
                     Image = EditList;
                     RunObject = Page "Assigned Washing Labels";
                     RunPageLink = "Item No." = FIELD("Item No.");

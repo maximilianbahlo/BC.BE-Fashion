@@ -461,6 +461,7 @@ codeunit 90 "Purch.-Post"
 
             if Invoice then
                 CopyAndCheckItemCharge(PurchHeader);
+            OnCheckAndUpdateOnAfterCopyAndCheckItemCharge(PurchHeader);
 
             if Invoice and not IsCreditDocType then
                 TestField("Due Date");
@@ -778,8 +779,14 @@ codeunit 90 "Purch.-Post"
     local procedure PostItemChargeLine(PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line")
     var
         PurchaseLineBackup: Record "Purchase Line";
+        IsHandled: Boolean;
     begin
         if not (PurchHeader.Invoice and (PurchLine."Qty. to Invoice" <> 0)) then
+            exit;
+
+        IsHandled := false;
+        OnBeforePostItemChargeLine(PurchHeader, PurchLine, IsHandled);
+        if IsHandled then
             exit;
 
         ItemJnlRollRndg := true;
@@ -826,8 +833,12 @@ codeunit 90 "Purch.-Post"
     var
         TempTrackingSpecification: Record "Tracking Specification" temporary;
         TrackingSpecificationExists: Boolean;
+        IsHandled: Boolean;
     begin
-        OnBeforePostItemTrackingLineOnPostPurchLine(PurchHeader, PurchLine);
+        IsHandled := false;
+        OnBeforePostItemTrackingLineOnPostPurchLine(PurchHeader, PurchLine, IsHandled);
+        if IsHandled then
+            exit;
 
         if PurchLine."Prepayment Line" then
             exit;
@@ -1065,7 +1076,13 @@ codeunit 90 "Purch.-Post"
     local procedure PostItemJnlLineItemCharges(PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line"; var OriginalItemJnlLine: Record "Item Journal Line"; ItemShptEntryNo: Integer; var TempTrackingSpecificationChargeAssmt: Record "Tracking Specification" temporary)
     var
         ItemChargePurchLine: Record "Purchase Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostItemJnlLineItemCharges(PurchHeader, PurchLine, IsHandled);
+        if IsHandled then
+            exit;
+
         with PurchLine do begin
             ClearItemChargeAssgntFilter;
             TempItemChargeAssgntPurch.SetCurrentKey(
@@ -2240,6 +2257,7 @@ codeunit 90 "Purch.-Post"
         TotalVATBaseACY: Decimal;
         DeferralAccount: Code[20];
         PurchAccount: Code[20];
+        IsHandled: Boolean;
     begin
         GenPostingSetup.Get(PurchLine."Gen. Bus. Posting Group", PurchLine."Gen. Prod. Posting Group");
         InvoicePostBuffer.PreparePurchase(PurchLine);
@@ -2310,22 +2328,23 @@ codeunit 90 "Purch.-Post"
         DeferralUtilities.AdjustTotalAmountForDeferralsNoBase(
           PurchLine."Deferral Code", AmtToDefer, AmtToDeferACY, TotalAmount, TotalAmountACY);
 
+        IsHandled := false;
         OnBeforeInvoicePostingBufferSetAmounts(
-          PurchLine, TempInvoicePostBuffer, InvoicePostBuffer,
-          TotalVAT, TotalVATACY, TotalAmount, TotalAmountACY, TotalVATBase, TotalVATBaseACY);
-
-        if PurchLine."VAT Calculation Type" = PurchLine."VAT Calculation Type"::"Reverse Charge VAT" then begin
-            if PurchLine."Deferral Code" <> '' then
-                InvoicePostBuffer.SetAmounts(
-                  TotalVAT, TotalVATACY, TotalAmount, TotalAmountACY, PurchLine."VAT Difference", TotalVATBase, TotalVATBaseACY)
-            else
-                InvoicePostBuffer.SetAmountsNoVAT(TotalAmount, TotalAmountACY, PurchLine."VAT Difference")
-        end else
-            if (not PurchLine."Use Tax") or (PurchLine."VAT Calculation Type" <> PurchLine."VAT Calculation Type"::"Sales Tax") then
-                InvoicePostBuffer.SetAmounts(
-                  TotalVAT, TotalVATACY, TotalAmount, TotalAmountACY, PurchLine."VAT Difference", TotalVATBase, TotalVATBaseACY)
-            else
-                InvoicePostBuffer.SetAmountsNoVAT(TotalAmount, TotalAmountACY, PurchLine."VAT Difference");
+            PurchLine, TempInvoicePostBuffer, InvoicePostBuffer,
+            TotalVAT, TotalVATACY, TotalAmount, TotalAmountACY, TotalVATBase, TotalVATBaseACY, IsHandled);
+        if not IsHandled then
+            if PurchLine."VAT Calculation Type" = PurchLine."VAT Calculation Type"::"Reverse Charge VAT" then begin
+                if PurchLine."Deferral Code" <> '' then
+                    InvoicePostBuffer.SetAmounts(
+                        TotalVAT, TotalVATACY, TotalAmount, TotalAmountACY, PurchLine."VAT Difference", TotalVATBase, TotalVATBaseACY)
+                else
+                    InvoicePostBuffer.SetAmountsNoVAT(TotalAmount, TotalAmountACY, PurchLine."VAT Difference")
+            end else
+                if (not PurchLine."Use Tax") or (PurchLine."VAT Calculation Type" <> PurchLine."VAT Calculation Type"::"Sales Tax") then
+                    InvoicePostBuffer.SetAmounts(
+                        TotalVAT, TotalVATACY, TotalAmount, TotalAmountACY, PurchLine."VAT Difference", TotalVATBase, TotalVATBaseACY)
+                else
+                    InvoicePostBuffer.SetAmountsNoVAT(TotalAmount, TotalAmountACY, PurchLine."VAT Difference");
 
         if PurchLine."VAT Calculation Type" = PurchLine."VAT Calculation Type"::"Sales Tax" then
             InvoicePostBuffer.SetSalesTaxForPurchLine(PurchLine);
@@ -2472,17 +2491,7 @@ codeunit 90 "Purch.-Post"
                         TempVATAmountLineRemainder."Amount Including VAT" +=
                           TempVATAmountLine."Amount Including VAT" * CalcLineAmount / TempVATAmountLine.CalcLineAmount;
                     end;
-                    if "Line Discount %" <> 100 then
-                        "Amount Including VAT" :=
-                          Round(TempVATAmountLineRemainder."Amount Including VAT", Currency."Amount Rounding Precision")
-                    else
-                        "Amount Including VAT" := 0;
-                    Amount :=
-                      Round("Amount Including VAT", Currency."Amount Rounding Precision") -
-                      Round(TempVATAmountLineRemainder."VAT Amount", Currency."Amount Rounding Precision");
-                    "VAT Base Amount" :=
-                      Round(
-                        Amount * (1 - PurchHeader."VAT Base Discount %" / 100), Currency."Amount Rounding Precision");
+                    CalculateAmountsInclVAT(PurchHeader, PurchLine, TempVATAmountLine, TempVATAmountLineRemainder);
                     TempVATAmountLineRemainder."Amount Including VAT" :=
                       TempVATAmountLineRemainder."Amount Including VAT" - "Amount Including VAT";
                     TempVATAmountLineRemainder."VAT Amount" :=
@@ -2514,12 +2523,35 @@ codeunit 90 "Purch.-Post"
                           TempVATAmountLineRemainder."VAT Amount" - "Amount Including VAT" + Amount;
                     end;
 
+                OnDivideAmountOnBeforeTempVATAmountLineRemainderModify(PurchHeader, PurchLine, TempVATAmountLine, TempVATAmountLineRemainder, Currency);
                 TempVATAmountLineRemainder.Modify();
                 if "Deferral Code" <> '' then
                     CalcDeferralAmounts(PurchHeader, PurchLine, OriginalDeferralAmount);
             end;
 
         OnAfterDivideAmount(PurchHeader, PurchLine, QtyType, PurchLineQty, TempVATAmountLine, TempVATAmountLineRemainder);
+    end;
+
+    local procedure CalculateAmountsInclVAT(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCalculateAmountsInclVAT(PurchHeader, PurchLine, TempVATAmountLine, TempVATAmountLineRemainder, Currency, IsHandled);
+        if IsHandled then
+            exit;
+
+        if PurchLine."Line Discount %" <> 100 then
+            PurchLine."Amount Including VAT" :=
+                Round(TempVATAmountLineRemainder."Amount Including VAT", Currency."Amount Rounding Precision")
+        else
+            PurchLine."Amount Including VAT" := 0;
+        PurchLine.Amount :=
+            Round(PurchLine."Amount Including VAT", Currency."Amount Rounding Precision") -
+            Round(TempVATAmountLineRemainder."VAT Amount", Currency."Amount Rounding Precision");
+        PurchLine."VAT Base Amount" :=
+            Round(
+            PurchLine.Amount * (1 - PurchHeader."VAT Base Discount %" / 100), Currency."Amount Rounding Precision");
     end;
 
     local procedure RoundAmount(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; PurchLineQty: Decimal)
@@ -2540,6 +2572,7 @@ codeunit 90 "Purch.-Post"
 
             xPurchLine := PurchLine;
             PurchLineACY := PurchLine;
+            OnRoundAmountOnBeforeCalculateLCYAmounts(xPurchLine, PurchLineACY, PurchHeader);
             if PurchHeader."Currency Code" <> '' then begin
                 if PurchHeader."Posting Date" = 0D then
                     Usedate := WorkDate
@@ -2751,6 +2784,7 @@ codeunit 90 "Purch.-Post"
         PurchLineQty: Decimal;
         BiggestLineNo: Integer;
     begin
+        OnBeforeSumPurchLines2(QtyType, PurchHeader, OldPurchLine, TempVATAmountLine);
         TempVATAmountLineRemainder.DeleteAll();
         OldPurchLine.CalcVATAmountLines(QtyType, PurchHeader, OldPurchLine, TempVATAmountLine);
         with PurchHeader do begin
@@ -2901,7 +2935,7 @@ codeunit 90 "Purch.-Post"
                     BlanketOrderPurchLine.InitOutstanding();
 
                     IsHandled := false;
-                    OnUpdateBlanketOrderLineOnBeforeCheck(BlanketOrderPurchLine, PurchLine, IsHandled);
+                    OnUpdateBlanketOrderLineOnBeforeCheck(BlanketOrderPurchLine, PurchLine, IsHandled, Ship, Receive, Invoice);
                     if not IsHandled then begin
                         if (BlanketOrderPurchLine.Quantity * BlanketOrderPurchLine."Quantity Received" < 0) or
                            (Abs(BlanketOrderPurchLine.Quantity) < Abs(BlanketOrderPurchLine."Quantity Received"))
@@ -2932,7 +2966,7 @@ codeunit 90 "Purch.-Post"
                     BlanketOrderPurchLine."Qty. to Receive (Base)" :=
                       BlanketOrderPurchLine."Quantity (Base)" - BlanketOrderPurchLine."Qty. Received (Base)";
 
-                    OnBeforeBlanketOrderPurchLineModify(BlanketOrderPurchLine, PurchLine);
+                    OnBeforeBlanketOrderPurchLineModify(BlanketOrderPurchLine, PurchLine, Ship, Receive, Invoice);
                     BlanketOrderPurchLine.Modify();
                     OnAfterBlanketOrderPurchLineModify(BlanketOrderPurchLine, PurchLine, Ship, Receive, Invoice);
                 end;
@@ -3073,7 +3107,7 @@ codeunit 90 "Purch.-Post"
         Contact: Record Contact;
     begin
         if not PreviewMode then
-            PurchaseHeader.OnCheckPurchasePostRestrictions;
+            PurchaseHeader.CheckPurchasePostRestrictions();
 
         Vendor.Get(PurchaseHeader."Buy-from Vendor No.");
         Vendor.CheckBlockedVendOnDocs(Vendor, true);
@@ -3302,10 +3336,8 @@ codeunit 90 "Purch.-Post"
     local procedure CopyAndCheckItemCharge(PurchHeader: Record "Purchase Header")
     var
         TempPurchLine: Record "Purchase Line" temporary;
-        PurchLine: Record "Purchase Line";
         InvoiceEverything: Boolean;
         AssignError: Boolean;
-        QtyNeeded: Decimal;
     begin
         TempItemChargeAssgntPurch.Reset();
         TempItemChargeAssgntPurch.DeleteAll();
@@ -3323,94 +3355,7 @@ codeunit 90 "Purch.-Post"
             if FindSet then
                 repeat
                     OnCopyAndCheckItemChargeOnBeforeLoop(TempPurchLine, PurchHeader);
-                    TestField("Job No.", '');
-                    if PurchHeader.Invoice and
-                       ("Qty. to Receive" + "Return Qty. to Ship" <> 0) and
-                       ((PurchHeader.Ship or PurchHeader.Receive) or
-                        (Abs("Qty. to Invoice") >
-                         Abs("Qty. Rcd. Not Invoiced" + "Qty. to Receive") +
-                         Abs("Ret. Qty. Shpd Not Invd.(Base)" + "Return Qty. to Ship")))
-                    then
-                        TestField("Line Amount");
-
-                    if not PurchHeader.Receive then
-                        "Qty. to Receive" := 0;
-                    if not PurchHeader.Ship then
-                        "Return Qty. to Ship" := 0;
-                    if Abs("Qty. to Invoice") >
-                       Abs("Quantity Received" + "Qty. to Receive" +
-                         "Return Qty. Shipped" + "Return Qty. to Ship" -
-                         "Quantity Invoiced")
-                    then
-                        "Qty. to Invoice" :=
-                          "Quantity Received" + "Qty. to Receive" +
-                          "Return Qty. Shipped (Base)" + "Return Qty. to Ship (Base)" -
-                          "Quantity Invoiced";
-
-                    CalcFields("Qty. to Assign", "Qty. Assigned");
-                    if Abs("Qty. to Assign" + "Qty. Assigned") >
-                       Abs("Qty. to Invoice" + "Quantity Invoiced")
-                    then begin
-                        AdjustQtyToAssignForPurchLine(TempPurchLine);
-
-                        CalcFields("Qty. to Assign", "Qty. Assigned");
-                        if Abs("Qty. to Assign" + "Qty. Assigned") >
-                           Abs("Qty. to Invoice" + "Quantity Invoiced")
-                        then
-                            Error(CannotAssignMoreErr,
-                              "Qty. to Invoice" + "Quantity Invoiced" - "Qty. Assigned",
-                              FieldCaption("Document Type"), "Document Type",
-                              FieldCaption("Document No."), "Document No.",
-                              FieldCaption("Line No."), "Line No.");
-
-                        CopyItemChargeForPurchLine(TempItemChargeAssgntPurch, TempPurchLine);
-                    end;
-                    if Quantity = "Qty. to Invoice" + "Quantity Invoiced" then begin
-                        if "Qty. to Assign" <> 0 then
-                            if Quantity = "Quantity Invoiced" then begin
-                                TempItemChargeAssgntPurch.SetRange("Document Line No.", "Line No.");
-                                TempItemChargeAssgntPurch.SetRange("Applies-to Doc. Type", "Document Type");
-                                if TempItemChargeAssgntPurch.FindSet() then
-                                    repeat
-                                        PurchLine.Get(
-                                          TempItemChargeAssgntPurch."Applies-to Doc. Type",
-                                          TempItemChargeAssgntPurch."Applies-to Doc. No.",
-                                          TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
-                                        if PurchLine.Quantity = PurchLine."Quantity Invoiced" then
-                                            Error(CannotAssignInvoicedErr, PurchLine.TableCaption,
-                                              PurchLine.FieldCaption("Document Type"), PurchLine."Document Type",
-                                              PurchLine.FieldCaption("Document No."), PurchLine."Document No.",
-                                              PurchLine.FieldCaption("Line No."), PurchLine."Line No.");
-                                    until TempItemChargeAssgntPurch.Next() = 0;
-                            end;
-                        if Quantity <> "Qty. to Assign" + "Qty. Assigned" then
-                            AssignError := true;
-                    end;
-
-                    if ("Qty. to Assign" + "Qty. Assigned") < ("Qty. to Invoice" + "Quantity Invoiced") then
-                        Error(MustAssignItemChargeErr, "No.");
-
-                    // check if all ILEs exist
-                    QtyNeeded := "Qty. to Assign";
-                    TempItemChargeAssgntPurch.SetRange("Document Line No.", "Line No.");
-                    if TempItemChargeAssgntPurch.FindSet() then
-                        repeat
-                            if (TempItemChargeAssgntPurch."Applies-to Doc. Type" <> "Document Type") or
-                               (TempItemChargeAssgntPurch."Applies-to Doc. No." <> "Document No.")
-                            then
-                                QtyNeeded := QtyNeeded - TempItemChargeAssgntPurch."Qty. to Assign"
-                            else begin
-                                PurchLine.Get(
-                                  TempItemChargeAssgntPurch."Applies-to Doc. Type",
-                                  TempItemChargeAssgntPurch."Applies-to Doc. No.",
-                                  TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
-                                if ItemLedgerEntryExist(PurchLine, PurchHeader.Receive or PurchHeader.Ship) then
-                                    QtyNeeded := QtyNeeded - TempItemChargeAssgntPurch."Qty. to Assign";
-                            end;
-                        until TempItemChargeAssgntPurch.Next() = 0;
-
-                    if QtyNeeded <> 0 then
-                        Error(CannotInvoiceItemChargeErr, "No.");
+                    CopyAndCheckItemChargeTempPurchLine(PurchHeader, TempPurchLine, AssignError);
                 until Next() = 0;
 
             // Check purchlines
@@ -3438,6 +3383,107 @@ codeunit 90 "Purch.-Post"
             if InvoiceEverything and AssignError then
                 Error(MustAssignErr);
         end;
+    end;
+
+    local procedure CopyAndCheckItemChargeTempPurchLine(PurchHeader: Record "Purchase Header"; TempPurchLine: Record "Purchase Line" temporary; var AssignError: Boolean)
+    var
+        PurchLine: Record "Purchase Line";
+        QtyNeeded: Decimal;
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCopyAndCheckItemChargeTempPurchLine(PurchHeader, TempPurchLine, TempItemChargeAssgntPurch, IsHandled);
+        if IsHandled then
+            exit;
+
+        TempPurchLine.TestField("Job No.", '');
+        if PurchHeader.Invoice and
+           (TempPurchLine."Qty. to Receive" + TempPurchLine."Return Qty. to Ship" <> 0) and
+           ((PurchHeader.Ship or PurchHeader.Receive) or
+            (Abs(TempPurchLine."Qty. to Invoice") >
+             Abs(TempPurchLine."Qty. Rcd. Not Invoiced" + TempPurchLine."Qty. to Receive") +
+             Abs(TempPurchLine."Ret. Qty. Shpd Not Invd.(Base)" + TempPurchLine."Return Qty. to Ship")))
+        then
+            TempPurchLine.TestField("Line Amount");
+
+        if not PurchHeader.Receive then
+            TempPurchLine."Qty. to Receive" := 0;
+        if not PurchHeader.Ship then
+            TempPurchLine."Return Qty. to Ship" := 0;
+        if Abs(TempPurchLine."Qty. to Invoice") >
+           Abs(TempPurchLine."Quantity Received" + TempPurchLine."Qty. to Receive" +
+             TempPurchLine."Return Qty. Shipped" + TempPurchLine."Return Qty. to Ship" -
+             TempPurchLine."Quantity Invoiced")
+        then
+            TempPurchLine."Qty. to Invoice" :=
+              TempPurchLine."Quantity Received" + TempPurchLine."Qty. to Receive" +
+              TempPurchLine."Return Qty. Shipped (Base)" + TempPurchLine."Return Qty. to Ship (Base)" -
+              TempPurchLine."Quantity Invoiced";
+
+        TempPurchLine.CalcFields("Qty. to Assign", "Qty. Assigned");
+        if Abs(TempPurchLine."Qty. to Assign" + TempPurchLine."Qty. Assigned") >
+           Abs(TempPurchLine."Qty. to Invoice" + TempPurchLine."Quantity Invoiced")
+        then begin
+            AdjustQtyToAssignForPurchLine(TempPurchLine);
+
+            TempPurchLine.CalcFields("Qty. to Assign", "Qty. Assigned");
+            if Abs(TempPurchLine."Qty. to Assign" + TempPurchLine."Qty. Assigned") >
+               Abs(TempPurchLine."Qty. to Invoice" + TempPurchLine."Quantity Invoiced")
+            then
+                Error(CannotAssignMoreErr,
+                  TempPurchLine."Qty. to Invoice" + TempPurchLine."Quantity Invoiced" - TempPurchLine."Qty. Assigned",
+                  TempPurchLine.FieldCaption("Document Type"), TempPurchLine."Document Type",
+                  TempPurchLine.FieldCaption("Document No."), TempPurchLine."Document No.",
+                  TempPurchLine.FieldCaption("Line No."), TempPurchLine."Line No.");
+
+            CopyItemChargeForPurchLine(TempItemChargeAssgntPurch, TempPurchLine);
+        end;
+        if TempPurchLine.Quantity = TempPurchLine."Qty. to Invoice" + TempPurchLine."Quantity Invoiced" then begin
+            if TempPurchLine."Qty. to Assign" <> 0 then
+                if TempPurchLine.Quantity = TempPurchLine."Quantity Invoiced" then begin
+                    TempItemChargeAssgntPurch.SetRange("Document Line No.", TempPurchLine."Line No.");
+                    TempItemChargeAssgntPurch.SetRange("Applies-to Doc. Type", TempPurchLine."Document Type");
+                    if TempItemChargeAssgntPurch.FindSet() then
+                        repeat
+                            PurchLine.Get(
+                              TempItemChargeAssgntPurch."Applies-to Doc. Type",
+                              TempItemChargeAssgntPurch."Applies-to Doc. No.",
+                              TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                            if PurchLine.Quantity = PurchLine."Quantity Invoiced" then
+                                Error(CannotAssignInvoicedErr, PurchLine.TableCaption,
+                                  PurchLine.FieldCaption("Document Type"), PurchLine."Document Type",
+                                  PurchLine.FieldCaption("Document No."), PurchLine."Document No.",
+                                  PurchLine.FieldCaption("Line No."), PurchLine."Line No.");
+                        until TempItemChargeAssgntPurch.Next() = 0;
+                end;
+            if TempPurchLine.Quantity <> TempPurchLine."Qty. to Assign" + TempPurchLine."Qty. Assigned" then
+                AssignError := true;
+        end;
+
+        if (TempPurchLine."Qty. to Assign" + TempPurchLine."Qty. Assigned") < (TempPurchLine."Qty. to Invoice" + TempPurchLine."Quantity Invoiced") then
+            Error(MustAssignItemChargeErr, TempPurchLine."No.");
+
+        // check if all ILEs exist
+        QtyNeeded := TempPurchLine."Qty. to Assign";
+        TempItemChargeAssgntPurch.SetRange("Document Line No.", TempPurchLine."Line No.");
+        if TempItemChargeAssgntPurch.FindSet() then
+            repeat
+                if (TempItemChargeAssgntPurch."Applies-to Doc. Type" <> TempPurchLine."Document Type") or
+                   (TempItemChargeAssgntPurch."Applies-to Doc. No." <> TempPurchLine."Document No.")
+                then
+                    QtyNeeded := QtyNeeded - TempItemChargeAssgntPurch."Qty. to Assign"
+                else begin
+                    PurchLine.Get(
+                      TempItemChargeAssgntPurch."Applies-to Doc. Type",
+                      TempItemChargeAssgntPurch."Applies-to Doc. No.",
+                      TempItemChargeAssgntPurch."Applies-to Doc. Line No.");
+                    if ItemLedgerEntryExist(PurchLine, PurchHeader.Receive or PurchHeader.Ship) then
+                        QtyNeeded := QtyNeeded - TempItemChargeAssgntPurch."Qty. to Assign";
+                end;
+            until TempItemChargeAssgntPurch.Next() = 0;
+
+        if QtyNeeded <> 0 then
+            Error(CannotInvoiceItemChargeErr, TempPurchLine."No.");
     end;
 
     local procedure CopyItemChargeForPurchLine(var TempItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)" temporary; PurchaseLine: Record "Purchase Line")
@@ -3659,11 +3705,10 @@ codeunit 90 "Purch.-Post"
         end;
     end;
 
-    local procedure WhseHandlingRequired(PurchLine: Record "Purchase Line"): Boolean
+    local procedure WhseHandlingRequired(PurchLine: Record "Purchase Line") Required: Boolean
     var
         WhseSetup: Record "Warehouse Setup";
         IsHandled: Boolean;
-        Required: Boolean;
     begin
         IsHandled := false;
         OnBeforeWhseHandlingRequired(PurchLine, Required, IsHandled);
@@ -3929,7 +3974,7 @@ codeunit 90 "Purch.-Post"
             PurchLine."Line Amount" := PurchLine."Line Amount" - PurchLineToPost."Line Amount";
             PurchLine.Quantity := PurchLine.Quantity - QtyToAssign;
 
-            OnPostItemChargeOnBeforePostItemJnlLine(PurchLineToPost, PurchLine, QtyToAssign);
+            OnPostItemChargeOnBeforePostItemJnlLine(PurchLineToPost, PurchLine, QtyToAssign, TempItemChargeAssgntPurch);
 
             PostItemJnlLine(
               PurchHeader, PurchLineToPost, 0, 0, QuantityBase, QuantityBase,
@@ -4523,7 +4568,7 @@ codeunit 90 "Purch.-Post"
 
             CopyDocumentFields(GenJnlLineDocType, GenJnlLineDocNo, GenJnlLineExtDocNo, SrcCode, PurchHeader."Posting No. Series");
 
-            Validate("Account Type", "Account Type"::"IC Partner");
+            "Account Type" := "Account Type"::"IC Partner";
             Validate("Account No.", PurchLine."IC Partner Code");
             "Source Currency Code" := PurchHeader."Currency Code";
             "Source Currency Amount" := Amount;
@@ -5411,7 +5456,13 @@ codeunit 90 "Purch.-Post"
         ReturnShptLine: Record "Return Shipment Line";
         WhseRcptLine: Record "Warehouse Receipt Line";
         WhseShptLine: Record "Warehouse Shipment Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInsertReturnShipmentLine(ReturnShptHeader, PurchLine, CostBaseAmount, IsHandled);
+        if IsHandled then
+            exit;
+
         ReturnShptLine.InitFromPurchLine(ReturnShptHeader, xPurchLine);
         ReturnShptLine."Quantity Invoiced" := -RemQtyToBeInvoiced;
         ReturnShptLine."Qty. Invoiced (Base)" := -RemQtyToBeInvoicedBase;
@@ -5651,7 +5702,7 @@ codeunit 90 "Purch.-Post"
                              StrSubstNo(PostedInvoiceFromSameTransactionQst, PurchInvHeader."No.", "No."), true)
                         then
                             Error('');
-                    if "Your Reference" <> '' then begin
+                    if ("Your Reference" <> '') and (StrLen("Your Reference") <= MaxStrLen(PurchInvHeader."Order No.")) then begin
                         PurchInvHeader.Reset();
                         PurchInvHeader.SetRange("Order No.", "Your Reference");
                         PurchInvHeader.SetRange("Buy-from Vendor No.", "Buy-from Vendor No.");
@@ -5902,6 +5953,7 @@ codeunit 90 "Purch.-Post"
 
     local procedure RunItemJnlPostLineWithReservation(var ItemJnlLineToPost: Record "Item Journal Line"; var ReservationEntry: Record "Reservation Entry")
     begin
+        OnBeforeRunItemJnlPostLineWithReservation(ItemJnlLineToPost);
         ItemJnlPostLine.RunPostWithReservation(ItemJnlLineToPost, ReservationEntry);
     end;
 
@@ -5972,6 +6024,7 @@ codeunit 90 "Purch.-Post"
     var
         GenJnlLine: Record "Gen. Journal Line";
     begin
+        OnBeforePostInvoicePostBufferLine(PurchHeader, InvoicePostBuffer);
         with GenJnlLine do begin
             InitNewLine(
               PurchHeader."Posting Date", PurchHeader."Document Date", InvoicePostBuffer."Entry Description",
@@ -6117,12 +6170,14 @@ codeunit 90 "Purch.-Post"
         TotalVATACY := PurchLineACY."Amount Including VAT" - PurchLineACY.Amount;
         TotalAmount := PurchLine.Amount;
         TotalAmountACY := PurchLineACY.Amount;
+        OnAfterInitVATAmounts(PurchLine, PurchLineACY, TotalVAT, TotalVATACY, TotalAmount, TotalAmountACY);
     end;
 
     local procedure InitVATBase(PurchLine: Record "Purchase Line"; var TotalVATBase: Decimal; var TotalVATBaseACY: Decimal)
     begin
         TotalVATBase := PurchLine."VAT Base Amount";
         TotalVATBaseACY := PurchLineACY."VAT Base Amount";
+        OnAfterInitVATBase(PurchLine, PurchLineACY, TotalVATBase, TotalVATBaseACY);
     end;
 
     local procedure InitAmounts(PurchLine: Record "Purchase Line"; var TotalVAT: Decimal; var TotalVATACY: Decimal; var TotalAmount: Decimal; var TotalAmountACY: Decimal; var AmtToDefer: Decimal; var AmtToDeferACY: Decimal; var DeferralAccount: Code[20])
@@ -6233,8 +6288,6 @@ codeunit 90 "Purch.-Post"
 
     local procedure PostInvoicePostingBuffer(PurchHeader: Record "Purchase Header"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary)
     var
-        VATPostingSetup: Record "VAT Posting Setup";
-        CurrExchRate: Record "Currency Exchange Rate";
         LineCount: Integer;
         GLEntryNo: Integer;
     begin
@@ -6247,37 +6300,7 @@ codeunit 90 "Purch.-Post"
                 if GuiAllowed and not HideProgressWindow then
                     Window.Update(3, LineCount);
 
-                case TempInvoicePostBuffer."VAT Calculation Type" of
-                    TempInvoicePostBuffer."VAT Calculation Type"::"Reverse Charge VAT":
-                        begin
-                            VATPostingSetup.Get(
-                              TempInvoicePostBuffer."VAT Bus. Posting Group", TempInvoicePostBuffer."VAT Prod. Posting Group");
-                            OnPostInvoicePostingBufferOnAfterVATPostingSetupGet(VATPostingSetup);
-                            TempInvoicePostBuffer."VAT Amount" :=
-                              Round(
-                                TempInvoicePostBuffer."VAT Base Amount" *
-                                (1 - PurchHeader."VAT Base Discount %" / 100) * VATPostingSetup."VAT %" / 100);
-                            TempInvoicePostBuffer."VAT Amount (ACY)" :=
-                              Round(
-                                TempInvoicePostBuffer."VAT Base Amount (ACY)" * (1 - PurchHeader."VAT Base Discount %" / 100) *
-                                VATPostingSetup."VAT %" / 100, Currency."Amount Rounding Precision");
-                        end;
-                    TempInvoicePostBuffer."VAT Calculation Type"::"Sales Tax":
-                        if TempInvoicePostBuffer."Use Tax" then begin
-                            TempInvoicePostBuffer."VAT Amount" :=
-                              Round(
-                                SalesTaxCalculate.CalculateTax(
-                                  TempInvoicePostBuffer."Tax Area Code", TempInvoicePostBuffer."Tax Group Code",
-                                  TempInvoicePostBuffer."Tax Liable", PurchHeader."Posting Date",
-                                  TempInvoicePostBuffer.Amount, TempInvoicePostBuffer.Quantity, 0));
-                            if GLSetup."Additional Reporting Currency" <> '' then
-                                TempInvoicePostBuffer."VAT Amount (ACY)" :=
-                                  CurrExchRate.ExchangeAmtLCYToFCY(
-                                    PurchHeader."Posting Date", GLSetup."Additional Reporting Currency",
-                                    TempInvoicePostBuffer."VAT Amount", 0);
-                        end;
-                end;
-
+                CalculateVATAmountInBuffer(PurchHeader, TempInvoicePostBuffer);
                 GLEntryNo := PostInvoicePostBufferLine(PurchHeader, TempInvoicePostBuffer);
 
                 if (TempInvoicePostBuffer."Job No." <> '') and
@@ -6288,6 +6311,49 @@ codeunit 90 "Purch.-Post"
             until TempInvoicePostBuffer.Next(-1) = 0;
 
         TempInvoicePostBuffer.DeleteAll();
+    end;
+
+    local procedure CalculateVATAmountInBuffer(PurchHeader: Record "Purchase Header"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary)
+    var
+        CurrExchRate: Record "Currency Exchange Rate";
+        VATPostingSetup: Record "VAT Posting Setup";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCalculateVATAmountInBuffer(PurchHeader, TempInvoicePostBuffer, IsHandled);
+        if IsHandled then
+            exit;
+
+        case TempInvoicePostBuffer."VAT Calculation Type" of
+            TempInvoicePostBuffer."VAT Calculation Type"::"Reverse Charge VAT":
+                begin
+                    VATPostingSetup.Get(
+                        TempInvoicePostBuffer."VAT Bus. Posting Group", TempInvoicePostBuffer."VAT Prod. Posting Group");
+                    OnPostInvoicePostingBufferOnAfterVATPostingSetupGet(VATPostingSetup);
+                    TempInvoicePostBuffer."VAT Amount" :=
+                        Round(
+                        TempInvoicePostBuffer."VAT Base Amount" *
+                        (1 - PurchHeader."VAT Base Discount %" / 100) * VATPostingSetup."VAT %" / 100);
+                    TempInvoicePostBuffer."VAT Amount (ACY)" :=
+                        Round(
+                        TempInvoicePostBuffer."VAT Base Amount (ACY)" * (1 - PurchHeader."VAT Base Discount %" / 100) *
+                        VATPostingSetup."VAT %" / 100, Currency."Amount Rounding Precision");
+                end;
+            TempInvoicePostBuffer."VAT Calculation Type"::"Sales Tax":
+                if TempInvoicePostBuffer."Use Tax" then begin
+                    TempInvoicePostBuffer."VAT Amount" :=
+                        Round(
+                        SalesTaxCalculate.CalculateTax(
+                            TempInvoicePostBuffer."Tax Area Code", TempInvoicePostBuffer."Tax Group Code",
+                            TempInvoicePostBuffer."Tax Liable", PurchHeader."Posting Date",
+                            TempInvoicePostBuffer.Amount, TempInvoicePostBuffer.Quantity, 0));
+                    if GLSetup."Additional Reporting Currency" <> '' then
+                        TempInvoicePostBuffer."VAT Amount (ACY)" :=
+                            CurrExchRate.ExchangeAmtLCYToFCY(
+                            PurchHeader."Posting Date", GLSetup."Additional Reporting Currency",
+                            TempInvoicePostBuffer."VAT Amount", 0);
+                end;
+        end;
     end;
 
     local procedure PostItemTracking(PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; TrackingSpecificationExists: Boolean)
@@ -6589,6 +6655,8 @@ codeunit 90 "Purch.-Post"
                         end;
                     end;
 
+                    OnPostUpdateOrderLineOnBeforeUpdateBlanketOrderLine(PurchHeader, TempPurchLine);
+
                     UpdateBlanketOrderLine(TempPurchLine, PurchHeader.Receive, PurchHeader.Ship, PurchHeader.Invoice);
 
                     OnPostUpdateOrderLineOnBeforeInitOutstanding(PurchHeader, TempPurchLine);
@@ -6652,6 +6720,7 @@ codeunit 90 "Purch.-Post"
                         then
                             Error(CannotPostBeforeAssosSalesOrderErr, PurchOrderLine."Sales Order No.");
                     end;
+                    OnPostUpdateInvoiceLineOnBeforeInitQtyToInvoice(PurchOrderLine, TempPurchLine);
                     PurchOrderLine.InitQtyToInvoice;
                     if PurchOrderLine."Prepayment %" <> 0 then begin
                         PurchOrderLine."Prepmt Amt Deducted" += "Prepmt Amt to Deduct";
@@ -6693,6 +6762,7 @@ codeunit 90 "Purch.-Post"
                       PurchOrderLine."Qty. Invoiced (Base)" + "Qty. to Invoice (Base)";
                     if Abs(PurchOrderLine."Quantity Invoiced") > Abs(PurchOrderLine."Return Qty. Shipped") then
                         Error(InvoiceMoreThanShippedErr, PurchOrderLine."Document No.");
+                    OnPostUpdateCreditMemoLineOnBeforeInitQtyToInvoice(PurchOrderLine, TempPurchLine);
                     PurchOrderLine.InitQtyToInvoice;
                     PurchOrderLine.InitOutstanding();
                     PurchOrderLine.Modify();
@@ -6883,6 +6953,7 @@ codeunit 90 "Purch.-Post"
                       TempDropShptPostBuffer."Order No.", TempDropShptPostBuffer."Order Line No.");
                     SalesOrderLine."Qty. to Ship" := TempDropShptPostBuffer.Quantity;
                     SalesOrderLine."Qty. to Ship (Base)" := TempDropShptPostBuffer."Quantity (Base)";
+                    OnArchiveSalesOrdersOnBeforeSalesOrderLineModify(SalesOrderLine, TempDropShptPostBuffer);
                     SalesOrderLine.Modify();
                 until TempDropShptPostBuffer.Next() = 0;
                 SalesPost.ArchiveUnpostedOrder(SalesOrderHeader);
@@ -6944,6 +7015,16 @@ codeunit 90 "Purch.-Post"
 
             ResJnlPostLine.RunWithCheck(ResJournalLine);
         end;
+    end;
+
+    procedure RunCopyAndCheckItemCharge(PurchaseHeader: Record "Purchase Header")
+    begin
+        CopyAndCheckItemCharge(PurchaseHeader);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnArchiveSalesOrdersOnBeforeSalesOrderLineModify(var SalesOrderLine: Record "Sales Line"; var TempDropShptPostBuffer: Record "Drop Shpt. Post. Buffer" temporary)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -7038,6 +7119,16 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitAssocItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitVATAmounts(PurchaseLine: Record "Purchase Line"; PurchaseLineACY: Record "Purchase Line"; var TotalVAT: Decimal; var TotalVATACY: Decimal; var TotalAmount: Decimal; var TotalAmountACY: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitVATBase(PurchaseLine: Record "Purchase Line"; PurchaseLineACY: Record "Purchase Line"; var TotalVATBase: Decimal; var TotalVATBaseACY: Decimal)
     begin
     end;
 
@@ -7257,7 +7348,17 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeBlanketOrderPurchLineModify(var BlanketOrderPurchLine: Record "Purchase Line"; PurchLine: Record "Purchase Line")
+    local procedure OnBeforeBlanketOrderPurchLineModify(var BlanketOrderPurchLine: Record "Purchase Line"; PurchLine: Record "Purchase Line"; Ship: Boolean; Receive: Boolean; Invoice: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculateAmountsInclVAT(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary; Currency: Record Currency; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculateVATAmountInBuffer(PurchHeader: Record "Purchase Header"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; var IsHandled: Boolean)
     begin
     end;
 
@@ -7288,6 +7389,11 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatePostedWhseShptHeader(var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyAndCheckItemChargeTempPurchLine(PurchaseHeader: Record "Purchase Header"; var TempPrepmtPurchaseLine: Record "Purchase Line" temporary; var TempItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)" temporary; var IsHandled: Boolean)
     begin
     end;
 
@@ -7332,12 +7438,17 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInvoicePostingBufferSetAmounts(PurchaseLine: Record "Purchase Line"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; var InvoicePostBuffer: Record "Invoice Post. Buffer"; var TotalVAT: Decimal; var TotalVATACY: Decimal; var TotalAmount: Decimal; var TotalAmountACY: Decimal; var TotalVATBase: Decimal; var TotalVATBaseACY: Decimal)
+    local procedure OnBeforeInvoicePostingBufferSetAmounts(PurchaseLine: Record "Purchase Line"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; var InvoicePostBuffer: Record "Invoice Post. Buffer"; var TotalVAT: Decimal; var TotalVATACY: Decimal; var TotalAmount: Decimal; var TotalAmountACY: Decimal; var TotalVATBase: Decimal; var TotalVATBaseACY: Decimal; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertReceiptLine(var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchLine: Record "Purchase Line"; var CostBaseAmount: Decimal; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertReturnShipmentLine(var ReturnShptHeader: Record "Return Shipment Header"; var PurchLine: Record "Purchase Line"; var CostBaseAmount: Decimal; var IsHandled: Boolean)
     begin
     end;
 
@@ -7373,6 +7484,11 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostCommitPurchaseDoc(var PurchaseHeader: Record "Purchase Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; PreviewMode: Boolean; ModifyHeader: Boolean; CommitIsSupressed: Boolean; var TempPurchLineGlobal: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostInvoicePostBufferLine(var PurchaseHeader: Record "Purchase Header"; var InvoicePostBuffer: Record "Invoice Post. Buffer")
     begin
     end;
 
@@ -7472,12 +7588,22 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePostItemJnlLineItemCharges(PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforePostAssocItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var SalesLine: Record "Sales Line"; CommitIsSupressed: Boolean; var PurchaseLine: Record "Purchase Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostItemChargePerOrder(var PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var ItemJnlLine2: Record "Item Journal Line"; var ItemChargePurchLine: Record "Purchase Line"; var TempTrackingSpecificationChargeAssmt: Record "Tracking Specification" temporary; CommitIsSupressed: Boolean; var TempItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostItemChargeLine(PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7502,7 +7628,7 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostItemTrackingLineOnPostPurchLine(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
+    local procedure OnBeforePostItemTrackingLineOnPostPurchLine(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; IsHandled: Boolean)
     begin
     end;
 
@@ -7533,6 +7659,11 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSendICDocument(var PurchHeader: Record "Purchase Header"; var ModifyHeader: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSumPurchLines2(QtyType: Option; var PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var VATAmountLine: Record "VAT Amount Line")
     begin
     end;
 
@@ -7697,6 +7828,11 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnDivideAmountOnBeforeTempVATAmountLineRemainderModify(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary; Currency: Record Currency)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnFillInvoicePostBufferOnAfterInitAmounts(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var PurchLineACY: Record "Purchase Line"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; var InvoicePostBuffer: Record "Invoice Post. Buffer"; var TotalAmount: Decimal; var TotalAmountACY: Decimal)
     begin
     end;
@@ -7747,7 +7883,7 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostItemChargeOnBeforePostItemJnlLine(var PurchaseLineToPost: Record "Purchase Line"; var PurchaseLine: Record "Purchase Line"; QtyToAssign: Decimal)
+    local procedure OnPostItemChargeOnBeforePostItemJnlLine(var PurchaseLineToPost: Record "Purchase Line"; var PurchaseLine: Record "Purchase Line"; QtyToAssign: Decimal; var TempItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)" temporary)
     begin
     end;
 
@@ -7860,7 +7996,22 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPostUpdateCreditMemoLineOnBeforeInitQtyToInvoice(var PurchaseLine: Record "Purchase Line"; var TempPurchaseLine: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostUpdateInvoiceLineOnAfterPurchOrderLineModify(var PurchaseLine: Record "Purchase Line"; var TempPurchaseLine: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostUpdateInvoiceLineOnBeforeInitQtyToInvoice(var PurchaseLine: Record "Purchase Line"; var TempPurchaseLine: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostUpdateOrderLineOnBeforeUpdateBlanketOrderLine(var PurchaseHeader: Record "Purchase Header"; var TempPurchaseLine: Record "Purchase Line" temporary)
     begin
     end;
 
@@ -7876,6 +8027,11 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnReleasePurchDocumentOnBeforeSetStatus(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRoundAmountOnBeforeCalculateLCYAmounts(var xPurchLine: Record "Purchase Line"; var PurchLineACY: Record "Purchase Line"; PurchHeader: Record "Purchase Header");
     begin
     end;
 
@@ -7905,7 +8061,7 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnUpdateBlanketOrderLineOnBeforeCheck(var BlanketOrderPurchLine: Record "Purchase Line"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    local procedure OnUpdateBlanketOrderLineOnBeforeCheck(var BlanketOrderPurchLine: Record "Purchase Line"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; Ship: Boolean; Receive: Boolean; Invoice: Boolean)
     begin
     end;
 
@@ -7921,6 +8077,16 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnUpdateWhseDocumentsOnAfterUpdateWhseShpt(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRunItemJnlPostLineWithReservation(var ItemJournalLine: Record "Item Journal Line");
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnCheckAndUpdateOnAfterCopyAndCheckItemCharge(PurchHeader: Record "Purchase Header")
     begin
     end;
 }

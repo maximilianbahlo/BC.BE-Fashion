@@ -22,6 +22,7 @@ codeunit 5982 "Service-Post+Print"
     var
         DummyServLine: Record "Service Line" temporary;
     begin
+        OnBeforePostDocument(Rec);
         ServiceHeader.Copy(Rec);
         Code(DummyServLine);
         Rec := ServiceHeader;
@@ -119,7 +120,7 @@ codeunit 5982 "Service-Post+Print"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterConfirmPost(ServiceHeader: Record "Service Header"; Ship: Boolean; Consume: Boolean; Invoice: Boolean)
+    local procedure OnAfterConfirmPost(var ServiceHeader: Record "Service Header"; Ship: Boolean; Consume: Boolean; Invoice: Boolean)
     begin
     end;
 
@@ -145,6 +146,11 @@ codeunit 5982 "Service-Post+Print"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeServiceShipmentHeaderPrintRecords(var ServiceShipmentHeader: Record "Service Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostDocument(var ServiceHeader: Record "Service Header")
     begin
     end;
 }

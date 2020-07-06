@@ -7,7 +7,7 @@ codeunit 5232608 T_5901_ServiceItemLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5901, 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Service Item Line", 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnBeforeValidateVendorItemNo_FN(var Rec: Record "Service Item Line"; var xRec: Record "Service Item Line"; CurrFieldNo: Integer)
     var
         ServiceItemLineFunctions_LC: Codeunit "Service Item Line Functions";

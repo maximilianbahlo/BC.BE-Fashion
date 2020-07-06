@@ -10,12 +10,14 @@ table 5407549 "Dynamic Attribute Value"
     {
         field(1; "Dynamic Attribute Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dynamic Attribute Code';
             NotBlank = true;
             TableRelation = "Dynamic Attribute";
         }
         field(2; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
 
@@ -26,6 +28,7 @@ table 5407549 "Dynamic Attribute Value"
         }
         field(3; Description; Text[50])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407549),
                                                                  Code = FIELD("Dynamic Attribute Code"),
                                                                  "Code 2" = FIELD(Code),
@@ -38,6 +41,7 @@ table 5407549 "Dynamic Attribute Value"
         }
         field(4; "Language Filter"; Code[10])
         {
+
             Caption = 'Language Filter';
             FieldClass = FlowFilter;
             TableRelation = Language.Code;

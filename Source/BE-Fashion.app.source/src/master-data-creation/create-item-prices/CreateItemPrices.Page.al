@@ -19,6 +19,7 @@ page 5232573 "Create Item Prices"
                 Caption = 'Item';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 group(Colour)
@@ -26,6 +27,7 @@ page 5232573 "Create Item Prices"
                     Caption = 'Colour';
                     field("Colour Code"; ColourCode_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Code';
                         TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
 
@@ -43,6 +45,7 @@ page 5232573 "Create Item Prices"
                     }
                     field("Colour Description"; ColourDescription_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Description';
                         Editable = false;
                     }
@@ -52,6 +55,7 @@ page 5232573 "Create Item Prices"
                     Caption = 'Size';
                     field("Size Run"; SizeRunsAssigned_GT."Size Run")
                     {
+                        ApplicationArea = All;
                         Caption = 'Size Run';
                         TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
 
@@ -63,6 +67,7 @@ page 5232573 "Create Item Prices"
                     }
                     field("<Control73304>"; SizesAssigned_GT.Size)
                     {
+                        ApplicationArea = All;
                         Caption = 'Size';
                         TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run Filter"));
                     }
@@ -72,6 +77,7 @@ page 5232573 "Create Item Prices"
                     Caption = 'New Prices';
                     field("Starting Date"; StartingDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Starting Date';
                     }
                 }
@@ -80,6 +86,7 @@ page 5232573 "Create Item Prices"
                     Caption = 'Purchase Price';
                     field("Vendor No."; Vendor_GT."No.")
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
                         TableRelation = Vendor;
 
@@ -95,11 +102,13 @@ page 5232573 "Create Item Prices"
                     }
                     field("Currency Code"; Vendor_GT."Currency Code")
                     {
+                        ApplicationArea = All;
                         Caption = 'Currency Code';
                         Editable = false;
                     }
                     field("Direct Unit Cost"; PurchasePrice_GT."Direct Unit Cost")
                     {
+                        ApplicationArea = All;
                         Caption = 'Purchase Price';
 
                         trigger OnValidate()
@@ -120,6 +129,7 @@ page 5232573 "Create Item Prices"
                     Caption = 'Sales Price';
                     field("Sales Type"; SalesPrice_GT."Sales Type")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Type';
 
                         trigger OnValidate()
@@ -133,6 +143,7 @@ page 5232573 "Create Item Prices"
                     }
                     field("Sales Code"; SalesPrice_GT."Sales Code")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Code';
                         Editable = SalesCodeEditable_G;
 
@@ -195,6 +206,7 @@ page 5232573 "Create Item Prices"
                     }
                     field("Currency Code Col."; SalesPrice_GT."Currency Code")
                     {
+                        ApplicationArea = All;
                         Caption = 'Currency Code';
                         Editable = SalesPriceFieldsEditable_G;
                         TableRelation = Currency;
@@ -209,23 +221,27 @@ page 5232573 "Create Item Prices"
                     }
                     field("Price Includes VAT"; SalesPrice_GT."Price Includes VAT")
                     {
+                        ApplicationArea = All;
                         Caption = 'Prices incl. VAT';
                         Editable = SalesPriceFieldsEditable_G;
                     }
                     field("Unit Price"; SalesPrice_GT."Unit Price")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Price';
                     }
                 }
             }
             part(Control73301; "Purchase Prices ListPart")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("No.");
                 SubPageView = SORTING("Item No.", "Vendor No.", "Starting Date", "Currency Code", "Variant Code", "Unit of Measure Code", "Minimum Quantity")
                               ORDER(Ascending);
             }
             part(Control73300; "Sales Prices ListPart")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("No.");
                 SubPageView = SORTING("Item No.", "Sales Type", "Sales Code", "Starting Date", "Currency Code", "Variant Code", "Unit of Measure Code", "Minimum Quantity")
                               ORDER(Ascending);
@@ -239,6 +255,7 @@ page 5232573 "Create Item Prices"
         {
             action(CreatePrices)
             {
+                ApplicationArea = All;
                 Caption = 'Create Prices';
                 Image = PriceAdjustment;
                 Promoted = true;

@@ -15,33 +15,53 @@ page 5079291 "Distribution Order List"
                 ShowCaption = false;
                 field("Allocation Type"; "Allocation Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocation Type.';
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Inventory Filter"; "Inventory Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory Filter.';
                 }
             }
         }
@@ -49,10 +69,12 @@ page 5079291 "Distribution Order List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

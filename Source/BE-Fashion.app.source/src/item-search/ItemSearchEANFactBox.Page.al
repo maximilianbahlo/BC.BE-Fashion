@@ -16,29 +16,45 @@ page 5407521 "Item Search EAN FactBox"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Lot Code"; "Lot Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot Code.';
                     Visible = false;
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field(Avail_Ctrl; Availability_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Availability.';
                     Caption = 'Availability';
                     DecimalPlaces = 0 : 5;
                     Editable = false;
@@ -46,6 +62,8 @@ page 5407521 "Item Search EAN FactBox"
                 }
                 field(TotalInv_Ctrl; TotalInv_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Inventory.';
                     BlankZero = true;
                     Caption = 'Total Inventory';
                     DecimalPlaces = 0 : 5;
@@ -54,6 +72,8 @@ page 5407521 "Item Search EAN FactBox"
                 }
                 field(CentralWhseInv_Ctrl; CentralWhseInv_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Central Warehouse Inventory.';
                     BlankZero = true;
                     Caption = 'Central Warehouse Inventory';
                     DecimalPlaces = 0 : 5;
@@ -70,7 +90,9 @@ page 5407521 "Item Search EAN FactBox"
         {
             action("EAN Card")
             {
+                ApplicationArea = All;
                 Caption = 'EAN Card';
+                Tooltip = 'EAN Card';
                 Image = Card;
                 Promoted = true;
                 PromotedCategory = Category5;
@@ -170,8 +192,8 @@ page 5407521 "Item Search EAN FactBox"
     local procedure CalcAvail(EAN_PT: Record EAN)
     var
         FashionSetup_LT: Record "Fashion Setup";
-        // ItemVariant_LT: Record "Item Variant";
-        // AvailCalcMgt_LC: Codeunit "Availability Calc. Mgt.";
+    // ItemVariant_LT: Record "Item Variant";
+    // AvailCalcMgt_LC: Codeunit "Availability Calc. Mgt.";
     begin
         Clear(Availability_G);
         FashionSetup_LT.Get();

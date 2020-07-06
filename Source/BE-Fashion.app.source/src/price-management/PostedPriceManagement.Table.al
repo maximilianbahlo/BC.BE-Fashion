@@ -13,14 +13,17 @@ table 5079256 "Posted Price Management"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Reduction Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Reduction Date';
         }
         field(4; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -28,10 +31,12 @@ table 5079256 "Posted Price Management"
         }
         field(6; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(10; "Expected Reduction Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Pstd. Price Mgt. Detail Line"."Exp. Reduction Amount" WHERE("Document No." = FIELD("No.")));
             Caption = 'Expected Reduction Amount';
             Editable = false;
@@ -39,6 +44,7 @@ table 5079256 "Posted Price Management"
         }
         field(11; "Reduction Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Pstd. Price Mgt. Detail Line"."Reduction Amount" WHERE("Document No." = FIELD("No.")));
             Caption = 'Reduction Amount';
             Editable = false;
@@ -46,6 +52,7 @@ table 5079256 "Posted Price Management"
         }
         field(12; "Expected Inventory Sales Value"; Decimal)
         {
+
             CalcFormula = Sum ("Pstd. Price Mgt. Detail Line"."Exp. Inventory Sales Value" WHERE("Document No." = FIELD("No.")));
             Caption = 'Inventory Sales Value';
             Editable = false;
@@ -53,6 +60,7 @@ table 5079256 "Posted Price Management"
         }
         field(13; "Inventory Sales Value"; Decimal)
         {
+
             CalcFormula = Sum ("Pstd. Price Mgt. Detail Line"."Inventory Sales Value" WHERE("Document No." = FIELD("No.")));
             Caption = 'Gross Sales Amount before Reduction';
             Editable = false;
@@ -60,35 +68,42 @@ table 5079256 "Posted Price Management"
         }
         field(15; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by User';
         }
         field(16; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(17; "Default Reduction %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Reduction %';
             MaxValue = 100;
             MinValue = 0;
         }
         field(18; "Use Rounded Prices"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Use Rounded Prices';
         }
         field(19; "Default Customer Price Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Customer Price Group';
             TableRelation = "Customer Price Group";
         }
         field(20; "Source Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(21; "From In-Season Controlling"; Boolean)
         {
+
             Caption = 'From In-Season Controlling';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18 Kopplung In-Season <> Preisverwaltung';
         }
     }

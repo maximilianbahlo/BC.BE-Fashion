@@ -25,6 +25,8 @@ page 5407526 "Customer Search"
                 Caption = 'General';
                 field("Customer No. Filter"; CustomerSearch_GT."Customer No. Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer No. Filter.';
                     Caption = 'Customer No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -40,83 +42,63 @@ page 5407526 "Customer Search"
                 }
                 field("Name Filter"; CustomerSearch_GT."Name Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Name Filter.';
                     Caption = 'Customer Name Filter';
                 }
                 field("Address Filter"; CustomerSearch_GT."Address Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Address Filter.';
                     Caption = 'Customer Address Filter';
                 }
                 field("Post Code Filter"; CustomerSearch_GT."Post Code Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Post Code Filter.';
                     Caption = 'Post Code Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        // PostCode_LT: Record "Post Code";
+
                         PostCodeSelection_LP: Page "Post Code Selection";
                     begin
-                        //BEDAV CLI 17.12.15 ...
-                        /*
-                        // BEDAV USC 28.07.15 korrigiert
-                        IF Page.RunModal(0,PostCode_LT) = Action::LookupOK THEN BEGIN
-                          IF (STRPOS(Text,'..') <> 0) OR
-                             (STRPOS(Text,'|') <> 0) OR
-                             (STRPOS(Text,'&') <> 0)
-                          THEN
-                            CustomerSearch_GT."Post Code Filter" := Text + PostCode_LT.Code
-                          ELSE
-                            CustomerSearch_GT."Post Code Filter" := PostCode_LT.Code;
-                        END;
-                        */
 
                         PostCodeSelection_LP.LookupMode(true);
                         if PostCodeSelection_LP.RunModal() = Action::LookupOK then begin
                             Text := PostCodeSelection_LP.GetSelectionFilterPostCode_FN();
                             exit(true);
                         end;
-                        //... BEDAV CLI 17.12.15
-
                     end;
                 }
                 field("City Filter"; CustomerSearch_GT."City Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the City Filter.';
                     Caption = 'City Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        // PostCode_LT: Record "Post Code";
                         PostCodeSelection_LP: Page "Post Code Selection";
                     begin
-                        //BEDAV CLI 17.12.15 ...
-                        /*
-                        // BEDAV USC 28.07.15 korrigiert
-                        IF Page.RunModal(0,PostCode_LT) = Action::LookupOK THEN BEGIN
-                          IF (STRPOS(Text,'..') <> 0) OR
-                             (STRPOS(Text,'|') <> 0) OR
-                             (STRPOS(Text,'&') <> 0)
-                          THEN
-                            CustomerSearch_GT."City Filter" := Text + PostCode_LT.City
-                          ELSE
-                            CustomerSearch_GT."City Filter" := PostCode_LT.City;
-                        END;
-                        */
 
                         PostCodeSelection_LP.LookupMode(true);
                         if PostCodeSelection_LP.RunModal() = Action::LookupOK then begin
                             Text := PostCodeSelection_LP.GetSelectionFilterCity_FN();
                             exit(true);
                         end;
-                        //... BEDAV CLI 17.12.15
 
                     end;
                 }
                 field("Country/Region Filter"; CustomerSearch_GT."Country/Region Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region Filter.';
                     Caption = 'Country Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        // CountriesRegions_LP: Page "Countries/Regions";
+                    // CountriesRegions_LP: Page "Countries/Regions";
                     begin
                         // # todo wird erst supportet wenn page in be-fashion extension liegt
                         // CountriesRegions_LP.LookupMode(true);
@@ -128,38 +110,27 @@ page 5407526 "Customer Search"
                 }
                 field("Season Filter"; CustomerSearch_GT."Season Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Filter.';
                     Caption = 'Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        // Season_LT: Record Season;
                         Season_LP: Page Season;
                     begin
-                        //BEDAV CLI 17.12.15 ...
-                        /*
-                        //BEDAV USC 28.07.15 korrigiert
-                        IF Page.RunModal(0,Season_LT) = Action::LookupOK THEN BEGIN
-                          IF (STRPOS(Text,'..') <> 0) OR
-                             (STRPOS(Text,'|') <> 0) OR
-                             (STRPOS(Text,'&') <> 0)
-                          THEN
-                            CustomerSearch_GT."Season Filter" := Text + Season_LT.Code
-                          ELSE
-                            CustomerSearch_GT."Season Filter" := Season_LT.Code;
-                        END;
-                        */
 
                         Season_LP.LookupMode(true);
                         if Season_LP.RunModal() = Action::LookupOK then begin
                             Text := Season_LP.GetSelectionFilter_FN();
                             exit(true);
                         end;
-                        //... BEDAV CLI 17.12.15
 
                     end;
                 }
                 field("Item No. Filter"; CustomerSearch_GT."Item No. Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
 
                     trigger OnAssistEdit()
@@ -185,10 +156,14 @@ page 5407526 "Customer Search"
                 }
                 field("Calc. Order"; CalcOrder_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Sales Orders are calculated.';
                     Caption = 'Calculate Sales Orders';
                 }
                 field("Calc. Item"; CalcItem_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Items are calculated.';
                     Caption = 'Calculate Items';
                 }
             }
@@ -197,28 +172,44 @@ page 5407526 "Customer Search"
                 ShowCaption = false;
                 field("Customer No."; "Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer No.';
                 }
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                 }
                 field("Name 2"; "Name 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name 2.';
                 }
                 field(Address; Address)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Address.';
                 }
                 field("Address 2"; "Address 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Address 2.';
                     Visible = false;
                 }
                 field("Post Code"; "Post Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Post Code.';
                 }
                 field(City; City)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the City.';
                 }
                 field("Country/Region Code"; "Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region Code.';
                 }
             }
             group("Search Criteria")
@@ -226,11 +217,15 @@ page 5407526 "Customer Search"
                 Caption = 'Search Criteria';
                 field("Search Option"; SearchOption_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Search Criteria.';
                     Caption = 'Match';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a case-sensitive search should be performed';
                     Caption = 'Match Case';
 
                     trigger OnValidate()
@@ -243,10 +238,14 @@ page 5407526 "Customer Search"
                 }
                 field("Max No. Of Entries"; MaxNoOfEntries_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Max No. Of Entries.';
                     Caption = 'Max. No. of Entries';
                 }
                 field("No. Of Cust."; NoOfCust_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Customers.';
                     Caption = 'No. of Customers';
                     Importance = Promoted;
                 }
@@ -256,11 +255,13 @@ page 5407526 "Customer Search"
         {
             part(RelatedSalesOrder_Ctrl; "Related Sales Orders FactBox")
             {
+                ApplicationArea = All;
                 Caption = 'Assigned Sales Order';
                 SubPageLink = "Sell-to Customer No." = FIELD("Customer No.");
             }
             part(RelatedItems_Ctrl; "Related Items FactBox")
             {
+                ApplicationArea = All;
                 Caption = 'Assigned Items';
                 SubPageLink = "Customer No." = FIELD("Customer No.");
             }
@@ -276,7 +277,9 @@ page 5407526 "Customer Search"
                 Caption = 'Customer';
                 action(Card)
                 {
+                    ApplicationArea = All;
                     Caption = 'Card';
+                    Tooltip = 'Card';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -292,7 +295,9 @@ page 5407526 "Customer Search"
                 Caption = 'Find';
                 action(Search)
                 {
+                    ApplicationArea = All;
                     Caption = 'Search';
+                    Tooltip = 'Search';
                     Image = Find;
                     Promoted = true;
                     PromotedIsBig = true;
@@ -306,7 +311,9 @@ page 5407526 "Customer Search"
                 }
                 action("Clear Filters")
                 {
+                    ApplicationArea = All;
                     Caption = 'Clear Filters';
+                    Tooltip = 'Clear Filters';
                     Image = ClearFilter;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -322,7 +329,9 @@ page 5407526 "Customer Search"
                 Caption = 'Functions';
                 action("New Sales Order")
                 {
+                    ApplicationArea = All;
                     Caption = 'New Sales Order';
+                    Tooltip = 'New Sales Order';
                     Image = Document;
                     Promoted = true;
                     PromotedCategory = New;

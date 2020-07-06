@@ -7,7 +7,7 @@ codeunit 5407884 C_6638_SalesGetRetReceipts_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 6638, 'OnRunOnAfterSetReturnRcptLineFilters', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Get Return Receipts", 'OnRunOnAfterSetReturnRcptLineFilters', '', false, false)]
     local procedure OnRunOnAfterSetReturnRcptLineFilters_FN(var ReturnReceiptLine: Record "Return Receipt Line"; SalesHeader: Record "Sales Header")
     var
         SalesGetRetRecFunctions_LC: Codeunit "Sales-Get Ret. Rec. Functions";

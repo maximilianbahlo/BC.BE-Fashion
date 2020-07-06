@@ -18,55 +18,81 @@ page 5407841 "Collective Inv. List Subform"
             {
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Document Type"; "Source Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Document Type.';
                     Editable = false;
                 }
                 field("Source Document No."; "Source Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Document No.';
                     Editable = false;
                 }
                 field("Source Document Date"; "Source Document Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Document Date.';
                     Editable = false;
                 }
                 field("Head Establishment No."; "Head Establishment No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Head Establishment No.';
                     Editable = false;
                 }
                 field("Association No."; "Association No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Association No.';
                     Editable = false;
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                 }
                 field("Bill-to Customer No."; "Bill-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                 }
                 field("Amount Including VAT"; "Amount Including VAT")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount Including VAT.';
                     Editable = false;
                 }
                 field(Amount; Amount)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount.';
                     Editable = false;
                 }
                 field("Tax Amount"; "Tax Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Tax Amount.';
                     Editable = false;
                 }
                 field("OUT INVOIC Created"; "OUT INVOIC Created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if OUT INVOIC is created.';
                     Editable = false;
                 }
                 field("EDI Export Entry No."; "EDI Export Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Export Entry No.';
                     Editable = false;
                 }
             }
@@ -79,7 +105,9 @@ page 5407841 "Collective Inv. List Subform"
         {
             action(GoToDocument)
             {
+                ApplicationArea = All;
                 Caption = 'Go To Document';
+                Tooltip = 'Go To Document';
                 Image = Documents;
 
                 trigger OnAction()

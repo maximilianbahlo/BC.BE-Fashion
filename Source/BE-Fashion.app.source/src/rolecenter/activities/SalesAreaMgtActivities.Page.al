@@ -15,10 +15,12 @@ page 5232729 "Sales Area Mgt. Activities"
                 Caption = 'Distribution';
                 field("Distribution - All"; "Distribution - All")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Item Distribution List";
                 }
                 field("Distribution - Open"; "Distribution - Open")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Item Distribution List";
                 }
 
@@ -26,6 +28,7 @@ page 5232729 "Sales Area Mgt. Activities"
                 {
                     action("New Item Distribution")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Item Distribution';
                         RunObject = Page "Item Distribution";
                         RunPageMode = Create;
@@ -37,22 +40,27 @@ page 5232729 "Sales Area Mgt. Activities"
                 Caption = 'Replenishment';
                 field("Replenishment - From Location"; "Replenishment - From Location")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Replenishment List";
                 }
                 field("Replenishment - Reorder"; "Replenishment - Reorder")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Replenishment List";
                 }
                 field("NOS Items"; "NOS Items")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Item List";
                 }
                 field("NOS-Item-Colours"; "NOS-Item-Colours")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Assigned Colours";
                 }
                 field("NOS-Locations"; "NOS-Locations")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Location List";
                 }
 
@@ -60,6 +68,7 @@ page 5232729 "Sales Area Mgt. Activities"
                 {
                     action("New Replenishment Document")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Replenishment Document';
                         RunObject = Page Replenishment;
                         RunPageMode = Create;
@@ -71,14 +80,17 @@ page 5232729 "Sales Area Mgt. Activities"
                 Caption = 'Price Management';
                 field("Price Management - Open"; "Price Management - Open")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Price Management List";
                 }
                 field("Price Management - Released"; "Price Management - Released")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Price Management List";
                 }
                 field("Price Management - Posted"; "Price Management - Posted")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Posted Price Management List";
                 }
 
@@ -86,32 +98,27 @@ page 5232729 "Sales Area Mgt. Activities"
                 {
                     action("New Price Managment Document")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Price Managment Document';
                         RunObject = Page "Price Management";
                         RunPageMode = Create;
                     }
                 }
             }
-            cuegroup(Printjobs)
+            cuegroup("Label Print Jobs")
             {
-                Caption = 'Printjobs';
-                field("Printjobs - All"; "Printjobs - All")
+                Caption = 'Label Print Jobs';
+                field("Label Print Jobs - All"; "Label Print Jobs - All")
                 {
-                    DrillDownPageID = "Printjob List";
+                    ApplicationArea = All;
+                    Caption = 'All';
+                    DrillDownPageID = "Label Print Jobs";
                 }
-                field("Printjobs - Open"; "Printjobs - Open")
+                field("Label Print Jobs - To Print"; "Label Print Jobs - To Print")
                 {
-                    DrillDownPageID = "Printjob List";
-                }
-
-                actions
-                {
-                    action("New Printjob")
-                    {
-                        Caption = 'New Printjob';
-                        RunObject = Page Printjob;
-                        RunPageMode = Create;
-                    }
+                    ApplicationArea = All;
+                    Caption = 'Released to print';
+                    DrillDownPageID = "Label Print Jobs";
                 }
             }
         }
@@ -123,6 +130,7 @@ page 5232729 "Sales Area Mgt. Activities"
         {
             action("Set Up Cues")
             {
+                ApplicationArea = All;
                 Caption = 'Set Up Cues';
                 Image = Setup;
 

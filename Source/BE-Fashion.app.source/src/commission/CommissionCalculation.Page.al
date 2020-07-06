@@ -14,6 +14,8 @@ page 5079328 "Commission Calculation"
             {
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -22,6 +24,8 @@ page 5079328 "Commission Calculation"
                 }
                 field("Agent No."; "Agent No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent No.';
                     Editable = Editable_G;
 
                     trigger OnValidate()
@@ -31,17 +35,25 @@ page 5079328 "Commission Calculation"
                 }
                 field("Agent Name"; "Agent Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent Name.';
                 }
                 field("Personal Accounting"; "Personal Accounting")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Personal Accounting.';
                     Editable = false;
                 }
                 field("Currency Code (Agent)"; "Currency Code (Agent)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code of the Agent.';
                     Editable = Editable_G;
                 }
                 field(Control5079206; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Editable = false;
 
                     trigger OnValidate()
@@ -51,38 +63,55 @@ page 5079328 "Commission Calculation"
                 }
                 field("Only Paid Documents"; "Only Paid Documents")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Only Paid Documents are used.';
                 }
                 field("Payment Status"; "Payment Status")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Payment Status.';
                     Editable = false;
                 }
                 field("Applies to Document Type"; "Applies to Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Applies to Document Type.';
                     Editable = false;
                 }
                 field("Applies to Document No."; "Applies to Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Applies to Document No.';
                     Editable = false;
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                     Editable = false;
                 }
                 field("Created by User"; "Created by User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creating user.';
                     Editable = false;
                 }
                 field("Calculation Period"; "Calculation Period")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Period.';
                     Editable = false;
                 }
                 field("Calculated Automatically"; "Calculated Automatically")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document was calculated automatically.';
                     Editable = false;
                 }
             }
             part(Control5079211; "Commission Calculation Subform")
             {
+                ApplicationArea = All;
                 ShowFilter = false;
                 SubPageLink = "Document No." = FIELD("No.");
                 SubPageView = SORTING("Source Document Type", "Source Document No.", "Source Document Line No.");
@@ -92,10 +121,12 @@ page 5079328 "Commission Calculation"
         {
             systempart(Control5079222; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079221; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -110,7 +141,9 @@ page 5079328 "Commission Calculation"
                 Image = ReleaseDoc;
                 action(Release)
                 {
+                    ApplicationArea = All;
                     Caption = 'Close';
+                    Tooltip = 'Close';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -123,7 +156,9 @@ page 5079328 "Commission Calculation"
                 }
                 action("Re&open")
                 {
+                    ApplicationArea = All;
                     Caption = 'Re&open';
+                    Tooltip = 'Re&open';
                     Image = ReOpen;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -140,7 +175,9 @@ page 5079328 "Commission Calculation"
                 Image = "Action";
                 action("Commission Calculation")
                 {
+                    ApplicationArea = All;
                     Caption = 'Commission Calculation';
+                    Tooltip = 'Commission Calculation';
                     Image = CalculateInvoiceDiscount;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -163,7 +200,9 @@ page 5079328 "Commission Calculation"
                 }
                 action("Recalculate Commission %")
                 {
+                    ApplicationArea = All;
                     Caption = 'Recalculate Commission %';
+                    Tooltip = 'Recalculate Commission %';
                     Image = RefreshDiscount;
 
                     trigger OnAction()
@@ -182,7 +221,9 @@ page 5079328 "Commission Calculation"
                 }
                 action("Commission Comparsion with G/L")
                 {
+                    ApplicationArea = All;
                     Caption = 'Commission Comparsion with G/L';
+                    Tooltip = 'Commission Comparsion with G/L';
                     Image = CompareCost;
 
                     trigger OnAction()
@@ -196,7 +237,9 @@ page 5079328 "Commission Calculation"
                 }
                 action("Create Account Document")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Account Document';
+                    Tooltip = 'Create Account Document';
                     Image = CreateCreditMemo;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -220,7 +263,9 @@ page 5079328 "Commission Calculation"
                 }
                 action("Delete unpaid lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Delete unpaid lines';
+                    Tooltip = 'Delete unpaid lines';
                     Image = CancelAllLines;
 
                     trigger OnAction()
@@ -242,7 +287,9 @@ page 5079328 "Commission Calculation"
                 Caption = 'P&rint';
                 action("Commission List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Commission List';
+                    Tooltip = 'Commission List';
                     Ellipsis = true;
                     Image = PrintDocument;
                     RunObject = Report "Commission Calculation Agent";

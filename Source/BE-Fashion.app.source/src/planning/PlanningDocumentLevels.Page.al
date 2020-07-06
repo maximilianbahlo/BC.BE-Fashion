@@ -19,25 +19,35 @@ page 5138644 "Planning Document Levels"
                 ShowCaption = false;
                 field("Planning Document Level Index"; "Planning Document Level Index")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Document Level Index.';
                     Caption = 'Level';
                     Editable = false;
                 }
                 field("Index Code"; "Index Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Description"; "Index Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Description.';
                     Editable = false;
                 }
                 field("Index Table No."; "Index Table No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Table No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("No. of Source-Records"; "No. of Source-Records")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Source-Records.';
                     Editable = false;
 
                     trigger OnDrillDown()
@@ -53,6 +63,8 @@ page 5138644 "Planning Document Levels"
                 }
                 field("Activate Date Level"; "Activate Date Level")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Activate Date Level.';
                     Editable = FunctionEnable_G;
 
                     trigger OnValidate()
@@ -87,12 +99,16 @@ page 5138644 "Planning Document Levels"
                 }
                 field("No. of Records"; "No. of Records")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Records.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = WarningStyle_G;
                 }
                 field("No. of Records on Date Level"; "No. of Records on Date Level")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Records on Date Level.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = WarningStyleDate_G;
@@ -110,7 +126,9 @@ page 5138644 "Planning Document Levels"
                 Caption = '&Levels';
                 action("Copy Levels from Planning Document")
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy Levels from Planning Document';
+                    Tooltip = 'Copy Levels from Planning Document';
                     Image = CopyBOM;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
@@ -125,7 +143,9 @@ page 5138644 "Planning Document Levels"
                 }
                 action("Insert Level")
                 {
+                    ApplicationArea = All;
                     Caption = 'Insert Level';
+                    Tooltip = 'Insert Level';
                     Image = Add;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
@@ -138,7 +158,9 @@ page 5138644 "Planning Document Levels"
                 }
                 action("Delete Level")
                 {
+                    ApplicationArea = All;
                     Caption = 'Delete Level';
+                    Tooltip = 'Delete Level';
                     Image = Delete;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
@@ -155,7 +177,9 @@ page 5138644 "Planning Document Levels"
                 Caption = 'F&unctions';
                 action("Edit Source Records")
                 {
+                    ApplicationArea = All;
                     Caption = 'Edit Source Records';
+                    Tooltip = 'Edit Source Records';
                     Image = Edit;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
@@ -170,7 +194,9 @@ page 5138644 "Planning Document Levels"
                 }
                 action("Open Planning Document")
                 {
+                    ApplicationArea = All;
                     Caption = 'Open Planning Document';
+                    Tooltip = 'Open Planning Document';
                     Image = PlanningWorksheet;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
@@ -182,7 +208,9 @@ page 5138644 "Planning Document Levels"
                 }
                 action("Enter Percent Data for Date")
                 {
+                    ApplicationArea = All;
                     Caption = 'Enter Percent Data for Date';
+                    Tooltip = 'Enter Percent Data for Date';
                     Enabled = false;
                     RunObject = Page "Planning Doc. Date Ref.";
                     RunPageLink = "Planning Document No." = FIELD("Planning Document No.");

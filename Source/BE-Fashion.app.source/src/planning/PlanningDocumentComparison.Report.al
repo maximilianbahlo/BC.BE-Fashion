@@ -255,6 +255,7 @@ report 5138632 "Planning Document Comparison"
                     Caption = 'Options';
                     field(PlanDocNo1; PlanDocNo1_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Target Document:';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -268,6 +269,7 @@ report 5138632 "Planning Document Comparison"
                     }
                     field(PlanDocNo2; PlanDocNo2_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -285,6 +287,7 @@ report 5138632 "Planning Document Comparison"
                     }
                     field(PlanDocLevelCode; PlanDocLevelCode_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -314,65 +317,79 @@ report 5138632 "Planning Document Comparison"
                     }
                     field(DateControl; UseDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Use Date Level';
                         Enabled = DateControlEnable;
                     }
                     field(DateFilter; DateFilter_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Date';
                     }
                     field(LocFilter; LocFilter_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
                         TableRelation = Location;
                     }
                     field(DivisFilter; DivisFilter_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
                         TableRelation = Division;
                     }
                     field(MainWGFilter; MainWGFilter_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
                         TableRelation = "Main Waregroup";
                     }
                     field(ItemCatFilter; ItemCatFilter_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
                         TableRelation = "Item Category";
                     }
                     field(VendorFilter; VendorFilter_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
                         TableRelation = Vendor;
                     }
                     field(SeasonFilter; SeasonFilter_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
                         TableRelation = Season;
                     }
                     label(Control1117300025)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
                     }
                     label(Control1117300022)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
                     }
                     label(Control1117300018)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
                     }
                     label(Control1117300014)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
                     }
                     label(Control1117300004)
                     {
+                        ApplicationArea = All;
                         Caption = 'Level';
                     }
                     label(Control1117300002)
                     {
+                        ApplicationArea = All;
                         Caption = 'Comparison Document';
                     }
                 }

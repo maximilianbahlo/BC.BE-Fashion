@@ -21,21 +21,25 @@ page 5079336 "Prod. BOM Colour Matrix"
                 Caption = 'General';
                 field("Prod. Bom Header No."; ProdBomHeader_GT."No.")
                 {
+                    ApplicationArea = All;
                     Caption = ' BOM No.';
                     Editable = false;
                 }
                 field("Model No."; ProdBomHeader_GT."Model No.")
                 {
+                    ApplicationArea = All;
                     Caption = 'Modell No.';
                     Editable = false;
                 }
                 field("Model No. 2"; ProdBomHeader_GT."Model No. 2")
                 {
+                    ApplicationArea = All;
                     Caption = 'Modell No.';
                     Editable = false;
                 }
                 field("Item Description"; ProdBomHeader_GT.Description)
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Description';
                     Editable = false;
                 }
@@ -46,22 +50,27 @@ page 5079336 "Prod. BOM Colour Matrix"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 field("No. 2"; "No. 2")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 field("Unit of Measure Code"; "Unit of Measure Code")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 field(Column1; MATRIX_CellData[1] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[1];
                     Editable = MATRIX_CellEditable1;
                     Visible = MATRIX_CellEditable1;
@@ -78,6 +87,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column2; MATRIX_CellData[2] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[2];
                     Editable = MATRIX_CellEditable2;
                     Visible = MATRIX_CellEditable2;
@@ -94,6 +104,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column3; MATRIX_CellData[3] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[3];
                     Editable = MATRIX_CellEditable3;
                     Visible = MATRIX_CellEditable3;
@@ -110,6 +121,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column4; MATRIX_CellData[4] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[4];
                     Editable = MATRIX_CellEditable4;
                     Visible = MATRIX_CellEditable4;
@@ -126,6 +138,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column5; MATRIX_CellData[5] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[5];
                     Editable = MATRIX_CellEditable5;
                     Visible = MATRIX_CellEditable5;
@@ -142,6 +155,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column6; MATRIX_CellData[6] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[6];
                     Editable = MATRIX_CellEditable6;
                     Visible = MATRIX_CellEditable6;
@@ -158,6 +172,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column7; MATRIX_CellData[7] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[7];
                     Editable = MATRIX_CellEditable7;
                     Visible = MATRIX_CellEditable7;
@@ -174,6 +189,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column8; MATRIX_CellData[8] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[8];
                     Editable = MATRIX_CellEditable8;
                     Visible = MATRIX_CellEditable8;
@@ -190,6 +206,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column9; MATRIX_CellData[9] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[9];
                     Editable = MATRIX_CellEditable9;
                     Visible = MATRIX_CellEditable9;
@@ -206,6 +223,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column10; MATRIX_CellData[10] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[10];
                     Editable = MATRIX_CellEditable10;
                     Visible = MATRIX_CellEditable10;
@@ -222,6 +240,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column11; MATRIX_CellData[11] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[11];
                     Editable = MATRIX_CellEditable11;
                     Visible = MATRIX_CellEditable11;
@@ -238,6 +257,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column12; MATRIX_CellData[12] [1])
                 {
+                    ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[12];
                     Editable = MATRIX_CellEditable12;
                     Visible = MATRIX_CellEditable12;
@@ -256,17 +276,20 @@ page 5079336 "Prod. BOM Colour Matrix"
         }
         area(factboxes)
         {
-            part(ItemPicturePart; "Item Picture")
+            part(ItemPicturePart; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = field("Model No.");
                 SubPageView = SORTING("No.");
             }
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -278,6 +301,7 @@ page 5079336 "Prod. BOM Colour Matrix"
         {
             action("Previous Set")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Set';
                 Enabled = Prev_Enabled_G;
                 Image = PreviousSet;
@@ -293,6 +317,7 @@ page 5079336 "Prod. BOM Colour Matrix"
             }
             action("Previous Column")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Column';
                 Enabled = Prev_Enabled_G;
                 Image = PreviousRecord;
@@ -307,6 +332,7 @@ page 5079336 "Prod. BOM Colour Matrix"
             }
             action("Next Column")
             {
+                ApplicationArea = All;
                 Caption = 'Next Column';
                 Enabled = Next_Enabled_G;
                 Image = NextRecord;
@@ -321,6 +347,7 @@ page 5079336 "Prod. BOM Colour Matrix"
             }
             action("Next Set")
             {
+                ApplicationArea = All;
                 Caption = 'Next Set';
                 Enabled = Next_Enabled_G;
                 Image = NextSet;
@@ -336,6 +363,7 @@ page 5079336 "Prod. BOM Colour Matrix"
             }
             action("Initialize (if only one colour for ingredient)")
             {
+                ApplicationArea = All;
                 Caption = 'Initialize (if only one colour for ingredient)';
                 Image = Insert;
                 Promoted = true;

@@ -15,24 +15,38 @@ page 5079273 "Redistribution Variant"
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field(Inventory; Inventory)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory.';
                 }
                 field("Sales (Quantity)"; "Sales (Quantity)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales (Quantity).';
                 }
                 field("Redistribution (Quantity)"; "Redistribution (Quantity)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Redistribution (Quantity).';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
             }
         }
@@ -40,10 +54,12 @@ page 5079273 "Redistribution Variant"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -58,7 +74,9 @@ page 5079273 "Redistribution Variant"
                 Caption = 'Varia&nt';
                 action("Re&quirement")
                 {
+                    ApplicationArea = All;
                     Caption = 'Re&quirement';
+                    Tooltip = 'Re&quirement';
                     RunObject = Page "Redistribution Requirement";
                     RunPageLink = "Document No." = FIELD("Document No."),
                                   "Item No." = FIELD("Item No."),

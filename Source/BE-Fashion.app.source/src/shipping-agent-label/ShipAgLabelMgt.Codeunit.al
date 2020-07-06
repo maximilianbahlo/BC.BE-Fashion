@@ -814,7 +814,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             PackageHeader_LT.SetRange("Shipment No.", "No.");
             PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
             PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
-            if PackageHeader_LT.FindSet(false, false) then 
+            if PackageHeader_LT.FindSet(false, false) then
                 repeat
                     SetBufferLineFields(SalBufferLine_LTT,
                                         SalBufferHeader_LTT,
@@ -1478,7 +1478,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         if Ext_P <> '' then
             if Format(Ext_P[1]) <> '.' then
                 Ext_P := '.' + Ext_P;
-        
+
         if WithTimeStamp_P then
             TimeStamp_L := Format(WorkDate(), 0, '<Closing><Year><Month,2><Day,2>_') +
                            Format(Time(), 0, '<Hours24,2><Filler Character,0><Minutes,2><Filler Character,0>_<Seconds,2><Filler Character,0><Thousands,3><Filler Character,0>') + '_';
@@ -2714,7 +2714,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        //  WebResponse.Close;
+        //  WebResponse.Close();
         //  IF ShowError_P THEN
         //    ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         //  EXIT(FALSE);
@@ -2735,13 +2735,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         //    StreamReader := StreamReader.StreamReader(ResponseStream);
         //  Response_P.ADDTEXT(StreamReader.ReadToEnd);
         //
-        //  StreamReader.Close;
-        //  ResponseStream.Close;
+        //  StreamReader.Close();
+        //  ResponseStream.Close();
         //  StreamReader.Dispose;
         //  ResponseStream.Dispose;
         // END;
         //
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
     end;
 
@@ -2816,7 +2816,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        // WebResponse.Close;
+        // WebResponse.Close();
         // IF ShowError_P THEN
         //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         // EXIT(FALSE);
@@ -2837,13 +2837,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
         // Response_P.ADDTEXT(StreamReader.ReadToEnd);
         //
-        // StreamReader.Close;
-        // ResponseStream.Close;
+        // StreamReader.Close();
+        // ResponseStream.Close();
         // StreamReader.Dispose;
         // ResponseStream.Dispose;
         // //END;
         //
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
     end;
 
@@ -2903,7 +2903,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         WebRequest.ContentLength := STRLEN(RequestParameter_P);
         RequestStream := WebRequest.GetRequestStream;
         RequestStream.Write(Encoding.UTF8.GetBytes(RequestParameter_P),0,STRLEN(RequestParameter_P));
-        RequestStream.Close;
+        RequestStream.Close();
         END;
         */
 
@@ -2929,7 +2929,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        // WebResponse.Close;
+        // WebResponse.Close();
         // IF ShowError_P THEN
         //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         // EXIT(FALSE);
@@ -2950,13 +2950,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
         // Response_P.ADDTEXT(StreamReader.ReadToEnd);
         //
-        // StreamReader.Close;
-        // ResponseStream.Close;
+        // StreamReader.Close();
+        // ResponseStream.Close();
         // StreamReader.Dispose;
         // ResponseStream.Dispose;
         // //END;
         //
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
 
     end;
@@ -3022,7 +3022,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        // WebResponse.Close;
+        // WebResponse.Close();
         // IF ShowError_P THEN
         //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         // EXIT(FALSE);
@@ -3043,13 +3043,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
         // Response_P.ADDTEXT(StreamReader.ReadToEnd);
         //
-        // StreamReader.Close;
-        // ResponseStream.Close;
+        // StreamReader.Close();
+        // ResponseStream.Close();
         // StreamReader.Dispose;
         // ResponseStream.Dispose;
         // //END;
         //
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
     end;
 
@@ -3112,7 +3112,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        // WebResponse.Close;
+        // WebResponse.Close();
         // IF ShowError_P THEN
         //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         // EXIT(FALSE);
@@ -3133,13 +3133,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
         // Response_P.ADDTEXT(StreamReader.ReadToEnd);
         //
-        // StreamReader.Close;
-        // ResponseStream.Close;
+        // StreamReader.Close();
+        // ResponseStream.Close();
         // StreamReader.Dispose;
         // ResponseStream.Dispose;
         // //END;
         //
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
     end;
 
@@ -3201,7 +3201,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        // WebResponse.Close;
+        // WebResponse.Close();
         // IF ShowError_P THEN
         //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         // EXIT(FALSE);
@@ -3222,13 +3222,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
         // Response_P.ADDTEXT(StreamReader.ReadToEnd);
         //
-        // StreamReader.Close;
-        // ResponseStream.Close;
+        // StreamReader.Close();
+        // ResponseStream.Close();
         // StreamReader.Dispose;
         // ResponseStream.Dispose;
         // END;
         //
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
     end;
 
@@ -3290,7 +3290,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        // WebResponse.Close;
+        // WebResponse.Close();
         // IF ShowError_P THEN
         //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         // EXIT(FALSE);
@@ -3311,13 +3311,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
         // Response_P.ADDTEXT(StreamReader.ReadToEnd);
         //
-        // StreamReader.Close;
-        // ResponseStream.Close;
+        // StreamReader.Close();
+        // ResponseStream.Close();
         // StreamReader.Dispose;
         // ResponseStream.Dispose;
         // //END;
         //
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
     end;
 
@@ -3400,7 +3400,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
         // IF NOT ShowError_P THEN
         //  MESSAGE(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // WebResponse.Close;
+        // WebResponse.Close();
         // EXIT(FALSE);
         // END;
         //
@@ -3419,13 +3419,13 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer));
         // Response_P.ADDTEXT(StreamReader.ReadToEnd);
         //
-        // StreamReader.Close;
-        // ResponseStream.Close;
+        // StreamReader.Close();
+        // ResponseStream.Close();
         // StreamReader.Dispose;
         // ResponseStream.Dispose;
         // //END;                                               ... BEDAV BG BSF 12.0.2015 ... hat "0" obwohl Antwort enthalten
         //
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
 
     end;
@@ -3500,7 +3500,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
         // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        // WebResponse.Close;
+        // WebResponse.Close();
         // IF ShowError_P THEN
         //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         // EXIT(FALSE);
@@ -3521,9 +3521,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // END ELSE
         // RENAME(TempFileName_L,NewFilePath_P);
         //
-        // ResponseStream.Close;
+        // ResponseStream.Close();
         // ResponseStream.Dispose;
-        // WebResponse.Close;
+        // WebResponse.Close();
         exit(true);
     end;
 
@@ -4009,7 +4009,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             "To Country/Region Code" := 'DE';
                         if "From Country/Region Code" = '' then
                             "From Country/Region Code" := 'DE';
-                        
+
                         StreetNo_L := "To Street No.";
                         GetStreetNumber("To Address", StreetNo_L);
                         "To Street No." := CopyStr(StreetNo_L, 1, 30);
@@ -4251,8 +4251,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                         if not ("Pack. Dim.  UoM" in ['IN', 'CM', '00', '01']) then
                             if ShowError_P then
                                 Error(UnknownCodeErr, FieldCaption("Pack. Dim.  UoM"), "Pack. Dim.  UoM", Format(SalBufferHeader_PTT."Interface Type"));
-                            exit(false);
-                        
+                        exit(false);
+
                         // if not ("Weight UoM" in ['LBS', 'KGS', 'OZS']) then
                         //     if ShowError_P then
                         //         Error(UnknownCodeErr, FieldCaption("Weight UoM"), "Weight UoM", Format(SalBufferHeader_PTT."Interface Type"));
@@ -4347,9 +4347,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
     local procedure PrintFile_DirectPdf(PdfPath_P: Text; Printer_P: Text): Boolean
     // var
-        //WshShell_L: Automation;
-        // Mode_L: Integer;
-        // Wait_L: Boolean;
+    //WshShell_L: Automation;
+    // Mode_L: Integer;
+    // Wait_L: Boolean;
     begin
         // LPR -S printerdnsalias -P raw C:\files\file.pdf
         // IP-Adresse des Druckers geht auch
@@ -4370,18 +4370,18 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure PrintFile_Win(Path_P: Text)
     // var
-        // MShell: Automation;
-        // Folder: Automation;
-        // FolderItems: Automation;
-        // FolderItem: Automation;
-        // FolderItemVerbs: Automation;
-        // FolderItemVerb: Automation;
-        // i: Integer;
-        // Dir: Text;
-        // FileName: Text;
-        // FoundPrintVerb: Boolean;
-        // PrintVerb: Label 'PRINT';
-        // FileNamePos_L: Integer;
+    // MShell: Automation;
+    // Folder: Automation;
+    // FolderItems: Automation;
+    // FolderItem: Automation;
+    // FolderItemVerbs: Automation;
+    // FolderItemVerb: Automation;
+    // i: Integer;
+    // Dir: Text;
+    // FileName: Text;
+    // FoundPrintVerb: Boolean;
+    // PrintVerb: Label 'PRINT';
+    // FileNamePos_L: Integer;
     begin
         // Create(MShell, true, true);
         // FileNamePos_L := StrRScan(Path_P, '\');
@@ -4412,10 +4412,10 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure PrintFile_Acrobat(PdfPath_P: Text; Printer_P: Text; RunOnClient_P: Boolean): Boolean
     // var
-        // WshShell_L: Automation;
-        // Mode_L: Integer;
-        // Wait_L: Boolean;
-        // AcroPath_L: Text;
+    // WshShell_L: Automation;
+    // Mode_L: Integer;
+    // Wait_L: Boolean;
+    // AcroPath_L: Text;
     begin
         // if IsClear(WshShell_L) then
         //     Create(WshShell_L, false, true);
@@ -4434,8 +4434,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure GetDefaultPrinter() return: Text
     // var
-        // Wsh: Automation;
-        // RegKey: Text;
+    // Wsh: Automation;
+    // RegKey: Text;
     begin
         // Create(Wsh, true, true);
         // RegKey := 'HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows\Device';
@@ -4451,9 +4451,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure SetDefaultPrinter(NewDefaultPrinter: Text)
     // var
-        // Wsh: Automation;
-        // Style: Integer;
-        // Wait: Boolean;
+    // Wsh: Automation;
+    // Style: Integer;
+    // Wait: Boolean;
     begin
         // if NewDefaultPrinter = '' then
         //     exit;
@@ -4469,9 +4469,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure KillAcrobat()
     // var
-        // WshShell_L: Automation;
-        // Mode_L: Integer;
-        // Wait_L: Boolean;
+    // WshShell_L: Automation;
+    // Mode_L: Integer;
+    // Wait_L: Boolean;
     begin
         // if IsClear(WshShell_L) then
         //     Create(WshShell_L, false, true);
@@ -4739,9 +4739,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
     local procedure PrintFile_CopyToPrinter(FilePath_P: Text; Printer_P: Text): Boolean
     // var
-        //WshShell_L: Automation;
-        // Mode_L: Integer;
-        // Wait_L: Boolean;
+    //WshShell_L: Automation;
+    // Mode_L: Integer;
+    // Wait_L: Boolean;
     begin
         // if IsClear(WshShell_L) then
         //     Create(WshShell_L, false, true);
@@ -4756,9 +4756,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
     local procedure PrintFile_CmdPrint(FilePath_P: Text; Printer_P: Text): Boolean
     // var
-        // WshShell_L: Automation;
-        // Mode_L: Integer;
-        // Wait_L: Boolean;
+    // WshShell_L: Automation;
+    // Mode_L: Integer;
+    // Wait_L: Boolean;
     begin
         // if IsClear(WshShell_L) then
         //     Create(WshShell_L, false, true);
@@ -4912,10 +4912,10 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                         if Preview_P then
                             if not Confirm(OpenShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
                                 Error(UserAbortErr)
-                        else
-                            if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
-                                Error(UserAbortErr);
-                        
+                            else
+                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr);
+
                         AskBeforePrint_P := false;
                     end;
                     //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
@@ -5002,9 +5002,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             if Preview_P then
                                 if not Confirm(OpenShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
                                     Error(UserAbortErr)
-                            else
-                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
-                                    Error(UserAbortErr);
+                                else
+                                    if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                        Error(UserAbortErr);
                             AskBeforePrint_P := false;
                         end;
                         FileName_L := RecordLink_LT.URL1;
@@ -5090,9 +5090,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                         if Preview_P then
                             if not Confirm(ViewShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
                                 Error(UserAbortErr)
-                        else
-                            if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
-                                Error(UserAbortErr);
+                            else
+                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr);
                         AskBeforePrint_P := false;
                     end;
                     //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
@@ -5115,9 +5115,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                         if Preview_P then
                             if not Confirm(ViewShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
                                 Error(UserAbortErr)
-                        else
-                            if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
-                                Error(UserAbortErr);
+                            else
+                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                    Error(UserAbortErr);
                         AskBeforePrint_P := false;
                     end;
                     //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
@@ -5148,9 +5148,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             if Preview_P then
                                 if not Confirm(ViewShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
                                     Error(UserAbortErr)
-                            else
-                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
-                                    Error(UserAbortErr);
+                                else
+                                    if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                        Error(UserAbortErr);
                             AskBeforePrint_P := false;
                         end;
                         FileName_L := RecordLink_LT.URL1;
@@ -5179,9 +5179,9 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             if Preview_P then
                                 if not Confirm(ViewShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
                                     Error(UserAbortErr)
-                            else
-                                if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
-                                    Error(UserAbortErr);
+                                else
+                                    if not Confirm(PrintShippingLabelQst, true, TableCaption_L, DocumentNo_L) then
+                                        Error(UserAbortErr);
                             AskBeforePrint_P := false;
                         end;
                         FileName_L := RecordLink_LT.URL1;
@@ -5363,7 +5363,6 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         Location_LT: Record Location;
         RecRef_L: RecordRef;
-        SourceTable_L: Option " ",Customer,Vendor,Location;
     begin
         // Initial ist der Empfänger. Es kann ein WA, VK-Auftrag,... sein...
         // deshalb der 2. Input Parameter AddVariantInputValue_P als Variant
@@ -5388,7 +5387,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     "To Contact" := SalesHeader_LT."Ship-to Contact";
                                     "To County" := SalesHeader_LT."Ship-to County";
                                     "To Country/Region Code" := SalesHeader_LT."Ship-to Country/Region Code";
-                                    SetBufferHeaderToAdressPhoneNo(SalBufferHeader_PT, SourceTable_L::Customer, SalesHeader_LT."Sell-to Customer No.",
+                                    SetBufferHeaderToAdressPhoneNo(SalBufferHeader_PT, "Warehouse Destination Type"::Customer, SalesHeader_LT."Sell-to Customer No.",
                                                                   SalesHeader_LT."Ship-to Code", "To Phone", "To Fax. No.", "To Email");
 
                                 end;
@@ -5563,7 +5562,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         end;
     end;
 
-    local procedure SetBufferHeaderToAdressPhoneNo(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; SourceTable_P: Option " ",Customer,Vendor,Location; SourceNo_P: Code[20]; SourceNo2_P: Code[20]; var PhoneNo_P: Text[30]; var FaxNo_P: Text[30]; var EMail_P: Text[80])
+    local procedure SetBufferHeaderToAdressPhoneNo(var SalBufferHeader_PT: Record "Ship. Ag. Label Buffer Header"; SourceTable_P: Enum "Warehouse Destination Type"; SourceNo_P: Code[20]; SourceNo2_P: Code[20]; var PhoneNo_P: Text[30]; var FaxNo_P: Text[30]; var EMail_P: Text[80])
     var
         Customer_LT: Record Customer;
         ShiptoAddress_LT: Record "Ship-to Address";
@@ -5819,7 +5818,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // Sendungsnr. --> für Sendungsverfolgung
         if TrackingID_P <> '' then
             SalBufferLine_PTT."Request - Shipment Number" := GetShipmentNoByTracking(SalBufferHeader_PTT, SalBufferLine_PTT, TrackingID_P);
-        
+
         SetBufferLineSourceDoc(SalBufferLine_PTT, SourceDoc_PV);
         SalBufferLine_PTT.Insert();
     end;

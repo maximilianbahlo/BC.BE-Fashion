@@ -17,6 +17,8 @@ page 5138635 "OTB Statistic Sub"
                 ShowCaption = false;
                 field(LevelControl1; Level1)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the LevelControl1.';
                     CaptionClass = LevelCaption_G[1];
                     Visible = LevelControl1Visible_G;
 
@@ -30,6 +32,8 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field(LevelControl2; Level2)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the LevelControl2.';
                     CaptionClass = LevelCaption_G[2];
                     Visible = LevelControl2Visible_G;
 
@@ -43,6 +47,8 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field(LevelControl3; Level3)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the LevelControl3.';
                     CaptionClass = LevelCaption_G[3];
                     Visible = LevelControl3Visible_G;
 
@@ -56,6 +62,8 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field(LevelControl4; Level4)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the LevelControl4.';
                     CaptionClass = LevelCaption_G[4];
                     Visible = LevelControl4Visible_G;
 
@@ -69,16 +77,22 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field("Limit Plan Purchase"; "Limit Plan Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Plan Purchase.';
                     Caption = 'Limit Plan\Purchase';
                     DecimalPlaces = 0 : 0;
                 }
                 field("Limit Act. Purchase"; "Limit Act. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Act. Purchase.';
                     Caption = 'Limit Actual\Purchase';
                     DecimalPlaces = 0 : 0;
                 }
                 field("This Order Purchase"; "This Order Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the This Order Purchase.';
                     Caption = 'This Order\Purchase';
                     DecimalPlaces = 0 : 0;
                     Style = Unfavorable;
@@ -86,6 +100,8 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field("Limit Rest Purchase"; "Limit Rest Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Rest Purchase.';
                     Caption = 'Limit Rest\Purchase';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
@@ -93,18 +109,24 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field("Limit Plan Quantity"; "Limit Plan Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Plan Quantity.';
                     Caption = 'Limit Plan\Quantity';
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
                 field("Limit Act. Quantity"; "Limit Act. Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Act. Quantity.';
                     Caption = 'Limit Actual\Quantity';
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
                 field("This Order Quantity"; "This Order Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the This Order Quantity.';
                     Caption = 'This Order\Quantity';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = ThisOrderQuantityAttention_G;
@@ -112,6 +134,8 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field("Limit Rest Quantity"; "Limit Rest Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Rest Quantity.';
                     Caption = 'Limit Rest\Quantity';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
@@ -120,18 +144,24 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field("Limit Plan Sale"; "Limit Plan Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Plan Sale.';
                     Caption = 'Limit Plan\Sale Value';
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
                 field("Limit Act. Sale"; "Limit Act. Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Act. Sale.';
                     Caption = 'Limit Actual Sale Value';
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
                 field("This Order Sale"; "This Order Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the This Order Sale.';
                     Caption = 'This Order\Sale Value';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
@@ -140,6 +170,8 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field("Limit Rest Sale"; "Limit Rest Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Rest Sale.';
                     Caption = 'Limit Rest\Sale Value';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
@@ -148,24 +180,32 @@ page 5138635 "OTB Statistic Sub"
                 }
                 field("Limit Plan Calc."; "Limit Plan Calc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Plan Calc.';
                     Caption = 'Limit Plan\Calculation';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
                 field("Limit Act. Calc."; "Limit Act. Calc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Act. Calc.';
                     Caption = 'Limit Actual\Calculation';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
                 field("This Order Calc."; "This Order Calc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the This Order Calc.';
                     Caption = 'This Order\Calculation';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
                 field("Limit Rest Calc."; "Limit Rest Calc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Limit Rest Calc.';
                     Caption = 'Limit Rest\Calculation';
                     DecimalPlaces = 1 : 1;
                     Visible = false;

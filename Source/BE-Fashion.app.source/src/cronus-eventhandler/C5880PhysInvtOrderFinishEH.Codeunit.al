@@ -7,7 +7,7 @@ codeunit 5407898 C_5880_PhysInvtOrderFinish_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5880, 'OnAfterOnRun', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Finish", 'OnAfterOnRun', '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
     var
         PhysInvtOrderFinishFcts_LC: Codeunit "Phys. Invt. Order-Finish Fcts.";

@@ -9,7 +9,7 @@ codeunit 5407785 T_7316_WhseReceiptHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7316, 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
@@ -18,7 +18,7 @@ codeunit 5407785 T_7316_WhseReceiptHeader_EH
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7316, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Warehouse Receipt Header"; RunTrigger: Boolean)
     var
         WarehouseReceiptHeaderFunc_LC: Codeunit "Warehouse Receipt Header Func.";
@@ -28,7 +28,7 @@ codeunit 5407785 T_7316_WhseReceiptHeader_EH
             WarehouseReceiptHeaderFunc_LC.OnBeforeDelete_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7316, 'OnAfterValidateEvent', 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", 'OnAfterValidateEvent', 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode(var Rec: Record "Warehouse Receipt Header"; var xRec: Record "Warehouse Receipt Header"; CurrFieldNo: Integer)
     var
         WarehouseReceiptHeaderFunc_LC: Codeunit "Warehouse Receipt Header Func.";

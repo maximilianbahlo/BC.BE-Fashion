@@ -26,18 +26,26 @@ page 5079457 "Availability Editing"
                     ShowCaption = false;
                     field("Order No."; SalesHeader_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Order No.';
                         Caption = 'Order No.';
                     }
                     field("Order Type Text"; OrderTypeText_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Order Type Text.';
                         Caption = 'Order Type (variable)';
                     }
                     field("Sell-to Customer No."; SalesHeader_GT."Sell-to Customer No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sell-to Customer No.';
                         Caption = 'Sell-to Customer';
                     }
                     field("Sell-to Customer Name"; SalesHeader_GT."Sell-to Customer Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sell-to Customer Name.';
                         Caption = 'Sell-to Name';
                     }
                 }
@@ -46,41 +54,57 @@ page 5079457 "Availability Editing"
                     ShowCaption = false;
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Caption = 'Description';
                         Editable = false;
                     }
                     field("Size Run"; "Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
                         Caption = 'Size Run Code';
                         Editable = false;
                     }
                     field(Colour; Colour)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
                     field("Description 2"; "Description 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description 2.';
                         Caption = 'Description 2';
                         Editable = false;
                     }
                     field("Description 3"; "Description 3")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description 3.';
                         Caption = 'Description 3';
                         Editable = false;
                     }
                     field(Price; Price_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Price.';
                         Caption = 'Price';
                         Editable = false;
                     }
                     field("Price 2"; Price2_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Price 2.';
                         Caption = 'Price 2';
                         Editable = false;
                     }
@@ -90,22 +114,30 @@ page 5079457 "Availability Editing"
             {
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = DateEmphasize;
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("End Date"; "End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the End Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field(CWText; CWText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the CWText.';
                     Caption = 'Week';
                     Editable = false;
                     Style = Strong;
@@ -113,10 +145,14 @@ page 5079457 "Availability Editing"
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                     Editable = false;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaptions_G[1];
                     Editable = "Field 1Editable";
                     Style = Strong;
@@ -137,6 +173,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaptions_G[2];
                     Editable = "Field 2Editable";
                     Style = Strong;
@@ -158,6 +196,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaptions_G[3];
                     Editable = "Field 3Editable";
                     Style = Strong;
@@ -179,6 +219,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaptions_G[4];
                     Editable = "Field 4Editable";
                     Style = Strong;
@@ -200,6 +242,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaptions_G[5];
                     Editable = "Field 5Editable";
                     Style = Strong;
@@ -221,6 +265,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaptions_G[6];
                     Editable = "Field 6Editable";
                     Style = Strong;
@@ -242,6 +288,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaptions_G[7];
                     Editable = "Field 7Editable";
                     Style = Strong;
@@ -263,6 +311,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaptions_G[8];
                     Editable = "Field 8Editable";
                     Style = Strong;
@@ -284,6 +334,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaptions_G[9];
                     Editable = "Field 9Editable";
                     Style = Strong;
@@ -305,6 +357,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaptions_G[10];
                     Editable = "Field 10Editable";
                     Style = Strong;
@@ -326,6 +380,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaptions_G[11];
                     Editable = "Field 11Editable";
                     Style = Strong;
@@ -347,6 +403,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaptions_G[12];
                     Editable = "Field 12Editable";
                     Style = Strong;
@@ -368,6 +426,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaptions_G[13];
                     Editable = "Field 13Editable";
                     Style = Strong;
@@ -389,6 +449,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaptions_G[14];
                     Editable = "Field 14Editable";
                     Style = Strong;
@@ -410,6 +472,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaptions_G[15];
                     Editable = "Field 15Editable";
                     Style = Strong;
@@ -431,6 +495,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaptions_G[16];
                     Editable = "Field 16Editable";
                     Style = Strong;
@@ -452,6 +518,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaptions_G[17];
                     Editable = "Field 17Editable";
                     Style = Strong;
@@ -473,6 +541,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaptions_G[18];
                     Editable = "Field 18Editable";
                     Style = Strong;
@@ -494,6 +564,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaptions_G[19];
                     Editable = "Field 19Editable";
                     Style = Strong;
@@ -515,6 +587,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaptions_G[20];
                     Editable = "Field 20Editable";
                     Style = Strong;
@@ -536,6 +610,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Total Quantity Text"; TotalQuantityText)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity Text.';
                     //The property BlankZero is only supported on fields of type BigInteger, Boolean, Integer, Decimal, Duration, Enum, and Option.
                     //BlankZero = true;
                     CaptionClass = FieldCaption("Total Quantity");
@@ -546,6 +622,8 @@ page 5079457 "Availability Editing"
                 }
                 field("Amount Total"; "Amount Total")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount Total.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = "Amount TotalEmphasize";
@@ -553,6 +631,8 @@ page 5079457 "Availability Editing"
             }
             field(IgnoreAvail; SuspendAvailCheck_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the IgnoreAvail.';
                 Caption = 'Ignore availability';
                 Visible = IgnoreAvailVisible;
             }
@@ -569,7 +649,9 @@ page 5079457 "Availability Editing"
                 Visible = FnBtnVisible;
                 action("Set complete shipment date")
                 {
+                    ApplicationArea = All;
                     Caption = 'Set complete shipment date';
+                    Tooltip = 'Set complete shipment date';
                     Image = "Event";
                     Promoted = true;
                     PromotedCategory = Process;
@@ -581,7 +663,9 @@ page 5079457 "Availability Editing"
                 }
                 action(Transfer)
                 {
+                    ApplicationArea = All;
                     Caption = 'Transfer';
+                    Tooltip = 'Transfer';
                     Image = ChangeToLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -947,6 +1031,11 @@ page 5079457 "Availability Editing"
                     if not Evaluate(AvailQuantity_L, Format(RecRefAvail_LTR.Field(FieldNo_P))) then
                         AvailQuantity_L := 0;
 
+                    // beterna CLI 20.05.20 #1395...
+                    if AvailQuantity_L < 0 then
+                        AvailQuantity_L := 0;
+                    // ...beterna CLI 20.05.20
+
                     if AvailQuantity_L >= OrderQuantity_L then begin
                         ToShipQuantity_L := OrderQuantity_L;
                         OrderQuantity_L := 0;
@@ -1070,7 +1159,7 @@ page 5079457 "Availability Editing"
                     AvailabilityMatrixLine_PT."Line Type"::"To ship":
                         if InputDec_L > TempDec_L then
                             BlockedAvail_L := BlockedAvail_L - (InputDec_L - TempDec_L)
-                        else 
+                        else
                             if BlockedAvail_L >= 0 then
                                 BlockedAvail_L := BlockedAvail_L + (TempDec_L - InputDec_L);
 
@@ -1234,7 +1323,7 @@ page 5079457 "Availability Editing"
                     NextLineNo_L := NextLineNo_L + 1;
 
                     AvailabilityMatrixLine_PT."Source Type" := AvailabilityMatrixLine_PT."Source Type"::"Sales Order";
-                    AvailabilityMatrixLine_PT."Source Document Type" := MatrixBuffer_PT."Source Subtype";
+                    AvailabilityMatrixLine_PT."Source Document Type" := "Sales Document Type".FromInteger(MatrixBuffer_PT."Source Subtype");
                     AvailabilityMatrixLine_PT."Source Document No." := MatrixBuffer_PT."Source No.";
                     AvailabilityMatrixLine_PT.Insert();
 
@@ -1427,7 +1516,7 @@ page 5079457 "Availability Editing"
 
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Size);
-        if MatrixBuffer_PT.Find('-') then 
+        if MatrixBuffer_PT.Find('-') then
             repeat
                 MatrixBufferTemp_LTT.Init();
                 MatrixBufferTemp_LTT.TransferFields(MatrixBuffer_PT);

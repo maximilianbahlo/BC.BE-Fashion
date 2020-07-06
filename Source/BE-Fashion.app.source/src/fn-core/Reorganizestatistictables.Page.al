@@ -28,6 +28,8 @@ page 5079335 "Reorganize statistic tables"
                         Caption = 'Add';
                         field("Item Cat. Vendor Create"; ItemCatVendorCreate_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if Item Category for the Vendor is created.';
                             Caption = 'Item Category Vendor';
 
                             trigger OnValidate()
@@ -37,6 +39,8 @@ page 5079335 "Reorganize statistic tables"
                         }
                         field("Item Cat. Size Run Create"; ItemCatSizeRunCreate_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if Item Category Size Runs are created.';
                             Caption = 'Item Category Size Runs';
 
                             trigger OnValidate()
@@ -50,9 +54,13 @@ page 5079335 "Reorganize statistic tables"
                         Caption = 'Delete at first';
                         field("Item Cat. Vendor Del"; ItemCatVendorDel_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if Item Category Vendor Deletion.';
                         }
                         field("Item Cat. Size Run Del"; ItemCatSizeRunDel_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if Item Category Size Run Deletion';
 
                             trigger OnValidate()
                             begin
@@ -71,7 +79,9 @@ page 5079335 "Reorganize statistic tables"
         {
             action("&Start")
             {
+                ApplicationArea = All;
                 Caption = '&Start';
+                Tooltip = '&Start';
                 Image = Start;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -155,7 +165,7 @@ page 5079335 "Reorganize statistic tables"
         DialWindow_G: Dialog;
         TotalQty_G: Decimal;
         i_G: Decimal;
-        
+
     local procedure ItemCatVendorCreateGOnPush()
     begin
         ItemCatVendorDel_G := ItemCatVendorCreate_G;

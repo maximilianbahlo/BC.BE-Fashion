@@ -16,6 +16,8 @@ page 5079448 "Calender Subform"
                 ShowCaption = false;
                 field(CurrentCalendarCode; CurrCalendarCode)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Base Calendar Code.';
                     Caption = 'Base Calendar Code';
                     Editable = false;
                     Style = Attention;
@@ -24,6 +26,8 @@ page 5079448 "Calender Subform"
                 }
                 field("Period Start"; "Period Start")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                     Caption = 'Date';
                     Editable = false;
                     Style = Attention;
@@ -31,6 +35,8 @@ page 5079448 "Calender Subform"
                 }
                 field("Period Name"; "Period Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Day.';
                     Caption = 'Day';
                     Editable = false;
                     Style = Attention;
@@ -38,12 +44,16 @@ page 5079448 "Calender Subform"
                 }
                 field("Week No."; WeekNo)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Week No.';
                     Caption = 'Week No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Nos Tasks"; NosTasks_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Tasks.';
                     BlankZero = true;
                     Caption = 'Nos. Tasks';
                     DrillDown = true;
@@ -69,6 +79,8 @@ page 5079448 "Calender Subform"
                 }
                 field(Description; DescriptionText)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Caption = 'Description';
                     Style = Attention;
                     StyleExpr = DescriptionAttention;

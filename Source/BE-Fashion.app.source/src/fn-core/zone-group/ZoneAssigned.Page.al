@@ -13,16 +13,20 @@ page 5232657 "Zone Assigned"
             {
                 field("Zone Group"; "Zone Group")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Zone Code"; "Zone Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Zone Description"; "Zone Description")
                 {
+                    ApplicationArea = All;
                 }
             }
         }

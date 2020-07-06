@@ -496,7 +496,7 @@ report 5079321 "Return Order FN"
                         if (PurchLine.Type = PurchLine.Type::"G/L Account") and (not ShowInternalInfo) then
                             "Purchase Line"."No." := '';
 
-                        TypeInt := "Purchase Line".Type;
+                        TypeInt := "Purchase Line".Type.AsInteger();
 
                         // FN TB 23.07.14 ...
                         // Berechnung in OnAftergetRecord vom Purchase Header aus VAT Amount Lines
@@ -509,15 +509,15 @@ report 5079321 "Return Order FN"
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
                         IF "Purchase Line".Type = "Purchase Line".Type::Item THEN BEGIN
-                          Item_GT.GET("Purchase Line"."No.");
-                          IF PrintItemPicture_G THEN BEGIN
-                            RecRef_LTR.GETTABLE(Item_GT);
-                            if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
-                                TempBlob_GC.CreateInStream(InStream_L);
-                                TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
-                                CopyStream(OutStream_L, InStream_L);
-                            end;  
-                          END;
+                            Item_GT.GET("Purchase Line"."No.");
+                            IF PrintItemPicture_G THEN BEGIN
+                                RecRef_LTR.GETTABLE(Item_GT);
+                                if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
+                                    TempBlob_GC.CreateInStream(InStream_L);
+                                    TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                                    CopyStream(OutStream_L, InStream_L);
+                                end;
+                            END;
                         END;
                         // ... FN TB 12.08.14
 
@@ -1106,16 +1106,16 @@ report 5079321 "Return Order FN"
                         if TempPrintMatrixContainer_GTT.Type = TempPrintMatrixContainer_GTT.Type::Item then begin
                             Item_GT.Get(TempPrintMatrixContainer_GTT."No.");
                             //BEDAV HW 09.09.16...
-                            
+
                             If PrintItemPicture_G then begin
                                 RecRef_LTR.GETTABLE(Item_GT);
                                 if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
                                     TempBlob_GC.CreateInStream(InStream_L);
                                     TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
                                     CopyStream(OutStream_L, InStream_L);
-                                end;  
+                                end;
                             end;
-                            
+
                         end else begin
                             Clear(Item_GT);
                             PrintNonItemDiscountCaption_G := PrintNonItemDiscountCaption_G or (TempPrintMatrixContainer_GTT."Line Discount %" <> 0);
@@ -1508,19 +1508,23 @@ report 5079321 "Return Order FN"
                     Caption = 'Options';
                     field("No. Of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Info"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -1533,6 +1537,7 @@ report 5079321 "Return Order FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1546,6 +1551,7 @@ report 5079321 "Return Order FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1559,10 +1565,12 @@ report 5079321 "Return Order FN"
                     }
                     field(PrintLogo; PrintLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Logo';
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                 }

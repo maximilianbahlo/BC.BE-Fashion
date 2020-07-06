@@ -11,94 +11,111 @@ table 5232719 "Picking Proposal Presel. Det."
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Picking Proposal Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(5; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(7; "EAN-Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'EAN-Code';
             TableRelation = EAN;
             ValidateTableRelation = false;
         }
         field(8; "Outstanding Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Outstanding Amount (LCY)';
         }
         field(9; "Outstanding Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Outstanding Quantity';
         }
         field(10; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(11; "Shipment Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Amount (LCY)';
         }
         field(12; "Shipment Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Quantity';
         }
         field(16; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(17; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(19; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(20; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
-        field(21; "Source Subtype"; Option)
+        field(21; "Source Subtype"; Enum "Sales Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(22; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(23; "Source Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
             Editable = false;
         }
         field(24; "Source Document"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Document';
             Editable = false;
             OptionCaption = ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer';
@@ -106,18 +123,21 @@ table 5232719 "Picking Proposal Presel. Det."
         }
         field(28; "Sell-to Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
             Editable = false;
             TableRelation = Customer;
         }
         field(29; "Ship-to Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
         }
         field(30; "Customer Group"; Code[20])
         {
+
             Caption = 'Customer Group';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna MTH 26.09.18';
             TableRelation = "Customer Group";
         }

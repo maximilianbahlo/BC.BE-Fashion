@@ -11,11 +11,13 @@ table 5079237 "Agents Assigned"
     {
         field(1; "Main Agent No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Main Agent No.';
             TableRelation = Agent;
         }
         field(2; "Sub Agent No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sub Agent No.';
             TableRelation = Agent;
 
@@ -40,6 +42,7 @@ table 5079237 "Agents Assigned"
         }
         field(3; "Name (Sub Agent)"; Text[50])
         {
+
             CalcFormula = Lookup (Agent.Description WHERE(Code = FIELD("Sub Agent No.")));
             Caption = 'Name (Sub Agent)';
             Description = 'beterna KU BL 29.09.2017 Text30 -> Text50';
@@ -48,6 +51,7 @@ table 5079237 "Agents Assigned"
         }
         field(4; "Commission Code (Sub Agent)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Commission Code (Sub Agent)';
             TableRelation = Commission;
 
@@ -58,6 +62,7 @@ table 5079237 "Agents Assigned"
         }
         field(5; "Commission % (Sub Agent)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Commission % (Sub Agent)';
 
             trigger OnValidate()

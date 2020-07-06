@@ -36,6 +36,7 @@ page 5407703 "Item Selection List"
                 }
                 field("No. 2"; "No. 2")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field(Description; Description)
@@ -175,6 +176,7 @@ page 5407703 "Item Selection List"
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
@@ -213,21 +215,27 @@ page 5407703 "Item Selection List"
                 }
                 field("Item Category Description"; "Item Category Description")
                 {
+                    ApplicationArea = All;
                 }
                 field("Country/Region of Origin Code"; "Country/Region of Origin Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Country/Region Purchased Code"; "Country/Region Purchased Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Gross Weight"; "Gross Weight")
                 {
+                    ApplicationArea = All;
                 }
                 field("Net Weight"; "Net Weight")
                 {
+                    ApplicationArea = All;
                 }
                 field("No Check Unit Cost necessary"; "No Check Unit Cost necessary")
                 {
+                    ApplicationArea = All;
                 }
                 field(Blocked; Blocked)
                 {
@@ -298,38 +306,49 @@ page 5407703 "Item Selection List"
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Model Status"; "Model Status")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field(Division; Division)
                 {
+                    ApplicationArea = All;
                 }
                 field("Division Description"; "Division Description")
                 {
+                    ApplicationArea = All;
                 }
                 field("Main Waregroup"; "Main Waregroup")
                 {
+                    ApplicationArea = All;
                 }
                 field("Main Waregroup Description"; "Main Waregroup Description")
                 {
+                    ApplicationArea = All;
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
                 }
                 field("Brand Description"; "Brand Description")
                 {
+                    ApplicationArea = All;
                 }
                 field(Collection; Collection)
                 {
+                    ApplicationArea = All;
                 }
                 field("Collection Description"; "Collection Description")
                 {
+                    ApplicationArea = All;
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -337,6 +356,7 @@ page 5407703 "Item Selection List"
         {
             part(Control5079261; "Fashion Item Detail Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No."),
                               "Date Filter" = FIELD("Date Filter"),
                               "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
@@ -350,6 +370,7 @@ page 5407703 "Item Selection List"
             }
             part(Control5079206; "Model Assigned Colours FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("No.");
                 Visible = true;
             }
@@ -457,6 +478,7 @@ page 5407703 "Item Selection List"
                 Image = DataEntry;
                 action(Card)
                 {
+                    ApplicationArea = All;
                     Caption = 'Card';
                     Description = 'FN';
                     Image = ViewPage;
@@ -582,6 +604,7 @@ page 5407703 "Item Selection List"
                 }
                 action(AdvancedTexts)
                 {
+                    ApplicationArea = All;
                     Caption = 'Advanced Texts';
                     Description = 'FN';
                     Image = Text;
@@ -600,9 +623,10 @@ page 5407703 "Item Selection List"
                 }
                 action("&Picture")
                 {
+                    ApplicationArea = All;
                     Caption = '&Picture';
                     Image = Picture;
-                    RunObject = Page "Item Picture";
+                    RunObject = Page "Item Picture Part";
                     RunPageLink = "No." = FIELD("No."),
                                   "Date Filter" = FIELD("Date Filter"),
                                   "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
@@ -770,6 +794,7 @@ page 5407703 "Item Selection List"
                     }
                     action(Action5079219)
                     {
+                        ApplicationArea = All;
                         Caption = '&Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
@@ -778,6 +803,7 @@ page 5407703 "Item Selection List"
                     }
                     action("Deducer Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Deducer Entries';
                         Image = ValueLedger;
                         RunObject = Page "Price Management Entries";
@@ -786,6 +812,7 @@ page 5407703 "Item Selection List"
                     }
                     action("Sales Bonus Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Sales Bonus Entries';
                         Image = EntriesList;
                         RunObject = Page "Sales Bonus Entries";
@@ -793,6 +820,7 @@ page 5407703 "Item Selection List"
                     }
                     action("Correction Entries")
                     {
+                        ApplicationArea = All;
                         Caption = 'Correction Entries';
                         Image = EntriesList;
                         RunObject = Page "Correction Entry Item";
@@ -801,6 +829,7 @@ page 5407703 "Item Selection List"
                     }
                     action("NOS Sales Entry to Replenish")
                     {
+                        ApplicationArea = All;
                         Caption = 'NOS Sales Entry to Replenish';
                         Image = EntriesList;
                         RunObject = Page "NOS Sales Entry to Replenish";
@@ -1129,6 +1158,7 @@ page 5407703 "Item Selection List"
             }
             action("Manual Restocking")
             {
+                ApplicationArea = All;
                 Caption = 'Manual Restocking';
                 Image = TransferToLines;
 
@@ -1568,6 +1598,7 @@ page 5407703 "Item Selection List"
                     }
                     action("Items b&y colours and sizes")
                     {
+                        ApplicationArea = All;
                         Caption = 'Items b&y colours and sizes';
                         Description = 'FN';
                         Image = ItemTrackingLines;
@@ -1585,6 +1616,7 @@ page 5407703 "Item Selection List"
                     }
                     action("Advanced Inventory Information")
                     {
+                        ApplicationArea = All;
                         Caption = 'Advanced Inventory Information';
                         Image = ItemTracing;
                         Promoted = true;
@@ -1684,6 +1716,7 @@ page 5407703 "Item Selection List"
                     }
                     action(Calculated)
                     {
+                        ApplicationArea = All;
                         Caption = 'Calculated';
                         Description = 'FN';
                         Image = ItemAvailability;
@@ -1693,6 +1726,7 @@ page 5407703 "Item Selection List"
                     }
                     action("Item Availibilitymatrix")
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Availibilitymatrix';
                         Description = 'FN';
                         Image = Reconcile;
@@ -1932,6 +1966,7 @@ page 5407703 "Item Selection List"
                     }
                     action(Action5079235)
                     {
+                        ApplicationArea = All;
                         Caption = '&Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
@@ -1941,6 +1976,7 @@ page 5407703 "Item Selection List"
                     }
                     action(Action5079234)
                     {
+                        ApplicationArea = All;
                         Caption = '&Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
@@ -1949,6 +1985,7 @@ page 5407703 "Item Selection List"
                     }
                     action(Action5079232)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item &Tracking Entries';
                         Image = ItemTrackingLedger;
 
@@ -1961,6 +1998,7 @@ page 5407703 "Item Selection List"
                     }
                     action(Action5079230)
                     {
+                        ApplicationArea = All;
                         Caption = '&Warehouse Entries';
                         Image = BinLedger;
                         RunObject = Page "Warehouse Entries";

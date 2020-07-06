@@ -14,6 +14,8 @@ page 5407797 "Admeas. Prod. Rec. Text"
             {
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -25,7 +27,9 @@ page 5407797 "Admeas. Prod. Rec. Text"
         {
             action(EditText)
             {
+                ApplicationArea = All;
                 Caption = 'Edit &Text';
+                Tooltip ='Edit &Text';
                 Image = EditLines;
                 Promoted = true;
                 PromotedCategory = Process;

@@ -26,15 +26,23 @@ page 5407777 "IN SLSRPT Archive"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Has Error"; "Has Error")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the document has an error.';
                     }
                     field("Error Text"; "Error Text")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079201)
@@ -42,18 +50,28 @@ page 5407777 "IN SLSRPT Archive"
                     ShowCaption = false;
                     field("Manual Archived"; "Manual Archived")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the document was manually archived.';
                     }
                     field("Time Archived"; "Time Archived")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Archive Time.';
                     }
                     field("Date Archived"; "Date Archived")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Archive Date.';
                     }
                     field("Archived By"; "Archived By")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the user that has archived the document.';
                     }
                     field("Version No."; "Version No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Version No.';
                     }
                 }
                 group(Control5079202)
@@ -61,18 +79,28 @@ page 5407777 "IN SLSRPT Archive"
                     ShowCaption = false;
                     field("Document created"; "Document created")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; "Document Creation Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; "Document Creation Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Time.';
                     }
                     field("Document Type"; "Document Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Type.';
                     }
                     field("Document No."; "Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document No.';
                     }
                 }
                 group(Control5079203)
@@ -80,30 +108,43 @@ page 5407777 "IN SLSRPT Archive"
                     ShowCaption = false;
                     field("Record Key"; "Record Key")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Record Key.';
                         Editable = false;
                     }
                     field("Message Name"; "Message Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Name.';
                         Editable = false;
                     }
                     field("Message Version"; "Message Version")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Version.';
                         Editable = false;
                     }
                     field("Message Release"; "Message Release")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Release.';
                         Editable = false;
                     }
                     field("ID Receiver"; "ID Receiver")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Receiver ID.';
                     }
                     field("ID Sender"; "ID Sender")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sender ID.';
                     }
                 }
             }
             part(Control71513; "IN SLSRPT Archive Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No."),
                               "Version No." = FIELD("Version No.");
             }
@@ -112,31 +153,49 @@ page 5407777 "IN SLSRPT Archive"
                 Caption = 'Kopfdaten';
                 field("Record Key 2"; "Record Key 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key 2.';
                 }
                 field("Salesreport No."; "Salesreport No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Salesreport No.';
                 }
                 field("Document Date"; "Document Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date.';
                 }
                 field("Sales Period Beginning"; "Sales Period Beginning")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Period Beginning.';
                 }
                 field("Sales Period End"; "Sales Period End")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Period End.';
                 }
                 field("GLN Sender/Seller"; "GLN Sender/Seller")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Sender/Seller.';
                 }
                 field("GLN Receiver/Supplier"; "GLN Receiver/Supplier")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Receiver/Supplier.';
                     Visible = false;
                 }
                 field("Currency Code"; "Currency Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
                 }
                 field("Purchasing Department"; "Purchasing Department")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchasing Department.';
                     Visible = false;
                 }
             }
@@ -145,24 +204,38 @@ page 5407777 "IN SLSRPT Archive"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                 }
                 field("Document Date (internal)"; "Document Date (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date (internal).';
                 }
                 field("Sales Period Beginning (int.)"; "Sales Period Beginning (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Period Beginning (internal).';
                 }
                 field("Sales Period End (internal)"; "Sales Period End (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Period End (internal).';
                 }
                 field("Bill-to Customer No."; "Bill-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Currency Code (internal)"; "Currency Code (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code (internal).';
                 }
                 field("New Posting Date"; "New Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the New Posting Date.';
                 }
             }
             group(Processing)
@@ -170,15 +243,23 @@ page 5407777 "IN SLSRPT Archive"
                 Caption = 'Processing';
                 field("SLSRPT Proccesing Type"; "SLSRPT Proccesing Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the SLSRPT Proccesing Type.';
                 }
                 field("Create Inv. per Sell-to Cust."; "Create Inv. per Sell-to Cust.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if invoices are created per Sell-to Customer.';
                 }
                 field("SLSRPT Invoice Posting Date"; "SLSRPT Invoice Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the SLSRPT Invoice Posting Date.';
                 }
                 field("Return Order Mandatory"; "Return Order Mandatory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a return order is mandatory.';
                 }
             }
             group("File Information")
@@ -187,18 +268,26 @@ page 5407777 "IN SLSRPT Archive"
                 Editable = false;
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Import Date"; "Import Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; "Import Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                     Editable = false;
                 }
             }
@@ -207,10 +296,12 @@ page 5407777 "IN SLSRPT Archive"
         {
             systempart(Control71501; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control71500; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -222,7 +313,9 @@ page 5407777 "IN SLSRPT Archive"
         {
             action("Sales Orders / Return Orders")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Orders / Return Orders';
+                Tooltip = 'Sales Orders / Return Orders';
                 Image = "Order";
                 Promoted = true;
                 PromotedCategory = Process;
@@ -232,7 +325,9 @@ page 5407777 "IN SLSRPT Archive"
             }
             action("Posted Shipments")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Shipments';
+                Tooltip = 'Posted Shipments';
                 Image = SalesShipment;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -242,7 +337,9 @@ page 5407777 "IN SLSRPT Archive"
             }
             action("Posted Sales Invoice")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Sales Invoice';
+                Tooltip = 'Posted Sales Invoice';
                 Image = Invoice;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -252,7 +349,9 @@ page 5407777 "IN SLSRPT Archive"
             }
             action("Posted Return Receipts")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Return Receipts';
+                Tooltip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -262,7 +361,9 @@ page 5407777 "IN SLSRPT Archive"
             }
             action("Posted Credit Memos")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Credit Memos';
+                Tooltip = 'Posted Credit Memos';
                 Image = CreditMemo;
                 Promoted = true;
                 PromotedCategory = Process;

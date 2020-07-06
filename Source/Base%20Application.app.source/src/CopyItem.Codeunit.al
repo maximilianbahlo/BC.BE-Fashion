@@ -5,8 +5,17 @@ codeunit 730 "Copy Item"
     trigger OnRun()
     var
         CopyItemPage: Page "Copy Item";
+        IsItemCopied: Boolean;
+        IsHandled: Boolean;
         i: Integer;
     begin
+        OnBeforeOnRun(Rec, FirstItemNo, LastItemNo, IsItemCopied, IsHandled);
+        if IsHandled then begin
+            if IsItemCopied then
+                ShowNotification(Rec);
+            exit;
+        end;
+
         CopyItemPage.SetItem(Rec);
         if CopyItemPage.RunModal() <> ACTION::OK then
             exit;
@@ -446,6 +455,11 @@ codeunit 730 "Copy Item"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnRun(Item: Record Item; var FirstItemNo: Code[20]; var LastItemNo: Code[20]; var IsItemCopied: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnRunOnAfterItemCopied(var CopyItemBuffer: Record "Copy Item Buffer")
     begin
     end;
@@ -453,6 +467,15 @@ codeunit 730 "Copy Item"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInitSeries(var Item: Record Item; var InventorySetup: Record "Inventory Setup")
     begin
+    end;
+
+    [Obsolete('This is a backward compatibility call of event from the obsolete report Copy Item', '16.0')]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", 'OnAfterCopyItem', '', false, false)]
+    local procedure OnAfterCopyItemBackward(var CopyItemBuffer: Record "Copy Item Buffer"; SourceItem: Record Item; var TargetItem: Record Item);
+    var
+        CopyItemReport: Report "Copy Item";
+    begin
+        CopyItemReport.AfterCopyItem(SourceItem, TargetItem);
     end;
 }
 

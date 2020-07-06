@@ -17,28 +17,44 @@ page 5407528 "Related Sales Orders FactBox"
             {
                 field("Order No."; "Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order No.';
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer No.';
                     Visible = false;
                 }
                 field("Sell-to Name"; "Sell-to Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Name.';
                 }
                 field("Outstanding Quantity"; "Outstanding Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Quantity.';
                 }
                 field("Outstanding Amount"; "Outstanding Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Amount.';
                 }
                 field("Qty. shipped"; "Qty. shipped")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipped Quantity.';
                 }
                 field("First Delivery Date"; "First Delivery Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the First Delivery Date.';
                 }
                 field("Last Delivery Date"; "Last Delivery Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Delivery Date.';
                 }
             }
         }
@@ -50,7 +66,9 @@ page 5407528 "Related Sales Orders FactBox"
         {
             action(OpenCard)
             {
+                ApplicationArea = All;
                 Caption = 'Show Document';
+                Tooltip = 'Show Document';
                 Image = Document;
                 Promoted = true;
                 PromotedCategory = Process;

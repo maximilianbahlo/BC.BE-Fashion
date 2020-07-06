@@ -14,22 +14,26 @@ table 5138701 Accessories
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(3; "Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(4; Producer; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Producer';
             Description = 'BEDAV FD 30.05.16 Code10 -> Code20';
             TableRelation = Vendor;
@@ -39,6 +43,7 @@ table 5138701 Accessories
         }
         field(5; "Producer Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD(Producer)));
             Caption = 'Producer Name';
             Editable = false;
@@ -46,20 +51,24 @@ table 5138701 Accessories
         }
         field(7; Class; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Class';
             TableRelation = "Accessory Class";
         }
         field(8; "Producer Comment"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Producer Comment';
         }
         field(9; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season';
             TableRelation = Season;
         }
         field(13; "Nos. Description Lines"; Integer)
         {
+
             CalcFormula = Count ("Material Description" WHERE("Source Code" = FIELD(Code),
                                                               Type = CONST(Accessoire)));
             Caption = 'Nos. Description Lines';

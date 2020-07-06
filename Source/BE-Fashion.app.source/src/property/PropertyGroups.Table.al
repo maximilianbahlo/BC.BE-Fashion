@@ -8,14 +8,17 @@ table 5138717 "Property Groups"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Description 2"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
     }

@@ -8,34 +8,40 @@ table 5232582 "PDM Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(10; "Due Date Filter"; Date)
         {
+
             Caption = 'Due Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(11; "Overdue Date Filter"; Date)
         {
+
             Caption = 'Overdue Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(12; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(13; "Date Filter2"; Date)
         {
+
             Caption = 'Date Filter2';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(100; "Models - All"; Integer)
         {
+
             CalcFormula = Count (Item WHERE(Ingredient = CONST(false),
                                             "Item Type" = CONST(Production)));
             Caption = 'All Models';
@@ -45,6 +51,7 @@ table 5232582 "PDM Cue"
         }
         field(101; "Ingredients - All"; Integer)
         {
+
             CalcFormula = Count (Item WHERE(Ingredient = CONST(true)));
             Caption = 'All Ingredients';
             Description = 'BEDAV USC 13.07.16';
@@ -53,6 +60,7 @@ table 5232582 "PDM Cue"
         }
         field(102; "Production BOM - All"; Integer)
         {
+
             CalcFormula = Count ("Production BOM Header");
             Caption = 'All Production BOM';
             Description = 'BEDAV USC 13.07.16';
@@ -61,6 +69,7 @@ table 5232582 "PDM Cue"
         }
         field(103; "Calculations - All"; Integer)
         {
+
             CalcFormula = Count ("Calculation Header");
             Caption = 'Calculations - All';
             Description = 'BEDAV USC 13.07.16';
@@ -69,6 +78,7 @@ table 5232582 "PDM Cue"
         }
         field(104; "Sample Orders"; Integer)
         {
+
             CalcFormula = Count ("Purchase Header" WHERE("Order Type (variable)" = CONST('SAMPLE')));
             Caption = 'Sample Orders';
             Description = 'BEDAV USC 13.07.16';
@@ -77,6 +87,7 @@ table 5232582 "PDM Cue"
         }
         field(105; "QS Documents"; Integer)
         {
+
             CalcFormula = Count ("Quality Check Header");
             Caption = 'QS Documents';
             Description = 'BEDAV USC 13.07.16';
@@ -85,6 +96,7 @@ table 5232582 "PDM Cue"
         }
         field(106; "Modell Procedure Tasks open"; Integer)
         {
+
             CalcFormula = Count ("Model Procedure Line" WHERE("Item No." = FILTER(<> ''),
                                                               Status = CONST(Finished)));
             Caption = 'Modellvorgangsaufgaben offen';

@@ -18,6 +18,8 @@ page 5407537 "Purch. Order Split Sub"
                 ShowCaption = false;
                 field(TotalQuantityOrderSplit; TotalQuantityOrderSplit_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity Order Split.';
                     Caption = 'Total Quantity Order Split';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -29,44 +31,60 @@ page 5407537 "Purch. Order Split Sub"
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     StyleExpr = GeneralStyle_G;
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     StyleExpr = GeneralStyle_G;
                     Visible = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Item Descritption"; "Item Descritption")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Planned Shipment Date"; "Planned Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planned Shipment Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -74,6 +92,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field("Realized Shipment Date"; "Realized Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Realized Shipment Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -81,6 +101,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field("Expected Receipt Date"; "Expected Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -88,11 +110,15 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     StyleExpr = GeneralStyle_G;
                 }
                 field(Value21; ValueSet_G[21])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 21.';
                     BlankZero = true;
                     Caption = 'Total';
                     DecimalPlaces = 0 : 0;
@@ -107,6 +133,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value1; ValueSet_G[1])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 1.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 1");
                     DecimalPlaces = 0 : 0;
@@ -120,6 +148,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value2; ValueSet_G[2])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 2.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 2");
                     DecimalPlaces = 0 : 0;
@@ -133,6 +163,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value3; ValueSet_G[3])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 3.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 3");
                     DecimalPlaces = 0 : 0;
@@ -146,6 +178,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value4; ValueSet_G[4])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 4.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 4");
                     DecimalPlaces = 0 : 0;
@@ -159,6 +193,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value5; ValueSet_G[5])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 5.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 5");
                     DecimalPlaces = 0 : 0;
@@ -172,6 +208,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value6; ValueSet_G[6])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 6.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 6");
                     DecimalPlaces = 0 : 0;
@@ -185,6 +223,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value7; ValueSet_G[7])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 7.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 7");
                     DecimalPlaces = 0 : 0;
@@ -198,6 +238,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value8; ValueSet_G[8])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 8.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 8");
                     DecimalPlaces = 0 : 0;
@@ -211,6 +253,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value9; ValueSet_G[9])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 9.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 9");
                     DecimalPlaces = 0 : 0;
@@ -224,6 +268,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value10; ValueSet_G[10])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 10.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 10");
                     DecimalPlaces = 0 : 0;
@@ -237,6 +283,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value11; ValueSet_G[11])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 11.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 11");
                     DecimalPlaces = 0 : 0;
@@ -250,6 +298,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value12; ValueSet_G[12])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 12.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 12");
                     DecimalPlaces = 0 : 0;
@@ -263,6 +313,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value13; ValueSet_G[13])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 13.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 13");
                     DecimalPlaces = 0 : 0;
@@ -276,6 +328,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value14; ValueSet_G[14])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 14.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 14");
                     DecimalPlaces = 0 : 0;
@@ -289,6 +343,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value15; ValueSet_G[15])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 15.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 15");
                     DecimalPlaces = 0 : 0;
@@ -302,6 +358,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value16; ValueSet_G[16])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 16.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 16");
                     DecimalPlaces = 0 : 0;
@@ -315,6 +373,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value17; ValueSet_G[17])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 17.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 17");
                     DecimalPlaces = 0 : 0;
@@ -328,6 +388,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value18; ValueSet_G[18])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 18.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 18");
                     DecimalPlaces = 0 : 0;
@@ -341,6 +403,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value19; ValueSet_G[19])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 19.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 19");
                     DecimalPlaces = 0 : 0;
@@ -354,6 +418,8 @@ page 5407537 "Purch. Order Split Sub"
                 }
                 field(Value20; ValueSet_G[20])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 20.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 20");
                     DecimalPlaces = 0 : 0;

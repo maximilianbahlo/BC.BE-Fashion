@@ -11,46 +11,56 @@ table 5138713 "Washing Labels"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Washing Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Washing Type';
             OptionCaption = 'Washing,Drying,Ironing,Dry Cleaning,Bleaching,Misc';
             OptionMembers = Washing,Drying,Ironing,"Dry Cleaning",Bleaching,Misc;
         }
         field(4; "Long Text"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Long Text';
         }
         field(10; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Washing Label';
             SubType = Bitmap;
         }
         field(100; "Picture Text"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture Text';
         }
         field(101; Fontsize; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Fontsize';
         }
         field(102; Width; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Width';
         }
         field(103; Height; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Height';
         }
         field(104; Sequence; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sequence';
             Description = 'beterna FD 09.03.17';
         }

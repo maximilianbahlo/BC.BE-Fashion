@@ -10,35 +10,42 @@ table 5138661 "PDM Setup"
     {
         field(1; "Primary Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(2; Calculations; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation No. Serie';
             TableRelation = "No. Series";
         }
         field(3; "Sample Orders"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sample Orders No. Series';
             TableRelation = "No. Series";
         }
         field(4; "Sample Location"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sample Location';
             TableRelation = Location;
         }
         field(6; Collections; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Collections';
             TableRelation = "No. Series";
         }
         field(7; "Transfer Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer Location Prod. Order';
             TableRelation = Location;
         }
         field(9; "Photo Path"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Photo Path';
 
             trigger OnValidate()
@@ -50,26 +57,31 @@ table 5138661 "PDM Setup"
         }
         field(12; "Use Style Card"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Use Style Card';
         }
         field(16; "Default Item Procedure"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Item Procedure';
             TableRelation = "Model Procedure Template";
         }
         field(17; "Production BOM Template"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Production BOM Template';
             NotBlank = true;
             TableRelation = "Production BOM Header" WHERE("Is Template" = CONST(true));
         }
         field(22; Ingredients; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ingredients';
             TableRelation = "No. Series";
         }
         field(23; "Washing Labels Font"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Washing Labels Font';
 
             trigger OnValidate()
@@ -87,6 +99,7 @@ table 5138661 "PDM Setup"
         }
         field(24; "Show Details Page"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show Details Page';
             Description = 'BEDAV USC 21.08.12';
             InitValue = "Model Card";
@@ -95,18 +108,21 @@ table 5138661 "PDM Setup"
         }
         field(25; "Admeasurement Scale Nos."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeasurement Scale Nos.';
             Description = 'beterna FD 21.06.17';
             TableRelation = "No. Series";
         }
         field(26; "Prod. Admeasurement Scale Nos."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Prod. Admeasurement Scale Nos.';
             Description = 'beterna FD 21.06.17';
             TableRelation = "No. Series";
         }
         field(27; "Admeas. Scale Tolerance Factor"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Scale Tolerance Factor';
             Description = 'beterna FD 25.07.17';
             MinValue = 0;

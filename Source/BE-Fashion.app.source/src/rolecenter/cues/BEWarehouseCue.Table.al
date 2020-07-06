@@ -6,22 +6,26 @@ table 5232651 "BE.Warehouse Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(20; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(21; "Location Filter"; Code[10])
         {
+
             Caption = 'Location Filter';
             FieldClass = FlowFilter;
             TableRelation = Location;
         }
         field(100; "Purchase Orders"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Purchase Header" WHERE(Status = FILTER(>= Released),
                                                          "Expected Receipt Date" = FIELD("Date Filter"),
@@ -32,6 +36,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(101; Advices; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Advice Header" WHERE("Expected Receipt Date" = FIELD("Date Filter"),
                                                        "Location Code" = FIELD("Location Filter")));
@@ -41,6 +46,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(102; "Whse. Receipt Documents"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Warehouse Receipt Header" WHERE("Expected Receipt Date" = FIELD("Date Filter"),
                                                                   "Location Code" = FIELD("Location Filter")));
@@ -50,6 +56,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(110; "Sales Orders"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Sales Header" WHERE("Shipment Date" = FIELD("Date Filter"),
                                                       "Location Code" = FIELD("Location Filter")));
@@ -59,6 +66,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(111; "Whse. Shipments Documents"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Warehouse Shipment Header" WHERE("Shipment Date" = FIELD("Date Filter"),
                                                                    "Location Code" = FIELD("Location Filter")));
@@ -68,6 +76,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(120; "From Transfer Orders"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Transfer Header" WHERE("Shipment Date" = FIELD("Date Filter"),
                                                          "Transfer-from Code" = FIELD("Location Filter")));
@@ -77,6 +86,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(121; "To Transfer Orders"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Transfer Header" WHERE("Shipment Date" = FIELD("Date Filter"),
                                                          "Transfer-to Code" = FIELD("Location Filter")));
@@ -86,6 +96,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(122; "Whse. Activities"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Warehouse Activity Header" WHERE(Type = FILTER(Movement),
                                                                    "Location Code" = FIELD("Location Filter")));
@@ -95,6 +106,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(123; "No. of Open Stacking Whs. Mov."; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Warehouse Activity Header" WHERE(Type = CONST(Movement),
                                                                    "Process Type" = CONST(Stacking),
@@ -105,6 +117,7 @@ table 5232651 "BE.Warehouse Cue"
         }
         field(124; "No. of Rel. Stacking Whs. Mov."; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Warehouse Activity Header" WHERE(Type = CONST(Movement),
                                                                    "Process Type" = CONST(Stacking),

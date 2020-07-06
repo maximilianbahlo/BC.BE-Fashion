@@ -176,7 +176,7 @@ report 5079409 "Picking Document FN"
                     FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                     BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
                     if not UnitofMeasure_GT.Get("Unit of Measure Code") then
@@ -565,7 +565,7 @@ report 5079409 "Picking Document FN"
                 var
                     FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
                     if Number = 1 then
@@ -614,7 +614,7 @@ report 5079409 "Picking Document FN"
                 FormatAddress_LC: Codeunit "Format Address Functions";
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                 // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
-                OutStream_L: OutStream; 
+                OutStream_L: OutStream;
                 InStream_L: InStream;
             begin
                 FormatAddress_LC.WhsShipmentAddr_FN(ShipToAddr_G, "Warehouse Shipment Header", CustAddr_G);  //BEDAV HW 12.09.16 +CustAddr_G
@@ -628,7 +628,7 @@ report 5079409 "Picking Document FN"
                 //BEDAV SF 20.05.16...
                 TempBarcodeTenantMedia_GTT.Reset();
                 TempBarcodeTenantMedia_GTT.DeleteAll();
-                Clear(BarcodeTempBlob_GC);                
+                Clear(BarcodeTempBlob_GC);
                 Clear(BarcodeScanMgt_LC);
                 BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
                                                                     "No.",
@@ -636,7 +636,7 @@ report 5079409 "Picking Document FN"
                                                                     1200, //Width
                                                                     300 //Height
                                                                     );
-                if BarcodeTempBlob_GC.HasValue() then begin    
+                if BarcodeTempBlob_GC.HasValue() then begin
                     BarcodeTempBlob_GC.CreateInStream(InStream_L);
                     TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
                     CopyStream(OutStream_L, InStream_L);
@@ -684,6 +684,7 @@ report 5079409 "Picking Document FN"
                     Caption = 'Options';
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -696,6 +697,7 @@ report 5079409 "Picking Document FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -709,6 +711,7 @@ report 5079409 "Picking Document FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -722,6 +725,7 @@ report 5079409 "Picking Document FN"
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                 }
@@ -837,9 +841,9 @@ report 5079409 "Picking Document FN"
                         begin
                             case WhseShipmentLine_LT."Source Document" of
                                 WhseShipmentLine_LT."Source Document"::"Sales Order":
-                                    SalesDocTypeFilter_L := SalesCommentLine_LTT."Document Type"::Order;
+                                    SalesDocTypeFilter_L := SalesCommentLine_LTT."Document Type"::Order.AsInteger();
                                 WhseShipmentLine_LT."Source Document"::"Sales Return Order":
-                                    SalesDocTypeFilter_L := SalesCommentLine_LTT."Document Type"::"Return Order";
+                                    SalesDocTypeFilter_L := SalesCommentLine_LTT."Document Type"::"Return Order".AsInteger();
                                 else
                                     SalesDocTypeFilter_L := -1;
                             end;
@@ -898,9 +902,9 @@ report 5079409 "Picking Document FN"
                 begin
                     case WhseShipmentLine_PT."Source Document" of
                         WhseShipmentLine_PT."Source Document"::"Sales Order":
-                            SalesDocTypeFilter_L := SalesCommentLine_LT."Document Type"::Order;
+                            SalesDocTypeFilter_L := SalesCommentLine_LT."Document Type"::Order.AsInteger();
                         WhseShipmentLine_PT."Source Document"::"Sales Return Order":
-                            SalesDocTypeFilter_L := SalesCommentLine_LT."Document Type"::"Return Order";
+                            SalesDocTypeFilter_L := SalesCommentLine_LT."Document Type"::"Return Order".AsInteger();
                         else
                             SalesDocTypeFilter_L := -1;
                     end;

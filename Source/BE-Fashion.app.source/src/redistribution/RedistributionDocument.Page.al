@@ -17,6 +17,8 @@ page 5079270 "Redistribution Document"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                         Importance = Promoted;
 
                         trigger OnAssistEdit()
@@ -27,17 +29,25 @@ page 5079270 "Redistribution Document"
                     }
                     field("Redistribution Date"; "Redistribution Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Redistribution Date.';
                         Importance = Promoted;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
                     field("No. of Items"; "No. of Items")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of Items.';
                     }
                     field(Status; Status)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Status.';
                         Importance = Promoted;
                     }
                 }
@@ -46,44 +56,57 @@ page 5079270 "Redistribution Document"
                     ShowCaption = false;
                     field("Warehouse redistributed"; "Warehouse redistributed")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Warehouse is redistributed.';
                     }
                     field("Surplus redistributed"; "Surplus redistributed")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Surplus is redistributed.';
                     }
                     field("Branches redistributed"; "Branches redistributed")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Branches will be redistributed.';
                     }
                     field("Surplus fetch back"; "Surplus fetch back")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if Surpluses are fetched back.';
                     }
                 }
             }
             part(RedistrSubform; "Redistribution Item")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
                 SubPageView = SORTING("Document No.", "Item No.");
             }
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture")
+            part(Control1902175407; "Item Picture Part")
             {
+                ApplicationArea = All;
                 Provider = RedistrSubform;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
+                ApplicationArea = All;
                 Provider = RedistrSubform;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -98,7 +121,9 @@ page 5079270 "Redistribution Document"
                 Caption = 'Re&distribution';
                 action("&All Redistributions")
                 {
+                    ApplicationArea = All;
                     Caption = '&All Redistributions';
+                    Tooltip = 'All Redistributions';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -114,7 +139,9 @@ page 5079270 "Redistribution Document"
                 Caption = '&Line';
                 action("&Ranking")
                 {
+                    ApplicationArea = All;
                     Caption = '&Ranking';
+                    Tooltip = 'Ranking';
 
                     trigger OnAction()
                     begin
@@ -123,7 +150,9 @@ page 5079270 "Redistribution Document"
                 }
                 action("&Variants")
                 {
+                    ApplicationArea = All;
                     Caption = '&Variants';
+                    Tooltip = '&Variants';
 
                     trigger OnAction()
                     begin
@@ -139,7 +168,9 @@ page 5079270 "Redistribution Document"
                 Caption = 'F&unctions';
                 action("Prepare Redistribution")
                 {
+                    ApplicationArea = All;
                     Caption = 'Prepare Redistribution';
+                    Tooltip = 'Prepare Redistribution';
                     Ellipsis = true;
                     Image = CreateDocument;
                     Promoted = true;
@@ -159,7 +190,9 @@ page 5079270 "Redistribution Document"
                 Caption = '&Print';
                 action("&Redistribution Document")
                 {
+                    ApplicationArea = All;
                     Caption = '&Redistribution Document';
+                    Tooltip = '&Redistribution Document';
                     Ellipsis = true;
                     Image = PrintDocument;
                     Promoted = true;

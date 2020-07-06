@@ -176,7 +176,7 @@ codeunit 5079261 "Order Correction Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure FillStatisticBuffer(OrderCorrectionLine_PT: Record "Order Correction Line"; var CorrectionDocInfoBuffer_PT: Record "Order Correction Buffer"; CompressType_P: Option "Source No.","Source No - Item Variant"; DocumentTableNo_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20]; SourceType_P: Integer; SourceNo_P: Code[20]; OutStandingQty_P: Decimal)
+    procedure FillStatisticBuffer(OrderCorrectionLine_PT: Record "Order Correction Line"; var CorrectionDocInfoBuffer_PT: Record "Order Correction Buffer"; CompressType_P: Option "Source No.","Source No - Item Variant"; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; SourceType_P: Integer; SourceNo_P: Code[20]; OutStandingQty_P: Decimal)
     var
         Customer_LT: Record Customer;
         Location_LT: Record Location;
@@ -288,7 +288,7 @@ codeunit 5079261 "Order Correction Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure Decide2CorrectSourceLine(CorrectionType_P: Option Substitute,Cancel,"New Shipment Date"; SourceType_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; OutStandingQty_P: Decimal; OldShipmentDate_P: Date; NewShipmentDate_P: Date; var QtyToCorrect_P: Decimal) CorrectSourceLine_RP: Boolean
+    procedure Decide2CorrectSourceLine(CorrectionType_P: Option Substitute,Cancel,"New Shipment Date"; SourceType_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; OutStandingQty_P: Decimal; OldShipmentDate_P: Date; NewShipmentDate_P: Date; var QtyToCorrect_P: Decimal) CorrectSourceLine_RP: Boolean
     var
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
         SalesLine_LT: Record "Sales Line";
@@ -335,7 +335,7 @@ codeunit 5079261 "Order Correction Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetNewLineNo(DocumentTableNo_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer): Integer
+    procedure GetNewLineNo(DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer): Integer
     var
         SalesLine_LT: Record "Sales Line";
         PurchaseLine_LT: Record "Purchase Line";
@@ -642,7 +642,7 @@ codeunit 5079261 "Order Correction Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Option; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; NewDocumentLineNo_P: Integer; SourceType_P: Option Customer,Locaton; SourceNo_P: Code[20]; Qty_P: Decimal; CanceldeQty_P: Decimal; OldShipmentDate_P: Date)
+    procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; NewDocumentLineNo_P: Integer; SourceType_P: Option Customer,Locaton; SourceNo_P: Code[20]; Qty_P: Decimal; CanceldeQty_P: Decimal; OldShipmentDate_P: Date)
     var
         PostOrderCorrectionEntry_LT: Record "Post. Order Correction Entry";
         Customer_LT: Record Customer;
@@ -704,7 +704,7 @@ codeunit 5079261 "Order Correction Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure UpdateShipmentDateWhseShip(OrderCorrectionLine_PT: Record "Order Correction Line"; DocumentTableNo_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer)
+    procedure UpdateShipmentDateWhseShip(OrderCorrectionLine_PT: Record "Order Correction Line"; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer)
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         UpdateLine_L: Boolean;

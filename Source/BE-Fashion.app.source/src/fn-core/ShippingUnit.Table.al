@@ -8,14 +8,17 @@ table 5407698 "Shipping Unit"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(10; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(20; "Length (inside) cm"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Length (inside) cm';
 
@@ -26,6 +29,7 @@ table 5407698 "Shipping Unit"
         }
         field(30; "Width (inside) cm"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Width (inside) cm';
 
@@ -36,6 +40,7 @@ table 5407698 "Shipping Unit"
         }
         field(40; "Height (inside) cm"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Height (inside) cm';
 
@@ -46,11 +51,13 @@ table 5407698 "Shipping Unit"
         }
         field(50; "Weight kg"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Weight kg';
         }
         field(60; Volume; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Volume m³ ';
             DecimalPlaces = 5 : 5;
@@ -58,12 +65,14 @@ table 5407698 "Shipping Unit"
         }
         field(70; "Type of Calculation"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type of Calculation';
             OptionCaption = 'Weight,Volume,No. of Shipping Units';
             OptionMembers = Weight,Volume,"No. of Shipping Units";
         }
         field(71; "Basis of Calculation"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Basis of Calculation';
             OptionCaption = 'Shipping Unit,Per Shipping';
             OptionMembers = "Per Shipping Unit","Per Shipping";

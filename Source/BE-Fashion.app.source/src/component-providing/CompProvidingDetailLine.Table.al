@@ -8,44 +8,50 @@ table 5407834 "Comp. Providing Detail Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Component Providing Header"."No.";
         }
         field(2; "Document Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Line No.';
         }
         field(3; "Line No."; Integer)
         {
+
             Caption = 'Line No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
-        field(10; "Purch. Comp. Document Type"; Option)
+        field(10; "Purch. Comp. Document Type"; Enum "Purchase Document Type")
         {
+
             Caption = 'Purch. Comp. Document Type';
-            DataClassification = ToBeClassified;
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
+            DataClassification = CustomerContent;
         }
         field(11; "Purch. Comp. Document No."; Code[20])
         {
+
             Caption = 'Purch. Comp. Document No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(12; "Purch. Comp. Document Line No."; Integer)
         {
+
             Caption = 'Purch. Comp. Document Line No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(13; "Purch. Comp. Line No."; Integer)
         {
+
             Caption = 'Purch. Comp. Line No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(20; "Quantity Provided"; Decimal)
         {
+
             Caption = 'Quantity Provided';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
     }

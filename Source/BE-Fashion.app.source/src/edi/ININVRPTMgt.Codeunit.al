@@ -907,6 +907,8 @@ codeunit 5079463 "IN INVRPT Mgt."
                     else
                         PostingDate_L := ININVRPTHeader_PT."Transfer Date (internal)";
 
+                    Clear(ItemJnlPostLine_LC);  // beterna CLI 04.05.2020 #1396
+
                     if CheckInventory(ININVRPTLine_LT."Item No. (internal)", ININVRPTLine_LT."Variant Code (internal)", ININVRPTHeader_PT."Transfer-From Loc. Code (int.)", ININVRPTLine_LT."Transfer Qty. (internal)") then begin
                         //Umlagerung mit Bestand
                         CreateItemJournalLine(ININVRPTHeader_PT,

@@ -8,7 +8,7 @@ codeunit 5407775 T_5407531_PhysInvtManagemnt_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407531, 'OnBeforeErrorIfUserIsNotWhseEmployee_FN', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Inventory Management", 'OnBeforeErrorIfUserIsNotWhseEmployee_FN', '', false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee_FN(var WhseEmployee: Record "Warehouse Employee"; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";

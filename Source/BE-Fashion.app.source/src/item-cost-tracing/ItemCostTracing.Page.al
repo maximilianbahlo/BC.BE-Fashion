@@ -21,71 +21,109 @@ page 5407749 "Item Cost Tracing"
                 ShowAsTree = true;
                 field("Entry Type"; "Entry Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry Type.';
                 }
                 field("Item Ledger Entry No."; "Item Ledger Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item.Description"; Item.Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item.Description.';
                     Caption = 'Item Description';
                     Visible = false;
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                 }
                 field("Cost Amount (Actual)"; "Cost Amount (Actual)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cost Amount (Actual).';
                 }
                 field("Cost Amount (Expected)"; "Cost Amount (Expected)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cost Amount (Expected).';
                     Visible = false;
                 }
                 field("Traced Quantity"; "Traced Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Traced Quantity.';
                 }
                 field("Traced Cost Amount (Actual)"; "Traced Cost Amount (Actual)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Traced Cost Amount (Actual).';
                 }
                 field("Traced Cost Amount (Expected)"; "Traced Cost Amount (Expected)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Traced Cost Amount (Expected).';
                     Visible = false;
                 }
                 field("Traced Ind. Cost Amt. (Act.)"; "Traced Ind. Cost Amt. (Act.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Traced Ind. Cost Amt. (Act.).';
                     Visible = false;
                 }
                 field("Traced Ind. Cost Amt. (Exp.)"; "Traced Ind. Cost Amt. (Exp.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Traced Ind. Cost Amt. (Exp.).';
                     Visible = false;
                 }
                 field("Unit Cost"; UnitCost)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost.';
                     Caption = 'Unit Cost';
                     Visible = false;
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                     Visible = false;
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Document Line No."; "Document Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Line No.';
                     Visible = false;
                 }
             }
@@ -101,7 +139,9 @@ page 5407749 "Item Cost Tracing"
                 Caption = 'Ledger E&ntries';
                 action("Item Ledger E&ntries")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Ledger E&ntries';
+                    Tooltip = 'Item Ledger E&ntries';
                     Image = ItemLedger;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -114,7 +154,9 @@ page 5407749 "Item Cost Tracing"
                 }
                 action("&Value Entries")
                 {
+                    ApplicationArea = All;
                     Caption = '&Value Entries';
+                    Tooltip = '&Value Entries';
                     Image = ValueLedger;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -125,7 +167,9 @@ page 5407749 "Item Cost Tracing"
                 }
                 action("Average Cost Calc. Overview")
                 {
+                    ApplicationArea = All;
                     Caption = 'Average Cost Calc. Overview';
+                    Tooltip = 'Average Cost Calc. Overview';
                     Image = Cost;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
@@ -146,7 +190,9 @@ page 5407749 "Item Cost Tracing"
                 Image = Apply;
                 action("Applied E&ntries")
                 {
+                    ApplicationArea = All;
                     Caption = 'Applied E&ntries';
+                    Tooltip = 'Applied E&ntries';
                     Image = Approve;
 
                     trigger OnAction()
@@ -156,7 +202,9 @@ page 5407749 "Item Cost Tracing"
                 }
                 action("Application Worksheet")
                 {
+                    ApplicationArea = All;
                     Caption = 'Application Worksheet';
+                    Tooltip = 'Application Worksheet';
                     Image = ApplicationWorksheet;
 
                     trigger OnAction()
@@ -177,7 +225,9 @@ page 5407749 "Item Cost Tracing"
             }
             action("&Navigate")
             {
+                ApplicationArea = All;
                 Caption = '&Navigate';
+                Tooltip = '&Navigate';
                 Image = Navigate;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -192,7 +242,9 @@ page 5407749 "Item Cost Tracing"
             }
             action(Statistics)
             {
+                ApplicationArea = All;
                 Caption = 'Statistics';
+                Tooltip = 'Statistics';
                 Image = Statistics;
                 Promoted = true;
                 PromotedCategory = Process;

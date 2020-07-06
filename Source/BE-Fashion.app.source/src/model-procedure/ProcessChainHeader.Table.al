@@ -13,6 +13,7 @@ table 5138688 "Process Chain Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -27,14 +28,17 @@ table 5138688 "Process Chain Header"
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. Series"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
         }
         field(4; "Procedure Template PDM"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Procedure Template PDM';
             TableRelation = "Model Procedure Template" WHERE("Process Chain Type" = CONST(PDM));
 
@@ -100,6 +104,7 @@ table 5138688 "Process Chain Header"
         }
         field(5; "Procedure Template Shipment"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Procedure Template Shipment';
             TableRelation = "Model Procedure Template" WHERE("Process Chain Type" = CONST(Shipment));
 
@@ -171,6 +176,7 @@ table 5138688 "Process Chain Header"
         }
         field(6; "Assigned Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Assigned Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -202,6 +208,7 @@ table 5138688 "Process Chain Header"
         }
         field(7; "Active Version"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Active Version';
 
             trigger OnValidate()
@@ -216,19 +223,23 @@ table 5138688 "Process Chain Header"
         }
         field(8; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
         }
         field(9; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(10; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(11; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by User';
         }
     }

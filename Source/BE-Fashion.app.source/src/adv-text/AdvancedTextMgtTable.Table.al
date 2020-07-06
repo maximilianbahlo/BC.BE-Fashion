@@ -8,6 +8,7 @@ table 5232602 "Advanced Text Mgt. Table"
     {
         field(1; "Table No."; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Table';
             NotBlank = true;
@@ -15,6 +16,7 @@ table 5232602 "Advanced Text Mgt. Table"
         }
         field(2; Sale; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sale';
 
             trigger OnValidate()
@@ -25,6 +27,7 @@ table 5232602 "Advanced Text Mgt. Table"
         }
         field(3; Purchase; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchase';
 
             trigger OnValidate()
@@ -35,6 +38,7 @@ table 5232602 "Advanced Text Mgt. Table"
         }
         field(4; Service; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Service';
 
             trigger OnValidate()

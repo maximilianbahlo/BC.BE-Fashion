@@ -289,6 +289,7 @@ report 5407621 "Net Sales Daily Analysis"
                     Caption = 'Evaluation Period';
                     field("Key Date"; KeyDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Key Date';
                         NotBlank = true;
 
@@ -304,6 +305,7 @@ report 5407621 "Net Sales Daily Analysis"
                     Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
                         Editable = true;
                         HideValue = false;
@@ -327,6 +329,7 @@ report 5407621 "Net Sales Daily Analysis"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -348,6 +351,7 @@ report 5407621 "Net Sales Daily Analysis"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -369,6 +373,7 @@ report 5407621 "Net Sales Daily Analysis"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -390,6 +395,7 @@ report 5407621 "Net Sales Daily Analysis"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -411,6 +417,7 @@ report 5407621 "Net Sales Daily Analysis"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -432,6 +439,7 @@ report 5407621 "Net Sales Daily Analysis"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -453,6 +461,7 @@ report 5407621 "Net Sales Daily Analysis"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean

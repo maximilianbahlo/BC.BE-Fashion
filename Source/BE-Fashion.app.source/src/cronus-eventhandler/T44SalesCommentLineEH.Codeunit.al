@@ -7,7 +7,7 @@ codeunit 5407636 T_44_SalesCommentLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 44, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Comment Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Sales Comment Line"; RunTrigger: Boolean)
     var
         SalesCommentLineFunctions_LC: Codeunit "Sales Comment Line Functions";

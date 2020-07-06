@@ -741,6 +741,8 @@ table 121 "Purch. Rcpt. Line"
         if PurchInvHeader."No." <> TempPurchLine."Document No." then
             PurchInvHeader.Get(TempPurchLine."Document Type", TempPurchLine."Document No.");
 
+        OnInsertInvLineFromRcptLineOnBeforeCheckPurchLineReceiptNo(Rec, PurchLine, TempPurchLine, NextLineNo);
+
         if PurchLine."Receipt No." <> "Document No." then begin
             PurchLine.Init();
             PurchLine."Line No." := NextLineNo;
@@ -753,6 +755,7 @@ table 121 "Purch. Rcpt. Line"
             OnBeforeInsertInvLineFromRcptLineBeforeInsertTextLine(Rec, PurchLine, NextLineNo, IsHandled);
             if not IsHandled then begin
                 PurchLine.Insert();
+                OnAfterDescriptionPurchaseLineInsert(PurchLine, Rec, NextLineNo);
                 NextLineNo := NextLineNo + 10000;
             end;
         end;
@@ -854,8 +857,12 @@ table 121 "Purch. Rcpt. Line"
             else
                 PurchLine."Drop Shipment" := true;
 
-            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine);
-            PurchLine.Insert();
+            // Fashion beterna SKe 03.01.2020 ..
+            IsHandled := false;
+            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine, IsHandled);
+            if not IsHandled then
+                PurchLine.Insert();
+            // .. beterna SKe 03.01.2020
             OnAfterInsertInvLineFromRcptLine(PurchLine, PurchOrderLine, NextLineNo, Rec);
 
             ItemTrackingMgt.CopyHandledItemTrkgToInvLine(PurchOrderLine, PurchLine);
@@ -1104,13 +1111,19 @@ table 121 "Purch. Rcpt. Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterDescriptionPurchaseLineInsert(var PurchLine: Record "Purchase Line"; PurchRcptLine: Record "Purch. Rcpt. Line"; var NextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterInsertInvLineFromRcptLine(var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line"; NextLineNo: Integer; PurchRcptLine: Record "Purch. Rcpt. Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line")
+    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
+        // beterna SKe 03.01.2020 FN param IsHandled
     end;
 
     [IntegrationEvent(false, false)]
@@ -1125,6 +1138,11 @@ table 121 "Purch. Rcpt. Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertInvLineFromRcptLineOnAfterCalcQuantities(var PurchaseLine: Record "Purchase Line"; PurchaseOrderLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertInvLineFromRcptLineOnBeforeCheckPurchLineReceiptNo(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; var TempPurchLine: Record "Purchase Line"; var NextLineNo: Integer)
     begin
     end;
 

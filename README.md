@@ -1,20 +1,31 @@
 # Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+
+Dieses Projekt enthält BE-Fashion (FN) auf Basis von Dynamics NAV/Business Central. 
+BE-Fashion Doku: https://be-fashion-nav.visualstudio.com/BE-terna.BCExtensions/_wiki/wikis/BE-terna%20BE-Fashion%20BC%20Wiki/178/BE-Fashion
 
 # Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+Zur Entwicklung und Ausführung wird das Dynamics Developer Toolkit empfohlen. 
+Installation: https://be-fashion-nav.visualstudio.com/BE-terna.BCExtensions/_wiki/wikis/BE-terna%20BE-Fashion%20BC%20Wiki/115/Dynamics-Developer-Toolkit
+
+# Extensions
+## Base%20Application.app.source
+
+Diese Extension enthält die Microsoft Base Application mit BE-Fashion-Modifikationen.
+
+## BE-Fashion.app.source
+
+Diese Extension enthält BE-Fashion.
+
+## BE-Fashion-Tests.app.source
+
+Diese Extension enthält alle automatischen Tests für für BE-Fashion.
+
+## sqlmigration
+
+Diese Extension enthält das SQL Migrationstool. 
+Doku: https://be-fashion-nav.visualstudio.com/BE-terna.BCExtensions/_wiki/wikis/BE-terna%20BE-Fashion%20BC%20Wiki/170/SQL-Migration
 
 # Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://www.visualstudio.com/en-us/docs/git/create-a-readme). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+So kann am FN-Standard mitgearbeitet werden: https://be-fashion-nav.visualstudio.com/BE-terna.BCExtensions/_wiki/wikis/BE-terna%20BE-Fashion%20BC%20Wiki/282/Contribute

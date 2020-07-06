@@ -9,40 +9,47 @@ table 5232581 "Logistician Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(10; "Due Date Filter"; Date)
         {
+
             Caption = 'Due Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(11; "Overdue Date Filter"; Date)
         {
+
             Caption = 'Overdue Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(12; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(13; "Date Filter2"; Date)
         {
+
             Caption = 'Date Filter2';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(14; "Location Filter"; Code[10])
         {
+
             Caption = 'Location Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(20; "Advices - All"; Integer)
         {
+
             CalcFormula = Count ("Advice Header");
             Caption = 'Advices - Alle';
             Editable = false;
@@ -50,6 +57,7 @@ table 5232581 "Logistician Cue"
         }
         field(30; "Warehouse Receipts - All"; Integer)
         {
+
             CalcFormula = Count ("Warehouse Receipt Header");
             Caption = 'Warehouse Receipts - All';
             Editable = false;
@@ -57,20 +65,22 @@ table 5232581 "Logistician Cue"
         }
         field(40; "Warehouse Shipments - All"; Integer)
         {
+
             CalcFormula = Count ("Warehouse Shipment Header");
             Caption = 'Warehouse Receipts - All';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50; "Printjobs - All"; Integer)
+        field(50; "Label Print Jobs - All"; Integer)
         {
-            CalcFormula = Count (Printjob);
-            Caption = 'Printjobs - All';
+            CalcFormula = Count ("Label Print Job Header");
+            Caption = 'Label Print Jobs - All';
             Editable = false;
             FieldClass = FlowField;
         }
         field(60; "Whse.Ship.Prepayment to Create"; Integer)
         {
+
             CalcFormula = Count ("Warehouse Shipment Header" WHERE("Prepayment Necessary" = CONST(true),
                                                                    "Prepayment Invoice Posted" = CONST(false)));
             Caption = 'Whse.Ship.Prepayment to Create';
@@ -80,6 +90,7 @@ table 5232581 "Logistician Cue"
         }
         field(61; "Whse.Ship.Prepayment not Payed"; Integer)
         {
+
             CalcFormula = Count ("Warehouse Shipment Header" WHERE("Prepayment Necessary" = CONST(true),
                                                                    "Prepayment Invoice Posted" = CONST(true),
                                                                    "Advance Prepayments" = CONST(false)));
@@ -90,6 +101,7 @@ table 5232581 "Logistician Cue"
         }
         field(62; "Not Relased QC Documents"; Integer)
         {
+
             CalcFormula = Count ("Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(false),
                                                               Finished = CONST(false)));
             Caption = 'Not Relased QC Documents';
@@ -99,6 +111,7 @@ table 5232581 "Logistician Cue"
         }
         field(63; "Not Finished QC Documents"; Integer)
         {
+
             CalcFormula = Count ("Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(true),
                                                               Finished = CONST(false)));
             Caption = 'Not Finished QC Documents';

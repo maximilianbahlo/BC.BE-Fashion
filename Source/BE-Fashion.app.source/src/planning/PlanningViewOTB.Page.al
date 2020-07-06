@@ -17,10 +17,14 @@ page 5138669 "Planning View OTB"
                 ShowCaption = false;
                 field("Level Text"; LevelText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Level Text.';
                     Caption = 'Level:';
                 }
                 field("Filter Text"; FilterText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Filter Text.';
                     Caption = 'Filters:';
                     Editable = false;
                     Width = 5000;
@@ -32,6 +36,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Fixed Block"; FixedBlock_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fixed Block.';
                     Caption = 'Calculate';
 
                     trigger OnValidate()
@@ -41,6 +47,8 @@ page 5138669 "Planning View OTB"
                 }
                 field(LastUpdateControlDoc; PlanDoc_GT."Last Update Control Doc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the LastUpdateControlDoc.';
                     Caption = 'Last Update Control Doc';
                     Editable = false;
                 }
@@ -50,53 +58,71 @@ page 5138669 "Planning View OTB"
                 ShowCaption = false;
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                     Editable = false;
                     Visible = ShowDate_G;
                 }
                 field("Date Description"; DateDescription_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Description.';
                     Caption = 'Month';
                     Editable = false;
                     Visible = ShowDateDescription_G;
                 }
                 field(I1; DescrArray_G[1])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I1.';
                     CaptionClass = IndexCaption_G[1];
                     Editable = false;
                     Visible = I1Visible_G;
                 }
                 field(I2; DescrArray_G[2])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I2.';
                     CaptionClass = IndexCaption_G[2];
                     Editable = false;
                     Visible = I2Visible_G;
                 }
                 field(I3; DescrArray_G[3])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I3.';
                     CaptionClass = IndexCaption_G[3];
                     Editable = false;
                     Visible = I3Visible_G;
                 }
                 field(I4; DescrArray_G[4])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I4.';
                     CaptionClass = IndexCaption_G[4];
                     Editable = false;
                     Visible = I4Visible_G;
                 }
                 field(I5; DescrArray_G[5])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I5.';
                     CaptionClass = IndexCaption_G[5];
                     Editable = false;
                     Visible = I5Visible_G;
                 }
                 field(I6; DescrArray_G[6])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I6.';
                     CaptionClass = IndexCaption_G[6];
                     Editable = false;
                     Visible = I6Visible_G;
                 }
                 field("Fixed"; Fixed)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fixed.';
                     Visible = false;
 
                     trigger OnValidate()
@@ -106,35 +132,47 @@ page 5138669 "Planning View OTB"
                 }
                 field("---------VORJAHR--------"; '---------VORJAHR--------')
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the ---------VORJAHR--------.';
                     Caption = '---------VORJAHR--------';
                     Visible = false;
                 }
                 field("Ref. Sales Amount"; "Ref. Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible001_G;
                 }
                 field("Ref. Sal. Am. incl. Discount"; "Ref. Sal. Am. incl. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sal. Am. incl. Discount.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible002_G;
                 }
                 field("Ref. Cost of Sales"; "Ref. Cost of Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost of Sales.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible003_G;
                 }
                 field("Ref. Sales Discount"; "Ref. Sales Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Discount.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible004_G;
                 }
                 field("Ref. Sales Discount %"; "Ref. Sales Discount %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Discount %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = Visible005_G;
@@ -146,289 +184,389 @@ page 5138669 "Planning View OTB"
                 }
                 field("Ref. Sales Init. Inv."; "Ref. Sales Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible006_G;
                 }
                 field("Ref. Sales Closing Inv."; "Ref. Sales Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible007_G;
                 }
                 field("Ref. Sales Inv. Change"; "Ref. Sales Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible008_G;
                 }
                 field("Ref. Gross Sales Pr. Reduction"; "Ref. Gross Sales Pr. Reduction")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Gross Sales Pr. Reduction.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible009_G;
                 }
                 field("Ref. Sales Am. Purchase"; "Ref. Sales Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible010_G;
                 }
                 field("Ref. Sales Avg. Inv."; "Ref. Sales Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible011_G;
                 }
                 field("Ref. Qty. Sale"; "Ref. Qty. Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Sale.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible012_G;
                 }
                 field("Ref. Qty. Init. Inv."; "Ref. Qty. Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible013_G;
                 }
                 field("Ref. Qty. Closing Inv."; "Ref. Qty. Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible014_G;
                 }
                 field("Ref. Qty. Inv. Change"; "Ref. Qty. Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible015_G;
                 }
                 field("Ref. Qty. Closing Inv. %"; "Ref. Qty. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = Visible016_G;
                 }
                 field("Ref. Qty. Purchase"; "Ref. Qty. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible017_G;
                 }
                 field("Ref. Qty. Avg. Inv."; "Ref. Qty. Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible018_G;
                 }
                 field("Ref. Cost Init. Inv."; "Ref. Cost Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible019_G;
                 }
                 field("Ref. Cost Closing Inv."; "Ref. Cost Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible020_G;
                 }
                 field("Ref. Cost Inv. Change"; "Ref. Cost Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible021_G;
                 }
                 field("Ref. Cost Avg. Inv."; "Ref. Cost Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible022_G;
                 }
                 field("Ref. Cost Am. Purchase"; "Ref. Cost Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible023_G;
                 }
                 field("Ref. S.Price Sales"; "Ref. S.Price Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price Sales.';
                     DecimalPlaces = 2 : 2;
                     Editable = false;
                     Visible = Visible024_G;
                 }
                 field("Ref. S.Price incl. Discount"; "Ref. S.Price incl. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price incl. Discount.';
                     Editable = false;
                     Visible = Visible025_G;
                 }
                 field("Ref. S.Price Purchase"; "Ref. S.Price Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price Purchase.';
                     Editable = false;
                     Visible = Visible026_G;
                 }
                 field("Ref. S.Price Init. Inv."; "Ref. S.Price Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price Init. Inv.';
                     Editable = false;
                     Visible = Visible027_G;
                 }
                 field("Ref. S.Price Closing Inv."; "Ref. S.Price Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price Closing Inv.';
                     Editable = false;
                     Visible = Visible028_G;
                 }
                 field("Ref. P.Price Sales"; "Ref. P.Price Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. P.Price Sales.';
                     Editable = false;
                     Visible = Visible029_G;
                 }
                 field("Ref. P.Price Purchase"; "Ref. P.Price Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. P.Price Purchase.';
                     Editable = false;
                     Visible = Visible030_G;
                 }
                 field("Ref. P.Price Init. Inv."; "Ref. P.Price Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. P.Price Init. Inv.';
                     Editable = false;
                     Visible = Visible031_G;
                 }
                 field("Ref. P.Price Closing Inv."; "Ref. P.Price Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. P.Price Closing Inv.';
                     Editable = false;
                     Visible = Visible032_G;
                 }
                 field("Ref. Inv. Turnover"; "Ref. Inv. Turnover")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Inv. Turnover.';
                     Editable = false;
                     Visible = Visible033_G;
                 }
                 field("Ref. Calc. Sales %"; "Ref. Calc. Sales %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Sales %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = Visible034_G;
                 }
                 field("Ref. Calc. Sales incl. Disc. %"; "Ref. Calc. Sales incl. Disc. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = Visible035_G;
                 }
                 field("Ref. Calc. Purchase %"; "Ref. Calc. Purchase %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Purchase %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = Visible036_G;
                 }
                 field("Ref. Calc. Init. Inv. %"; "Ref. Calc. Init. Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Init. Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = Visible037_G;
                 }
                 field("Ref. Calc. Closing Inv. %"; "Ref. Calc. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = Visible038_G;
                 }
                 field("------PLANVORGABEN--------"; '------PLANVORGABEN--------')
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the ------PLANVORGABEN--------.';
                     Caption = '------PLANVORGABEN--------';
                     Visible = false;
                 }
                 field("Plan Target Sales Amount"; "Plan Target Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible101_G;
                 }
                 field("Plan Target Discount"; "Plan Target Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Discount.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible102_G;
                 }
                 field("Plan Target G.S.P. Reduction"; "Plan Target G.S.P. Reduction")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target G.S.P. Reduction.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible103_G;
                 }
                 field("Plan Target Sal. Am. Purch."; "Plan Target Sal. Am. Purch.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Sal. Am. Purch.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible104_G;
                 }
                 field("Plan Target Sales Init. Inv."; "Plan Target Sales Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Sales Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible105_G;
                 }
                 field("Plan Target Sales Closing Inv."; "Plan Target Sales Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Sales Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible106_G;
                 }
                 field("Plan Target Qty. Sale"; "Plan Target Qty. Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Qty. Sale.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible107_G;
                 }
                 field("Plan Target Qty. Purchase"; "Plan Target Qty. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Qty. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible108_G;
                 }
                 field("Plan Target Qty. Init. Inv."; "Plan Target Qty. Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Qty. Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible109_G;
                 }
                 field("Plan Target Qty. Closing Inv."; "Plan Target Qty. Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Qty. Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible110_G;
                 }
                 field("Plan Target Cost of Sales"; "Plan Target Cost of Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Cost of Sales.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible111_G;
                 }
                 field("Plan Target Cost Am. Purch."; "Plan Target Cost Am. Purch.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Cost Am. Purch.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible112_G;
                 }
                 field("Plan Target Cost Init. Inv."; "Plan Target Cost Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Cost Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible113_G;
                 }
                 field("Plan Target Cost Closing Inv."; "Plan Target Cost Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Target Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible114_G;
                 }
                 field("----------PLANWERTE----------"; '----------PLANWERTE----------')
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the ----------PLANWERTE----------.';
                     Caption = '----------PLANWERTE----------';
                     Visible = false;
                 }
                 field("Plan Sales Amount"; "Plan Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible201_G;
 
@@ -441,6 +579,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sal. Am. Difference %"; "Plan Sal. Am. Difference %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sal. Am. Difference %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible202_G;
 
@@ -451,6 +591,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sales Discount"; "Plan Sales Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Discount.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible203_G;
 
@@ -461,6 +603,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sales Discount %"; "Plan Sales Discount %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Discount %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible204_G;
 
@@ -471,6 +615,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sales Init. Inv."; "Plan Sales Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible205_G;
 
@@ -481,6 +627,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sal. Am. incl. Discount"; "Plan Sal. Am. incl. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sal. Am. incl. Discount.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible206_G;
 
@@ -491,6 +639,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sales Closing Inv."; "Plan Sales Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible207_G;
 
@@ -501,6 +651,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sales Inv. Change"; "Plan Sales Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible208_G;
 
@@ -511,6 +663,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Gross Sales Pr. Reduction"; "Plan Gross Sales Pr. Reduction")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Gross Sales Pr. Reduction.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible209_G;
 
@@ -521,6 +675,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sales Am. Purchase"; "Plan Sales Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible210_G;
 
@@ -531,6 +687,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Sales Avg. Inv."; "Plan Sales Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible211_G;
 
@@ -541,6 +699,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Qty. Sale"; "Plan Qty. Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Sale.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible212_G;
 
@@ -551,6 +711,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Qty. Sale Diff. %"; "Plan Qty. Sale Diff. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Sale Diff. %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible213_G;
 
@@ -561,6 +723,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Qty. Init. Inv."; "Plan Qty. Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible214_G;
 
@@ -571,6 +735,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Qty. Closing Inv."; "Plan Qty. Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible215_G;
 
@@ -581,6 +747,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Qty. Inv. Change"; "Plan Qty. Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible216_G;
 
@@ -591,6 +759,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Qty. Closing Inv. %"; "Plan Qty. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible217_G;
 
@@ -601,6 +771,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Qty. Purchase"; "Plan Qty. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible218_G;
 
@@ -611,6 +783,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Qty. Avg. Inv."; "Plan Qty. Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible219_G;
 
@@ -621,6 +795,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Cost of Sales"; "Plan Cost of Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost of Sales.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible220_G;
 
@@ -631,6 +807,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Cost of Sales %"; "Plan Cost of Sales %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost of Sales %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible221_G;
 
@@ -641,6 +819,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Cost Init. Inv."; "Plan Cost Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible222_G;
 
@@ -651,6 +831,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Cost Closing Inv."; "Plan Cost Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible223_G;
 
@@ -661,6 +843,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Cost Inv. Change"; "Plan Cost Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible224_G;
 
@@ -671,6 +855,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Cost Avg. Inv."; "Plan Cost Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible225_G;
 
@@ -681,6 +867,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Cost Am. Purchase"; "Plan Cost Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible226_G;
 
@@ -691,31 +879,43 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Purch. Limit 1"; "Plan Purch. Limit 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Purch. Limit 1.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible242_G;
                 }
                 field("Plan Purch. Limit 2"; "Plan Purch. Limit 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Purch. Limit 2.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible242_G;
                 }
                 field("Plan Purch. Limit 3"; "Plan Purch. Limit 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Purch. Limit 3.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible242_G;
                 }
                 field("Plan Purch. Limit 4"; "Plan Purch. Limit 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Purch. Limit 4.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible242_G;
                 }
                 field("Plan Purch. Limit 5"; "Plan Purch. Limit 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Purch. Limit 5.';
                     DecimalPlaces = 0 : 0;
                     Visible = Visible242_G;
                 }
                 field("Plan S.Price Sales"; "Plan S.Price Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price Sales.';
                     Visible = Visible227_G;
 
                     trigger OnValidate()
@@ -725,6 +925,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan S.Price incl. Discount"; "Plan S.Price incl. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price incl. Discount.';
                     Visible = Visible228_G;
 
                     trigger OnValidate()
@@ -734,6 +936,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan S.Price Purchase"; "Plan S.Price Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price Purchase.';
                     Visible = Visible229_G;
 
                     trigger OnValidate()
@@ -743,6 +947,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan S.Price Init. Inv."; "Plan S.Price Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price Init. Inv.';
                     Visible = Visible230_G;
 
                     trigger OnValidate()
@@ -752,6 +958,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan S.Price Closing Inv."; "Plan S.Price Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price Closing Inv.';
                     Visible = Visible231_G;
 
                     trigger OnValidate()
@@ -761,6 +969,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan P.Price Sales"; "Plan P.Price Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan P.Price Sales.';
                     Visible = Visible232_G;
 
                     trigger OnValidate()
@@ -770,6 +980,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan P.Price Purchase"; "Plan P.Price Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan P.Price Purchase.';
                     Visible = Visible233_G;
 
                     trigger OnValidate()
@@ -779,6 +991,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan P.Price Init. Inv."; "Plan P.Price Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan P.Price Init. Inv.';
                     Visible = Visible234_G;
 
                     trigger OnValidate()
@@ -788,6 +1002,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan P.Price Closing Inv."; "Plan P.Price Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan P.Price Closing Inv.';
                     Visible = Visible235_G;
 
                     trigger OnValidate()
@@ -797,6 +1013,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Inv. Turnover"; "Plan Inv. Turnover")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Inv. Turnover.';
                     Visible = Visible236_G;
 
                     trigger OnValidate()
@@ -806,6 +1024,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Calc. Sales %"; "Plan Calc. Sales %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Sales %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible237_G;
 
@@ -816,6 +1036,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Calc. Sales incl. Disc. %"; "Plan Calc. Sales incl. Disc. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Sales incl. Disc. %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible238_G;
 
@@ -826,6 +1048,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Calc. Purchase %"; "Plan Calc. Purchase %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Purchase %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible239_G;
 
@@ -836,6 +1060,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Calc. Init. Inv. %"; "Plan Calc. Init. Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Init. Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible240_G;
 
@@ -846,6 +1072,8 @@ page 5138669 "Planning View OTB"
                 }
                 field("Plan Calc. Closing Inv. %"; "Plan Calc. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Visible = Visible241_G;
 
@@ -856,119 +1084,159 @@ page 5138669 "Planning View OTB"
                 }
                 field("-----------ISTWERTE----------"; '-----------ISTWERTE----------')
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the -----------ISTWERTE----------.';
                     Caption = '-----------ISTWERTE----------';
                     Visible = false;
                 }
                 field("Purch. Order Outst. Amt."; "Purch. Order Outst. Amt.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purch. Order Outst. Amt.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible301_G;
                 }
                 field("Purch. Order Outst. Amt. Net."; "Purch. Order Outst. Amt. Net.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purch. Order Outst. Amt. Net.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible302_G;
                 }
                 field("Purch. Order Outst. Qty."; "Purch. Order Outst. Qty.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purch. Order Outst. Qty.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible303_G;
                 }
                 field("Actual Sales Amount"; "Actual Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible304_G;
                 }
                 field("Actual Sal. Am. Discount"; "Actual Sal. Am. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Sal. Am. Discount.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible305_G;
                 }
                 field("Actual Gross Sales Pr. Red."; "Actual Gross Sales Pr. Red.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Gross Sales Pr. Red.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible306_G;
                 }
                 field("Actual Sales Am. Purchase"; "Actual Sales Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Sales Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible307_G;
                 }
                 field("Actual Sales Init. Inv."; "Actual Sales Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Sales Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible308_G;
                 }
                 field("Actual Sales Closing Inv."; "Actual Sales Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Sales Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible309_G;
                 }
                 field("Actual Sales Amount Net"; "Actual Sales Amount Net")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Sales Amount Net.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible310_G;
                 }
                 field("Actual Cost of Sales"; "Actual Cost of Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Cost of Sales.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible311_G;
                 }
                 field("Actual Cost Am. Purchase"; "Actual Cost Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Cost Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible312_G;
                 }
                 field("Actual Cost Init. Inv."; "Actual Cost Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Cost Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible313_G;
                 }
                 field("Actual Cost Closing Inv."; "Actual Cost Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible314_G;
                 }
                 field("Actual Qty. Sale"; "Actual Qty. Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Qty. Sale.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible315_G;
                 }
                 field("Actual Qty. Purchase"; "Actual Qty. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Qty. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible316_G;
                 }
                 field("Actual Qty. Init. Inv."; "Actual Qty. Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Qty. Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible317_G;
                 }
                 field("Actual Qty. Closing Inv."; "Actual Qty. Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Actual Qty. Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Visible = Visible318_G;
                 }
                 field(LimitEK_Control; "Free Purchase Limit")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the LimitEK_Control.';
                     Caption = 'Free Limit (Purch.)';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -976,11 +1244,15 @@ page 5138669 "Planning View OTB"
                 }
                 field("Proj. Cost Closing Inv."; "Proj. Cost Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Proj. Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Proj. Sales Amount"; "Proj. Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Proj. Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
@@ -990,6 +1262,7 @@ page 5138669 "Planning View OTB"
                 Caption = 'Total';
                 part(TotalSubform; "Planning View Subpage OTB")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -997,10 +1270,12 @@ page 5138669 "Planning View OTB"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -1012,6 +1287,7 @@ page 5138669 "Planning View OTB"
         {
             action(LevelUp)
             {
+                ApplicationArea = All;
                 Caption = 'Level up';
                 Ellipsis = false;
                 Enabled = LevelUpEnable_G;
@@ -1028,6 +1304,7 @@ page 5138669 "Planning View OTB"
             }
             action(LevelDown)
             {
+                ApplicationArea = All;
                 Caption = 'Level down';
                 Enabled = LevelDownEnable_G;
                 Image = MoveDown;
@@ -1043,7 +1320,9 @@ page 5138669 "Planning View OTB"
             }
             action(ShowDateLevel)
             {
+                ApplicationArea = All;
                 Caption = 'Show Date Level';
+                Tooltip = 'Show Date Level';
                 Enabled = DocHasDateLevel_G;
                 Image = Calendar;
                 Promoted = true;
@@ -1058,7 +1337,9 @@ page 5138669 "Planning View OTB"
             }
             action(ChangeFilters)
             {
+                ApplicationArea = All;
                 Caption = 'Edit Filters';
+                Tooltip = 'Edit Filters';
                 Enabled = PrevNextEnabled_G;
                 Image = EditFilter;
                 Promoted = true;
@@ -1073,7 +1354,9 @@ page 5138669 "Planning View OTB"
             }
             action(Previous)
             {
+                ApplicationArea = All;
                 Caption = '&Previous';
+                Tooltip = '&Previous';
                 Enabled = PrevNextEnabled_G;
                 Image = PreviousRecord;
                 Promoted = true;
@@ -1087,7 +1370,9 @@ page 5138669 "Planning View OTB"
             }
             action(Next)
             {
+                ApplicationArea = All;
                 Caption = '&Next';
+                Tooltip = '&Next';
                 Enabled = PrevNextEnabled_G;
                 Image = NextRecord;
                 Promoted = true;
@@ -1104,7 +1389,9 @@ page 5138669 "Planning View OTB"
                 Caption = 'F&unctions';
                 action(TopDown)
                 {
+                    ApplicationArea = All;
                     Caption = 'Top Down';
+                    Tooltip = 'Top Down';
                     Image = ExplodeBOM;
                     Promoted = true;
                     PromotedIsBig = true;
@@ -1117,7 +1404,9 @@ page 5138669 "Planning View OTB"
                 }
                 action("Layout")
                 {
+                    ApplicationArea = All;
                     Caption = 'Layout';
+                    Tooltip = 'Layout';
                     Image = SetupColumns;
 
                     trigger OnAction()
@@ -1127,7 +1416,9 @@ page 5138669 "Planning View OTB"
                 }
                 // action(Print)
                 // {
+                //    ApplicationArea = All;
                 //     Caption = 'Print Planning Data';
+                // Tooltip = 'Print Planning Data';
                 //     Enabled = false;
                 //     Image = PrintDocument;
 
@@ -1140,7 +1431,9 @@ page 5138669 "Planning View OTB"
                 // }
                 action(CalcReferenceValues)
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Reference Values';
+                    Tooltip = 'Calculate Reference Values';
                     Image = Statistics;
                     ShortCutKey = 'Ctrl+G';
 
@@ -1151,7 +1444,9 @@ page 5138669 "Planning View OTB"
                 }
                 action(CalculatePlanningValues)
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Planning Values';
+                    Tooltip = 'Calculate Planning Values';
                     Image = Import;
                     ShortCutKey = 'Ctrl+I';
 
@@ -1162,7 +1457,9 @@ page 5138669 "Planning View OTB"
                 }
                 action(UpdateDocument)
                 {
+                    ApplicationArea = All;
                     Caption = 'Update Document';
+                    Tooltip = 'Update Document';
                     Image = RefreshLines;
                     ShortCutKey = 'Ctrl+B';
 

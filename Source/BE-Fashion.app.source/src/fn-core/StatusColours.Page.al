@@ -17,21 +17,33 @@ page 5138731 "Status Colours"
                 ShowCaption = false;
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; "RGB Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; "RGB Value (Red)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; "RGB Value (Green)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; "RGB Value (Blue)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }

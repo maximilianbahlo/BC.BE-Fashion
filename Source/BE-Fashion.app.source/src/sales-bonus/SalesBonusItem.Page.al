@@ -14,57 +14,85 @@ page 5079348 "Sales Bonus Item"
                 ShowCaption = false;
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field("Item Variant"; "Item Variant")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Variant.';
                     Editable = "Item VariantEditable";
                     Visible = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = ColourEditable;
                     Visible = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = "Size RunEditable";
                     Visible = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Editable = SizeEditable;
                     Visible = false;
                 }
                 field(Subtype; Subtype)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Subtype.';
                     Editable = SubtypeEditable;
                 }
                 field("Sub Code"; "Sub Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sub Code.';
                     Editable = "Sub CodeEditable";
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                 }
                 field("End Date"; "End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the End Date.';
                 }
                 field("Bonus Code"; "Bonus Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bonus Code.';
                 }
                 field("Bonus Type"; "Bonus Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bonus Type.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Bonus Amount"; "Bonus Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bonus Amount.';
                 }
             }
         }

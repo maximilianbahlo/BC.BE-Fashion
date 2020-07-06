@@ -17,13 +17,19 @@ page 5407575 "Webshop Assigned Colours Sub"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field("Webshop Description"; WebshopDescription_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Description.';
                     Caption = 'Webshop Description';
                     Editable = false;
 
@@ -34,41 +40,65 @@ page 5407575 "Webshop Assigned Colours Sub"
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Webshop Colour"; "Webshop Colour")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Colour.';
                 }
                 field("Webshop Colour Description"; "Webshop Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Colour Description.';
                 }
                 field("Nos. Seasons"; "Nos. Seasons")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of seasons.';
                     Visible = false;
                 }
                 field("Last Season"; "Last Season")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Season.';
                     Visible = false;
                 }
                 field(NOS; NOS)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
                 }
                 field("Restocking by"; "Restocking by")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies how the item will be restocked.';
                 }
                 field("NOS Starting Date"; "NOS Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS Starting Date.';
                 }
                 field("NOS Ending Date"; "NOS Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS Ending Date.';
                 }
                 field("RGB Value"; "RGB Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value.';
                     Visible = false;
                 }
             }

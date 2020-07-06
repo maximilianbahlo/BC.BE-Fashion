@@ -51,7 +51,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnUpdateSalesLineOnAfterSetDefaultValuesToSalesLine_FN(var ToSalesLine_PT: Record "Sales Line"; var FromSalesLine_PT: Record "Sales Line"; FromSalesDocType_P: Option)
+    procedure OnUpdateSalesLineOnAfterSetDefaultValuesToSalesLine_FN(var ToSalesLine_PT: Record "Sales Line"; var FromSalesLine_PT: Record "Sales Line"; FromSalesDocType_P: Enum "Sales Document Type")
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
@@ -69,7 +69,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesDoc
         ClearSalesHeadFashionFields_FN(ToSalesHeader_PT);
-        CopySalesHeaderComment_FN(FromDocNo_P, CopyDocumentMgt_LC.DeferralTypeForSalesDoc(FromDocType_P), ToSalesHeader_PT."No.", ToSalesHeader_PT."Document Type");  // BEDAV SF 18.02.16
+        CopySalesHeaderComment_FN(FromDocNo_P, "Sales Comment Document Type".FromInteger(CopyDocumentMgt_LC.DeferralTypeForSalesDoc(FromDocType_P)), ToSalesHeader_PT."No.", ToSalesHeader_PT."Document Type");  // BEDAV SF 18.02.16
     end;
 
     [Scope('OnPrem')]
@@ -116,7 +116,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
             Clear(CommissionMgt_LC);
             CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", ToSalesLine_PT);
         end;
-        CopySalesLineComment_FN(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", 6, ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
+        CopySalesLineComment_FN(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", "Sales Comment Document Type"::Shipment, ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
     end;
 
     [Scope('OnPrem')]
@@ -132,7 +132,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
                     Clear(CommissionMgt_LC);
                     CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", ToSalesLine_PT);
                 end;
-                CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", 7, ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
+                CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
             end;
     end;
 
@@ -149,7 +149,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
                     Clear(CommissionMgt_LC);
                     CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", ToSalesLine_PT);
                 end;
-                CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", 8, ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
+                CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
             end;
     end;
 
@@ -165,7 +165,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", ToSalesLine_PT);
             end;
-            CopySalesLineComment_FN(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", 9, ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
+            CopySalesLineComment_FN(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", "Sales Comment Document Type"::"Posted Return Receipt", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
         end;
     end;
 
@@ -243,7 +243,6 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         PurchLine_PT."Qty. to overship" := 0;
         PurchLine_PT."Qty. overshipped" := 0;
         PurchLine_PT."Attached to Order No." := '';
-        PurchLine_PT."Order Season" := '';
         PurchLine_PT."Cancel Posting" := false;
         PurchLine_PT.Canceled := false;
         PurchLine_PT."Cancel Date" := 0D;
@@ -252,11 +251,9 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         //PurchLine_PT."Agent No." := '';     // Fashion PROV
         PurchLine_PT."Commission Code" := '';     // Fashion PROV
         PurchLine_PT."Vendor Order No." := '';
-        PurchLine_PT."Order Type (variable)" := '';
         PurchLine_PT."Campaign No." := '';
         PurchLine_PT."Assigned Order Line No." := 0;
         PurchLine_PT."Attached to Item Line" := 0;
-        PurchLine_PT."Order Type (fix)" := 0;
         PurchLine_PT."Order Proposal No." := '';
         PurchLine_PT."No. of Order" := 0;
         PurchLine_PT."Net Outstanding Amount" := 0;
@@ -275,20 +272,17 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         PurchLine_PT."Sales Order No. Order Prop." := '';
         PurchLine_PT."Sales Order Line No. Ord. Prop" := 0;
 
-        // beterna MTH 25.07.18...
         PurchLine_PT."Comp. Prov. Document No." := '';
         PurchLine_PT."Comp. Prov. Line No." := 0;
         PurchLine_PT."Component Price (LCY)" := 0;
-        // ...beterna MTH 25.07.18
 
-        // Fashion IC...
+        // Fashion IC
         PurchLine_PT."IC Destination Company" := '';
-        PurchLine_PT."IC Destination Subtype" := PurchLine_PT."IC Destination Subtype"::"0";
+        PurchLine_PT."IC Destination Subtype" := 0;
         PurchLine_PT."IC Destination No." := '';
         PurchLine_PT."IC Destination Line No." := 0;
         PurchLine_PT."Posted Sales Doc. No." := '';
         PurchLine_PT."Posted Sales Doc. Line No." := 0;
-        // ...Fashion IC
     end;
 
     [Scope('OnPrem')]
@@ -305,7 +299,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
 
         // Fashion IC...
         PurchHeader_PT."IC Destination Company" := '';
-        PurchHeader_PT."IC Destination Subtype" := PurchHeader_PT."IC Destination Subtype"::"0";
+        PurchHeader_PT."IC Destination Subtype" := 0;
         PurchHeader_PT."IC Destination No." := '';
         PurchHeader_PT."Created from IC Inbox Trans." := false;
         PurchHeader_PT."IC Transaction No." := 0;
@@ -332,7 +326,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
 
         // Fashion IC...
         SalesHeader_PT."IC Source Company" := '';
-        SalesHeader_PT."IC Source Subtype" := SalesHeader_PT."IC Source Subtype"::"0";
+        SalesHeader_PT."IC Source Subtype" := 0;
         SalesHeader_PT."IC Source No." := '';
         SalesHeader_PT."IC Transaction No." := 0;
         // ...Fashion IC
@@ -390,7 +384,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
 
         // Fashion IC...
         SalesLine_PT."IC Source Company" := '';
-        SalesLine_PT."IC Source Subtype" := SalesLine_PT."IC Source Subtype"::"0";
+        SalesLine_PT."IC Source Subtype" := 0;
         SalesLine_PT."IC Source No." := '';
         SalesLine_PT."IC Source Line No." := 0;
         // ...Fashion IC
@@ -483,7 +477,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopySalesHeaderComment_FN(FromSalesDocNo_P: Code[20]; FromDocType_P: Option Quote,"Blanket Order","Order",Invoice,"Return Order","Credit Memo","Posted Shipment","Posted Invoice","Posted Return Receipt","Posted Credit Memo","Arch. Quote","Arch. Order","Arch. Blanket Order","Arch. Return Order"; ToSalesDocNo_P: Code[20]; ToDocType_P: Option Quote,"Blanket Order","Order",Invoice,"Return Order","Credit Memo","Posted Shipment","Posted Invoice","Posted Return Receipt","Posted Credit Memo","Arch. Quote","Arch. Order","Arch. Blanket Order","Arch. Return Order")
+    procedure CopySalesHeaderComment_FN(FromSalesDocNo_P: Code[20]; FromDocType_P: Enum "Sales Comment Document Type"; ToSalesDocNo_P: Code[20]; ToDocType_P: Enum "Sales Comment Document Type")
     var
         FromSalesCommentLine_LT: Record "Sales Comment Line";
         ToSalesCommentLine_LT: Record "Sales Comment Line";
@@ -537,7 +531,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopySalesLineComment_FN(FromSalesDocNo_P: Code[20]; FromSalesDocLineNo_P: Integer; FromDocType_P: Option Quote,"Blanket Order","Order",Invoice,"Return Order","Credit Memo","Posted Shipment","Posted Invoice","Posted Return Receipt","Posted Credit Memo","Arch. Quote","Arch. Order","Arch. Blanket Order","Arch. Return Order"; ToSalesDocNo_P: Code[20]; ToSalesDocLineNo_P: Integer; ToDocType_P: Option Quote,"Blanket Order","Order",Invoice,"Return Order","Credit Memo","Posted Shipment","Posted Invoice","Posted Return Receipt","Posted Credit Memo","Arch. Quote","Arch. Order","Arch. Blanket Order","Arch. Return Order")
+    procedure CopySalesLineComment_FN(FromSalesDocNo_P: Code[20]; FromSalesDocLineNo_P: Integer; FromDocType_P: Enum "Sales Comment Document Type"; ToSalesDocNo_P: Code[20]; ToSalesDocLineNo_P: Integer; ToDocType_P: Enum "Sales Comment Document Type")
     var
         FromSalesCommentLine_LT: Record "Sales Comment Line";
         ToSalesCommentLine_LT: Record "Sales Comment Line";

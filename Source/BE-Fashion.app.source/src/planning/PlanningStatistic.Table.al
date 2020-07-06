@@ -10,45 +10,53 @@ table 5138652 "Planning Statistic"
     {
         field(1; Index; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(2; DateFilter; Date)
         {
+
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
         }
         field(3; ItemFilter; Code[20])
         {
+
             Caption = 'Item Filter';
             FieldClass = FlowFilter;
             TableRelation = Item;
         }
         field(4; ColourFilter; Code[10])
         {
+
             Caption = 'Colour Filter';
             FieldClass = FlowFilter;
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD(ItemFilter));
         }
         field(5; SizeRunFilter; Code[10])
         {
+
             Caption = 'Size Run Filter';
             FieldClass = FlowFilter;
             TableRelation = "Size Runs Total";
         }
         field(6; SizeFilter; Code[10])
         {
+
             Caption = 'Size Filter';
             FieldClass = FlowFilter;
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD(SizeRunFilter));
         }
         field(7; LocFilter; Code[10])
         {
+
             Caption = 'Location Filter';
             FieldClass = FlowFilter;
             TableRelation = Location;
         }
         field(8; ItemCatFilter; Code[20])
         {
+
             Caption = 'Item Category Filter';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             FieldClass = FlowFilter;
@@ -56,36 +64,42 @@ table 5138652 "Planning Statistic"
         }
         field(9; LocationGroupFilter; Code[10])
         {
+
             Caption = 'Lagerortgruppenfilter';
             FieldClass = FlowFilter;
             TableRelation = "Location Group";
         }
         field(10; VendorFilter; Code[20])
         {
+
             Caption = 'Vendor Filter';
             FieldClass = FlowFilter;
             TableRelation = Vendor;
         }
         field(11; SeasonFilter; Code[10])
         {
+
             Caption = 'Season Filter';
             FieldClass = FlowFilter;
             TableRelation = Season;
         }
         field(12; PriceFilter; Decimal)
         {
+
             Caption = 'Price Filter';
             FieldClass = FlowFilter;
             TableRelation = "Price Class Ranges";
         }
         field(13; CountryFilter; Code[10])
         {
+
             Caption = 'Country Filter';
             FieldClass = FlowFilter;
             TableRelation = "Country/Region";
         }
         field(14; PurchFilter; Code[20])
         {
+
             Caption = 'Purchaser Filter';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             FieldClass = FlowFilter;
@@ -93,6 +107,7 @@ table 5138652 "Planning Statistic"
         }
         field(15; SrcTypeFilter; Option)
         {
+
             Caption = 'Source Type Filter';
             FieldClass = FlowFilter;
             OptionCaption = ' ,Customer,Vendor,Item,Contact';
@@ -100,6 +115,7 @@ table 5138652 "Planning Statistic"
         }
         field(16; SrcNoFilter; Code[20])
         {
+
             Caption = 'Source No. Filter';
             FieldClass = FlowFilter;
             TableRelation = IF (SrcTypeFilter = CONST(Customer)) Customer."No."
@@ -152,6 +168,7 @@ table 5138652 "Planning Statistic"
         }
         field(17; SeasonTypeFilter; Option)
         {
+
             Caption = 'SeasonTypeFilter';
             Description = 'BEDAV ASH 141103';
             FieldClass = FlowFilter;
@@ -160,6 +177,7 @@ table 5138652 "Planning Statistic"
         }
         field(23; DivisFilter; Code[10])
         {
+
             Caption = 'Division Filter';
             FieldClass = FlowFilter;
             TableRelation = Division;
@@ -167,6 +185,7 @@ table 5138652 "Planning Statistic"
         }
         field(24; MainWGFilter; Code[10])
         {
+
             Caption = 'Main Waregroup Filter';
             FieldClass = FlowFilter;
             TableRelation = "Main Waregroup";
@@ -174,12 +193,14 @@ table 5138652 "Planning Statistic"
         }
         field(25; BrandFilter; Text[30])
         {
+
             Caption = 'Brand Filter';
             FieldClass = FlowFilter;
             TableRelation = Brand;
         }
         field(26; FDim1; Code[20])
         {
+
             Caption = 'Fashiondimension 1 Filter';
             FieldClass = FlowFilter;
 
@@ -200,6 +221,7 @@ table 5138652 "Planning Statistic"
         }
         field(27; FDim2; Code[20])
         {
+
             Caption = 'Fashiondimension 2 Filter';
             FieldClass = FlowFilter;
 
@@ -220,6 +242,7 @@ table 5138652 "Planning Statistic"
         }
         field(28; FDim3; Code[20])
         {
+
             Caption = 'Fashiondimension 3 Filter';
             FieldClass = FlowFilter;
 
@@ -240,6 +263,7 @@ table 5138652 "Planning Statistic"
         }
         field(29; FDim4; Code[20])
         {
+
             Caption = 'Fashiondimension 4 Filter';
             FieldClass = FlowFilter;
 
@@ -260,6 +284,7 @@ table 5138652 "Planning Statistic"
         }
         field(30; FDim5; Code[20])
         {
+
             Caption = 'Fashiondimension 5 Filter';
             FieldClass = FlowFilter;
 
@@ -280,6 +305,7 @@ table 5138652 "Planning Statistic"
         }
         field(31; FDim6; Code[20])
         {
+
             Caption = 'Fashiondimension 6 Filter';
             FieldClass = FlowFilter;
 
@@ -300,6 +326,7 @@ table 5138652 "Planning Statistic"
         }
         field(32; FDim7; Code[20])
         {
+
             Caption = 'Fashiondimension 7 Filter';
             FieldClass = FlowFilter;
 
@@ -320,6 +347,7 @@ table 5138652 "Planning Statistic"
         }
         field(33; FDim8; Code[20])
         {
+
             Caption = 'Fashiondimension 8 Filter';
             FieldClass = FlowFilter;
 
@@ -340,6 +368,7 @@ table 5138652 "Planning Statistic"
         }
         field(34; FDim9; Code[20])
         {
+
             Caption = 'Fashiondimension 9 Filter';
             FieldClass = FlowFilter;
 
@@ -360,6 +389,7 @@ table 5138652 "Planning Statistic"
         }
         field(35; FDim10; Code[20])
         {
+
             Caption = 'Fashiondimension 10 Filter';
             FieldClass = FlowFilter;
 
@@ -380,6 +410,7 @@ table 5138652 "Planning Statistic"
         }
         field(65; GDim1; Code[20])
         {
+
             CaptionClass = '1,3,1';
             Caption = 'Global Dimension 1 Filter';
             FieldClass = FlowFilter;
@@ -387,6 +418,7 @@ table 5138652 "Planning Statistic"
         }
         field(66; GDim2; Code[20])
         {
+
             CaptionClass = '1,3,2';
             Caption = 'Global Dimension 2 Filter';
             FieldClass = FlowFilter;
@@ -394,12 +426,14 @@ table 5138652 "Planning Statistic"
         }
         field(67; AgentFilter; Code[20])
         {
+
             Caption = 'Agent Filter';
             FieldClass = FlowFilter;
             TableRelation = Agent;
         }
         field(68; "Order Type Filter"; Option)
         {
+
             Caption = 'Order Type Filter';
             FieldClass = FlowFilter;
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
@@ -407,62 +441,74 @@ table 5138652 "Planning Statistic"
         }
         field(69; CustomerFilter; Code[20])
         {
+
             Caption = 'Customer Filter';
             FieldClass = FlowFilter;
         }
         field(70; PriceRangeFilter; Code[20])
         {
+
             Caption = 'PriceRangeFilter';
             FieldClass = FlowFilter;
         }
         field(110; "Planning Document No."; Code[20])
         {
+
             Caption = 'Planning Document No.';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(112; "Index 1"; Code[20])
         {
+
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(113; "Index 2"; Code[20])
         {
+
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(114; "Index 3"; Code[20])
         {
+
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(115; "Index 4"; Code[20])
         {
+
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(116; "Index 5"; Code[20])
         {
+
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(117; "Index 6"; Code[20])
         {
+
             FieldClass = FlowFilter;
         }
         field(124; "Planning Document Level"; Integer)
         {
+
             Caption = 'Planning Document Level vert.';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(127; "Fixed"; Boolean)
         {
+
             Caption = 'Fixed';
             FieldClass = FlowFilter;
         }
         field(201; "OTB Sales Quantity"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Qty. Sale" WHERE("Posting Date" = FIELD(DateFilter),
                                                                              Division = FIELD(DivisFilter),
                                                                              "Item No." = FIELD(ItemFilter),
@@ -494,6 +540,7 @@ table 5138652 "Planning Statistic"
         }
         field(202; "OTB Cost Of Sales"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Cost of Sales" WHERE("Posting Date" = FIELD(DateFilter),
                                                                                  Division = FIELD(DivisFilter),
                                                                                  "Item No." = FIELD(ItemFilter),
@@ -524,6 +571,7 @@ table 5138652 "Planning Statistic"
         }
         field(203; "OTB Gross Sales Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Sales Amount" WHERE("Posting Date" = FIELD(DateFilter),
                                                                                 Division = FIELD(DivisFilter),
                                                                                 "Item No." = FIELD(ItemFilter),
@@ -554,6 +602,7 @@ table 5138652 "Planning Statistic"
         }
         field(204; "OTB Qty. Purchase"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Qty. Purchase" WHERE("Posting Date" = FIELD(DateFilter),
                                                                                  Division = FIELD(DivisFilter),
                                                                                  "Item No." = FIELD(ItemFilter),
@@ -585,6 +634,7 @@ table 5138652 "Planning Statistic"
         }
         field(205; "OTB Cost Am. Purchase"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Cost Am. Purchase" WHERE("Posting Date" = FIELD(DateFilter),
                                                                                      Division = FIELD(DivisFilter),
                                                                                      "Item No." = FIELD(ItemFilter),
@@ -615,6 +665,7 @@ table 5138652 "Planning Statistic"
         }
         field(206; "OTB Sales Am. Purchase"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Sales Am. Purchase" WHERE("Posting Date" = FIELD(DateFilter),
                                                                                       Division = FIELD(DivisFilter),
                                                                                       "Item No." = FIELD(ItemFilter),
@@ -645,6 +696,7 @@ table 5138652 "Planning Statistic"
         }
         field(207; "OTB Qty. Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Qty. Closing Inv." WHERE("Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                                      Division = FIELD(DivisFilter),
                                                                                      "Item No." = FIELD(ItemFilter),
@@ -676,6 +728,7 @@ table 5138652 "Planning Statistic"
         }
         field(208; "OTB Cost Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Cost Closing Inv." WHERE("Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                                      Division = FIELD(DivisFilter),
                                                                                      "Item No." = FIELD(ItemFilter),
@@ -706,6 +759,7 @@ table 5138652 "Planning Statistic"
         }
         field(209; "OTB Sales Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Sales Closing Inv." WHERE("Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                                       Division = FIELD(DivisFilter),
                                                                                       "Item No." = FIELD(ItemFilter),
@@ -736,6 +790,7 @@ table 5138652 "Planning Statistic"
         }
         field(210; "OTB Gross Sales Pr. Reduction"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Gross Sales Pr. Reduction" WHERE("Posting Date" = FIELD(DateFilter),
                                                                                              Division = FIELD(DivisFilter),
                                                                                              "Item No." = FIELD(ItemFilter),
@@ -766,6 +821,7 @@ table 5138652 "Planning Statistic"
         }
         field(211; "OTB Qty. Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Qty. Init. Inv." WHERE("Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                                    Division = FIELD(DivisFilter),
                                                                                    "Location Code" = FIELD(LocFilter),
@@ -794,6 +850,7 @@ table 5138652 "Planning Statistic"
         }
         field(212; "OTB Cost Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Cost Init. Inv." WHERE("Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                                    Division = FIELD(DivisFilter),
                                                                                    "Location Code" = FIELD(LocFilter),
@@ -822,6 +879,7 @@ table 5138652 "Planning Statistic"
         }
         field(213; "OTB Sales Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Sales Init. Inv." WHERE("Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                                     Division = FIELD(DivisFilter),
                                                                                     "Location Code" = FIELD(LocFilter),
@@ -850,6 +908,7 @@ table 5138652 "Planning Statistic"
         }
         field(214; "OTB Sales Amount Net"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Sales Amount Net" WHERE("Posting Date" = FIELD(DateFilter),
                                                                                     Division = FIELD(DivisFilter),
                                                                                     "Item No." = FIELD(ItemFilter),
@@ -880,6 +939,7 @@ table 5138652 "Planning Statistic"
         }
         field(218; "OTB Sal. Am. Discount"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Entry (DWH)"."Plan Sal. Am. Discount" WHERE("Posting Date" = FIELD(DateFilter),
                                                                                      Division = FIELD(DivisFilter),
                                                                                      "Item No." = FIELD(ItemFilter),
@@ -910,6 +970,7 @@ table 5138652 "Planning Statistic"
         }
         field(401; "FSE Sale Quantity"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."S Quantity" WHERE("Location Code" = FIELD(LocFilter),
                                                                              "Posting Date" = FIELD(DateFilter),
                                                                              "Size Run" = FIELD(SizeRunFilter),
@@ -945,6 +1006,7 @@ table 5138652 "Planning Statistic"
         }
         field(402; "FSE Sale Value (Cost)"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."S Cost Amount" WHERE("Location Code" = FIELD(LocFilter),
                                                                                 "Posting Date" = FIELD(DateFilter),
                                                                                 "Size Run" = FIELD(SizeRunFilter),
@@ -980,6 +1042,7 @@ table 5138652 "Planning Statistic"
         }
         field(403; "FSE Sale Value"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."S Realized Gross Sales Amount" WHERE("Location Code" = FIELD(LocFilter),
                                                                                                 "Posting Date" = FIELD(DateFilter),
                                                                                                 "Size Run" = FIELD(SizeRunFilter),
@@ -1015,6 +1078,7 @@ table 5138652 "Planning Statistic"
         }
         field(404; "FSE Purchase Quantity"; Decimal)
         {
+
             CalcFormula = Sum ("Fashion Statistic Entry"."P Quantity" WHERE("Location Code" = FIELD(LocFilter),
                                                                             "Posting Date" = FIELD(DateFilter),
                                                                             "Size Run" = FIELD(SizeRunFilter),
@@ -1051,6 +1115,7 @@ table 5138652 "Planning Statistic"
         }
         field(405; "FSE Purchase Value (Cost)"; Decimal)
         {
+
             CalcFormula = Sum ("Fashion Statistic Entry"."P Cost Amount" WHERE("Location Code" = FIELD(LocFilter),
                                                                                "Posting Date" = FIELD(DateFilter),
                                                                                "Size Run" = FIELD(SizeRunFilter),
@@ -1086,6 +1151,7 @@ table 5138652 "Planning Statistic"
         }
         field(406; "FSE Purchase Value"; Decimal)
         {
+
             CalcFormula = Sum ("Fashion Statistic Entry"."P Inventory Value Sales" WHERE("Location Code" = FIELD(LocFilter),
                                                                                          "Posting Date" = FIELD(DateFilter),
                                                                                          "Size Run" = FIELD(SizeRunFilter),
@@ -1121,6 +1187,7 @@ table 5138652 "Planning Statistic"
         }
         field(407; "FSE Inventory Quantity"; Decimal)
         {
+
             CalcFormula = Sum ("Fashion Statistic Entry"."I Quantity" WHERE("Location Code" = FIELD(LocFilter),
                                                                             "Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                             "Size Run" = FIELD(SizeRunFilter),
@@ -1156,6 +1223,7 @@ table 5138652 "Planning Statistic"
         }
         field(408; "FSE Inventory Value (Cost)"; Decimal)
         {
+
             CalcFormula = Sum ("Fashion Statistic Entry"."I Cost Amount" WHERE("Location Code" = FIELD(LocFilter),
                                                                                "Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                                "Size Run" = FIELD(SizeRunFilter),
@@ -1191,6 +1259,7 @@ table 5138652 "Planning Statistic"
         }
         field(409; "FSE Inventory Value"; Decimal)
         {
+
             CalcFormula = Sum ("Fashion Statistic Entry"."I Inventory Value Sales" WHERE("Location Code" = FIELD(LocFilter),
                                                                                          "Posting Date" = FIELD(UPPERLIMIT(DateFilter)),
                                                                                          "Size Run" = FIELD(SizeRunFilter),
@@ -1226,6 +1295,7 @@ table 5138652 "Planning Statistic"
         }
         field(410; "FSE G.S.P. Reduction"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."S Realized GSP Reduction" WHERE("Location Code" = FIELD(LocFilter),
                                                                                            "Posting Date" = FIELD(DateFilter),
                                                                                            "Size Run" = FIELD(SizeRunFilter),
@@ -1261,6 +1331,7 @@ table 5138652 "Planning Statistic"
         }
         field(411; "FSE Gross Discount"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."S Discount Amount Gross" WHERE("Location Code" = FIELD(LocFilter),
                                                                                           "Posting Date" = FIELD(DateFilter),
                                                                                           "Size Run" = FIELD(SizeRunFilter),
@@ -1295,6 +1366,7 @@ table 5138652 "Planning Statistic"
         }
         field(412; "FSE Change in GS-Prices"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."S Change in GS-Prices" WHERE("Location Code" = FIELD(LocFilter),
                                                                                         "Posting Date" = FIELD(DateFilter),
                                                                                         Season = FIELD(SeasonFilter),
@@ -1327,6 +1399,7 @@ table 5138652 "Planning Statistic"
         }
         field(413; "FSE Sale Value Net"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."S Real. Net Sales Amount" WHERE("Location Code" = FIELD(LocFilter),
                                                                                            "Posting Date" = FIELD(DateFilter),
                                                                                            "Size Run" = FIELD(SizeRunFilter),
@@ -1362,6 +1435,7 @@ table 5138652 "Planning Statistic"
         }
         field(414; "FSE Discount Net"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."S Discount Amount" WHERE("Location Code" = FIELD(LocFilter),
                                                                                     "Posting Date" = FIELD(DateFilter),
                                                                                     "Size Run" = FIELD(SizeRunFilter),
@@ -1396,6 +1470,7 @@ table 5138652 "Planning Statistic"
         }
         field(420; "FSE Adjmt. Quantity"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."A Quantity" WHERE("Location Code" = FIELD(LocFilter),
                                                                              "Posting Date" = FIELD(DateFilter),
                                                                              Season = FIELD(SeasonFilter),
@@ -1427,6 +1502,7 @@ table 5138652 "Planning Statistic"
         }
         field(421; "FSE Adjmt. Value (Cost)"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."A Cost Amount" WHERE("Location Code" = FIELD(LocFilter),
                                                                                 "Posting Date" = FIELD(DateFilter),
                                                                                 Season = FIELD(SeasonFilter),
@@ -1457,6 +1533,7 @@ table 5138652 "Planning Statistic"
         }
         field(422; "FSE Adjmt. Value"; Decimal)
         {
+
             CalcFormula = - Sum ("Fashion Statistic Entry"."A Inventory Value Sales" WHERE("Location Code" = FIELD(LocFilter),
                                                                                           "Posting Date" = FIELD(DateFilter),
                                                                                           Season = FIELD(SeasonFilter),
@@ -1487,6 +1564,7 @@ table 5138652 "Planning Statistic"
         }
         field(900; "Outst. Qty. in Purch. Order"; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Line"."Outstanding Qty. (Base)" WHERE("Document Type" = CONST(Order),
                                                                                Type = CONST(Item),
                                                                                Status = CONST(Released),
@@ -1511,6 +1589,7 @@ table 5138652 "Planning Statistic"
         }
         field(901; "Outst. Gross Sales Amt. (LCY)"; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Line"."Outst. Gross Sales Amt. (LCY)" WHERE("Document Type" = CONST(Order),
                                                                                      Type = CONST(Item),
                                                                                      Status = CONST(Released),
@@ -1535,6 +1614,7 @@ table 5138652 "Planning Statistic"
         }
         field(902; "Outst. Amount Net Purch. Order"; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Line"."Net Outstanding Amount (LCY)" WHERE("Document Type" = CONST(Order),
                                                                                     Type = CONST(Item),
                                                                                     Status = CONST(Released),
@@ -1559,6 +1639,7 @@ table 5138652 "Planning Statistic"
         }
         field(910; "PSE Outstanding Qty."; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Statistic Entry"."Outstanding Quantity" WHERE("Expected Receipt Date" = FIELD(DateFilter),
                                                                                        "Location Code" = FIELD(LocFilter),
                                                                                        Season = FIELD(SeasonFilter),
@@ -1589,6 +1670,7 @@ table 5138652 "Planning Statistic"
         }
         field(911; "PSE Outst. Gross Sal. Amt."; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Statistic Entry"."Outst. Gross Sales Amt. (LCY)" WHERE("Expected Receipt Date" = FIELD(DateFilter),
                                                                                                 "Location Code" = FIELD(LocFilter),
                                                                                                 Season = FIELD(SeasonFilter),
@@ -1619,6 +1701,7 @@ table 5138652 "Planning Statistic"
         }
         field(912; "PSE Outstanding Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Statistic Entry"."Net Outstanding Amount (LCY)" WHERE("Expected Receipt Date" = FIELD(DateFilter),
                                                                                                "Location Code" = FIELD(LocFilter),
                                                                                                Season = FIELD(SeasonFilter),
@@ -1649,6 +1732,7 @@ table 5138652 "Planning Statistic"
         }
         field(2010; "Plan VK Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Sales Amount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                "Index 1" = FIELD("Index 1"),
                                                                                "Index 2" = FIELD("Index 2"),
@@ -1666,6 +1750,7 @@ table 5138652 "Planning Statistic"
         }
         field(2011; "Plan Sales Amount Net"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Sales Amount Net" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                    "Index 1" = FIELD("Index 1"),
                                                                                    "Index 2" = FIELD("Index 2"),
@@ -1683,6 +1768,7 @@ table 5138652 "Planning Statistic"
         }
         field(2020; "Plan VK Rabatt"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Sal. Am. Discount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                     "Index 1" = FIELD("Index 1"),
                                                                                     "Index 2" = FIELD("Index 2"),
@@ -1700,6 +1786,7 @@ table 5138652 "Planning Statistic"
         }
         field(2030; "Plan VK Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Sales Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                    "Index 1" = FIELD("Index 1"),
                                                                                    "Index 2" = FIELD("Index 2"),
@@ -1716,6 +1803,7 @@ table 5138652 "Planning Statistic"
         }
         field(2035; "Plan VK Endbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Sales Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -1731,6 +1819,7 @@ table 5138652 "Planning Statistic"
         }
         field(2040; "Plan VK Abschrift"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Gross Sales Pr. Reduction" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                             "Index 1" = FIELD("Index 1"),
                                                                                             "Index 2" = FIELD("Index 2"),
@@ -1747,6 +1836,7 @@ table 5138652 "Planning Statistic"
         }
         field(2050; "Plan VK WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Sales Am. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -1763,6 +1853,7 @@ table 5138652 "Planning Statistic"
         }
         field(2110; "Plan Menge Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Qty. Sale" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                             "Index 1" = FIELD("Index 1"),
                                                                             "Index 2" = FIELD("Index 2"),
@@ -1779,6 +1870,7 @@ table 5138652 "Planning Statistic"
         }
         field(2130; "Plan Menge Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Qty. Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                   "Index 1" = FIELD("Index 1"),
                                                                                   "Index 2" = FIELD("Index 2"),
@@ -1795,6 +1887,7 @@ table 5138652 "Planning Statistic"
         }
         field(2135; "Plan Menge Endbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Qty. Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                     "Index 1" = FIELD("Index 1"),
                                                                                     "Index 2" = FIELD("Index 2"),
@@ -1810,6 +1903,7 @@ table 5138652 "Planning Statistic"
         }
         field(2150; "Plan Menge WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Qty. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                 "Index 1" = FIELD("Index 1"),
                                                                                 "Index 2" = FIELD("Index 2"),
@@ -1826,6 +1920,7 @@ table 5138652 "Planning Statistic"
         }
         field(2210; "Plan EK Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Cost of Sales" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                 "Index 1" = FIELD("Index 1"),
                                                                                 "Index 2" = FIELD("Index 2"),
@@ -1842,6 +1937,7 @@ table 5138652 "Planning Statistic"
         }
         field(2230; "Plan EK Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Cost Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                   "Index 1" = FIELD("Index 1"),
                                                                                   "Index 2" = FIELD("Index 2"),
@@ -1858,6 +1954,7 @@ table 5138652 "Planning Statistic"
         }
         field(2235; "Plan EK Endbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Cost Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                     "Index 1" = FIELD("Index 1"),
                                                                                     "Index 2" = FIELD("Index 2"),
@@ -1873,6 +1970,7 @@ table 5138652 "Planning Statistic"
         }
         field(2250; "Plan EK WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Cost Am. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                     "Index 1" = FIELD("Index 1"),
                                                                                     "Index 2" = FIELD("Index 2"),
@@ -1889,6 +1987,7 @@ table 5138652 "Planning Statistic"
         }
         field(2251; "Plan EK Limit 1"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Purch. Limit 1" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                  "Index 1" = FIELD("Index 1"),
                                                                                  "Index 2" = FIELD("Index 2"),
@@ -1905,6 +2004,7 @@ table 5138652 "Planning Statistic"
         }
         field(2252; "Plan EK Limit 2"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Purch. Limit 2" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                  "Index 1" = FIELD("Index 1"),
                                                                                  "Index 2" = FIELD("Index 2"),
@@ -1919,6 +2019,7 @@ table 5138652 "Planning Statistic"
         }
         field(2253; "Plan EK Limit 3"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Purch. Limit 3" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                  "Index 1" = FIELD("Index 1"),
                                                                                  "Index 2" = FIELD("Index 2"),
@@ -1933,6 +2034,7 @@ table 5138652 "Planning Statistic"
         }
         field(2254; "Plan EK Limit 4"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Purch. Limit 4" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                  "Index 1" = FIELD("Index 1"),
                                                                                  "Index 2" = FIELD("Index 2"),
@@ -1947,6 +2049,7 @@ table 5138652 "Planning Statistic"
         }
         field(2255; "Plan EK Limit 5"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Purch. Limit 5" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                  "Index 1" = FIELD("Index 1"),
                                                                                  "Index 2" = FIELD("Index 2"),
@@ -1961,6 +2064,7 @@ table 5138652 "Planning Statistic"
         }
         field(2295; "Plan EK Freies Limit"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Free Purchase Limit" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                  "Index 1" = FIELD("Index 1"),
                                                                                  "Index 2" = FIELD("Index 2"),
@@ -1975,6 +2079,7 @@ table 5138652 "Planning Statistic"
         }
         field(3000; "Proj. Sales Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Proj. Sales Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Index 1" = FIELD("Index 1"),
                                                                                       "Index 2" = FIELD("Index 2"),
@@ -1990,6 +2095,7 @@ table 5138652 "Planning Statistic"
         }
         field(3001; "Proj. Cost Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Proj. Cost Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -2004,6 +2110,7 @@ table 5138652 "Planning Statistic"
         }
         field(3002; "Proj. Qty. Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Proj. Qty. Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -2018,6 +2125,7 @@ table 5138652 "Planning Statistic"
         }
         field(3003; "Proj. Sales Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Proj. Sales Amount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                 "Index 1" = FIELD("Index 1"),
                                                                                 "Index 2" = FIELD("Index 2"),
@@ -2032,6 +2140,7 @@ table 5138652 "Planning Statistic"
         }
         field(4000; "Plan Target Sales Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Sales Amount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Index 1" = FIELD("Index 1"),
                                                                                       "Index 2" = FIELD("Index 2"),
@@ -2046,6 +2155,7 @@ table 5138652 "Planning Statistic"
         }
         field(4001; "Plan Target Discount"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Discount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                   "Index 1" = FIELD("Index 1"),
                                                                                   "Index 2" = FIELD("Index 2"),
@@ -2060,6 +2170,7 @@ table 5138652 "Planning Statistic"
         }
         field(4003; "Plan Target G.S.P. Reduction"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target G.S.P. Reduction" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                           "Index 1" = FIELD("Index 1"),
                                                                                           "Index 2" = FIELD("Index 2"),
@@ -2074,6 +2185,7 @@ table 5138652 "Planning Statistic"
         }
         field(4004; "Plan Target Sal. Am. Purch."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Sal. Am. Purch." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                          "Index 1" = FIELD("Index 1"),
                                                                                          "Index 2" = FIELD("Index 2"),
@@ -2088,6 +2200,7 @@ table 5138652 "Planning Statistic"
         }
         field(4005; "Plan Target Sales Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Sales Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                           "Index 1" = FIELD("Index 1"),
                                                                                           "Index 2" = FIELD("Index 2"),
@@ -2102,6 +2215,7 @@ table 5138652 "Planning Statistic"
         }
         field(4006; "Plan Target Sales Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Sales Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                             "Index 1" = FIELD("Index 1"),
                                                                                             "Index 2" = FIELD("Index 2"),
@@ -2116,6 +2230,7 @@ table 5138652 "Planning Statistic"
         }
         field(4007; "Plan Target Sales Am. Net"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Sales Am. Net" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2130,6 +2245,7 @@ table 5138652 "Planning Statistic"
         }
         field(4008; "Plan Target Discount Net"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Discount Net" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Index 1" = FIELD("Index 1"),
                                                                                       "Index 2" = FIELD("Index 2"),
@@ -2144,6 +2260,7 @@ table 5138652 "Planning Statistic"
         }
         field(4010; "Plan Target Cost of Sales"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Cost of Sales" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2158,6 +2275,7 @@ table 5138652 "Planning Statistic"
         }
         field(4011; "Plan Target Cost Am. Purch."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Cost Am. Purch." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                          "Index 1" = FIELD("Index 1"),
                                                                                          "Index 2" = FIELD("Index 2"),
@@ -2172,6 +2290,7 @@ table 5138652 "Planning Statistic"
         }
         field(4012; "Plan Target Cost Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Cost Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                          "Index 1" = FIELD("Index 1"),
                                                                                          "Index 2" = FIELD("Index 2"),
@@ -2186,6 +2305,7 @@ table 5138652 "Planning Statistic"
         }
         field(4013; "Plan Target Cost Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Cost Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                            "Index 1" = FIELD("Index 1"),
                                                                                            "Index 2" = FIELD("Index 2"),
@@ -2200,6 +2320,7 @@ table 5138652 "Planning Statistic"
         }
         field(4014; "Plan Target Purch. Limit 1"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Purch. Limit 1" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                         "Index 1" = FIELD("Index 1"),
                                                                                         "Index 2" = FIELD("Index 2"),
@@ -2214,6 +2335,7 @@ table 5138652 "Planning Statistic"
         }
         field(4015; "Plan Target Purch. Limit 2"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Purch. Limit 2" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                         "Index 1" = FIELD("Index 1"),
                                                                                         "Index 2" = FIELD("Index 2"),
@@ -2228,6 +2350,7 @@ table 5138652 "Planning Statistic"
         }
         field(4016; "Plan Target Purch. Limit 3"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Purch. Limit 3" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                         "Index 1" = FIELD("Index 1"),
                                                                                         "Index 2" = FIELD("Index 2"),
@@ -2242,6 +2365,7 @@ table 5138652 "Planning Statistic"
         }
         field(4017; "Plan Target Purch. Limit 4"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Purch. Limit 4" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                         "Index 1" = FIELD("Index 1"),
                                                                                         "Index 2" = FIELD("Index 2"),
@@ -2256,6 +2380,7 @@ table 5138652 "Planning Statistic"
         }
         field(4018; "Plan Target Purch. Limit 5"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Purch. Limit 5" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                         "Index 1" = FIELD("Index 1"),
                                                                                         "Index 2" = FIELD("Index 2"),
@@ -2270,6 +2395,7 @@ table 5138652 "Planning Statistic"
         }
         field(4020; "Plan Target Qty. Sale"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Qty. Sale" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                    "Index 1" = FIELD("Index 1"),
                                                                                    "Index 2" = FIELD("Index 2"),
@@ -2284,6 +2410,7 @@ table 5138652 "Planning Statistic"
         }
         field(4021; "Plan Target Qty. Purchase"; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Qty. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2298,6 +2425,7 @@ table 5138652 "Planning Statistic"
         }
         field(4022; "Plan Target Qty. Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Qty. Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                          "Index 1" = FIELD("Index 1"),
                                                                                          "Index 2" = FIELD("Index 2"),
@@ -2312,6 +2440,7 @@ table 5138652 "Planning Statistic"
         }
         field(4023; "Plan Target Qty. Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Planning Value Cube"."Plan Target Qty. Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                            "Index 1" = FIELD("Index 1"),
                                                                                            "Index 2" = FIELD("Index 2"),
@@ -2326,6 +2455,7 @@ table 5138652 "Planning Statistic"
         }
         field(5010; "Vgl. VK Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Sales Amount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                 "Index 1" = FIELD("Index 1"),
                                                                                 "Index 2" = FIELD("Index 2"),
@@ -2340,6 +2470,7 @@ table 5138652 "Planning Statistic"
         }
         field(5011; "Ref. Sales Amount Net"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Sales Amount Net" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                     "Index 1" = FIELD("Index 1"),
                                                                                     "Index 2" = FIELD("Index 2"),
@@ -2354,6 +2485,7 @@ table 5138652 "Planning Statistic"
         }
         field(5020; "Vgl. VK Rabatt"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Sal. Am. Discount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -2368,6 +2500,7 @@ table 5138652 "Planning Statistic"
         }
         field(5021; "Vgl. VK Rabatt Netto"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Discount Net" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                 "Index 1" = FIELD("Index 1"),
                                                                                 "Index 2" = FIELD("Index 2"),
@@ -2382,6 +2515,7 @@ table 5138652 "Planning Statistic"
         }
         field(5030; "Vgl. VK Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Sales Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                     "Index 1" = FIELD("Index 1"),
                                                                                     "Index 2" = FIELD("Index 2"),
@@ -2396,6 +2530,7 @@ table 5138652 "Planning Statistic"
         }
         field(5035; "Vgl. VK Endbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Sales Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Index 1" = FIELD("Index 1"),
                                                                                       "Index 2" = FIELD("Index 2"),
@@ -2410,6 +2545,7 @@ table 5138652 "Planning Statistic"
         }
         field(5040; "Vgl. VK Abschrift"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Gross Sales Pr. Reduction" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                              "Index 1" = FIELD("Index 1"),
                                                                                              "Index 2" = FIELD("Index 2"),
@@ -2424,6 +2560,7 @@ table 5138652 "Planning Statistic"
         }
         field(5050; "Vgl. VK WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Sales Am. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Index 1" = FIELD("Index 1"),
                                                                                       "Index 2" = FIELD("Index 2"),
@@ -2438,6 +2575,7 @@ table 5138652 "Planning Statistic"
         }
         field(5070; "Vgl. Menge Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Qty. Sale" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                              "Index 1" = FIELD("Index 1"),
                                                                              "Index 2" = FIELD("Index 2"),
@@ -2452,6 +2590,7 @@ table 5138652 "Planning Statistic"
         }
         field(5080; "Vgl. Menge Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Qty. Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                    "Index 1" = FIELD("Index 1"),
                                                                                    "Index 2" = FIELD("Index 2"),
@@ -2466,6 +2605,7 @@ table 5138652 "Planning Statistic"
         }
         field(5085; "Vgl. Menge Endbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Qty. Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -2480,6 +2620,7 @@ table 5138652 "Planning Statistic"
         }
         field(5090; "Vgl. Menge WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Qty. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                  "Index 1" = FIELD("Index 1"),
                                                                                  "Index 2" = FIELD("Index 2"),
@@ -2494,6 +2635,7 @@ table 5138652 "Planning Statistic"
         }
         field(5110; "Vgl. EK Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Cost of Sales" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                  "Index 1" = FIELD("Index 1"),
                                                                                  "Index 2" = FIELD("Index 2"),
@@ -2508,6 +2650,7 @@ table 5138652 "Planning Statistic"
         }
         field(5120; "Vgl. EK Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Cost Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                    "Index 1" = FIELD("Index 1"),
                                                                                    "Index 2" = FIELD("Index 2"),
@@ -2522,6 +2665,7 @@ table 5138652 "Planning Statistic"
         }
         field(5125; "Vgl. EK Endbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Cost Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -2536,6 +2680,7 @@ table 5138652 "Planning Statistic"
         }
         field(5130; "Vgl. EK WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Ref. Cost Val. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Index 1" = FIELD("Index 1"),
                                                                                       "Index 2" = FIELD("Index 2"),
@@ -2550,6 +2695,7 @@ table 5138652 "Planning Statistic"
         }
         field(5200; "Vgl. Menge off. Best."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Purch. Order Outst. Qty." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2564,6 +2710,7 @@ table 5138652 "Planning Statistic"
         }
         field(5210; "Vgl. VK off. Best."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Purch. Order Outst. Amt." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2578,6 +2725,7 @@ table 5138652 "Planning Statistic"
         }
         field(5220; "Vgl. EK off. Best."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Purch. Order Outst. Amt. Net." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                             "Index 1" = FIELD("Index 1"),
                                                                                             "Index 2" = FIELD("Index 2"),
@@ -2592,6 +2740,7 @@ table 5138652 "Planning Statistic"
         }
         field(5501; "Actual Sales Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Sales Amount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                   "Index 1" = FIELD("Index 1"),
                                                                                   "Index 2" = FIELD("Index 2"),
@@ -2607,6 +2756,7 @@ table 5138652 "Planning Statistic"
         }
         field(5502; "Actual Sales Amount Net"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Sales Amount Net" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Index 1" = FIELD("Index 1"),
                                                                                       "Index 2" = FIELD("Index 2"),
@@ -2621,6 +2771,7 @@ table 5138652 "Planning Statistic"
         }
         field(5503; "Actual Sal. Am. Discount"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Sal. Am. Discount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2636,6 +2787,7 @@ table 5138652 "Planning Statistic"
         }
         field(5504; "Actual Discount Net"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Discount Net" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                   "Index 1" = FIELD("Index 1"),
                                                                                   "Index 2" = FIELD("Index 2"),
@@ -2650,6 +2802,7 @@ table 5138652 "Planning Statistic"
         }
         field(5505; "Actual Sales Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Sales Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Index 1" = FIELD("Index 1"),
                                                                                       "Index 2" = FIELD("Index 2"),
@@ -2664,6 +2817,7 @@ table 5138652 "Planning Statistic"
         }
         field(5506; "Actual Sales Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Sales Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                         "Index 1" = FIELD("Index 1"),
                                                                                         "Index 2" = FIELD("Index 2"),
@@ -2678,6 +2832,7 @@ table 5138652 "Planning Statistic"
         }
         field(5507; "Actual Gross Sales Pr. Red."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Gross Sales Pr. Red." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                           "Index 1" = FIELD("Index 1"),
                                                                                           "Index 2" = FIELD("Index 2"),
@@ -2692,6 +2847,7 @@ table 5138652 "Planning Statistic"
         }
         field(5508; "Actual Sales Am. Purchase"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Sales Am. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                         "Index 1" = FIELD("Index 1"),
                                                                                         "Index 2" = FIELD("Index 2"),
@@ -2706,6 +2862,7 @@ table 5138652 "Planning Statistic"
         }
         field(5509; "Actual Qty. Sale"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Qty. Sale" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                "Index 1" = FIELD("Index 1"),
                                                                                "Index 2" = FIELD("Index 2"),
@@ -2720,6 +2877,7 @@ table 5138652 "Planning Statistic"
         }
         field(5510; "Actual Qty. Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Qty. Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -2734,6 +2892,7 @@ table 5138652 "Planning Statistic"
         }
         field(5511; "Actual Qty. Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Qty. Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2748,6 +2907,7 @@ table 5138652 "Planning Statistic"
         }
         field(5512; "Actual Qty. Purchase"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Qty. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                    "Index 1" = FIELD("Index 1"),
                                                                                    "Index 2" = FIELD("Index 2"),
@@ -2762,6 +2922,7 @@ table 5138652 "Planning Statistic"
         }
         field(5513; "Actual Cost of Sales"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Cost of Sales" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                    "Index 1" = FIELD("Index 1"),
                                                                                    "Index 2" = FIELD("Index 2"),
@@ -2776,6 +2937,7 @@ table 5138652 "Planning Statistic"
         }
         field(5514; "Actual Cost Init. Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Cost Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                      "Index 1" = FIELD("Index 1"),
                                                                                      "Index 2" = FIELD("Index 2"),
@@ -2790,6 +2952,7 @@ table 5138652 "Planning Statistic"
         }
         field(5515; "Actual Cost Closing Inv."; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Cost Closing Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2804,6 +2967,7 @@ table 5138652 "Planning Statistic"
         }
         field(5516; "Actual Cost Am. Purchase"; Decimal)
         {
+
             CalcFormula = Sum ("Reference Value Cube"."Actual Cost Am. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                        "Index 1" = FIELD("Index 1"),
                                                                                        "Index 2" = FIELD("Index 2"),
@@ -2818,6 +2982,7 @@ table 5138652 "Planning Statistic"
         }
         field(8000; "View Plan VK Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Sales Amount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                          "Planning Document Level" = FIELD("Planning Document Level"),
                                                                          Date = FIELD(DateFilter),
@@ -2834,6 +2999,7 @@ table 5138652 "Planning Statistic"
         }
         field(8001; "View Plan VK Rabatt"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Sales Discount" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                            "Planning Document Level" = FIELD("Planning Document Level"),
                                                                            Date = FIELD(DateFilter),
@@ -2850,6 +3016,7 @@ table 5138652 "Planning Statistic"
         }
         field(8002; "View Plan VK Abschrift"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Gross Sales Pr. Reduction" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                       "Planning Document Level" = FIELD("Planning Document Level"),
                                                                                       Date = FIELD(DateFilter),
@@ -2866,6 +3033,7 @@ table 5138652 "Planning Statistic"
         }
         field(8003; "View Plan VK WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Sales Am. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                                "Planning Document Level" = FIELD("Planning Document Level"),
                                                                                Date = FIELD(DateFilter),
@@ -2882,6 +3050,7 @@ table 5138652 "Planning Statistic"
         }
         field(8005; "View Plan Menge Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Qty. Sale" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                       "Planning Document Level" = FIELD("Planning Document Level"),
                                                                       Date = FIELD(DateFilter),
@@ -2898,6 +3067,7 @@ table 5138652 "Planning Statistic"
         }
         field(8006; "View Plan Menge WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Qty. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                           "Planning Document Level" = FIELD("Planning Document Level"),
                                                                           Date = FIELD(DateFilter),
@@ -2914,6 +3084,7 @@ table 5138652 "Planning Statistic"
         }
         field(8008; "View Plan EK Umsatz"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Cost of Sales" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                           "Planning Document Level" = FIELD("Planning Document Level"),
                                                                           Date = FIELD(DateFilter),
@@ -2930,6 +3101,7 @@ table 5138652 "Planning Statistic"
         }
         field(8009; "View Plan EK WE (Limit)"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Cost Am. Purchase" WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                               "Planning Document Level" = FIELD("Planning Document Level"),
                                                                               Date = FIELD(DateFilter),
@@ -2946,6 +3118,7 @@ table 5138652 "Planning Statistic"
         }
         field(8011; "View Plan VK Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Sales Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                              "Planning Document Level" = FIELD("Planning Document Level"),
                                                                              Date = FIELD(DateFilter),
@@ -2962,6 +3135,7 @@ table 5138652 "Planning Statistic"
         }
         field(8012; "View Plan EK Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Cost Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                             "Planning Document Level" = FIELD("Planning Document Level"),
                                                                             Date = FIELD(DateFilter),
@@ -2978,6 +3152,7 @@ table 5138652 "Planning Statistic"
         }
         field(8013; "View Plan Menge Anfangsbestand"; Decimal)
         {
+
             CalcFormula = Sum ("Planning View"."Plan Qty. Init. Inv." WHERE("Planning Document No." = FIELD("Planning Document No."),
                                                                             "Planning Document Level" = FIELD("Planning Document Level"),
                                                                             Date = FIELD(DateFilter),

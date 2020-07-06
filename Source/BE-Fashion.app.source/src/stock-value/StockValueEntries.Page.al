@@ -19,75 +19,121 @@ page 5232589 "Stock Value Entries"
             {
                 field("Entry No."; "Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry No.';
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                 }
                 field("Item Ledger Entry Type"; "Item Ledger Entry Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Ledger Entry Type.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("EAN-Code"; "EAN-Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EAN-Code.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Equation Location Code"; "Equation Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Equation Location Code.';
                     Visible = false;
                 }
                 field("Valued Quantity"; "Valued Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Valued Quantity.';
                 }
                 field("Valuation Price"; "Valuation Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Valuation Price.';
                 }
                 field("Sales Stock Value"; "Sales Stock Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Stock Value.';
                 }
                 field("Reduction Quantity"; "Reduction Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Quantity.';
                     DecimalPlaces = 0 : 5;
                 }
                 field("Reduction (Expected)"; "Reduction (Expected)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the expected Reduction.';
                 }
                 field("Reduction (Actual)"; "Reduction (Actual)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the actual Reduction.';
                 }
                 field("Item Ledger Entry No."; "Item Ledger Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Stock Value Entry Type"; "Stock Value Entry Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Stock Value Entry Type.';
                 }
                 field(Expected; Expected)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the entry is expected.';
                 }
                 field(Positive; Positive)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the entry is positive.';
                 }
                 field(Adjustment; Adjustment)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the entry is an adjustment.';
                 }
             }
         }
@@ -95,10 +141,12 @@ page 5232589 "Stock Value Entries"
         {
             systempart(Control5079218; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079217; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -110,7 +158,9 @@ page 5232589 "Stock Value Entries"
         {
             action("&Navigate")
             {
+                ApplicationArea = All;
                 Caption = '&Navigate';
+                Tooltip = '&Navigate';
                 Image = Navigate;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -129,7 +179,9 @@ page 5232589 "Stock Value Entries"
                 Image = Entry;
                 action("&Item Ledger Entries")
                 {
+                    ApplicationArea = All;
                     Caption = '&Item Ledger Entries';
+                    Tooltip = '&Item Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Entry No." = FIELD("Item Ledger Entry No.");
@@ -137,7 +189,9 @@ page 5232589 "Stock Value Entries"
                 }
                 action("&Value Entries")
                 {
+                    ApplicationArea = All;
                     Caption = '&Value Entries';
+                    Tooltip = '&Value Entries';
                     Image = ValueLedger;
                     RunObject = Page "Value Entries";
                     RunPageLink = "Item Ledger Entry No." = FIELD("Item Ledger Entry No.");

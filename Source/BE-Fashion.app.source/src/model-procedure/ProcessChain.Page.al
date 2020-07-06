@@ -18,15 +18,21 @@ page 5232647 "Process Chain"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                         Importance = Promoted;
                     }
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Assigned Order No."; "Assigned Order No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Assigned Order No.';
                         Editable = false;
                         Importance = Promoted;
                     }
@@ -36,16 +42,21 @@ page 5232647 "Process Chain"
                     ShowCaption = false;
                     field("Procedure Template PDM"; "Procedure Template PDM")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Procedure Template PDM.';
                         Importance = Promoted;
                     }
                     field("Procedure Template Shipment"; "Procedure Template Shipment")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Procedure Template Shipment.';
                         Importance = Promoted;
                     }
                 }
             }
             part(Control1117300008; "Process Chain Subpage")
             {
+                ApplicationArea = All;
                 SubPageLink = "Process Chain No." = FIELD("No.");
                 SubPageView = SORTING("Process Chain No.", "Item No.", "Line No.");
             }

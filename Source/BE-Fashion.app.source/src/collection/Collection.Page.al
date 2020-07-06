@@ -13,6 +13,8 @@ page 5138726 Collection
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -22,36 +24,54 @@ page 5138726 Collection
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Brand Code"; "Brand Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand Code.';
                 }
                 field(Theme; Theme)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Theme.';
                 }
                 field("Theme Description"; "Theme Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Theme Description.';
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Program"; "Program")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Program.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
             }
             part(MainwareGroupSub; "Collection Line Group Subform")
             {
+                ApplicationArea = All;
                 Caption = 'Inits';
                 SubPageLink = "Collection No." = FIELD("No.");
             }
             part(ItemSub; "Collection Line Item Subform")
             {
+                ApplicationArea = All;
                 Caption = 'Prototypes';
                 SubPageLink = Collection = FIELD("No.");
             }
@@ -60,9 +80,13 @@ page 5138726 Collection
                 Caption = 'Details';
                 field(Producer; Producer)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; "Producer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Producer Name.';
                 }
             }
         }
@@ -70,10 +94,12 @@ page 5138726 Collection
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -88,14 +114,18 @@ page 5138726 Collection
                 Caption = '&Collection';
                 action("Delivery Date")
                 {
+                    ApplicationArea = All;
                     Caption = 'Delivery Date';
+                    Tooltip = 'Show Collection Delivery Terms';
                     Image = Calendar;
                     RunObject = Page "Collection Delivery Terms";
                     RunPageLink = "Collection Code" = FIELD("No.");
                 }
                 action("Status Controlling")
                 {
+                    ApplicationArea = All;
                     Caption = 'Status Controlling';
+                    Tooltip = 'Show Status Controlling';
                     Image = Status;
                     Promoted = true;
                     PromotedCategory = Process;

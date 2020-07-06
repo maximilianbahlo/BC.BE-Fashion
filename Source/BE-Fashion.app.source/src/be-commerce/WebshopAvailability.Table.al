@@ -13,37 +13,44 @@ table 5407573 "Webshop Availability"
     {
         field(1; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(3; "Item Variant"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Artikelvariante';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(4; "Location Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Group';
             TableRelation = "Location Group";
         }
         field(5; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(6; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(7; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = IF ("Item No." = FILTER(<> '')) "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
             ELSE
@@ -51,31 +58,37 @@ table 5407573 "Webshop Availability"
         }
         field(8; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(9; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 20.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(10; "Calculate Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculate Date';
         }
         field(11; "Calculate Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculate Time';
         }
         field(12; "Old Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Old Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(13; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
 
             trigger OnLookup()

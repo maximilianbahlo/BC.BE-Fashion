@@ -461,6 +461,12 @@ report 1306 "Standard Sales - Invoice"
                 column(ItemNo_Line_Lbl; FieldCaption("No."))
                 {
                 }
+                column(CrossReferenceNo_Line; "Cross-Reference No.")
+                {
+                }
+                column(CrossReferenceNo_Line_Lbl; FieldCaption("Cross-Reference No."))
+                {
+                }
                 column(ShipmentDate_Line; Format("Shipment Date"))
                 {
                 }
@@ -1107,6 +1113,8 @@ report 1306 "Standard Sales - Invoice"
                 TotalAmountVAT := 0;
                 TotalAmountInclVAT := 0;
                 TotalPaymentDiscOnVAT := 0;
+                if ("Order No." = '') and "Prepayment Invoice" then
+                    "Order No." := "Prepayment Order No.";
             end;
 
             trigger OnPreDataItem()

@@ -15,6 +15,7 @@ table 5079261 "Order Correction Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -28,38 +29,46 @@ table 5079261 "Order Correction Header"
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Processing Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Processing Date';
         }
         field(4; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(5; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(6; "Description 2"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(7; "Cancel Reason Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cancel Reason Code';
             TableRelation = "Cancel Reason";
         }
         field(8; "Order Season"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Season';
             TableRelation = Season;
         }
         field(9; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released';
@@ -67,6 +76,7 @@ table 5079261 "Order Correction Header"
         }
         field(10; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             InitValue = Cancel;
             OptionCaption = 'Substitute,Cancel,New Shipment Date,,,,,Order Text';
@@ -104,11 +114,13 @@ table 5079261 "Order Correction Header"
         }
         field(11; "Order Type (variable)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(12; "From Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'From Order No.';
             TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -123,6 +135,7 @@ table 5079261 "Order Correction Header"
         }
         field(13; "To Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'To Order No.';
             TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -134,6 +147,7 @@ table 5079261 "Order Correction Header"
         }
         field(15; "Customer Filter"; Code[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Customer Filter';
             TableRelation = Customer;
             //This property is currently not supported
@@ -142,6 +156,7 @@ table 5079261 "Order Correction Header"
         }
         field(16; "Shipment Date Filter"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date Filter';
 
             trigger OnValidate()
@@ -156,6 +171,7 @@ table 5079261 "Order Correction Header"
         }
         field(19; "New Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'New Shipment Date';
 
             trigger OnValidate()
@@ -167,23 +183,28 @@ table 5079261 "Order Correction Header"
         }
         field(40; "Location Filter"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Filter';
         }
         field(41; "Agent Filter"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Agent Filter';
             TableRelation = Agent;
         }
         field(45; "Process Sales Orders"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Process Sales Orders';
         }
         field(46; "Posted Corr. Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Corr. Document No.';
         }
         field(47; "Cancel Reason Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Cancel Reason".Description WHERE(Code = FIELD("Cancel Reason Code")));
             Caption = 'Cancel Reason Description';
             Editable = false;
@@ -192,6 +213,7 @@ table 5079261 "Order Correction Header"
         }
         field(60; "By Substitute Save Price/Disc"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'By Substitute Save Price/Disc';
             Description = 'BEDAV SF 22.02.16';
 

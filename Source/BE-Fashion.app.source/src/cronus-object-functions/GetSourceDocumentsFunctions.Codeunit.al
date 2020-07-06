@@ -203,7 +203,8 @@ codeunit 5232563 "Get Source Documents Functions"
             "Source Subtype" := 0;
             "Source No." := AdviceLine."Document No.";
             "Source Line No." := AdviceLine."Line No.";
-            "Source Document" := WhseMgt_LC.GetSourceDocument("Source Type", "Source Subtype");  // BEDAV FD 17.12.2015
+            // "Source Document" := WhseMgt_LC.GetSourceDocument("Source Type", "Source Subtype");  // BEDAV FD 17.12.2015
+            "Source Document FN" := "Source Document FN"::Advice;
             "Location Code" := AdviceLine."Location Code";
             Validate("Item No.", AdviceLine."Item No.");
             Validate("Variant Code", AdviceLine."Variant Code");

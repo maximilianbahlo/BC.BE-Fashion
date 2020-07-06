@@ -13,11 +13,13 @@ table 5232609 "Control Line"
     {
         field(1; Company; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Company';
             TableRelation = Company;
         }
         field(11; "IC Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IC Errors';
             Description = 'IC';
@@ -36,6 +38,7 @@ table 5232609 "Control Line"
         }
         field(12; "IC Queue"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IC Queue';
             Description = 'IC';
@@ -54,6 +57,7 @@ table 5232609 "Control Line"
         }
         field(13; "IC Handled Transactions"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IC Handled Transactions';
             Description = 'IC';
@@ -72,6 +76,7 @@ table 5232609 "Control Line"
         }
         field(14; "IC Canceled Transactions"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IC Canceled Transactions';
             Description = 'IC';
@@ -90,6 +95,7 @@ table 5232609 "Control Line"
         }
         field(20; "IN PRICAT Without Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN PRICAT Without Error';
             Description = 'EDI';
@@ -108,6 +114,7 @@ table 5232609 "Control Line"
         }
         field(21; "IN PRICAT Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN PRICAT Error';
             Description = 'EDI';
@@ -126,6 +133,7 @@ table 5232609 "Control Line"
         }
         field(30; "IN ORDRSP Without Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN ORDRSP Without Error';
             Description = 'EDI';
@@ -144,6 +152,7 @@ table 5232609 "Control Line"
         }
         field(31; "IN ORDRSP Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN ORDRSP Error';
             Description = 'EDI';
@@ -162,6 +171,7 @@ table 5232609 "Control Line"
         }
         field(40; "IN DESADV Without Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN DESADV Without Error';
             Description = 'EDI';
@@ -180,6 +190,7 @@ table 5232609 "Control Line"
         }
         field(41; "IN DESADV Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN DESADV Error';
             Description = 'EDI';
@@ -198,6 +209,7 @@ table 5232609 "Control Line"
         }
         field(50; "IN SLSRPT Without Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN SLSRPT Without Error';
             Description = 'EDI';
@@ -216,6 +228,7 @@ table 5232609 "Control Line"
         }
         field(51; "IN SLSRPT Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN SLSRPT Error';
             Description = 'EDI';
@@ -234,6 +247,7 @@ table 5232609 "Control Line"
         }
         field(60; "IN INVRPT Without Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVRPT Without Error';
             Description = 'EDI';
@@ -252,6 +266,7 @@ table 5232609 "Control Line"
         }
         field(61; "IN INVRPT Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVRPT Error';
             Description = 'EDI';
@@ -270,6 +285,7 @@ table 5232609 "Control Line"
         }
         field(70; "IN INVOIC Without Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVOIC Without Error';
             Description = 'EDI';
@@ -288,6 +304,7 @@ table 5232609 "Control Line"
         }
         field(71; "IN INVOIC Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVOIC Error';
             Description = 'EDI';
@@ -306,6 +323,7 @@ table 5232609 "Control Line"
         }
         field(80; "OUT ORDERS To Create"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDERS To Create';
             Description = 'EDI';
@@ -326,6 +344,7 @@ table 5232609 "Control Line"
         }
         field(81; "OUT ORDERS To Export"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDERS To Export';
             Description = 'EDI';
@@ -346,6 +365,7 @@ table 5232609 "Control Line"
         }
         field(82; "OUT ORDERS To Create Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDERS To Create Error';
             Description = 'EDI';
@@ -366,6 +386,7 @@ table 5232609 "Control Line"
         }
         field(83; "OUT ORDERS To Export Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDERS To Export Error';
             Description = 'EDI';
@@ -386,6 +407,7 @@ table 5232609 "Control Line"
         }
         field(90; "IN ORDERS Without Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN ORDERS Without Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -404,6 +426,7 @@ table 5232609 "Control Line"
         }
         field(91; "IN ORDERS Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN ORDERS Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -422,6 +445,7 @@ table 5232609 "Control Line"
         }
         field(100; "JobQueue Ready"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue Ready';
             Description = 'JobQueue';
@@ -440,6 +464,7 @@ table 5232609 "Control Line"
         }
         field(101; "JobQueue In Process"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue In Process';
             Description = 'JobQueue';
@@ -458,6 +483,7 @@ table 5232609 "Control Line"
         }
         field(102; "JobQueue Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue Error';
             Description = 'JobQueue';
@@ -476,6 +502,7 @@ table 5232609 "Control Line"
         }
         field(103; "JobQueue On Hold"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue On Hold';
             Description = 'JobQueue';
@@ -494,6 +521,7 @@ table 5232609 "Control Line"
         }
         field(104; "JobQueue Finished"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue Finished';
             Description = 'JobQueue';
@@ -512,6 +540,7 @@ table 5232609 "Control Line"
         }
         field(105; "JobQueue Total"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue Total';
             Description = 'JobQueue';
@@ -529,6 +558,7 @@ table 5232609 "Control Line"
         }
         field(110; "OUT PRICAT To Create"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT PRICAT To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -549,6 +579,7 @@ table 5232609 "Control Line"
         }
         field(111; "OUT PRICAT To Export"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT PRICAT To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -569,6 +600,7 @@ table 5232609 "Control Line"
         }
         field(112; "OUT PRICAT To Create Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT PRICAT To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -589,6 +621,7 @@ table 5232609 "Control Line"
         }
         field(113; "OUT PRICAT To Export Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT PRICAT To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -609,6 +642,7 @@ table 5232609 "Control Line"
         }
         field(120; "OUT ORDRSP To Create"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDRSP To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -629,6 +663,7 @@ table 5232609 "Control Line"
         }
         field(121; "OUT ORDRSP To Export"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDRSP To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -649,6 +684,7 @@ table 5232609 "Control Line"
         }
         field(122; "OUT ORDRSP To Create Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDRSP To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -669,6 +705,7 @@ table 5232609 "Control Line"
         }
         field(123; "OUT ORDRSP To Export Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDRSP To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -689,6 +726,7 @@ table 5232609 "Control Line"
         }
         field(130; "OUT DESADV To Create"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT DESADV To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -709,6 +747,7 @@ table 5232609 "Control Line"
         }
         field(131; "OUT DESADV To Export"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT DESADV To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -729,6 +768,7 @@ table 5232609 "Control Line"
         }
         field(132; "OUT DESADV To Create Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT DESADV To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -749,6 +789,7 @@ table 5232609 "Control Line"
         }
         field(133; "OUT DESADV To Export Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT DESADV To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -769,6 +810,7 @@ table 5232609 "Control Line"
         }
         field(140; "OUT INVOIC To Create"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVOIC To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -789,6 +831,7 @@ table 5232609 "Control Line"
         }
         field(141; "OUT INVOIC To Export"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVOIC To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -809,6 +852,7 @@ table 5232609 "Control Line"
         }
         field(142; "OUT INVOIC To Create Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVOIC To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -829,6 +873,7 @@ table 5232609 "Control Line"
         }
         field(143; "OUT INVOIC To Export Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVOIC To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -849,6 +894,7 @@ table 5232609 "Control Line"
         }
         field(150; "OUT INVRPT To Create"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVRPT To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -869,6 +915,7 @@ table 5232609 "Control Line"
         }
         field(151; "OUT INVRPT To Export"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVRPT To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -889,6 +936,7 @@ table 5232609 "Control Line"
         }
         field(152; "OUT INVRPT To Create Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVRPT To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -909,6 +957,7 @@ table 5232609 "Control Line"
         }
         field(153; "OUT INVRPT To Export Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVRPT To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -929,6 +978,7 @@ table 5232609 "Control Line"
         }
         field(160; "OUT SLSRPT To Create"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT SLSRPT To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -949,6 +999,7 @@ table 5232609 "Control Line"
         }
         field(161; "OUT SLSRPT To Export"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT SLSRPT To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -969,6 +1020,7 @@ table 5232609 "Control Line"
         }
         field(162; "OUT SLSRPT To Create Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT SLSRPT To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -989,6 +1041,7 @@ table 5232609 "Control Line"
         }
         field(163; "OUT SLSRPT To Export Error"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT SLSRPT To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -1009,6 +1062,7 @@ table 5232609 "Control Line"
         }
         field(202; "S. Shpt. Shipped Not Invoiced"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sales Shipment - Shipped Not Invoiced';
             Description = 'WWS';
@@ -1030,6 +1084,7 @@ table 5232609 "Control Line"
         }
         field(203; "P. Rcpt. Received Not Invoiced"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Purchase Receipt - Received Not Invoiced';
             Description = 'WWS';
@@ -1051,6 +1106,7 @@ table 5232609 "Control Line"
         }
         field(400; "Allow Posting From"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allow Posting From';
             Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
 
@@ -1067,6 +1123,7 @@ table 5232609 "Control Line"
         }
         field(401; "Allow Posting To"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allow Posting To';
             Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
 
@@ -1083,6 +1140,7 @@ table 5232609 "Control Line"
         }
         field(402; "Last Open Inv. Period Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Open Inv. Period Name';
             Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
 
@@ -1099,6 +1157,7 @@ table 5232609 "Control Line"
         }
         field(403; "Last Open Inv. Period End Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Open Inv. Period Ending Date';
             Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
 

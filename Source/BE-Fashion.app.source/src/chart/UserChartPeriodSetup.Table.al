@@ -9,11 +9,13 @@ table 5407512 "User Chart Period Setup"
     {
         field(1; "User ID"; Text[132])
         {
+            DataClassification = CustomerContent;
             Caption = 'User ID';
             Editable = false;
         }
         field(31; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
 
             trigger OnValidate()
@@ -23,6 +25,7 @@ table 5407512 "User Chart Period Setup"
         }
         field(41; "Period Length"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Period Length';
             OptionCaption = 'Day,Week,Month,Quarter,Year';
             OptionMembers = Day,Week,Month,Quarter,Year;

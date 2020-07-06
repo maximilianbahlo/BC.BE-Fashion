@@ -19,24 +19,38 @@ page 5138670 "PDM Setup"
                 Caption = 'General';
                 field("Sample Location"; "Sample Location")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sample Location.';
                 }
                 field("Transfer Location Code"; "Transfer Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transfer Location Code.';
                 }
                 field("Use Style Card"; "Use Style Card")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Use Style Card.';
                 }
                 field("Default Item Procedure"; "Default Item Procedure")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Default Item Procedure.';
                 }
                 field("Washing Labels Font"; "Washing Labels Font")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Washing Labels Font.';
                 }
                 field("Show Details Page"; "Show Details Page")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Show Details Page.';
                 }
                 field("Admeas. Scale Tolerance Factor"; "Admeas. Scale Tolerance Factor")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Admeas. Scale Tolerance Factor.';
                 }
             }
             group(Numbering)
@@ -44,24 +58,38 @@ page 5138670 "PDM Setup"
                 Caption = 'Numbering';
                 field(Calculations; Calculations)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculations.';
                 }
                 field("Sample Orders"; "Sample Orders")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sample Orders.';
                 }
                 field(Collections; Collections)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Collections.';
                 }
                 field("Production BOM Template"; "Production BOM Template")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Production BOM Template.';
                 }
                 field(Ingredients; Ingredients)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ingredients.';
                 }
                 field("Admeasurement Scale Nos."; "Admeasurement Scale Nos.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Admeasurement Scale number-series.';
                 }
                 field("Prod. Admeasurement Scale Nos."; "Prod. Admeasurement Scale Nos.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prod. Admeasurement Scale number-series.';
                 }
             }
             group(Path)
@@ -72,6 +100,8 @@ page 5138670 "PDM Setup"
                     Caption = 'Photos';
                     field("Photo Path"; "Photo Path")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Photo Path.';
                     }
                 }
             }
@@ -80,10 +110,12 @@ page 5138670 "PDM Setup"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

@@ -14,6 +14,8 @@ page 5079341 "Material Description"
                 ShowCaption = false;
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }

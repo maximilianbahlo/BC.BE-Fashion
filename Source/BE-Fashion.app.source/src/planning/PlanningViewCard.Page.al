@@ -19,17 +19,23 @@ page 5138652 "Planning View Card"
                     Caption = 'Information';
                     field("Planning Document No."; "Planning Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Planning Document No.';
                         Editable = false;
                         Enabled = false;
                     }
                     field(Date; Date)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date.';
                         CaptionClass = IndexCaption_G[6];
                         Editable = false;
                         Enabled = false;
                     }
                     field("Index 1"; "Index 1" + ' ' + "Description 1")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Index 1.';
                         CaptionClass = IndexCaption_G[1];
                         Editable = false;
                         Enabled = false;
@@ -37,6 +43,8 @@ page 5138652 "Planning View Card"
                     }
                     field("Index 2"; "Index 2" + ' ' + "Description 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Index 2.';
                         CaptionClass = IndexCaption_G[2];
                         Editable = false;
                         Enabled = false;
@@ -44,6 +52,8 @@ page 5138652 "Planning View Card"
                     }
                     field("Index 3"; "Index 3" + ' ' + "Description 3")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Index 3.';
                         CaptionClass = IndexCaption_G[3];
                         Editable = false;
                         Enabled = false;
@@ -51,6 +61,8 @@ page 5138652 "Planning View Card"
                     }
                     field("Index 4"; "Index 4" + ' ' + "Description 4")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Index 4.';
                         CaptionClass = IndexCaption_G[4];
                         Editable = false;
                         Enabled = false;
@@ -58,6 +70,8 @@ page 5138652 "Planning View Card"
                     }
                     field("Index 5"; "Index 5" + ' ' + "Description 5")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Index 5.';
                         CaptionClass = IndexCaption_G[5];
                         Editable = false;
                         Enabled = false;
@@ -65,6 +79,8 @@ page 5138652 "Planning View Card"
                     }
                     field("Index 6"; "Index 6" + ' ' + "Description 6")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Index 6.';
                         CaptionClass = IndexCaption_G[6];
                         Editable = false;
                         Enabled = false;
@@ -76,6 +92,8 @@ page 5138652 "Planning View Card"
                     Caption = 'Options';
                     field("Show In Tsd."; ShowInTsd_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Show In Tsd.';
                         Caption = 'Values in thousand:';
 
                         trigger OnValidate()
@@ -85,6 +103,8 @@ page 5138652 "Planning View Card"
                     }
                     field("Computation Option"; ComputationOption_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Computation Option.';
                         Caption = 'Computation';
 
                         trigger OnValidate()
@@ -95,11 +115,14 @@ page 5138652 "Planning View Card"
                     }
                     field(CorrectInv_control; CorrectInventory_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Correct Inventory';
-                        ToolTip = 'Active: Negative Inventroy will be transcribed automatically to the limit and set on 0.';
+                        ToolTip = 'Specifies Active: Negative Inventroy will be transcribed automatically to the limit and set on 0.';
                     }
                     field(ShowEmptyFields; EmptyFieldsVisible_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the ShowEmptyFields.';
                         Caption = 'Show all fields';
                         Visible = false;
 
@@ -122,6 +145,8 @@ page 5138652 "Planning View Card"
                         ShowCaption = false;
                         field(PlanQtyText_G; PlanQtyLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the PlanQtyText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -130,6 +155,8 @@ page 5138652 "Planning View Card"
                         }
                         field(RefQtyText_G; PrefYearQtyLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the RefQtyText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -138,6 +165,8 @@ page 5138652 "Planning View Card"
                         }
                         field(PlanSalesText_G; PlanSalesLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the PlanSalesText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -146,6 +175,8 @@ page 5138652 "Planning View Card"
                         }
                         field(RefSalesText_G; PrevYearSalesLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the RefSalesText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -154,6 +185,8 @@ page 5138652 "Planning View Card"
                         }
                         field(PlanPurchText_G; PlanPurchaseLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the PlanPurchText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -162,6 +195,8 @@ page 5138652 "Planning View Card"
                         }
                         field(RefPurchText_G; PrevYearPurchLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the RefPurchText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -170,6 +205,8 @@ page 5138652 "Planning View Card"
                         }
                         field(PlanMarginText_G; PlanMarginLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the PlanMarginText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -178,6 +215,8 @@ page 5138652 "Planning View Card"
                         }
                         field(RefMarginText_G; PrevYearMarginLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the RefMarginText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -190,6 +229,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Sal. Am. incl. Discount';
                         field("''"; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the ''.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -198,6 +239,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Dummy; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Dummy.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -206,6 +249,8 @@ page 5138652 "Planning View Card"
                         }
                         field(SalesAmountIncDiscount; ValueArray_G[15])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the SalesAmountIncDiscount.';
                             Caption = 'Umsatz mit PÄ';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
@@ -220,6 +265,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079238; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079238.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -228,6 +275,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079237; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079237.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -236,6 +285,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079239; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079239.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -244,11 +295,12 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan Calc. Sales incl. Disc. %"; "Plan Calc. Sales incl. Disc. %")
                         {
+                            ApplicationArea = All;
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
                             ShowCaption = false;
-                            ToolTip = 'WHR Calculation';
+                            ToolTip = 'Specifies WHR Calculation';
 
                             trigger OnValidate()
                             begin
@@ -257,6 +309,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. Calc. Sales incl. Disc. %"; "Ref. Calc. Sales incl. Disc. %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -268,6 +322,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Sal. Am. Difference %';
                         field("Plan Qty. Sale Diff. %"; "Plan Qty. Sale Diff. %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Qty. Sale Diff. %.';
                             DecimalPlaces = 0 : 1;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -280,6 +336,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079230; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079230.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -288,6 +346,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan Sal. Am. Difference %"; "Plan Sal. Am. Difference %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Sal. Am. Difference %.';
                             //The property 'Caption' cannot be empty.
                             //Caption = '';
                             DecimalPlaces = 0 : 1;
@@ -302,6 +362,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079243; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079243.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -310,6 +372,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079245; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079245.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -318,6 +382,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079242; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079242.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -326,6 +392,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079241; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079241.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -334,6 +402,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079240; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079240.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -346,6 +416,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Realized Sales';
                         field("Plan Menge Umsatz"; ValueArray_G[1])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Menge Umsatz.';
                             Caption = 'Plan Qty. SA';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
@@ -360,6 +432,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. Menge Umsatz"; ValueArray_G[2])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. Menge Umsatz.';
                             Caption = 'REf. Qty. SA';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -368,6 +442,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK Umsatz"; ValueArray_G[16])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK Umsatz.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -381,6 +457,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. VK Umsatz"; ValueArray_G[17])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. VK Umsatz.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -388,6 +466,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan EK Umsatz"; ValueArray_G[35])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan EK Umsatz.';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -401,6 +481,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. EK Umsatz"; ValueArray_G[36])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. EK Umsatz.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -408,11 +490,12 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan Calc. Sales %"; "Plan Calc. Sales %")
                         {
+                            ApplicationArea = All;
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
                             ShowCaption = false;
-                            ToolTip = 'Realized Calculation';
+                            ToolTip = 'Specifies Realized Calculation';
 
                             trigger OnValidate()
                             begin
@@ -421,6 +504,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. Calc. Sales %"; "Ref. Calc. Sales %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. Calc. Sales %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -432,6 +517,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Discount';
                         field(Control5079232; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079232.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -440,6 +527,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079231; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079231.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -448,6 +537,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK Umsatz PÄ"; ValueArray_G[18])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK Umsatz PÄ.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -461,6 +552,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. VK Umsatz PÄ"; ValueArray_G[19])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. VK Umsatz PÄ.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -468,6 +561,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079248; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079248.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -476,6 +571,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079247; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079247.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -484,6 +581,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079246; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079246.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -492,6 +591,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079244; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079244.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -504,6 +605,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Discount in %';
                         field(Control5079234; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079234.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -512,6 +615,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079233; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079233.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -520,6 +625,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan Sales Discount %"; "Plan Sales Discount %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Sales Discount %.';
                             Caption = '%';
                             DecimalPlaces = 1 : 1;
                             Editable = SalesValuesEnabled_G;
@@ -533,6 +640,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. Sales Discount %"; "Ref. Sales Discount %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. Sales Discount %.';
                             Caption = '%';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
@@ -541,6 +650,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079252; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079252.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -549,6 +660,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079251; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079251.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -557,6 +670,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079250; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079250.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -565,6 +680,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079249; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079249.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -577,6 +694,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Receipt (Limit)';
                         field("Plan Menge WE (Limit)"; ValueArray_G[3])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Menge WE (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -590,6 +709,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. Menge WE (Limit)"; ValueArray_G[4])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. Menge WE (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -597,6 +718,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK WE (Limit)"; ValueArray_G[20])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK WE (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -610,6 +733,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. VK WE (Limit)"; ValueArray_G[21])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. VK WE (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -617,6 +742,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan EK WE (Limit)"; ValueArray_G[37])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan EK WE (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -630,6 +757,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. EK WE (Limit)"; ValueArray_G[38])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. EK WE (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -637,6 +766,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan Calc. Purchase %"; "Plan Calc. Purchase %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Calc. Purchase %.';
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
@@ -649,6 +780,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. Calc. Purchase %"; "Ref. Calc. Purchase %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. Calc. Purchase %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -660,6 +793,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Gross Sales Price Reduction';
                         field(Control5079254; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079254.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -668,6 +803,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079253; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079253.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -676,6 +813,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK BPA"; ValueArray_G[22])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK BPA.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -689,6 +828,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. VK BPA"; ValueArray_G[23])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. VK BPA.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -696,6 +837,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079258; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079258.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -704,6 +847,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079257; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079257.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -712,6 +857,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079256; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079256.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -720,6 +867,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079255; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079255.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -732,6 +881,8 @@ page 5138652 "Planning View Card"
                         Caption = 'G.S.P. Reduction %';
                         field(Control5079260; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079260.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -740,6 +891,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079259; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079259.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -748,6 +901,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK BPA %"; "Plan Gross Sales Pr. Red. %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK BPA %.';
                             Caption = '%';
                             DecimalPlaces = 1 : 1;
                             Editable = SalesValuesEnabled_G;
@@ -761,6 +916,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. Gross Sales Pr. Red. %"; "Ref. Gross Sales Pr. Red. %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. Gross Sales Pr. Red. %.';
                             Caption = '%';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
@@ -769,6 +926,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079264; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079264.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -777,6 +936,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079263; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079263.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -785,6 +946,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079262; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079262.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -793,6 +956,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079261; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079261.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -805,6 +970,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Initial Inventory';
                         field("Plan Menge Anfangsbestand"; ValueArray_G[5])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Menge Anfangsbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -818,6 +985,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. Menge Anfangsbestand"; ValueArray_G[6])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. Menge Anfangsbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -825,6 +994,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK Anfangsbestand"; ValueArray_G[24])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK Anfangsbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -838,6 +1009,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. VK Anfangsbestand"; ValueArray_G[25])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. VK Anfangsbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -845,6 +1018,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan EK Anfangsbestand"; ValueArray_G[39])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan EK Anfangsbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -858,6 +1033,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. EK Anfangsbestand"; ValueArray_G[40])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. EK Anfangsbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -865,6 +1042,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan Calc. Init. Inv. %"; "Plan Calc. Init. Inv. %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Calc. Init. Inv. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
@@ -877,6 +1056,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. Calc. Init. Inv. %"; "Ref. Calc. Init. Inv. %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. Calc. Init. Inv. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -888,6 +1069,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Closing Inventory';
                         field("Plan Menge Endbestand"; ValueArray_G[7])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Menge Endbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -901,6 +1084,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. Menge Endbestand"; ValueArray_G[8])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. Menge Endbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -908,6 +1093,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK Endbestand"; ValueArray_G[26])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK Endbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -921,6 +1108,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. VK Endbestand"; ValueArray_G[27])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. VK Endbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -928,6 +1117,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan EK Endbestand"; ValueArray_G[41])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan EK Endbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -941,6 +1132,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. EK Endbestand"; ValueArray_G[42])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. EK Endbestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -948,6 +1141,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan Calc. Closing Inv. %"; "Plan Calc. Closing Inv. %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Calc. Closing Inv. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
@@ -960,6 +1155,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. Calc. Closing Inv. %"; "Ref. Calc. Closing Inv. %")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. Calc. Closing Inv. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -971,6 +1168,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Inventory Change';
                         field("Plan Menge Lageränderung"; ValueArray_G[9])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Menge Lageränderung.';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -984,6 +1183,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. Menge Lageränderung"; ValueArray_G[10])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. Menge Lageränderung.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -991,6 +1192,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK Lageränderung"; ValueArray_G[28])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK Lageränderung.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -1004,6 +1207,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. VK Lageränderung"; ValueArray_G[29])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. VK Lageränderung.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1011,6 +1216,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan EK Lageränderung"; ValueArray_G[43])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan EK Lageränderung.';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -1024,6 +1231,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. EK Lageränderung"; ValueArray_G[44])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. EK Lageränderung.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1031,6 +1240,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079268; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079268.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1039,6 +1250,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079267; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079267.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1051,6 +1264,8 @@ page 5138652 "Planning View Card"
                         Caption = 'Average Inventory';
                         field("Plan Menge DS-Bestand"; ValueArray_G[11])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan Menge DS-Bestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1064,6 +1279,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. Menge DS-Bestand"; ValueArray_G[12])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. Menge DS-Bestand.';
                             CaptionClass = Format(ValueArray_G[11]);
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -1072,6 +1289,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan VK DS-Bestand"; ValueArray_G[30])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan VK DS-Bestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1085,6 +1304,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. VK DS-Bestand"; ValueArray_G[31])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. VK DS-Bestand.';
                             CaptionClass = Format(ValueArray_G[30]);
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -1093,6 +1314,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan EK DS-Bestand"; ValueArray_G[45])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan EK DS-Bestand.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1106,6 +1329,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Vgl. EK DS-Bestand"; ValueArray_G[46])
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Vgl. EK DS-Bestand.';
                             CaptionClass = Format(ValueArray_G[45]);
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -1114,6 +1339,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079266; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079266.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1122,6 +1349,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079265; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079265.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1138,6 +1367,8 @@ page 5138652 "Planning View Card"
                         Caption = '- Realized Sal. Amt.';
                         field(Control5079271; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079271.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1146,6 +1377,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079270; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079270.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1154,6 +1387,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan S.Price Sales"; "Plan S.Price Sales")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan S.Price Sales.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1166,6 +1401,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. S.Price Sales"; "Ref. S.Price Sales")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. S.Price Sales.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1173,6 +1410,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan P.Price Sales"; "Plan P.Price Sales")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan P.Price Sales.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1185,6 +1424,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. P.Price Sales"; "Ref. P.Price Sales")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. P.Price Sales.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1196,6 +1437,8 @@ page 5138652 "Planning View Card"
                         Caption = '- Sales Amt. incl. Discount';
                         field(Control5079280; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079280.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1204,6 +1447,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079279; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079279.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1212,6 +1457,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan S.Price incl. Discount"; "Plan S.Price incl. Discount")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan S.Price incl. Discount.';
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
                             ShowCaption = false;
@@ -1223,6 +1470,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. S.Price incl. Discount"; "Ref. S.Price incl. Discount")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. S.Price incl. Discount.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1230,6 +1479,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079289; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079289.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1238,6 +1489,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079288; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079288.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1250,6 +1503,8 @@ page 5138652 "Planning View Card"
                         Caption = '- Receipt';
                         field(Control5079282; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079282.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1258,6 +1513,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079281; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079281.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1266,6 +1523,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan S.Price Purchase"; "Plan S.Price Purchase")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan S.Price Purchase.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1278,6 +1537,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. S.Price Purchase"; "Ref. S.Price Purchase")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. S.Price Purchase.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1285,6 +1546,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan P.Price Purchase"; "Plan P.Price Purchase")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan P.Price Purchase.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1297,6 +1560,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. P.Price Purchase"; "Ref. P.Price Purchase")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. P.Price Purchase.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1308,6 +1573,8 @@ page 5138652 "Planning View Card"
                         Caption = '- Initial Inventory';
                         field(Control5079284; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079284.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1316,6 +1583,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079283; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079283.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1324,6 +1593,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan S.Price Init. Inv."; "Plan S.Price Init. Inv.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan S.Price Init. Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1336,6 +1607,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. S.Price Init. Inv."; "Ref. S.Price Init. Inv.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. S.Price Init. Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1343,6 +1616,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan P.Price Init. Inv."; "Plan P.Price Init. Inv.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan P.Price Init. Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1355,6 +1630,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. P.Price Init. Inv."; "Ref. P.Price Init. Inv.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. P.Price Init. Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1366,6 +1643,8 @@ page 5138652 "Planning View Card"
                         Caption = '- Closing Inventoy';
                         field(Control5079286; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079286.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1374,6 +1653,8 @@ page 5138652 "Planning View Card"
                         }
                         field(Control5079285; '')
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Control5079285.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1382,6 +1663,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan S.Price Closing Inv."; "Plan S.Price Closing Inv.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan S.Price Closing Inv.';
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
                             ShowCaption = false;
@@ -1393,6 +1676,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. S.Price Closing Inv."; "Ref. S.Price Closing Inv.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. S.Price Closing Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1400,6 +1685,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Plan P.Price Closing Inv."; "Plan P.Price Closing Inv.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Plan P.Price Closing Inv.';
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
                             ShowCaption = false;
@@ -1411,6 +1698,8 @@ page 5138652 "Planning View Card"
                         }
                         field("Ref. P.Price Closing Inv."; "Ref. P.Price Closing Inv.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Ref. P.Price Closing Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1423,6 +1712,8 @@ page 5138652 "Planning View Card"
                     Caption = 'RIT';
                     field("Plan Inv. Turnover"; "Plan Inv. Turnover")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Plan Inv. Turnover.';
                         CaptionClass = RITText_G;
                         Caption = 'RIT';
                         DecimalPlaces = 0 : 2;
@@ -1431,6 +1722,8 @@ page 5138652 "Planning View Card"
                     }
                     field("Ref. Inv. Turnover"; "Ref. Inv. Turnover")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ref. Inv. Turnover.';
                         DecimalPlaces = 2 : 2;
                         Editable = false;
                         Enabled = false;
@@ -1443,11 +1736,15 @@ page 5138652 "Planning View Card"
                 Visible = false;
                 field("Plan Qty. Closing Inv. %"; "Plan Qty. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
                 field("Ref. Qty. Closing Inv. %"; "Ref. Qty. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = false;
@@ -1477,7 +1774,9 @@ page 5138652 "Planning View Card"
         {
             action("Calc. RIT")
             {
+                ApplicationArea = All;
                 Caption = 'Calc. RIT';
+                Tooltip = 'Calc. RIT';
                 Promoted = true;
                 PromotedCategory = Process;
 

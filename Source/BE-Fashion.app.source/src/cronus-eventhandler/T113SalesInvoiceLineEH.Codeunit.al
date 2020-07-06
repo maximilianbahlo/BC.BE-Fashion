@@ -8,7 +8,7 @@ codeunit 5407629 T_113_SalesInvoiceLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 113, 'OnAfterInitFromSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Line", 'OnAfterInitFromSalesLine', '', false, false)]
     local procedure OnAfterInitFromSalesLine(var SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line")
     var
         SalesInvoiceLineFunctions_LC: Codeunit "Sales Invoice Line Functions";
@@ -17,7 +17,7 @@ codeunit 5407629 T_113_SalesInvoiceLine_EH
         SalesInvoiceLineFunctions_LC.OnAfterInitFromSalesLine(SalesInvLine, SalesInvHeader, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 113, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Line", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Sales Invoice Line"; RunTrigger: Boolean)
     var
         SalesInvoiceLineFunctions_LC: Codeunit "Sales Invoice Line Functions";

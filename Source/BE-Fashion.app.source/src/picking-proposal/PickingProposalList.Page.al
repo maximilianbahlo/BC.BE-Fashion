@@ -20,34 +20,52 @@ page 5232715 "Picking Proposal List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("No. fixed shipment date"; "No. fixed shipment date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of fixed warehouse shipment dates.';
                     BlankZero = true;
                     Visible = false;
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
                 field("Created by User"; "Created by User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creating user.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Style = Attention;
                     StyleExpr = StatusAttention;
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                 }
                 field("Qty. not allocated"; "Qty. not allocated")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the quantity that is not allocated.';
                 }
                 field("Pick. Prop. Template Code"; "Pick. Prop. Template Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picking Proposal Template Code.';
                     Editable = false;
                 }
             }
@@ -56,10 +74,12 @@ page 5232715 "Picking Proposal List"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

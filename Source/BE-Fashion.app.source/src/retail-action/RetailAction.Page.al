@@ -18,18 +18,28 @@ page 5079257 "Retail Action"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Starting Date"; "Starting Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Starting Date.';
                     }
                     field("Ending Date"; "Ending Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ending Date.';
                     }
                     field("Salesperson Code"; "Salesperson Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Salesperson Code.';
                         Caption = 'Purchaser Code';
                     }
                 }
@@ -38,26 +48,39 @@ page 5079257 "Retail Action"
                     ShowCaption = false;
                     field(Matchcode; Matchcode)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Matchcode.';
                     }
                     field("Items included"; "Items included")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Items included.';
                     }
                     field("Action Price Type"; "Action Price Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Action Price Type.';
                     }
                     field("Action Reduction %"; "Action Reduction %")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Action Reduction %.';
                     }
                     field("Rounded Prices"; "Rounded Prices")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Rounded Prices.';
                     }
                     field(Status; Status)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Status.';
                     }
                 }
             }
             part(VerteilZei; "Retail Action Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = Action = FIELD("No.");
             }
             group(Advertisement)
@@ -65,37 +88,52 @@ page 5079257 "Retail Action"
                 Caption = 'Advertisement';
                 field("Advertising medium"; "Advertising medium")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Advertising medium.';
                 }
                 field("Editorial Date"; "Editorial Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Editorial Date.';
                 }
                 field(Circulation; Circulation)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Circulation.';
                 }
                 field("Marketing Costs"; "Marketing Costs")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Marketing Costs.';
                 }
                 field("Action Type"; "Action Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Action Type.';
                 }
                 field("Price relevant"; "Price relevant")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price relevant.';
                 }
             }
         }
         area(factboxes)
         {
-            part(Control50792015; "Item Picture")
+            part(Control50792015; "Item Picture Part")
             {
+                ApplicationArea = All;
                 Provider = VerteilZei;
                 SubPageLink = "No." = FIELD("Item No.");
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -110,7 +148,9 @@ page 5079257 "Retail Action"
                 Caption = 'C&ampaign';
                 action(Card)
                 {
+                    ApplicationArea = All;
                     Caption = 'Card';
+                    Tooltip = 'Card';
                     Image = Card;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -119,7 +159,9 @@ page 5079257 "Retail Action"
                 }
                 action("E&ntries")
                 {
+                    ApplicationArea = All;
                     Caption = 'E&ntries';
+                    Tooltip = 'E&ntries';
                     Image = EntriesList;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -131,7 +173,9 @@ page 5079257 "Retail Action"
                 }
                 action("Co&mments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Co&mments';
+                    Tooltip = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Rlshp. Mgt. Comment Sheet";
                     RunPageLink = "Table Name" = CONST(Campaign),
@@ -140,7 +184,9 @@ page 5079257 "Retail Action"
                 }
                 action(Statistics)
                 {
+                    ApplicationArea = All;
                     Caption = 'Statistics';
+                    Tooltip = 'Statistics';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -150,7 +196,9 @@ page 5079257 "Retail Action"
                 }
                 action("Branch Retail Action Scheduling")
                 {
+                    ApplicationArea = All;
                     Caption = 'Branch Retail Action Scheduling';
+                    Tooltip = 'Branch Retail Action Scheduling';
                     Image = CalculateCalendar;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -175,7 +223,9 @@ page 5079257 "Retail Action"
                     Image = Dimensions;
                     action("Dimensions-Single")
                     {
+                        ApplicationArea = All;
                         Caption = 'Dimensions-Single';
+                        Tooltip = 'Dimensions-Single';
                         Image = Dimensions;
                         RunObject = Page "Default Dimensions";
                         RunPageLink = "Table ID" = CONST(5071),
@@ -184,7 +234,9 @@ page 5079257 "Retail Action"
                     }
                     action("Dimensions-Multiple")
                     {
+                        ApplicationArea = All;
                         Caption = 'Dimensions-&Multiple';
+                        Tooltip = 'Dimensions-&Multiple';
                         Image = DimensionSets;
 
                         trigger OnAction()
@@ -200,7 +252,9 @@ page 5079257 "Retail Action"
                 }
                 action("T&o-dos")
                 {
+                    ApplicationArea = All;
                     Caption = 'T&o-dos';
+                    Tooltip = 'T&o-dos';
                     Image = TaskList;
                     RunObject = Page "Task List";
                     RunPageLink = "Campaign No." = FIELD("No."),
@@ -209,7 +263,9 @@ page 5079257 "Retail Action"
                 }
                 action("S&egments")
                 {
+                    ApplicationArea = All;
                     Caption = 'S&egments';
+                    Tooltip = 'S&egments';
                     Image = Segment;
                     RunObject = Page Segment;
                     RunPageLink = "Campaign No." = FIELD("No.");
@@ -221,7 +277,9 @@ page 5079257 "Retail Action"
                     Image = OpportunityList;
                     action(List)
                     {
+                        ApplicationArea = All;
                         Caption = 'List';
+                        Tooltip = 'List';
                         Image = OpportunitiesList;
                         RunObject = Page "Opportunity List";
                         RunPageLink = "Campaign No." = FIELD("No.");
@@ -230,7 +288,9 @@ page 5079257 "Retail Action"
                 }
                 action("Sales &Prices")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales &Prices';
+                    Tooltip = 'Sales &Prices';
                     Image = SalesPrices;
                     RunObject = Page "Sales Prices";
                     RunPageLink = "Sales Type" = CONST(Campaign),
@@ -239,7 +299,9 @@ page 5079257 "Retail Action"
                 }
                 action("Sales L&ine Discounts")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales L&ine Discounts';
+                    Tooltip = 'Sales L&ine Discounts';
                     Image = SalesLineDisc;
                     RunObject = Page "Sales Line Discounts";
                     RunPageLink = "Sales Type" = CONST(Campaign),
@@ -255,7 +317,9 @@ page 5079257 "Retail Action"
                 Caption = 'F&unctions';
                 action("&Activate Sales Prices")
                 {
+                    ApplicationArea = All;
                     Caption = '&Activate Sales Prices';
+                    Tooltip = '&Activate Sales Prices';
                     Image = ActivateDiscounts;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -269,7 +333,9 @@ page 5079257 "Retail Action"
                 }
                 action("&Get Items")
                 {
+                    ApplicationArea = All;
                     Caption = '&Get Items';
+                    Tooltip = '&Get Items';
                     Image = Item;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -290,7 +356,9 @@ page 5079257 "Retail Action"
                 }
                 action("&Freigeben")
                 {
+                    ApplicationArea = All;
                     Caption = '&Freigeben';
+                    Tooltip = '&Freigeben';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -304,7 +372,9 @@ page 5079257 "Retail Action"
                 }
                 action("Status &zurücksetzen")
                 {
+                    ApplicationArea = All;
                     Caption = 'Status &zurücksetzen';
+                    Tooltip = 'Status &zurücksetzen';
                     Image = ResetStatus;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -318,7 +388,9 @@ page 5079257 "Retail Action"
                 }
                 action("Abschließen")
                 {
+                    ApplicationArea = All;
                     Caption = 'Abschließen';
+                    Tooltip = 'Abschließen';
                     Image = Close;
                     Promoted = true;
                     PromotedCategory = Process;

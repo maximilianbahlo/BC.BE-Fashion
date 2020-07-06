@@ -10,27 +10,32 @@ table 5079204 "Order Type"
     {
         field(1; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Purchase,Sale';
             OptionMembers = Purchase,Sale;
         }
         field(2; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(3; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Check Availability"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Check Availability';
         }
         field(5; "Check Season Colours"; Boolean)
         {
+
             Caption = 'Check Season Colours';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'Fashion beterna SFI 09.07.18';
 
             trigger OnValidate()

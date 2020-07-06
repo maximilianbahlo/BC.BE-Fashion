@@ -14,9 +14,13 @@ page 5232536 "Shipment Dates"
                 ShowCaption = false;
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                 }
                 field("Latest Shipment Date"; "Latest Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Latest Shipment Date.';
                 }
             }
         }
@@ -24,10 +28,12 @@ page 5232536 "Shipment Dates"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

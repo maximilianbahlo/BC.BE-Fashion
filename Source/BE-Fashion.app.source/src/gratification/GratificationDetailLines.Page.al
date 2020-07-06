@@ -17,24 +17,38 @@ page 5079249 "Gratification Detail Lines"
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("Contact No."; "Contact No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Contact No.';
                 }
                 field("Item Ledger Entry No."; "Item Ledger Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Sales (LCY)"; "Sales (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales (LCY).';
                 }
                 field("Item Ledger Entry Posting Date"; "Item Ledger Entry Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Ledger Entry Posting Date.';
                 }
                 field("Gratification %"; "Gratification %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gratification %.';
                 }
                 field("Gratification Amount (LCY)"; "Gratification Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gratification Amount (LCY).';
                 }
             }
         }
@@ -49,7 +63,9 @@ page 5079249 "Gratification Detail Lines"
                 Caption = 'Detail Line';
                 action("Item Ledger Entry")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Ledger Entry';
+                    Tooltip = 'Item Ledger Entry';
                     Image = ItemLedger;
                     Promoted = true;
                     PromotedCategory = Process;

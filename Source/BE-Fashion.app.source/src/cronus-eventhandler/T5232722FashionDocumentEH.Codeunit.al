@@ -1,4 +1,4 @@
-codeunit 5407829 T5232722_FashionDocument_EH
+codeunit 5407829 T_5232722_FashionDocument_EH
 {
     // beterna OST 12.01.18 Objekt angelegt
 
@@ -7,7 +7,7 @@ codeunit 5407829 T5232722_FashionDocument_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5232722, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Fashion Document", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Fashion Document"; RunTrigger: Boolean)
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
@@ -17,7 +17,7 @@ codeunit 5407829 T5232722_FashionDocument_EH
             WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec, Rec, '');
     end;
 
-    [EventSubscriber(ObjectType::Table, 5232722, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Fashion Document", 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record "Fashion Document"; var xRec: Record "Fashion Document"; RunTrigger: Boolean)
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
@@ -27,7 +27,7 @@ codeunit 5407829 T5232722_FashionDocument_EH
             WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec, xRec, '');
     end;
 
-    [EventSubscriber(ObjectType::Table, 5232722, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Fashion Document", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Fashion Document"; RunTrigger: Boolean)
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";

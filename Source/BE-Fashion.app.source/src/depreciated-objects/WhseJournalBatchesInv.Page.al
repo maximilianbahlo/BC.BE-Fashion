@@ -16,27 +16,35 @@ page 5232660 "Whse. Journal Batches Inv."
                 ShowCaption = false;
                 field("Journal Template Name"; "Journal Template Name")
                 {
+                    ApplicationArea = All;
                 }
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Reason Code"; "Reason Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("No. Series"; "No. Series")
                 {
+                    ApplicationArea = All;
                 }
                 field("Registering No. Series"; "Registering No. Series")
                 {
+                    ApplicationArea = All;
                 }
                 field("Assigned User ID"; "Assigned User ID")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
             }
@@ -45,10 +53,12 @@ page 5232660 "Whse. Journal Batches Inv."
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -60,6 +70,7 @@ page 5232660 "Whse. Journal Batches Inv."
         {
             action("Edit Journal")
             {
+                ApplicationArea = All;
                 Caption = 'Edit Journal';
                 Image = OpenJournal;
                 Promoted = true;

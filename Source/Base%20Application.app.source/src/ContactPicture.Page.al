@@ -36,30 +36,11 @@ page 5104 "Contact Picture"
                 Visible = CameraAvailable;
 
                 trigger OnAction()
-                var
-                    InStream: InStream;
                 begin
                     TestField("No.");
                     TestField(Name);
 
-                    if not CameraAvailable then
-                        exit;
-
-                    Camera.SetQuality(100); // 100%
-                    Camera.RunModal();
-                    if Camera.HasPicture() then begin
-                        if Image.HasValue then
-                            if not Confirm(OverrideImageQst) then
-                                exit;
-
-                        Camera.GetPicture(InStream);
-
-                        Clear(Image);
-                        Image.ImportStream(Instream, 'Contact Picture');
-                        if not Modify(true) then
-                            Insert(true);
-                    end;
-                    Clear(Camera);
+                    Camera.AddPicture(Rec, Rec.FieldNo(Image));
                 end;
             }
             action(ImportPicture)
@@ -85,6 +66,8 @@ page 5104 "Contact Picture"
                     FileName := FileManagement.UploadFile(SelectPictureTxt, ClientFileName);
                     if FileName = '' then
                         exit;
+
+                    OnImportPictureOnBeforeStoreFile(Rec, FileName);
 
                     Clear(Image);
                     Image.ImportFile(FileName, ClientFileName);
@@ -150,7 +133,7 @@ page 5104 "Contact Picture"
     end;
 
     var
-        Camera: Page Camera;
+        Camera: Codeunit Camera;
         [InDataSet]
         CameraAvailable: Boolean;
         OverrideImageQst: Label 'The existing picture will be replaced. Do you want to continue?';
@@ -161,6 +144,11 @@ page 5104 "Contact Picture"
     local procedure SetEditableOnPictureActions()
     begin
         DeleteExportEnabled := Image.HasValue;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportPictureOnBeforeStoreFile(var Contact: Record Contact; FileName: Text)
+    begin
     end;
 }
 

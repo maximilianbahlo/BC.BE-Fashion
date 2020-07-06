@@ -15,18 +15,28 @@ page 5407861 "External Links"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field(Path1; Path1)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Path1.';
                 }
                 field(Path2; Path2)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Path2.';
                 }
                 field(Path3; Path3)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Path3.';
                 }
             }
         }
@@ -34,9 +44,11 @@ page 5407861 "External Links"
         {
             systempart(Control5079208; MyNotes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079209; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

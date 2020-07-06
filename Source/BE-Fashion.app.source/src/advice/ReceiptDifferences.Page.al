@@ -19,6 +19,8 @@ page 5407710 "Receipt Differences"
                 Caption = 'Filter';
                 field(OrderFilter; RcptDiffBufferFilter_GT."Order No. Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Filter.';
                     Caption = 'Order Filter';
                     TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -29,6 +31,8 @@ page 5407710 "Receipt Differences"
                 }
                 field(BuyFromFilter; RcptDiffBufferFilter_GT."Buy-from Vendor No. Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor No. Filter.';
                     Caption = 'Buy-from Vendor No. Filter';
                     TableRelation = Vendor;
 
@@ -39,6 +43,8 @@ page 5407710 "Receipt Differences"
                 }
                 field(PayToFilter; RcptDiffBufferFilter_GT."Pay-to Vendor No. Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Pay-to Vendor No. Filter.';
                     Caption = 'Pay-to Vendor No. Filter';
                     TableRelation = Vendor;
 
@@ -49,6 +55,8 @@ page 5407710 "Receipt Differences"
                 }
                 field(ItemFilter; RcptDiffBufferFilter_GT."Item No. Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Filter.';
                     Caption = 'Item Filter';
                     TableRelation = Item;
 
@@ -59,6 +67,8 @@ page 5407710 "Receipt Differences"
                 }
                 field(DateFilter; RcptDiffBufferFilter_GT."Date Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
@@ -69,6 +79,8 @@ page 5407710 "Receipt Differences"
                 }
                 field(ShowFinished; ShowFinished_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if finished differences are shown.';
                     Caption = 'Show finished Differences';
                 }
             }
@@ -79,62 +91,90 @@ page 5407710 "Receipt Differences"
                 ShowAsTree = true;
                 field("Order No."; "Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Whse. Receipt Date"; "Whse. Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Whse. Receipt Date.';
                 }
                 field("Buy-From Vendor No."; "Buy-From Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-From Vendor No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Buy-From Vendor Name"; "Buy-From Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-From Vendor Name.';
                 }
                 field("Pay-To Vendor No."; "Pay-To Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Pay-to Vendor No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Pay-To Vendor Name"; "Pay-To Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Pay-to Vendor Name.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Item No. 2"; Item_GT."No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                     Caption = 'Item No. 2';
                     Editable = false;
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                     Editable = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     Editable = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Editable = FALSE;
                 }
                 field("Qty. Overshipment"; "Qty. Overshipment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the overshipment quantity.';
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
@@ -142,6 +182,8 @@ page 5407710 "Receipt Differences"
                 }
                 field("Qty. Undershipment"; "Qty. Undershipment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the undershipment quantity.';
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
@@ -149,37 +191,51 @@ page 5407710 "Receipt Differences"
                 }
                 field("Total Difference"; "Total Difference")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Difference.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Total Amount"; "Total Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Amount.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Total Amount (LCY)"; "Total Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Amount (LCY).';
                     Editable = false;
                 }
                 field("Cost Amount (Actual)"; "Cost Amount (Actual)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cost Amount (Actual).';
                     Editable = false;
                 }
                 field("Item Ledger Entry No."; "Item Ledger Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Ledger Entry No.';
                     BlankZero = true;
                     Editable = false;
                     Visible = false;
                 }
                 field(Invoiced; Invoiced)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the position is invoiced.';
                     HideValue = InvoicedHide_G;
                     StyleExpr = InvoicedStyle_G;
                 }
                 field("Create Cr. Memo"; "Create Cr. Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a Credit Memo will be created.';
 
                     trigger OnValidate()
                     var
@@ -224,10 +280,14 @@ page 5407710 "Receipt Differences"
                 }
                 field("Cr. Memo Created"; "Cr. Memo Created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a Credit Memo is created.';
                     Editable = false;
                 }
                 field(Finished; Finished)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the process is finished.';
 
                     trigger OnValidate()
                     var
@@ -266,7 +326,9 @@ page 5407710 "Receipt Differences"
         {
             action("Get Receipt Differences")
             {
+                ApplicationArea = All;
                 Caption = 'Get Receipt Differences';
+                Tooltip = 'Get Receipt Differences';
                 Image = CalculateLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -279,7 +341,9 @@ page 5407710 "Receipt Differences"
             }
             action("Create Credit Memo")
             {
+                ApplicationArea = All;
                 Caption = 'Create Credit Memo';
+                Tooltip = 'Create Credit Memo';
                 Ellipsis = true;
                 Image = CreateCreditMemo;
                 Promoted = true;
@@ -303,14 +367,18 @@ page 5407710 "Receipt Differences"
         {
             action("Credit Memos")
             {
+                ApplicationArea = All;
                 Caption = 'Credit Memos';
+                Tooltip = 'Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Purchase Credit Memos";
                 RunPageView = WHERE("Source Type" = CONST(5407690));
             }
             action("Pstd Purch. Credit Memos")
             {
+                ApplicationArea = All;
                 Caption = 'Pstd Purch. Credit Memos';
+                Tooltip = 'Pstd Purch. Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Posted Purchase Credit Memos";
                 RunPageView = WHERE("Source Type" = CONST(5407690));

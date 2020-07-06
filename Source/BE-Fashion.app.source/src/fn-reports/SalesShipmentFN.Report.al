@@ -491,7 +491,7 @@ report 5079402 "Sales - Shipment FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         if not ShowCorrectionLines and Correction then
@@ -1071,7 +1071,7 @@ report 5079402 "Sales - Shipment FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
@@ -1389,10 +1389,12 @@ report 5079402 "Sales - Shipment FN"
                     Caption = 'Options';
                     field("Number of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
 
                         trigger OnValidate()
@@ -1404,23 +1406,28 @@ report 5079402 "Sales - Shipment FN"
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
                     }
                     field("Show Correction Lines"; ShowCorrectionLines)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Correction Lines';
                     }
                     field("Show Serial/Lot Number Appendix"; ShowLotSN)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Serial/Lot Number Appendix';
                     }
                     field(DisplayAsmInfo; DisplayAssemblyInformation)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Assembly Components';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
                         Enabled = NOT ShowInternalInfo;
 
@@ -1434,6 +1441,7 @@ report 5079402 "Sales - Shipment FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1447,6 +1455,7 @@ report 5079402 "Sales - Shipment FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1460,20 +1469,24 @@ report 5079402 "Sales - Shipment FN"
                     }
                     field(PrintLogo; PrintLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Logo';
                         Enabled = ShowPrintLogo_G;
                         Visible = ShowPrintLogo_G;
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                     field(PrintUnitPrices; PrintUnitPrices_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Unit Prices';
                     }
                     field(PrintEpostLayout; UseEpostLayout_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
                     }
                 }

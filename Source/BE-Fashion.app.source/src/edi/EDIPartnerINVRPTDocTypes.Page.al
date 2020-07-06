@@ -13,28 +13,44 @@ page 5407790 "EDI Partner INVRPT Doc. Types"
             {
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                     Visible = false;
                 }
                 field("INVRPT Document Type"; "INVRPT Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the INVRPT Document Type.';
                 }
                 field("Process Inventory"; "Process Inventory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Inventory is processed.';
                 }
                 field("Process Transfer"; "Process Transfer")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the transfer was processed.';
                 }
                 field("Process Transit Transfer"; "Process Transit Transfer")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Transit Transfer is processed.';
                 }
                 field("Process Inventory Correction"; "Process Inventory Correction")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Inventory Correction is processed.';
                 }
                 field("Process Returned Quantity"; "Process Returned Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Returned Quantity is processed.';
                 }
                 field("Process Inventory Withdraw"; "Process Inventory Withdraw")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Inventory Withdraw is processed.';
                 }
             }
         }
@@ -42,9 +58,11 @@ page 5407790 "EDI Partner INVRPT Doc. Types"
         {
             systempart(Control71005; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control71006; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

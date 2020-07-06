@@ -707,7 +707,7 @@ report 5079400 "Sales - Order Confirmation FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         if Number = 1 then
@@ -1545,8 +1545,8 @@ report 5079400 "Sales - Order Confirmation FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
-                        InStream_L: InStream;       
+                        OutStream_L: OutStream;
+                        InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
                         // FN TB 20.05.14 ...
@@ -2294,10 +2294,12 @@ report 5079400 "Sales - Order Confirmation FN"
                     Caption = 'Options';
                     field("Number of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
 
                         trigger OnValidate()
@@ -2308,6 +2310,7 @@ report 5079400 "Sales - Order Confirmation FN"
                     }
                     field("Archive Document"; ArchiveDocument)
                     {
+                        ApplicationArea = All;
                         Caption = 'Archive Document';
 
                         trigger OnValidate()
@@ -2318,6 +2321,7 @@ report 5079400 "Sales - Order Confirmation FN"
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
 
@@ -2329,10 +2333,12 @@ report 5079400 "Sales - Order Confirmation FN"
                     }
                     field("Show Assembly Components"; DisplayAssemblyInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Assembly Components';
                     }
                     field("Print Matrix"; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
                         Enabled = NOT ShowInternalInfo;
 
@@ -2346,6 +2352,7 @@ report 5079400 "Sales - Order Confirmation FN"
                     }
                     field("Print all Sizes"; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -2359,6 +2366,7 @@ report 5079400 "Sales - Order Confirmation FN"
                     }
                     field("Compress Sizes"; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -2372,22 +2380,27 @@ report 5079400 "Sales - Order Confirmation FN"
                     }
                     field("Print Reference Size"; PrintReferenceSize_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Reference Size';
                     }
                     field("Print Item Picture"; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                     field("Print Cancelled"; PrintCancelledPos_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Cancelled Items';
                     }
                     field("Print Epost Layout"; UseEpostLayout_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
                     }
                     field("Print Company Logo"; PrintCompanyLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Company Logo';
                         Visible = ShowPrintCompanyLogo_G;
                     }

@@ -13,6 +13,7 @@ table 5079396 "Replenishment Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -29,10 +30,12 @@ table 5079396 "Replenishment Header"
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Turnover Time Calc. Formula"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Turnover Time Calc. Formula';
             DateFormula = true;
 
@@ -51,6 +54,7 @@ table 5079396 "Replenishment Header"
         }
         field(4; "Order Time Calc. Formula"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Time Calc. Formula';
             DateFormula = true;
 
@@ -66,6 +70,7 @@ table 5079396 "Replenishment Header"
         }
         field(5; "Location Filter"; Code[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Filter';
             TableRelation = Location;
             //This property is currently not supported
@@ -79,14 +84,17 @@ table 5079396 "Replenishment Header"
         }
         field(6; "Delete after Processing"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Delete after Processing';
         }
         field(7; "Order Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Date';
         }
         field(8; "Purchaser Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
@@ -98,6 +106,7 @@ table 5079396 "Replenishment Header"
         }
         field(9; "Type of Replenishment"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type of Replenishment';
             OptionCaption = 'From Location,Create Purchase Order';
             OptionMembers = "From Location","Create Purchase Order";
@@ -109,19 +118,23 @@ table 5079396 "Replenishment Header"
         }
         field(10; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 09.07.2019 #1323';
         }
         field(11; "Create Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Date';
         }
         field(12; "Create Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Time';
         }
         field(13; "Create from User ID"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Create from User ID';
             TableRelation = User."User Name";
             //This property is currently not supported
@@ -129,28 +142,34 @@ table 5079396 "Replenishment Header"
         }
         field(14; "Expected Receipt Date Order"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Expected Receipt Date Order';
         }
         field(15; "Purch. Order to Location"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purch. Order to Location';
             TableRelation = Location;
         }
         field(16; "Create Type of Purchase Order"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Type of Purchase Order';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Purchase));
         }
         field(17; "Sales Datefilter Text"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Datefilter Text';
         }
         field(18; "Purch. Order Datefilter Text"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purch. Order Datefilter Text';
         }
         field(19; "Documents Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Documents Created';
 
             trigger OnValidate()
@@ -168,18 +187,22 @@ table 5079396 "Replenishment Header"
         }
         field(20; "Documents Created From User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Documents Created From User';
         }
         field(21; "Documents Created Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Documents Created Date';
         }
         field(22; "Documents Created Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Documents Created Time';
         }
         field(23; "Location Group Filter"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Group Filter';
             TableRelation = "Location Group";
 

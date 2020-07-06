@@ -206,7 +206,7 @@ codeunit 5079421 "Release Purch. Document Fcts."
 
             if PurchHeader_PT."Send as EDI" then
                 EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header",
-                                                            "Document Type",
+                                                            "Document Type".AsInteger(),
                                                             "No.",
                                                             EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS",
                                                             EDIExportHandler_LT,

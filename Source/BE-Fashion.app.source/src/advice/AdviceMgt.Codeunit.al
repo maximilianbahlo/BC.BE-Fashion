@@ -1,6 +1,6 @@
 codeunit 5079203 "Advice Mgt."
 {
-    // Fashion LDIFF,WHS PSB
+    // Fashion LDIFF
     // 
     // BEDAV USC 01.07.15 in Fkt. CreateAdvDocFromPostedWhseRcpt nicht notwendiger Code entfernt, da je Wareneingang je ein Avis erstellt werden muss.
     // BEDAV SF 22.02.16 Zentrale EAN FKT.
@@ -26,9 +26,7 @@ codeunit 5079203 "Advice Mgt."
 
     var
         WhseReceiptHeader_GT: Record "Warehouse Receipt Header";
-        WhseJournalLine_GTT: Record "Warehouse Journal Line" temporary;
         IsCalledFromWhseRcptPosting_G: Boolean;
-        DontPostFashWhsePostingInC_G: Boolean;
 
     // Start Avis erstellen
 
@@ -46,11 +44,6 @@ codeunit 5079203 "Advice Mgt."
         LocationCodeEqualErr: Label 'Location Code and Advice Default Target Location Code are equal.';
     begin
         OnBeforeCreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo_P);
-
-        // Fashion WHS PSB...
-        WhseJournalLine_GTT.DeleteAll();
-        // ...Fashion WHS PSB
-
         PostedWhseReceiptHeader_LT.Get(PostedWhseRcptNo_P);
         PostedWhseReceiptHeader_LT.TestField("Advice Created", false);
 
@@ -334,20 +327,13 @@ codeunit 5079203 "Advice Mgt."
         FashionSetup_LT.Get();
         FashionSetup_LT.TestField("Posted Advice Nos.");
 
-        // Fashion WHS PSB...
-        WhseJournalLine_GTT.DeleteAll();
-        DontPostFashWhsePostingInC_G := true;
-        // ...Fashion WHS PSB
-
         AdviceHeader_LT.Get(AdviceHeaderNo_P);
         AdviceHeader_LT.TestField("Target Location Code");
         AdviceHeader_LT.TestField(Status, AdviceHeader_LT.Status::Created);
         AdviceHeader_LT.TestField("Automatically created", true);
         AdviceHeader_LT.TestField(Canceled, false); //BEDAV FD 15.03.16
 
-        // Fashion WHS PSB...
         WHSPostMgt_LC.AdvicePostingPreparePosting(AdviceHeader_LT);
-        // ...Fashion WHS PSB
 
         AdviceHeader_LT."Shipping No. Series" := FashionSetup_LT."Posted Advice Nos.";
         AdviceHeader_LT."Shipping No." := NoSeriesManagement_LC.GetNextNo(AdviceHeader_LT."Shipping No. Series", WorkDate(), true);
@@ -421,38 +407,18 @@ codeunit 5079203 "Advice Mgt."
                     if AdviceLine_LT."Qty. to Receive Total" <= (AdviceLine_LT.Quantity - AdviceLine_LT."Quantity Received Total") then begin
                         CreateItemJnlLineTransfer(AdviceHeader_LT, AdviceLine_LT, ItemJournalLine_LT, AdviceHeader_LT."Shipping No.");
                         Clear(ItemJnlPostLine_LC);
-
-
                         ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
-
-                        // Fashion WHS PSB...
-                        FashionWhsePosting(WhseJournalLine_GTT, 0, ItemJnlPostLine_LC, PurchPost_LC, false);
-                        // ...Fashion WHS PSB
-
-
                     end else begin
                         // Überlieferung bestellter Position -->Zugang Schw. Ware über Retoure (siehe oben) -->Umlagerung
                         CreateItemJnlLineTransfer(AdviceHeader_LT, AdviceLine_LT, ItemJournalLine_LT, AdviceHeader_LT."Shipping No.");
                         Clear(ItemJnlPostLine_LC);
-
                         ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
-
-                        // Fashion WHS PSB...
-                        FashionWhsePosting(WhseJournalLine_GTT, 0, ItemJnlPostLine_LC, PurchPost_LC, false);
-                        // ...Fashion WHS PSB
-
                     end;
                 end else begin
                     // Überlieferung NICHT bestellter Position -->Zugang Schw. Ware über Retoure (siehe oben)  -->Umlagerung
                     CreateItemJnlLineTransfer(AdviceHeader_LT, AdviceLine_LT, ItemJournalLine_LT, AdviceHeader_LT."Shipping No.");
                     Clear(ItemJnlPostLine_LC);
-
                     ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
-
-                    // Fashion WHS PSB...
-                    FashionWhsePosting(WhseJournalLine_GTT, 0, ItemJnlPostLine_LC, PurchPost_LC, false);
-                    // ...Fashion WHS PSB
-
                 end;
 
                 //BEDAV FD 01.02.17...
@@ -500,10 +466,6 @@ codeunit 5079203 "Advice Mgt."
         if FinishAdviceAfterTransfer_L then
             FinishAdvice(AdviceHeader_LT, true);   //BEDAV DAN 22.11.16 2. Parameter ergänzt wg. Erstellung geb. Beleg inkl. der letzten Liefermenge
 
-        // Fashion WHS PSB...
-        FashionWhsePosting(WhseJournalLine_GTT, 0, ItemJnlPostLine_LC, PurchPost_LC, true);
-        // ...Fashion WHS PSB
-
         AdviceHeader_LT.LockTable(); //BEDAV FD 21.03.16
         if AdviceHeader_LT.Get(AdviceHeader_LT."No.") then //BEDAV FD 21.03.16
             if AdviceHeader_LT."No." <> '' then begin
@@ -537,13 +499,12 @@ codeunit 5079203 "Advice Mgt."
         ItemJnlIne_PT.Validate("Location Code", AdviceLine_PT."Location Code");
         ItemJnlIne_PT.Validate("New Location Code", AdviceHeader_PT."Target Location Code");
 
-        // Fashion WHS PSB...
+        // Buchung des Lagerplatzpostens erfolgt durch WE-Buchung und nicht durch COD22
         Location_LT.Get(ItemJnlIne_PT."New Location Code");
         if Location_LT."Bin Mandatory" then begin
             Location_LT.TestField("Receipt Bin Code");
             ItemJnlIne_PT.Validate("New Bin Code", Location_LT."Receipt Bin Code");
         end;
-        // ...Fashion WHS PSB
 
         ItemJnlIne_PT.Validate("Variant Code", AdviceLine_PT."Variant Code");
         ItemJnlIne_PT.Validate(Quantity, AdviceLine_PT."Qty. to Receive Total");
@@ -589,23 +550,21 @@ codeunit 5079203 "Advice Mgt."
 
         ItemJnlIne_PT.Validate("Location Code", AdviceHeader_PT."Target Location Code");
 
-        // Fashion WHS PSB...
+        // Buchung des Lagerplatzpostens erfolgt durch WE-Buchung und nicht durch COD22
         Location_LT.Get(ItemJnlIne_PT."Location Code");
         if Location_LT."Bin Mandatory" then begin
             Location_LT.TestField("Receipt Bin Code");
             ItemJnlIne_PT.Validate("Bin Code", Location_LT."Receipt Bin Code");
         end;
-        // ...Fashion WHS PSB
 
         ItemJnlIne_PT.Validate("New Location Code", Location_LT."Advice Location QM");
 
-        // Fashion WHS PSB...
+        // Buchung des Lagerplatzpostens erfolgt durch WE-Buchung und nicht durch COD22
         Location_LT.Get(ItemJnlIne_PT."New Location Code");
         if Location_LT."Bin Mandatory" then begin
             Location_LT.TestField("Receipt Bin Code");
             ItemJnlIne_PT.Validate("New Bin Code", Location_LT."Receipt Bin Code");
         end;
-        // ...Fashion WHS PSB
 
         ItemJnlIne_PT.Validate("Variant Code", AdviceLine_PT."Variant Code");
         ItemJnlIne_PT.Validate(Quantity, AdviceLine_PT."Qty.to Receive Part QM");
@@ -1091,69 +1050,6 @@ codeunit 5079203 "Advice Mgt."
         OnAfterFinishAdvice(AdviceHeader_PT);
     end;
 
-    [Scope('OnPrem')]
-    procedure DontPostFashWhsePostingInC(DontPostFashWhsePostingInC_P: Boolean)
-    begin
-        // Fashion WHS PSB...
-        DontPostFashWhsePostingInC_G := DontPostFashWhsePostingInC_P;
-        // ...Fashion WHS PSB
-    end;
-
-    [Scope('OnPrem')]
-    procedure FashionWhsePosting(var WhseJournalLine_PT: Record "Warehouse Journal Line"; CodeunitType_P: Option ItemJnlLinePost,PurchasePost; var ItemJnlPostLine_PC: Codeunit "Item Jnl.-Post Line"; var PurchPost_PC: Codeunit "Purch.-Post"; PostBatch_P: Boolean)
-    // var
-    //     WhseJournalLine_LTT: Record "Warehouse Journal Line" temporary;
-    //     BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
-    //     WhseJnlRegLine_LC: Codeunit "Whse. Jnl.-Register Line";
-    //     NextCounter_L: Integer;
-    begin
-        // beterna SKe 28.05.2019 ToDo
-        // // Fashion WHS PSB...
-        // BEWarehouseSetup_LT.GET;
-        // IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
-        //  IF PostBatch_P THEN BEGIN
-        //    IF NOT DontPostFashWhsePostingInC_G THEN BEGIN
-        //      ERROR('Falsch!!!.');
-        //    END ELSE BEGIN
-        //      IF WhseJournalLine_PT.FIND('-') THEN
-        //        REPEAT
-        //          CLEAR(WhseJnlRegLine_LC);
-        //          WhseJnlRegLine_LC.RUN(WhseJournalLine_PT);
-        //        UNTIL WhseJournalLine_PT.Next() = 0;
-        //      WhseJournalLine_PT.DELETEALL;
-        //    END;
-        //  END ELSE BEGIN
-        //    CASE CodeunitType_P OF
-        //      CodeunitType_P::ItemJnlLinePost: ItemJnlPostLine_PC.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
-        //      CodeunitType_P::PurchasePost: PurchPost_PC.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
-        //    END;
-        //    IF WhseJournalLine_GTT.FindLast() THEN
-        //      NextCounter_L := WhseJournalLine_GTT."Line No." + 1
-        //    ELSE
-        //      NextCounter_L := 1;
-        //    IF WhseJournalLine_LTT.FIND('-') THEN
-        //      REPEAT
-        //        WhseJournalLine_GTT := WhseJournalLine_LTT;
-        //        WhseJournalLine_GTT."Line No." := NextCounter_L;
-        //        NextCounter_L += 1;
-        //        WhseJournalLine_GTT.INSERT;
-        //      UNTIL WhseJournalLine_LTT.Next() = 0;
-        //  END;
-        // END;
-        // // ...Fashion WHS PSB
-    end;
-
-    [Scope('OnPrem')]
-    procedure FashionGetWhseJnlLine(var WhseJournalLine_PT: Record "Warehouse Journal Line")
-    begin
-        // Fashion WHS PSB...
-        if WhseJournalLine_GTT.Find('-') then
-            repeat
-                WhseJournalLine_PT := WhseJournalLine_GTT;
-                WhseJournalLine_PT.Insert();
-            until WhseJournalLine_GTT.Next() = 0;
-        // ...Fashion WHS PSB
-    end;
 
     [Scope('OnPrem')]
     procedure CreateWhsReceiptFromAdviceOrder(AdviceHeader_PT: Record "Advice Header"; AskConfirm_P: Boolean)

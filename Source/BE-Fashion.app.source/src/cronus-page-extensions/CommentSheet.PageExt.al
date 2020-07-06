@@ -6,6 +6,8 @@ pageextension 5407693 "Comment Sheet" extends "Comment Sheet"
         {
             field("Picking Document"; "Picking Document")
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Picking Document.';
             }
         }
     }

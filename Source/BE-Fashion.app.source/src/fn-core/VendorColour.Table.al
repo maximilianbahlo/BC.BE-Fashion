@@ -16,11 +16,13 @@ table 5079214 "Vendor Colour"
     {
         field(1; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(2; "Vendor Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             Description = 'BEDAV CZ 10 -> 35';
 
@@ -45,10 +47,12 @@ table 5079214 "Vendor Colour"
         }
         field(3; "Vendor Colour Description"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
         }
         field(5; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = Colour;
 
@@ -67,6 +71,7 @@ table 5079214 "Vendor Colour"
         }
         field(7; "Statistic Colour Code"; Code[10])
         {
+
             CalcFormula = Lookup (Colour."Statistic Colour Code" WHERE(Code = FIELD("Colour Code")));
             Caption = 'Statistic Colour Code';
             Editable = false;
@@ -75,11 +80,13 @@ table 5079214 "Vendor Colour"
         }
         field(8; "Edit Statistic Colour Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             TableRelation = "Statistic Colour";
         }
         field(9; "Statistic Colour Description"; Text[30])
         {
+
             CalcFormula = Lookup ("Statistic Colour".Description WHERE(Code = FIELD("Edit Statistic Colour Code")));
             Caption = 'Statistic Colour Description';
             Editable = false;
@@ -87,11 +94,13 @@ table 5079214 "Vendor Colour"
         }
         field(5407700; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             Description = 'BEDAV CZ 11.02.16';
         }
         field(5407701; "PRICAT Colour and Description"; Text[70])
         {
+            DataClassification = CustomerContent;
             Caption = 'PRICAT Colour and Description';
             Description = 'BEDAV CZ 11.02.16';
         }

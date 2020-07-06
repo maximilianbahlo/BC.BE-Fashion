@@ -15,17 +15,25 @@ page 5079208 "Sizes Assigned"
                 ShowCaption = false;
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("Print Size"; "Print Size")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size that is printed on reports.';
                     Visible = false;
                 }
                 field(Sequence; Sequence)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sequence of the size in the size run.';
                 }
             }
         }
@@ -33,10 +41,12 @@ page 5079208 "Sizes Assigned"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1117300000; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

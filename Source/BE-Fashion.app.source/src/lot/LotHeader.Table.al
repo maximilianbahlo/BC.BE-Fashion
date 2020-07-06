@@ -18,12 +18,14 @@ table 5079211 "Lot Header"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
         }
         field(2; "Lot Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             NotBlank = true;
 
@@ -41,6 +43,7 @@ table 5079211 "Lot Header"
         }
         field(3; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -51,11 +54,13 @@ table 5079211 "Lot Header"
         }
         field(4; "Packing Units"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Packing Units';
             InitValue = 1;
         }
         field(5; "Lot Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Type';
             Description = 'Fashion EKM';
             OptionCaption = 'Single Colour,Multi Colour';
@@ -63,11 +68,13 @@ table 5079211 "Lot Header"
         }
         field(6; "Lot Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Description';
             Description = 'BEDAV THK 14.04.16';
         }
         field(10; "Quantity per Lot"; Decimal)
         {
+
             CalcFormula = Sum ("Lot Line"."Qty. per Lot Colour" WHERE("Item No." = FIELD("Item No."),
                                                                       "Lot Code" = FIELD("Lot Code"),
                                                                       "Line Type" = CONST(Colour)));
@@ -78,6 +85,7 @@ table 5079211 "Lot Header"
         }
         field(11; "No. of Colours"; Integer)
         {
+
             CalcFormula = Sum ("Lot Detail Line"."Colour Counter" WHERE("Item No." = FIELD("Item No."),
                                                                         "Lot Code" = FIELD("Lot Code")));
             Caption = 'Nos. of colours';
@@ -87,6 +95,7 @@ table 5079211 "Lot Header"
         }
         field(12; "Total Quantity (Base)"; Decimal)
         {
+
             CalcFormula = Sum ("Lot Detail Line".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                 "Lot Code" = FIELD("Lot Code")));
             Caption = 'Total Quantity (Base)';
@@ -97,6 +106,7 @@ table 5079211 "Lot Header"
         }
         field(13; "Total Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Lot Line"."Sales Amount (Colour,Base)" WHERE("Item No." = FIELD("Item No."),
                                                                              "Lot Code" = FIELD("Lot Code"),
                                                                              "Line Type" = CONST(Colour)));
@@ -106,6 +116,7 @@ table 5079211 "Lot Header"
         }
         field(14; "No. of Lots"; Integer)
         {
+
             CalcFormula = Count ("Lot Header" WHERE("Item No." = FIELD("Item No."),
                                                     "Lot Code" = FILTER(<> '')));
             Caption = 'Nos. of Lots';
@@ -114,6 +125,7 @@ table 5079211 "Lot Header"
         }
         field(15; "Colour Filter"; Code[35])
         {
+
             Caption = 'Colour Filter';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
@@ -121,23 +133,27 @@ table 5079211 "Lot Header"
         }
         field(17; "Size Filter"; Code[10])
         {
+
             Caption = 'Size Filter';
             FieldClass = FlowFilter;
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(18; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
         }
         field(19; "Location Filter"; Code[10])
         {
+
             Caption = 'Location Filter';
             FieldClass = FlowFilter;
             TableRelation = Location;
         }
         field(20; "EAN-Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'EAN-Code';
             TableRelation = EAN;
 
@@ -153,12 +169,14 @@ table 5079211 "Lot Header"
         }
         field(21; "Shop Class Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shop Class Code';
             Description = 'BEDAV MTH 13.07.15';
             TableRelation = "Shop Class";
         }
         field(65200; "Size Run Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Group';
             Description = 'Fashion EKM';
             TableRelation = "Size Run Group";
@@ -170,17 +188,20 @@ table 5079211 "Lot Header"
         }
         field(65201; "Created From Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created From Order No.';
             Description = 'Fashion EKM';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(65202; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Description = 'Fashion EKM';
         }
         field(65203; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Description = 'Fashion EKM';
         }

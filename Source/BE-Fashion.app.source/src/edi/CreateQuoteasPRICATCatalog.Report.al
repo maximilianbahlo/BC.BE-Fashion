@@ -154,6 +154,7 @@ report 5079467 "Create Quote as PRICAT Catalog"
                     Caption = 'Options';
                     field(CreateOUTPRICAT; CreateOUTPRICAT_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Create OUT PRICAT';
 
                         trigger OnValidate()
@@ -163,6 +164,7 @@ report 5079467 "Create Quote as PRICAT Catalog"
                     }
                     field(ExportToFile; ExportToFile_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Export to file';
                         Editable = ExportToFileEditable;
                     }
@@ -195,8 +197,8 @@ report 5079467 "Create Quote as PRICAT Catalog"
         SalesHeader_LT: Record "Sales Header";
         EDIExportHandler_LT: Record "EDI Export Handler";
         EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
-        // OUTPRICATHeader_LT: Record "OUT PRICAT Header";
-        // OUTPRICATMgt_LC: Codeunit "OUT PRICAT Mgt.";
+    // OUTPRICATHeader_LT: Record "OUT PRICAT Header";
+    // OUTPRICATMgt_LC: Codeunit "OUT PRICAT Mgt.";
     begin
         if CreateOUTPRICAT_G then begin
             TempSalesHeader_GT.Reset();
@@ -208,7 +210,7 @@ report 5079467 "Create Quote as PRICAT Catalog"
                     //BEDAV BL 14.03.2016 ...
                     if not SaleLine_LT.IsEmpty() then begin
                         SalesHeader_LT.Get(TempSalesHeader_GT."Document Type", TempSalesHeader_GT."No.");
-                        if EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", SalesHeader_LT."Document Type", SalesHeader_LT."No.",
+                        if EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", SalesHeader_LT."Document Type".AsInteger(), SalesHeader_LT."No.",
                                                                        EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0)   // BEDAV CZ 11.04.16 Parameter ergänzt
                         then begin
                             EDIExportHandler_LT.SetRecFilter(); //beterna BL 27.04.2017

@@ -15,38 +15,45 @@ table 5079399 "NOS Correction Factor"
     {
         field(1; Division; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Division';
             TableRelation = Division;
         }
         field(2; "Main Waregroup"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Main Waregroup';
             TableRelation = "Main Waregroup".Code WHERE(Division = FIELD(Division));
         }
         field(3; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category".Code WHERE("Main Waregroup" = FIELD("Main Waregroup"));
         }
         field(4; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(5; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(6; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(7; "Starting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Starting Date';
 
             trigger OnValidate()
@@ -58,6 +65,7 @@ table 5079399 "NOS Correction Factor"
         }
         field(50; "Ending Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ending Date';
             NotBlank = true;
 
@@ -70,11 +78,13 @@ table 5079399 "NOS Correction Factor"
         }
         field(51; "Correction Factor"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Correction Factor';
             MinValue = 0;
         }
         field(100; "Division Description"; Text[50])
         {
+
             CalcFormula = Lookup (Division.Description WHERE(Code = FIELD(Division)));
             Caption = 'Division Description';
             Editable = false;
@@ -82,6 +92,7 @@ table 5079399 "NOS Correction Factor"
         }
         field(101; "Main Waregroup Decription"; Text[50])
         {
+
             CalcFormula = Lookup ("Main Waregroup".Description WHERE(Code = FIELD("Main Waregroup")));
             Caption = 'Main Waregroup Decription';
             Editable = false;
@@ -89,6 +100,7 @@ table 5079399 "NOS Correction Factor"
         }
         field(102; "Item Category Description"; Text[100])
         {
+
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
@@ -96,6 +108,7 @@ table 5079399 "NOS Correction Factor"
         }
         field(103; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -103,6 +116,7 @@ table 5079399 "NOS Correction Factor"
         }
         field(104; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("Colour Code")));
             Caption = 'Colour Description';

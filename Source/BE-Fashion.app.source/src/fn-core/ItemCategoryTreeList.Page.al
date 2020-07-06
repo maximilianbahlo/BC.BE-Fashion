@@ -25,6 +25,8 @@ page 5079242 "Item Category Tree List"
                 Caption = 'Search';
                 field(SearchCol; Search_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Search Value.';
                     Caption = 'Search for';
 
                     trigger OnValidate()
@@ -50,16 +52,22 @@ page 5079242 "Item Category Tree List"
                 }
                 field("Def. VAT Bus. PostingGr.(Pr.)"; "Def. VAT Bus. PostingGr.(Pr.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Default VAT Business Posting Group (Price).';
                     Visible = false;
                 }
                 field("Retail Con. Def. Gen. P. P. G"; "Retail Con. Def. Gen. P. P. G")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Retail Consignment Default Gen. Prod. Posting Group.';
                     Style = Strong;
                     StyleExpr = TRUE;
                     Visible = false;
                 }
                 field("Retail Con. Def. Inv. Post. G."; "Retail Con. Def. Inv. Post. G.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Retail Consignment Def. Inventory Posting Group.';
                     Style = Strong;
                     StyleExpr = TRUE;
                     Visible = false;
@@ -82,7 +90,9 @@ page 5079242 "Item Category Tree List"
         {
             action(ShowCard)
             {
+                ApplicationArea = All;
                 Caption = 'Show Card';
+                Tooltip = 'Show Card';
                 Image = Card;
                 Promoted = true;
                 PromotedCategory = New;
@@ -96,7 +106,9 @@ page 5079242 "Item Category Tree List"
             }
             action(Prev)
             {
-                Caption = 'Privious';
+                ApplicationArea = All;
+                Caption = 'Previous';
+                Tooltip = 'Previous';
                 Enabled = SearchActive_G;
                 Image = PreviousRecord;
                 Promoted = true;
@@ -111,7 +123,9 @@ page 5079242 "Item Category Tree List"
             }
             action(Next)
             {
+                ApplicationArea = All;
                 Caption = 'Next';
+                Tooltip = 'Next';
                 Enabled = SearchActive_G;
                 Image = NextRecord;
                 Promoted = true;
@@ -126,7 +140,9 @@ page 5079242 "Item Category Tree List"
             }
             action(Rebuilt)
             {
+                ApplicationArea = All;
                 Caption = 'Rebuilt Tree';
+                Tooltip = 'Rebuilt Tree';
                 Image = Hierarchy;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -144,10 +160,12 @@ page 5079242 "Item Category Tree List"
         {
             group(Artikelkategorie)
             {
-                Caption = 'Artikelkategorie';
+                Caption = 'Item Category';
                 action("&Dimensions")
                 {
+                    ApplicationArea = All;
                     Caption = '&Dimensions';
+                    Tooltip = 'Dimensions';
                     Enabled = IsItemCatetory;
                     Image = Dimensions;
                     RunObject = Page "Default Dimensions";
@@ -157,7 +175,9 @@ page 5079242 "Item Category Tree List"
                 }
                 action("&Properties")
                 {
+                    ApplicationArea = All;
                     Caption = '&Properties';
+                    Tooltip = 'Properties';
                     Enabled = IsItemCatetory;
                     Image = DimensionSets;
                     RunObject = Page "Fashion Default Dimensions";
@@ -167,7 +187,9 @@ page 5079242 "Item Category Tree List"
                 }
                 action("Size Runs")
                 {
+                    ApplicationArea = All;
                     Caption = 'Size Runs';
+                    Tooltip = 'Size Runs';
                     Enabled = IsItemCatetory;
                     Image = ShowMatrix;
                     Promoted = true;
@@ -177,7 +199,9 @@ page 5079242 "Item Category Tree List"
                 }
                 action(Vendors)
                 {
+                    ApplicationArea = All;
                     Caption = 'Vendors';
+                    Tooltip = 'Vendors';
                     Enabled = IsItemCatetory;
                     Image = Shipment;
                     Promoted = true;
@@ -193,7 +217,9 @@ page 5079242 "Item Category Tree List"
                 Image = View;
                 action("NOS &Correction Factor")
                 {
+                    ApplicationArea = All;
                     Caption = 'NOS &Correction Factor';
+                    Tooltip = 'NOS Correction Factor';
                     Enabled = IsItemCatetory;
                     Image = ViewDetails;
                     Promoted = true;
@@ -204,7 +230,9 @@ page 5079242 "Item Category Tree List"
                 }
                 action("NOS &Default Quantities")
                 {
+                    ApplicationArea = All;
                     Caption = 'NOS &Default Quantities';
+                    Tooltip = 'NOS Default Quantities';
                     Enabled = IsItemCatetory;
                     Image = ViewDescription;
                     Promoted = true;

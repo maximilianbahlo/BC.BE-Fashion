@@ -13,24 +13,38 @@ page 5407602 "HTTP Request Event Journal"
             {
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
                 field("Event Date"; "Event Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Date.';
                 }
                 field("Event Time"; "Event Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Time.';
                 }
                 field("HTTP-Request Command"; "HTTP-Request Command")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the HTTP-Request Command.';
                 }
                 field(Parameter; Parameter)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Parameter.';
                 }
                 field("Nos. Sent"; "Nos. Sent")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Nos. Sent.';
                 }
                 field(Request; Request)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Request.';
                 }
             }
         }
@@ -38,9 +52,11 @@ page 5407602 "HTTP Request Event Journal"
         {
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

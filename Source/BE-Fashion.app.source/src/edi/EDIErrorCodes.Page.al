@@ -12,12 +12,18 @@ page 5407754 "EDI Error Codes"
             {
                 field("Error Code"; "Error Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Code.';
                 }
                 field("Message Type"; "Message Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Type.';
                 }
                 field("Error Description"; "Error Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Description.';
                 }
             }
         }
@@ -25,9 +31,11 @@ page 5407754 "EDI Error Codes"
         {
             systempart(Control71506; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control71507; Links)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -38,6 +46,7 @@ page 5407754 "EDI Error Codes"
         {
             action("EDI Fehlercodes Einrichtung")
             {
+                ApplicationArea = All;
                 Image = Setup;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -49,6 +58,7 @@ page 5407754 "EDI Error Codes"
         {
             action("EDI Fehlercodes initialisieren")
             {
+                ApplicationArea = All;
                 Image = Default;
                 Promoted = true;
                 PromotedCategory = Process;

@@ -276,7 +276,7 @@ report 5079453 "ORDRSP Comparison"
         Unit_CostCaptionLbl: Label 'Unit Cost';
         Curr_encyCaptionLbl: Label 'Curr ency';
         Net_PriceCaptionLbl: Label 'Net Price';
-        Vendor_item_No_CaptionLbl: Label 'Vendor item No.';
+        Vendor_item_No_CaptionLbl: Label 'Vendor Item No.';
         Only_in_ORDRSPCaptionLbl: Label 'Only in ORDRSP';
         Curr_encyCaption_Control1000000064Lbl: Label 'Curr ency';
         Net_PriceCaption_Control1000000066Lbl: Label 'Net Price';
@@ -285,7 +285,7 @@ report 5079453 "ORDRSP Comparison"
         DescriptionCaptionLbl: Label 'Description';
         Rec__Date_toCaptionLbl: Label 'Rec.-Date to';
         EANCaptionLbl: Label 'EAN';
-        Vendor_item_No_Caption_Control1000000079Lbl: Label 'Vendor item No.';
+        Vendor_item_No_Caption_Control1000000079Lbl: Label 'Vendor Item No.';
         PositionCaptionLbl: Label 'Position';
         CurrReport_PAGENO_Control1000000085CaptionLbl: Label 'Page';
 

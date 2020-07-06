@@ -18,12 +18,18 @@ page 5407518 "Cust. Pick Comments FactBox"
                 ShowCaption = false;
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                 }
                 field(Comment; Comment)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Comment.';
                 }
                 field("Picking Document"; "Picking Document")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picking Document.';
                     Visible = false;
                 }
             }

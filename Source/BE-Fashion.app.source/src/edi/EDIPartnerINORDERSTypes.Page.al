@@ -15,24 +15,38 @@ page 5407783 "EDI Partner IN ORDERS Types"
             {
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                 }
                 field("Order Type IN ORDERS"; "Order Type IN ORDERS")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type for IN ORDER-documents.';
                 }
                 field("Order Type (variable)"; "Order Type (variable)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type (variable).';
                 }
                 field("Transfer Customer"; "Transfer Customer")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Customer is a Transfer Customer.';
                 }
                 field("Preorder Order Type (variable)"; "Preorder Order Type (variable)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Preorder Order Type (variable).';
                 }
                 field("Preorder Date Calculation"; "Preorder Date Calculation")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Preorder Date Calculation Formula.';
                 }
                 field("No Sales Order Relase"; "No Sales Order Relase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Sales Orders will be released.';
                 }
             }
         }
@@ -40,9 +54,11 @@ page 5407783 "EDI Partner IN ORDERS Types"
         {
             systempart(Control5079210; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079211; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

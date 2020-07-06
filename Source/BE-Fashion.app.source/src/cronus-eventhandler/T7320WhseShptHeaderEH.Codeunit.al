@@ -11,7 +11,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]
     local procedure OnAfterValidateWhseShptBlockReason_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
@@ -19,7 +19,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
         CustomerBlockReasonMgt_LC.OnAfterValidateWhseShptBlockReason_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
@@ -28,7 +28,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnAfterValidateEvent', 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
@@ -37,7 +37,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
         WhseShpmtHeaderFunctions_LC.OnAfterValidateLocationCode_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnAfterValidateEvent', 'Assigned User ID', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Assigned User ID', false, false)]
     local procedure OnAfterValidateAssignedUserID_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
@@ -46,7 +46,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
         WhseShpmtHeaderFunctions_LC.OnAfterValidateAssignedUserID_FN(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnAfterValidateEvent', 'Shipping Agent Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Shipping Agent Code', false, false)]
     local procedure OnAfterValidateShippingAgentCode(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
@@ -55,7 +55,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
         WhseShpmtHeaderFunctions_LC.OnAfterValidateShippingAgentCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnBeforeValidateEvent', 'Shipping Agent Service Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnBeforeValidateEvent', 'Shipping Agent Service Code', false, false)]
     local procedure OnBeforeValidateShippingAgentServiceCode(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
@@ -64,7 +64,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
         WhseShpmtHeaderFunctions_LC.OnBeforeValidateShippingAgentServiceCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Warehouse Shipment Header"; RunTrigger: Boolean)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
@@ -74,7 +74,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
             WhseShpmtHeaderFunctions_LC.OnAfterDelete_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Warehouse Shipment Header"; RunTrigger: Boolean)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";

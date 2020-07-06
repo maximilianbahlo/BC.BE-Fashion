@@ -18,6 +18,8 @@ page 5407512 "Scanpage WS Statistic"
                     ShowCaption = false;
                     field(InputWS_N; WhsShipNo_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Input WS-No.';
                         Caption = 'Input WS-No.';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -48,22 +50,30 @@ page 5407512 "Scanpage WS Statistic"
                     }
                     field(CustNo_N; Customer_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer No.';
                         Caption = 'Customer No.';
                         Editable = false;
                     }
                     field(CustName_N; Customer_GT.Name)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field(NumberPackge_N; NumberOfPackage_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Number of Packages.';
                         BlankZero = true;
                         Caption = 'Number of Packages';
                         Editable = false;
                     }
                     field(PackageWeight_N; TotalWeight_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total of Package weight.';
                         BlankZero = true;
                         Caption = 'Total of Packageweight';
                         DecimalPlaces = 0 : 2;
@@ -71,6 +81,8 @@ page 5407512 "Scanpage WS Statistic"
                     }
                     field(TotalQuantity_N; TotalWSQuantity_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Quantity.';
                         BlankZero = true;
                         Caption = 'Total Quantity';
                         DecimalPlaces = 0 : 2;
@@ -78,6 +90,8 @@ page 5407512 "Scanpage WS Statistic"
                     }
                     field(TotalPQuantity_N; TotalPQuantity_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity in Package.';
                         BlankZero = true;
                         Caption = 'Quantity in Packages';
                         DecimalPlaces = 0 : 2;
@@ -85,6 +99,8 @@ page 5407512 "Scanpage WS Statistic"
                     }
                     field(OPEN_N; TotalWSQuantity_G - TotalPQuantity_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity to pack.';
                         BlankZero = true;
                         Caption = 'to pack';
                         DecimalPlaces = 0 : 2;
@@ -103,7 +119,9 @@ page 5407512 "Scanpage WS Statistic"
         {
             action("&Details")
             {
+                ApplicationArea = All;
                 Caption = '&Details';
+                Tooltip = '&Details';
                 Image = Statistics;
                 Promoted = true;
                 PromotedCategory = Process;

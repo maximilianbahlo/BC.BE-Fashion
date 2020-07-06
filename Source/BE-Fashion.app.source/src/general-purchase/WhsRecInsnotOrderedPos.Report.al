@@ -23,26 +23,31 @@ report 5079411 "Whs.Rec. Ins. not Ordered Pos."
                     Caption = 'Options';
                     field("Item No."; ItemNo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field("Vendor Item No."; VendorItemNo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor Item No.';
                         Editable = false;
                     }
                     field("Item Description"; ItemDescription_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Description';
                         Editable = false;
                     }
                     field(Vendor; Vendor_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
                         Editable = false;
                     }
                     field("Order No."; OrderNo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Orderno.';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -60,6 +65,7 @@ report 5079411 "Whs.Rec. Ins. not Ordered Pos."
                     }
                     field(Colour; Colour_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Colour';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -74,6 +80,7 @@ report 5079411 "Whs.Rec. Ins. not Ordered Pos."
                     }
                     field("Size Run"; SizeRun_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Size Run';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -88,6 +95,7 @@ report 5079411 "Whs.Rec. Ins. not Ordered Pos."
                     }
                     field(Size; Size_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Size';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -102,17 +110,20 @@ report 5079411 "Whs.Rec. Ins. not Ordered Pos."
                     }
                     field(Quantity; Quantity_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Quantity';
                         DecimalPlaces = 0 : 2;
                         MinValue = 0;
                     }
                     field("Purch. Price"; PurchPrice_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Direct Unit Cost';
                         MinValue = 0;
                     }
                     field("Gross Sales Price"; GrossSalesPrice_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Gross Sales Price';
                         MinValue = 0;
                     }
@@ -147,7 +158,7 @@ report 5079411 "Whs.Rec. Ins. not Ordered Pos."
         PurchPrice_G: Decimal;
         GrossSalesPrice_G: Decimal;
         Vendor_G: Code[20];
-        
+
     [Scope('OnPrem')]
     procedure GetWhsReceiptLine(WhsRecLine_PT: Record "Warehouse Receipt Line")
     var

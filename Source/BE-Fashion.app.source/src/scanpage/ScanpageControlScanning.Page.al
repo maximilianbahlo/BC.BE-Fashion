@@ -19,6 +19,8 @@ page 5407509 "Scanpage Control Scanning"
                 Caption = 'Scan Value';
                 field(Input; Input_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Input.';
                     Caption = 'Input';
                     Editable = InputIsEditable_G;
 
@@ -34,6 +36,8 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 field(Multiplier_N; Multiplier_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EAN.';
                     BlankZero = true;
                     Caption = 'Input EAN';
                     Editable = MultiplierIsEditable_G;
@@ -64,6 +68,8 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 field("Error Msg"; ErrorMsg_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Message.';
                     Caption = 'Error Msg.';
                     Editable = false;
                     Style = Unfavorable;
@@ -71,6 +77,8 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 field(Hint; Hint_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Hint.';
                     Caption = 'Hint';
                     Editable = false;
                 }
@@ -83,36 +91,50 @@ page 5407509 "Scanpage Control Scanning"
                     Caption = 'Shipment Informations';
                     field("Whse. Shipment No."; WarehouseShipmentHeader_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Warehouse Shipment No.';
                         Caption = 'Whse. Shipment No.';
                         Editable = false;
                     }
                     field("Shipping Agent Code"; WarehouseShipmentHeader_GT."Shipping Agent Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipping Agent Code.';
                         Caption = 'Shipment Agent';
                         Editable = false;
                     }
                     field("Shipping Agent Service Code"; WarehouseShipmentHeader_GT."Shipping Agent Service Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipping Agent Service Code.';
                         Caption = 'Shipment Agent';
                         Editable = false;
                     }
                     field("Shipping Method"; WarehouseShipmentHeader_GT."Shipment Method Code" + '  ' + WarehouseShipmentHeader_GT."Shipment Method Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipping Method.';
                         Caption = 'Shipping Method';
                         Editable = false;
                     }
                     field("Customer No."; Customer_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer No.';
                         Caption = 'Customer No.';
                         Editable = false;
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field("Qty. Total To Pack"; QtyTotalToPack_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Quantity To Pack.';
                         BlankZero = true;
                         Caption = 'Total Whs. Ship. to pick';
                         DecimalPlaces = 0 : 2;
@@ -122,11 +144,15 @@ page 5407509 "Scanpage Control Scanning"
                     }
                     field(TotalQuantity; GetTextQtyRemOfTotal())
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the total Quantity.';
                         Caption = 'Qty. packed / Total Qty.';
                         Editable = false;
                     }
                     field("Package Count"; PackageCount_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of Packages.';
                         BlankZero = true;
                         Caption = 'Package Count';
                         Editable = false;
@@ -137,36 +163,50 @@ page 5407509 "Scanpage Control Scanning"
                     Caption = 'Ship-to Address';
                     field("Ship-to Name"; WarehouseShipmentHeader_GT."Ship-to Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ship-to Name.';
                         Caption = 'Ship-to Name';
                         Editable = false;
                     }
                     field("Ship-to Name 2"; WarehouseShipmentHeader_GT."Ship-to Name 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ship-to Name 2.';
                         Caption = 'Ship-to Name 2';
                         Editable = false;
                     }
                     field("Ship-to Address Col"; WarehouseShipmentHeader_GT."Ship-to Address")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ship-to Address Col.';
                         Caption = 'Ship-to Address';
                         Editable = false;
                     }
                     field("Ship-to Address 2"; WarehouseShipmentHeader_GT."Ship-to Address 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ship-to Address 2.';
                         Caption = 'Ship-to Address 2';
                         Editable = false;
                     }
                     field("Ship-to Post Code"; WarehouseShipmentHeader_GT."Ship-to Post Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ship-to Post Code.';
                         Caption = 'Ship-to Post Code';
                         Editable = false;
                     }
                     field("Ship-to City"; WarehouseShipmentHeader_GT."Ship-to City")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ship-to City.';
                         Caption = 'Ship-to City';
                         Editable = false;
                     }
                     field("Ship-to Country/Region Code"; WarehouseShipmentHeader_GT."Ship-to Country/Region Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ship-to Country/Region Code.';
                         Caption = 'Ship-to Country/Region Code';
                         Editable = false;
                     }
@@ -176,21 +216,29 @@ page 5407509 "Scanpage Control Scanning"
                     Caption = 'Package Informations';
                     field("ShippingUnit_GT.Code"; ShippingUnit_GT.Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package Type.';
                         Caption = 'Package Type';
                         Editable = false;
                     }
                     field("ShippingUnit_GT.Description"; ShippingUnit_GT.Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package Type Description.';
                         Caption = 'Package Type Descr.';
                         Editable = false;
                     }
                     field("Package No."; PackageHeader_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package No.';
                         Caption = 'Package No.';
                         Editable = false;
                     }
                     field("PackageHeader_GT.Weight"; PackageHeader_GT.Weight)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package Weight.';
                         BlankZero = true;
                         Caption = 'Package Weight';
                         DecimalPlaces = 0 : 2;
@@ -198,6 +246,8 @@ page 5407509 "Scanpage Control Scanning"
                     }
                     field("PackageHeader_GT.Quantity"; PackageHeader_GT.Quantity)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Items in Package.';
                         BlankZero = true;
                         Caption = 'Items in Package';
                         DecimalPlaces = 0 : 2;
@@ -209,31 +259,43 @@ page 5407509 "Scanpage Control Scanning"
                     Caption = 'Item Informations';
                     field("Item No. 2"; Item_GT."No. 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No. 2.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field("Item_GT.Description"; Item_GT.Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Caption = 'Description';
                         Editable = false;
                     }
                     field("Colour_GT.Code"; Colour_GT.Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Code.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
                     field("Colour_GT.Description"; Colour_GT.Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Description.';
                         Caption = 'Farbbeschreibung';
                         Editable = false;
                     }
                     field("Size_GT.Code"; Size_GT.Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size.';
                         Caption = 'Größe';
                         Editable = false;
                     }
                     field(Total; GetTextEanQtyRemOfTotal())
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total.';
                         Caption = 'Actual No. / Total';
                         Editable = false;
                         Style = Unfavorable;
@@ -246,6 +308,7 @@ page 5407509 "Scanpage Control Scanning"
         {
             part(CustShipCommentsFactBox; "Cust. Pick Comments FactBox")
             {
+                ApplicationArea = All;
                 Visible = ShowCustShipComments_G;
             }
         }
@@ -261,7 +324,9 @@ page 5407509 "Scanpage Control Scanning"
                 Image = Shipment;
                 action("1 Choose Package manually")
                 {
+                    ApplicationArea = All;
                     Caption = '1 Choose Package manually';
+                    Tooltip = '1 Choose Package manually';
                     Image = CopyItem;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -274,7 +339,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("2 &Retoure Scanning")
                 {
+                    ApplicationArea = All;
                     Caption = '2 &Retoure Scanning';
+                    Tooltip = '2 &Retoure Scanning';
                     Image = UntrackedQuantity;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -298,7 +365,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("3 Delete Package")
                 {
+                    ApplicationArea = All;
                     Caption = '3 Delete Package';
+                    Tooltip = '3 Delete Package';
                     Image = Delete;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -319,7 +388,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("4 Open Whse. Shipment for posting")
                 {
+                    ApplicationArea = All;
                     Caption = '4 Open Whse. Shipment for posting';
+                    Tooltip = '4 Open Whse. Shipment for posting';
                     Enabled = false;
                     Image = PostedShipment;
                     Promoted = true;
@@ -334,7 +405,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("5 P&ost Shipment")
                 {
+                    ApplicationArea = All;
                     Caption = '5 P&ost Shipment';
+                    Tooltip = '5 P&ost Shipment';
                     Ellipsis = true;
                     Image = PostPrint;
                     Promoted = true;
@@ -349,7 +422,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action(CreatePackage_N)
                 {
+                    ApplicationArea = All;
                     Caption = '80 &Create Package manual';
+                    Tooltip = '80 &Create Package manual';
                     Image = NewItem;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -372,7 +447,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action(PackageWeighing_N)
                 {
+                    ApplicationArea = All;
                     Caption = '80 &Weighting Package';
+                    Tooltip = '80 &Weighting Package';
                     Image = Balance;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -386,7 +463,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action(PackageTracking_N)
                 {
+                    ApplicationArea = All;
                     Caption = '85 Scan &Tracking';
+                    Tooltip = '85 Scan &Tracking';
                     Image = Track;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -400,7 +479,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("90 Package modify package type")
                 {
+                    ApplicationArea = All;
                     Caption = '90 Package modify package type';
+                    Tooltip = '90 Package modify package type';
                     Ellipsis = true;
                     Image = UpdateDescription;
                     Promoted = true;
@@ -415,7 +496,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("95 Update Quantity Factor")
                 {
+                    ApplicationArea = All;
                     Caption = '95 Update Quantity Factor';
+                    Tooltip = '95 Update Quantity Factor';
                     Image = UpdateDescription;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -432,7 +515,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("96 Open Whse. Shipment")
                 {
+                    ApplicationArea = All;
                     Caption = '96 Open Whse. Shipment';
+                    Tooltip = '96 Open Whse. Shipment';
                     Image = PostedShipment;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -454,7 +539,9 @@ page 5407509 "Scanpage Control Scanning"
                 Image = Shipment;
                 action(PStatistic_N)
                 {
+                    ApplicationArea = All;
                     Caption = '&Pack. Statistic';
+                    Tooltip = '&Pack. Statistic';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -470,7 +557,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("Package Statistic &Details")
                 {
+                    ApplicationArea = All;
                     Caption = 'Package Statistic &Details';
+                    Tooltip = 'Package Statistic &Details';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -488,7 +577,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action(Statistic_N)
                 {
+                    ApplicationArea = All;
                     Caption = '&WS Statistic';
+                    Tooltip = '&WS Statistic';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -504,7 +595,9 @@ page 5407509 "Scanpage Control Scanning"
                 }
                 action("&WS Statistic Details")
                 {
+                    ApplicationArea = All;
                     Caption = '&WS Statistic Details';
+                    Tooltip = '&WS Statistic Details';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -1062,7 +1155,7 @@ page 5407509 "Scanpage Control Scanning"
                 end else
                     ClearValues(2);
                 exit;
-                end;
+            end;
 
         if StrLen(Input_G) <= MaxStrLen(EAN_LT.Code) then
             if EAN_LT.Get(Input_G) then begin                         // EAN

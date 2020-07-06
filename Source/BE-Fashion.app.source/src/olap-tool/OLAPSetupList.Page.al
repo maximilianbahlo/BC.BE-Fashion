@@ -15,18 +15,28 @@ page 5407615 "OLAP - Setup List"
                 ShowCaption = false;
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("OLEDB User"; "OLEDB User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the OLEDB User.';
                 }
                 field("OLEDB PW"; "OLEDB PW")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the OLEDB PW.';
                 }
                 field("Connection Timeout"; "Connection Timeout")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Connection Timeout.';
                 }
                 field("Command Timeout"; "Command Timeout")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Command Timeout.';
                 }
             }
         }

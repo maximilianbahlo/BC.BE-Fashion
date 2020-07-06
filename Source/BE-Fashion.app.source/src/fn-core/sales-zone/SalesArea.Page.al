@@ -13,24 +13,31 @@ page 5079389 "Sales Area"
                 ShowCaption = false;
                 field("Area Code"; "Area Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
                 }
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                 }
                 field("Area"; Area)
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -38,10 +45,12 @@ page 5079389 "Sales Area"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

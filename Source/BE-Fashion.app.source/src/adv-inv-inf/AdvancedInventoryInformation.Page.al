@@ -27,6 +27,8 @@ page 5232691 "Advanced InventoryInformation"
                     ShowCaption = false;
                     field(ItemNoFilter; ItemNoFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No. Filter.';
                         Caption = 'Item Filter';
                         TableRelation = Item;
 
@@ -42,15 +44,21 @@ page 5232691 "Advanced InventoryInformation"
                     }
                     field(ItemNo2Filter; ItemNo2Filter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No. 2 Filter.';
                         Caption = 'Item No. 2 Filter';
                     }
                     field(ColourFilter; ColourFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Filter.';
                         Caption = 'Colour Filter';
                         TableRelation = Colour;
                     }
                     field(SizeFilter; SizeFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Filter.';
                         Caption = 'Size Filter';
                         TableRelation = "Sizes Total";
                     }
@@ -60,6 +68,8 @@ page 5232691 "Advanced InventoryInformation"
                     ShowCaption = false;
                     field(LocGroupFilter; LocGroupFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the location group filter.';
                         Caption = 'Location group filter';
                         TableRelation = "Location Group";
 
@@ -77,16 +87,22 @@ page 5232691 "Advanced InventoryInformation"
                     }
                     field(LocationFilter; LocationFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
                         TableRelation = Location;
                     }
                     field(CurrDateTime; CurrDateTime_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Current Date Time.';
                         Caption = 'Current Date Time';
                         Editable = false;
                     }
                     field(GroupLocations; GroupLocations_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Group Locations.';
                         Caption = 'Group Locations';
                     }
                 }
@@ -100,281 +116,399 @@ page 5232691 "Advanced InventoryInformation"
                 ShowAsTree = true;
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                     StyleExpr = Style_G;
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     StyleExpr = Style_G;
                 }
                 field("Option Order"; "Option Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document is an Option Order.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Enabled = false;
                     StyleExpr = Style_G;
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                     HideValue = HideValue_G;
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     StyleExpr = Style_G;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     HideValue = HideValue_G;
                     StyleExpr = Style_G;
                 }
                 field("Calendar Week"; "Calendar Week")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calendar Week.';
                     StyleExpr = Style_G;
                 }
                 field("Calendar Year"; "Calendar Year")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calendar Year.';
                     StyleExpr = Style_G;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     StyleExpr = Style_G;
                 }
                 field("From Date"; "From Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("To Date"; "To Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Activity Date"; "Activity Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Activity Date.';
                     StyleExpr = Style_G;
                 }
                 field("Calendar Week Sorting"; "Calendar Week Sorting")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calendar Week Sorting.';
                     Visible = false;
                 }
                 field("Calendar Year Sorting"; "Calendar Year Sorting")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calendar Year Sorting.';
                     Visible = false;
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity.';
                     StyleExpr = Style_G;
                 }
                 field("Value 1"; "Value 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     StyleExpr = Style_G;
                 }
                 field("Value 2"; "Value 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     StyleExpr = Style_G;
                 }
                 field("Value 3"; "Value 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     StyleExpr = Style_G;
                 }
                 field("Value 4"; "Value 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     StyleExpr = Style_G;
                 }
                 field("Value 5"; "Value 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     StyleExpr = Style_G;
                 }
                 field("Value 6"; "Value 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     StyleExpr = Style_G;
                 }
                 field("Value 7"; "Value 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     StyleExpr = Style_G;
                 }
                 field("Value 8"; "Value 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     StyleExpr = Style_G;
                 }
                 field("Value 9"; "Value 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     StyleExpr = Style_G;
                 }
                 field("Value 10"; "Value 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     StyleExpr = Style_G;
                 }
                 field("Value 11"; "Value 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     StyleExpr = Style_G;
                 }
                 field("Value 12"; "Value 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     StyleExpr = Style_G;
                 }
                 field("Value 13"; "Value 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     StyleExpr = Style_G;
                 }
                 field("Value 14"; "Value 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     StyleExpr = Style_G;
                 }
                 field("Value 15"; "Value 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     StyleExpr = Style_G;
                 }
                 field("Value 16"; "Value 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     StyleExpr = Style_G;
                 }
                 field("Value 17"; "Value 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     StyleExpr = Style_G;
                 }
                 field("Value 18"; "Value 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     StyleExpr = Style_G;
                 }
                 field("Value 19"; "Value 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     StyleExpr = Style_G;
                 }
                 field("Value 20"; "Value 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     StyleExpr = Style_G;
                 }
                 field("Value 21"; "Value 21")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     StyleExpr = Style_G;
                 }
                 field("Value 22"; "Value 22")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     StyleExpr = Style_G;
                 }
                 field("Value 23"; "Value 23")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     StyleExpr = Style_G;
                 }
                 field("Value 24"; "Value 24")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     StyleExpr = Style_G;
                 }
                 field("Value 25"; "Value 25")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     StyleExpr = Style_G;
                 }
                 field("Value 26"; "Value 26")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     StyleExpr = Style_G;
                 }
                 field("Value 27"; "Value 27")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     StyleExpr = Style_G;
                 }
                 field("Value 28"; "Value 28")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     StyleExpr = Style_G;
                 }
                 field("Value 29"; "Value 29")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     StyleExpr = Style_G;
                 }
                 field("Value 30"; "Value 30")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     StyleExpr = Style_G;
                 }
                 field("Value 31"; "Value 31")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     StyleExpr = Style_G;
                 }
                 field("Value 32"; "Value 32")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     StyleExpr = Style_G;
                 }
                 field("Value 33"; "Value 33")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     StyleExpr = Style_G;
                 }
                 field("Value 34"; "Value 34")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     StyleExpr = Style_G;
                 }
                 field("Value 35"; "Value 35")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     StyleExpr = Style_G;
                 }
                 field("Value 36"; "Value 36")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     StyleExpr = Style_G;
                 }
                 field("Value 37"; "Value 37")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     StyleExpr = Style_G;
                 }
                 field("Value 38"; "Value 38")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     StyleExpr = Style_G;
                 }
                 field("Value 39"; "Value 39")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     StyleExpr = Style_G;
                 }
                 field("Value 40"; "Value 40")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     StyleExpr = Style_G;
                 }
@@ -388,7 +522,9 @@ page 5232691 "Advanced InventoryInformation"
         {
             action(Search)
             {
+                ApplicationArea = All;
                 Caption = 'Search';
+                Tooltip = 'Search';
                 Image = View;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -402,7 +538,9 @@ page 5232691 "Advanced InventoryInformation"
             }
             action(OpenDocument)
             {
+                ApplicationArea = All;
                 Caption = 'Open Document';
+                Tooltip = 'Open Document';
                 Image = "Order";
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -437,10 +575,10 @@ page 5232691 "Advanced InventoryInformation"
     begin
         if FilterSet_G then
             CallCreation()
-        else 
+        else
             if LocationFilter_G = '' then
                 AdvancedInvInformationMgt_GC.SetLocationFilter(LocationFilter_G);
-        
+
     end;
 
     var

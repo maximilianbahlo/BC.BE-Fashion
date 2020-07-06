@@ -7,30 +7,36 @@ table 5407530 "Item Inventory Built"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(3; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(4; "Journal Template Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Journal Template Name';
             TableRelation = "Item Journal Template";
         }
         field(5; "Journal Batch Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Journal Template Name"));
         }
         field(6; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
     }

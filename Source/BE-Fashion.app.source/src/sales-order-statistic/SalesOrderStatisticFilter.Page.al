@@ -16,6 +16,8 @@ page 5232540 "Sales Order Statistic Filter"
                 Caption = 'General';
                 field("Document No. Filter"; DocumentNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No. Filter.';
                     Caption = 'Document No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -40,6 +42,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Customer No. Filter"; CustomerNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer No. Filter.';
                     Caption = 'Sell-to Customer No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -61,6 +65,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -82,6 +88,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Location Code Filter"; LocationCodeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code Filter.';
                     Caption = 'Location Code Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -103,6 +111,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Order Type Filter"; OrderTypeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type Filter.';
                     Caption = 'Order Type Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -127,6 +137,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Order Season Filter"; OrderSeasonFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Season Filter.';
                     Caption = 'Order Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -150,6 +162,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Agent Filter"; AgentFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent Filter.';
                     Caption = 'Agent Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -173,6 +187,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Brand Filter"; BrandFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand Filter.';
                     Caption = 'Brand Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -196,6 +212,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Whse. Shipment Date Filter"; WhsShipmentDateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Whse. Shipment Date Filter.';
                     Caption = 'Whs. Shipment Date Filter';
 
                     trigger OnValidate()
@@ -205,6 +223,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Latest Whse. Shipment Date Filter"; LatestWhsShipmentDateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Latest Whse. Shipment Date Filter.';
                     Caption = 'LatestWhs. Shipment DateFilter';
 
                     trigger OnValidate()
@@ -214,6 +234,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Cancel Reason Filter"; CancelReasonFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cancel Reason Filter.';
                     Caption = 'Cancel Reason Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -240,6 +262,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Status Filter"; StatusFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status Filter.';
                     Caption = 'Status Filter';
 
                     trigger OnValidate()
@@ -249,6 +273,8 @@ page 5232540 "Sales Order Statistic Filter"
                 }
                 field("Use Precalculation"; UsePrecalculation_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Use Precalculation.';
                     Caption = 'Use Precalculation';
                 }
             }
@@ -264,7 +290,9 @@ page 5232540 "Sales Order Statistic Filter"
                 Caption = 'F&unctions';
                 action("Calucalate Values")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calucalate Values';
+                    Tooltip = 'Calucalate Values';
                     Image = Refresh;
                     Promoted = true;
                     PromotedCategory = Process;

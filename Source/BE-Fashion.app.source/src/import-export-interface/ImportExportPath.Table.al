@@ -10,15 +10,18 @@ table 5407539 "Import/Export Path"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Productive Path"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Productive Path';
 
             trigger OnValidate()
@@ -29,6 +32,7 @@ table 5407539 "Import/Export Path"
         }
         field(4; "Test Path"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Test Path';
 
             trigger OnValidate()
@@ -39,6 +43,7 @@ table 5407539 "Import/Export Path"
         }
         field(5; "File Name"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Dateiname';
         }
     }

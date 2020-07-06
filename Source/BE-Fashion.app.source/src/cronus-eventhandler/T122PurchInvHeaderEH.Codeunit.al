@@ -9,7 +9,7 @@ codeunit 5407818 T_122_PurchInvHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 122, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Inv. Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purch. Inv. Header"; RunTrigger: Boolean)
     var
         PurchInvHeaderExtended_LT: Record "Purch. Inv. Header Extended";
@@ -19,13 +19,14 @@ codeunit 5407818 T_122_PurchInvHeader_EH
             PurchInvHeaderExtended_LT.InsertPurchInvHeaderExtFromPurchInvHeader(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 122, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Inv. Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Purch. Inv. Header"; RunTrigger: Boolean)
     var
         PurchInvHeaderFunctions_LC: Codeunit "Purch. Inv. Header Functions";
     begin
-        // beterna KWE 15.08.2019 #901 Insert Extended Purchase Invoice Header
-        PurchInvHeaderFunctions_LC.OnAfterDelete_FN(Rec, RunTrigger);
+        // beterna KWE 15.08.2019
+        if RunTrigger then
+            PurchInvHeaderFunctions_LC.OnAfterDelete_FN(Rec, RunTrigger);
     end;
 }
 

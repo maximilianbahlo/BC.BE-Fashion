@@ -11,25 +11,30 @@ table 5407565 "Webshop Payment ID"
     {
         field(1; "Payment ID"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Payment ID';
             NotBlank = true;
         }
         field(2; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel";
         }
         field(12; "Payment ID necessary"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Payment ID necessary';
         }
         field(13; "Payment Methode Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Payment Methode Code';
             TableRelation = "Payment Method".Code;
         }
         field(100; "Payment Cost Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Payment Cost Type';
             OptionCaption = ' ,G/L Account,Resource';
             OptionMembers = " ","G/L Account",Resource;
@@ -42,6 +47,7 @@ table 5407565 "Webshop Payment ID"
         }
         field(101; "Payment Cost No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Payment Cost No.';
             TableRelation = IF ("Payment Cost Type" = CONST("G/L Account")) "G/L Account"
             ELSE

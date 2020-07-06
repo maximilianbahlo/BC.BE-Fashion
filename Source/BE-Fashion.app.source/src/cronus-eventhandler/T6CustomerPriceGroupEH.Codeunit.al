@@ -7,7 +7,7 @@ codeunit 5407633 T_6_CustomerPriceGroup_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 6, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Customer Price Group", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Customer Price Group"; RunTrigger: Boolean)
     var
         CustomerPriceGroupFunctions_LC: Codeunit "Customer Price Group Functions";

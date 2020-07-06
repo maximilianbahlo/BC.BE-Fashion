@@ -23,22 +23,32 @@ page 5138680 "Colour Position Matrix"
                 ShowCaption = false;
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = ColourEditable_G;
                 }
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                     Editable = TextEditable_G;
                 }
                 field("No. of Textlines"; "No. of Textlines")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Textlines.';
                 }
                 field("1."; "1.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 1.';
                     Editable = Editable1_G;
                     Style = Strong;
                     StyleExpr = Emphasize1_G;
@@ -56,6 +66,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("2."; "2.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 2.';
                     Editable = Editable2_G;
                     Style = Strong;
                     StyleExpr = Emphasize2_G;
@@ -73,6 +85,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("3."; "3.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 3.';
                     Editable = Editable3_G;
                     Style = Strong;
                     StyleExpr = Emphasize3_G;
@@ -90,6 +104,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("4."; "4.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 4.';
                     Editable = Editable4_G;
                     Style = Strong;
                     StyleExpr = Emphasize4_G;
@@ -107,6 +123,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("5."; "5.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 5.';
                     Editable = Editable5_G;
                     Style = Strong;
                     StyleExpr = Emphasize5_G;
@@ -124,6 +142,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("6."; "6.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 6.';
                     Editable = Editable6_G;
                     Style = Strong;
                     StyleExpr = Emphasize6_G;
@@ -141,6 +161,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("7."; "7.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 7.';
                     Editable = Editable7_G;
                     Style = Strong;
                     StyleExpr = Emphasize7_G;
@@ -158,6 +180,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("8."; "8.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 8.';
                     Editable = Editable8_G;
                     Style = Strong;
                     StyleExpr = Emphasize8_G;
@@ -175,6 +199,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("9."; "9.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 9.';
                     Editable = Editable9_G;
                     Style = Strong;
                     StyleExpr = Emphasize9_G;
@@ -192,6 +218,8 @@ page 5138680 "Colour Position Matrix"
                 }
                 field("10."; "10.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 10.';
                     Editable = Editable10_G;
                     Style = Strong;
                     StyleExpr = Emphasize10_G;
@@ -213,10 +241,12 @@ page 5138680 "Colour Position Matrix"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -231,7 +261,9 @@ page 5138680 "Colour Position Matrix"
                 Caption = '&Line';
                 action("&Description")
                 {
+                    ApplicationArea = All;
                     Caption = '&Description';
+                    Tooltip = '&Description';
                     Image = Text;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -251,7 +283,9 @@ page 5138680 "Colour Position Matrix"
                 Caption = 'F&unctions';
                 action("&Initialize")
                 {
+                    ApplicationArea = All;
                     Caption = '&Initialize';
+                    Tooltip = '&Initialize';
                     Image = NewSparkle;
                     Promoted = true;
                     PromotedCategory = New;

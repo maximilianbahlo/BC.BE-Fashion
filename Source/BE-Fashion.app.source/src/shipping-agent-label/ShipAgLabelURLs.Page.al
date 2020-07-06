@@ -12,9 +12,13 @@ page 5079434 "Ship. Ag. Label URL´s"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(URL; URL)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the URL.';
                     ExtendedDatatype = URL;
 
                     trigger OnAssistEdit()

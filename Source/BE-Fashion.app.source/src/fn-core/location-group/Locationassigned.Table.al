@@ -6,16 +6,19 @@ table 5079409 "Location assigned"
     {
         field(1; "Location Group Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Group Code';
             TableRelation = "Location Group";
         }
         field(2; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(3; "Location Name"; Text[100])
         {
+
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Description = 'BEDAV USC 14.07.14';

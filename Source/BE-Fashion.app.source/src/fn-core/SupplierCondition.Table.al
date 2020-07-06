@@ -11,6 +11,7 @@ table 5079255 "Supplier Condition"
     {
         field(1; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             NotBlank = true;
             TableRelation = IF (Type = CONST(Vendor)) Vendor
@@ -19,28 +20,33 @@ table 5079255 "Supplier Condition"
         }
         field(2; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(3; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
         field(4; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Vendor,Customer';
             OptionMembers = Vendor,Customer;
         }
         field(5; "Def. Order Type (fix)"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Def. Order Type (fix)';
             OptionCaption = ',Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
         }
         field(7; "Payment Terms Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Payment Terms Code';
             TableRelation = "Payment Terms";
 
@@ -51,10 +57,12 @@ table 5079255 "Supplier Condition"
         }
         field(8; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(9; "Reducing Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Reducing Type';
             InitValue = "Chain Discount";
             OptionCaption = 'Addition,Chain Discount';
@@ -67,6 +75,7 @@ table 5079255 "Supplier Condition"
         }
         field(10; "1. Reduce %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = '1. Reduce %';
             DecimalPlaces = 1 : 2;
@@ -78,6 +87,7 @@ table 5079255 "Supplier Condition"
         }
         field(11; "2. Reduce %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = '2. Reduce %';
             DecimalPlaces = 1 : 2;
@@ -89,6 +99,7 @@ table 5079255 "Supplier Condition"
         }
         field(12; "3. Reduce %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = '3. Reduce %';
             DecimalPlaces = 1 : 2;
@@ -100,6 +111,7 @@ table 5079255 "Supplier Condition"
         }
         field(15; "4. Reduce %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = '2. Reduce %';
             DecimalPlaces = 1 : 2;
@@ -111,6 +123,7 @@ table 5079255 "Supplier Condition"
         }
         field(16; "5. Reduce %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = '3. Reduce %';
             DecimalPlaces = 1 : 2;
@@ -122,6 +135,7 @@ table 5079255 "Supplier Condition"
         }
         field(18; "Valuta Days"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Valuta-Days';
 
             trigger OnValidate()
@@ -134,6 +148,7 @@ table 5079255 "Supplier Condition"
         }
         field(19; "Fixed Due Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Fixed Due Date';
 
             trigger OnValidate()
@@ -143,6 +158,7 @@ table 5079255 "Supplier Condition"
         }
         field(20; "Whole Reduce %"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Whole Reduce %';
             DecimalPlaces = 1 : 5;
@@ -160,21 +176,25 @@ table 5079255 "Supplier Condition"
         }
         field(30; "Vendor Labelling"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Labelling';
         }
         field(31; "Program"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Program';
             TableRelation = "Programs Assigned".Program WHERE("Vendor No." = FIELD("Source No."));
         }
         field(32; Brand; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Source No."));
         }
         field(101; "Agent No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Agent No.';
             TableRelation = Agent;
 
@@ -185,25 +205,30 @@ table 5079255 "Supplier Condition"
         }
         field(102; "Shipment Method Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Method Code';
             TableRelation = "Shipment Method";
         }
         field(103; Conversion; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Conversion';
             InitValue = 1;
         }
         field(104; "Duty free"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Duty free';
         }
         field(105; "Shipment Plan"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Plan';
             DateFormula = true;
         }
         field(106; "Currency Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
 
@@ -214,16 +239,19 @@ table 5079255 "Supplier Condition"
         }
         field(107; Factor; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Factor';
             DecimalPlaces = 0 : 15;
         }
         field(108; "Entry/Exit Point"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry/Exit Point';
             TableRelation = "Entry/Exit Point";
         }
         field(109; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
 
             trigger OnValidate()

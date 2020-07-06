@@ -9,19 +9,23 @@ table 5079354 "Stockt. Depr.% Division/Period"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
         }
         field(3; Division; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = Division;
         }
         field(4; "Season Age Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Age Group';
 
             trigger OnLookup()
@@ -49,6 +53,7 @@ table 5079354 "Stockt. Depr.% Division/Period"
         }
         field(5; "Depreciation %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Decrepation %';
             DecimalPlaces = 1 : 1;
 
@@ -77,6 +82,7 @@ table 5079354 "Stockt. Depr.% Division/Period"
         }
         field(7; Quantity; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory".Quantity WHERE("No." = FIELD("No."),
                                                                         Division = FIELD(Division),
                                                                         "Season Age Group" = FIELD("Season Age Group")));
@@ -87,6 +93,7 @@ table 5079354 "Stockt. Depr.% Division/Period"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value before Depreciation" WHERE("No." = FIELD("No."),
                                                                                            Division = FIELD(Division),
                                                                                            "Season Age Group" = FIELD("Season Age Group")));
@@ -96,6 +103,7 @@ table 5079354 "Stockt. Depr.% Division/Period"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value after Depreciation" WHERE("No." = FIELD("No."),
                                                                                           Division = FIELD(Division),
                                                                                           "Season Age Group" = FIELD("Season Age Group")));
@@ -105,6 +113,7 @@ table 5079354 "Stockt. Depr.% Division/Period"
         }
         field(10; "Depreciation Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Depreciation Amount" WHERE("No." = FIELD("No."),
                                                                                      Division = FIELD(Division),
                                                                                      "Season Age Group" = FIELD("Season Age Group")));
@@ -114,6 +123,7 @@ table 5079354 "Stockt. Depr.% Division/Period"
         }
         field(11; Description; Text[30])
         {
+
             CalcFormula = Lookup (Division.Description WHERE(Code = FIELD(Division)));
             Caption = 'Description';
             Editable = false;
@@ -121,17 +131,20 @@ table 5079354 "Stockt. Depr.% Division/Period"
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             Editable = false;
             TableRelation = "Stocktaking Depreciation";
         }
         field(15; "Description Season"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Season';
             Editable = false;
         }
         field(16; "Depreciation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
             OptionCaption = 'Season,Age Group';
             OptionMembers = Season,"Age Group";

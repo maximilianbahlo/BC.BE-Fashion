@@ -11,21 +11,33 @@ page 5407761 "EDI Pricat FactBox"
         {
             field("Item Category (internal)"; "Item Category (internal)")
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Item Category (internal).';
             }
             field("Size Run (internal)"; "Size Run (internal)")
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size Run (internal).';
             }
             field("Size (internal)"; "Size (internal)")
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size (internal).';
             }
             field("Colour (internal)"; "Colour (internal)")
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour (internal).';
             }
             field("Brand (internal)"; "Brand (internal)")
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Brand (internal).';
             }
             field("Season (internal)"; "Season (internal)")
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Season (internal).';
             }
         }
     }

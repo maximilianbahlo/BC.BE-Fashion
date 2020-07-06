@@ -145,18 +145,6 @@ codeunit 5138728 "Assembly Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidateLocationCodeOnBeforeValidateDates_FN(var AssemblyHeader_PT: Record "Assembly Header"; var IsHandled_P: Boolean)
-    begin
-        // beterna KWE 02.09.2019
-        // Übernommen aus TAB900 "Assembly Header" Location Code - OnValidate().
-
-        with AssemblyHeader_PT do
-            ValidateDates(FieldNo("Starting Date"), true);
-
-        IsHandled_P := true;
-    end;
-
-    [Scope('OnPrem')]
     procedure OnValidateVariantCodeOnBeforeValidateDates_FN(var AssemblyHeader_PT: Record "Assembly Header"; var IsHandled_P: Boolean)
     begin
         // beterna KWE 02.09.2019

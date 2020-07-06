@@ -14,14 +14,17 @@ table 5232610 "Notification Template Header"
     {
         field(10; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(20; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(100; "No. of Receipents"; Integer)
         {
+
             CalcFormula = Count ("Not. Temp. Receip. assigned" WHERE("Notification Template Code" = FIELD(Code)));
             Caption = 'No. of Receipents';
             Editable = false;

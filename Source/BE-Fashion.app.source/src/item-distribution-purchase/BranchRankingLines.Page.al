@@ -14,9 +14,13 @@ page 5079278 "Branch Ranking Lines"
                 ShowCaption = false;
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field(Ranking; Ranking)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ranking.';
 
                     trigger OnValidate()
                     begin
@@ -25,28 +29,44 @@ page 5079278 "Branch Ranking Lines"
                 }
                 field("Share %"; "Share %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Share %.';
                     DecimalPlaces = 3 : 3;
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
                 field(Category; Category)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Category.';
                 }
                 field("Direct Shipment"; "Direct Shipment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Direct Shipment is used.';
                 }
                 field("Last Document No."; "Last Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Document No.';
                 }
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                 }
                 field(Sequence; Sequence)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sequence.';
                 }
                 field("Location Active"; "Location Active")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the location is active.';
                 }
             }
         }
@@ -54,10 +74,12 @@ page 5079278 "Branch Ranking Lines"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -72,7 +94,9 @@ page 5079278 "Branch Ranking Lines"
                 Caption = '&Sequence';
                 action("Set Sequence in Order to &Ranking")
                 {
+                    ApplicationArea = All;
                     Caption = 'Set Sequence in Order to &Ranking';
+                    Tooltip = 'Set Sequence in Order to Ranking';
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -97,7 +121,9 @@ page 5079278 "Branch Ranking Lines"
                 }
                 action("Set Sequence in Order to &Standard")
                 {
+                    ApplicationArea = All;
                     Caption = 'Set Sequence in Order to &Standard';
+                    Tooltip = 'Set Sequence in Order to Standard';
                     Promoted = true;
                     PromotedCategory = Process;
 

@@ -15,24 +15,34 @@ page 5138646 "Planning Document Level Buffer"
                 ShowCaption = false;
                 field("Planning Document No."; "Planning Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Planning Document Level"; "Planning Document Level")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Document Level.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Code"; "Index Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Code.';
                     Editable = false;
                 }
                 field("Index Description"; "Index Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Description.';
                     Editable = false;
                 }
                 field(Active; Active)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Active.';
                     Editable = false;
                 }
             }

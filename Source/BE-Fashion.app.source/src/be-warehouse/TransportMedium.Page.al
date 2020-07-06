@@ -12,12 +12,18 @@ page 5407675 "Transport Medium"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("In Use in Whse. Act. Header"; "In Use in Whse. Act. Header")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Transport Medium is used in Warehouse Activity documents.';
                 }
             }
         }
@@ -25,9 +31,11 @@ page 5407675 "Transport Medium"
         {
             systempart(Control5079205; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079206; MyNotes)
             {
+                ApplicationArea = All;
             }
         }
     }

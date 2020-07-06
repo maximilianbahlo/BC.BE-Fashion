@@ -819,7 +819,7 @@ report 7305 "Whse.-Source - Create Document"
         TrackedQtyInBin: Decimal;
     begin
         with WhseItemTrackingLine do begin
-            SetSourceFilter(DATABASE::"Whse. Worksheet Line", 0, WhseWorksheetLine.Name, -1, false);
+            SetSourceFilter(DATABASE::"Whse. Worksheet Line", 0, WhseWorksheetLine.Name, WhseWorksheetLine."Line No.", false);
             SetRange("Source Batch Name", WhseWorksheetLine."Worksheet Template Name");
             SetRange("Location Code", WhseWorksheetLine."Location Code");
             SetRange("Item No.", WhseWorksheetLine."Item No.");
@@ -1005,6 +1005,7 @@ report 7305 "Whse.-Source - Create Document"
             SetRange("Unit of Measure Code", WhseWorksheetLine."Unit of Measure Code");
             SetRange("From Unit of Measure Code", WhseWorksheetLine."From Unit of Measure Code");
         end;
+        OnAfterFilterWkshLine(WhseWorksheetLineToFilter, WhseWorksheetLine);
     end;
 
     procedure CreatePutAwayFromDiffSource(PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; SourceType: Integer)
@@ -1082,6 +1083,11 @@ report 7305 "Whse.-Source - Create Document"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreatePutAwayDeleteBlankBinContent(var WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterWkshLine(var WhseWorksheetLineToFilter: Record "Whse. Worksheet Line"; WhseWorksheetLine: Record "Whse. Worksheet Line")
     begin
     end;
 

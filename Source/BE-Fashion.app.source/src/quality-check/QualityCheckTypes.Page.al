@@ -14,12 +14,18 @@ page 5232674 "Quality Check Types"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("No. of Criterias"; "No. of Criterias")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Criterias.';
                 }
             }
         }
@@ -27,9 +33,11 @@ page 5232674 "Quality Check Types"
         {
             systempart(Control5079205; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079204; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -40,7 +48,9 @@ page 5232674 "Quality Check Types"
         {
             action("Quality Check Criterias")
             {
+                ApplicationArea = All;
                 Caption = 'Quality Check Criterias';
+                Tooltip = 'Quality Check Criterias';
                 Image = Approvals;
                 Promoted = true;
                 PromotedCategory = Process;

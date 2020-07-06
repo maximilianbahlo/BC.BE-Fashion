@@ -8,14 +8,17 @@ table 5138669 "Calculation Template Line"
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Row No."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Row No.';
 
             trigger OnValidate()
@@ -33,32 +36,39 @@ table 5138669 "Calculation Template Line"
         }
         field(4; "Row Description"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Row Description';
         }
         field(7; "Amount / %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount / %';
         }
         field(8; Currency; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency';
             TableRelation = Currency;
         }
         field(9; "Currency Factor"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Factor';
         }
         field(12; "Target Value"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Target Value';
         }
         field(13; Comment; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
         field(20; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Typ';
             OptionCaption = 'Text ,Base Value,Manual Amount,Manual %,Surcharge Amount,Surcharge %,Result Amount,Result %';
             OptionMembers = Text,"Base Value","Manual Amount","Manual %","Surcharge Amount","Surcharge %","Result Amount","Result %";
@@ -82,6 +92,7 @@ table 5138669 "Calculation Template Line"
         }
         field(100; Totaling; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Totaling';
             //This property is currently not supported
             //TestTableRelation = false;
@@ -100,26 +111,32 @@ table 5138669 "Calculation Template Line"
         }
         field(101; "Template Amount 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Amount 1';
         }
         field(102; "Template Amount 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Amount 2';
         }
         field(103; "Template Amount 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Amount 3';
         }
         field(104; "Template Amount 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Amount 4';
         }
         field(105; "Template Amount 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Amount 5';
         }
         field(300; "Sales Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Type';
             Description = 'BEDAV SF 18.07.16';
             InitValue = Empty;
@@ -134,6 +151,7 @@ table 5138669 "Calculation Template Line"
         }
         field(301; "Sales Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Code';
             Description = 'BEDAV SF 18.07.16';
             TableRelation = IF ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
@@ -144,21 +162,25 @@ table 5138669 "Calculation Template Line"
         }
         field(302; "For Calc.List is Purch Price"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'For Calc.List is Purchase Price';
             Description = 'BEDAV SF 18.07.16';
         }
         field(303; "For Calc.List is Sales Price"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'For Calc.List is Sales Price';
             Description = 'BEDAV SF 18.07.16';
         }
         field(304; "For Calc.List is GrSales Price"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'For Calc.List is Gross Sales Price';
             Description = 'BEDAV SF 18.07.16';
         }
         field(305; "For Calc.List is Margin"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'For Calc.List is Margin';
             Description = 'BEDAV SF 18.07.16';
         }

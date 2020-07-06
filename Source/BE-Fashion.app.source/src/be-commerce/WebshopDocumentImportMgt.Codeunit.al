@@ -3248,7 +3248,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
             // TODO TransferHeader_PT."Webshop Cahnnel" := WebshopDocumentHeader_PT."Webshop Channel";
             // TODO Source Type verknüpfen
             TransferHeader_PT."Source Type" := Database::"Webshop Document Header Arch.";    // Achtung: hier schon die archivierte Tabelle!!!
-            TransferHeader_PT."Source Subtype" := WebshopDocumentHeader_PT."Document Type"::Reservation;
+            TransferHeader_PT."Source Subtype" := WebshopDocumentHeader_PT."Document Type"::Reservation.AsInteger();
             TransferHeader_PT."Source No." := WebshopDocumentHeader_PT."No.";
             TransferHeader_PT.Modify(true);
         end;
@@ -3307,13 +3307,13 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
                     end;  // ... Artikel
                 else
-                    Error(StrSubstNo(LineTypeNotAllowedErr, WebshopDocumentLine_LT."Line Type"));
+                    Error(LineTypeNotAllowedErr, WebshopDocumentLine_LT."Line Type");
             end;
 
             TransferLine_LT.Validate(Quantity, WebshopDocumentLine_LT.Quantity);
 
             TransferLine_LT."Source Type" := Database::"Webshop Document Header Arch.";
-            TransferLine_LT."Source Subtype" := WebshopDocumentHeader_PT."Document Type"::Reservation;
+            TransferLine_LT."Source Subtype" := WebshopDocumentHeader_PT."Document Type"::Reservation.AsInteger();
             TransferLine_LT."Source No." := WebshopDocumentLine_LT."Document No.";
             TransferLine_LT."Source Line No." := WebshopDocumentLine_LT."Line No.";
 

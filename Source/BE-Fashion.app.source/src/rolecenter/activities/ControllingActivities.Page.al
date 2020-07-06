@@ -17,10 +17,12 @@ page 5232612 "Controlling Activities"
                 Caption = 'Purchase';
                 field("Open Purchase Orders"; "Open Purchase Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
                 field("Released Purchase Orders"; "Released Purchase Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
 
@@ -28,24 +30,28 @@ page 5232612 "Controlling Activities"
                 {
                     action("New Vendor")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Vendor';
                         RunObject = Page "Vendor Card";
                         RunPageMode = Create;
                     }
                     action("New Purchase Order")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Purchase Order';
                         RunObject = Page "Purchase Order";
                         RunPageMode = Create;
                     }
                     action("Order Planning")
                     {
+                        ApplicationArea = All;
                         Caption = 'Order Planning';
                         RunObject = Page "Order Planning";
                         RunPageMode = Create;
                     }
                     action("Production Forecast")
                     {
+                        ApplicationArea = All;
                         Caption = 'Production Forecast';
                         RunObject = Page "Demand Forecast";
                         RunPageMode = Create;

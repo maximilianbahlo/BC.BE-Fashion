@@ -16,16 +16,22 @@ page 5407740 "Advice Imp.Informations Filter"
             {
                 field(LocationFilter_G; LocationFilterText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     TableRelation = Location;
                 }
                 field(BuyFromVendorNoFilter_G; BuyFromVendorNoFilterText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy From Vendor No. Filter.';
                     Caption = 'Buy-from Vendor No. Filter';
                     TableRelation = Vendor;
                 }
                 field(ExpectedReceiptDateFilter_G; ExpectedReceiptDateFilterText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Receipt Date Filter.';
                     Caption = 'Expected Receipt Date Filter';
 
                     trigger OnValidate()
@@ -39,9 +45,11 @@ page 5407740 "Advice Imp.Informations Filter"
         {
             systempart(Control5079204; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079205; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

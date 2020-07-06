@@ -14,10 +14,12 @@ table 5079327 "Commission Calculation Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -25,16 +27,19 @@ table 5079327 "Commission Calculation Header"
         }
         field(3; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
             Editable = false;
         }
         field(4; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by User';
             Editable = false;
         }
         field(5; "Agent No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Agent No.';
             TableRelation = Agent.Code;
 
@@ -82,6 +87,7 @@ table 5079327 "Commission Calculation Header"
         }
         field(6; "Payment Status"; Option)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Payment Status';
             Editable = false;
@@ -90,6 +96,7 @@ table 5079327 "Commission Calculation Header"
         }
         field(7; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'open,closed,in Invoice/Credit Memo,posted';
             OptionMembers = open,closed,"in Invoice/Credit Memo",posted;
@@ -127,6 +134,7 @@ table 5079327 "Commission Calculation Header"
         }
         field(8; "Applies to Document Type"; Option)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Applies to Document Type';
             OptionCaption = ' ,Purchase Invoice,Sales Credit Memo';
@@ -134,6 +142,7 @@ table 5079327 "Commission Calculation Header"
         }
         field(9; "Applies to Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Applies to Document No.';
 
             trigger OnLookup()
@@ -204,6 +213,7 @@ table 5079327 "Commission Calculation Header"
         }
         field(11; "Personal Accounting"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Personal Accounting';
 
             trigger OnValidate()
@@ -213,6 +223,7 @@ table 5079327 "Commission Calculation Header"
         }
         field(12; "Agent Name"; Text[50])
         {
+
             CalcFormula = Lookup (Agent.Description WHERE(Code = FIELD("Agent No.")));
             Caption = 'Agent Name';
             Description = 'Flow';
@@ -221,6 +232,7 @@ table 5079327 "Commission Calculation Header"
         }
         field(14; "Currency Code (Agent)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code (Agent)';
             TableRelation = Currency;
 
@@ -261,6 +273,7 @@ table 5079327 "Commission Calculation Header"
         }
         field(20; "Calculation Period"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Period';
             Description = 'BEDAV SF 22.04.15';
 
@@ -275,16 +288,19 @@ table 5079327 "Commission Calculation Header"
         }
         field(21; "Calculated Automatically"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculated Automatically';
             Description = 'BEDAV SF 22.04.15';
         }
         field(22; "Only Paid Documents"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Only Payed Documents';
             Description = 'BEDAV SF 22.04.15';
         }
         field(23; "Commission (Agent)"; Decimal)
         {
+
             AutoFormatType = 1;
             BlankZero = true;
             CalcFormula = Sum ("Commission Calculation Line"."Commission (Agent)" WHERE("Document No." = FIELD("No."),

@@ -21,45 +21,73 @@ page 5079452 "IN PRICAT List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Has Error"; "Has Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; "Error Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
                 }
                 field("Import Date"; "Import Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; "Import Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
                 }
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
                 field("Record Key"; "Record Key")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; "Message Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; "ID Receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; "Receiver Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; "ID Sender")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender ID.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("GLN Participant Name"; "GLN Participant Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Participant Name.';
                 }
             }
         }
@@ -67,10 +95,12 @@ page 5079452 "IN PRICAT List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -82,7 +112,9 @@ page 5079452 "IN PRICAT List"
         {
             action("1 - Check &PRICAT (Selection)")
             {
+                ApplicationArea = All;
                 Caption = '1 - Check &PRICAT (Selection)';
+                Tooltip = '1 - Check &PRICAT (Selection)';
                 Image = Approve;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -102,7 +134,9 @@ page 5079452 "IN PRICAT List"
             }
             action("2 - Process IN PRICAT (Selection)")
             {
+                ApplicationArea = All;
                 Caption = '2 - Process IN PRICAT (Selection)';
+                Tooltip = '2 - Process IN PRICAT (Selection)';
                 Image = New;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -122,7 +156,9 @@ page 5079452 "IN PRICAT List"
             }
             action("&Belege manuell archivieren")
             {
+                ApplicationArea = All;
                 Caption = '&Belege manuell archivieren';
+                Tooltip = '&Belege manuell archivieren';
                 Image = DeleteAllBreakpoints;
 
                 trigger OnAction()
@@ -141,7 +177,9 @@ page 5079452 "IN PRICAT List"
         {
             action("&Item Categories")
             {
+                ApplicationArea = All;
                 Caption = '&Item Categories';
+                Tooltip = '&Item Categories';
                 Image = ItemGroup;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -153,7 +191,9 @@ page 5079452 "IN PRICAT List"
             }
             action("&Sizes")
             {
+                ApplicationArea = All;
                 Caption = '&Sizes';
+                Tooltip = '&Sizes';
                 Image = Segment;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -165,7 +205,9 @@ page 5079452 "IN PRICAT List"
             }
             action("&Brands")
             {
+                ApplicationArea = All;
                 Caption = '&Brands';
+                Tooltip = '&Brands';
                 Image = Relationship;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -177,7 +219,9 @@ page 5079452 "IN PRICAT List"
             }
             action("Seas&ons")
             {
+                ApplicationArea = All;
                 Caption = 'Seas&ons';
+                Tooltip = 'Seas&ons';
                 Image = Calendar;
                 Promoted = true;
                 PromotedCategory = Category4;
@@ -189,7 +233,9 @@ page 5079452 "IN PRICAT List"
             }
             action("&Colours")
             {
+                ApplicationArea = All;
                 Caption = '&Colours';
+                Tooltip = '&Colours';
                 Image = Category;
                 Promoted = true;
                 PromotedCategory = Category4;

@@ -22,51 +22,69 @@ page 5407522 "Item Search Variants FactBox"
                 ShowCaption = false;
                 field(ColourText_Ctrl; ColourText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     Caption = 'Colour Description';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
                 field(UnitPriceLCY_Ctrl; UnitPrice_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price (LCY).';
                     Caption = 'Unit Price (LCY)';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field(Avail_Ctrl; Availability_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Availability.';
                     Caption = 'Availability';
                     DecimalPlaces = 0 : 5;
                     Editable = false;
@@ -76,6 +94,8 @@ page 5407522 "Item Search Variants FactBox"
                 }
                 field(Inventory; Inventory)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory.';
                     DecimalPlaces = 0 : 5;
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
@@ -204,8 +224,8 @@ page 5407522 "Item Search Variants FactBox"
     local procedure CalcAvail(ItemVariant_PT: Record "Item Variant")
     var
         FashionSetup_LT: Record "Fashion Setup";
-        // ItemSearch_LT: Record "Item Search";
-        // SearchMgt_LC: Codeunit "Search Mgt.";
+    // ItemSearch_LT: Record "Item Search";
+    // SearchMgt_LC: Codeunit "Search Mgt.";
     begin
         Clear(Availability_G);
         FashionSetup_LT.Get();

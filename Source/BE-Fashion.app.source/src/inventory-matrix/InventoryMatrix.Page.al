@@ -31,6 +31,8 @@ page 5079316 "Inventory Matrix"
                     Caption = 'Item Filter';
                     field("Item No. Filter"; ItemNoFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No. Filter.';
                         Caption = 'Item No. Filter';
                         QuickEntry = false;
 
@@ -53,6 +55,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Item No.2 Filter"; ItemNo2Filter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.2 Filter.';
                         Caption = 'Itemno. 2 Filter';
                         QuickEntry = false;
 
@@ -75,6 +79,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Division Filter"; DivisionFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Division Filter.';
                         Caption = 'Division Filter';
                         QuickEntry = false;
 
@@ -99,6 +105,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Main Waregroup Filter"; MainWaregroupFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Main Waregroup Filter.';
                         Caption = 'Main Waregroup Filter';
                         QuickEntry = false;
 
@@ -123,6 +131,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Item Cat. Filter"; ItemCatFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the item category filter.';
                         Caption = 'Item Category Filter';
                         QuickEntry = false;
 
@@ -147,6 +157,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Brand Filter"; BrandFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Brand Filter.';
                         Caption = 'Brand Filter';
                         QuickEntry = false;
 
@@ -171,6 +183,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Vendor Filter"; VendorFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Filter.';
                         Caption = 'Vendor Filter';
                         QuickEntry = false;
 
@@ -195,6 +209,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Colour Filter"; ColourFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Filter.';
                         Caption = 'Colourfilter';
                         QuickEntry = false;
 
@@ -235,6 +251,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Size Run Filter"; SizeRunFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run Filter.';
                         Caption = 'Size Run Filter';
                         QuickEntry = false;
 
@@ -259,6 +277,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Location Filter"; LocationFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
                         QuickEntry = false;
 
@@ -281,6 +301,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Company Filter"; CompanyFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Company Filter.';
                         Caption = 'Company Filter';
                         QuickEntry = false;
 
@@ -306,11 +328,15 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Items With Inventory Only"; ItemsWithInventoryOnly_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if only items with inventory will be shown.';
                         Caption = 'Only show Items with Inventory';
                         QuickEntry = false;
                     }
                     field("Season Filter"; SeasonFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Season Filter.';
                         Caption = 'Season';
                         QuickEntry = false;
                         Visible = false;
@@ -340,6 +366,8 @@ page 5079316 "Inventory Matrix"
                     Caption = 'Date Filter';
                     field("Show Inventory"; ShowInventory_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the inventory will be shown.';
                         Caption = 'Inventory';
                         QuickEntry = false;
 
@@ -350,6 +378,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Date Filter Inventory"; DateFilterInventory_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for the Inventory.';
                         Caption = 'Date Filter Inventory';
                         QuickEntry = false;
 
@@ -360,6 +390,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Show Sale"; ShowSale_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the sales will be shown.';
                         Caption = 'Sale';
                         QuickEntry = false;
 
@@ -370,6 +402,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Date Filter Sales"; DateFilterSales_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for Sales.';
                         Caption = 'Date Filter Sales';
                         QuickEntry = false;
 
@@ -380,6 +414,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Show Purchase"; ShowPurchase_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the purchases will be shown.';
                         Caption = 'Purchase';
                         QuickEntry = false;
 
@@ -390,6 +426,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Date Filter Purchase"; DateFilterPurchase_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for Purchases.';
                         Caption = 'Date Filter Purchase';
                         QuickEntry = false;
 
@@ -400,6 +438,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Sales Order"; ShowSalesOrder_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if sales orders will be shown.';
                         Caption = 'Sales Order';
                         QuickEntry = false;
 
@@ -410,6 +450,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Sales Order Filter"; DateFilterSalesOrder_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sales Order Filter.';
                         Caption = 'Date Filter Sales Order';
                         QuickEntry = false;
 
@@ -420,6 +462,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Show Whse. Shipment"; ShowWhsShipment_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if warehouse shipments will be shown.';
                         Caption = 'Warenausgänge';
                         QuickEntry = false;
 
@@ -431,6 +475,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Date Filter Whse. Shipment"; DateFilterWhsShipment_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for warehouse shipments.';
                         Caption = 'Datefilter Whs. Shipment';
                         QuickEntry = false;
 
@@ -442,6 +488,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Show Purchase Order"; ShowPurchaseOrder_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if purchase orders will be shown.';
                         Caption = 'Purchase Order';
                         QuickEntry = false;
 
@@ -452,6 +500,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Date Filter Purchase Order"; DateFilterPurchaseOrder_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for Purchase Orders.';
                         Caption = 'Date Filter Purchase Order';
                         QuickEntry = false;
 
@@ -462,6 +512,8 @@ page 5079316 "Inventory Matrix"
                     }
                     field("Show Keep In Stock Qty."; ShowKeepInStockQty_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Keep In Stock quantity will be shown.';
                         Caption = 'Keep in Stock Quantity';
                         QuickEntry = false;
 
@@ -476,6 +528,8 @@ page 5079316 "Inventory Matrix"
                     Caption = 'Item';
                     field(ScanField; Barcode_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Scanfield.';
                         Caption = 'Scan';
 
                         trigger OnValidate()
@@ -513,28 +567,33 @@ page 5079316 "Inventory Matrix"
             }
             part(SubForm; "Inventory Matrix Subform")
             {
+                ApplicationArea = All;
             }
         }
         area(factboxes)
         {
-            part(Control1902175407; "Item Picture")
+            part(Control1902175407; "Item Picture Part")
             {
+                ApplicationArea = All;
                 Provider = SubForm;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
+                ApplicationArea = All;
                 Provider = SubForm;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -546,7 +605,9 @@ page 5079316 "Inventory Matrix"
         {
             action("Create Inventory Matrix")
             {
+                ApplicationArea = All;
                 Caption = 'Create Inventory Matrix';
+                Tooltip = 'Create Inventory Matrix';
                 Image = Refresh;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -562,7 +623,9 @@ page 5079316 "Inventory Matrix"
             }
             action("Copy &Keep in Stock Qties.")
             {
+                ApplicationArea = All;
                 Caption = 'Copy &Keep in Stock Qties.';
+                Tooltip = 'Copy &Keep in Stock Qties.';
                 Image = Copy;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -590,7 +653,9 @@ page 5079316 "Inventory Matrix"
             }
             action("Save keep in stock quantity")
             {
+                ApplicationArea = All;
                 Caption = 'Save keep in stock quantity';
+                Tooltip = 'Save keep in stock quantity';
                 Image = Save;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -608,7 +673,9 @@ page 5079316 "Inventory Matrix"
             }
             action("&Print")
             {
+                ApplicationArea = All;
                 Caption = '&Print';
+                Tooltip = '&Print';
                 Image = Print;
                 Promoted = true;
                 PromotedCategory = Process;

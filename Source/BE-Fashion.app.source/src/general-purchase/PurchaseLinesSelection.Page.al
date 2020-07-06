@@ -22,6 +22,8 @@ page 5232542 "Purchase Lines Selection"
                 Caption = 'Purch. Order Lines';
                 field(VendorFilter; VendorNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Filter.';
                     Caption = 'Vendor Filter';
                     Editable = VendorFilterEditable;
                     TableRelation = Vendor;
@@ -33,6 +35,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field(CurrencyFilter; CurrencyFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Filter.';
                     Caption = 'Currency Filter';
                     Editable = CurrencyFilterEditable;
 
@@ -53,6 +57,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field("Document No. Filter"; DocumentNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No. Filter.';
                     Caption = 'Doc. No. Filter';
                     TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -63,6 +69,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field("Vendor Order No. Filter"; VendorOrderNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Order No. Filter.';
                     Caption = 'Vendor Order No. Filter';
                     TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -73,6 +81,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field("Order Date Filter"; OrderDateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Date Filter.';
                     Caption = 'Order Date Filter';
 
                     trigger OnValidate()
@@ -82,6 +92,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field("Excepted Receipt Date 1 Filter"; ExceptedReceiptDate1Filter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Excepted Receipt Date Filter.';
                     Caption = 'Receipt Date Filter';
 
                     trigger OnValidate()
@@ -91,6 +103,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field(LocationFilter; LocationFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     Editable = LocationFilterEditable;
                     TableRelation = Location WHERE("Use As In-Transit" = CONST(false),
@@ -103,6 +117,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field("Item Category Filter"; ItemCategoryFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     TableRelation = "Item Category";
 
@@ -113,6 +129,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field("Vendor Item No. Filter"; VendorItemNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No. Filter.';
                     Caption = 'Vendor Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -133,6 +151,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field("Colour Filter"; ColourFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Filter.';
                     Caption = 'Colour Filter';
                     TableRelation = "Vendor Colour"."Vendor Colour Code";
 
@@ -143,6 +163,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field("Size Filter"; SizeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Filter.';
                     Caption = 'Size Filter';
                     TableRelation = "Sizes Total";
 
@@ -153,6 +175,8 @@ page 5232542 "Purchase Lines Selection"
                 }
                 field(PosOut; PositiveOutstQuantities_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if only positive outstanding quantities are shown.';
                     Caption = 'Show positive oust. qties. only';
                     Editable = PosOutEditable;
 
@@ -164,6 +188,7 @@ page 5232542 "Purchase Lines Selection"
             }
             label(FilterAnzeige)
             {
+                ApplicationArea = All;
                 CaptionClass = Format(FilterText_G);
                 Editable = false;
                 MultiLine = true;
@@ -176,111 +201,163 @@ page 5232542 "Purchase Lines Selection"
                 ShowCaption = false;
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Style = Attention;
                     StyleExpr = "Document No.Attention";
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Currency Code"; "Currency Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
                     Visible = false;
                 }
                 field("Vendor Order No."; "Vendor Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Order No.';
                     Visible = false;
                 }
                 field("Whse. Outstanding Qty. (Base)"; "Whse. Outstanding Qty. (Base)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Whse. Outstanding Qty. (Base).';
                     Caption = 'Whse. Outstanding Qty. (Base)';
                     Style = Unfavorable;
                     StyleExpr = TRUE;
                 }
                 field("Buy-from Vendor No."; "Buy-from Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor No.';
                     Caption = 'Buy-from Vendor No.';
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                     Style = Attention;
                     StyleExpr = BrandAttention;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                     Visible = false;
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Caption = 'No.';
                     Visible = false;
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Variant Code.';
                     Visible = false;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                     Caption = 'Vendor Item No.';
                     Style = Strong;
                     StyleExpr = "Vendor Item No.Emphasize";
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                     Caption = 'Item Category Code';
                     Style = Strong;
                     StyleExpr = "Item Category CodeEmphasize";
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     BlankZero = true;
                 }
                 field("Outstanding Quantity"; "Outstanding Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Quantity.';
                     BlankZero = true;
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Caption = 'Location Code';
                     Visible = true;
                 }
                 field("Location Name"; LocationName_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Name.';
                     Caption = 'Location Name';
                 }
                 field("Direct Unit Cost"; "Direct Unit Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Direct Unit Cost.';
                 }
                 field("Expected Receipt Date"; "Expected Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Receipt Date.';
                     Style = Attention;
                     StyleExpr = "Expected Receipt DateAttention";
                 }
@@ -297,7 +374,9 @@ page 5232542 "Purchase Lines Selection"
                 Caption = '&Line';
                 action("Show Document")
                 {
+                    ApplicationArea = All;
                     Caption = 'Show Document';
+                    Tooltip = 'Show Document';
                     Image = View;
                     ShortCutKey = 'Shift+F7';
 
@@ -331,7 +410,9 @@ page 5232542 "Purchase Lines Selection"
                 Caption = 'F&unctions';
                 action(Statistic)
                 {
+                    ApplicationArea = All;
                     Caption = 'Statistic';
+                    Tooltip = 'Statistic';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -351,7 +432,9 @@ page 5232542 "Purchase Lines Selection"
             }
             action("&Reset Filter")
             {
+                ApplicationArea = All;
                 Caption = '&Reset Filter';
+                Tooltip = 'Reset Filter';
                 Image = ClearFilter;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -364,7 +447,9 @@ page 5232542 "Purchase Lines Selection"
             }
             action("&Activate Filter")
             {
+                ApplicationArea = All;
                 Caption = '&Activate Filter';
+                Tooltip = 'Activate Filter';
                 Image = FilterLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -947,7 +1032,7 @@ page 5232542 "Purchase Lines Selection"
 
                     PurchaseLine_LT."Vendor Item No." := PurchaseLine_PT."Vendor Item No.";
                     PurchaseLine_LT."Source Type" := Database::"Purchase Line";
-                    PurchaseLine_LT."Source Subtype" := PurchaseLine_PT."Document Type";
+                    PurchaseLine_LT."Source Subtype" := PurchaseLine_PT."Document Type".AsInteger();
                     PurchaseLine_LT."Source No." := PurchaseLine_PT."Document No.";
                     PurchaseLine_LT."Source Line No." := PurchaseLine_PT."Source Line No.";
                     PurchaseLine_LT.Insert(true);

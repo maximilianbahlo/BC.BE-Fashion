@@ -13,63 +13,99 @@ page 5232724 "Picking Proposal Item Presel."
             {
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Source Type Desc."; SourceTypeDescr_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type Desc.';
                     Caption = 'Source Type Description';
                     Editable = false;
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                     Visible = false;
                 }
                 field("Source Subtype"; "Source Subtype")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Subtype.';
                     Visible = false;
                 }
                 field("Source No."; "Source No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
                 }
                 field("Source Line No."; "Source Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Line No.';
                 }
                 field("Created from User"; "Created from User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creating user.';
                 }
                 field("Created Date"; "Created Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creation date.';
                 }
                 field("Created Time"; "Created Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Time.';
                 }
             }
         }
@@ -81,7 +117,9 @@ page 5232724 "Picking Proposal Item Presel."
         {
             action("Geb. Wareneingang holen")
             {
+                ApplicationArea = All;
                 Caption = 'Get posted Whse. Receipt';
+                Tooltip = 'Get posted Whse. Receipt';
                 Image = PostedReturnReceipt;
                 Promoted = true;
                 PromotedCategory = Process;

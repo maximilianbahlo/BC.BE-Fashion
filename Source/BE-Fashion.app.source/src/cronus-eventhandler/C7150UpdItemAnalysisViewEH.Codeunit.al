@@ -8,7 +8,7 @@ codeunit 5407791 C_7150_UpdItemAnalysisView_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7150, 'OnBeforeUpdateAll', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Update Item Analysis View", 'OnBeforeUpdateAll', '', false, false)]
     local procedure OnBeforeUpdateAll(var IsHandled: Boolean)
     var
         ItemAnalysisFunctions_LC: Codeunit "Item Analysis Functions";

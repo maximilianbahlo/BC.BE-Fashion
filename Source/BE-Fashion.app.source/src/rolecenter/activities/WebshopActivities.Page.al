@@ -16,12 +16,15 @@ page 5407555 "Webshop Activities"
                 Caption = 'Master Data';
                 field("No. of Item Release Errors"; "No. of Item Release Errors")
                 {
+                    ApplicationArea = All;
                 }
                 field("No. of open Webshop Changes"; "No. of open Webshop Changes")
                 {
+                    ApplicationArea = All;
                 }
                 field("No.of Error Webshop Import Try"; "No.of Error Webshop Import Try")
                 {
+                    ApplicationArea = All;
                 }
             }
             cuegroup("Documents to process")
@@ -29,14 +32,17 @@ page 5407555 "Webshop Activities"
                 Caption = 'Documents to process';
                 field("No. Webshop Orders to create"; "No. Webshop Orders to create")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
                 field("No. Webshop Res. to create"; "No. Webshop Res. to create")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
                 field("No. Webshop Returns to create"; "No. Webshop Returns to create")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
             }
@@ -45,14 +51,17 @@ page 5407555 "Webshop Activities"
                 Caption = 'Documents';
                 field("No. of created Webshop Orders"; "No. of created Webshop Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents Archive";
                 }
                 field("No. of created Webshop Res."; "No. of created Webshop Res.")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents Archive";
                 }
                 field("No. of created Webshop Returns"; "No. of created Webshop Returns")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents Archive";
                 }
 
@@ -60,6 +69,7 @@ page 5407555 "Webshop Activities"
                 {
                     action("Webshop Channel Statistic")
                     {
+                        ApplicationArea = All;
                         Caption = 'Webshop Channel Statistic';
                         RunObject = Page "Sales per Channel an Period";
                     }
@@ -70,14 +80,17 @@ page 5407555 "Webshop Activities"
                 Caption = 'incorrect Documents';
                 field("No. of Errors Webshop Orders"; "No. of Errors Webshop Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
                 field("No. of Errors Webshop Res."; "No. of Errors Webshop Res.")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
                 field("No. of Errors Webshop Returns"; "No. of Errors Webshop Returns")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
             }
@@ -86,9 +99,11 @@ page 5407555 "Webshop Activities"
                 Caption = 'Contact';
                 field("No. Webshop Contacts to create"; "No. Webshop Contacts to create")
                 {
+                    ApplicationArea = All;
                 }
                 field("No. of Errors Webshop Contacts"; "No. of Errors Webshop Contacts")
                 {
+                    ApplicationArea = All;
                 }
             }
         }

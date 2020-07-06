@@ -22,22 +22,32 @@ page 5079485 "Required Components"
                     ShowCaption = false;
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Editable = false;
                     }
                     field("Description 2"; "Description 2")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description 2.';
                         Editable = false;
                     }
                     field("Vendor No."; "Vendor No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor No.';
                         Editable = false;
                     }
                     field("Vendor Item No."; "Vendor Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Item No.';
                         Editable = false;
                     }
                 }
@@ -46,28 +56,40 @@ page 5079485 "Required Components"
                     ShowCaption = false;
                     field("Unit Cost"; "Unit Cost")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Unit Cost.';
                         Editable = false;
                     }
                     field("Unit Price"; "Unit Price")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Unit Price.';
                         Editable = false;
                     }
                     field("Last Direct Cost"; "Last Direct Cost")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Last Direct Cost.';
                         Editable = false;
                     }
                     field(KreditorFilter; VendorFilterTxt)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Filter.';
                         Caption = 'Vendor Filter';
                         TableRelation = Vendor;
                     }
                     field(ArtikelkategorieFilter; ItemCatFilterTxt)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Category Filter.';
                         Caption = 'Item Category Filter';
                         TableRelation = "Item Category";
                     }
                     field(NurArtikelAusFAAnzeigen; ShowOnlyItemsFromFA)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if only Items from Production Orders will be shown.';
                         Caption = 'Show only Items from Prod. Orders';
                     }
                 }
@@ -78,536 +100,754 @@ page 5079485 "Required Components"
                 ShowCaption = false;
                 field("<Item No._2>"; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("<Description_2>"; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                     Editable = false;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Negative Total"; "Negative Total")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Negative Total.';
                 }
                 field("1"; "1.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 1.';
                     CaptionClass = Name[1];
                     Style = Attention;
                     StyleExpr = "1Attention";
                 }
                 field("2"; "2.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 2.';
                     CaptionClass = Name[2];
                     Style = Attention;
                     StyleExpr = "2Attention";
                 }
                 field("3"; "3.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 3.';
                     CaptionClass = Name[3];
                     Style = Attention;
                     StyleExpr = "3Attention";
                 }
                 field("4"; "4.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 4.';
                     CaptionClass = Name[4];
                     Style = Attention;
                     StyleExpr = "4Attention";
                 }
                 field("5"; "5.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 5.';
                     CaptionClass = Name[5];
                     Style = Attention;
                     StyleExpr = "5Attention";
                 }
                 field("6"; "6.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 6.';
                     CaptionClass = Name[6];
                     Style = Attention;
                     StyleExpr = "6Attention";
                 }
                 field("7"; "7.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 7.';
                     CaptionClass = Name[7];
                     Style = Attention;
                     StyleExpr = "7Attention";
                 }
                 field("8"; "8.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 8.';
                     CaptionClass = Name[8];
                     Style = Attention;
                     StyleExpr = "8Attention";
                 }
                 field("9"; "9.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 9.';
                     CaptionClass = Name[9];
                     Style = Attention;
                     StyleExpr = "9Attention";
                 }
                 field("10"; "10.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 10.';
                     CaptionClass = Name[10];
                     Style = Attention;
                     StyleExpr = "10Attention";
                 }
                 field("11"; "11.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 11.';
                     CaptionClass = Name[11];
                     Style = Attention;
                     StyleExpr = "11Attention";
                 }
                 field("12"; "12.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 12.';
                     CaptionClass = Name[12];
                     Style = Attention;
                     StyleExpr = "12Attention";
                 }
                 field("13"; "13.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 13.';
                     CaptionClass = Name[13];
                     Style = Attention;
                     StyleExpr = "13Attention";
                 }
                 field("14"; "14.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 14.';
                     CaptionClass = Name[14];
                     Style = Attention;
                     StyleExpr = "14Attention";
                 }
                 field("15"; "15.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 15.';
                     CaptionClass = Name[15];
                     Style = Attention;
                     StyleExpr = "15Attention";
                 }
                 field("16"; "16.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 16.';
                     CaptionClass = Name[16];
                     Style = Attention;
                     StyleExpr = "16Attention";
                 }
                 field("17"; "17.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 17.';
                     CaptionClass = Name[17];
                     Style = Attention;
                     StyleExpr = "17Attention";
                 }
                 field("18"; "18.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 18.';
                     CaptionClass = Name[18];
                     Style = Attention;
                     StyleExpr = "18Attention";
                 }
                 field("19"; "19.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 19.';
                     CaptionClass = Name[19];
                     Style = Attention;
                     StyleExpr = "19Attention";
                 }
                 field("20"; "20.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 20.';
                     CaptionClass = Name[20];
                     Style = Attention;
                     StyleExpr = "20Attention";
                 }
                 field("21"; "21.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 21.';
                     CaptionClass = Name[21];
                     Style = Attention;
                     StyleExpr = "21Attention";
                 }
                 field("22"; "22.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 22.';
                     CaptionClass = Name[22];
                     Style = Attention;
                     StyleExpr = "22Attention";
                 }
                 field("23"; "23.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 23.';
                     CaptionClass = Name[23];
                     Style = Attention;
                     StyleExpr = "23Attention";
                 }
                 field("24"; "24.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 24.';
                     CaptionClass = Name[24];
                     Style = Attention;
                     StyleExpr = "24Attention";
                 }
                 field("25"; "25.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 25.';
                     CaptionClass = Name[25];
                     Style = Attention;
                     StyleExpr = "25Attention";
                 }
                 field("26"; "26.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 26.';
                     CaptionClass = Name[26];
                     Style = Attention;
                     StyleExpr = "26Attention";
                 }
                 field("27"; "27.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 27.';
                     CaptionClass = Name[27];
                     Style = Attention;
                     StyleExpr = "27Attention";
                 }
                 field("28"; "28.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 28.';
                     CaptionClass = Name[28];
                     Style = Attention;
                     StyleExpr = "28Attention";
                 }
                 field("29"; "29.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 29.';
                     CaptionClass = Name[29];
                     Style = Attention;
                     StyleExpr = "29Attention";
                 }
                 field("30"; "30.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 30.';
                     CaptionClass = Name[30];
                     Style = Attention;
                     StyleExpr = "30Attention";
                 }
                 field("31"; "31.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 31.';
                     CaptionClass = Name[31];
                     Style = Attention;
                     StyleExpr = "31Attention";
                 }
                 field("32"; "32.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 32.';
                     CaptionClass = Name[32];
                     Style = Attention;
                     StyleExpr = "32Attention";
                 }
                 field("33"; "33.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 33.';
                     CaptionClass = Name[33];
                     Style = Attention;
                     StyleExpr = "33Attention";
                 }
                 field("34"; "34.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 34.';
                     CaptionClass = Name[34];
                     Style = Attention;
                     StyleExpr = "34Attention";
                 }
                 field("35"; "35.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 35.';
                     CaptionClass = Name[35];
                     Style = Attention;
                     StyleExpr = "35Attention";
                 }
                 field("36"; "36.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 36.';
                     CaptionClass = Name[36];
                     Style = Attention;
                     StyleExpr = "36Attention";
                 }
                 field("37"; "37.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 37.';
                     CaptionClass = Name[37];
                     Style = Attention;
                     StyleExpr = "37Attention";
                 }
                 field("38"; "38.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 38.';
                     CaptionClass = Name[38];
                     Style = Attention;
                     StyleExpr = "38Attention";
                 }
                 field("39"; "39.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 39.';
                     CaptionClass = Name[39];
                     Style = Attention;
                     StyleExpr = "39Attention";
                 }
                 field("40"; "40.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 40.';
                     CaptionClass = Name[40];
                     Style = Attention;
                     StyleExpr = "40Attention";
                 }
                 field("41"; "41.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 41.';
                     CaptionClass = Name[41];
                     Style = Attention;
                     StyleExpr = "41Attention";
                 }
                 field("42"; "42.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 42.';
                     CaptionClass = Name[42];
                     Style = Attention;
                     StyleExpr = "42Attention";
                 }
                 field("43"; "43.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 43.';
                     CaptionClass = Name[43];
                     Style = Attention;
                     StyleExpr = "43Attention";
                 }
                 field("44"; "44.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 44.';
                     CaptionClass = Name[44];
                     Style = Attention;
                     StyleExpr = "44Attention";
                 }
                 field("45"; "45.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 45.';
                     CaptionClass = Name[45];
                     Style = Attention;
                     StyleExpr = "45Attention";
                 }
                 field("46"; "46.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 46.';
                     CaptionClass = Name[46];
                     Style = Attention;
                     StyleExpr = "46Attention";
                 }
                 field("47"; "47.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 47.';
                     CaptionClass = Name[47];
                     Style = Attention;
                     StyleExpr = "47Attention";
                 }
                 field("48"; "48.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 48.';
                     CaptionClass = Name[48];
                     Style = Attention;
                     StyleExpr = "48Attention";
                 }
                 field("49"; "49.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 49.';
                     CaptionClass = Name[49];
                     Style = Attention;
                     StyleExpr = "49Attention";
                 }
                 field("50"; "50.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 50.';
                     CaptionClass = Name[50];
                     Style = Attention;
                     StyleExpr = "50Attention";
                 }
                 field("51."; "51.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 51.';
                     CaptionClass = Name[51];
                 }
                 field("52."; "52.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 52.';
                     CaptionClass = Name[52];
                 }
                 field("53."; "53.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 53.';
                     CaptionClass = Name[53];
                 }
                 field("54."; "54.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 54.';
                     CaptionClass = Name[54];
                 }
                 field("55."; "55.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 55.';
                     CaptionClass = Name[55];
                 }
                 field("56."; "56.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 56.';
                     CaptionClass = Name[56];
                 }
                 field("57."; "57.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 57.';
                     CaptionClass = Name[57];
                 }
                 field("58."; "58.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 58.';
                     CaptionClass = Name[58];
                 }
                 field("59."; "59.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 59.';
                     CaptionClass = Name[59];
                 }
                 field("60."; "60.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 60.';
                     CaptionClass = Name[60];
                 }
                 field("61."; "61.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 61.';
                     CaptionClass = Name[61];
                 }
                 field("62."; "62.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 62.';
                     CaptionClass = Name[62];
                 }
                 field("63."; "63.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 63.';
                     CaptionClass = Name[63];
                 }
                 field("64."; "64.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 64.';
                     CaptionClass = Name[64];
                 }
                 field("65."; "65.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 65.';
                     CaptionClass = Name[65];
                 }
                 field("66."; "66.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 66.';
                     CaptionClass = Name[66];
                 }
                 field("67."; "67.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 67.';
                     CaptionClass = Name[67];
                 }
                 field("68."; "68.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 68.';
                     CaptionClass = Name[68];
                 }
                 field("69."; "69.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 69.';
                     CaptionClass = Name[69];
                 }
                 field("70."; "70.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 70.';
                     CaptionClass = Name[70];
                 }
                 field("71."; "71.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 71.';
                     CaptionClass = Name[71];
                 }
                 field("72."; "72.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 72.';
                     CaptionClass = Name[72];
                 }
                 field("73."; "73.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 73.';
                     CaptionClass = Name[73];
                 }
                 field("74."; "74.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 74.';
                     CaptionClass = Name[74];
                 }
                 field("75."; "75.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 75.';
                     CaptionClass = Name[75];
                 }
                 field("76."; "76.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 76.';
                     CaptionClass = Name[76];
                 }
                 field("77."; "77.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 77.';
                     CaptionClass = Name[77];
                 }
                 field("78."; "78.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 78.';
                     CaptionClass = Name[78];
                 }
                 field("79."; "79.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 79.';
                     CaptionClass = Name[79];
                 }
                 field("80."; "80.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 80.';
                     CaptionClass = Name[80];
                 }
                 field("81."; "81.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 81.';
                     CaptionClass = Name[81];
                 }
                 field("82."; "82.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 82.';
                     CaptionClass = Name[82];
                 }
                 field("83."; "83.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 83.';
                     CaptionClass = Name[83];
                 }
                 field("84."; "84.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 84.';
                     CaptionClass = Name[84];
                 }
                 field("85."; "85.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 85.';
                     CaptionClass = Name[85];
                 }
                 field("86."; "86.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 86.';
                     CaptionClass = Name[86];
                 }
                 field("87."; "87.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 87.';
                     CaptionClass = Name[87];
                 }
                 field("88."; "88.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 88.';
                     CaptionClass = Name[88];
                 }
                 field("89."; "89.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 89.';
                     CaptionClass = Name[89];
                 }
                 field("90."; "90.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 90.';
                     CaptionClass = Name[90];
                 }
                 field("91."; "91.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 91.';
                     CaptionClass = Name[91];
                 }
                 field("92."; "92.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 92.';
                     CaptionClass = Name[92];
                 }
                 field("93."; "93.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 93.';
                     CaptionClass = Name[93];
                 }
                 field("94."; "94.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 94.';
                     CaptionClass = Name[94];
                 }
                 field("95."; "95.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 95.';
                     CaptionClass = Name[95];
                 }
                 field("96."; "96.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 96.';
                     CaptionClass = Name[96];
                 }
                 field("97."; "97.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 97.';
                     CaptionClass = Name[97];
                 }
                 field("98."; "98.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 98.';
                     CaptionClass = Name[98];
                 }
                 field("99."; "99.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 99.';
                     CaptionClass = Name[99];
                 }
                 field("100."; "100.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 100.';
                     CaptionClass = Name[100];
                 }
                 field("101."; "101.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 101.';
                     CaptionClass = Name[101];
                 }
                 field("102."; "102.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 102.';
                     CaptionClass = Name[102];
                 }
                 field("103."; "103.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 103.';
                     CaptionClass = Name[103];
                 }
                 field("104."; "104.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 104.';
                     CaptionClass = Name[104];
                 }
             }
@@ -616,10 +856,12 @@ page 5079485 "Required Components"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -634,7 +876,9 @@ page 5079485 "Required Components"
                 Caption = 'F&unctions';
                 action(Calculate)
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate';
+                    Tooltip = 'Calculate';
                     Image = Refresh;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -658,7 +902,9 @@ page 5079485 "Required Components"
                 }
                 action("Create Purchase Order")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Purchase Order';
+                    Tooltip = 'Create Purchase Order';
                     Image = NewDocument;
                     Promoted = true;
                     PromotedCategory = Process;

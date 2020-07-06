@@ -8,7 +8,7 @@ codeunit 5407886 "C_333_Req.Wksh.-MakeOrder_EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 333, 'OnAfterInitPurchOrderLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Req. Wksh.-Make Order", 'OnAfterInitPurchOrderLine', '', false, false)]
     local procedure OnAfterInitPurchOrderLine_FN(var PurchaseLine: Record "Purchase Line"; RequisitionLine: Record "Requisition Line")
     var
         ReqWkshMakeOrderFcts_LC: Codeunit "Req. Wksh.-Make Order Fcts.";

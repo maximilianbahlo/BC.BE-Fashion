@@ -837,8 +837,15 @@ codeunit 5079403 "Purchase Line Functions"
                 PurchaseReceiptLine_LT.LockTable();
                 if PurchaseReceiptLine_LT.Get("Receipt No.", "Receipt Line No.") then begin
                     PurchaseReceiptLine_LT.Validate("Quantity in Invoice", PurchaseReceiptLine_LT."Quantity in Invoice" - Quantity);
-                    if PurchaseReceiptLine_LT."Quantity in Invoice" < 0 then
-                        PurchaseReceiptLine_LT.Validate("Quantity in Invoice", 0);
+                    // beterna CLI 19.02.19...
+                    // statt:
+                    // IF PurchaseReceiptLine_LT."Quantity in Invoice" < 0 THEN BEGIN
+                    //   PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",0);
+                    // END;
+                    IF ((PurchaseReceiptLine_LT.Quantity > 0) AND (PurchaseReceiptLine_LT."Quantity in Invoice" < 0)) OR
+                        ((PurchaseReceiptLine_LT.Quantity < 0) AND (PurchaseReceiptLine_LT."Quantity in Invoice" > 0)) THEN
+                        PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",0);
+                    // ..beterna CLI 19.02.19
                     PurchaseReceiptLine_LT.Modify();
                 end;
             end;

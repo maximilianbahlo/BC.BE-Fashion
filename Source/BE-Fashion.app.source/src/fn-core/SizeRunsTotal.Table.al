@@ -10,15 +10,18 @@ table 5079205 "Size Runs Total"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "No. of Sizes"; Integer)
         {
+
             CalcFormula = Count ("Sizes Assigned" WHERE("Size Run" = FIELD(Code)));
             Caption = 'No. of Sizes';
             Editable = false;
@@ -26,6 +29,7 @@ table 5079205 "Size Runs Total"
         }
         field(5; "Size Run Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Group';
             TableRelation = "Size Run Group";
 
@@ -43,11 +47,13 @@ table 5079205 "Size Runs Total"
         }
         field(6; "Short Description"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Short Description';
             Description = 'BEDAV USC 11.06.13';
         }
         field(7; "Size Run Group Sequence"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Group Sequence';
             Description = 'BEDAV USC 11.06.13';
             MinValue = 0;

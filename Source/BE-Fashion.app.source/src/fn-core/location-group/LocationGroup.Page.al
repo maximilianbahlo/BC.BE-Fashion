@@ -14,12 +14,15 @@ page 5232546 "Location Group"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                 }
                 field("No. of Locations assigned"; "No. of Locations assigned")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -27,10 +30,12 @@ page 5232546 "Location Group"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -45,6 +50,7 @@ page 5232546 "Location Group"
                 Caption = '&Locationgroup';
                 action(Locations)
                 {
+                    ApplicationArea = All;
                     Caption = 'Locations';
                     Image = View;
                     Promoted = true;

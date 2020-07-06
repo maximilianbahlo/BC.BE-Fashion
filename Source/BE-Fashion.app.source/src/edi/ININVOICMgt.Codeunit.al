@@ -2091,7 +2091,7 @@ codeunit 5079468 "IN INVOIC Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OpenDocuments(ININVOICHeader_PT: Record "IN INVOIC Header"; DocType_P: Integer)
+    procedure OpenDocuments(ININVOICHeader_PT: Record "IN INVOIC Header"; DocType_P: Enum "Purchase Document Type")
     var
         PurchaseHeader_LT: Record "Purchase Header";
         FashionPurchaseInvoice_LP: Page "Purchase Invoice";
@@ -2183,7 +2183,7 @@ codeunit 5079468 "IN INVOIC Mgt."
                 if PurchaseHeader_LT.IsEmpty() then
                     if ININVOICHeader_LT.Get("Source No.") then begin
                         ININVOICHeader_LT."Document created" := false;
-                        ININVOICHeader_LT."Document Type" := 0;
+                        Clear(ININVOICHeader_LT."Document Type");
                         ININVOICHeader_LT."Document No." := '';
                         ININVOICHeader_LT."Document Creation Date" := 0D;
                         ININVOICHeader_LT."Amount all Doc. (int.)" := 0;

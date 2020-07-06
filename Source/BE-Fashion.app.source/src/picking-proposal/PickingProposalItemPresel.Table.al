@@ -10,15 +10,18 @@ table 5232725 "Picking Proposal Item Presel."
     {
         field(1; "Picking Proposal No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Picking Proposal No.';
         }
         field(10; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
             Editable = false;
         }
         field(20; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -43,6 +46,7 @@ table 5232725 "Picking Proposal Item Presel."
         }
         field(21; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
 
             trigger OnLookup()
@@ -74,16 +78,19 @@ table 5232725 "Picking Proposal Item Presel."
                 end;
             end;
         }
-        field(25; Description; Text[50])
+        field(25; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(26; "Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(30; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -94,6 +101,7 @@ table 5232725 "Picking Proposal Item Presel."
         }
         field(31; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -104,6 +112,7 @@ table 5232725 "Picking Proposal Item Presel."
         }
         field(32; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
@@ -114,6 +123,7 @@ table 5232725 "Picking Proposal Item Presel."
         }
         field(33; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -125,53 +135,61 @@ table 5232725 "Picking Proposal Item Presel."
         }
         field(34; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
         }
         field(60; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(100; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
-        field(101; "Source Subtype"; Option)
+        field(101; "Source Subtype"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(102; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(103; "Source Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
             Editable = false;
         }
         field(104; "Source Sub Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Sub Line No.';
             Editable = false;
         }
         field(200; "Created from User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created from User';
             Editable = false;
         }
         field(201; "Created Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created Date';
             Editable = false;
         }
         field(202; "Created Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created Time';
             Editable = false;
         }

@@ -1,4 +1,4 @@
-codeunit 5232620 T_99000772_ProdBOMLine_EH
+codeunit 5079219 T_99000772_ProdBOMLine_EH
 {
     // beterna KWE 03.01.2020 - angelegt
 
@@ -6,7 +6,7 @@ codeunit 5232620 T_99000772_ProdBOMLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 99000772, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
@@ -15,7 +15,7 @@ codeunit 5232620 T_99000772_ProdBOMLine_EH
         ProductionBOMLineFunctions_LC.OnBeforeDelete_FN(Rec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, 99000772, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
@@ -24,7 +24,7 @@ codeunit 5232620 T_99000772_ProdBOMLine_EH
         ProductionBOMLineFunctions_LC.OnBeforeInsert_FN(Rec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, 99000772, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsert(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
@@ -33,7 +33,7 @@ codeunit 5232620 T_99000772_ProdBOMLine_EH
         ProductionBOMLineFunctions_LC.OnAfterInsert_FN(Rec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, 99000772, 'OnBeforeValidateEvent', 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnBeforeValidateEvent', 'No.', false, false)]
     local procedure OnBeforeValidateNo(var Rec: Record "Production BOM Line")
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
@@ -42,7 +42,7 @@ codeunit 5232620 T_99000772_ProdBOMLine_EH
         ProductionBOMLineFunctions_LC.OnBeforeValidateNo_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 99000772, 'OnValidateNoOnAfterAssignItemFields', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnValidateNoOnAfterAssignItemFields', '', false, false)]
     local procedure OnValidateNoOnAfterAssignItemFields(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item; var xProductionBOMLine: Record "Production BOM Line"; CallingFieldNo: Integer)
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";

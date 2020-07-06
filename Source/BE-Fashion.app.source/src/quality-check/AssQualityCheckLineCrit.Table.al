@@ -8,52 +8,63 @@ table 5407595 "Ass. Quality Check Line Crit."
     {
         field(1; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
         }
         field(2; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
         field(3; "Source Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
         }
         field(4; "Source Document"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Document';
         }
         field(5; "Criteria Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Criteria Line No.';
         }
         field(10; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(11; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(12; Colour; Code[20])
+        field(12; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
         }
         field(13; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(14; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(15; "Colour Text"; Text[60])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour),
                                                                                 "Item No." = FIELD("Item No.")));
             Caption = 'Colour Text';
@@ -62,15 +73,18 @@ table 5407595 "Ass. Quality Check Line Crit."
         }
         field(20; "Quality Check Type"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Quality Check Type';
             TableRelation = "Quality Check Type";
         }
         field(21; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
         }
         field(30; "Check not o.k."; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Check not o.k.';
 
             trigger OnValidate()
@@ -82,22 +96,27 @@ table 5407595 "Ass. Quality Check Line Crit."
         }
         field(31; Checked; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Checked';
         }
         field(32; "Check Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Check Date';
         }
         field(33; "Check Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Check Time';
         }
-        field(34; "Checked by User"; Code[30])
+        field(34; "Checked by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Checked by User';
         }
         field(35; "Check o.k. (minor defects)"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Check o.k. (minor defects)';
 
             trigger OnValidate()
@@ -109,6 +128,7 @@ table 5407595 "Ass. Quality Check Line Crit."
         }
         field(36; "Check o.k."; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Check o.k.';
 
             trigger OnValidate()
@@ -120,12 +140,14 @@ table 5407595 "Ass. Quality Check Line Crit."
         }
         field(37; "Measured By Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Measured By Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(38; "Measured by Name"; Text[50])
         {
+
             CalcFormula = Lookup ("Salesperson/Purchaser".Name WHERE(Code = FIELD("Measured By Code")));
             Caption = 'Measured by Name';
             Editable = false;
@@ -133,16 +155,19 @@ table 5407595 "Ass. Quality Check Line Crit."
         }
         field(40; "Post Processing Needed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Post Processing Needed';
         }
         field(50; "Approved By Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Approved By Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(51; "Approved By Name"; Text[50])
         {
+
             CalcFormula = Lookup ("Salesperson/Purchaser".Name WHERE(Code = FIELD("Approved By Code")));
             Caption = 'Approved By Name';
             Editable = false;
@@ -150,11 +175,13 @@ table 5407595 "Ass. Quality Check Line Crit."
         }
         field(60; "Quality Check Criteria"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Quality Check Criteria';
             TableRelation = "Quality Check Criteria";
         }
         field(61; "Quality Check Criteria Descr."; Text[50])
         {
+
             CalcFormula = Lookup ("Quality Check Criteria".Description WHERE(Code = FIELD("Quality Check Criteria")));
             Caption = 'Quality Check Criteria Description';
             Editable = false;
@@ -162,17 +189,20 @@ table 5407595 "Ass. Quality Check Line Crit."
         }
         field(100; "Revision No."; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Revision No.';
         }
         field(110; "Assigned Document Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Assigned Document Type';
             OptionCaption = 'Item,Purch. Order,Whs. Receipt,Job';
             OptionMembers = Item,"Purch. Order","Whs. Receipt",Job;
         }
         field(111; "Assigned Doc. No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Assigned Doc. No.';
             TableRelation = IF ("Assigned Document Type" = CONST(Item)) Item
             ELSE
@@ -184,6 +214,7 @@ table 5407595 "Ass. Quality Check Line Crit."
         }
         field(112; Comment; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
     }

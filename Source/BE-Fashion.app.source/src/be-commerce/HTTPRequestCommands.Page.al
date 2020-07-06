@@ -14,9 +14,13 @@ page 5407601 "HTTP Request Commands"
             {
                 field(Request; Request)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Request.';
                 }
                 field("Request Command"; "Request Command")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Request Command.';
                 }
             }
         }
@@ -24,9 +28,11 @@ page 5407601 "HTTP Request Commands"
         {
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

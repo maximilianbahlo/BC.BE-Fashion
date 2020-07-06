@@ -20,7 +20,7 @@ codeunit 5407812 T_27_Item_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -31,7 +31,7 @@ codeunit 5407812 T_27_Item_EH
             ItemFunctions_LC.WebshopCallUpdateItem(Rec, xRec);  // beterna CLI 19.10.2018
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Net Weight', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Net Weight', false, false)]
     local procedure OnAfterValidateNetWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -42,7 +42,7 @@ codeunit 5407812 T_27_Item_EH
         // ...beterna CLI 19.10.2018
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Gross Weight', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Gross Weight', false, false)]
     local procedure OnAfterValidateGrossWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -53,7 +53,7 @@ codeunit 5407812 T_27_Item_EH
         // ...beterna CLI 19.10.2018
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Item Category Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Item Category Code', false, false)]
     local procedure OnAfterValidateItemCategory(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -61,7 +61,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateItemCategory(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'No. 2', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'No. 2', false, false)]
     local procedure OnAfterValidateNo2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -71,7 +71,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.CheckItemNo2_FN(Rec);  // Fashion BEDAV LT 20.04.15
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Description', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Description', false, false)]
     local procedure OnAfterValidateDescription(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -81,7 +81,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.CreateCorrectionEntryLineForDescription_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnAfterValidateVendorItemNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -91,7 +91,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.CreateCorrectionEntryLineForVendorItemNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Ident Numbers Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Ident Numbers Type', false, false)]
     local procedure OnAfterValidateIdentNumbersType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -101,7 +101,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateIdentNumbersType_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Season', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Season', false, false)]
     local procedure OnAfterValidateSeason(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -111,7 +111,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateSeason_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Brand', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Brand', false, false)]
     local procedure OnAfterValidateBrand(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -121,7 +121,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.CreateCorrectionEntryLineForBrand_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterDeleteRelatedData', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterDeleteRelatedData', '', false, false)]
     local procedure OnAfterDeleteRelatedData(Item: Record Item)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -131,7 +131,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.DeleteRelatedData_FN(Item);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Replenishment by', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Replenishment by', false, false)]
     local procedure OnAfterValidateReplenishmentBy(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -141,7 +141,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateReplenishmentBy_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Division', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Division', false, false)]
     local procedure OnAfterValidateDivision(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -151,7 +151,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateDivision_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Main Waregroup', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Main Waregroup', false, false)]
     local procedure OnAfterValidateMainWaregroup(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -161,7 +161,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateMainWaregroup_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'NOS Starting Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'NOS Starting Date', false, false)]
     local procedure OnAfterValidateNOSStartingDate(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -171,7 +171,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateNOSStartingDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'NOS Ending Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'NOS Ending Date', false, false)]
     local procedure OnAfterValidateNOSEndingDate(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -181,7 +181,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateNOSEndingDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'NOS', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'NOS', false, false)]
     local procedure OnAfterValidateNOS(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -191,7 +191,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateNOS_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim1', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim1', false, false)]
     local procedure OnAfterValidateFDim1(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -201,7 +201,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim1_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim2', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim2', false, false)]
     local procedure OnAfterValidateFDim2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -211,7 +211,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim2_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim3', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim3', false, false)]
     local procedure OnAfterValidateFDim3(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -221,7 +221,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim3_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim4', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim4', false, false)]
     local procedure OnAfterValidateFDim4(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -231,7 +231,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim4_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim5', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim5', false, false)]
     local procedure OnAfterValidateFDim5(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -241,7 +241,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim5_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim6', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim6', false, false)]
     local procedure OnAfterValidateFDim6(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -251,7 +251,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim6_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim7', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim7', false, false)]
     local procedure OnAfterValidateFDim7(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -261,7 +261,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim7_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim8', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim8', false, false)]
     local procedure OnAfterValidateFDim8(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -271,7 +271,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim8_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim9', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim9', false, false)]
     local procedure OnAfterValidateFDim9(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -281,7 +281,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim9_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'FDim10', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'FDim10', false, false)]
     local procedure OnAfterValidateFDim10(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -291,7 +291,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateFDim10_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Purchase Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Purchase Type', false, false)]
     local procedure OnAfterValidatePurchaseType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -301,7 +301,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidatePurchaseType_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Ingredient', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Ingredient', false, false)]
     local procedure OnAfterValidateIngredient(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -311,7 +311,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateIngredient_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Depository Item', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Depository Item', false, false)]
     local procedure OnAfterValidateDepositoryItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -321,7 +321,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateDepositoryItem_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'No Check Unit Cost necessary', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'No Check Unit Cost necessary', false, false)]
     local procedure OnAfterValidateNoCheckUnitCostNecessary(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -331,7 +331,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateNoCheckUnitCostNecessary_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Webshop Item', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Webshop Item', false, false)]
     local procedure OnAfterValidateWebshopItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -341,7 +341,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateWebshopItem_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Retail Consigment Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Retail Consigment Type', false, false)]
     local procedure OnAfterValidateRetailConsigmentType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -351,7 +351,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateRetailConsigmentType_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Item Category Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Item Category Code', false, false)]
     local procedure OnAfterValidateItemCategoryCode(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -361,7 +361,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateItemCategoryCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnAfterValidateEvent', 'Vendor No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Vendor No.', false, false)]
     local procedure OnAfterValidateVendorNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
@@ -371,7 +371,7 @@ codeunit 5407812 T_27_Item_EH
         ItemFunctions_LC.OnAfterValidateVendorNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 27, 'OnBeforeValidateEvent', 'Base Unit of Measure', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnBeforeValidateEvent', 'Base Unit of Measure', false, false)]
     local procedure OnBeforeValidateBaseUnitOfMeasure(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";

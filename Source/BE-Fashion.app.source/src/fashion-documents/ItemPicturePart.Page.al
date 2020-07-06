@@ -17,13 +17,15 @@ page 5232583 "Item Picture Part"
         {
             field(Picture; Picture)
             {
+                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the picture of the item.';
             }
             field(NoOfPicturesText; NoOfPicturesText_G)
             {
+                ApplicationArea = All;
                 ShowCaption = false;
-                ToolTip = 'Specifies the no. of pictures assigned to the item.';
+                ToolTip = 'Specifies the number of pictures assigned to the item.';
 
                 trigger OnDrillDown()
                 begin
@@ -111,7 +113,7 @@ page 5232583 "Item Picture Part"
     local procedure GetNoOfPicturesText(): Text
     var
         FashionDocument_LT: Record "Fashion Document";
-        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1';
+        NoOfPicturesTextLbl: Label 'Fashion Documents: %1', Comment = '%1';
     begin
 
         // Get no. of pictures for current item
@@ -129,17 +131,19 @@ page 5232583 "Item Picture Part"
         // Get image for item
         if UserHideAttachment_G then
             exit;
-        // Show MediaSet field from item
-        if IsNullGuid(Rec.Picture.MediaId()) then begin
-            // Use fashion documents if item has no image
-            FashionDocument_LT.Reset();
-            FashionDocument_LT.SetRange("Source Table", Database::Item);
-            FashionDocument_LT.SetRange("Source Field 1", "No.");
-            FashionDocument_LT.SetRange("Default Picture", true);
+        // Show MediaSet field from item - bugged in bc16
+        // if IsNullGuid(Rec.Picture.MediaId()) then begin
+        //     // Use fashion documents if item has no image on own record
+        //     Clear(Picture);
 
-            if FashionDocument_LT.FindFirst() then
-                Rec.Picture.Insert(FashionDocument_LT.Media.MediaId());
-        end;
+        //     FashionDocument_LT.Reset();
+        //     FashionDocument_LT.SetRange("Source Table", Database::Item);
+        //     FashionDocument_LT.SetRange("Source Field 1", "No.");
+        //     FashionDocument_LT.SetRange("Default Picture", true);
+
+        //     if FashionDocument_LT.FindFirst() then
+        //         Picture.Insert(FashionDocument_LT.Media.MediaId());
+        // end;
     end;
 
     local procedure OpenFashionDocumentsForColoursAssigned()

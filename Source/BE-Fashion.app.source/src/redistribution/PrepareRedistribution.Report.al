@@ -137,6 +137,7 @@ report 5079270 "Prepare Redistribution"
                     Caption = 'Options';
                     field("Distrib. Key"; DistribKey_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Distribution Key';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -156,26 +157,32 @@ report 5079270 "Prepare Redistribution"
                     }
                     field(DeleteOld; DeleteOld_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Delete old Proposal_Gs?';
                     }
                     field(BlockedItem; BlockedItem_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Redistribute blocked items?';
                     }
                     field(RedistrCentral; RedistrCentral_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Redistribute from central warehouse?';
                     }
                     field(RedistrSurplus; RedistrSurplus_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Redistribute surplus?';
                     }
                     field(RedistrBranch; RedistrBranch_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Redistribute from branches?';
                     }
                     field(SurplusBack; SurplusBack_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Get back surplus?';
                     }
                 }
@@ -237,7 +244,7 @@ report 5079270 "Prepare Redistribution"
         RedistrCentral_G: Boolean;
         RedistrSurplus_G: Boolean;
         SurplusBack_G: Boolean;
-        
+
     [Scope('OnPrem')]
     procedure DefDoc(RedistrDoc_PT: Record "Redistribution Document")
     begin
@@ -370,7 +377,7 @@ report 5079270 "Prepare Redistribution"
                 RedistrRank_GT.Ranking := Rank_G;
                 RedistrRank_GT.Modify();
             until RedistrRank_GT.Next() = 0;
-        
+
         RedistrRequire_GT.Reset();
         RedistrRequire_GT.SetRange("Document No.", RedistrDoc_GT."No.");
         RedistrRequire_GT.SetRange("Item No.", Item."No.");
@@ -532,7 +539,7 @@ report 5079270 "Prepare Redistribution"
                                                 RedistrFromTo_GT."Redistribution (Quantity)" := RedistrFromTo_GT."Redistribution (Quantity)" + RestAvailable_G
                                             else
                                                 RedistrFromTo_GT."Redistribution (Quantity)" := RedistrFromTo_GT."Redistribution (Quantity)" + RestRequired_G;
-                                            
+
                                             RedistrFromTo_GT.Modify();
                                         end else begin
                                             RedistrFromTo_GT.Init();

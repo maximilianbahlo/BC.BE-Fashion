@@ -10,32 +10,36 @@ table 5407710 "EDI Export Handler"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = ' ,Create,Export,Processed,Canceled';
             OptionMembers = " ",Create,Export,Processed,Canceled;
         }
         field(3; "EDI Document Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Document Type';
             OptionCaption = ' ,OUT PRICAT,OUT ORDERS,OUT SLSRPT,OUT INVRPT,OUT ORDRSP,OUT DESADV,OUT INVOIC';
             OptionMembers = " ","OUT PRICAT","OUT ORDERS","OUT SLSRPT","OUT INVRPT","OUT ORDRSP","OUT DESADV","OUT INVOIC";
         }
         field(4; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
         }
-        field(5; "Source Subtype"; Option)
+        field(5; "Source Subtype"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(6; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             TableRelation = IF ("Source Type" = CONST(38)) "Purchase Header"."No." WHERE("Document Type" = FIELD("Source Subtype"),
                                                                                         "No." = FIELD("Source No."))
@@ -44,24 +48,29 @@ table 5407710 "EDI Export Handler"
         }
         field(7; "EDI Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Source Type';
         }
         field(8; "EDI Source Subtype"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Source Subtype';
             OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
             OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(9; "EDI Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Source No.';
         }
         field(1000; "Has Error"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Has Error';
         }
         field(1001; "Error Text"; Text[250])
         {
+
             CalcFormula = Lookup ("EDI Error Codes Assigned"."Error Description" WHERE("Source Type" = CONST(5407710),
                                                                                        "Source Line No." = FIELD("Entry No.")));
             Caption = 'Error Text';
@@ -70,6 +79,7 @@ table 5407710 "EDI Export Handler"
         }
         field(1002; "Cancel User"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cancel User';
         }
     }

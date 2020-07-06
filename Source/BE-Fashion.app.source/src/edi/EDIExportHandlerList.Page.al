@@ -15,30 +15,48 @@ page 5407768 "EDI Export Handler List"
             {
                 field("Entry No."; "Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry No.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("EDI Document Type"; "EDI Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Document Type.';
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                 }
                 field("Source Subtype"; "Source Subtype")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Subtype.';
                 }
                 field("Source No."; "Source No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
                 }
                 field("Has Error"; "Has Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; "Error Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
                 }
                 field("Cancel User"; "Cancel User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the cancelling User.';
                 }
             }
         }
@@ -46,6 +64,7 @@ page 5407768 "EDI Export Handler List"
         {
             part("EDI Error FactBox"; "EDI Error Codes Assgined")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Error FactBox';
                 SubPageLink = "Source Type" = CONST(71552),
                               "Source Line No." = FIELD("Entry No.");
@@ -59,7 +78,9 @@ page 5407768 "EDI Export Handler List"
         {
             action("Start Create Documents")
             {
+                ApplicationArea = All;
                 Caption = 'Create Export Documents';
+                Tooltip = 'Create Export Documents';
                 Image = CreateDocument;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -78,7 +99,9 @@ page 5407768 "EDI Export Handler List"
             }
             action("Start Export Documents")
             {
+                ApplicationArea = All;
                 Caption = 'Export Documents';
+                Tooltip = 'Export Documents';
                 Image = ExportFile;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -97,7 +120,9 @@ page 5407768 "EDI Export Handler List"
             }
             action("Delete Export Entries with Errors")
             {
-                Caption = 'Delete Export Entries with Erorr';
+                ApplicationArea = All;
+                Caption = 'Delete Export Entries with Error';
+                Tooltip = 'Delete Export Entries with Error';
                 Image = DeleteQtyToHandle;
 
                 trigger OnAction()
@@ -117,7 +142,9 @@ page 5407768 "EDI Export Handler List"
         {
             action("Assigned Documents")
             {
-                Caption = 'zugehörige Belege öffnen';
+                ApplicationArea = All;
+                Caption = 'Open Assigned Documents';
+                Tooltip = 'Open Assigned Documents';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -131,7 +158,9 @@ page 5407768 "EDI Export Handler List"
             }
             action("Source Document")
             {
-                Caption = 'Ursprungsbeleg öffnen';
+                ApplicationArea = All;
+                Caption = 'Open Source Document';
+                Tooltip = 'Open Source Document';
                 Image = OpenWorksheet;
                 Promoted = true;
                 PromotedCategory = Process;

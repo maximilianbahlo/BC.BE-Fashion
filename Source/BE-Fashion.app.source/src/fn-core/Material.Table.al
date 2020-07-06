@@ -14,35 +14,42 @@ table 5138681 Material
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(3; "Function"; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Function';
         }
         field(4; "Date of Change"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date of Change';
         }
         field(5; "Class of Material"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Class of Material';
             TableRelation = "Material Class";
         }
         field(12; "Ingredient Content"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ingredient Content';
             TableRelation = "Ingredient Content";
         }
         field(13; "Nos. Description Lines"; Integer)
         {
+
             CalcFormula = Count ("Material Description" WHERE("Source Code" = FIELD(Code),
                                                               Type = CONST(Material)));
             Caption = 'Nos. Description Lines';
@@ -51,6 +58,7 @@ table 5138681 Material
         }
         field(20; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
         }

@@ -16,6 +16,7 @@ table 5407531 "Phys. Inventory Management"
     {
         field(1; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             NotBlank = true;
             TableRelation = Location;
@@ -34,6 +35,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(3; "Location Name"; Text[100])
         {
+
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Description = 'USC 19.03.15';
@@ -42,6 +44,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(4; "Phys. Inventory Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Date';
             NotBlank = true;
 
@@ -52,6 +55,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(5; "Phys. Inventory Date Precision"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Date Precision';
             OptionCaption = ' ,Morning,Evening';
             OptionMembers = " ",Morning,Evening;
@@ -63,6 +67,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(6; "Phys. Inventory Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Type';
             OptionCaption = 'Phys. Inventory,Inventory Adjustment';
             OptionMembers = "Phys. Inventory","Inventory Adjustment";
@@ -74,11 +79,13 @@ table 5407531 "Phys. Inventory Management"
         }
         field(7; "Phys. Inventory Posted"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Posted';
             Editable = false;
         }
         field(9; "Phys. Inventory Expected"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Item Journal Line"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
                                                                              "Journal Template Name" = FIELD("Journal Template Name"),
@@ -96,6 +103,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(10; "Journal Template Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Journal Template Name';
             Editable = false;
             TableRelation = "Item Journal Template";
@@ -107,6 +115,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(11; "Journal Batch Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Journal Template Name"));
 
@@ -117,6 +126,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(12; "Journal Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Journal Created';
             Editable = false;
 
@@ -127,6 +137,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(13; "Phys. Inventory Date Confirmed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Date Confirmed';
 
             trigger OnValidate()
@@ -144,6 +155,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(14; "Brand Filter"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand Filter';
 
             trigger OnValidate()
@@ -154,6 +166,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(15; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = '10 -> 20';
 
@@ -164,6 +177,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(16; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
@@ -175,6 +189,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(17; "POS Data imported"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'POS Data imported';
             Description = 'BEDAV OL CZ 06.08.14 Caption angepasst';
 
@@ -185,6 +200,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(18; "Has Error"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Has Error';
             Editable = false;
 
@@ -195,6 +211,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(19; "In-Transit"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'In-Transit';
             Editable = false;
 
@@ -205,6 +222,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(20; "Phys. Inventory Actual"; Decimal)
         {
+
             CalcFormula = Sum ("Item Journal Line"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                   "Journal Template Name" = FIELD("Journal Template Name"),
                                                                                   "Journal Batch Name" = FIELD("Journal Batch Name"),
@@ -216,6 +234,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(21; "Document No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
@@ -227,6 +246,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(23; "Phys. Inventory Checked"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Checked';
 
             trigger OnValidate()
@@ -243,6 +263,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(24; "POS Data assigned to Journal"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'POS Data assigned to Journal';
 
             trigger OnValidate()
@@ -252,16 +273,19 @@ table 5407531 "Phys. Inventory Management"
         }
         field(25; "Qty. In-Transit Calculated"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. In-Transit Calculated';
         }
         field(26; "Posted Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Document No.';
             Description = 'BEDAV SF 22.04.15';
             Editable = false;
         }
         field(50; "Purchasing Area Filter"; Code[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchasing Area Filter';
 
             trigger OnValidate()
@@ -272,6 +296,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(51; "Purchasing Group Filter"; Code[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchasing Group Filter';
 
             trigger OnValidate()
@@ -282,6 +307,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(54; "Item Filter"; Code[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Filter';
 
             trigger OnLookup()
@@ -302,6 +328,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(100; "Posted Qty. Expected"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Phys. Inventory Ledger Entry"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                         "Journal Batch Name" = FIELD("Journal Batch Name"),
@@ -313,6 +340,7 @@ table 5407531 "Phys. Inventory Management"
         }
         field(101; "Posted Qty. Actual"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Phys. Inventory Ledger Entry"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                              "Journal Batch Name" = FIELD("Journal Batch Name"),
@@ -324,59 +352,70 @@ table 5407531 "Phys. Inventory Management"
         }
         field(102; "Phys. Inventory Loss (Sales)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Phys. Inventory Loss (Sales)';
             Editable = false;
         }
         field(103; "Phys. Inventory Rate (Purch.)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Phys. Inventory Rate (Purch.)';
             Editable = false;
         }
         field(104; "Valuation Starting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Valuation Starting Date';
             Editable = false;
         }
         field(105; "Valuation Ending Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Valuation Ending Date';
             Editable = false;
         }
         field(106; "Phys. Inventory Loss (Purch.)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Phys. Inventory Loss (Purch.)';
             Editable = false;
         }
         field(107; "Realized Calculation"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Realized Calculation';
             Editable = false;
         }
         field(108; "Turnover (Cost Amount)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Turnover (Cost Amount)';
             Editable = false;
         }
         field(109; "Turnover (Gross Sales Amount)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Turnover (Gross Sales Amount)';
             Editable = false;
         }
         field(110; "Deviance Amount (Cost Amount)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Deviance Amount (Cost Amount)';
             Editable = false;
         }
         field(111; "Deviance Amount (Gross Sales)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Deviance Amount (Gross Sales)';
             Editable = false;
         }
         field(200; "To Post by Scheduler"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'To Post by Scheduler';
 
             trigger OnValidate()
@@ -408,30 +447,36 @@ table 5407531 "Phys. Inventory Management"
         }
         field(201; "Processed by Scheduler"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Processed by Scheduler';
         }
         field(202; "Scheduler Processing Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Scheduler Processing Date';
             Editable = false;
         }
         field(203; "Last Modification Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
             Editable = false;
         }
         field(204; "Last Modification Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
             Editable = false;
         }
         field(205; "Last Modification by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Modification by User';
             Description = 'beterna USC 06.04.18 Code20 => Code50';
         }
         field(5079200; "Not Finish Recording exists"; Boolean)
         {
+
             CalcFormula = Exist ("Phys. Invt. Record Header" WHERE("Order No." = FIELD("Document No."),
                                                                    Status = FILTER(<> Finished)));
             Caption = 'Not Finish Recording exists';

@@ -7,7 +7,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7000, 'OnAfterFindSalesLinePrice', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnAfterFindSalesLinePrice', '', false, false)]
     local procedure OnAfterFindSalesLinePrice_FN(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var SalesPrice: Record "Sales Price"; var ResourcePrice: Record "Resource Price"; CalledByFieldNo: Integer)
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -17,7 +17,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
         SalesPriceCalcFunctions_LC.SetSuggestedRetailPrice(SalesLine, SalesPrice, CalledByFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7000, 'OnBeforeSalesLinePriceExists', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnBeforeSalesLinePriceExists', '', false, false)]
     local procedure OnBeforeSalesLinePriceExists_FN(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var TempSalesPrice: Record "Sales Price" temporary; Currency: Record Currency; CurrencyFactor: Decimal; StartingDate: Date; Qty: Decimal; QtyPerUOM: Decimal; ShowAll: Boolean; var InHandled: Boolean)
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -27,7 +27,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
         SalesPriceCalcFunctions_LC.FindSalesPriceWithShipmentDate(SalesLine, SalesHeader, TempSalesPrice, Currency, CurrencyFactor, StartingDate, Qty, QtyPerUOM, ShowAll, InHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7000, 'OnBeforeSalesLineLineDiscExists', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnBeforeSalesLineLineDiscExists', '', false, false)]
     local procedure OnBeforeSalesLineLineDiscExists_FN(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var TempSalesLineDisc: Record "Sales Line Discount" temporary; StartingDate: Date; Qty: Decimal; QtyPerUOM: Decimal; ShowAll: Boolean; var IsHandled: Boolean)
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -37,7 +37,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
         SalesPriceCalcFunctions_LC.FindSalesLineDiscWithShipmentDate(SalesLine, SalesHeader, TempSalesLineDisc, StartingDate, Qty, QtyPerUOM, ShowAll, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7000, 'OnAfterGetSalesLinePrice', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnAfterGetSalesLinePrice', '', false, false)]
     local procedure OnAfterGetSalesLinePrice_FN(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var TempSalesPrice: Record "Sales Price" temporary)
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -47,7 +47,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
         SalesPriceCalcFunctions_LC.CheckIfPriceIsValidForShipmentDate(SalesHeader, SalesLine, TempSalesPrice);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7000, 'OnAfterGetSalesLineLineDisc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnAfterGetSalesLineLineDisc', '', false, false)]
     local procedure OnAfterGetSalesLineLineDisc_FN(var SalesLine: Record "Sales Line"; var SalesLineDiscount: Record "Sales Line Discount")
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -57,7 +57,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
         SalesPriceCalcFunctions_LC.CheckIfDiscountIsValidForShipmentDate(SalesLine, SalesLineDiscount);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7000, 'OnBeforeFindSalesLineLineDisc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnBeforeFindSalesLineLineDisc', '', false, false)]
     local procedure OnBeforeFindSalesLineLineDisc_FN(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -67,7 +67,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
         SalesLineFunctions_LC.SetWholeDiscountOnSalesLine(SalesLine, SalesHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7000, 'OnBeforeFindItemJnlLinePrice', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnBeforeFindItemJnlLinePrice', '', false, false)]
     local procedure OnBeforeFindItemJnlLinePrice_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -75,13 +75,13 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
         SalesPriceCalcFunctions_LC.FindItemJnlLinePrice_FN(ItemJournalLine, CalledByFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7000, 'OnBeforeFindSalesPrice', '', false, false)]
-    local procedure OnBeforeFindSalesPrice_FN(var ToSalesPrice: Record "Sales Price"; var FromSalesPrice: Record "Sales Price"; var QtyPerUOM: Decimal; var Qty: Decimal; var CustNo: Code[20]; var ContNo: Code[20]; var CustPriceGrCode: Code[10]; var CampaignNo: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var UOM: Code[10]; var CurrencyCode: Code[10]; var StartingDate: Date; var ShowAll: Boolean)
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnBeforeFindSalesPrice', '', false, false)]
+    // local procedure OnBeforeFindSalesPrice_FN(var ToSalesPrice: Record "Sales Price"; var FromSalesPrice: Record "Sales Price"; var QtyPerUOM: Decimal; var Qty: Decimal; var CustNo: Code[20]; var ContNo: Code[20]; var CustPriceGrCode: Code[10]; var CampaignNo: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var UOM: Code[10]; var CurrencyCode: Code[10]; var StartingDate: Date; var ShowAll: Boolean)
     // var
     //     SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
-    begin
+    // begin
         // Use FN Retail Price Group as default.
         // SalesPriceCalcFunctions_LC.SetRetailCustPriceGroupAsDefault(CustPriceGrCode);
-    end;
+    // end;
 }
 

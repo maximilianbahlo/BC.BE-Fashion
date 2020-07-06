@@ -7,7 +7,7 @@ codeunit 5407795 C_12_GenJnlLinePostLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 12, 'OnAfterInsertDtldCustLedgEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Line", 'OnAfterInsertDtldCustLedgEntry', '', false, false)]
     local procedure OnAfterInsertDtldCustLedgEntry(var DtldCustLedgEntry: Record "Detailed Cust. Ledg. Entry"; GenJournalLine: Record "Gen. Journal Line"; DtldCVLedgEntryBuffer: Record "Detailed CV Ledg. Entry Buffer"; Offset: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";

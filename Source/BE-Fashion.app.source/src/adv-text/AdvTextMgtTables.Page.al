@@ -12,6 +12,8 @@ page 5232640 "Adv. Text Mgt. Tables"
             {
                 field("Table No."; "Table No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Table No.';
 
                     trigger OnValidate()
                     begin
@@ -20,18 +22,26 @@ page 5232640 "Adv. Text Mgt. Tables"
                 }
                 field(TableCaption; TableCaption_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Table Caption.';
                     Caption = 'Table Caption';
                     Editable = false;
                     Enabled = false;
                 }
                 field(Sale; Sale)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sale.';
                 }
                 field(Purchase; Purchase)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase.';
                 }
                 field(Service; Service)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Service.';
                 }
             }
         }
@@ -39,9 +49,11 @@ page 5232640 "Adv. Text Mgt. Tables"
         {
             systempart(Control5079207; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079208; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -52,7 +64,9 @@ page 5232640 "Adv. Text Mgt. Tables"
         {
             action(TextCategories)
             {
+                ApplicationArea = All;
                 Caption = 'Text Categories';
+                Tooltip = 'Text Categories';
                 Image = CheckDuplicates;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -61,7 +75,9 @@ page 5232640 "Adv. Text Mgt. Tables"
             }
             action(AssignTextCategories)
             {
+                ApplicationArea = All;
                 Caption = 'Assign Text Categories';
+                Tooltip = 'Assign Text Categories';
                 Image = AssemblyBOM;
                 Promoted = true;
                 PromotedCategory = Process;

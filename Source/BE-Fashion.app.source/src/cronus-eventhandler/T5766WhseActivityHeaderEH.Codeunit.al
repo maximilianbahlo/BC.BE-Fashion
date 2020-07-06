@@ -9,7 +9,7 @@ codeunit 5407789 T_5766_WhseActivityHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5766, 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Header", 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
@@ -18,7 +18,7 @@ codeunit 5407789 T_5766_WhseActivityHeader_EH
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5766, 'OnBeforeGetUserLocation', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Header", 'OnBeforeGetUserLocation', '', false, false)]
     local procedure OnBeforeGetUserLocation(var LocationCode: Code[10]; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
@@ -27,7 +27,7 @@ codeunit 5407789 T_5766_WhseActivityHeader_EH
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5766, 'OnAfterDeleteWhseActivHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Header", 'OnAfterDeleteWhseActivHeader', '', false, false)]
     local procedure OnAfterDeleteWhseActivHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header")
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
@@ -36,7 +36,7 @@ codeunit 5407789 T_5766_WhseActivityHeader_EH
         WMSManagementFunctions_LC.DeleteWhseActivRequest_FN(WarehouseActivityHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5766, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Header", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Warehouse Activity Header"; RunTrigger: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";

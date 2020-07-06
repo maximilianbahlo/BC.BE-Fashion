@@ -7,7 +7,7 @@ codeunit 5407825 P_7002_SalesPrices_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Page, 7002, 'OnClosePageEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Page, Page::"Sales Prices", 'OnClosePageEvent', '', false, false)]
     local procedure OnClosePageEvent_FN(var Rec: Record "Sales Price")
     begin
         // beterna OST 12.01.18

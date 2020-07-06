@@ -156,9 +156,10 @@ table 7317 "Warehouse Receipt Line"
             begin
                 IsHandled := false;
                 OnBeforeValidateQtyToReceive(Rec, IsHandled);
-                if not IsHandled then
-                    if "Qty. to Receive" > "Qty. Outstanding" then
-                        Error(Text002, "Qty. Outstanding");
+                if not OverReceiptProcessing() then
+                    if not IsHandled then
+                        if "Qty. to Receive" > "Qty. Outstanding" then
+                            Error(Text002, "Qty. Outstanding");
 
                 GetLocation("Location Code");
                 if Location."Directed Put-away and Pick" then begin
@@ -342,10 +343,22 @@ table 7317 "Warehouse Receipt Line"
                     "Over-Receipt Quantity" := 0;
                     exit;
                 end;
-                if xRec."Over-Receipt Quantity" = "Over-Receipt Quantity" then
-                    exit;
-                TestField("Over-Receipt Code");
-                Validate(Quantity, Quantity - xRec."Over-Receipt Quantity" + "Over-Receipt Quantity");
+                if CurrFieldNo = FieldNo("Over-Receipt Quantity") then
+                    if xRec."Over-Receipt Quantity" = "Over-Receipt Quantity" then
+                        exit;
+                if CurrFieldNo <> FieldNo("Over-Receipt Code") then begin
+                    if "Over-Receipt Code" = '' then begin
+                        PurchaseLine.Get("Source Subtype", "Source No.", "Source Line No.");
+                        "Over-Receipt Code" := OverReceiptMgt.GetDefaultOverReceiptCode(PurchaseLine);
+                    end;
+                    TestField("Over-Receipt Code");
+                end;
+                if (CurrFieldNo <> FieldNo("Over-Receipt Quantity")) and (CurrFieldNo <> 0) and (CurrFieldNo <> FieldNo("Over-Receipt Code")) then
+                    "Over-Receipt Quantity" += xRec."Over-Receipt Quantity";
+                if (CurrFieldNo = FieldNo("Over-Receipt Quantity")) or (CurrFieldNo = 0) or (CurrFieldNo = FieldNo("Qty. to Receive")) or
+                   (CurrFieldNo = FieldNo("Over-Receipt Code"))
+                then
+                    Validate(Quantity, Quantity - xRec."Over-Receipt Quantity" + "Over-Receipt Quantity");
                 Modify();
                 OverReceiptMgt.UpdatePurchaseLineOverReceiptQuantityFromWarehouseReceiptLine(Rec);
             end;
@@ -354,6 +367,12 @@ table 7317 "Warehouse Receipt Line"
         {
             Caption = 'Over-Receipt Code';
             TableRelation = "Over-Receipt Code";
+
+            trigger OnValidate()
+            begin
+                if ((Rec."Over-Receipt Code" = '') and (xRec."Over-Receipt Code" <> '')) then
+                    Validate("Over-Receipt Quantity", 0);
+            end;
         }
     }
 
@@ -484,6 +503,7 @@ table 7317 "Warehouse Receipt Line"
             if Find('-') then
                 repeat
                     Validate("Qty. to Receive", 0);
+                    OnDeleteQtyToReceiveOnBeforeModify(WhseReceiptLine);
                     Modify;
                 until Next = 0;
         end;
@@ -670,6 +690,17 @@ table 7317 "Warehouse Receipt Line"
         WhseManagement.SetSourceFilterForWhseRcptLine(Rec, SourceType, SourceSubType, SourceNo, SourceLineNo, SetKey);
     end;
 
+    local procedure OverReceiptProcessing(): Boolean
+    var
+        OverReceiptMgt: Codeunit "Over-Receipt Mgt.";
+    begin
+        if not OverReceiptMgt.IsOverReceiptAllowed() or (CurrFieldNo <> FieldNo("Qty. to Receive")) or ("Qty. to Receive" <= "Qty. Outstanding") then
+            exit(false);
+
+        Validate("Over-Receipt Quantity", "Qty. to Receive" - xRec."Qty. to Receive");
+        exit(true);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterOpenItemTrackingLines(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; SecondSourceQtyArray: array[3] of Decimal)
     begin
@@ -702,6 +733,11 @@ table 7317 "Warehouse Receipt Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateOverReceiptQuantity(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CalledByFieldNo: Integer; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDeleteQtyToReceiveOnBeforeModify(var WhseReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
 }

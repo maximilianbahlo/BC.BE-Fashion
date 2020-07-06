@@ -13,15 +13,18 @@ table 5079272 "Redistribution Item"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(3; Description; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Description 2';
             Editable = false;
@@ -29,6 +32,7 @@ table 5079272 "Redistribution Item"
         }
         field(4; "Description 2"; Text[50])
         {
+
             CalcFormula = Lookup (Item."Description 2" WHERE("No." = FIELD("Item No.")));
             Caption = 'Description 2';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
@@ -37,10 +41,12 @@ table 5079272 "Redistribution Item"
         }
         field(5; "Redistribution Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Redistribution Date';
         }
         field(6; Inventory; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item No." = FIELD("Item No.")));
             Caption = 'Inventory';
@@ -50,6 +56,7 @@ table 5079272 "Redistribution Item"
         }
         field(7; "Sales (Quantity)"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Sale),
                                                                                  "Item No." = FIELD("Item No.")));
@@ -60,6 +67,7 @@ table 5079272 "Redistribution Item"
         }
         field(8; "Redistribution (Quantity)"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Redistribution From To"."Redistribution (Quantity)" WHERE("Document No." = FIELD("Document No."),
                                                                                           "Item No." = FIELD("Item No.")));
@@ -70,11 +78,13 @@ table 5079272 "Redistribution Item"
         }
         field(9; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
         field(10; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";

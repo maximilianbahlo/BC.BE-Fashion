@@ -22,16 +22,24 @@ page 5079493 "IN DESADV"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Has Error"; "Has Error")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if document has an error.';
                         Editable = false;
                     }
                     field("Error Text"; "Error Text")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079209)
@@ -39,18 +47,28 @@ page 5079493 "IN DESADV"
                     ShowCaption = false;
                     field("Document created"; "Document created")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; "Document Creation Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; "Document Creation Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Time.';
                     }
                     field("Document No."; "Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document No.';
                     }
                     field("Posted Document No."; "Posted Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Posted Document No.';
                     }
                 }
                 group(Control5079208)
@@ -58,25 +76,36 @@ page 5079493 "IN DESADV"
                     ShowCaption = false;
                     field("Record Key"; "Record Key")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Record Key.';
                         Editable = false;
                     }
                     field("Message Name"; "Message Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Name.';
                         Editable = false;
                     }
                     field("ID Receiver"; "ID Receiver")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Receiver ID.';
                     }
                     field("Receiver Name"; "Receiver Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Receiver Name.';
                     }
                     field("ID Sender"; "ID Sender")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sender ID.';
                     }
                 }
             }
             part(Control1000000042; "IN DESADV Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
             group("Internal Fields")
@@ -84,25 +113,39 @@ page 5079493 "IN DESADV"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
                 field("EDI Partner Description"; "EDI Partner Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Vendor (internal)"; "GLN Vendor (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("GLN Participant Name"; "GLN Participant Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Participant Name.';
                 }
                 field("Delivery Receipt No. (int.)"; "Delivery Receipt No. (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Receipt No. (internal).';
                 }
                 field("Delivery Receipt Date (int.)"; "Delivery Receipt Date (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Receipt Date (internal).';
                 }
                 field("Buy-from Vendor No."; "Buy-from Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor No.';
                     Editable = false;
                 }
             }
@@ -116,18 +159,26 @@ page 5079493 "IN DESADV"
                 Editable = false;
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Import Date"; "Import Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; "Import Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                     Editable = false;
                 }
             }
@@ -136,6 +187,7 @@ page 5079493 "IN DESADV"
         {
             part("EDI Sender Information"; "EDI Participant FactBox")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 Provider = Control1000000042;
                 SubPageLink = GLN = FIELD("GLN Vendor"),
@@ -143,12 +195,14 @@ page 5079493 "IN DESADV"
             }
             part("EDI Error Code Header FactBox"; "EDI Error Codes Assgined")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Error Code Header FactBox';
                 SubPageLink = "Source Type" = CONST(5079481),
                               "Source No." = FIELD("No.");
             }
             part("EDI Error Code Line FactBox"; "EDI Error Codes Assgined")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Error Code Line FactBox';
                 Provider = Control1000000042;
                 SubPageLink = "Source Type" = CONST(5079482),
@@ -157,12 +211,14 @@ page 5079493 "IN DESADV"
             }
             part("EDI Item Information"; "EDI Item Information")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Item Information';
                 Provider = Control1000000042;
                 SubPageLink = Code = FIELD("EAN (internal)");
             }
             part(Control71507; "Fashion Item Detail Part")
             {
+                ApplicationArea = All;
                 Provider = Control1000000042;
                 SubPageLink = "No." = FIELD("Item No. (internal)"),
                               "Variant Filter" = FIELD(FILTER("Variant Code (internal)")),
@@ -170,10 +226,12 @@ page 5079493 "IN DESADV"
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -188,7 +246,9 @@ page 5079493 "IN DESADV"
                 Caption = 'F&unctions';
                 action("Check &IN DESADV")
                 {
+                    ApplicationArea = All;
                     Caption = 'Check &IN DESADV';
+                    Tooltip = 'Check &IN DESADV';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -206,7 +266,9 @@ page 5079493 "IN DESADV"
                 }
                 action("&Verarbeite IN DESADV")
                 {
+                    ApplicationArea = All;
                     Caption = '&Verarbeite IN DESADV';
+                    Tooltip = '&Verarbeite IN DESADV';
                     Image = New;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -224,7 +286,9 @@ page 5079493 "IN DESADV"
                 }
                 action("Create manual Purchase Orders")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create manual Purchase Orders';
+                    Tooltip = 'Create manual Purchase Orders';
                     Image = CreateDocument;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -242,7 +306,9 @@ page 5079493 "IN DESADV"
                 }
                 action("4 - Open Whse. Receipts Assigned")
                 {
+                    ApplicationArea = All;
                     Caption = '4 - Open Whse. Receipts Assigned';
+                    Tooltip = '4 - Open Whse. Receipts Assigned';
                     Image = OpenJournal;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -265,10 +331,10 @@ page 5079493 "IN DESADV"
                 }
                 action("&Beleg manuell archivieren")
                 {
+                    ApplicationArea = All;
                     Caption = '&Beleg manuell archivieren';
+                    Tooltip = '&Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = true;
 
                     trigger OnAction()
                     var
@@ -287,7 +353,9 @@ page 5079493 "IN DESADV"
         {
             action(VERPAC)
             {
+                ApplicationArea = All;
                 Caption = 'VERPAC';
+                Tooltip = 'VERPAC';
                 Image = List;
                 RunObject = Page VERPAC;
                 RunPageLink = "Document No." = FIELD("No.");

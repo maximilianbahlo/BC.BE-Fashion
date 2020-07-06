@@ -94,7 +94,7 @@ codeunit 5138669 "Release Sales Document Fcts."
         // EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP)
         // OUT PRICAT
         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header",
-                                                    SalesHeader_LT."Document Type",
+                                                    SalesHeader_LT."Document Type".AsInteger(),
                                                     SalesHeader_LT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
                                                     EDIExportHandler_LT,
@@ -104,7 +104,7 @@ codeunit 5138669 "Release Sales Document Fcts."
 
         // OUT ORDRSP
         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header",
-                                                    SalesHeader_LT."Document Type",
+                                                    SalesHeader_LT."Document Type".AsInteger(),
                                                     SalesHeader_LT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP",
                                                     EDIExportHandler_LT,
@@ -197,9 +197,9 @@ codeunit 5138669 "Release Sales Document Fcts."
 
         Clear(ICPostingMgt_LC);
         if Release_P then
-            ICPostingMgt_LC.CreateICInboxOutboxItemChargeAss(1, SalesHeader_PT."Document Type", SalesHeader_PT."No.", 0)
+            ICPostingMgt_LC.CreateICInboxOutboxItemChargeAss(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", 0)
         else
-            ICPostingMgt_LC.DeleteICItemChargeAssignment(1, SalesHeader_PT."Document Type", SalesHeader_PT."No.", 0);
+            ICPostingMgt_LC.DeleteICItemChargeAssignment(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", 0);
     end;
 
     [Scope('OnPrem')]

@@ -15,13 +15,19 @@ page 5407756 "EDI Error Codes Assgined"
             {
                 field("Entry No."; "Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry No.';
                 }
                 field("Error Code"; "Error Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Code.';
                     Visible = false;
                 }
                 field("Error Description"; "Error Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Description.';
                 }
             }
         }

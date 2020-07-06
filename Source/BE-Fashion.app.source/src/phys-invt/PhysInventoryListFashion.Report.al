@@ -271,6 +271,7 @@ report 5079376 "Phys. Inventory List Fashion"
                     Caption = 'Options';
                     field("Show Calculate Quantity"; ShowCalculateQuantity_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Quantity (Calculated)';
                     }
                 }

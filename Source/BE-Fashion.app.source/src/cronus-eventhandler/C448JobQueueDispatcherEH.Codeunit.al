@@ -5,7 +5,7 @@ codeunit 5232624 C_448_JobQueueDispatcher_EH
         
     end;
     
-    [EventSubscriber(ObjectType::Codeunit, 448, 'OnBeforeCalcNextRunTimeForRecurringJob', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Queue Dispatcher", 'OnBeforeCalcNextRunTimeForRecurringJob', '', false, false)]
     local procedure OnBeforeCalcNextRunTimeForRecurringJob_FN(JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime; var NewRunDateTime: DateTime; var IsHandled: Boolean)
     var
         JobQueueFunctions_LC: Codeunit "Job Queue Functions";

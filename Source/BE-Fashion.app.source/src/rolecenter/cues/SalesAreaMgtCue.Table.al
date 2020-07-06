@@ -8,32 +8,35 @@ table 5232731 "Sales Area Mgt. Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(20; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
-        field(100; "Printjobs - All"; Integer)
+        field(100; "Label Print Jobs - All"; Integer)
         {
-            BlankZero = true;
-            CalcFormula = Count (Printjob);
-            Caption = 'Printjobs - All';
+            CalcFormula = Count ("Label Print Job Header");
+            Caption = 'Label Print Jobs - All';
+            Description = 'beterna THK 17.04.20';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(101; "Printjobs - Open"; Integer)
+        field(101; "Label Print Jobs - To Print"; Integer)
         {
-            BlankZero = true;
-            CalcFormula = Count (Printjob WHERE("Yet To Print" = FILTER(> 0)));
-            Caption = 'Printjobs - Open';
+            CalcFormula = Count ("Label Print Job Header" WHERE(Status = CONST(Released)));
+            Caption = 'Label Print Jobs - To Print';
+            Description = 'beterna THK 17.04.20';
             Editable = false;
             FieldClass = FlowField;
         }
         field(102; "Distribution - All"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Distribution Header Purchase");
             Caption = 'Distribution - All';
@@ -42,6 +45,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(103; "Distribution - Open"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Distribution Header Purchase" WHERE(Stored = CONST(false)));
             Caption = 'Distribution - Open';
@@ -50,6 +54,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(104; "Replenishment - From Location"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Replenishment Header" WHERE("Type of Replenishment" = CONST("From Location")));
             Caption = 'Replenishment - From Location';
@@ -58,6 +63,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(105; "Replenishment - Reorder"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Replenishment Header" WHERE("Type of Replenishment" = FILTER(<> "From Location")));
             Caption = 'Replenishment - Reorder';
@@ -66,6 +72,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(106; "Price Management - Open"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Price Management" WHERE(Status = CONST(Open)));
             Caption = 'Price Management - Open';
@@ -74,6 +81,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(107; "Price Management - Released"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Price Management" WHERE(Status = CONST(Released)));
             Caption = 'Price Management - Released';
@@ -82,6 +90,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(108; "Price Management - Posted"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Posted Price Management");
             Caption = 'Price Management - Posted';
@@ -90,6 +99,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(111; "NOS Items"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count (Item WHERE(NOS = CONST(true)));
             Caption = 'NOS Items';
@@ -98,6 +108,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(112; "NOS-Item-Colours"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Colours Assigned" WHERE(NOS = CONST(true)));
             Caption = 'NOS-Item-Colours';
@@ -106,6 +117,7 @@ table 5232731 "Sales Area Mgt. Cue"
         }
         field(113; "NOS-Locations"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count (Location WHERE("Replenishment from Location" = FILTER(<> '')));
             Caption = 'NOS-Locations';

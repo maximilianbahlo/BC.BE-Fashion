@@ -14,29 +14,35 @@ table 5232715 "Picking Proposal Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Picking Proposal Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(5; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(6; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
@@ -103,55 +109,63 @@ table 5232715 "Picking Proposal Line"
         }
         field(7; "EAN-Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'EAN-Code';
             TableRelation = EAN;
             ValidateTableRelation = false;
         }
         field(10; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(16; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(17; "Size Run Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(19; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run Code"));
         }
         field(20; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
-        field(21; "Source Subtype"; Option)
+        field(21; "Source Subtype"; Enum "Sales Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(22; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(23; "Source Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
             Editable = false;
         }
         field(24; "Source Document"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Document';
             Editable = false;
             OptionCaption = ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer';
@@ -159,6 +173,7 @@ table 5232715 "Picking Proposal Line"
         }
         field(25; "Source Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Quantity';
             DecimalPlaces = 0 : 5;
@@ -166,39 +181,46 @@ table 5232715 "Picking Proposal Line"
         }
         field(26; "Outst. Qty. in Whse. Shipment"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Outst. Qty. in Whse. Shipment';
             DecimalPlaces = 0 : 5;
         }
         field(27; "Qty. not allocated"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. not allocated';
             DecimalPlaces = 0 : 5;
         }
         field(28; "Sell-to Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
             Editable = false;
             TableRelation = Customer;
         }
         field(29; "Ship-to Country/Region Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Country/Region Code';
             TableRelation = "Country/Region";
         }
         field(30; "Sell-to Customer Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer Name';
         }
         field(31; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
         }
         field(32; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
 
             trigger OnLookup()
@@ -211,36 +233,44 @@ table 5232715 "Picking Proposal Line"
         }
         field(33; Finished; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finished';
             Editable = false;
         }
         field(35; "Order Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Date';
         }
         field(36; "Order Type (variable)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(40; "Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY)';
         }
         field(50; "Amount (LCY) not allocated"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) not allocated';
         }
         field(60; "Ship-to Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
         }
         field(70; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
         }
         field(80; "Item Category Description"; Text[100])
         {
+
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = true;
@@ -248,35 +278,42 @@ table 5232715 "Picking Proposal Line"
         }
         field(81; "Whs. Shipment No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Whs. Shipmentno.';
             TableRelation = "Warehouse Shipment Header";
         }
         field(82; "Whs. Shipment Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Whs. Shipment Line No.';
         }
         field(90; "Quantity man. updated"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity man. updated';
             Description = 'BEDAV USC 29.10.14';
         }
         field(91; "Quantity man. updated from"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity man. updated from';
             Description = 'BEDAV USC 29.10.14';
         }
         field(92; "Quantity man. updated Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity man. updated Date';
             Description = 'BEDAV USC 29.10.14';
         }
         field(93; "Quantity man. updated Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity man. updated Time';
             Description = 'BEDAV USC 29.10.14';
         }
         field(94; "Quantity man. updated OrigQty"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity man. updated orig. Qty';
             DecimalPlaces = 0 : 2;
@@ -285,20 +322,24 @@ table 5232715 "Picking Proposal Line"
         }
         field(100; "Customer Block Reason Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Customer Block Reason Code';
             Description = 'BEDAV FD 26.01.17';
             TableRelation = "Customer Block Reason";
         }
         field(1000; "To Delete"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'To Delete';
         }
         field(1001; "To Show"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'To Show';
         }
         field(1002; "To Process"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'To Process';
         }
     }

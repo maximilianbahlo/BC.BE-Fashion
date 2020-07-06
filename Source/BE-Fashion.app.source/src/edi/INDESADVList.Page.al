@@ -22,70 +22,114 @@ page 5079495 "IN DESADV List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Has Error"; "Has Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; "Error Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
                 }
                 field("Document created"; "Document created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Document has been created.';
                     Caption = 'Document created';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("Posted Document No."; "Posted Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posted Document No.';
                 }
                 field("Import Date"; "Import Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; "Import Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
                 }
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                 }
                 field("EDI Partner Description"; "EDI Partner Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Description.';
                 }
                 field("Buy-from Vendor No."; "Buy-from Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor No.';
                 }
                 field("Delivery Receipt Date (int.)"; "Delivery Receipt Date (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Receipt Date (internal).';
                 }
                 field("Delivery Receipt No. (int.)"; "Delivery Receipt No. (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Receipt No. (internal).';
                 }
                 field("GLN Vendor (internal)"; "GLN Vendor (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("GLN Participant Name"; "GLN Participant Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Participant Name.';
                 }
                 field("Record Key"; "Record Key")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; "Message Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; "ID Receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; "Receiver Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; "ID Sender")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender ID.';
                 }
             }
         }
@@ -93,16 +137,19 @@ page 5079495 "IN DESADV List"
         {
             part("EDI Sender Information"; "EDI Participant FactBox")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 SubPageLink = GLN = FIELD("GLN Vendor (internal)"),
                               "Source Type" = CONST(Vendor);
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -114,7 +161,9 @@ page 5079495 "IN DESADV List"
         {
             action("1 - Check &IN DESADV (Selection)")
             {
+                ApplicationArea = All;
                 Caption = '1 - Check &IN DESADV (Selection)';
+                Tooltip = '1 - Check &IN DESADV (Selection)';
                 Image = Approve;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -134,7 +183,9 @@ page 5079495 "IN DESADV List"
             }
             action("2 - &Verarbeite IN DESADV (Selection)")
             {
+                ApplicationArea = All;
                 Caption = '2 - &Verarbeite IN DESADV (Selection)';
+                Tooltip = '2 - &Verarbeite IN DESADV (Selection)';
                 Image = New;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -154,10 +205,10 @@ page 5079495 "IN DESADV List"
             }
             action("Archive Documents manually")
             {
+                ApplicationArea = All;
                 Caption = 'Archive Documents manually';
+                Tooltip = 'Archive Documents manually';
                 Image = DeleteAllBreakpoints;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -175,7 +226,9 @@ page 5079495 "IN DESADV List"
         {
             action(VERPAC)
             {
+                ApplicationArea = All;
                 Caption = 'VERPAC';
+                Tooltip = 'VERPAC';
                 Image = List;
                 RunObject = Page VERPAC;
                 RunPageLink = "Document No." = FIELD("No.");

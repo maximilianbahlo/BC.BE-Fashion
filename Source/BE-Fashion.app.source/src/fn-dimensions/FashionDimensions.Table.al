@@ -10,6 +10,7 @@ table 5079367 "Fashion Dimensions"
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
 
@@ -39,14 +40,17 @@ table 5079367 "Fashion Dimensions"
         }
         field(2; Name; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Code Caption"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code Caption';
         }
         field(4; "Filter Caption"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Filter Caption';
         }
     }

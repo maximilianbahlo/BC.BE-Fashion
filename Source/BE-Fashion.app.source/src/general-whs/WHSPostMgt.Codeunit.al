@@ -18,6 +18,9 @@ codeunit 5232651 "WHS Post Mgt."
     begin
         //prüfen, dass keine Rechnung/Gutschrift/Retoure direkt auf Stellplatz Mengen bucht...
 
+        // Sinn nicht klar: Reklamationen mit Lagerplätzen müssen über WE gebucht werden, da Buchung immer "bin mandatory" am Lagerort prüft.
+        EXIT;
+
         if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice,
                                                   SalesHeader_PT."Document Type"::"Credit Memo",
                                                   SalesHeader_PT."Document Type"::"Return Order"])

@@ -14,31 +14,45 @@ page 5138708 "Model Property"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Property Group"; "Property Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Property Group.';
                     Visible = false;
                 }
                 field("Property Group Description"; "Property Group Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Property Group Description.';
                     Visible = false;
                 }
                 field("Property Group Description 2"; "Property Group Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Property Group Description 2.';
                     Visible = false;
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                     Style = Strong;
                     StyleExpr = TypeEmphasize;
                 }
                 field(Property; Property)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Property.';
                     Style = Strong;
                     StyleExpr = PropertyEmphasize;
 
@@ -49,19 +63,27 @@ page 5138708 "Model Property"
                 }
                 field("Description Property"; "Description Property")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description Property.';
                     Style = Strong;
                     StyleExpr = "Description PropertyEmphasize";
                 }
                 field("Property Class"; "Property Class")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Property Class.';
                     Style = Strong;
                     StyleExpr = "Property ClassEmphasize";
                 }
                 field("Colour Position"; "Colour Position")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Position.';
                 }
                 field(Value; Value)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value.';
                     Style = Strong;
                     StyleExpr = ValueEmphasize;
 
@@ -72,6 +94,8 @@ page 5138708 "Model Property"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
 
@@ -82,13 +106,19 @@ page 5138708 "Model Property"
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                 }
                 field("Controlling finished"; "Controlling finished")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Controlling is finished.';
                     Visible = false;
                 }
                 field("Finishing Date"; "Finishing Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Finishing Date.';
                     Visible = false;
                 }
             }
@@ -97,10 +127,12 @@ page 5138708 "Model Property"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -115,7 +147,9 @@ page 5138708 "Model Property"
                 Caption = 'F&unctions';
                 action("Get &Template")
                 {
+                    ApplicationArea = All;
                     Caption = 'Get &Template';
+                    Tooltip = 'Get &Template';
                     Image = ApplyTemplate;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -138,7 +172,9 @@ page 5138708 "Model Property"
                 }
                 action("Delete empty records")
                 {
+                    ApplicationArea = All;
                     Caption = 'Delete empty records';
+                    Tooltip = 'Delete empty records';
                     Image = Delete;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -156,7 +192,9 @@ page 5138708 "Model Property"
                 }
                 action("Copy properties")
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy properties';
+                    Tooltip = 'Copy properties';
                     Image = Copy;
                     Promoted = true;
                     PromotedCategory = Process;

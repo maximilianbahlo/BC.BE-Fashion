@@ -7,7 +7,7 @@ codeunit 5407810 T_23_Vendor_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 23, 'OnAfterValidateEvent', 'Vendor Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnAfterValidateEvent', 'Vendor Type', false, false)]
     local procedure OnAfterValidateVendorType_FN(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
     var
         VendorTypeMgt_LC: Codeunit "Vendor Type Mgt.";
@@ -15,7 +15,7 @@ codeunit 5407810 T_23_Vendor_EH
         VendorTypeMgt_LC.OnAfterValidateVendorType(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 23, 'OnAfterValidateEvent', 'Factory Certified', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnAfterValidateEvent', 'Factory Certified', false, false)]
     local procedure OnAfterValidateFactoryCertified_FN(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
     var
         VendorTypeMgt_LC: Codeunit "Vendor Type Mgt.";
@@ -23,7 +23,7 @@ codeunit 5407810 T_23_Vendor_EH
         VendorTypeMgt_LC.OnAfterValidateFactoryCertified(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 23, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record Vendor; RunTrigger: Boolean)
     var
         VendorFunctions_LC: Codeunit "Vendor Functions";
@@ -34,7 +34,7 @@ codeunit 5407810 T_23_Vendor_EH
             VendorFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 23, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete_FN(var Rec: Record Vendor; RunTrigger: Boolean)
     var
         VendorFunctions_LC: Codeunit "Vendor Functions";

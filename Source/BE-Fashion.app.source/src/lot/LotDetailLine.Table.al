@@ -9,18 +9,21 @@ table 5079210 "Lot Detail Line"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
         }
         field(2; "Lot Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             NotBlank = true;
             TableRelation = "Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(3; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             NotBlank = true;
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
@@ -44,6 +47,7 @@ table 5079210 "Lot Detail Line"
         }
         field(4; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity';
 
             trigger OnValidate()
@@ -54,29 +58,35 @@ table 5079210 "Lot Detail Line"
         }
         field(5; "Prev. Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Prev. Quantity';
         }
         field(6; Colour; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(7; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(8; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(9; "Size Sequence"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Sequence';
         }
         field(10; "QM Lot Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Type';
             Editable = false;
             OptionCaption = 'Normal Lot,Residual Lot';
@@ -84,11 +94,13 @@ table 5079210 "Lot Detail Line"
         }
         field(11; "Lot Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(12; "Colour Counter"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Counter';
         }
     }

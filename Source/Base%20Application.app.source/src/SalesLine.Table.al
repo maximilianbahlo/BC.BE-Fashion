@@ -509,11 +509,12 @@ table 37 "Sales Line"
                 IsHandled := false;
                 OnValidateDescriptionOnBeforeCannotFindDescrError(Rec, xRec, IsHandled);
                 if not IsHandled then
-                    if ("No." = '') and GuiAllowed and ApplicationAreaMgmtFacade.IsFoundationEnabled then
-                        if "Document Type" in
-                           ["Document Type"::Order, "Document Type"::Invoice, "Document Type"::Quote, "Document Type"::"Credit Memo"]
-                        then
-                            Error(CannotFindDescErr, Type, Description);
+                    if ("No." = '') and GuiAllowed then
+                        if ApplicationAreaMgmtFacade.IsFoundationEnabled then
+                            if "Document Type" in
+                            ["Document Type"::Order, "Document Type"::Invoice, "Document Type"::Quote, "Document Type"::"Credit Memo"]
+                            then
+                                Error(CannotFindDescErr, Type, Description);
             end;
         }
         field(12; "Description 2"; Text[50])
@@ -929,6 +930,9 @@ table 37 "Sales Line"
             trigger OnValidate()
             begin
                 TestStatusOpen();
+                if ("VAT Calculation Type" = "VAT Calculation Type"::"Full VAT") and "Allow Invoice Disc." then
+                    Error(CannotAllowInvDiscountErr, FieldCaption("Allow Invoice Disc."));
+
                 if "Allow Invoice Disc." <> xRec."Allow Invoice Disc." then begin
                     if not "Allow Invoice Disc." then begin
                         "Inv. Discount Amount" := 0;
@@ -1387,6 +1391,8 @@ table 37 "Sales Line"
                 GetSalesHeader();
                 "VAT %" := VATPostingSetup."VAT %";
                 "VAT Calculation Type" := VATPostingSetup."VAT Calculation Type";
+                if "VAT Calculation Type" = "VAT Calculation Type"::"Full VAT" then
+                    Validate("Allow Invoice Disc.", false);
                 "VAT Identifier" := VATPostingSetup."VAT Identifier";
                 "VAT Clause Code" := VATPostingSetup."VAT Clause Code";
 
@@ -2173,15 +2179,9 @@ table 37 "Sales Line"
             end;
 
             trigger OnValidate()
-            var
-                WMSManagement: Codeunit "WMS Management";
             begin
-                if "Bin Code" <> '' then begin
-                    if not IsInbound and ("Quantity (Base)" <> 0) and ("Qty. to Asm. to Order (Base)" = 0) then
-                        WMSManagement.FindBinContent("Location Code", "Bin Code", "No.", "Variant Code", '')
-                    else
-                        WMSManagement.FindBin("Location Code", "Bin Code", '');
-                end;
+                if "Bin Code" <> '' then
+                    CheckBinCodeRelation();
 
                 if "Drop Shipment" then
                     CheckAssocPurchOrder(FieldCaption("Bin Code"));
@@ -3316,6 +3316,7 @@ table 37 "Sales Line"
         LineInvoiceDiscountAmountResetTok: Label 'The value in the Inv. Discount Amount field in %1 has been cleared.', Comment = '%1 - Record ID';
         UnitPriceChangedMsg: Label 'The unit price for %1 %2 that was copied from the posted document has been changed.', Comment = '%1 = Type caption %2 = No.';
         BlockedItemNotificationMsg: Label 'Item %1 is blocked, but it is allowed on this type of document.', Comment = '%1 is Item No.';
+        CannotAllowInvDiscountErr: Label 'The value of the %1 field is not valid when the VAT Calculation Type field is set to "Full VAT".', Comment = '%1 is the name of not valid field';
 
     procedure InitOutstanding()
     begin
@@ -3987,6 +3988,7 @@ table 37 "Sales Line"
         ResCost: Record "Resource Cost";
     begin
         ResCost.Init();
+        OnFindResUnitCostOnAfterInitResCost(Rec, ResCost);
         ResCost.Code := "No.";
         ResCost."Work Type Code" := "Work Type Code";
         CODEUNIT.Run(CODEUNIT::"Resource-Find Cost", ResCost);
@@ -4033,7 +4035,6 @@ table 37 "Sales Line"
 
     local procedure UpdatePrepmtAmounts()
     var
-        RemLineAmountToInvoice: Decimal;
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -4041,6 +4042,21 @@ table 37 "Sales Line"
         if IsHandled then
             exit;
 
+        if SalesHeader."Document Type" <> SalesHeader."Document Type"::Invoice then begin
+            "Prepayment VAT Difference" := 0;
+            if not PrePaymentLineAmountEntered then
+                "Prepmt. Line Amount" := Round("Line Amount" * "Prepayment %" / 100, Currency."Amount Rounding Precision");
+            PrePaymentLineAmountEntered := false;
+        end;
+
+        if not IsTemporary() then
+            CheckPrepmtAmounts();
+    end;
+
+    local procedure CheckPrepmtAmounts()
+    var
+        RemLineAmountToInvoice: Decimal;
+    begin
         if "Prepayment %" <> 0 then begin
             if Quantity < 0 then
                 FieldError(Quantity, StrSubstNo(Text047, FieldCaption("Prepayment %")));
@@ -4048,15 +4064,11 @@ table 37 "Sales Line"
                 FieldError("Unit Price", StrSubstNo(Text047, FieldCaption("Prepayment %")));
         end;
         if SalesHeader."Document Type" <> SalesHeader."Document Type"::Invoice then begin
-            "Prepayment VAT Difference" := 0;
-            if not PrePaymentLineAmountEntered then
-                "Prepmt. Line Amount" := Round("Line Amount" * "Prepayment %" / 100, Currency."Amount Rounding Precision");
             if "Prepmt. Line Amount" < "Prepmt. Amt. Inv." then begin
                 if IsServiceChargeLine() then
                     Error(CannotChangePrepaidServiceChargeErr);
                 FieldError("Prepmt. Line Amount", StrSubstNo(Text049, "Prepmt. Amt. Inv."));
             end;
-            PrePaymentLineAmountEntered := false;
             if "Prepmt. Line Amount" <> 0 then begin
                 RemLineAmountToInvoice :=
                   Round("Line Amount" * (Quantity - "Quantity Invoiced") / Quantity, Currency."Amount Rounding Precision");
@@ -4218,6 +4230,7 @@ table 37 "Sales Line"
                         begin
                             Amount := 0;
                             "VAT Base Amount" := 0;
+                            "Amount Including VAT" := ROUND(CalcLineAmount(), Currency."Amount Rounding Precision");
                         end;
                     "VAT Calculation Type"::"Sales Tax":
                         begin
@@ -4327,6 +4340,22 @@ table 37 "Sales Line"
             if not IsHandled then
                 CustCheckCreditLimit.SalesLineCheck(Rec);
         end;
+    end;
+
+    local procedure CheckBinCodeRelation()
+    var
+        WMSManagement: Codeunit "WMS Management";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckBinCodeRelation(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
+        if not IsInbound() and ("Quantity (Base)" <> 0) and ("Qty. to Asm. to Order (Base)" = 0) then
+            WMSManagement.FindBinContent("Location Code", "Bin Code", "No.", "Variant Code", '')
+        else
+            WMSManagement.FindBin("Location Code", "Bin Code", '');
     end;
 
     local procedure CheckCreditLimitCondition(): Boolean
@@ -4558,7 +4587,13 @@ table 37 "Sales Line"
     procedure ShowDimensions() IsChanged: Boolean
     var
         OldDimSetID: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeShowDimensions(Rec, xRec, IsHandled);
+        if IsHandled then
+            exit;
+
         OldDimSetID := "Dimension Set ID";
         "Dimension Set ID" :=
           DimMgt.EditDimensionSet("Dimension Set ID", StrSubstNo('%1 %2 %3', "Document Type", "Document No.", "Line No."));
@@ -4909,7 +4944,13 @@ table 37 "Sales Line"
         ShareOfVAT: Decimal;
         TotalQtyToAssign: Decimal;
         TotalAmtToAssign: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateItemChargeAssgnt(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         if "Document Type" = "Document Type"::"Blanket Order" then
             exit;
 
@@ -5041,7 +5082,7 @@ table 37 "Sales Line"
         LineAmountToInvoiceDiscounted: Decimal;
         DeferralAmount: Decimal;
     begin
-        if IsUpdateVATOnLinesHandled(SalesHeader, SalesLine, VATAmountLine) then
+        if IsUpdateVATOnLinesHandled(SalesHeader, SalesLine, VATAmountLine, QtyType) then
             exit;
 
         LineWasModified := false;
@@ -5100,7 +5141,7 @@ table 37 "Sales Line"
                                 InvDiscAmount := 0;
 
                             OnUpdateVATOnLinesOnBeforeCalculateAmounts(SalesLine, SalesHeader);
-                            if QtyType = QtyType::General then
+                            if QtyType = QtyType::General then begin
                                 if SalesHeader."Prices Including VAT" then begin
                                     if (VATAmountLine.CalcLineAmount = 0) or ("Line Amount" = 0) then begin
                                         VATAmount := 0;
@@ -5141,8 +5182,11 @@ table 37 "Sales Line"
                                     OnUpdateVATOnLinesOnBeforeCalculateNewAmount(
                                       Rec, SalesHeader, VATAmountLine, TempVATAmountLineRemainder, NewAmount, VATAmount);
                                     NewAmountIncludingVAT := NewAmount + Round(VATAmount, Currency."Amount Rounding Precision");
-                                end
-                            else begin
+                                end;
+                                OnUpdateVATOnLinesOnAfterCalculateNewAmount(
+                                  Rec, SalesHeader, VATAmountLine, TempVATAmountLineRemainder, NewAmountIncludingVAT, VATAmount,
+                                  NewAmount, NewVATBaseAmount);
+                            end else begin
                                 if VATAmountLine.CalcLineAmount = 0 then
                                     VATDifference := 0
                                 else
@@ -5174,6 +5218,7 @@ table 37 "Sales Line"
                               NewAmountIncludingVAT - Round(NewAmountIncludingVAT, Currency."Amount Rounding Precision");
                             TempVATAmountLineRemainder."VAT Amount" := VATAmount - NewAmountIncludingVAT + NewAmount;
                             TempVATAmountLineRemainder."VAT Difference" := VATDifference - "VAT Difference";
+                            OnUpdateVATOnLinesOnBeforeTempVATAmountLineRemainderModify(Rec, TempVATAmountLineRemainder, VATAmount, NewVATBaseAmount);
                             TempVATAmountLineRemainder.Modify();
                         end;
                     end;
@@ -5183,10 +5228,10 @@ table 37 "Sales Line"
         OnAfterUpdateVATOnLines(SalesHeader, SalesLine, VATAmountLine, QtyType);
     end;
 
-    local procedure IsUpdateVATOnLinesHandled(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var VATAmountLine: Record "VAT Amount Line") IsHandled: Boolean
+    local procedure IsUpdateVATOnLinesHandled(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var VATAmountLine: Record "VAT Amount Line"; QtyType: Integer) IsHandled: Boolean
     begin
         IsHandled := FALSE;
-        OnBeforeUpdateVATOnLines(SalesHeader, SalesLine, VATAmountLine, IsHandled);
+        OnBeforeUpdateVATOnLines(SalesHeader, SalesLine, VATAmountLine, IsHandled, QtyType);
         exit(IsHandled);
     end;
 
@@ -5384,7 +5429,7 @@ table 37 "Sales Line"
         if IsHandled then
             exit;
 
-        if Type = Type::Item then
+        if IsInventoriableItem() then
             case true of
                 ("Document Type" in ["Document Type"::Quote, "Document Type"::Order]) and (Quantity >= 0):
                     if Location.RequireShipment("Location Code") then
@@ -5419,7 +5464,13 @@ table 37 "Sales Line"
         WhseSetup: Record "Warehouse Setup";
         ShowDialog: Option " ",Message,Error;
         DialogText: Text[50];
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckWarehouse(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         GetLocation("Location Code");
         if "Location Code" = '' then begin
             WhseSetup.Get();
@@ -5726,6 +5777,7 @@ table 37 "Sales Line"
                         "Cross-Reference No." := ICGLAcc."No.";
                 end;
         end;
+        OnAfterCrossReferenceNoLookUp(Rec);
     end;
 
     local procedure ValidateCrossReferenceNo(ItemCrossReference: Record "Item Cross Reference"; SearchItem: Boolean)
@@ -5936,10 +5988,12 @@ table 37 "Sales Line"
 
         if "Prepmt Amt to Deduct" = 0 then
             LineAmount := Round(QtyToHandle * "Unit Price", Currency."Amount Rounding Precision")
-        else begin
-            LineAmount := Round(Quantity * "Unit Price", Currency."Amount Rounding Precision");
-            LineAmount := Round(QtyToHandle * LineAmount / Quantity, Currency."Amount Rounding Precision");
-        end;
+        else
+            if Quantity <> 0 then begin
+                LineAmount := Round(Quantity * "Unit Price", Currency."Amount Rounding Precision");
+                LineAmount := Round(QtyToHandle * LineAmount / Quantity, Currency."Amount Rounding Precision");
+            end else
+                LineAmount := 0;
 
         if QtyToHandle <> Quantity then
             LineDiscAmount := Round(LineAmount * "Line Discount %" / 100, Currency."Amount Rounding Precision")
@@ -5963,7 +6017,7 @@ table 37 "Sales Line"
         else
             DocType := DocType::Invoice;
 
-        if ("Prepayment %" = 100) and not "Prepayment Line" and ("Prepmt Amt to Deduct" <> 0) then
+        if ("Prepayment %" = 100) and not "Prepayment Line" and ("Prepmt Amt to Deduct" <> 0) and ("Inv. Discount Amount" = 0) then
             if SalesPostPrepayments.PrepmtAmount(Rec, DocType) <= 0 then
                 exit("Prepmt Amt to Deduct");
 
@@ -6003,7 +6057,7 @@ table 37 "Sales Line"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeTestJobPlanningLine(Rec, IsHandled);
+        OnBeforeTestJobPlanningLine(Rec, IsHandled, CurrFieldNo);
         if IsHandled then
             exit;
 
@@ -6090,8 +6144,13 @@ table 37 "Sales Line"
     end;
 
     local procedure SetDefaultItemQuantity()
+    var
+        IsHandled: Boolean;
     begin
-        OnBeforeSetDefaultItemQuantity(Rec);
+        IsHandled := false;
+        OnBeforeSetDefaultItemQuantity(Rec, IsHandled);
+        if IsHandled then
+            exit;
 
         GetSalesSetup();
         if SalesSetup."Default Item Quantity" then begin
@@ -6149,8 +6208,15 @@ table 37 "Sales Line"
         "Prepmt Amt Deducted" := 0;
     end;
 
-    procedure ZeroAmountLine(QtyType: Option General,Invoicing,Shipping): Boolean
+    procedure ZeroAmountLine(QtyType: Option General,Invoicing,Shipping) Result: Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeZeroAmountLine(Rec, QtyType, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         if not HasTypeToFillMandatoryFields() then
             exit(true);
         if Quantity = 0 then
@@ -6452,6 +6518,7 @@ table 37 "Sales Line"
                         "IC Partner Reference" := Resource."IC Partner Purch. G/L Acc. No.";
                     end;
             end;
+        OnAfterUpdateICPartner(Rec, SalesHeader);
     end;
 
     procedure OutstandingInvoiceAmountFromShipment(SellToCustomerNo: Code[20]): Decimal
@@ -6655,7 +6722,7 @@ table 37 "Sales Line"
         if (FieldNumber = FieldNo("Line Discount Amount")) and ("Line Discount Amount" = 0) then
             exit;
         DiscountNotificationMgt.NotifyAboutMissingSetup(
-          SalesSetup.RecordId, "Gen. Bus. Posting Group",
+          SalesSetup.RecordId, "Gen. Bus. Posting Group", "Gen. Prod. Posting Group",
           SalesSetup."Discount Posting", SalesSetup."Discount Posting"::"Invoice Discounts");
     end;
 
@@ -6729,8 +6796,15 @@ table 37 "Sales Line"
             "VAT %" := 0;
     end;
 
-    procedure ShowDeferrals(PostingDate: Date; CurrencyCode: Code[10]): Boolean
+    procedure ShowDeferrals(PostingDate: Date; CurrencyCode: Code[10]) ReturnValue: Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeShowDeferrals(Rec, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
         exit(
             DeferralUtilities.OpenLineScheduleEdit(
                 "Deferral Code", DeferralUtilities.GetSalesDeferralDocType, '', '',
@@ -6883,10 +6957,16 @@ table 37 "Sales Line"
         exit(true);
     end;
 
-    local procedure CleanPurchaseLineSpecialOrderFields(): Boolean
+    local procedure CleanPurchaseLineSpecialOrderFields() Result: Boolean
     var
         PurchaseLine: Record "Purchase Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCleanPurchaseLineSpecialOrderFields(Rec, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         if PurchaseLine.Get(PurchaseLine."Document Type"::Order, "Special Order Purchase No.", "Special Order Purch. Line No.") then begin
             if PurchaseLine."Qty. Received (Base)" < "Qty. Shipped (Base)" then
                 exit(false);
@@ -7310,12 +7390,22 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckBinCodeRelation(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckItemAvailable(SalesLine: Record "Sales Line"; CalledByFieldNo: Integer; var IsHandled: Boolean; CurrentFieldNo: Integer)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCleanSpecialOrderFieldsAndCheckAssocPurchOrder(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCleanPurchaseLineSpecialOrderFields(SalesLine: Record "Sales Line"; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -7390,7 +7480,12 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeSetDefaultItemQuantity(var SalesLine: Record "Sales Line")
+    local procedure OnBeforeSetDefaultItemQuantity(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowDimensions(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7410,7 +7505,7 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeTestJobPlanningLine(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnBeforeTestJobPlanningLine(var SalesLine: Record "Sales Line"; var IsHandled: Boolean; CallingFieldNo: Integer)
     begin
     end;
 
@@ -7455,7 +7550,7 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeUpdateVATOnLines(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var VATAmountLine: Record "VAT Amount Line"; var IsHandled: Boolean);
+    local procedure OnBeforeUpdateVATOnLines(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var VATAmountLine: Record "VAT Amount Line"; var IsHandled: Boolean; QtyType: Integer);
     begin
     end;
 
@@ -7481,6 +7576,11 @@ table 37 "Sales Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeVerifyReservedQty(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; CalledByFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeZeroAmountLine(var SalesLine: Record "Sales Line"; QtyType: Option General,Invoicing,Shipping; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -7626,6 +7726,11 @@ table 37 "Sales Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterShowItemSub(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateICPartner(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     begin
     end;
 
@@ -7800,6 +7905,11 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCrossReferenceNoLookUp(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeBlanketOrderLookup(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
@@ -7830,6 +7940,11 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateItemChargeAssgnt(var SalesLine: Record "Sales Line"; var InHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateDescription(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer; var InHandled: Boolean);
     begin
     end;
@@ -7855,7 +7970,17 @@ table 37 "Sales Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnUpdateVATOnLinesOnAfterCalculateNewAmount(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; VATAmountLine: Record "VAT Amount Line"; VATAmountLineReminder: Record "VAT Amount Line"; var NewAmountIncludingVAT: Decimal; VATAmount: Decimal; var NewAmount: Decimal; var NewVATBaseAmount: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnUpdateVATOnLinesOnBeforeCalculateAmounts(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateVATOnLinesOnBeforeTempVATAmountLineRemainderModify(SalesLine: Record "Sales Line"; var TempVATAmountLineRemainder: Record "VAT Amount Line"; VATAmount: Decimal; NewVATBaseAmount: Decimal)
     begin
     end;
 
@@ -7886,6 +8011,11 @@ table 37 "Sales Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnDeleteOnAfterSetSalesLineFilters(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindResUnitCostOnAfterInitResCost(var SalesLine: Record "Sales Line"; var ResourceCost: Record "Resource Cost")
     begin
     end;
 
@@ -7944,10 +8074,20 @@ table 37 "Sales Line"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowDeferrals(SalesLine: Record "Sales Line"; var ReturnValue: Boolean; var IsHandled: Boolean);
+    begin
+    end;
+
     procedure ShowDeferralSchedule()
     begin
         GetSalesHeader();
         ShowDeferrals(SalesHeader."Posting Date", SalesHeader."Currency Code");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWarehouse(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 

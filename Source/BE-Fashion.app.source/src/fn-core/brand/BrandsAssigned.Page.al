@@ -14,12 +14,15 @@ page 5079227 "Brands Assigned"
                 ShowCaption = false;
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
                 }
                 field("Brand Code"; "Brand Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Brand Name"; "Brand Name")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -27,10 +30,12 @@ page 5079227 "Brands Assigned"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -45,6 +50,7 @@ page 5079227 "Brands Assigned"
                 Caption = '&Brand';
                 action(Programs)
                 {
+                    ApplicationArea = All;
                     Caption = 'Programs';
                     Image = ViewPage;
                     Promoted = true;

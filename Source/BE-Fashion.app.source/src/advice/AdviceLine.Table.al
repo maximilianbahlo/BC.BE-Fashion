@@ -24,15 +24,18 @@ table 5079407 "Advice Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Advice Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -62,6 +65,7 @@ table 5079407 "Advice Line"
         }
         field(4; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -72,10 +76,12 @@ table 5079407 "Advice Line"
         }
         field(5; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(6; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
@@ -88,26 +94,31 @@ table 5079407 "Advice Line"
         }
         field(7; "EAN-Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Barode';
             TableRelation = EAN;
             ValidateTableRelation = false;
         }
         field(8; "Posted Whse. Receipt No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Whse. Receipt No.';
             TableRelation = "Posted Whse. Receipt Header";
         }
         field(9; "Posted Whse. Receipt Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Whse. Receipt Line No.';
         }
         field(10; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(11; "Qty. to Receive Total"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. to Receive';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
@@ -131,6 +142,7 @@ table 5079407 "Advice Line"
         }
         field(12; "Quantity Received Total"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 5;
 
@@ -147,6 +159,7 @@ table 5079407 "Advice Line"
         }
         field(13; "Outstanding Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 5;
 
@@ -160,14 +173,17 @@ table 5079407 "Advice Line"
         }
         field(14; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(15; "Expected Receipt Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'ETA';
         }
         field(16; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
@@ -178,6 +194,7 @@ table 5079407 "Advice Line"
         }
         field(17; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -188,6 +205,7 @@ table 5079407 "Advice Line"
         }
         field(19; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
@@ -198,20 +216,24 @@ table 5079407 "Advice Line"
         }
         field(20; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order),
                                                            "No." = FIELD("Source No."));
         }
         field(21; "Source Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
         }
         field(22; "Not orderd"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Not orderd';
         }
         field(23; "Purch. Order Outst. Quantity"; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = CONST(Order),
                                                                             "Document No." = FIELD("Source No."),
                                                                             "Line No." = FIELD("Source Line No.")));
@@ -222,14 +244,17 @@ table 5079407 "Advice Line"
         }
         field(24; "Ignore in Availability"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ignore in Availability';
         }
         field(25; "Planned Quality Quantity TMP"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Planned Quality Quantity TMP';
         }
         field(26; "Quantity (Order)"; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Line".Quantity WHERE("Document Type" = CONST(Order),
                                                               "Document No." = FIELD("Source No."),
                                                               "Line No." = FIELD("Source Line No.")));
@@ -239,6 +264,7 @@ table 5079407 "Advice Line"
         }
         field(27; "Quantity Canceled (Order)"; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Line"."Canceled Quantity" WHERE("Document Type" = CONST(Order),
                                                                          "Document No." = FIELD("Source No."),
                                                                          "Line No." = FIELD("Source Line No.")));
@@ -248,6 +274,7 @@ table 5079407 "Advice Line"
         }
         field(28; "Whse. Outstanding Qty. (Base)"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Warehouse Receipt Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(5079407),
                                                                                         "Source Subtype" = CONST("0"),
@@ -260,6 +287,7 @@ table 5079407 "Advice Line"
         }
         field(29; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
 
             trigger OnLookup()
@@ -289,6 +317,7 @@ table 5079407 "Advice Line"
         }
         field(30; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
@@ -297,6 +326,7 @@ table 5079407 "Advice Line"
         }
         field(31; "Qty.to Receive Part QM"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty.to Receive Part QM';
 
             trigger OnValidate()
@@ -306,10 +336,12 @@ table 5079407 "Advice Line"
         }
         field(32; "Qty. Received Part QM"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. Received Part QM';
         }
         field(33; Comment; Boolean)
         {
+
             CalcFormula = Exist ("Purch. Comment Line" WHERE("Document Type" = FILTER(Order),
                                                              "No." = FIELD("Source No."),
                                                              "Document Line No." = FIELD("Source Line No.")));
@@ -319,11 +351,13 @@ table 5079407 "Advice Line"
         }
         field(34; "Order Type (variable)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Purchase));
         }
         field(35; "Shortcut Dimension 1 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
@@ -335,6 +369,7 @@ table 5079407 "Advice Line"
         }
         field(36; "Shortcut Dimension 2 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
@@ -346,6 +381,7 @@ table 5079407 "Advice Line"
         }
         field(37; "Dimension Set ID"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension Set ID';
             Editable = false;
             TableRelation = "Dimension Set Entry";
@@ -357,53 +393,63 @@ table 5079407 "Advice Line"
         }
         field(38; "Target Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Receiving Location Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(39; Canceled; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Storniert';
         }
         field(40; "Canceled Qty."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Menge storniert';
             DecimalPlaces = 0 : 5;
         }
         field(41; "Origin Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ursprungsbestellnr.';
         }
         field(42; "Gen. Bus. Posting Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
         }
         field(43; "Reason Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
         }
         field(44; "Missing Qty. in Adv.Finished"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Missing Qty. in Advice Finished';
             DecimalPlaces = 0 : 2;
         }
         field(45; "Quantity (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
         field(46; "Outstanding Quantity (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Outstanding Quantity (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
         field(47; "Qty. to Receive (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. to Receive (Base)';
             DecimalPlaces = 0 : 5;
 
@@ -416,6 +462,7 @@ table 5079407 "Advice Line"
         }
         field(48; "Qty. Received (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. Received (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -427,12 +474,14 @@ table 5079407 "Advice Line"
         }
         field(49; "Unit of Measure Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             Editable = false;
             TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(50; "Qty. per Unit of Measure"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
             Editable = false;

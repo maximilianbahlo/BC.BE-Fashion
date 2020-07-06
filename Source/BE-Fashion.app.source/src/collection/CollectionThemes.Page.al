@@ -14,15 +14,23 @@ page 5138723 "Collection Themes"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("First Delivery Date"; "First Delivery Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the First Delivery Date.';
                 }
                 field("Last Delivery Date"; "Last Delivery Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Delivery Date.';
                 }
             }
         }
@@ -30,10 +38,12 @@ page 5138723 "Collection Themes"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

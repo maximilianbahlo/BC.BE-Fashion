@@ -8,10 +8,12 @@ table 5079422 "E - Mail Document Entry"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(9; "Source Type Name"; Text[50])
         {
+
             CalcFormula = Lookup (AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
                                                                            "Object ID" = FIELD("Source Type")));
             Caption = 'Source Type Name';
@@ -20,35 +22,40 @@ table 5079422 "E - Mail Document Entry"
         }
         field(10; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
-        field(11; "Source Subtype"; Option)
+        field(11; "Source Subtype"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(12; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(13; "Created At"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created At';
         }
         field(14; "Created Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created Time';
         }
         field(20; "Error E-Mail Send"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Error E-Mail Send';
         }
         field(21; "E-Mail Sent"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'E-Mail Sent';
 
             trigger OnValidate()
@@ -64,14 +71,17 @@ table 5079422 "E - Mail Document Entry"
         }
         field(22; "E-Mail Sent at"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'E-Mail Sent at';
         }
         field(23; "E-Mail Sent time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'E-Mail Sent time';
         }
         field(24; "Reset E-Mail Send"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Reset E-Mail Send';
 
             trigger OnValidate()
@@ -87,14 +97,17 @@ table 5079422 "E - Mail Document Entry"
         }
         field(25; "Reset E-Mail Send at"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Reset E-Mail Send at';
         }
         field(26; "Reset E-Mail Send time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Reset E-Mail Send time';
         }
         field(30; "Created Entry Manual"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created Entry Manual';
         }
     }

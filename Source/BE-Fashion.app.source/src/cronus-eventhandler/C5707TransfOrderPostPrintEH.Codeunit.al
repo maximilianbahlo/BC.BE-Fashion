@@ -8,7 +8,7 @@ codeunit 5407878 C_5707_TransfOrderPostPrint_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5707, 'OnBeforePost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post + Print", 'OnBeforePost', '', false, false)]
     local procedure OnBeforePost_FN(var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
     var
         TransfOrderPostPrintFun_LC: Codeunit "TransfOrder-Post + Print Fun.";

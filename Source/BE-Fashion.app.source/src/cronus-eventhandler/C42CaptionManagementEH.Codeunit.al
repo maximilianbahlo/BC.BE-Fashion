@@ -8,7 +8,7 @@ codeunit 5407747 C_42_CaptionManagement_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 42, 'OnResolveCaptionClass', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Caption Class", 'OnResolveCaptionClass', '', false, false)]
     local procedure OnResolveCaptionClassGetSizeAndTranslate_FN(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     var
         CaptionManagementFunctions_LC: Codeunit "CaptionManagement Functions";
@@ -20,7 +20,7 @@ codeunit 5407747 C_42_CaptionManagement_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 42, 'OnResolveCaptionClass', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Caption Class", 'OnResolveCaptionClass', '', false, false)]
     local procedure OnResolveCaptionClassSizeTranslate_FN(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     var
         CaptionManagementFunctions_LC: Codeunit "CaptionManagement Functions";
@@ -32,7 +32,7 @@ codeunit 5407747 C_42_CaptionManagement_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 42, 'OnResolveCaptionClass', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Caption Class", 'OnResolveCaptionClass', '', false, false)]
     local procedure OnResolveCaptionClassDimTranslate_FN(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     var
         CaptionManagementFunctions_LC: Codeunit "CaptionManagement Functions";
@@ -44,7 +44,7 @@ codeunit 5407747 C_42_CaptionManagement_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 42, 'OnResolveCaptionClass', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Caption Class", 'OnResolveCaptionClass', '', false, false)]
     local procedure OnResolveCaptionClassGetPlanningIndexAndTran_FN(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     var
         CaptionManagementFunctions_LC: Codeunit "CaptionManagement Functions";
@@ -56,7 +56,7 @@ codeunit 5407747 C_42_CaptionManagement_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 42, 'OnResolveCaptionClass', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Caption Class", 'OnResolveCaptionClass', '', false, false)]
     local procedure OnResolveCaptionClassDefaultDimTranslate_FN(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     var
         CaptionManagementFunctions_LC: Codeunit "CaptionManagement Functions";

@@ -13,36 +13,17 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5767, 'OnBeforeDeleteRelatedWhseActivLines', '', false, false)]
-    local procedure OnBeforeDeleteRelatedWhseActivLines(var WhseActivLine: Record "Warehouse Activity Line"; CalledFromHeader: Boolean)
-    var
-        WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
-    begin
-        // beterna KWE 20.08.2019
-        WMSManagementFunctions_LC.OnBeforeDeleteRelatedWhseActivLines_FN(WhseActivLine, CalledFromHeader);
-    end;
-
-    [EventSubscriber(ObjectType::Table, 5767, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Warehouse Activity Line"; RunTrigger: Boolean)
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
     begin
         // beterna KWE 22.08.2019
-        if RunTrigger then
-            WhseActivLineFunctions_LC.OnBeforeInsert_FN(Rec, RunTrigger);
+        // if RunTrigger then  // beterna THK 11.05.20
+        WhseActivLineFunctions_LC.OnBeforeInsert_FN(Rec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5767, 'OnBeforeDeleteEvent', '', false, false)]
-    local procedure OnBeforeDelete(var Rec: Record "Warehouse Activity Line"; RunTrigger: Boolean)
-    var
-        WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
-    begin
-        // beterna KWE 22.08.2019
-        if RunTrigger then
-            WhseActivLineFunctions_LC.OnBeforeDelete_FN(Rec, RunTrigger);
-    end;
-
-    [EventSubscriber(ObjectType::Table, 5767, 'OnValidateItemNoOnAfterValidateUoMCode', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnValidateItemNoOnAfterValidateUoMCode', '', false, false)]
     local procedure OnValidateItemNoOnAfterValidateUoMCode(var WarehouseActivityLine: Record "Warehouse Activity Line"; Item: Record Item; CurrentFieldNo: Integer)
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
@@ -51,7 +32,7 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
         WhseActivLineFunctions_LC.OnValidateItemNoOnAfterValidateUoMCode_FN(WarehouseActivityLine, Item, CurrentFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5767, 'OnValidateBinCodeOnAfterGetBin', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnValidateBinCodeOnAfterGetBin', '', false, false)]
     local procedure OnValidateBinCodeOnAfterGetBin(var WarehouseActivityLine: Record "Warehouse Activity Line"; Bin: Record Bin)
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
@@ -60,7 +41,7 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
         WhseActivLineFunctions_LC.OnValidateBinCodeOnAfterGetBin_FN(WarehouseActivityLine, Bin);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5767, 'OnValidateVariantCodeOnAfterGetItemVariant', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnValidateVariantCodeOnAfterGetItemVariant', '', false, false)]
     local procedure OnValidateVariantCodeOnAfterGetItemVariant(var WarehouseActivityLine: Record "Warehouse Activity Line"; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
@@ -69,31 +50,13 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
         WhseActivLineFunctions_LC.OnValidateVariantCodeOnAfterGetItemVariant_FN(WarehouseActivityLine, ItemVariant, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5767, 'OnBeforeConfirmWhseActivLinesDeletionRecreate', '', false, false)]
-    local procedure OnBeforeConfirmWhseActivLinesDeletionRecreate(WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnBeforeShowDeletedMessage', '', false, false)]
+    local procedure OnBeforeShowDeletedMessage_FN(WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
     begin
-        // beterna KWE 28.08.2019
-        WhseActivLineFunctions_LC.OnBeforeConfirmWhseActivLinesDeletionRecreate_FN(WarehouseActivityLine, IsHandled);
-    end;
-
-    [EventSubscriber(ObjectType::Table, 5767, 'OnBeforeConfirmWhseActivLinesDeletionOutOfBalance', '', false, false)]
-    local procedure OnBeforeConfirmWhseActivLinesDeletionOutOfBalance(WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
-    var
-        WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
-    begin
-        // beterna KWE 28.08.2019
-        WhseActivLineFunctions_LC.OnBeforeConfirmWhseActivLinesDeletionOutOfBalance_FN(WarehouseActivityLine, IsHandled);
-    end;
-
-    [EventSubscriber(ObjectType::Table, 5767, 'OnBeforeShowDeletedMessage', '', false, false)]
-    local procedure OnBeforeShowDeletedMessage(WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
-    var
-        WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
-    begin
-        // beterna KWE 28.08.2019
-        WhseActivLineFunctions_LC.OnBeforeShowDeletedMessage_FN(WarehouseActivityLine, IsHandled);
+        // Hide Message when Warehouse Activity Line has been deleted.
+        WhseActivLineFunctions_LC.HideMessage(IsHandled);
     end;
 }
 

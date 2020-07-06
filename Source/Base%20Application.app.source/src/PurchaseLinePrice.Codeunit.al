@@ -129,6 +129,7 @@ codeunit 7021 "Purchase Line - Price" implements "Line With Price"
         Item: Record Item;
         Resource: Record Resource;
     begin
+        PriceCalculationBuffer."Price Calculation Method" := PurchaseLine."Price Calculation Method";
         PriceCalculationBuffer."Variant Code" := PurchaseLine."Variant Code";
         PriceCalculationBuffer."Location Code" := PurchaseLine."Location Code";
         case PriceCalculationBuffer."Asset Type" of
@@ -220,7 +221,7 @@ codeunit 7021 "Purchase Line - Price" implements "Line With Price"
 
     procedure Update(AmountType: enum "Price Amount Type")
     begin
-        if not IsDiscountAllowed() then
+        if not DiscountIsAllowed then
             PurchaseLine."Line Discount %" := 0;
     end;
 }

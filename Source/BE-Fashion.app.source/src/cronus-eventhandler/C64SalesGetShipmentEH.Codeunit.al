@@ -7,7 +7,7 @@ codeunit 5407738 "C_64_Sales-GetShipment_EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 64, 'OnRunAfterFilterSalesShpLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Get Shipment", 'OnRunAfterFilterSalesShpLine', '', false, false)]
     local procedure OnRunAfterFilterSalesShpLine(var SalesShptLine: Record "Sales Shipment Line"; SalesHeader: Record "Sales Header")
     var
         SalesGetShipmentFunctions_LC: Codeunit "Sales-Get Shipment Functions";
@@ -17,7 +17,7 @@ codeunit 5407738 "C_64_Sales-GetShipment_EH"
         SalesGetShipmentFunctions_LC.SetSalesShpLineFilters_FN(SalesShptLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 64, 'OnBeforeTransferLineToSalesDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Get Shipment", 'OnBeforeTransferLineToSalesDoc', '', false, false)]
     local procedure OnBeforeTransferLineToSalesDoc(SalesShipmentHeader: Record "Sales Shipment Header"; SalesShipmentLine: Record "Sales Shipment Line"; var SalesHeader: Record "Sales Header"; var TransferLine: Boolean)
     var
         SalesGetShipmentFunctions_LC: Codeunit "Sales-Get Shipment Functions";
@@ -27,7 +27,7 @@ codeunit 5407738 "C_64_Sales-GetShipment_EH"
         SalesGetShipmentFunctions_LC.ProcessOnBeforeTransferLineToSalesDoc(SalesShipmentHeader, SalesShipmentLine, SalesHeader, TransferLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 64, 'OnAfterInsertLines', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Get Shipment", 'OnAfterInsertLines', '', false, false)]
     local procedure OnAfterInsertLines(var SalesHeader: Record "Sales Header")
     var
         WhseFreightCostMgt_LC: Codeunit "Whse. Freight Cost Mgt.";

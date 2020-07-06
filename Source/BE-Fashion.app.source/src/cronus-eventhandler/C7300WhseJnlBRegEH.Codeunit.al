@@ -8,7 +8,7 @@ codeunit 5407621 "C_7300_Whse.Jnl.-B.Reg_EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7300, 'OnAfterRegisterBatch', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-B.Register+Print", 'OnAfterRegisterBatch', '', false, false)]
     local procedure OnAfterRegisterBatch_FN(var WarehouseJournalLine: Record "Warehouse Journal Line")
     var
         WhseJnlBRegPrintFcts_LC: Codeunit "Whse.Jnl.-B.Reg.+Print Fcts.";

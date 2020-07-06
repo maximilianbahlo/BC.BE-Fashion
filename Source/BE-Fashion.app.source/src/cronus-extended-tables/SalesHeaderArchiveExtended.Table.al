@@ -6,25 +6,27 @@ table 5232544 "Sales Header Archive Extended"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Sales Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(3; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }
         field(5047; "Version No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Version No.';
             Editable = false;
         }
         field(5048; "Doc. No. Occurrence"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Doc. No. Occurrence';
             Editable = false;
         }
@@ -42,9 +44,9 @@ table 5232544 "Sales Header Archive Extended"
     {
     }
 
-    [Scope('OnPrem')]
     procedure InsertSalesHeaderArchExtFromSalesHeaderArch(SalesHeaderArch_PT: Record "Sales Header Archive")
     var
+        SalesHeaderExtended_LT: Record "Sales Header Extended";
         SalesHeaderArchExtended_LT: Record "Sales Header Archive Extended";
     begin
         // beterna USC 25.04.2017 (#901)
@@ -54,6 +56,11 @@ table 5232544 "Sales Header Archive Extended"
         SalesHeaderArchExtended_LT."Doc. No. Occurrence" := SalesHeaderArch_PT."Doc. No. Occurrence";
         SalesHeaderArchExtended_LT."Version No." := SalesHeaderArch_PT."Version No.";
         SalesHeaderArchExtended_LT.Insert();
+
+        if SalesHeaderExtended_LT.Get(SalesHeaderArch_PT."Document Type", SalesHeaderArch_PT."No.") then begin
+            SalesHeaderArchExtended_LT.TransferFields(SalesHeaderExtended_LT);
+            SalesHeaderArchExtended_LT.Modify();
+        end;
     end;
 
     [Scope('OnPrem')]

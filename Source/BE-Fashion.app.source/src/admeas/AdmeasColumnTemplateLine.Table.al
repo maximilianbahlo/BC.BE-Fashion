@@ -10,12 +10,14 @@ table 5138696 "Admeas. Column Template Line"
     {
         field(1; "Admeas. Template Column Header"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Template Column Header';
             NotBlank = true;
             TableRelation = "Admeas. Column Template";
         }
         field(2; Caption; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Caption Code';
             TableRelation = "Sample Type";
             //This property is currently not supported
@@ -32,10 +34,12 @@ table 5138696 "Admeas. Column Template Line"
         }
         field(3; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; Sequence; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
     }

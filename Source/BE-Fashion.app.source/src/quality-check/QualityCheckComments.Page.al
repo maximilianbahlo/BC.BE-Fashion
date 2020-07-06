@@ -13,9 +13,13 @@ page 5232680 "Quality Check Comments"
                 ShowCaption = false;
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                 }
                 field(Comment; Comment)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Comment.';
                 }
             }
         }
@@ -23,9 +27,11 @@ page 5232680 "Quality Check Comments"
         {
             systempart(Control5079202; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -36,7 +42,9 @@ page 5232680 "Quality Check Comments"
         {
             action(EditText)
             {
+                ApplicationArea = All;
                 Caption = 'Edit Text';
+                Tooltip = 'Edit Text';
                 Image = EditLines;
                 Promoted = true;
                 PromotedCategory = Process;

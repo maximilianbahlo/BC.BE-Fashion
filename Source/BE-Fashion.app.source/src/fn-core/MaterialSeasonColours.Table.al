@@ -9,20 +9,24 @@ table 5138704 "Material Season Colours"
     {
         field(1; "Material Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Material Code';
             TableRelation = Material;
         }
         field(2; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season';
             TableRelation = Season;
         }
         field(3; "Colour Description"; Text[29])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
         }
         field(4; "Catalogues Description"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Catalogues Description';
         }
     }

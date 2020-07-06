@@ -19,6 +19,8 @@ page 5407529 "Customer Structure List"
                 Caption = 'General';
                 field("Customer No. Filter"; CustNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer No. Filter.';
                     Caption = 'Customer No. Filter';
                     TableRelation = Customer;
 
@@ -34,58 +36,84 @@ page 5407529 "Customer Structure List"
                 }
                 field("Customer Name Filter"; CustNameFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Name Filter.';
                     Caption = 'Customer Name Filter';
                 }
                 field("Customer Search Name Filter"; CustSearchNameFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Search Name Filter.';
                     Caption = 'Customer Search Name Filter';
                 }
                 field("Cust. EDI Partner Code Filter"; CustEDIPartnerCodeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cust. EDI Partner Code Filter.';
                     Caption = 'EDI Partner Code Filter';
                 }
                 field("<Division No.2>"; DivisionNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Division No. Filter.';
                     Caption = 'Division No. Filter';
                 }
                 field("<Branch No.2>"; BranchNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Branch No. Filter.';
                     Caption = 'Branch No. Filter';
                 }
                 field("Post Code Filter"; PostCodeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Post Code Filter.';
                     Caption = 'Post Code Filter';
                 }
                 field("City Filter"; CityFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the City Filter.';
                     Caption = 'City Filter:';
                 }
                 field("Country Region Code Filter"; CountryRegionCodeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Country/Region Code Filter.';
                     Caption = 'Country/Region Code Filter';
                 }
                 field("<Inactive2>"; InactiveFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Activity.';
                     Caption = 'Activity';
                     OptionCaption = 'All,Active,Inactive';
                     Visible = false;
                 }
                 field("Show Ship To Adresses"; ShowShipToAdresses_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Ship-to Adresses will be shown.';
                     Caption = 'Show Ship-to Adresses';
                 }
                 field("Show Complete Structure"; ShowCompleteStructure_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the complete customer structure will be shown.';
                     Caption = 'Show Structure';
                 }
                 field("CompanyFilter_GT.Name"; CompanyFilter_GT.Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the assigned Company.';
                     Caption = 'Company assigned';
                     TableRelation = Company;
                     Visible = false;
                 }
                 field("Insert Counter"; InsertCounter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Customers found.';
                     Caption = 'Customer Lines found';
                     Editable = false;
                     Enabled = false;
@@ -100,162 +128,230 @@ page 5407529 "Customer Structure List"
                 ShowAsTree = true;
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Enabled = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Customer No."; "Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                     Visible = true;
                 }
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Name 2"; "Name 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name 2.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Search Name"; "Search Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Search Name.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field(Address; Address)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Address.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Address 2"; "Address 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Address 2.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field(City; City)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the City.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Post Code"; "Post Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Post Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Country/Region Code"; "Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Phone No."; "Phone No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Phone No.';
                     StyleExpr = StyleExpression_G;
                 }
                 field(Contact; Contact)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Contact No.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Branch No."; "Branch No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Branch No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Division No."; "Division No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Division No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Bill-to Customer No."; "Bill-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Ship-to Adress Code"; "Ship-to Adress Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Adress Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Distribution Center"; "Distribution Center")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Distribution Center.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Ship-to-Addr. Cust. No."; "Source Ship-to-Addr. Cust. No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Ship-to-Addr. Cust. No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Ship-to Code"; "Source Ship-to Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Ship-to Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Payment Method Code"; "Payment Method Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Payment Method Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Payment Terms Code"; "Payment Terms Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Payment Terms Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Planning Dimension Value 1"; "Planning Dimension Value 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Dimension Value 1.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Planning Dimension Value 2"; "Planning Dimension Value 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Dimension Value 2.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Agent No."; "Agent No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent No.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Agent Name"; "Agent Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent Name.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Basic Gen. Bus. Posting Group"; "Basic Gen. Bus. Posting Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Basic Gen. Bus. Posting Group.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("VAT Registration No."; "VAT Registration No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the VAT Registration No.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Responsibility Center"; "Responsibility Center")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Responsibility Center.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Customer Price Group"; "Customer Price Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Price Group.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Salesperson Code"; "Salesperson Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Salesperson Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Currency Code"; "Currency Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
                     StyleExpr = StyleExpression_G;
                 }
             }
@@ -264,11 +360,15 @@ page 5407529 "Customer Structure List"
                 Caption = 'Search Settings';
                 field("Search Option"; SearchOption_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Search Option.';
                     Caption = 'Find &What';
                     OptionCaption = 'Any Part of Field,Whole Field,Beginning of Field';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a case-sensitive search should be performed.';
                     Caption = 'Match &Case';
 
                     trigger OnValidate()
@@ -282,20 +382,24 @@ page 5407529 "Customer Structure List"
         {
             part(Control71017; "Customer Statistics FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Customer No.");
                 SubPageView = SORTING("No.");
                 Visible = true;
             }
             part(Control71016; "Customer Details FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Customer No.");
                 SubPageView = SORTING("No.");
             }
             systempart(Control71010; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control71011; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -306,7 +410,9 @@ page 5407529 "Customer Structure List"
         {
             action("Refresh Cust. Struct. List")
             {
+                ApplicationArea = All;
                 Caption = 'Refresh Cust. Struct. List';
+                Tooltip = 'Refresh Customer Structure List';
                 Image = RefreshLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -345,7 +451,9 @@ page 5407529 "Customer Structure List"
             }
             // action("Copy Customer")
             // {
+            //    ApplicationArea = All;
             //     Caption = 'Copy Customer';
+            // Tooltip = 'Copy Customer';
             //     Ellipsis = true;
             //     Enabled = false;
             //     Image = ChangeCustomer;
@@ -366,7 +474,9 @@ page 5407529 "Customer Structure List"
             // }
             action("Insert new Customer in Structure")
             {
+                ApplicationArea = All;
                 Caption = 'Insert new Customer in Structure';
+                Tooltip = 'Insert new Customer in Structure';
                 Image = Insert;
 
                 trigger OnAction()
@@ -380,7 +490,9 @@ page 5407529 "Customer Structure List"
             }
             action("Update inherited distribution center")
             {
-                Caption = 'Update inherited distribution center adress.';
+                ApplicationArea = All;
+                Caption = 'Update inherited distribution center address.';
+                Tooltip = 'Update inherited distribution center address.';
                 Image = ShipAddress;
 
                 trigger OnAction()
@@ -405,7 +517,9 @@ page 5407529 "Customer Structure List"
             }
             action("Create Order")
             {
+                ApplicationArea = All;
                 Caption = 'Create Order';
+                Tooltip = 'Create Order';
                 Image = CreateDocument;
 
                 trigger OnAction()
@@ -420,7 +534,9 @@ page 5407529 "Customer Structure List"
         {
             action(Card)
             {
+                ApplicationArea = All;
                 Caption = 'Card';
+                Tooltip = 'Show Customer Card';
                 Enabled = true;
                 Image = Customer;
 
@@ -434,7 +550,9 @@ page 5407529 "Customer Structure List"
             }
             action("Ship-to Addresses")
             {
+                ApplicationArea = All;
                 Caption = 'Ship-to Addresses';
+                Tooltip = 'Show Ship-to Addresses';
                 Image = ShipAddress;
 
                 trigger OnAction()

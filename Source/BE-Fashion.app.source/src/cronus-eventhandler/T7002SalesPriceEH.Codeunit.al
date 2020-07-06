@@ -8,7 +8,7 @@ codeunit 5232639 T_7002_SalesPrice_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7002, 'OnBeforeValidateEvent', 'Currency Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Price", 'OnBeforeValidateEvent', 'Currency Code', false, false)]
     local procedure OnBeforeValidateCurrencyCode(var Rec: Record "Sales Price"; var xRec: Record "Sales Price"; CurrFieldNo: Integer)
     var
         SalesPriceFunctions_LC: Codeunit "Sales Price Functions";
@@ -17,7 +17,7 @@ codeunit 5232639 T_7002_SalesPrice_EH
         SalesPriceFunctions_LC.OnBeforeValidateCurrencyCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7002, 'OnValidateSalesCodeOnAfterGetCustomerPriceGroup', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Price", 'OnValidateSalesCodeOnAfterGetCustomerPriceGroup', '', false, false)]
     local procedure OnValidateSalesCodeOnAfterGetCustomerPriceGroup(var Salesprice: Record "Sales Price"; CustPriceGroup: Record "Customer Price Group")
     var
         SalesPriceFunctions_LC: Codeunit "Sales Price Functions";

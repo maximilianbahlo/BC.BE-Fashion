@@ -18,11 +18,13 @@ table 5079329 "Colour Entry Buffer"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'ValidateTableRelation=No; BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -99,12 +101,14 @@ table 5079329 "Colour Entry Buffer"
         }
         field(4; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = true;
         }
         field(5; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -112,12 +116,14 @@ table 5079329 "Colour Entry Buffer"
         }
         field(22; "Statistic Colour Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 15.10.15';
             TableRelation = "Statistic Colour";
         }
         field(23; "Vendor Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             Description = 'BEDAV THK 30.12.15';
             TableRelation = "Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Vendor No."));
@@ -127,17 +133,20 @@ table 5079329 "Colour Entry Buffer"
         }
         field(24; "Vendor Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
             Description = 'BEDAV THK 30.12.15';
         }
         field(25; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             Description = 'BEDAV THK 30.12.15';
             TableRelation = Vendor;
         }
         field(31; "Nos. Seasons"; Integer)
         {
+
             CalcFormula = Count ("Season Colour" WHERE("Item No." = FIELD("Item No."),
                                                        "Colour Code" = FIELD("Colour Code")));
             Caption = 'Season Colour';
@@ -146,6 +155,7 @@ table 5079329 "Colour Entry Buffer"
         }
         field(32; "Last Season"; Code[10])
         {
+
             CalcFormula = Max ("Season Colour"."Season Code" WHERE("Item No." = FIELD("Item No."),
                                                                    "Colour Code" = FIELD("Colour Code")));
             Caption = 'Last Season';
@@ -154,22 +164,26 @@ table 5079329 "Colour Entry Buffer"
         }
         field(33; "Restocking by"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Restocking by';
             OptionCaption = ' ,Keep on Stock Quantities,Sales';
             OptionMembers = " ","Keep on Stock Quantities",Sales;
         }
         field(34; NOS; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'NOS';
         }
         field(50; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'PDM';
             SubType = Bitmap;
         }
         field(51; "RGB Value (Red)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
 
@@ -180,6 +194,7 @@ table 5079329 "Colour Entry Buffer"
         }
         field(52; "RGB Value (Green)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
 
@@ -190,6 +205,7 @@ table 5079329 "Colour Entry Buffer"
         }
         field(53; "RGB Value (Blue)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
 
@@ -200,16 +216,19 @@ table 5079329 "Colour Entry Buffer"
         }
         field(100; "Item No. (old)"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. (old)';
         }
         field(101; Discountable; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Discountable';
             Description = 'Fashion EKM';
             InitValue = true;
         }
         field(103; "Block Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Block Quantity';
             DecimalPlaces = 0 : 5;
             Description = 'Fashion EKM';
@@ -217,6 +236,7 @@ table 5079329 "Colour Entry Buffer"
         }
         field(5138670; "RGB Value"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value';
             Description = 'PDM';
 

@@ -547,7 +547,7 @@ report 5079406 "Purchase - Credit Memo FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         if (Type = Type::"G/L Account") and (not ShowInternalInfo) then
@@ -1664,10 +1664,12 @@ report 5079406 "Purchase - Credit Memo FN"
                     Caption = 'Options';
                     field("No. Of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Info"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
 
                         trigger OnValidate()
@@ -1679,11 +1681,13 @@ report 5079406 "Purchase - Credit Memo FN"
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
                         Enabled = NOT ShowInternalInfo;
 
@@ -1697,6 +1701,7 @@ report 5079406 "Purchase - Credit Memo FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1710,6 +1715,7 @@ report 5079406 "Purchase - Credit Memo FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1723,18 +1729,22 @@ report 5079406 "Purchase - Credit Memo FN"
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print item picture';
                     }
                     field(PrintLogo; PrintLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print logo';
                     }
                     field(PrintReferenceSize; PrintReferenceSize_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Reference Size';
                     }
                     field(PrintEpostLayout; UseEpostLayout_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
                     }
                 }

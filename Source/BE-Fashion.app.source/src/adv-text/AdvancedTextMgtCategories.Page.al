@@ -12,9 +12,13 @@ page 5232641 "Advanced Text Mgt. Categories"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -22,9 +26,11 @@ page 5232641 "Advanced Text Mgt. Categories"
         {
             systempart(Control5079205; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079206; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }

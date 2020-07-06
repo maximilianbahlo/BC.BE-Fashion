@@ -116,6 +116,7 @@ xmlport 5407554 "Branch Inventory Export"
             {
                 field("Webshop Channel"; WebshopChannel_G)
                 {
+                    ApplicationArea = All;
                     ShowCaption = false;
                 }
             }

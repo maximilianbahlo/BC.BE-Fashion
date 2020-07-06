@@ -15,12 +15,18 @@ page 5407567 "Dynamic Attributes Ass. Sub"
             {
                 field("Webshop Channel Code"; "Webshop Channel Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Channel Code.';
                 }
                 field("Dynamic Attribute Code"; "Dynamic Attribute Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dynamic Attribute Code.';
                 }
                 field("Dyn. Attribute Description"; "Dyn. Attribute Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dyn. Attribute Description.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -39,9 +45,13 @@ page 5407567 "Dynamic Attributes Ass. Sub"
                 }
                 field("Dynamic Attribute Value Code"; "Dynamic Attribute Value Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dynamic Attribute Value Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -71,7 +81,9 @@ page 5407567 "Dynamic Attributes Ass. Sub"
                 Caption = 'Lines';
                 action("Copy to Item Selections")
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy to Item Selections';
+                    Tooltip = 'Copy to Item Selections';
                     Image = Copy;
 
                     trigger OnAction()
@@ -84,7 +96,9 @@ page 5407567 "Dynamic Attributes Ass. Sub"
                 }
                 action("Copy to Channels")
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy to Channels';
+                    Tooltip = 'Copy to Channels';
                     Image = Copy;
 
                     trigger OnAction()

@@ -34,7 +34,7 @@ codeunit 5407707 "EDI Export Mgt."
         //Erstellt Entry für Export Handler ...
         if not CheckSendEdiDocument(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_L) then begin
             if IsManualCall_P then
-                Error(StrSubstNo(NoExportEntryCreatedErr, ErrorText_L));
+                Error(NoExportEntryCreatedErr, ErrorText_L);
 
             exit(false);
         end;
@@ -98,7 +98,7 @@ codeunit 5407707 "EDI Export Mgt."
             EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS":
                 begin
                     if not (SourceType_P = Database::"Purchase Header") and
-                       not (SourceSubtype_P = PurchaseHeader_LT."Document Type"::Order)
+                       not (SourceSubtype_P = PurchaseHeader_LT."Document Type"::Order.AsInteger())
                     then
                         exit(false);
 
@@ -355,7 +355,7 @@ codeunit 5407707 "EDI Export Mgt."
                             end;
 
                             //BEDAV BL 13.07.2016
-                            if EDIPartnerOrderTypes_LT.Get(EDIPartner_LT.Code, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LT."Order Type (variable)") and 
+                            if EDIPartnerOrderTypes_LT.Get(EDIPartner_LT.Code, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LT."Order Type (variable)") and
                                 not (EDIPartnerOrderTypes_LT."Create OUT ORDRSP" = CalledBy_P) and
                                 not IsManualCall_P
                             then
@@ -378,7 +378,7 @@ codeunit 5407707 "EDI Export Mgt."
                                     // Achtung: Rekursiver Aufruf, jedoch mit verschiedenen Ausgangsparametern !!
                                     if not SalesHeader_LTT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then begin
                                         if SalesHeader_LT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then
-                                            EDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Header", SalesHeader_LT."Document Type", SalesHeader_LT."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP", EDIExportHandler_LT, 1, IsManualCall_P, CalledBy_P);
+                                            EDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Header", SalesHeader_LT."Document Type".AsInteger(), SalesHeader_LT."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP", EDIExportHandler_LT, 1, IsManualCall_P, CalledBy_P);
                                         SalesHeader_LTT.Init();
                                         SalesHeader_LTT := SalesHeader_LT;
                                         SalesHeader_LTT.Insert();
@@ -720,7 +720,7 @@ codeunit 5407707 "EDI Export Mgt."
 
         case EDIExportHandler_PT."Source Type" of
             Database::"Purchase Header":
-                if EDIExportHandler_PT."Source Subtype" = PurchaseHeader_LT."Document Type"::Order then
+                if EDIExportHandler_PT."Source Subtype" = PurchaseHeader_LT."Document Type"::Order.AsInteger() then
                     //Errichtung Beleg für EK-Bestellung....
                     //nur wenn dieser in Status "Freigegeben" ist, wird auch OUT ORDERS Beleg erstellt....
                     if PurchaseHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then
@@ -728,15 +728,15 @@ codeunit 5407707 "EDI Export Mgt."
                             OUTORDERSMgt_LC.CreateORDERSFromPurchaseOrder(PurchaseHeader_LT, EDIExportHandler_PT);
                             UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                         end
-                    else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
+                        else begin
+                            Clear(EDIMgt_LC);
+                            EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                            EDIErrorCodesSetup_LT.Get();
+                            EDIExportHandler_PT."Has Error" := true;
+                            EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                            EDIExportHandler_PT.Modify();
+                        end;
         end;
     end;
 
@@ -817,7 +817,7 @@ codeunit 5407707 "EDI Export Mgt."
         // BL 09.03.16
         case EDIExportHandler_PT."Source Type" of
             Database::"Sales Header":
-                if EDIExportHandler_PT."Source Subtype" in [SalesHeader_LT."Document Type"::Quote, SalesHeader_LT."Document Type"::Order] then
+                if EDIExportHandler_PT."Source Subtype" in [SalesHeader_LT."Document Type"::Quote.AsInteger(), SalesHeader_LT."Document Type"::Order.AsInteger()] then
                     //Errichtung Beleg für Verkaufsangebot oder Verkaufsauftrag
                     if SalesHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then begin
                         if OUTPRICATMgt_LC.CheckEDIInformationOnSalesQuoteOrOrder(EDIExportHandler_PT, SalesHeader_LT) then begin
@@ -903,7 +903,7 @@ codeunit 5407707 "EDI Export Mgt."
 
         case EDIExportHandler_PT."Source Type" of
             Database::"Sales Header":
-                if EDIExportHandler_PT."Source Subtype" = SalesHeader_LT."Document Type"::Order then
+                if EDIExportHandler_PT."Source Subtype" = SalesHeader_LT."Document Type"::Order.AsInteger() then
                     // Errichtung Beleg für VK-Auftrag....
                     // nur wenn dieser in Status "Freigegeben" ist, wird auch OUT ORDRSP Beleg erstellt....
                     if SalesHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then
@@ -911,15 +911,15 @@ codeunit 5407707 "EDI Export Mgt."
                             OUTORDRSPMgt_LC.CreateORDRSPFromSalesOrder(SalesHeader_LT, EDIExportHandler_PT);
                             UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                         end
-                    else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
+                        else begin
+                            Clear(EDIMgt_LC);
+                            EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                            EDIErrorCodesSetup_LT.Get();
+                            EDIExportHandler_PT."Has Error" := true;
+                            EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                            EDIExportHandler_PT.Modify();
+                        end;
         end;
     end;
 
@@ -941,45 +941,45 @@ codeunit 5407707 "EDI Export Mgt."
                         OUTDESADVMgt_LC.CreateDESADVFromPstdWhseShpmt(PostedWhseShipmentHeader_LT, EDIExportHandler_PT);
                         UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end
-                else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
             Database::"Sales Shipment Header":
                 if SalesShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then
                     if OUTDESADVMgt_LC.CheckEdiInformationForSalesShipment(EDIExportHandler_PT, SalesShipmentHeader_LT) then begin
                         OUTDESADVMgt_LC.CreateDESADVFromSalesShipment(SalesShipmentHeader_LT, EDIExportHandler_PT);
                         UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end
-                else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
             Database::"Return Shipment Header":
                 if ReturnShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then
                     if OUTDESADVMgt_LC.CheckEdiInformationForReturnShipment(EDIExportHandler_PT, ReturnShipmentHeader_LT) then begin
                         OUTDESADVMgt_LC.CreateDESADVFromReturnShipment(ReturnShipmentHeader_LT, EDIExportHandler_PT);
                         UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end
-                else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
         end;
     end;
 
@@ -1001,30 +1001,30 @@ codeunit 5407707 "EDI Export Mgt."
                         OUTINVOICMgt_LC.CreateOUTINVOICFromSlsInvoice(EDIExportHandler_PT, SalesInvoiceHeader_LT);
                         UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end
-                else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
             Database::"Sales Cr.Memo Header":
                 if SalesCrMemoHeader_LT.Get(EDIExportHandler_PT."Source No.") then
                     if OUTINVOICMgt_LC.CheckEDIInfoOnSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_LT) then begin
                         OUTINVOICMgt_LC.CreateOUTINVOICFromSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_LT);
                         UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                     end
-                else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
         end;
     end;
 
@@ -1197,7 +1197,7 @@ codeunit 5407707 "EDI Export Mgt."
                     repeat
                         OUTPRICATMgt_LC.AddPRICATToGlobalTempRec(OUTPRICATHeader_LT);
                     until OUTPRICATHeader_LT.Next() = 0;
-            
+
             until EDIExportHandler_PT.Next() = 0;
             DialogMgt_GC.CloseDialog();
         end;

@@ -17,6 +17,8 @@ page 5407536 "Purch. Order Split Card"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                         Editable = false;
 
                         trigger OnAssistEdit()
@@ -27,26 +29,38 @@ page 5407536 "Purch. Order Split Card"
                     }
                     field("Source Document No."; "Source Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Source Document No.';
                         Editable = false;
                     }
                     field("Destination Document No."; "Destination Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Destination Document No.';
                         Editable = false;
                     }
                     field("Expected Receipt Date"; "Expected Receipt Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Expected Receipt Date.';
                         Editable = Editable_G;
                     }
                     field("Lead Time Calculation"; "Lead Time Calculation")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Lead Time Calculation.';
                         Editable = false;
                     }
                     field("Shipment Date Ex Work"; "Shipment Date Ex Work")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipment Date Ex Work.';
                         Editable = Editable_G;
                     }
                     field("Shipment Method Code"; "Shipment Method Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipment Method Code.';
                         Editable = Editable_G;
                     }
                 }
@@ -55,28 +69,39 @@ page 5407536 "Purch. Order Split Card"
                     ShowCaption = false;
                     field("Shipping Agent Code"; "Shipping Agent Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipping Agent Code.';
                         Editable = Editable_G;
                     }
                     field("Shipping Agent Service Code"; "Shipping Agent Service Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipping Agent Service Code.';
                         Editable = Editable_G;
                     }
                     field("Shipping Country/Region Code"; "Shipping Country/Region Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipping Country/Region Code.';
                         Editable = false;
                     }
                     field("Exit Point"; "Exit Point")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Exit Point.';
                         Editable = false;
                     }
                     field(Finished; Finished)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the process is finished.';
                         Editable = false;
                     }
                 }
             }
             part(SplitPurchaseOrderSub; "Purch. Order Split Sub")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
         }
@@ -88,7 +113,9 @@ page 5407536 "Purch. Order Split Card"
         {
             action("Create Split Purchase Order")
             {
+                ApplicationArea = All;
                 Caption = 'Create Split Purchase Order';
+                Tooltip = 'Create Split Purchase Order';
                 Image = Split;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -111,14 +138,16 @@ page 5407536 "Purch. Order Split Card"
                             Message(PurchOrderGeneratedMsg, "Source Document No.", "Destination Document No.");
                 end;
             }
-        //     action(Comments)
-        //     {
-        //         Caption = 'Comment';
-        //         Image = ViewComments;
-        //         // RunObject = Page "Comment Sheet";
-        //         // RunPageLink = "Table Name" = Const(17),
-        //         //               "No." = FIELD("No.");
-        //     }
+            //     action(Comments)
+            //     {
+            //    ApplicationArea = All;
+            //         Caption = 'Comment';
+            //         Tooltip = 'Comment';
+            //         Image = ViewComments;
+            //         // RunObject = Page "Comment Sheet";
+            //         // RunPageLink = "Table Name" = Const(17),
+            //         //               "No." = FIELD("No.");
+            //     }
         }
     }
 

@@ -16,6 +16,7 @@ table 5079251 "Price Management"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -31,6 +32,7 @@ table 5079251 "Price Management"
         }
         field(2; "Reduction Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Reduction Date';
 
             trigger OnValidate()
@@ -42,7 +44,7 @@ table 5079251 "Price Management"
                 if "Reduction Date" <> xRec."Reduction Date" then begin
 
                     if (Status <> Status::Open) and (Status <> Status::Processed) then
-                        Error(StrSubstNo(AllAttributesProtectedErr, Status::Released));  // beterna CLI 25.10.2018
+                        Error(AllAttributesProtectedErr, Status::Released);  // beterna CLI 25.10.2018
 
                     // Update price management lines
                     PriceManagementLine_LT.Reset();
@@ -62,12 +64,14 @@ table 5079251 "Price Management"
         }
         field(4; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Editable = false;
             TableRelation = "No. Series";
         }
         field(10; "Expected Reduction Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Price Management Detail Line"."Exp. Reduction Amount" WHERE("Document No." = FIELD("No.")));
             Caption = 'Expected Reduction Amount';
             Editable = false;
@@ -75,6 +79,7 @@ table 5079251 "Price Management"
         }
         field(11; "Reduction Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Price Management Detail Line"."Reduction Amount" WHERE("Document No." = FIELD("No.")));
             Caption = 'Reduction Amount';
             Editable = false;
@@ -82,6 +87,7 @@ table 5079251 "Price Management"
         }
         field(12; "Expected Inventory Sales Value"; Decimal)
         {
+
             CalcFormula = Sum ("Price Management Detail Line"."Exp. Inventory Sales Value" WHERE("Document No." = FIELD("No.")));
             Caption = 'Inventory Sales Value';
             Editable = false;
@@ -89,6 +95,7 @@ table 5079251 "Price Management"
         }
         field(13; "Inventory Sales Value"; Decimal)
         {
+
             CalcFormula = Sum ("Price Management Detail Line"."Inventory Sales Value" WHERE("Document No." = FIELD("No.")));
             Caption = 'Gross Sales Amount before Reduction';
             Editable = false;
@@ -96,20 +103,24 @@ table 5079251 "Price Management"
         }
         field(14; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Processed,Released';
             OptionMembers = Open,Processed,Released;
         }
         field(15; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by User';
         }
         field(16; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(17; "Default Reduction %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Reduction %';
             MaxValue = 100;
             MinValue = 0;
@@ -122,6 +133,7 @@ table 5079251 "Price Management"
         }
         field(18; "Use Rounded Prices"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Use Rounded Prices';
 
             trigger OnValidate()
@@ -142,6 +154,7 @@ table 5079251 "Price Management"
         }
         field(19; "Customer Price Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Customer Price Group';
             Description = 'beterna TK 14.09.2017 Default Customer Price Group -> Customer Price Group';
             TableRelation = "Customer Price Group";
@@ -175,27 +188,33 @@ table 5079251 "Price Management"
         }
         field(21; "From In-Season Controlling"; Boolean)
         {
+
             Caption = 'From In-Season Controlling';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(5407700; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
         }
         field(5407701; "Source Subtype"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
         }
         field(5407702; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
         field(5407703; "Source Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
         }
         field(5407704; "Source Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Entry No.';
         }
     }

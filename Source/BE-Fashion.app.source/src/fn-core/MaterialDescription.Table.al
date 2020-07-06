@@ -9,6 +9,7 @@ table 5138703 "Material Description"
     {
         field(1; "Source Code"; Code[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code';
             Description = 'BEDAV THK 10.05.16 Schreibfehler in Caption korrigiert';
             TableRelation = IF (Type = CONST(Material)) Material
@@ -17,14 +18,17 @@ table 5138703 "Material Description"
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Text; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(4; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Material,Accessoire';
             OptionMembers = Material,Accessoire;

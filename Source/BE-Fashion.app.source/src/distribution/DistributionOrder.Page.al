@@ -17,45 +17,66 @@ page 5079293 "Distribution Order"
                 Caption = 'General';
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Allocation Type"; "Allocation Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocation Type.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Item Allocation Type"; "Item Allocation Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Allocation Type.';
                     Editable = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                     Importance = Promoted;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Distribute from Location Code"; "Distribute from Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the location code from which will be distributed.';
                     Importance = Promoted;
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Contract Quantity"; "Contract Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Contract Quantity.';
                 }
             }
             part(DistributionLineSub; "Distribution Order Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Distribution No." = FIELD("No.");
                 SubPageView = SORTING("Distribution No.", "Line No.");
             }
@@ -64,10 +85,12 @@ page 5079293 "Distribution Order"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -82,7 +105,9 @@ page 5079293 "Distribution Order"
                 Caption = '&Distribution';
                 action("List all Distributions")
                 {
+                    ApplicationArea = All;
                     Caption = 'List all Distributions';
+                    Tooltip = 'List all Distributions';
                     Image = List;
                     RunObject = Page "Distribution Shipment Date";
                     RunPageLink = "Allocation Type" = CONST(Receivable);
@@ -91,7 +116,9 @@ page 5079293 "Distribution Order"
                 }
                 action(Orders)
                 {
+                    ApplicationArea = All;
                     Caption = 'Orders';
+                    Tooltip = 'Orders';
                     Image = Document;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -121,7 +148,9 @@ page 5079293 "Distribution Order"
                 Caption = '&Line';
                 action("&Order")
                 {
+                    ApplicationArea = All;
                     Caption = '&Order';
+                    Tooltip = '&Order';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -153,7 +182,9 @@ page 5079293 "Distribution Order"
                 Caption = 'F&unctions';
                 action("Init Distribution")
                 {
+                    ApplicationArea = All;
                     Caption = 'Init Distribution';
+                    Tooltip = 'Init Distribution';
                     Image = "Action";
                     Promoted = true;
                     PromotedCategory = Process;
@@ -176,7 +207,9 @@ page 5079293 "Distribution Order"
                 }
                 action("Create Orders")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Orders';
+                    Tooltip = 'Create Orders';
                     Image = CreateDocuments;
                     Promoted = true;
                     PromotedCategory = Process;

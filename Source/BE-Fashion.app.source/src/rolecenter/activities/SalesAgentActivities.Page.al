@@ -18,19 +18,23 @@ page 5232608 "Sales Agent Activities"
                 Caption = 'Sales Orders';
                 field("Sales Orders - All"; "Sales Orders - All")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
                 field("Sales Orders - Overdue"; "Sales Orders - Overdue")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
                 field("Whse.Ship.Prepayment to Create"; "Whse.Ship.Prepayment to Create")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
                 }
                 field("Whse.Ship.Prepayment not Payed"; "Whse.Ship.Prepayment not Payed")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
                 }
@@ -39,12 +43,14 @@ page 5232608 "Sales Agent Activities"
                 {
                     action("New Sales Order")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Sales Order';
                         RunObject = Page "Sales Order";
                         RunPageMode = Create;
                     }
                     action("New Customer")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Customer';
                         RunObject = Page "Customer Card";
                         RunPageMode = Create;
@@ -56,22 +62,27 @@ page 5232608 "Sales Agent Activities"
                 Caption = 'Invoices';
                 field("Sales Invoices - All"; "Sales Invoices - All")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Invoice List";
                 }
                 field("Sales Return Orders - Open"; "Sales Return Orders - Open")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Return Order List";
                 }
                 field("Sales Credit Memos - Open"; "Sales Credit Memos - Open")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Credit Memos";
                 }
                 field("Inv. need Freight Cost Check"; "Inv. need Freight Cost Check")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Invoice List";
                 }
                 field("Shipped Not Invoiced"; "Shipped Not Invoiced")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Shipments";
                 }
 
@@ -79,18 +90,21 @@ page 5232608 "Sales Agent Activities"
                 {
                     action("New Sales Invoices")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Sales Invoices';
                         RunObject = Page "Sales Invoice";
                         RunPageMode = Create;
                     }
                     action("New Return Order")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Return Order';
                         RunObject = Page "Sales Return Order";
                         RunPageMode = Create;
                     }
                     action("New Sales Credit Memo")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Sales Credit Memo';
                         RunObject = Page "Sales Credit Memo";
                         RunPageMode = Create;
@@ -102,11 +116,13 @@ page 5232608 "Sales Agent Activities"
                 Caption = 'Print';
                 field("Posted Invoices to Print"; "Posted Invoices to Print")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Invoices";
                     LookupPageID = "Posted Sales Invoices";
                 }
                 field("Posted Cr.Memos to Print"; "Posted Cr.Memos to Print")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Credit Memos";
                     LookupPageID = "Posted Sales Credit Memos";
                 }
@@ -115,18 +131,21 @@ page 5232608 "Sales Agent Activities"
                 {
                     action(Action5079205)
                     {
+                        ApplicationArea = All;
                         Caption = 'New Sales Invoices';
                         RunObject = Page "Sales Invoice";
                         RunPageMode = Create;
                     }
                     action(Action5079206)
                     {
+                        ApplicationArea = All;
                         Caption = 'New Return Order';
                         RunObject = Page "Sales Return Order";
                         RunPageMode = Create;
                     }
                     action(Action5079207)
                     {
+                        ApplicationArea = All;
                         Caption = 'New Sales Credit Memo';
                         RunObject = Page "Sales Credit Memo";
                         RunPageMode = Create;
@@ -138,11 +157,13 @@ page 5232608 "Sales Agent Activities"
                 Caption = 'Quality Checks';
                 field("Not Relased QC Documents"; "Not Relased QC Documents")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
                 }
                 field("Not Finished QC Documents"; "Not Finished QC Documents")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
                 }

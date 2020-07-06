@@ -315,6 +315,11 @@ page 21 "Customer Card"
                     Importance = Additional;
                     ToolTip = 'Specifies the customer in connection with electronic document sending.';
                 }
+                field("Use GLN in Electronic Document"; "Use GLN in Electronic Document")
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies whether the GLN is used in electronic documents as a party identification number.';
+                }
                 field("Copy Sell-to Addr. to Qte From"; "Copy Sell-to Addr. to Qte From")
                 {
                     ApplicationArea = Basic, Suite;
@@ -1251,22 +1256,34 @@ page 21 "Customer Card"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Prices';
                     Image = Price;
-                    RunObject = Page "Sales Prices";
-                    RunPageLink = "Sales Type" = CONST(Customer),
-                                  "Sales Code" = FIELD("No.");
-                    RunPageView = SORTING("Sales Type", "Sales Code");
                     ToolTip = 'View or set up different prices for items that you sell to the customer. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        SalesPrice: Record "Sales Price";
+                    begin
+                        SalesPrice.SetCurrentKey("Sales Type", "Sales Code");
+                        SalesPrice.SetRange("Sales Type", SalesPrice."Sales Type"::Customer);
+                        SalesPrice.SetRange("Sales Code", "No.");
+                        Page.Run(Page::"Sales Prices", SalesPrice);
+                    end;
                 }
                 action("Line Discounts")
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Line Discounts';
                     Image = LineDiscount;
-                    RunObject = Page "Sales Line Discounts";
-                    RunPageLink = "Sales Type" = CONST(Customer),
-                                  "Sales Code" = FIELD("No.");
-                    RunPageView = SORTING("Sales Type", "Sales Code");
                     ToolTip = 'View or set up different discounts for items that you sell to the customer. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        SalesLineDiscount: Record "Sales Line Discount";
+                    begin
+                        SalesLineDiscount.SetCurrentKey("Sales Type", "Sales Code");
+                        SalesLineDiscount.SetRange("Sales Type", SalesLineDiscount."Sales Type"::Customer);
+                        SalesLineDiscount.SetRange("Sales Code", "No.");
+                        Page.Run(Page::"Sales Line Discounts", SalesLineDiscount);
+                    end;
                 }
                 action("Prices and Discounts Overview")
                 {
@@ -2046,7 +2063,7 @@ page 21 "Customer Card"
                 begin
                     RecRef.Open(DATABASE::Customer);
                     CustomLayoutReporting.SetOutputFileBaseName(StatementFileNameTxt);
-                    CustomLayoutReporting.SetIgnoreRequestParameters(true);
+                    CustomLayoutReporting.SetTableFilterForReportID(Report::"Standard Statement", "No.");
                     CustomLayoutReporting.ProcessReportForData(ReportSelections.Usage::"C.Statement", RecRef, Customer.FieldName("No."),
                       DATABASE::Customer, Customer.FieldName("No."), true);
                 end;
@@ -2313,7 +2330,7 @@ page 21 "Customer Card"
         EUVATRegistrationNoCheck: Page "EU VAT Registration No Check";
         CustomerRecRef: RecordRef;
     begin
-        OnBeforeCreateCustomerFromTemplate(NewMode);
+        OnBeforeCreateCustomerFromTemplate(NewMode, Customer);
 
         if NewMode then begin
             if MiniCustomerTemplate.NewCustomerFromTemplate(Customer) then begin
@@ -2345,7 +2362,7 @@ page 21 "Customer Card"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateCustomerFromTemplate(var NewMode: Boolean)
+    local procedure OnBeforeCreateCustomerFromTemplate(var NewMode: Boolean; var Customer: Record Customer)
     begin
     end;
 

@@ -110,7 +110,7 @@ codeunit 5407705 "Consignment Mgt."
         PurchaseLine_LT.SetRange("No.", Item_PT."No.");
         if not PurchaseLine_LT.IsEmpty() then
             if ShowError_P then
-                Error(StrSubstNo(ExistingEntriesErr, PurchaseLine_LT.TableCaption()))
+                Error(ExistingEntriesErr, PurchaseLine_LT.TableCaption())
             else
                 exit(true);
 
@@ -121,7 +121,7 @@ codeunit 5407705 "Consignment Mgt."
         PurchRcptLine_LT.SetRange("Complete in Invoice", false);
         if not PurchRcptLine_LT.IsEmpty() then
             if ShowError_P then
-                Error(StrSubstNo(ExistingEntriesErr, PurchRcptLine_LT.TableCaption()))
+                Error(ExistingEntriesErr, PurchRcptLine_LT.TableCaption())
             else
                 exit(true);
 
@@ -131,7 +131,7 @@ codeunit 5407705 "Consignment Mgt."
         SalesLine_LT.SetRange("No.", Item_PT."No.");
         if not SalesLine_LT.IsEmpty() then
             if ShowError_P then
-                Error(StrSubstNo(ExistingEntriesErr, SalesLine_LT.TableCaption()))
+                Error(ExistingEntriesErr, SalesLine_LT.TableCaption())
             else
                 exit(true);
 
@@ -142,7 +142,7 @@ codeunit 5407705 "Consignment Mgt."
         SalesShipmentLine_LT.SetRange("Complete in Invoice", false);
         if not SalesShipmentLine_LT.IsEmpty() then
             if ShowError_P then
-                Error(StrSubstNo(ExistingEntriesErr, SalesShipmentLine_LT.TableCaption()))
+                Error(ExistingEntriesErr, SalesShipmentLine_LT.TableCaption())
             else
                 exit(true);
 
@@ -151,7 +151,7 @@ codeunit 5407705 "Consignment Mgt."
         TransferLine_LT.SetRange("Item No.", Item_PT."No.");
         if not TransferLine_LT.IsEmpty() then
             if ShowError_P then
-                Error(StrSubstNo(ExistingEntriesErr, TransferLine_LT.TableCaption()))
+                Error(ExistingEntriesErr, TransferLine_LT.TableCaption())
             else
                 exit(true);
 
@@ -160,7 +160,7 @@ codeunit 5407705 "Consignment Mgt."
         ItemJournalLine_LT.SetRange("Item No.", Item_PT."No.");
         if not ItemJournalLine_LT.IsEmpty() then
             if ShowError_P then
-                Error(StrSubstNo(ExistingEntriesErr, ItemJournalLine_LT.TableCaption()))
+                Error(ExistingEntriesErr, ItemJournalLine_LT.TableCaption())
             else
                 exit(true);
 
@@ -170,7 +170,7 @@ codeunit 5407705 "Consignment Mgt."
         ItemLedgerEntry_LT.SetRange(Open, true);
         if not ItemLedgerEntry_LT.IsEmpty() then
             if ShowError_P then
-                Error(StrSubstNo(ExistingEntriesErr, ItemLedgerEntry_LT.TableCaption()))
+                Error(ExistingEntriesErr, ItemLedgerEntry_LT.TableCaption())
             else
                 exit(true);
 
@@ -179,7 +179,7 @@ codeunit 5407705 "Consignment Mgt."
         PhysInventoryOrderLine_LT.SetRange("Item No.", Item_PT."No.");
         if not PhysInventoryOrderLine_LT.IsEmpty() then
             if ShowError_P then
-                Error(StrSubstNo(ExistingEntriesErr, PhysInventoryOrderLine_LT.TableCaption()))
+                Error(ExistingEntriesErr, PhysInventoryOrderLine_LT.TableCaption())
             else
                 exit(true);
         // ggf. weitere Tabellen hier erfassen...
@@ -356,7 +356,7 @@ codeunit 5407705 "Consignment Mgt."
 
             // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
             if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
-                Error(StrSubstNo(ItemWithConsignmentTypeNotAvailableErr, "Item No.", Format(RetailConsignmentType_L)));
+                Error(ItemWithConsignmentTypeNotAvailableErr, "Item No.", Format(RetailConsignmentType_L));
 
             if RetailConsignmentType_L <> "Retail Consigment Type" then
                 Validate("Retail Consigment Type", RetailConsignmentType_L);
@@ -392,7 +392,7 @@ codeunit 5407705 "Consignment Mgt."
 
             // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
             if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
-                Error(StrSubstNo(CouldNotUseItemWithConsignmentTypeErr, "Item No.", Format(RetailConsignmentType_L)));
+                Error(CouldNotUseItemWithConsignmentTypeErr, "Item No.", Format(RetailConsignmentType_L));
 
             if RetailConsignmentType_L <> "Retail Consigment Type" then
                 Validate("Retail Consigment Type", RetailConsignmentType_L);
@@ -472,7 +472,7 @@ codeunit 5407705 "Consignment Mgt."
         // Vendor_LT.GET(VendorNo_P);
         if not Vendor_LT.Get(VendorNo_P) then
             if ThrowError_P then
-                Error(StrSubstNo(NotAvailableErr, Vendor_LT.TableCaption(), VendorNo_P, Vendor_LT.FieldCaption("No."), VendorNo_P))
+                Error(NotAvailableErr, Vendor_LT.TableCaption(), VendorNo_P, Vendor_LT.FieldCaption("No."), VendorNo_P)
             else
                 exit(false);
         // ...beterna CLI 17.10.2018
@@ -602,7 +602,7 @@ codeunit 5407705 "Consignment Mgt."
              (RetailConignPurchlineCheck_LQ.T39_Inventory_Posting_Group <> RetailConignPurchlineCheck_LQ.Retail_Con_Def_Inv_Post_G)
             then
                 if ShowError_P then
-                    Error(StrSubstNo(PostingGroupsAreNotTheSameErr, RetailConignPurchlineCheck_LQ.Vendor_Item_No))
+                    Error(PostingGroupsAreNotTheSameErr, RetailConignPurchlineCheck_LQ.Vendor_Item_No)
                 else
                     exit(true);
         RetailConignPurchlineCheck_LQ.Close();
@@ -643,7 +643,7 @@ codeunit 5407705 "Consignment Mgt."
         end;
 
         if PurchaseLine_LT.FindFirst() then
-            Error(StrSubstNo(ConsignmentWithoutRelationToPostedDocumentErr, PurchaseLine_LT."Line No.", PurchaseLine_LT."Vendor Item No.", PurchaseLine_LT.Colour, PurchaseLine_LT.Size));
+            Error(ConsignmentWithoutRelationToPostedDocumentErr, PurchaseLine_LT."Line No.", PurchaseLine_LT."Vendor Item No.", PurchaseLine_LT.Colour, PurchaseLine_LT.Size);
     end;
 
     [Scope('OnPrem')]
@@ -667,7 +667,7 @@ codeunit 5407705 "Consignment Mgt."
                 case true of
                     // Posten vom Typ Zugang darf es nicht geben, diese müssen über eine EK-Lieferung gebucht werden...
                     ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
-                        Error(StrSubstNo(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."Vendor Item No.", Format(ValueEntry."Retail Consigment Type")));
+                        Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."Vendor Item No.", Format(ValueEntry."Retail Consigment Type"));
 
                 // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
                 // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
@@ -682,7 +682,7 @@ codeunit 5407705 "Consignment Mgt."
                 case true of
                     // Es darf KEINE Umlagerungen geben, da es nicht positiven Bestand geben kann, da dieser IMMER ins MINUS verkauft wird...
                     ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
-                        Error(StrSubstNo(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."Vendor Item No.", Format(ValueEntry."Retail Consigment Type")));
+                        Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."Vendor Item No.", Format(ValueEntry."Retail Consigment Type"));
 
                 // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
 
@@ -728,7 +728,7 @@ codeunit 5407705 "Consignment Mgt."
 
         // Bei EK-Beleg muss es sich um einen Gutschrift oder eine EK-Rechnung handeln
         if not (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) then
-            Error(StrSubstNo(DocTypeInvalidErr, PurchaseHeader_PT."Document Type"::"Credit Memo", PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"));
+            Error(DocTypeInvalidErr, PurchaseHeader_PT."Document Type"::"Credit Memo", PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type");
 
         // Prüfen, ob es sich um einen Konsignationswarelieferanten handelt
         CheckVendorConsignmentVendor(PurchaseHeader_PT."Buy-from Vendor No.", true);
@@ -842,7 +842,7 @@ codeunit 5407705 "Consignment Mgt."
 
                 // !! PurchaseHeader_PT.RESET;
                 // !! PurchaseHeader_PT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
-                // !! PurchaseHeader_PT.FINDFIRST;
+                // !! PurchaseHeader_PT.FindFirst();
 
                 if EDIExportEntry_LTT."Retail Consigment Type" = EDIExportEntry_LTT."Retail Consigment Type"::"Consignment (Inventory)" then
 
@@ -993,7 +993,7 @@ codeunit 5407705 "Consignment Mgt."
                     CreateRcptReturnShptLines_P := true;
 
             if not CreateRcptReturnShptLines_P then
-                Error(StrSubstNo(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No."));
+                Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
 
         end;
     end;
@@ -1129,7 +1129,7 @@ codeunit 5407705 "Consignment Mgt."
                     CreateRcptReturnShptLines_P := true;
 
             if not CreateRcptReturnShptLines_P then
-                Error(StrSubstNo(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No."));
+                Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
 
         end;
     end;
@@ -1230,7 +1230,7 @@ codeunit 5407705 "Consignment Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreatePurchHeader(var PurchaseHeader_PT: Record "Purchase Header"; VendorNo_P: Code[20]; LocationCode_P: Code[10]; PostingDate_P: Date; DocumentType_P: Integer; SourceType_P: Integer; SourceNo_P: Code[20]; SourceSubType_P: Integer; Brand_P: Code[10])
+    procedure CreatePurchHeader(var PurchaseHeader_PT: Record "Purchase Header"; VendorNo_P: Code[20]; LocationCode_P: Code[10]; PostingDate_P: Date; DocumentType_P: Enum "Purchase Document Type"; SourceType_P: Integer; SourceNo_P: Code[20]; SourceSubType_P: Integer; Brand_P: Code[10])
     var
         EDISetup_LT: Record "EDI Setup";
         PurchaseHeader_LT: Record "Purchase Header";

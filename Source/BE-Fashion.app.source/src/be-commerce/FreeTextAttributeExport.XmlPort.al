@@ -85,6 +85,7 @@ xmlport 5407546 "Free Text Attribute Export"
             {
                 field("Webshop Channel"; WebshopChannel_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Weshop Channel';
                     TableRelation = "Webshop Channel".Code;
                 }

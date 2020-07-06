@@ -18,18 +18,26 @@ page 5138634 "OTB Statistic"
                     ShowCaption = false;
                     field("Document Type"; "Document Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Type.';
                         Editable = false;
                     }
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                         Editable = false;
                     }
                     field("Buy-from Vendor No."; "Buy-from Vendor No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Buy-from Vendor No.';
                         Editable = false;
                     }
                     field("Season_GT.Code"; Season_GT.Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Season_GT.Code.';
                         Caption = 'Order Season';
                         Editable = false;
                         TableRelation = Season;
@@ -41,11 +49,15 @@ page 5138634 "OTB Statistic"
                     }
                     field("Expected Receipt Date"; "Expected Receipt Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Expected Receipt Date.';
                         Caption = 'Expected Receipt Date';
                         Editable = false;
                     }
                     field("Until Receipt Date"; UntilReceiptDate_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Until Receipt Date.';
                         Caption = 'Until Receipt Date';
 
                         trigger OnValidate()
@@ -59,6 +71,8 @@ page 5138634 "OTB Statistic"
                     ShowCaption = false;
                     field(LevelControl1; LevelCodeArray_G[1])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the LevelControl1.';
                         Caption = 'Level1';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -78,6 +92,8 @@ page 5138634 "OTB Statistic"
                     }
                     field("FiltertextArray_G[1]"; FiltertextArray_G[1])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FiltertextArray_G[1].';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -95,6 +111,8 @@ page 5138634 "OTB Statistic"
                     }
                     field(LevelControl2; LevelCodeArray_G[2])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the LevelControl2.';
                         Caption = 'Level2';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -114,6 +132,8 @@ page 5138634 "OTB Statistic"
                     }
                     field("FiltertextArray_G[2]"; FiltertextArray_G[2])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FiltertextArray_G[2].';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -131,6 +151,8 @@ page 5138634 "OTB Statistic"
                     }
                     field(LevelControl3; LevelCodeArray_G[3])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the LevelControl3.';
                         Caption = 'Level3';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -150,6 +172,8 @@ page 5138634 "OTB Statistic"
                     }
                     field("FiltertextArray_G[3]"; FiltertextArray_G[3])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FiltertextArray_G[3].';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -167,6 +191,8 @@ page 5138634 "OTB Statistic"
                     }
                     field(LevelControl4; LevelCodeArray_G[4])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the LevelControl4.';
                         Caption = 'Level4';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -186,6 +212,8 @@ page 5138634 "OTB Statistic"
                     }
                     field("FiltertextArray_G[4]"; FiltertextArray_G[4])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the FiltertextArray_G[4].';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -205,6 +233,7 @@ page 5138634 "OTB Statistic"
             }
             part(SubPage; "OTB Statistic Sub")
             {
+                ApplicationArea = All;
             }
         }
     }

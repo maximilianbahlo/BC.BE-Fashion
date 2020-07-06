@@ -19,25 +19,39 @@ page 5079251 "Price Management List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Reduction Date"; "Reduction Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Date.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Created by User"; "Created by User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creating user.';
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
                 field("Expected Reduction Amount"; "Expected Reduction Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Reduction Amount.';
                 }
                 field("Expected Inventory Sales Value"; "Expected Inventory Sales Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Inventory Sales Value.';
                 }
             }
         }
@@ -45,10 +59,12 @@ page 5079251 "Price Management List"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -63,7 +79,9 @@ page 5079251 "Price Management List"
                 Caption = 'Price Management';
                 action("Detail Lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Detail Lines';
+                    Tooltip = 'Detail Lines';
                     Image = AllLines;
                     Promoted = true;
                     PromotedCategory = Process;

@@ -9,37 +9,43 @@ table 5407840 "External Link"
     {
         field(1; "Table ID"; Integer)
         {
+
             Caption = 'Table ID';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "Object Metadata"."Object ID" WHERE("Object Type" = FILTER(Table));
         }
         field(2; "Code"; Code[20])
         {
+
             Caption = 'Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(3; Type; Option)
         {
+
             Caption = 'Type';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             InitValue = PATH;
             OptionCaption = 'URL,Path';
             OptionMembers = URL,PATH;
         }
         field(11; Path1; Text[250])
         {
+
             Caption = 'Path 1';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(12; Path2; Text[250])
         {
+
             Caption = 'Path 2';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(13; Path3; Text[250])
         {
+
             Caption = 'Path 3';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
     }
 

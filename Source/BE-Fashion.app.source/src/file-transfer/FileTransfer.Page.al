@@ -14,6 +14,8 @@ page 5407799 "File Transfer"
             {
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -23,6 +25,8 @@ page 5407799 "File Transfer"
                 }
                 field("Transfer Type"; "Transfer Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transfer Type.';
 
                     trigger OnValidate()
                     begin
@@ -32,29 +36,43 @@ page 5407799 "File Transfer"
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Sequence; Sequence)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sequence.';
                 }
                 group("Remote Server")
                 {
                     Caption = 'Remote Server';
                     field(Server; Server)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Server.';
                     }
                     field(Port; Port)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Port.';
                         Editable = Editable_G;
                     }
                     field(Username; Username)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Username.';
                         Editable = Editable_G;
                     }
                     field(Password; Password)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Password.';
                         Editable = Editable_G;
                     }
                 }
@@ -63,44 +81,64 @@ page 5407799 "File Transfer"
                     Caption = 'Settings';
                     field("Sleep Time Between Files"; "Sleep Time Between Files")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sleep Time Between Files.';
                     }
                     field("Max. No. of Filetransfers"; "Max. No. of Filetransfers")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Max. No. of Filetransfers.';
                     }
                     field("Deactivate MD5 Check"; "Deactivate MD5 Check")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if MD5 Check is deactivated.';
                     }
                     field("COMMIT Before Transfer"; "COMMIT Before Transfer")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if COMMIT is executed Before Transfer.';
                     }
                     field("COMMIT After Transfer"; "COMMIT After Transfer")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if COMMIT is executed After Transfer.';
                     }
                     field("Source Table No."; "Source Table No.")
                     {
+                        ApplicationArea = All;
                         Importance = Additional;
                         ToolTip = 'Set a Source Table No. for a Job Queue Parameter.';
                     }
                     field("Source Table Name"; "Source Table Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Source Table Name.';
                         Importance = Additional;
                     }
                     field("Last Modification User ID"; "Last Modification User ID")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Last Modification User ID.';
                         Importance = Additional;
                     }
                     field("Last Modification Date"; "Last Modification Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Last Modification Date.';
                         Importance = Additional;
                     }
                     field("Last Modification Time"; "Last Modification Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Last Modification Time.';
                         Importance = Additional;
                     }
                 }
             }
             part(Lines; "File Transfer Subpage")
             {
+                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = FIELD("No.");
             }
@@ -109,10 +147,12 @@ page 5407799 "File Transfer"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -176,7 +216,9 @@ page 5407799 "File Transfer"
                 }
                 action(StartTransfer)
                 {
+                    ApplicationArea = All;
                     Caption = 'Start Transfer';
+                    Tooltip = 'Start Transfer';
                     Image = Start;
                     Promoted = true;
                     PromotedCategory = Process;

@@ -19,6 +19,8 @@ page 5079261 "Order Correction"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                         Importance = Promoted;
 
                         trigger OnAssistEdit()
@@ -29,6 +31,8 @@ page 5079261 "Order Correction"
                     }
                     field(Type; Type)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Type.';
                         Importance = Promoted;
 
                         trigger OnValidate()
@@ -43,6 +47,8 @@ page 5079261 "Order Correction"
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
                     group(Control5079236)
@@ -52,6 +58,8 @@ page 5079261 "Order Correction"
                         Visible = CancelReasonCodeVISIBLE_G;
                         field("Cancel Reason Code"; "Cancel Reason Code")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Cancel Reason Code.';
 
                             trigger OnValidate()
                             begin
@@ -66,6 +74,8 @@ page 5079261 "Order Correction"
                         Visible = CancelReasonDescVISIBLE_G;
                         field("Cancel Reason Description"; "Cancel Reason Description")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Cancel Reason Description.';
                         }
                     }
                     group(Control5079239)
@@ -75,6 +85,8 @@ page 5079261 "Order Correction"
                         Visible = NewShipmentDateVISIBLE_G;
                         field("New Shipment Date"; "New Shipment Date")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the New Shipment Date.';
                         }
                     }
                 }
@@ -83,17 +95,25 @@ page 5079261 "Order Correction"
                     ShowCaption = false;
                     field("Processing Date"; "Processing Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Processing Date.';
                         Editable = false;
                     }
                     field("Shipment Date Filter"; "Shipment Date Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipment Date Filter.';
                         Caption = 'Shipment Date Filter';
                     }
                     field("Order Type (variable)"; "Order Type (variable)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Order Type (variable).';
                     }
                     field("By Substitute Save Price/Disc"; "By Substitute Save Price/Disc")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the By Substitute Save Price/Disc.';
                     }
                 }
                 group(Control5079215)
@@ -101,61 +121,83 @@ page 5079261 "Order Correction"
                     ShowCaption = false;
                     field("Process Sales Orders"; "Process Sales Orders")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Process Sales Orders.';
                     }
                     field("From Order No."; "From Order No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the From Order No.';
                     }
                     field("To Order No."; "To Order No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the To Order No.';
                     }
                     field("Customer Filter"; "Customer Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer Filter.';
                     }
                     field("Location Filter"; "Location Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Location Filter.';
                     }
                     field("Agent Filter"; "Agent Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agent Filter.';
                     }
                     field("Order Season"; "Order Season")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Order Season.';
                     }
                     field(Status; Status)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Status.';
                     }
                 }
             }
             part(DocLines; "Order Correction Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
                 UpdatePropagation = Both;
             }
         }
         area(factboxes)
         {
-            part(Control5079204; "Item Picture")
+            part(Control5079204; "Item Picture Part")
             {
+                ApplicationArea = All;
                 Provider = DocLines;
                 SubPageLink = "No." = FIELD("Item No.");
             }
             part(Control5079203; "Model Assigned Colours FactBox")
             {
+                ApplicationArea = All;
                 Provider = DocLines;
                 SubPageLink = "Item No." = FIELD("Item No.");
                 Visible = true;
             }
             part(Control5079202; "Model Variants FactBox")
             {
+                ApplicationArea = All;
                 Provider = DocLines;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -167,7 +209,9 @@ page 5079261 "Order Correction"
         {
             action("Affected Customers")
             {
+                ApplicationArea = All;
                 Caption = 'Affected Customers';
+                Tooltip = 'Affected Customers';
                 Image = CustomerList;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -183,7 +227,9 @@ page 5079261 "Order Correction"
             }
             action("Affected Customers / Items")
             {
+                ApplicationArea = All;
                 Caption = 'Affected Customers / Items';
+                Tooltip = 'Affected Customers / Items';
                 Image = ItemLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -202,7 +248,9 @@ page 5079261 "Order Correction"
         {
             action(Release)
             {
+                ApplicationArea = All;
                 Caption = 'Re&lease';
+                Tooltip = 'Re&lease';
                 Image = ReleaseDoc;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -217,7 +265,9 @@ page 5079261 "Order Correction"
             }
             action("Re&open")
             {
+                ApplicationArea = All;
                 Caption = 'Re&open';
+                Tooltip = 'Re&open';
                 Image = ReOpen;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -231,7 +281,9 @@ page 5079261 "Order Correction"
             }
             action(Post)
             {
+                ApplicationArea = All;
                 Caption = 'Post';
+                Tooltip = 'Post';
                 Image = Post;
                 Promoted = true;
                 PromotedCategory = Process;

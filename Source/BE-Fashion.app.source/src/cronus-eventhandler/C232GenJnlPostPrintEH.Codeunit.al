@@ -7,7 +7,7 @@ codeunit 5407889 "C_232_Gen.Jnl.-Post+Print_EH"
     begin
     end;
 
-    // [EventSubscriber(ObjectType::Codeunit, 232, 'OnAfterPostJournalBatch', '', false, false)]
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post+Print", 'OnAfterPostJournalBatch', '', false, false)]
     // local procedure OnAfterPostJournalBatch_FN(var GenJournalLine: Record "Gen. Journal Line")
     // var
     //     GenJnlLineFunctions_LC: Codeunit "Gen. Jnl. Line Functions";

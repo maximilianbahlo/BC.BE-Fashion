@@ -20,9 +20,13 @@ page 5407553 "Job Queue Statistic"
                 FreezeColumn = "Company Name";
                 field("Company Name"; "Company Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Company Name.';
                 }
                 field("Entry Count 1"; "Entry Count 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(1, 1);
                     Visible = Vis1_G;
 
@@ -33,6 +37,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 1"; "Error Count 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(1, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -45,11 +51,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 1"; "Started 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(1, 3);
                     Visible = Vis1_G;
                 }
                 field("Entry Count 2"; "Entry Count 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(2, 1);
                     Visible = Vis2_G;
 
@@ -60,6 +70,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 2"; "Error Count 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(2, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -72,11 +84,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 2"; "Started 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(2, 3);
                     Visible = Vis2_G;
                 }
                 field("Entry Count 3"; "Entry Count 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(3, 1);
                     Visible = Vis3_G;
 
@@ -87,6 +103,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 3"; "Error Count 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(3, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -99,11 +117,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 3"; "Started 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(3, 3);
                     Visible = Vis3_G;
                 }
                 field("Entry Count 4"; "Entry Count 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(4, 1);
                     Visible = Vis4_G;
 
@@ -114,6 +136,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 4"; "Error Count 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(4, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -126,11 +150,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 4"; "Started 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(4, 3);
                     Visible = Vis4_G;
                 }
                 field("Entry Count 5"; "Entry Count 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(5, 1);
                     Visible = Vis5_G;
 
@@ -141,6 +169,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 5"; "Error Count 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(5, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -153,11 +183,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 5"; "Started 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(5, 3);
                     Visible = Vis5_G;
                 }
                 field("Entry Count 6"; "Entry Count 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(6, 1);
                     Visible = Vis6_G;
 
@@ -168,6 +202,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 6"; "Error Count 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(6, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -180,11 +216,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 6"; "Started 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(6, 3);
                     Visible = Vis6_G;
                 }
                 field("Entry Count 7"; "Entry Count 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(7, 1);
                     Visible = Vis7_G;
 
@@ -195,6 +235,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 7"; "Error Count 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(7, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -207,11 +249,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 7"; "Started 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(7, 3);
                     Visible = Vis7_G;
                 }
                 field("Entry Count 8"; "Entry Count 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(8, 1);
                     Visible = Vis8_G;
 
@@ -222,6 +268,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 8"; "Error Count 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(8, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -234,11 +282,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 8"; "Started 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(8, 3);
                     Visible = Vis8_G;
                 }
                 field("Entry Count 9"; "Entry Count 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(9, 1);
                     Visible = Vis9_G;
 
@@ -249,6 +301,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 9"; "Error Count 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(9, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -261,11 +315,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 9"; "Started 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(9, 3);
                     Visible = Vis9_G;
                 }
                 field("Entry Count 10"; "Entry Count 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(10, 1);
                     Visible = Vis10_G;
 
@@ -276,6 +334,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 10"; "Error Count 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(10, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -288,11 +348,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 10"; "Started 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(10, 3);
                     Visible = Vis10_G;
                 }
                 field("Entry Count 11"; "Entry Count 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(11, 1);
                     Visible = Vis11_G;
 
@@ -303,6 +367,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 11"; "Error Count 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(111, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -315,11 +381,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 11"; "Started 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(11, 3);
                     Visible = Vis11_G;
                 }
                 field("Entry Count 12"; "Entry Count 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(12, 1);
                     Visible = Vis12_G;
 
@@ -330,6 +400,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 12"; "Error Count 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(12, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -342,11 +414,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 12"; "Started 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(12, 3);
                     Visible = Vis12_G;
                 }
                 field("Entry Count 13"; "Entry Count 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(13, 1);
                     Visible = Vis13_G;
 
@@ -357,6 +433,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 13"; "Error Count 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(13, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -369,11 +447,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 13"; "Started 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(13, 3);
                     Visible = Vis13_G;
                 }
                 field("Entry Count 14"; "Entry Count 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(14, 1);
                     Visible = Vis14_G;
 
@@ -384,6 +466,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 14"; "Error Count 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(14, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -396,11 +480,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 14"; "Started 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(14, 4);
                     Visible = Vis14_G;
                 }
                 field("Entry Count 15"; "Entry Count 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(15, 1);
                     Visible = Vis15_G;
 
@@ -411,6 +499,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 15"; "Error Count 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(15, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -423,11 +513,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 15"; "Started 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(15, 3);
                     Visible = Vis15_G;
                 }
                 field("Entry Count 16"; "Entry Count 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(16, 1);
                     Visible = Vis16_G;
 
@@ -438,6 +532,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 16"; "Error Count 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(16, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -450,11 +546,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 16"; "Started 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(16, 3);
                     Visible = Vis16_G;
                 }
                 field("Entry Count 17"; "Entry Count 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(17, 1);
                     Visible = Vis17_G;
 
@@ -465,6 +565,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 17"; "Error Count 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(17, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -477,11 +579,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 17"; "Started 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(17, 3);
                     Visible = Vis17_G;
                 }
                 field("Entry Count 18"; "Entry Count 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(18, 1);
                     Visible = Vis18_G;
 
@@ -492,6 +598,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 18"; "Error Count 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(18, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -504,11 +612,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 18"; "Started 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(18, 3);
                     Visible = Vis18_G;
                 }
                 field("Entry Count 19"; "Entry Count 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(19, 1);
                     Visible = Vis19_G;
 
@@ -519,6 +631,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 19"; "Error Count 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(19, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -531,11 +645,15 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 19"; "Started 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(19, 3);
                     Visible = Vis19_G;
                 }
                 field("Entry Count 20"; "Entry Count 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(20, 1);
                     Visible = Vis20_G;
 
@@ -546,6 +664,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Error Count 20"; "Error Count 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(20, 2);
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -558,6 +678,8 @@ page 5407553 "Job Queue Statistic"
                 }
                 field("Started 20"; "Started 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(20, 3);
                     Visible = Vis20_G;
                 }
@@ -571,7 +693,9 @@ page 5407553 "Job Queue Statistic"
         {
             action("Update statistics")
             {
+                ApplicationArea = All;
                 Caption = 'Update statistics';
+                Tooltip = 'Update statistics';
                 Image = UpdateXML;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -706,8 +830,8 @@ page 5407553 "Job Queue Statistic"
 
     local procedure FieldLookUp(FieldNo_P: Integer; Dimension_P: Integer)
     var
-        // JobQueueEntry_LT: Record "Job Queue Entry";
-        // JobQueueEntriesChangecompan_LP: Page "Job Queue Entries Changecompan";
+    // JobQueueEntry_LT: Record "Job Queue Entry";
+    // JobQueueEntriesChangecompan_LP: Page "Job Queue Entries Changecompan";
     begin
         //BEDAV CLI 29.08.16 ...
         /*
@@ -716,7 +840,7 @@ page 5407553 "Job Queue Statistic"
         JobQueueStatisticFieldNo_GTT.SETRANGE("Field No.",FieldNo_P);
         IF JobQueueStatisticFieldNo_GTT.ISEMPTY THEN
           EXIT;
-        JobQueueStatisticFieldNo_GTT.FINDFIRST;
+        JobQueueStatisticFieldNo_GTT.FindFirst();
         JobQueue_LT.CHANGECOMPANY("Company Name");
         IF NOT JobQueue_LT.GET(JobQueueStatisticFieldNo_GTT."Queue Code") THEN
           EXIT;

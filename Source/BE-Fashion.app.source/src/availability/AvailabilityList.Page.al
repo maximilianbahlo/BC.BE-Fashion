@@ -19,14 +19,20 @@ page 5232537 "Availability List"
                 Caption = 'General';
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                     Editable = false;
                 }
                 field("Creation Time"; "Creation Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Time.';
                     Editable = false;
                 }
                 field("Show Sizes"; ShowSizes_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Show Sizes.';
                     Caption = 'Show Size Lines';
 
                     trigger OnValidate()
@@ -36,6 +42,8 @@ page 5232537 "Availability List"
                 }
                 field("Show Only Negatives"; ShowOnlyNegatives_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if only negatives will be shown.';
                     Caption = 'Show only negatives';
 
                     trigger OnValidate()
@@ -50,30 +58,42 @@ page 5232537 "Availability List"
                 ShowCaption = false;
                 field(Location; Location)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location.';
                     Editable = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "Item No.Attention";
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Style = Attention;
                     StyleExpr = DescriptionAttention;
                 }
                 field("Main Waregroup"; "Main Waregroup")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main Waregroup.';
                     Style = Attention;
                     StyleExpr = "Main WaregroupAttention";
                 }
                 field("Main Waregroup Description"; "Main Waregroup Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main Waregroup Description.';
                     DrillDown = false;
                     Editable = false;
                     Lookup = false;
@@ -82,11 +102,15 @@ page 5232537 "Availability List"
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                     Style = Attention;
                     StyleExpr = "Item Category CodeAttention";
                 }
                 field("Item Category Description"; "Item Category Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Description.';
                     DrillDown = false;
                     Lookup = false;
                     Style = Attention;
@@ -94,29 +118,39 @@ page 5232537 "Availability List"
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Style = Attention;
                     StyleExpr = ColourAttention;
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                     Caption = 'Colour Description';
                     Style = Attention;
                     StyleExpr = "Description 2Attention";
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Caption = 'Size Run';
                     Style = Attention;
                     StyleExpr = "Size RunAttention";
                 }
                 field("Unit Price"; "Unit Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price.';
                     Style = Attention;
                     StyleExpr = "Unit PriceAttention";
                     Visible = false;
                 }
                 field("Suggested retail price"; "Suggested retail price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Suggested retail price.';
                     Caption = 'Sugg. retail price';
                     Style = Attention;
                     StyleExpr = SuggestedretailpriceAttention;
@@ -124,12 +158,16 @@ page 5232537 "Availability List"
                 }
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = DateAttention;
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "Start DateAttention";
@@ -137,6 +175,8 @@ page 5232537 "Availability List"
                 }
                 field("End Date"; "End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the End Date.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "End DateAttention";
@@ -144,18 +184,24 @@ page 5232537 "Availability List"
                 }
                 field(CW; CWText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the CW.';
                     Caption = 'Week';
                     Style = Attention;
                     StyleExpr = CWAttention;
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = TextAttention;
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     Caption = 'Total Quantity';
                     Style = Attention;
@@ -163,120 +209,160 @@ page 5232537 "Availability List"
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaptions_G[1];
                     Style = Strong;
                     StyleExpr = "Field 1Emphasize";
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaptions_G[2];
                     Style = Strong;
                     StyleExpr = "Field 2Emphasize";
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaptions_G[3];
                     Style = Strong;
                     StyleExpr = "Field 3Emphasize";
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaptions_G[4];
                     Style = Strong;
                     StyleExpr = "Field 4Emphasize";
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaptions_G[5];
                     Style = Strong;
                     StyleExpr = "Field 5Emphasize";
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaptions_G[6];
                     Style = Strong;
                     StyleExpr = "Field 6Emphasize";
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaptions_G[7];
                     Style = Strong;
                     StyleExpr = "Field 7Emphasize";
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaptions_G[8];
                     Style = Strong;
                     StyleExpr = "Field 8Emphasize";
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaptions_G[9];
                     Style = Strong;
                     StyleExpr = "Field 9Emphasize";
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaptions_G[10];
                     Style = Strong;
                     StyleExpr = "Field 10Emphasize";
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaptions_G[11];
                     Style = Strong;
                     StyleExpr = "Field 11Emphasize";
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaptions_G[12];
                     Style = Strong;
                     StyleExpr = "Field 12Emphasize";
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaptions_G[13];
                     Style = Strong;
                     StyleExpr = "Field 13Emphasize";
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaptions_G[14];
                     Style = Strong;
                     StyleExpr = "Field 14Emphasize";
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaptions_G[15];
                     Style = Strong;
                     StyleExpr = "Field 15Emphasize";
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaptions_G[16];
                     Style = Strong;
                     StyleExpr = "Field 16Emphasize";
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaptions_G[17];
                     Style = Strong;
                     StyleExpr = "Field 17Emphasize";
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaptions_G[18];
                     Style = Strong;
                     StyleExpr = "Field 18Emphasize";
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaptions_G[19];
                     Style = Strong;
                     StyleExpr = "Field 19Emphasize";
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaptions_G[20];
                     Style = Strong;
                     StyleExpr = "Field 20Emphasize";
@@ -287,20 +373,24 @@ page 5232537 "Availability List"
         {
             part(Control1907416307; "Fashion Item Detail Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -315,7 +405,9 @@ page 5232537 "Availability List"
                 Caption = 'F&unctions';
                 action("Calculate Availability")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Availability';
+                    Tooltip = 'Calculate Availability';
                     Image = Refresh;
                     Promoted = true;
                     PromotedCategory = Process;

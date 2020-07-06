@@ -10,216 +10,268 @@ table 5407802 "Inventory Matrix Restacking"
     {
         field(1; "Item Category Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; Colour; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(5; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(6; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Size,Inventory,Sale,Purch. Order,Transit,Purchase,Sales Order, ,Available,Free Available';
             OptionMembers = Size,Inventory,Sale,"Purch. Order",Transit,Purchase,"Sales Order"," ",Available,"Free Available";
         }
         field(7; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(8; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(10; Text; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(11; Date; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(12; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(13; "Size Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Line No.';
         }
         field(30; "Field 1"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 1';
         }
         field(31; "Field 2"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 2';
         }
         field(32; "Field 3"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 3';
         }
         field(33; "Field 4"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 4';
         }
         field(34; "Field 5"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 5';
         }
         field(35; "Field 6"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 6';
         }
         field(36; "Field 7"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 7';
         }
         field(37; "Field 8"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 8';
         }
         field(38; "Field 9"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 9';
         }
         field(39; "Field 10"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 10';
         }
         field(40; "Field 11"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 11';
         }
         field(41; "Field 12"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 12';
         }
         field(42; "Field 13"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 13';
         }
         field(43; "Field 14"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 14';
         }
         field(44; "Field 15"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 15';
         }
         field(45; "Field 16"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 16';
         }
         field(46; "Field 17"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 17';
         }
         field(47; "Field 18"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 18';
         }
         field(48; "Field 19"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 19';
         }
         field(49; "Field 20"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 20';
         }
         field(50; "Field 21"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 21';
         }
         field(51; "Field 22"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 22';
         }
         field(52; "Field 23"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 23';
         }
         field(53; "Field 24"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 24';
         }
         field(54; "Field 25"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 25';
         }
         field(55; "Field 26"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 26';
         }
         field(56; "Field 27"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 27';
         }
         field(57; "Field 28"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 28';
         }
         field(58; "Field 29"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 29';
         }
         field(59; "Field 30"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 30';
         }
         field(60; "Field 31"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 31';
         }
         field(61; "Field 32"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 32';
         }
         field(62; "Field 33"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 33';
         }
         field(63; "Field 34"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 34';
         }
         field(64; "Field 35"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 35';
         }
         field(65; "Field 36"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 36';
         }
         field(66; "Field 37"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 37';
         }
         field(67; "Field 38"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 38';
         }
         field(68; "Field 39"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 39';
         }
         field(69; "Field 40"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 40';
         }
         field(150; "Restack. Quantity Deliver F1"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 1"),
@@ -229,6 +281,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(151; "Restack. Quantity Receive F1"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 1"),
@@ -238,6 +291,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(152; "Restack. Quantity Deliver F2"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 2"),
@@ -247,6 +301,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(153; "Restack. Quantity Receive F2"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 2"),
@@ -256,6 +311,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(154; "Restack. Quantity Deliver F3"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 3"),
@@ -265,6 +321,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(155; "Restack. Quantity Receive F3"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 3"),
@@ -274,6 +331,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(156; "Restack. Quantity Deliver F4"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 4"),
@@ -283,6 +341,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(157; "Restack. Quantity Receive F4"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 4"),
@@ -292,6 +351,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(158; "Restack. Quantity Deliver F5"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 5"),
@@ -301,6 +361,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(159; "Restack. Quantity Receive F5"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 5"),
@@ -310,6 +371,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(160; "Restack. Quantity Deliver F6"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 6"),
@@ -319,6 +381,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(161; "Restack. Quantity Receive F6"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 6"),
@@ -328,6 +391,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(162; "Restack. Quantity Deliver F7"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 7"),
@@ -337,6 +401,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(163; "Restack. Quantity Receive F7"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 7"),
@@ -346,6 +411,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(164; "Restack. Quantity Deliver F8"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 8"),
@@ -355,6 +421,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(165; "Restack. Quantity Receive F8"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 8"),
@@ -364,6 +431,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(166; "Restack. Quantity Deliver F9"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 9"),
@@ -373,6 +441,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(167; "Restack. Quantity Receive F9"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 9"),
@@ -382,6 +451,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(168; "Restack. Quantity Deliver F10"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 10"),
@@ -391,6 +461,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(169; "Restack. Quantity Receive F10"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 10"),
@@ -400,6 +471,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(170; "Restack. Quantity Deliver F11"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 11"),
@@ -409,6 +481,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(171; "Restack. Quantity Receive F11"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 11"),
@@ -418,6 +491,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(172; "Restack. Quantity Deliver F12"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 12"),
@@ -427,6 +501,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(173; "Restack. Quantity Receive F12"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 12"),
@@ -436,6 +511,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(174; "Restack. Quantity Deliver F13"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 13"),
@@ -445,6 +521,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(175; "Restack. Quantity Receive F13"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 13"),
@@ -454,6 +531,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(176; "Restack. Quantity Deliver F14"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 14"),
@@ -463,6 +541,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(177; "Restack. Quantity Receive F14"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 14"),
@@ -472,6 +551,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(178; "Restack. Quantity Deliver F15"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 15"),
@@ -481,6 +561,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(179; "Restack. Quantity Receive F15"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 15"),
@@ -490,6 +571,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(180; "Restack. Quantity Deliver F16"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 16"),
@@ -499,6 +581,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(181; "Restack. Quantity Receive F16"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 16"),
@@ -508,6 +591,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(182; "Restack. Quantity Deliver F17"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 17"),
@@ -517,6 +601,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(183; "Restack. Quantity Receive F17"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 17"),
@@ -526,6 +611,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(184; "Restack. Quantity Deliver F18"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 18"),
@@ -535,6 +621,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(185; "Restack. Quantity Receive F18"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 18"),
@@ -544,6 +631,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(186; "Restack. Quantity Deliver F19"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 19"),
@@ -553,6 +641,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(187; "Restack. Quantity Receive F19"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 19"),
@@ -562,6 +651,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(188; "Restack. Quantity Deliver F20"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 20"),
@@ -571,6 +661,7 @@ table 5407802 "Inventory Matrix Restacking"
         }
         field(189; "Restack. Quantity Receive F20"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 20"),
@@ -578,103 +669,627 @@ table 5407802 "Inventory Matrix Restacking"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(190; "Restack. Quantity Deliver F21"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 21"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(191; "Restack. Quantity Receive F21"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 21"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(192; "Restack. Quantity Deliver F22"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 22"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(193; "Restack. Quantity Receive F22"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 22"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(194; "Restack. Quantity Deliver F23"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 23"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(195; "Restack. Quantity Receive F23"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 23"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(196; "Restack. Quantity Deliver F24"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 24"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(197; "Restack. Quantity Receive F24"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 24"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(198; "Restack. Quantity Deliver F25"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 25"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(199; "Restack. Quantity Receive F25"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 25"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(200; "Restack. Quantity Deliver F26"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 26"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(201; "Restack. Quantity Receive F26"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 26"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(202; "Restack. Quantity Deliver F27"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 27"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(203; "Restack. Quantity Receive F27"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 27"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(204; "Restack. Quantity Deliver F28"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 28"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(205; "Restack. Quantity Receive F28"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 28"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(206; "Restack. Quantity Deliver F29"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 29"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(207; "Restack. Quantity Receive F29"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 29"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(208; "Restack. Quantity Deliver F30"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 30"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(209; "Restack. Quantity Receive F30"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 30"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(210; "Restack. Quantity Deliver F31"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 31"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(211; "Restack. Quantity Receive F31"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 31"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(212; "Restack. Quantity Deliver F32"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 32"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(213; "Restack. Quantity Receive F32"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 32"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(214; "Restack. Quantity Deliver F33"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 33"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(215; "Restack. Quantity Receive F33"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 33"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(216; "Restack. Quantity Deliver F34"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 34"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(217; "Restack. Quantity Receive F34"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 34"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(218; "Restack. Quantity Deliver F35"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 35"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(219; "Restack. Quantity Receive F35"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 35"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(220; "Restack. Quantity Deliver F36"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 36"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(221; "Restack. Quantity Receive F36"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 36"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(222; "Restack. Quantity Deliver F37"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 37"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(223; "Restack. Quantity Receive F37"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 37"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(224; "Restack. Quantity Deliver F38"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 38"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(225; "Restack. Quantity Receive F38"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 38"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(226; "Restack. Quantity Deliver F39"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 39"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(227; "Restack. Quantity Receive F39"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 39"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(228; "Restack. Quantity Deliver F40"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 40"),
+                                                                           "From Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(229; "Restack. Quantity Receive F40"; Decimal)
+        {
+
+            BlankZero = true;
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = FIELD("Variant 40"),
+                                                                           "To Location" = FIELD("Location Code")));
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(330; "Variant 1"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 1';
         }
         field(331; "Variant 2"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 2';
         }
         field(332; "Variant 3"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 3';
         }
         field(333; "Variant 4"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 4';
         }
         field(334; "Variant 5"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 5';
         }
         field(335; "Variant 6"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 6';
         }
         field(336; "Variant 7"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 7';
         }
         field(337; "Variant 8"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 8';
         }
         field(338; "Variant 9"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 9';
         }
         field(339; "Variant 10"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 10';
         }
         field(340; "Variant 11"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 11';
         }
         field(341; "Variant 12"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 12';
         }
         field(342; "Variant 13"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 13';
         }
         field(343; "Variant 14"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 14';
         }
         field(344; "Variant 15"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 15';
         }
         field(345; "Variant 16"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 16';
         }
         field(346; "Variant 17"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 17';
         }
         field(347; "Variant 18"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 18';
         }
         field(348; "Variant 19"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 19';
         }
         field(349; "Variant 20"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant 20';
+        }
+        field(350; "Variant 21"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 21';
+        }
+        field(351; "Variant 22"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 22';
+        }
+        field(352; "Variant 23"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 23';
+        }
+        field(353; "Variant 24"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 24';
+        }
+        field(354; "Variant 25"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 25';
+        }
+        field(355; "Variant 26"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 26';
+        }
+        field(356; "Variant 27"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 27';
+        }
+        field(357; "Variant 28"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 28';
+        }
+        field(358; "Variant 29"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 29';
+        }
+        field(359; "Variant 30"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 30';
+        }
+        field(360; "Variant 31"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 31';
+        }
+        field(361; "Variant 32"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 32';
+        }
+        field(362; "Variant 33"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 33';
+        }
+        field(363; "Variant 34"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 34';
+        }
+        field(364; "Variant 35"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 35';
+        }
+        field(365; "Variant 36"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 36';
+        }
+        field(366; "Variant 37"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 37';
+        }
+        field(367; "Variant 38"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 38';
+        }
+        field(368; "Variant 39"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 39';
+        }
+        field(369; "Variant 40"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 40';
         }
         field(3090; Total; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Total';
             Editable = false;
         }
         field(3091; "Total Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Total Quantity';
             Editable = false;
         }
         field(3092; Amount; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount';
             Editable = false;
         }
         field(3093; "Realized Gross Sales Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Realized Gross Sales Price';
         }

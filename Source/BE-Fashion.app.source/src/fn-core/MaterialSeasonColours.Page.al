@@ -14,16 +14,24 @@ page 5079343 "Material Season Colours"
                 ShowCaption = false;
                 field("Material Code"; "Material Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Material Code.';
                     Visible = false;
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Catalogues Description"; "Catalogues Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Catalogue Description.';
                 }
             }
         }

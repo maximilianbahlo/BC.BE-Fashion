@@ -16,22 +16,31 @@ page 5138702 "Admeasurement Template"
                 Caption = 'General';
                 field("Template Name"; "Template Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Template Name.';
                     Importance = Promoted;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Gradin Size Run"; "Gradin Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gradin Size Run.';
                     Importance = Promoted;
                 }
                 field("Gradin Reference Size"; "Gradin Reference Size")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gradin Reference Size.';
                 }
             }
             part(Control1117300006; "Admeasurement Template Line")
             {
+                ApplicationArea = All;
                 SubPageLink = "Template Name" = FIELD("Template Name"),
                               "Line Type" = CONST(Admeasurement);
                 SubPageView = SORTING("Template Name", "Line No.");
@@ -41,6 +50,7 @@ page 5138702 "Admeasurement Template"
         {
             part(Control5079201; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138697),
                               "Source Field 1" = FIELD("Template Name"),
                               "Default Picture" = CONST(true);
@@ -48,10 +58,12 @@ page 5138702 "Admeasurement Template"
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -63,7 +75,9 @@ page 5138702 "Admeasurement Template"
         {
             action("&External Procedures")
             {
+                ApplicationArea = All;
                 Caption = '&External Procedures';
+                Tooltip ='&External Procedures';
                 Image = ExternalDocument;
                 Promoted = true;
                 PromotedCategory = Process;

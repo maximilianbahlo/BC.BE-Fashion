@@ -17,81 +17,133 @@ page 5407559 "Webshop Channel"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Location Group Webshop"; "Location Group Webshop")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Group Webshop.';
                 }
                 field("Order Type Webshop"; "Order Type Webshop")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type for Webshop Documents.';
                 }
                 field("Sales Location Code Webshop"; "Sales Location Code Webshop")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Location Code Webshop.';
                 }
                 field("Allow Create/Update Contact"; "Allow Create/Update Contact")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the creation or the updating of contacts is allowed.';
                 }
                 field("Release Document"; "Release Document")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document will be released after creation.';
                 }
                 field("Allocate Orders"; "Allocate Orders")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if sales orders will be allocated.';
                 }
                 field("Release Warehouse Shipment"; "Release Warehouse Shipment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if warehouse shipments will be released.';
                 }
                 field("Check Availability by Import"; "Check Availability by Import")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the availability will be checked after the import.';
                 }
                 field("Use Origin Document No."; "Use Origin Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if  the origin document no. will be used as internal document no.';
                 }
                 field("No. of ass. Attachment Types"; "No. of ass. Attachment Types")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of assigned Attachment Types.';
                 }
                 field("No. of ass. Languages"; "No. of ass. Languages")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of assigned Languages.';
                 }
                 field("No. of ass. Country PostGroups"; "No. of ass. Country PostGroups")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of assigned Posting Groups.';
                 }
                 field("No. of ass. Webshop Line Types"; "No. of ass. Webshop Line Types")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of assigned Webshop Line Types.';
                 }
                 field("Loc. Group Branch Inventory"; "Loc. Group Branch Inventory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Group for the Branch Inventory.';
                 }
                 field("Use Internal Editor"; "Use Internal Editor")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the internal editor is used.';
                 }
                 field("Check Start With Document No."; "Check Start With Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies a minimum value for the order-id of imported webshop documents.';
                 }
                 field("Doc.Date Retroactive to read"; "Doc.Date Retroactive to read")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies a date formula that excludes imported webshop documents from being processed if the order date is not in the defined timespan.';
                 }
                 field("Import deactivate"; "Import deactivate")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Import is deactivated.';
                 }
                 field("Export deactivate"; "Export deactivate")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Export is deactivated.';
                 }
                 field("Successful Response"; "Successful Response")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Successful Response.';
                 }
                 field("Error Notification Order/Cont."; "Error Notification Order/Cont.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies a error notification code that is used for notifications from processing errors.';
                 }
                 field("Start Small Check Lines"; "Start Small Check Lines")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a small check of the lines should be processed.';
                 }
                 field("Per Order one Whs.Shipment"; "Per Order one Whs.Shipment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.';
                 }
                 field("Freight Cost From Shop"; "Freight Cost From Shop")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies "Freight Cost From Shop".';
                 }
             }
         }
@@ -99,10 +151,12 @@ page 5407559 "Webshop Channel"
         {
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -117,7 +171,9 @@ page 5407559 "Webshop Channel"
                 Caption = '&Locationgroup';
                 action("Attachment Types Assigned")
                 {
+                    ApplicationArea = All;
                     Caption = 'Attachment Types Assigned';
+                    Tooltip = 'Attachment Types Assigned';
                     Image = Track;
                     RunObject = Page "Webshop Properties Assignments";
                     RunPageLink = "Source Type" = CONST(5407543),
@@ -126,7 +182,9 @@ page 5407559 "Webshop Channel"
                 }
                 action("Zugeordnete Sprachen")
                 {
+                    ApplicationArea = All;
                     Caption = 'Zugeordnete Sprachen';
+                    Tooltip = 'Zugeordnete Sprachen';
                     Image = Track;
                     RunObject = Page "Webshop Properties Assignments";
                     RunPageLink = "Source Type" = CONST(5407543),
@@ -135,7 +193,9 @@ page 5407559 "Webshop Channel"
                 }
                 action("Assigned Webshop Country Setup")
                 {
+                    ApplicationArea = All;
                     Caption = 'Assigned Webshop Country Setup';
+                    Tooltip = 'Assigned Webshop Country Setup';
                     Image = Track;
                     RunObject = Page "Webshop Country Setup";
                     RunPageLink = "Source Type" = CONST(5407543),
@@ -144,7 +204,9 @@ page 5407559 "Webshop Channel"
                 }
                 action("Ass. Webshop Line Types")
                 {
+                    ApplicationArea = All;
                     Caption = 'Ass. Webshop Line Types';
+                    Tooltip = 'Ass. Webshop Line Types';
                     Image = Track;
                     RunObject = Page "Webshop Properties Assignments";
                     RunPageLink = "Source Type" = CONST(5407543),
@@ -153,7 +215,9 @@ page 5407559 "Webshop Channel"
                 }
                 action("Payment Types")
                 {
+                    ApplicationArea = All;
                     Caption = 'Payment Types';
+                    Tooltip = 'Payment Types';
                     Image = Payment;
                     RunObject = Page "Webshop Payment IDs";
                     RunPageLink = "Webshop Channel Code" = FIELD(Code);
@@ -165,7 +229,9 @@ page 5407559 "Webshop Channel"
                 Image = Sales;
                 action(Action5079224)
                 {
+                    ApplicationArea = All;
                     Caption = 'Availability';
+                    Tooltip = 'Availability';
                     Image = ItemAvailability;
                     RunObject = Page "Webshop Availabilities";
                     RunPageLink = "Webshop Channel Code" = FIELD(Code);
@@ -176,7 +242,9 @@ page 5407559 "Webshop Channel"
         {
             action("Copy Properties to Channel Selection")
             {
+                ApplicationArea = All;
                 Caption = 'Copy Properties to Channel Selection';
+                Tooltip = 'Copy Properties to Channel Selection';
                 Image = Copy;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -191,7 +259,9 @@ page 5407559 "Webshop Channel"
             }
             action("Add Notification")
             {
+                ApplicationArea = All;
                 Caption = 'Add Notification';
+                Tooltip = 'Add Notification';
                 Image = Notes;
 
                 trigger OnAction()

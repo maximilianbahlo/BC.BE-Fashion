@@ -254,6 +254,7 @@ report 5079360 "Outstanding Orders"
                     Caption = 'Options';
                     field("Show Details"; ShowDetails_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Details';
                     }
                 }

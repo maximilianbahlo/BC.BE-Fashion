@@ -433,7 +433,7 @@ codeunit 5079401 "Sales Line Functions"
         if CurrFieldNo_P = 0 then
             exit;
 
-        if SalesLine_PT."Document Type" <> SalesLine_PT."Document Type" then
+        if SalesLine_PT."Document Type" <> SalesLine_PT."Document Type"::Order then
             exit;
 
         if SalesLine_PT.Type <> SalesLine_PT.Type::Item then
@@ -447,6 +447,14 @@ codeunit 5079401 "Sales Line Functions"
 
         if SalesLine_PT."Order Type (variable)" = '' then
             exit;
+
+        // beterna CLI 30.04.2020...#1358
+        if SalesLine_PT."Shipment Date" = 0D then
+            exit;
+
+        if SalesLine_PT."Outstanding Quantity" = 0 then
+            exit;
+        // ...beterna CLI 30.04.2020
 
         OrderType_LT.Get(OrderType_LT.Type::Sale, SalesLine_PT."Order Type (variable)");
         if not OrderType_LT."Check Availability" then

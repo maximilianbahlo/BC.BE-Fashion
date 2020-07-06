@@ -15,25 +15,39 @@ page 5079224 "EAN Remaining Quantity"
                 ShowCaption = false;
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Loc Name"; LocName_G)
                 {
-                    Caption = 'Name';
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Description';
+                    Caption = 'Location Description';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Remaining Quantity"; "Remaining Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Remaining Quantity.';
                 }
                 field("Gross Sales Price (LCY)"; "Gross Sales Price (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Sales Price (LCY).';
                 }
             }
         }
@@ -41,10 +55,12 @@ page 5079224 "EAN Remaining Quantity"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

@@ -8,7 +8,7 @@ codeunit 5407802 T_18_Customer_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 18, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertCustomer_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
@@ -20,7 +20,7 @@ codeunit 5407802 T_18_Customer_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 18, 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]
     local procedure OnAfterValidateCustomerBlockReason_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
@@ -28,7 +28,7 @@ codeunit 5407802 T_18_Customer_EH
         CustomerBlockReasonMgt_LC.OnAfterValidateCustomerBlockReason_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 18, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var
         CustomerFunctions_LC: Codeunit "Customer Functions";
@@ -38,7 +38,7 @@ codeunit 5407802 T_18_Customer_EH
             CustomerFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 18, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var
         CustomerFunctions_LC: Codeunit "Customer Functions";

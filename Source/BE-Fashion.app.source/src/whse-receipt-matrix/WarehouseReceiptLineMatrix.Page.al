@@ -18,19 +18,27 @@ page 5079280 "Warehouse Receipt Line Matrix"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                         Editable = false;
                     }
                     field("Vendor No."; "Vendor No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor No.';
                         Editable = false;
                     }
                     field("Vendor Shipment No."; WRH_R_G."Vendor Shipment No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Shipment No.';
                         Caption = 'Vendor Shipment No.';
                         Editable = false;
                     }
                     field("Vendor Item No."; "Vendor Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Item No.';
                         Editable = false;
                     }
                 }
@@ -39,26 +47,36 @@ page 5079280 "Warehouse Receipt Line Matrix"
                     ShowCaption = false;
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Size Run"; "Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field(Colour; Colour)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Colour Description"; "Colour Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Description.';
                         Editable = false;
                         Importance = Promoted;
                     }
@@ -66,6 +84,7 @@ page 5079280 "Warehouse Receipt Line Matrix"
             }
             part(SubForm; "Warehouse Receipt Matrix Subf.")
             {
+                ApplicationArea = All;
                 SubPageLink = "Warehouse Receipt No." = FIELD("No."),
                               "Item No." = FIELD("Item No."),
                               "Size Run" = FIELD("Size Run");
@@ -80,6 +99,8 @@ page 5079280 "Warehouse Receipt Line Matrix"
                     ShowCaption = false;
                     field("Document No. Filter"; DocumentNoFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document No. Filter.';
                         Caption = 'Document No. Filter';
                         Importance = Promoted;
 
@@ -103,6 +124,8 @@ page 5079280 "Warehouse Receipt Line Matrix"
                     }
                     field("Location Filter"; LocationFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
                         Importance = Promoted;
 
@@ -125,6 +148,8 @@ page 5079280 "Warehouse Receipt Line Matrix"
                     }
                     field("Date Filter"; DateFilter_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter.';
                         Caption = 'Date Filter';
                         Importance = Promoted;
 
@@ -140,10 +165,12 @@ page 5079280 "Warehouse Receipt Line Matrix"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -158,7 +185,9 @@ page 5079280 "Warehouse Receipt Line Matrix"
                 Caption = 'F&unctions';
                 action("Transfer Order Quantity")
                 {
+                    ApplicationArea = All;
                     Caption = 'Transfer Order Quantity';
+                    Tooltip = 'Transfer Order Quantity';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -171,7 +200,9 @@ page 5079280 "Warehouse Receipt Line Matrix"
                 }
                 action("Set Shipping Qty. to &Zero")
                 {
+                    ApplicationArea = All;
                     Caption = 'Set Shipping Qty. to &Zero';
+                    Tooltip = 'Set Shipping Qty. to &Zero';
                     Image = ReturnReceipt;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -184,7 +215,9 @@ page 5079280 "Warehouse Receipt Line Matrix"
                 }
                 action("Ship First Date &Complete")
                 {
+                    ApplicationArea = All;
                     Caption = 'Ship First Date &Complete';
+                    Tooltip = 'Ship First Date &Complete';
                     Image = ReleaseShipment;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -197,7 +230,9 @@ page 5079280 "Warehouse Receipt Line Matrix"
                 }
                 action("Distribute all")
                 {
+                    ApplicationArea = All;
                     Caption = 'Distribute all';
+                    Tooltip = 'Distribute all';
                     Image = Track;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -209,7 +244,9 @@ page 5079280 "Warehouse Receipt Line Matrix"
                 }
                 action("&Transfer Lines")
                 {
+                    ApplicationArea = All;
                     Caption = '&Transfer Lines';
+                    Tooltip = '&Transfer Lines';
                     Image = CalculateLines;
                     Promoted = true;
                     PromotedCategory = Process;

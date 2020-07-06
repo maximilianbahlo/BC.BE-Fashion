@@ -14,12 +14,18 @@ page 5079347 "Sales Bonus"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field(Amount; Amount)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount.';
                 }
             }
         }
@@ -34,7 +40,9 @@ page 5079347 "Sales Bonus"
                 Caption = '&Sales Bonus';
                 action("&Item")
                 {
+                    ApplicationArea = All;
                     Caption = '&Item';
+                    Tooltip = '&Item';
                     Image = ViewPage;
                     Promoted = true;
                     PromotedCategory = Process;

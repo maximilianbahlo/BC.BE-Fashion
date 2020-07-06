@@ -12,16 +12,19 @@ table 5407552 "Free Text Attribute"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(3; "Sort Order"; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sort Order';
         }
         field(5; Description; Text[250])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407552),
                                                                  Code = FIELD(Code),
                                                                  "Language Code" = FIELD("Language Filter"),
@@ -33,6 +36,7 @@ table 5407552 "Free Text Attribute"
         }
         field(6; "Language Filter"; Code[10])
         {
+
             Caption = 'Language Filter';
             FieldClass = FlowFilter;
             TableRelation = Language.Code;

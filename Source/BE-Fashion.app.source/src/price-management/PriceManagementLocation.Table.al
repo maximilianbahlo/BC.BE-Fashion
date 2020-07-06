@@ -9,28 +9,33 @@ table 5079279 "Price Management Location"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'BEDAV USC 18.12.14 Code10 => Code20';
             TableRelation = "Posted Price Management";
         }
         field(2; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(5; "Location Name"; Text[100])
         {
+
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Editable = false;
@@ -38,26 +43,31 @@ table 5079279 "Price Management Location"
         }
         field(6; Inventory; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inventory';
             DecimalPlaces = 0 : 5;
         }
         field(7; "Transfer Inventory"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Transfer Inventory';
             DecimalPlaces = 0 : 5;
         }
         field(8; "Current Gross Sales Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Current Gross Sales Price';
         }
         field(9; "New Gross Sales Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'New Gross Sales Price';
         }
         field(20; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("Colour Code")));
             Caption = 'Colour Description';

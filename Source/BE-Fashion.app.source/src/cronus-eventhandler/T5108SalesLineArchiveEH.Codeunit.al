@@ -7,7 +7,7 @@ codeunit 5232649 T_5108_SalesLineArchive_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5108, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line Archive", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Sales Line Archive"; RunTrigger: Boolean)
     var
         SalesLineArchiveFunctions_LC: Codeunit "Sales Line Archive Functions";

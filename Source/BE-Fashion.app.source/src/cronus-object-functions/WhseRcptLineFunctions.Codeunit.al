@@ -292,14 +292,21 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
         WhseRcptLine_PT."Line Discount %" := PurchLine_PT."Line Discount %";
 
         if PurchLine_PT.Quantity <> 0 then begin
-            WhseRcptLine_PT.Amount := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity) * WhseRcptLine_PT."Qty. Outstanding";
-            WhseRcptLine_PT."Amount (LCY)" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
-                                              WhseRcptLine_PT."Qty. Outstanding";
-
-            WhseRcptLine_PT."Amount Qty. to Receive" := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity) *
-                                                        WhseRcptLine_PT."Qty. to Receive";
-            WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
-                                                             WhseRcptLine_PT."Qty. to Receive";
+        // beterna GVO 11.04.19...
+            WhseRcptLine_PT.Amount := ROUND(PurchLine_PT.Amount / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. Outstanding");
+            WhseRcptLine_PT."Amount (LCY)" := ROUND(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. Outstanding");
+            WhseRcptLine_PT."Amount Qty. to Receive" := ROUND(PurchLine_PT.Amount / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. to Receive");
+            WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := ROUND(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. to Receive");
+        //statt:
+        //  WhseRcptLine_PT.Amount := ROUND(PurchLine_PT.Amount / PurchLine_PT.Quantity) * WhseRcptLine_PT."Qty. Outstanding";
+        //  WhseRcptLine_PT."Amount (LCY)" := ROUND(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
+        //                                    WhseRcptLine_PT."Qty. Outstanding";
+        //
+        //  WhseRcptLine_PT."Amount Qty. to Receive" := ROUND(PurchLine_PT.Amount / PurchLine_PT.Quantity) *
+        //                                              WhseRcptLine_PT."Qty. to Receive";
+        //  WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := ROUND(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
+        //                                                   WhseRcptLine_PT."Qty. to Receive";
+        // ...beterna GVO 11.04.19
         end;
 
         WhseRcptLine_PT."Currency Code" := PurchLine_PT."Currency Code";
@@ -403,6 +410,12 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
         if WhseReceiptLine_PT."Qty. to Receive Part QM" > WhseReceiptLine_PT."Qty. to Receive" then
             Error(CannotBeLargerThanErr, WhseReceiptLine_PT.FieldCaption("Qty. to Receive Part QM"),
                             WhseReceiptLine_PT.FieldCaption("Qty. to Receive"));
+    end;
+
+    procedure ClearQtyToRecPartQM(var WhseReceiptLine_PT: Record "Warehouse Receipt Line")
+    begin
+        // beterna SKe 22.04.2020
+        WhseReceiptLine_PT."Qty. to Receive Part QM" := 0;
     end;
 }
 

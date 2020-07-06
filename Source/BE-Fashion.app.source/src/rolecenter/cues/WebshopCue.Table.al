@@ -10,10 +10,12 @@ table 5407542 "Webshop Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(1000; "No. of Item Release Errors"; Integer)
         {
+
             CalcFormula = Count ("Item Event Journal" WHERE(Error = CONST(true),
                                                             Checked = CONST(false)));
             Caption = 'No. of Item Release Errors';
@@ -22,6 +24,7 @@ table 5407542 "Webshop Cue"
         }
         field(1001; "No. of open Webshop Changes"; Integer)
         {
+
             CalcFormula = Count ("Webshop Change Queue" WHERE(Skip = CONST(false),
                                                               "Sent Count" = CONST(0)));
             Caption = 'No. of open Webshop Changes';
@@ -30,6 +33,7 @@ table 5407542 "Webshop Cue"
         }
         field(2000; "No. of created Webshop Orders"; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header Arch." WHERE("Has Error" = CONST(false),
                                                                        "Document created" = CONST(true),
                                                                        "Document Type" = CONST(Order)));
@@ -39,6 +43,7 @@ table 5407542 "Webshop Cue"
         }
         field(2001; "No. of created Webshop Returns"; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header Arch." WHERE("Has Error" = CONST(false),
                                                                        "Document created" = CONST(true),
                                                                        "Document Type" = CONST("Return Order")));
@@ -48,6 +53,7 @@ table 5407542 "Webshop Cue"
         }
         field(2002; "No. of Errors Webshop Orders"; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header" WHERE("Has Error" = CONST(true),
                                                                  "Order Type" = CONST(1)));
             Caption = 'No. of Errors Webshop Orders';
@@ -56,6 +62,7 @@ table 5407542 "Webshop Cue"
         }
         field(2003; "No. of Errors Webshop Returns"; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header" WHERE("Has Error" = CONST(true),
                                                                  "Order Type" = CONST(2)));
             Caption = 'No. of Errors Webshop Returns';
@@ -64,6 +71,7 @@ table 5407542 "Webshop Cue"
         }
         field(2004; "No. of Errors Webshop Contacts"; Integer)
         {
+
             CalcFormula = Count ("Webshop Contact" WHERE("Has Error" = CONST(true),
                                                          Skip = CONST(false)));
             Caption = 'No. of Errors Webshop Contacts';
@@ -72,6 +80,7 @@ table 5407542 "Webshop Cue"
         }
         field(2005; "No. of created Webshop Res."; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header Arch." WHERE("Has Error" = CONST(false),
                                                                        "Document created" = CONST(true),
                                                                        "Document Type" = CONST(Reservation)));
@@ -81,6 +90,7 @@ table 5407542 "Webshop Cue"
         }
         field(2006; "No. of Errors Webshop Res."; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header" WHERE("Has Error" = CONST(true),
                                                                  "Order Type" = CONST(3)));
             Caption = 'No. of Errors Webshop Reservations';
@@ -89,6 +99,7 @@ table 5407542 "Webshop Cue"
         }
         field(2007; "No. Webshop Orders to create"; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header" WHERE(orderType = CONST('1'),
                                                                  "Has Error" = CONST(false),
                                                                  Skip = CONST(false)));
@@ -99,6 +110,7 @@ table 5407542 "Webshop Cue"
         }
         field(2008; "No. Webshop Contacts to create"; Integer)
         {
+
             CalcFormula = Count ("Webshop Contact" WHERE("Has Error" = CONST(false),
                                                          Skip = CONST(false),
                                                          "Contact Created" = CONST(false),
@@ -110,6 +122,7 @@ table 5407542 "Webshop Cue"
         }
         field(2009; "No. Webshop Returns to create"; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header" WHERE(orderType = CONST('2'),
                                                                  "Has Error" = CONST(false),
                                                                  Skip = CONST(false)));
@@ -120,6 +133,7 @@ table 5407542 "Webshop Cue"
         }
         field(2010; "No. Webshop Res. to create"; Integer)
         {
+
             CalcFormula = Count ("Webshop Document Header" WHERE(orderType = CONST('3'),
                                                                  "Has Error" = CONST(false),
                                                                  Skip = CONST(false)));
@@ -130,6 +144,7 @@ table 5407542 "Webshop Cue"
         }
         field(2011; "No.of Error Webshop Import Try"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Webshop Event Journal" WHERE("Has Error" = CONST(true),
                                                                "Error Checked" = CONST(false)));

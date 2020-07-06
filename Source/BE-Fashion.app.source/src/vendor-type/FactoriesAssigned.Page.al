@@ -14,14 +14,20 @@ page 5407793 "Factories Assigned"
             {
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
                 field("Factory No."; "Factory No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Factory No.';
 
                     trigger OnValidate()
                     begin
@@ -30,12 +36,18 @@ page 5407793 "Factories Assigned"
                 }
                 field("Factory Name"; "Factory Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Factory Name.';
                 }
                 field(Default; Default)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies default factory.';
                 }
                 field(Certified; Certified)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the factory is certified.';
                 }
             }
         }
@@ -43,9 +55,11 @@ page 5407793 "Factories Assigned"
         {
             systempart(Control5079208; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079209; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

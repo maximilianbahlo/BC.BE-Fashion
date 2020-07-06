@@ -14,9 +14,13 @@ page 5232679 "Quality Check Ratings"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -24,9 +28,11 @@ page 5232679 "Quality Check Ratings"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }

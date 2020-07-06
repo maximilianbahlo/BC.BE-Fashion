@@ -86,11 +86,6 @@ page 459 "Sales & Receivables Setup"
                     Importance = Additional;
                     ToolTip = 'Specifies the position of your company logo on business letters and documents.';
                 }
-                field("Freight G/L Acc. No."; "Freight G/L Acc. No.")
-                {
-                    ApplicationArea = Basic, Suite;
-                    ToolTip = 'Specifies the general ledger account that must be used for freight charges.';
-                }
                 field("Default Posting Date"; "Default Posting Date")
                 {
                     ApplicationArea = Basic, Suite;
@@ -323,6 +318,11 @@ page 459 "Sales & Receivables Setup"
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the code for the number series that will be used to assign numbers to direct-debit mandates.';
                 }
+                field("Price List Nos."; "Price List Nos.")
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the code for the number series that will be used to assign numbers to sales price lists.';
+                }
             }
             group("Background Posting")
             {
@@ -394,6 +394,11 @@ page 459 "Sales & Receivables Setup"
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the number of the item or resource depending on the write-in product type that will be used for Dynamics 365 Sales.';
+                }
+                field("Freight G/L Acc. No."; "Freight G/L Acc. No.")
+                {
+                    ApplicationArea = Suite;
+                    ToolTip = 'Specifies the general ledger account that must be used to handle freight charges from Dynamics 365 Sales.';
                 }
             }
         }

@@ -11,20 +11,24 @@ table 5407676 "Multipicking Colour"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; Sequence; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sequence';
         }
         field(5138670; "RGB Value"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value';
 
             trigger OnValidate()
@@ -36,6 +40,7 @@ table 5407676 "Multipicking Colour"
         }
         field(5138671; "RGB Value (Red)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
 
             trigger OnValidate()
@@ -46,6 +51,7 @@ table 5407676 "Multipicking Colour"
         }
         field(5138672; "RGB Value (Green)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
 
             trigger OnValidate()
@@ -55,6 +61,7 @@ table 5407676 "Multipicking Colour"
         }
         field(5138673; "RGB Value (Blue)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
 
             trigger OnValidate()
@@ -64,6 +71,7 @@ table 5407676 "Multipicking Colour"
         }
         field(5138674; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
         }

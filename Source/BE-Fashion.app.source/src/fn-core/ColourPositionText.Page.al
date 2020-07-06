@@ -16,6 +16,8 @@ page 5138681 "Colour Position Text"
                 ShowCaption = false;
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -23,10 +25,12 @@ page 5138681 "Colour Position Text"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

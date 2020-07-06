@@ -23,6 +23,8 @@ page 5407655 "Sales per Channel an Period"
             {
                 field("Branch Filter"; BranchFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     TableRelation = Location WHERE(Active = CONST(true));
 
@@ -33,6 +35,8 @@ page 5407655 "Sales per Channel an Period"
                 }
                 field("Item Category Filter"; ItemCategoryFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     TableRelation = "Item Category";
                     Visible = false;
@@ -44,6 +48,8 @@ page 5407655 "Sales per Channel an Period"
                 }
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
                     TableRelation = Item;
                     Visible = false;
@@ -55,6 +61,8 @@ page 5407655 "Sales per Channel an Period"
                 }
                 field("Date Filter"; DateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
@@ -67,6 +75,8 @@ page 5407655 "Sales per Channel an Period"
                 }
                 field("Period Type"; PeriodType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Period Type.';
                     Caption = 'View by';
                     OptionCaption = 'Day,Week,Month,Quarter,Year,Accounting Period';
 
@@ -77,6 +87,8 @@ page 5407655 "Sales per Channel an Period"
                 }
                 field("Qty. Type"; QtyType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Type.';
                     Caption = 'View as';
                     OptionCaption = 'Net Change,Balance at Date';
 
@@ -87,6 +99,8 @@ page 5407655 "Sales per Channel an Period"
                 }
                 field("Show Column Name"; ShowColumnName_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Show Column Name.';
                     Caption = 'Show Column Name';
 
                     trigger OnValidate()
@@ -96,8 +110,10 @@ page 5407655 "Sales per Channel an Period"
                 }
                 field("Value Type"; ValueType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type of Display.';
                     Caption = 'Type of Display';
-                    OptionCaption = 'Amount LCY Net (Items),Quantity (Items),Count Documents';
+                    OptionCaption = 'Amount (LCY) Net (Items),Quantity (Items),Count Documents';
 
                     trigger OnValidate()
                     begin
@@ -113,12 +129,18 @@ page 5407655 "Sales per Channel an Period"
                     ShowCaption = false;
                     field("Code"; Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Code.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field(Field1; MATRIX_CellData_G[1])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field1.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[1];
                         DecimalPlaces = 0 : 5;
@@ -132,6 +154,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field2; MATRIX_CellData_G[2])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field2.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[2];
                         DecimalPlaces = 0 : 5;
@@ -145,6 +169,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field3; MATRIX_CellData_G[3])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field3.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[3];
                         DecimalPlaces = 0 : 5;
@@ -158,6 +184,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field4; MATRIX_CellData_G[4])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field4.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[4];
                         DecimalPlaces = 0 : 5;
@@ -171,6 +199,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field5; MATRIX_CellData_G[5])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field5.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[5];
                         DecimalPlaces = 0 : 5;
@@ -184,6 +214,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field6; MATRIX_CellData_G[6])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field6.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[6];
                         DecimalPlaces = 0 : 5;
@@ -197,6 +229,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field7; MATRIX_CellData_G[7])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field7.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[7];
                         DecimalPlaces = 0 : 5;
@@ -210,6 +244,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field8; MATRIX_CellData_G[8])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field8.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[8];
                         DecimalPlaces = 0 : 5;
@@ -223,6 +259,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field9; MATRIX_CellData_G[9])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field9.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[9];
                         DecimalPlaces = 0 : 5;
@@ -236,6 +274,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field10; MATRIX_CellData_G[10])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field10.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[10];
                         DecimalPlaces = 0 : 5;
@@ -249,6 +289,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field11; MATRIX_CellData_G[11])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field11.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[11];
                         DecimalPlaces = 0 : 5;
@@ -262,6 +304,8 @@ page 5407655 "Sales per Channel an Period"
                     }
                     field(Field12; MATRIX_CellData_G[12])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field12.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[12];
                         DecimalPlaces = 0 : 5;
@@ -289,12 +333,13 @@ page 5407655 "Sales per Channel an Period"
             }
             action("Previous Set")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Set';
+                Tooltip = 'Previous Set';
                 Image = PreviousSet;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ToolTip = 'Previous Set';
 
                 trigger OnAction()
                 begin
@@ -303,7 +348,9 @@ page 5407655 "Sales per Channel an Period"
             }
             action("Previous Column")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Column';
+                Tooltip = 'Previous Column';
                 Image = PreviousRecord;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -316,7 +363,9 @@ page 5407655 "Sales per Channel an Period"
             }
             action("Next Column")
             {
+                ApplicationArea = All;
                 Caption = 'Next Column';
+                Tooltip = 'Next Column';
                 Image = NextRecord;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -329,12 +378,13 @@ page 5407655 "Sales per Channel an Period"
             }
             action("Next Set")
             {
+                ApplicationArea = All;
                 Caption = 'Next Set';
+                Tooltip = 'Next Set';
                 Image = NextSet;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ToolTip = 'Next Set';
 
                 trigger OnAction()
                 begin

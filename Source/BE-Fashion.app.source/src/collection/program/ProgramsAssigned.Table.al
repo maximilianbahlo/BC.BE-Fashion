@@ -9,17 +9,20 @@ table 5079229 "Programs Assigned"
     {
         field(1; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(2; Brand; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = Brand;
         }
         field(3; "Program"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Program';
             TableRelation = Program;
         }

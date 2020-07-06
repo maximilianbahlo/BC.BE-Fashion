@@ -9,21 +9,25 @@ table 5232718 "Picking Proposal Preselection"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Picking Proposal Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Customer,Sales Order,Empty Line';
             OptionMembers = Customer,"Sales Order","Empty Line";
         }
         field(10; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = IF ("Line Type" = CONST(Customer)) Customer."No."
             ELSE
@@ -31,14 +35,17 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(11; Description; Text[200])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(12; Priority; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Priority';
         }
         field(13; "Block Allocation"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Block Allocation';
 
             trigger OnValidate()
@@ -61,29 +68,35 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(14; "Order Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Date';
         }
         field(15; "Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(16; "Sell-to Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
             Editable = false;
             TableRelation = Customer;
         }
         field(17; "Sell-to Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-to Name';
             Editable = false;
         }
         field(18; "Fixed Shipment Date"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Fixed Shipment Date';
         }
         field(20; "Not complete Allocated"; Boolean)
         {
+
             CalcFormula = Exist ("Picking Proposal Line" WHERE("Document No." = FIELD("Document No."),
                                                                "Source No." = FIELD("No."),
                                                                "Qty. not allocated" = FILTER(> 0)));
@@ -93,12 +106,14 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(21; "Shipping Advice"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Advice';
             OptionCaption = ' ,Partial,Complete';
             OptionMembers = " ",Partial,Complete;
         }
         field(22; "Allocation Comment"; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocation Comment';
 
             trigger OnValidate()
@@ -112,35 +127,42 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(23; "Ship-to Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
             TableRelation = IF ("Line Type" = CONST("Sales Order")) "Ship-to Address".Code WHERE("Customer No." = FIELD("Sell-to Customer No."),
                                                                                                 Code = FIELD("Ship-to Code"));
         }
         field(25; "Shipping Agent"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Agent';
         }
         field(26; "Shipping Agent Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Name';
         }
         field(30; "Customer Group"; Code[20])
         {
+
             Caption = 'Customer Group';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna MTH 26.09.18';
             TableRelation = "Customer Group";
         }
         field(50; Allocated; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocated';
         }
         field(51; "Whs. Shipment created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Whs. Shipment created';
         }
         field(60; "Blocking Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Blocking Code';
             Description = 'BEDAV FD 26.01.17 TableRelation';
             Editable = false;
@@ -177,6 +199,7 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(70; "Blocking Code Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Customer Block Reason".Description WHERE(Code = FIELD("Blocking Code")));
             Caption = 'Blocking Code Description';
             Description = 'BEDAV FD 26.01.17 FieldClass + CalcFormula';
@@ -185,18 +208,22 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(80; "Logistic Special Handling"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Logistic Special Handling';
         }
         field(100; "Outstanding Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Outstanding Amount (LCY)';
         }
         field(101; "Outstanding Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Outstanding Quantity';
         }
         field(102; "Max. Shipment Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Max. Shipment Amount (LCY)';
 
             trigger OnLookup()
@@ -213,6 +240,7 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(103; "Max. Shipment Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Max. Shipment Quantity';
 
             trigger OnLookup()
@@ -229,6 +257,7 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(200; "Allocable Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocable Amount (LCY)';
 
             trigger OnLookup()
@@ -245,6 +274,7 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(201; "Allocable Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocable Quantity';
 
             trigger OnLookup()
@@ -261,6 +291,7 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(202; "Not Allocable Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Not Allocable Amount (LCY)';
 
             trigger OnLookup()
@@ -277,6 +308,7 @@ table 5232718 "Picking Proposal Preselection"
         }
         field(203; "Not Allocable Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Not Allocable Quantity';
 
             trigger OnLookup()

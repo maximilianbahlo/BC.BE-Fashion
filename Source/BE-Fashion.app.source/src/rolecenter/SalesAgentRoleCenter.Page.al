@@ -18,12 +18,15 @@ page 5232601 "Sales Agent Role Center"
                 ShowCaption = false;
                 part(Control1906034408; "Sales Agent Activities")
                 {
+                    ApplicationArea = All;
                 }
                 systempart(Control1901420308; Outlook)
                 {
+                    ApplicationArea = All;
                 }
                 systempart(Control1901377608; MyNotes)
                 {
+                    ApplicationArea = All;
                 }
             }
             group(Control1900724708)
@@ -31,13 +34,16 @@ page 5232601 "Sales Agent Role Center"
                 ShowCaption = false;
                 part(Control5079241; "Generic Chart")
                 {
+                    ApplicationArea = All;
                     AccessByPermission = TableData "Acc. Schedule Name" = R;
                 }
                 part(Control1907692008; "My Customers")
                 {
+                    ApplicationArea = All;
                 }
                 part(Control1905989608; "My Items")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -52,21 +58,27 @@ page 5232601 "Sales Agent Role Center"
                 Caption = 'New';
                 action(Customer)
                 {
+                    ApplicationArea = All;
                     Caption = 'Customer';
+                    Tooltip = 'Customer';
                     Image = NewCustomer;
                     RunObject = Page "Customer Card";
                     RunPageMode = Create;
                 }
                 action("Sales Order")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales Order';
+                    Tooltip = 'Sales Order';
                     Image = NewOrder;
                     RunObject = Page "Sales Order";
                     RunPageMode = Create;
                 }
                 action("Sales Credit Memo")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales Credit Memo';
+                    Tooltip = 'Sales Credit Memo';
                     Image = NewDocument;
                     RunObject = Page "Sales Credit Memo";
                     RunPageMode = Create;
@@ -77,67 +89,89 @@ page 5232601 "Sales Agent Role Center"
                 Caption = 'Tasks';
                 action("Items b&y colours and sizes")
                 {
+                    ApplicationArea = All;
                     Caption = 'Items b&y colours and sizes';
+                    Tooltip = 'Items b&y colours and sizes';
                     Image = ItemTrackingLines;
                     RunObject = Page "Inventory Matrix";
                 }
                 action("Advanced Inventory Information")
                 {
+                    ApplicationArea = All;
                     Caption = 'Advanced Inventory Information';
+                    Tooltip = 'Advanced Inventory Information';
                     Image = ItemTracing;
                     RunObject = Page "Advanced InventoryInformation";
                 }
                 action("Item Availibilitymatrix")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Availibilitymatrix';
+                    Tooltip = 'Item Availibilitymatrix';
                     Image = ItemAvailability;
                     RunObject = Page "Item Availability Matrix";
                 }
                 action("Sales Order Statistic")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales Order Statistic';
+                    Tooltip = 'Sales Order Statistic';
                     Image = Statistics;
                     RunObject = Page "Sales Order Statistic Filter";
                 }
                 action("Wholesale Availibility")
                 {
+                    ApplicationArea = All;
                     Caption = 'Wholesale Availibility';
+                    Tooltip = 'Wholesale Availibility';
                     Image = ItemAvailability;
                     RunObject = Page "Whole Sale Availability";
                 }
                 action("Sales Orders to Ship")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales Orders to Ship';
+                    Tooltip = 'Sales Orders to Ship';
                     Image = Statistics;
                     RunObject = Page "Sales Orders To Ship Statistic";
                 }
                 action(Availability)
                 {
+                    ApplicationArea = All;
                     Caption = 'Availability';
+                    Tooltip = 'Availability';
                     Image = "Report";
                     RunObject = Page "Availability List";
                 }
                 action("Customer Structure List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Customer Structure List';
+                    Tooltip = 'Customer Structure List';
                     Image = Hierarchy;
                     RunObject = Page "Customer Structure List";
                 }
                 action("Item Search")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Search';
+                    Tooltip = 'Item Search';
                     Image = Item;
                     RunObject = Page "Item Search";
                 }
                 action("Customer Search")
                 {
+                    ApplicationArea = All;
                     Caption = 'Customer Search';
+                    Tooltip = 'Customer Search';
                     Image = Customer;
                     RunObject = Page "Customer Search";
                 }
                 action("Document Search")
                 {
+                    ApplicationArea = All;
                     Caption = 'Document Search';
+                    Tooltip = 'Document Search';
                     Image = Find;
                     RunObject = Page "Document Search FN";
                 }
@@ -147,13 +181,17 @@ page 5232601 "Sales Agent Role Center"
                 Caption = 'Administration';
                 action("Sales & Receivables Setup")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales & Receivables Setup';
+                    Tooltip = 'Sales & Receivables Setup';
                     Image = ReceivablesPayablesSetup;
                     RunObject = Page "Sales & Receivables Setup";
                 }
                 action("Fashion Setup")
                 {
+                    ApplicationArea = All;
                     Caption = 'Fashion Setup';
+                    Tooltip = 'Fashion Setup';
                     Image = Setup;
                     RunObject = Page "Fashion Setup";
                 }
@@ -163,7 +201,9 @@ page 5232601 "Sales Agent Role Center"
                 Caption = 'History';
                 action(Navigate)
                 {
+                    ApplicationArea = All;
                     Caption = 'Navigate';
+                    Tooltip = 'Navigate';
                     Image = Navigate;
                     RunObject = Page Navigate;
                 }
@@ -176,77 +216,106 @@ page 5232601 "Sales Agent Role Center"
         {
             action("Control Lines WWS")
             {
+                ApplicationArea = All;
                 Caption = 'Control Lines WWS';
+                Tooltip = 'Control Lines WWS';
                 RunObject = Page "Control Lines WWS";
             }
             action(Action1119402003)
             {
+                ApplicationArea = All;
                 Caption = 'Customer';
+                Tooltip = 'Customer';
                 RunObject = Page "Customer List";
             }
             action("Sales Quotes")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Quotes';
+                Tooltip = 'Sales Quotes';
                 RunObject = Page "Sales Quotes";
             }
             action("Blanket Sales Orders")
             {
+                ApplicationArea = All;
                 Caption = 'Blanket Sales Orders';
+                Tooltip = 'Blanket Sales Orders';
                 RunObject = Page "Blanket Sales Orders";
             }
             action("Sales Orders")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Orders';
+                Tooltip = 'Sales Orders';
                 RunObject = Page "Sales Order List";
             }
             action("Sales Invoices")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Invoices';
+                Tooltip = 'Sales Invoices';
                 RunObject = Page "Sales Invoice List";
             }
             action("Sales Return Orders")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Return Orders';
+                Tooltip = 'Sales Return Orders';
                 RunObject = Page "Sales Return Order List";
             }
             action("Sales Credit Memos")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Credit Memos';
+                Tooltip = 'Sales Credit Memos';
                 RunObject = Page "Sales Credit Memos";
             }
             action("Commission Calculation List")
             {
+                ApplicationArea = All;
                 Caption = 'Commission Calculation List';
+                Tooltip = 'Commission Calculation List';
                 RunObject = Page "Commission Calculation List";
             }
             action("Correction Document List")
             {
+                ApplicationArea = All;
                 Caption = 'Correction Document List';
+                Tooltip = 'Correction Document List';
                 RunObject = Page "Order Correction List";
             }
-            action("Printjob List")
+            action("Label Print Jobs")
             {
-                Caption = 'Printjob List';
-                RunObject = Page "Printjob List";
+                ApplicationArea = All;
+                Caption = 'Label Print Jobs';
+                RunObject = Page "Label Print Jobs";
             }
             action("Picking Proposals")
             {
+                ApplicationArea = All;
                 Caption = 'Picking Proposals';
+                Tooltip = 'Picking Proposals';
                 RunObject = Page "Picking Proposal List";
             }
             action("Warehouse Shipment List")
             {
+                ApplicationArea = All;
                 Caption = 'Warehouse Shipment List';
+                Tooltip = 'Warehouse Shipment List';
                 RunObject = Page "Warehouse Shipment List";
             }
             action("Quality Checks")
             {
+                ApplicationArea = All;
                 Caption = 'Quality Checks';
+                Tooltip = 'Quality Checks';
                 RunObject = Page "Quality Checks";
             }
             action("Collective Invoice Lists")
             {
+                ApplicationArea = All;
                 Caption = 'Collective Invoice Lists';
+                Tooltip = 'Collective Invoice Lists';
                 RunObject = Page "Collective Invoice List List";
             }
         }
@@ -258,27 +327,37 @@ page 5232601 "Sales Agent Role Center"
                 Image = FiledPosted;
                 action("Posted Sales Shipments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
+                    Tooltip = 'Posted Sales Shipments';
                     RunObject = Page "Posted Sales Shipments";
                 }
                 action("Posted Whse. Shipments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Posted Whse. Shipments';
+                    Tooltip = 'Posted Whse. Shipments';
                     RunObject = Page "Posted Whse. Shipment List";
                 }
                 action("Posted Sales Invoices")
                 {
+                    ApplicationArea = All;
                     Caption = 'Posted Sales Invoices';
+                    Tooltip = 'Posted Sales Invoices';
                     RunObject = Page "Posted Sales Invoices";
                 }
                 action("Posted Return Receipts")
                 {
+                    ApplicationArea = All;
                     Caption = 'Posted Return Receipts';
+                    Tooltip = 'Posted Return Receipts';
                     RunObject = Page "Posted Return Receipts";
                 }
                 action("Posted Sales Credit Memos")
                 {
+                    ApplicationArea = All;
                     Caption = 'Posted Sales Credit Memos';
+                    Tooltip = 'Posted Sales Credit Memos';
                     RunObject = Page "Posted Sales Credit Memos";
                 }
             }
@@ -288,88 +367,122 @@ page 5232601 "Sales Agent Role Center"
                 Image = Setup;
                 action("Salespeople/Purchasers")
                 {
+                    ApplicationArea = All;
                     Caption = 'Salespeople/Purchasers';
+                    Tooltip = 'Salespeople/Purchasers';
                     RunObject = Page "Salespersons/Purchasers";
                     Visible = false;
                 }
                 action(Commission)
                 {
+                    ApplicationArea = All;
                     Caption = 'Commission';
+                    Tooltip = 'Commission';
                     RunObject = Page "Commission List";
                 }
                 action(Agent)
                 {
+                    ApplicationArea = All;
                     Caption = 'Agent';
+                    Tooltip = 'Agent';
                     RunObject = Page "Agent List";
                 }
                 action("Customer Groups")
                 {
+                    ApplicationArea = All;
                     Caption = 'Customer Groups';
+                    Tooltip = 'Customer Groups';
                     RunObject = Page "Customer Group List";
                 }
                 action("Cancel Reasons")
                 {
+                    ApplicationArea = All;
                     Caption = 'Cancel Reasons';
+                    Tooltip = 'Cancel Reasons';
                     RunObject = Page "Cancel Reason";
                 }
                 action("Order Types")
                 {
+                    ApplicationArea = All;
                     Caption = 'Order Types';
+                    Tooltip = 'Order Types';
                     RunObject = Page "Order Types";
                 }
                 action("Payment Terms")
                 {
+                    ApplicationArea = All;
                     Caption = 'Payment Terms';
+                    Tooltip = 'Payment Terms';
                     RunObject = Page "Payment Terms";
                 }
                 action("Payment Methods")
                 {
+                    ApplicationArea = All;
                     Caption = 'Payment Methods';
+                    Tooltip = 'Payment Methods';
                     RunObject = Page "Payment Methods";
                 }
                 action("Shipping Agent")
                 {
+                    ApplicationArea = All;
                     Caption = 'Shipping Agent';
+                    Tooltip = 'Shipping Agent';
                     RunObject = Page "Shipping Agents";
                 }
                 action("Shipment Methods")
                 {
+                    ApplicationArea = All;
                     Caption = 'Shipment Methods';
+                    Tooltip = 'Shipment Methods';
                     RunObject = Page "Shipment Methods";
                 }
                 action(Versandeinheiten)
                 {
+                    ApplicationArea = All;
                     Caption = 'Versandeinheiten';
+                    Tooltip = 'Versandeinheiten';
                     RunObject = Page "Shipping Units";
                 }
                 action("Shipping Costs")
                 {
+                    ApplicationArea = All;
                     Caption = 'Shipping Costs';
+                    Tooltip = 'Shipping Costs';
                     RunObject = Page "Shipping Costs";
                 }
                 action("Type of Send Invoices")
                 {
+                    ApplicationArea = All;
                     Caption = 'Type of Send Invoices';
+                    Tooltip = 'Type of Send Invoices';
                     RunObject = Page "Type of Send Doucments";
                 }
                 action("Quality Check Types")
                 {
+                    ApplicationArea = All;
                     Caption = 'Quality Check Types';
+                    Tooltip = 'Quality Check Types';
                     RunObject = Page "Quality Check Types";
                 }
                 action("Quality Check Criterias")
                 {
+                    ApplicationArea = All;
                     Caption = 'Quality Check Criterias';
+                    Tooltip = 'Quality Check Criterias';
                     RunObject = Page "Quality Check Criterias";
                 }
                 action("Quality Check Ratings")
                 {
+                    ApplicationArea = All;
                     Caption = 'Quality Check Ratings';
+                    Tooltip = 'Quality Check Ratings';
                     RunObject = Page "Quality Check Ratings";
                 }
                 action("Picking Proposal Batch Setup List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Picking Proposal Batch Setup List';
+                    Tooltip = 'Picking Proposal Batch Setup List';
                     RunObject = Page "Pick. Prop. Batch Setup List";
                 }
             }
@@ -378,32 +491,44 @@ page 5232601 "Sales Agent Role Center"
                 Caption = 'Control Lines';
                 action(Action5079219)
                 {
+                    ApplicationArea = All;
                     Caption = 'Control Lines WWS';
+                    Tooltip = 'Control Lines WWS';
                     RunObject = Page "Control Lines WWS";
                 }
                 action("Control Lines EDI")
                 {
+                    ApplicationArea = All;
                     Caption = 'Control Lines EDI';
+                    Tooltip = 'Control Lines EDI';
                     RunObject = Page "Control Lines EDI";
                 }
                 action("Control Lines IC")
                 {
+                    ApplicationArea = All;
                     Caption = 'Control Lines IC';
+                    Tooltip = 'Control Lines IC';
                     RunObject = Page "Control Lines IC";
                 }
                 action("Control Lines NAS")
                 {
+                    ApplicationArea = All;
                     Caption = 'Control Lines NAS';
+                    Tooltip = 'Control Lines NAS';
                     RunObject = Page "Control Lines Job Queue";
                 }
                 action("Control Lines FICO")
                 {
+                    ApplicationArea = All;
                     Caption = 'Control Lines FICO';
+                    Tooltip = 'Control Lines FICO';
                     RunObject = Page "Control Lines FICO";
                 }
                 action("<Page Control Line Company Setup>")
                 {
+                    ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
+                    Tooltip = 'Controll Line Company Setup';
                     Image = SetupList;
                     RunObject = Page "Control Line Company Setup";
                 }

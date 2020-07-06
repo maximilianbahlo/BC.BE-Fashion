@@ -8,6 +8,7 @@ table 5138641 "Planning Level"
     {
         field(1; "Index Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Index Code';
 
             trigger OnValidate()
@@ -19,10 +20,12 @@ table 5138641 "Planning Level"
         }
         field(2; "Index Description"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Index Description';
         }
         field(3; "Index Table No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Index Table No.';
             TableRelation = Object.ID WHERE(Type = CONST(Table));
 
@@ -41,6 +44,7 @@ table 5138641 "Planning Level"
         }
         field(4; "Assigned to Index"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Assigned to Index';
             TableRelation = "Planning Level"."Index Code";
 
@@ -55,6 +59,7 @@ table 5138641 "Planning Level"
         }
         field(7; "Primary Key Field No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key Field No.';
             TableRelation = Field."No." WHERE(TableNo = FIELD("Index Table No."));
 
@@ -72,6 +77,7 @@ table 5138641 "Planning Level"
         }
         field(8; "Description Field No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Field No.';
             TableRelation = Field."No." WHERE(TableNo = FIELD("Index Table No."));
 
@@ -89,6 +95,7 @@ table 5138641 "Planning Level"
         }
         field(20; "Planning Statistic Field"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Planning Statistic Field';
             TableRelation = Field."No." WHERE(TableNo = CONST(5138652));
 
@@ -106,10 +113,12 @@ table 5138641 "Planning Level"
         }
         field(21; Activated; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Activated';
         }
         field(31; "Export Field No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export Field No.';
             TableRelation = Field."No." WHERE(TableNo = CONST(5138634));
 
@@ -127,6 +136,7 @@ table 5138641 "Planning Level"
         }
         field(32; "Fash. Stat. Entry Field"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Fash. Stat. Entry Field';
             TableRelation = Field."No." WHERE(TableNo = CONST(5138632));
 
@@ -144,11 +154,13 @@ table 5138641 "Planning Level"
         }
         field(40; "Assigned to Index Field No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Assigned to Index Field No.';
             Description = 'Feldnummer der zugeordneten Ebene (z.B. HWG-Feld in WG-Tabelle)';
         }
         field(41; "Description in Document"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Description in Document';
             Description = 'optional im Beleg anzeigen: Code oder Beschreibung oder beides';
             OptionCaption = 'Code,Description,Both';

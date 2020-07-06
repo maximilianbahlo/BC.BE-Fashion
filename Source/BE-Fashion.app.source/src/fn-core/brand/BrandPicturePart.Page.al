@@ -15,6 +15,7 @@ page 5232614 "Brand Picture Part"
         {
             field(Picture; Picture)
             {
+                ApplicationArea = All;
                 ShowCaption = false;
             }
         }

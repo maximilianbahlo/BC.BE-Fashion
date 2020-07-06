@@ -398,9 +398,16 @@ codeunit 5232710 "Order Proposal Mgt."
                     // ...beterna MTH 17.08.18
 
                     Clear(InventoryPerLocation_LQ);
-                    InventoryPerLocation_LQ.SetRange(ItemNo_Filter, OrderProposalLine_PTT."Item No.");
-                    InventoryPerLocation_LQ.SetRange(Variant_Filter, OrderProposalLine_PTT."Variant Code");
-                    InventoryPerLocation_LQ.SetRange(Location_Filter, OrderProposalLine_PTT."Location Code");
+                    // beterna CLI 20.05.2020 #1238...
+                    // statt:
+                    // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
+                    // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,OrderProposalLine_PTT."Variant Code");
+                    // InventoryPerLocation_LQ.SETRANGE(Location_Filter,OrderProposalLine_PTT."Location Code");
+                    InventoryPerLocation_LQ.SETRANGE(ItemNo,OrderProposalLine_PTT."Item No.");
+                    InventoryPerLocation_LQ.SETRANGE(VariantCode,OrderProposalLine_PTT."Variant Code");
+                    InventoryPerLocation_LQ.SETRANGE(LocationCode,OrderProposalLine_PTT."Location Code");
+                    InventoryPerLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+                    // ...beterna CLI 20.05.2020
                     InventoryPerLocation_LQ.Open();
                     InventoryPerLocation_LQ.Read();
 
@@ -471,9 +478,16 @@ codeunit 5232710 "Order Proposal Mgt."
                                     "Component Line" := Item_LT.Ingredient;
 
                                     Clear(InventoryPerLocation_LQ);
-                                    InventoryPerLocation_LQ.SetRange(ItemNo_Filter, OrderProposalLine_PTT."Item No.");
-                                    InventoryPerLocation_LQ.SetRange(Variant_Filter, OrderProposalLine_PTT."Variant Code");
-                                    InventoryPerLocation_LQ.SetRange(Location_Filter, OrderProposalLine_PTT."Location Code");
+                                    // beterna CLI 20.05.2020 #1238...
+                                    // statt:
+                                    // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
+                                    // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,OrderProposalLine_PTT."Variant Code");
+                                    // InventoryPerLocation_LQ.SETRANGE(Location_Filter,OrderProposalLine_PTT."Location Code");
+                                    InventoryPerLocation_LQ.SETRANGE(ItemNo,OrderProposalLine_PTT."Item No.");
+                                    InventoryPerLocation_LQ.SETRANGE(VariantCode,OrderProposalLine_PTT."Variant Code");
+                                    InventoryPerLocation_LQ.SETRANGE(LocationCode,OrderProposalLine_PTT."Location Code");
+                                    InventoryPerLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+                                    // ...beterna CLI 20.05.2020
                                     InventoryPerLocation_LQ.Open();
                                     InventoryPerLocation_LQ.Read();
 

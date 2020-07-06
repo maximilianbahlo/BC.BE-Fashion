@@ -19,6 +19,8 @@ page 5407531 "Phys. Inventory Management"
                 Visible = false;
                 field("Date Filter"; DateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
@@ -29,6 +31,8 @@ page 5407531 "Phys. Inventory Management"
                 }
                 field("Location Filter"; LocationFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
 
                     trigger OnValidate()
@@ -38,6 +42,8 @@ page 5407531 "Phys. Inventory Management"
                 }
                 field("Phys. Inventory Type Filter"; PhysInventoryTypeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Phys. Inventory Type Filter.';
                     Caption = 'Phys. Inventory Type Filter';
                     OptionCaption = 'None,Phys. Inventory,Inventory Adjustment';
 
@@ -52,20 +58,30 @@ page 5407531 "Phys. Inventory Management"
                 ShowCaption = false;
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field(Control5079211; "Phys. Inventory Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Phys. Inventory Date.';
                 }
                 field("Phys. Inventory Date Precision"; "Phys. Inventory Date Precision")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Phys. Inventory Date Precision.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Phys. Inventory Type"; "Phys. Inventory Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Phys. Inventory Type.';
                 }
                 field("Qty. Exp."; QtyExpected_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the expected quantity.';
                     BlankZero = true;
                     Caption = 'Qty. Exp.';
                     DecimalPlaces = 0 : 5;
@@ -73,6 +89,8 @@ page 5407531 "Phys. Inventory Management"
                 }
                 field("Qty. Rec."; QtyRecorded_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the recorded quantity.';
                     BlankZero = true;
                     Caption = 'Qty. Recorded';
                     DecimalPlaces = 0 : 5;
@@ -80,6 +98,8 @@ page 5407531 "Phys. Inventory Management"
                 }
                 field(Difference; Difference_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Difference.';
                     BlankZero = true;
                     Caption = 'Differenz';
                     DecimalPlaces = 0 : 5;
@@ -87,6 +107,8 @@ page 5407531 "Phys. Inventory Management"
                 }
                 field("Phys. Inventory Date Confirmed"; "Phys. Inventory Date Confirmed")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Phys. Inventory Date is confirmed.';
 
                     trigger OnValidate()
                     begin
@@ -95,21 +117,31 @@ page 5407531 "Phys. Inventory Management"
                 }
                 field("Journal Created"; "Journal Created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Journal was created.';
                     Caption = 'Doc. Created';
                     Editable = false;
                 }
                 field("Not Finish Recording exists"; "Not Finish Recording exists")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if unfinished recordings are existing.';
                 }
                 field("Phys. Inventory Checked"; "Phys. Inventory Checked")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Phys. Inventory is checked.';
                     Editable = false;
                 }
                 field("Phys. Inventory Posted"; "Phys. Inventory Posted")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Phys. Inventory is Posted.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Editable = false;
                 }
             }
@@ -125,7 +157,9 @@ page 5407531 "Phys. Inventory Management"
                 Caption = 'Phys. Inventory Date';
                 action(Archive)
                 {
+                    ApplicationArea = All;
                     Caption = 'Archive';
+                    Tooltip = 'Archive';
                     Image = Archive;
                     RunObject = Page "Phys. Inventory Date Archive";
                 }
@@ -138,7 +172,9 @@ page 5407531 "Phys. Inventory Management"
                 Caption = 'Functions';
                 action("Create Phys. Inventory for confirmed Dates")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Phys. Inventory for confirmed Dates';
+                    Tooltip = 'Create Phys. Inventory for confirmed Dates';
                     Image = PhysicalInventory;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -147,7 +183,7 @@ page 5407531 "Phys. Inventory Management"
 
                     trigger OnAction()
                     var
-                    CreateInvtForConfirmedKeyDatesQst: Label 'Do you really want to create the inventories for confirmed key dates?';
+                        CreateInvtForConfirmedKeyDatesQst: Label 'Do you really want to create the inventories for confirmed key dates?';
                     begin
                         if not Confirm(CreateInvtForConfirmedKeyDatesQst, false) then
                             exit;
@@ -158,7 +194,9 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Calculate Phys. Inventory Rates")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Phys. Inventory Rates';
+                    Tooltip = 'Calculate Phys. Inventory Rates';
                     Enabled = false;
                     Image = Recalculate;
                     Promoted = true;
@@ -183,7 +221,9 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Create Phys. Inventory")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Phys. Inventory';
+                    Tooltip = 'Create Phys. Inventory';
                     Image = CreateDocument;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -192,7 +232,7 @@ page 5407531 "Phys. Inventory Management"
 
                     trigger OnAction()
                     var
-                    SetupInvtForBranchQst: Label 'Do you really want to set up inventory for branch %1 on %2?', Comment = '%1 %2';
+                        SetupInvtForBranchQst: Label 'Do you really want to set up inventory for branch %1 on %2?', Comment = '%1 %2';
                     begin
                         if not Confirm(StrSubstNo(SetupInvtForBranchQst, "Location Code", "Phys. Inventory Date"), false) then
                             exit;
@@ -203,14 +243,16 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Create Phys. Inv. for Transit Location")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Phys. Inv. for Transit Location';
+                    Tooltip = 'Create Phys. Inv. for Transit Location';
                     Enabled = false;
                     Image = CreateCreditMemo;
                     Visible = false;
 
                     trigger OnAction()
                     var
-                    CreateInvtForTransitLocOfBranchQst: Label 'Do you really want to create the inventory for the transit location of branch %1 at %2?', Comment = '%1 %2';
+                        CreateInvtForTransitLocOfBranchQst: Label 'Do you really want to create the inventory for the transit location of branch %1 at %2?', Comment = '%1 %2';
                     begin
                         if not Confirm(StrSubstNo(CreateInvtForTransitLocOfBranchQst, "Location Code", "Phys. Inventory Date"), false) then
                             exit;
@@ -221,14 +263,16 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Calc. Phys. Inv. Transit Quantity")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calc. Phys. Inv. Transit Quantity';
+                    Tooltip = 'Calc. Phys. Inv. Transit Quantity';
                     Enabled = false;
                     Image = Calculate;
                     Visible = false;
 
                     trigger OnAction()
                     var
-                    RecalculateInvtQtyFromTransitLocQst: Label 'Do you really want to recalculate the inventory quantities from transit storage location %1?', Comment = '%1';
+                        RecalculateInvtQtyFromTransitLocQst: Label 'Do you really want to recalculate the inventory quantities from transit storage location %1?', Comment = '%1';
                     begin
                         if "In-Transit" then begin
                             if not Confirm(StrSubstNo(RecalculateInvtQtyFromTransitLocQst, "Location Code"), false) then
@@ -240,7 +284,9 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Calculate Phys. Inv. Rate")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Phys. Inv. Rate';
+                    Tooltip = 'Calculate Phys. Inv. Rate';
                     Enabled = false;
                     Image = CalculateDepreciation;
                     Visible = false;
@@ -253,7 +299,9 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Set checked manually")
                 {
+                    ApplicationArea = All;
                     Caption = 'Set checked manually';
+                    Tooltip = 'Set checked manually';
                     Enabled = false;
                     Image = Confirm;
                     Visible = false;
@@ -272,14 +320,16 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Post Line")
                 {
+                    ApplicationArea = All;
                     Caption = 'Post Line';
+                    Tooltip = 'Post Line';
                     Enabled = false;
                     Image = PostApplication;
                     Visible = false;
 
                     trigger OnAction()
                     var
-                    PostInvtForBranchQst: Label 'Do you really want to post inventory for branch %1 at %2?', Comment = '%1 %2';
+                        PostInvtForBranchQst: Label 'Do you really want to post inventory for branch %1 at %2?', Comment = '%1 %2';
                     begin
                         if not Confirm(StrSubstNo(PostInvtForBranchQst, "Location Code", "Phys. Inventory Date"), false) then
                             exit;
@@ -290,13 +340,15 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action(Action5079223)
                 {
+                    ApplicationArea = All;
                     Caption = 'Archive';
+                    Tooltip = 'Archive';
                     Image = Archive;
 
                     trigger OnAction()
                     var
 
-                    ArchiveInvtDateforBranchQst: Label 'Do you really want to archive the inventory date for branch %1 on %2?', Comment = '%1 %2';
+                        ArchiveInvtDateforBranchQst: Label 'Do you really want to archive the inventory date for branch %1 on %2?', Comment = '%1 %2';
                     begin
                         if not Confirm(StrSubstNo(ArchiveInvtDateforBranchQst, "Location Code", "Phys. Inventory Date"), false) then
                             exit;
@@ -307,7 +359,9 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Open Phys. Inventory öffnen")
                 {
+                    ApplicationArea = All;
                     Caption = 'Open Phys. Inventory öffnen';
+                    Tooltip = 'Open Phys. Inventory öffnen';
                     Image = OpenWorksheet;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -323,7 +377,9 @@ page 5407531 "Phys. Inventory Management"
                 }
                 action("Calculace Phys. Inventory Deviances")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculace Phys. Inventory Deviances';
+                    Tooltip = 'Calculace Phys. Inventory Deviances';
                     Image = CalculateInventory;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -345,7 +401,9 @@ page 5407531 "Phys. Inventory Management"
                 Visible = false;
                 action("Test Import")
                 {
+                    ApplicationArea = All;
                     Caption = 'Test Import';
+                    Tooltip = 'Test Import';
                     Image = Import;
                     Visible = false;
 

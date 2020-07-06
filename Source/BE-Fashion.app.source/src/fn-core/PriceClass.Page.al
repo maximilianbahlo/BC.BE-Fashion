@@ -15,24 +15,38 @@ page 5079240 "Price Class"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("No. of Price Ranges"; "No. of Price Ranges")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Price Ranges.';
                 }
                 field("No. of Low"; "No. of Low")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Low price classes.';
                 }
                 field("No. of Normal"; "No. of Normal")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Normal price classes.';
                 }
                 field("No. of High"; "No. of High")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of High price classes.';
                 }
                 field("No. of Exclusiv"; "No. of Exclusiv")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Exclusiv price classes.';
                 }
             }
         }
@@ -40,10 +54,12 @@ page 5079240 "Price Class"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -58,7 +74,9 @@ page 5079240 "Price Class"
                 Caption = '&Price Classes';
                 action("&Track")
                 {
+                    ApplicationArea = All;
                     Caption = '&Track';
+                    Tooltip = '&Track';
                     Image = ViewPage;
                     Promoted = true;
                     PromotedCategory = Process;

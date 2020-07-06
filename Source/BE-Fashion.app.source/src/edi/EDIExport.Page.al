@@ -15,6 +15,8 @@ page 5407770 "EDI Export"
             {
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnDrillDown()
                     begin
@@ -23,24 +25,38 @@ page 5407770 "EDI Export"
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("Posting Date From"; "Posting Date From")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date for the Posting Date.';
                 }
                 field("Posting Date To"; "Posting Date To")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date for Posting Date.';
                 }
                 field("EDI Export Entry Created"; "EDI Export Entry Created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the EDI Export Entry is created.';
                     Editable = false;
                 }
                 group("OUT INVRPT")
@@ -48,21 +64,33 @@ page 5407770 "EDI Export"
                     Visible = "Document Type" = "Document Type"::"OUT INVRPT";
                     field("OUT INVRPT Type"; "OUT INVRPT Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OUT INVRPT Type.';
                     }
                     field("OUT INVRPT Document Type"; "OUT INVRPT Document Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OUT INVRPT Document Type.';
                     }
                     field("Inventory Location Code"; "Inventory Location Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory Location Code.';
                     }
                     field("OUT INVRPT Document No."; "OUT INVRPT Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the OUT INVRPT Document No.';
                     }
                     field("Transfer from Location Code"; "Transfer from Location Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Transfer from Location Code.';
                     }
                     field("Transfer To Location Code"; "Transfer To Location Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Transfer To Location Code.';
                     }
                 }
                 group("OUT SLSRPT")
@@ -70,14 +98,19 @@ page 5407770 "EDI Export"
                     Visible = "Document Type" = "Document Type"::"OUT SLSRPT";
                     field("Location Code"; "Location Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Location Code.';
                     }
                     field(Brand; Brand)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Brand.';
                     }
                 }
             }
             part(Control71510; "EDI Export Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
         }
@@ -89,10 +122,10 @@ page 5407770 "EDI Export"
         {
             action("Create OUT INVRPT (Manual)")
             {
+                ApplicationArea = All;
                 Caption = 'Create OUT INVRPT (Manual)';
+                Tooltip = 'Create OUT INVRPT (Manual)';
                 Image = NewDocument;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
 
                 trigger OnAction()
                 var
@@ -105,7 +138,9 @@ page 5407770 "EDI Export"
             }
             action("Create OUT SLSRPT (Manual)")
             {
+                ApplicationArea = All;
                 Caption = 'Create OUT SLSRPT (Manual)';
+                Tooltip = 'Create OUT SLSRPT (Manual)';
                 Image = NewDocument;
 
                 trigger OnAction()
@@ -114,7 +149,10 @@ page 5407770 "EDI Export"
                     EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
                 begin
                     TestField("Document Type", "Document Type"::"OUT SLSRPT");
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header", "Document Type", "No.", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                    // beterna CLI 30.04.2020 #1259...
+                    // statt: EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header","Document Type","No.",EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,TRUE,0);
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"EDI Export Header", "Document Type", "No.", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, TRUE, 0);
+                    // ...beterna CLI 30.04.2020
                 end;
             }
         }
@@ -122,10 +160,10 @@ page 5407770 "EDI Export"
         {
             action("OUT Documents")
             {
+                ApplicationArea = All;
                 Caption = 'OUT Documents';
+                Tooltip = 'OUT Documents';
                 Image = Document;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
                 RunObject = Page "EDI Export Handler List";
                 RunPageLink = "Source Type" = CONST(5407711),
                               "Source Subtype" = FIELD("Document Type"),

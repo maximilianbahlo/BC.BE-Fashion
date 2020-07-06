@@ -15,31 +15,48 @@ page 5138721 "Accessory Card"
                 Caption = 'General';
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                 }
                 field(Producer; Producer)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; "Producer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Producer Name.';
                 }
                 field("Producer Comment"; "Producer Comment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Producer Comment.';
                 }
                 field(Class; Class)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Class.';
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
             }
             part(Control1117300020; "Material Description")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Code" = FIELD(Code);
                 SubPageView = SORTING(Type, "Source Code", "Line No.")
                               WHERE(Type = CONST(Accessoire));
@@ -49,10 +66,12 @@ page 5138721 "Accessory Card"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -67,7 +86,9 @@ page 5138721 "Accessory Card"
                 Caption = '&Accessory';
                 action("&Producer")
                 {
+                    ApplicationArea = All;
                     Caption = '&Producer';
+                    Tooltip = '&Producer';
                     RunObject = Page "Material Producer";
                     RunPageLink = Type = CONST(Accessoire),
                                   Code = FIELD(Code);
@@ -79,7 +100,9 @@ page 5138721 "Accessory Card"
         {
             action("&External Attachments")
             {
+                ApplicationArea = All;
                 Caption = '&External Attachments';
+                Tooltip = '&External Attachments';
                 Promoted = true;
                 PromotedCategory = Process;
 

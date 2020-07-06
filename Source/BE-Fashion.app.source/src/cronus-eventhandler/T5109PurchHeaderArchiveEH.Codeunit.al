@@ -8,7 +8,7 @@ codeunit 5407820 T_5109_PurchHeaderArchive_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5109, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header Archive", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purchase Header Archive"; RunTrigger: Boolean)
     var
         PurchHeaderArchiveExtended_LT: Record "Purch. Header Archive Extended";
@@ -18,7 +18,7 @@ codeunit 5407820 T_5109_PurchHeaderArchive_EH
             PurchHeaderArchiveExtended_LT.InsertPurchHeaderArchExtFromPurchHeaderArch(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5109, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header Archive", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Purchase Header Archive"; RunTrigger: Boolean)
     var
         PurchHeaderArchiveExtended_LT: Record "Purch. Header Archive Extended";

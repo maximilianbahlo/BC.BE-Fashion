@@ -8,11 +8,13 @@ table 5407701 GLN
     {
         field(1; GLN; Text[13])
         {
+            DataClassification = CustomerContent;
             Caption = 'GLN';
             NotBlank = true;
         }
         field(10; "No. of GLN Participants"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("GLN Participants" WHERE(GLN = FIELD(GLN)));
             Caption = 'No. of GLN Participants';
@@ -21,6 +23,7 @@ table 5407701 GLN
         }
         field(325; "Alternative Export Path"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Alternative Export Path';
         }
     }

@@ -14,12 +14,18 @@ page 5138683 "Model Procedure Template"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Process Chain Type"; "Process Chain Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Process Chain Type.';
                 }
             }
         }
@@ -27,10 +33,12 @@ page 5138683 "Model Procedure Template"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -45,7 +53,9 @@ page 5138683 "Model Procedure Template"
                 Caption = '&Template';
                 action(Tasks)
                 {
+                    ApplicationArea = All;
                     Caption = 'Tasks';
+                    Tooltip = 'Tasks';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;

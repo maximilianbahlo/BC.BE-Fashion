@@ -14,15 +14,23 @@ page 5232643 "Replenishment Locations"
             {
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
                 field("Location Name"; "Location Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Name.';
                 }
             }
         }
@@ -30,10 +38,12 @@ page 5232643 "Replenishment Locations"
         {
             systempart(Control5079207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079206; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

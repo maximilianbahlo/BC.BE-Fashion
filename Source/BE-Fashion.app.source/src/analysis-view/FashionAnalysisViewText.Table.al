@@ -6,6 +6,7 @@ table 5079341 "Fashion Analysis View Text"
     {
         field(2; "Item Analysis View Code"; Code[40])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Analysis View Code';
 
             trigger OnValidate()
@@ -17,6 +18,7 @@ table 5079341 "Fashion Analysis View Text"
         }
         field(3; "Value Entry Fieldnumber"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Value Entry Fieldnumber';
             TableRelation = Field."No." WHERE(TableNo = CONST(5802),
                                                Type = CONST(Decimal),
@@ -40,6 +42,7 @@ table 5079341 "Fashion Analysis View Text"
         }
         field(4; "Item Ledger Entry Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry Type';
             OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ';
             OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ";
@@ -53,6 +56,7 @@ table 5079341 "Fashion Analysis View Text"
         }
         field(5; Amount; Decimal)
         {
+
             CalcFormula = Sum ("Fashion Analysis View Entry".Amount WHERE("Item Entry Type" = FIELD("Item Analysis View Code"),
                                                                           "Posting Date" = FIELD(TabDatefilter),
                                                                           "Dimension 1 Value Code" = FIELD("Dimension 1 Value Filter"),
@@ -66,36 +70,43 @@ table 5079341 "Fashion Analysis View Text"
         }
         field(6; TabDatefilter; Date)
         {
+
             Caption = 'TabDatefilter';
             FieldClass = FlowFilter;
         }
         field(10; "Dimension 1 Value Filter"; Code[20])
         {
+
             Caption = 'Dimension 1 Value Filter';
             FieldClass = FlowFilter;
         }
         field(11; "Dimension 2 Value Filter"; Code[20])
         {
+
             Caption = 'Dimension 2 Value Filter';
             FieldClass = FlowFilter;
         }
         field(12; "Dimension 3 Value Filter"; Code[20])
         {
+
             Caption = 'Dimension 3 Value Filter';
             FieldClass = FlowFilter;
         }
         field(13; "Dimension 4 Value Filter"; Code[20])
         {
+
             Caption = 'Dimension 4 Value Filter';
             FieldClass = FlowFilter;
         }
         field(14; "Analysis View Filter"; Code[20])
         {
+
             Caption = 'Analysis View Filter';
             FieldClass = FlowFilter;
         }
         field(15; Vorjahresvergleichswert; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Last Year Value';
 
             trigger OnValidate()

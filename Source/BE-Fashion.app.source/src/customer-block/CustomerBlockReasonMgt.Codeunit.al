@@ -43,7 +43,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
         if Rec.IsTemporary() then
             exit;
 
-        CreateChangeLogEntry(Database::"Sales Header", Rec."Document Type", Rec."No.", xRec."Customer Block Reason Code", Rec."Customer Block Reason Code", Rec."Sell-to Customer No.", Rec."Bill-to Customer No.");
+        CreateChangeLogEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", xRec."Customer Block Reason Code", Rec."Customer Block Reason Code", Rec."Sell-to Customer No.", Rec."Bill-to Customer No.");
     end;
 
     [Scope('OnPrem')]
@@ -134,6 +134,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
             Customer_PT.Blocked := CustomerBlockReason_LT."Customer Block"
         else
             Customer_PT.Blocked := Customer_PT.Blocked::" ";
+        Customer_PT.Modify();  // beterna CLI 16.04.2019
     end;
 
     local procedure UpdateCustomerBlocks(var Customer_PT: Record Customer)

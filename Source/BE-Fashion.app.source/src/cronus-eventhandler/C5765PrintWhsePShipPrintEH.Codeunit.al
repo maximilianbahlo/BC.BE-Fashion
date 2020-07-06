@@ -5,7 +5,7 @@ codeunit 5407863 C_5765_PrintWhsePShipPrint_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5765, 'OnBeforeCode', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment + Print", 'OnBeforeCode', '', false, false)]
     local procedure OnBeforeCode(var WhseShptLine: Record "Warehouse Shipment Line"; var HideDialog: Boolean; var Invoice: Boolean; var IsPosted: Boolean)
     var
         WhsePostShipPrintFunc_LC: Codeunit "Whse.-Post Ship. + Print Func.";

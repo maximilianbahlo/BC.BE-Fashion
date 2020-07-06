@@ -239,6 +239,7 @@ report 5079352 "Stocktaking by Valuation"
                     Caption = 'Options';
                     field("Only Item Cat."; OnlyItemCat_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Only Item Categories';
                     }
                 }

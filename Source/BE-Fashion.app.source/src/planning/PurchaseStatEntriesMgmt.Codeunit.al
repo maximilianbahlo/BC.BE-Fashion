@@ -9,16 +9,16 @@ codeunit 5138640 "Purchase Stat. Entries Mgmt."
     [Scope('OnPrem')]
     procedure RebuildWithSQL()
     var
-        // ODBCConnection_L: Automation;
-        // PlanSetup_LT: Record "Planning Setup";
-        // ConnectionString_L: Text[100];
-        // Text001_L: Label 'Calculate order statistic...';
-        // MSADO_Recordset: Automation;
-        // MSADO_Fields: Automation;
-        // MSADO_Field: Automation;
-        // MSADO_Connection: Automation;
-        // Window_L: Dialog;
-        // ConnectionCreated_L: Boolean;
+    // ODBCConnection_L: Automation;
+    // PlanSetup_LT: Record "Planning Setup";
+    // ConnectionString_L: Text[100];
+    // Text001_L: Label 'Calculate order statistic...';
+    // MSADO_Recordset: Automation;
+    // MSADO_Fields: Automation;
+    // MSADO_Field: Automation;
+    // MSADO_Connection: Automation;
+    // Window_L: Dialog;
+    // ConnectionCreated_L: Boolean;
     begin
         // //### BEDAV ASH 140317...
 
@@ -34,14 +34,14 @@ codeunit 5138640 "Purchase Stat. Entries Mgmt."
         // ConnectionString_L := StrSubstNo('DRIVER={SQL Server};Server=%1;', PlanSetup_LT."SQL Server");
         // //Server_LT.RESET;
         // //Server_LT.SETRANGE("My Server",TRUE);
-        // //Server_LT.FINDFIRST;
+        // //Server_LT.FindFirst();
         // //ConnectionString_L := STRSUBSTNO('DRIVER={SQL Server};Server=%1;', Server_LT."Server Name");
 
         // //### aktuelle DB abfragen:
         // ConnectionString_L += StrSubstNo('Database=%1;', PlanSetup_LT."SQL Database");
         // //Session_LT.RESET;
         // //Session_LT.SETRANGE("My Session", TRUE);
-        // //Session_LT.FINDFIRST;
+        // //Session_LT.FindFirst();
         // //ConnectionString_L += STRSUBSTNO('Database=%1;', Session_LT."Database Name");
 
         // //### User + Passwort:

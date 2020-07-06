@@ -8,7 +8,7 @@ codeunit 5407815 T_114_SalesCrMemoHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 114, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
     var
         SalesCrMemoHeaderExtended_LT: Record "Sales Cr.Memo Header Extended";
@@ -18,7 +18,7 @@ codeunit 5407815 T_114_SalesCrMemoHeader_EH
             SalesCrMemoHeaderExtended_LT.InsertSalesCrMemoHeaderExtFromSalesCrMemoHeader(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 114, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
     var
         SalesCrMemoHeaderExtended_LT: Record "Sales Cr.Memo Header Extended";

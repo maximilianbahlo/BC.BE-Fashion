@@ -382,6 +382,7 @@ codeunit 80 "Sales-Post"
                             NewInvoice := not TempSalesLine.IsEmpty;
                         end;
                 end;
+            OnAfterCalcInvoice(TempSalesLine, NewInvoice, SalesHeader);
             exit(NewInvoice);
         end;
     end;
@@ -430,6 +431,7 @@ codeunit 80 "Sales-Post"
         CheckDimensions: Codeunit "Check Dimensions";
         ErrorContextElement: Codeunit "Error Context Element";
         ForwardLinkMgt: Codeunit "Forward Link Mgt.";
+        ReportDistributionManagement: Codeunit "Report Distribution Management";
         SetupRecID: RecordID;
         ModifyHeader: Boolean;
         RefreshTempLinesNeeded: Boolean;
@@ -489,6 +491,8 @@ codeunit 80 "Sales-Post"
                 CheckShippingAdvice();
 
             CheckAssosOrderLines(SalesHeader);
+
+            ReportDistributionManagement.RunDefaultCheckSalesElectronicDocument(SalesHeader);
 
             OnAfterCheckSalesDoc(SalesHeader, SuppressCommit, WhseShip, WhseReceive);
             ErrorMessageMgt.Finish(RecordId);
@@ -584,7 +588,7 @@ codeunit 80 "Sales-Post"
             UpdateSalesLineBeforePost(SalesHeader, SalesLine);
 
             TestUpdatedSalesLine(SalesLine);
-            OnPostSalesLineOnAfterTestUpdatedSalesLine(SalesLine, EverythingInvoiced);
+            OnPostSalesLineOnAfterTestUpdatedSalesLine(SalesHeader, SalesLine, EverythingInvoiced);
 
             if "Qty. to Invoice" + "Quantity Invoiced" <> Quantity then
                 EverythingInvoiced := false;
@@ -653,7 +657,7 @@ codeunit 80 "Sales-Post"
             IsHandled := false;
             if SalesHeader.Invoice then
                 if SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::Invoice] then begin
-                    OnPostSalesLineOnBeforeInsertInvoiceLine(SalesHeader, SalesLine, IsHandled);
+                    OnPostSalesLineOnBeforeInsertInvoiceLine(SalesHeader, SalesLine, IsHandled, xSalesLine, SalesInvHeader);
                     if not IsHandled then begin
                         SalesInvLine.InitFromSalesLine(SalesInvHeader, xSalesLine);
                         ItemJnlPostLine.CollectValueEntryRelation(TempValueEntryRelation, SalesInvLine.RowID1);
@@ -674,7 +678,7 @@ codeunit 80 "Sales-Post"
                           SalesInvHeader."No.", SalesInvLine."Line No.", SalesInvHeader."Posting Date");
                     end;
                 end else begin
-                    OnPostSalesLineOnBeforeInsertCrMemoLine(SalesHeader, SalesLine, IsHandled);
+                    OnPostSalesLineOnBeforeInsertCrMemoLine(SalesHeader, SalesLine, IsHandled, xSalesLine, SalesCrMemoHeader);
                     if not IsHandled then begin
                         SalesCrMemoLine.InitFromSalesLine(SalesCrMemoHeader, xSalesLine);
                         ItemJnlPostLine.CollectValueEntryRelation(TempValueEntryRelation, SalesCrMemoLine.RowID1);
@@ -692,7 +696,7 @@ codeunit 80 "Sales-Post"
                 end;
         end;
 
-        OnAfterPostSalesLine(SalesHeader, SalesLine, SuppressCommit);
+        OnAfterPostSalesLine(SalesHeader, SalesLine, SuppressCommit, SalesInvLine, SalesCrMemoLine, xSalesLine);
     end;
 
     local procedure PostGLAndCustomer(var SalesHeader: Record "Sales Header"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; var CustLedgEntry: Record "Cust. Ledger Entry")
@@ -1522,11 +1526,6 @@ codeunit 80 "Sales-Post"
             end;
             TestSalesLineJob(SalesLine);
 
-            if Type = Type::Item then
-                DummyTrackingSpecification.CheckItemTrackingQuantity(
-                  DATABASE::"Sales Line", "Document Type", "Document No.", "Line No.",
-                  "Qty. to Ship (Base)", "Qty. to Invoice (Base)", SalesHeader.Ship, SalesHeader.Invoice);
-
             case "Document Type" of
                 "Document Type"::Order:
                     TestField("Return Qty. to Receive", 0);
@@ -1977,13 +1976,23 @@ codeunit 80 "Sales-Post"
                 case "Document Type" of
                     "Document Type"::Invoice:
                         begin
-                            PostUpdateInvoiceLine;
-                            InsertTrackingSpecification(SalesHeader);
+                            // FN Event ..
+                            IsHandled := false;
+                            OnBeforePostUpdateInvoiceLine_FN(SalesHeader, IsHandled);
+                            if not IsHandled then begin // .. FN Event
+                                PostUpdateInvoiceLine;
+                                InsertTrackingSpecification(SalesHeader);
+                            end;
                         end;
                     "Document Type"::"Credit Memo":
                         begin
-                            PostUpdateReturnReceiptLine;
-                            InsertTrackingSpecification(SalesHeader);
+                            // FN Event ..
+                            IsHandled := false;
+                            OnBeforePostUpdateReturnReceiptLine_FN(SalesHeader, IsHandled);
+                            if not IsHandled then begin // .. FN Event
+                                PostUpdateReturnReceiptLine;
+                                InsertTrackingSpecification(SalesHeader);
+                            end;
                         end;
                     else begin
                             UpdateAssocOrder(TempDropShptPostBuffer);
@@ -2142,13 +2151,7 @@ codeunit 80 "Sales-Post"
 
         OnAfterInvoicePostingBufferSetAmounts(InvoicePostBuffer, SalesLine);
 
-        if (SalesLine.Type = SalesLine.Type::"G/L Account") or (SalesLine.Type = SalesLine.Type::"Fixed Asset") then
-            SalesAccount := SalesLine."No."
-        else
-            if SalesLine.IsCreditDocType then
-                SalesAccount := GenPostingSetup.GetSalesCrMemoAccount
-            else
-                SalesAccount := GenPostingSetup.GetSalesAccount;
+        SalesAccount := GetSalesAccount(SalesLine, GenPostingSetup);
 
         InvoicePostBuffer.SetAccount(SalesAccount, TotalVAT, TotalVATACY, TotalAmount, TotalAmountACY);
         InvoicePostBuffer.UpdateVATBase(TotalVATBase, TotalVATBaseACY);
@@ -2165,6 +2168,18 @@ codeunit 80 "Sales-Post"
             OnAfterFillDeferralPostingBuffer(
               SalesLine, InvoicePostBuffer, TempInvoicePostBuffer, UseDate, InvDefLineNo, DeferralLineNo, SuppressCommit);
         end;
+    end;
+
+    local procedure GetSalesAccount(SalesLine: Record "Sales Line"; GenPostingSetup: Record "General Posting Setup") SalesAccountNo: Code[20]
+    begin
+        if (SalesLine.Type = SalesLine.Type::"G/L Account") or (SalesLine.Type = SalesLine.Type::"Fixed Asset") then
+            SalesAccountNo := SalesLine."No."
+        else
+            if SalesLine.IsCreditDocType then
+                SalesAccountNo := GenPostingSetup.GetSalesCrMemoAccount
+            else
+                SalesAccountNo := GenPostingSetup.GetSalesAccount;
+        OnAfterGetSalesAccount(SalesLine, GenPostingSetup, SalesAccountNo);
     end;
 
     local procedure UpdateInvoicePostBuffer(var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; InvoicePostBuffer: Record "Invoice Post. Buffer"; ForceGLAccountType: Boolean)
@@ -2292,9 +2307,7 @@ codeunit 80 "Sales-Post"
                     Amount :=
                       Round("Amount Including VAT", Currency."Amount Rounding Precision") -
                       Round(TempVATAmountLineRemainder."VAT Amount", Currency."Amount Rounding Precision");
-                    "VAT Base Amount" :=
-                      Round(
-                        Amount * (1 - SalesHeader."VAT Base Discount %" / 100), Currency."Amount Rounding Precision");
+                    CalcVATBaseAmount(SalesHeader, SalesLine, TempVATAmountLine, TempVATAmountLineRemainder);
                     TempVATAmountLineRemainder."Amount Including VAT" :=
                       TempVATAmountLineRemainder."Amount Including VAT" - "Amount Including VAT";
                     TempVATAmountLineRemainder."VAT Amount" :=
@@ -2309,9 +2322,7 @@ codeunit 80 "Sales-Post"
                         "VAT Base Amount" := 0;
                     end else begin
                         Amount := CalcLineAmount;
-                        "VAT Base Amount" :=
-                          Round(
-                            Amount * (1 - SalesHeader."VAT Base Discount %" / 100), Currency."Amount Rounding Precision");
+                        CalcVATBaseAmount(SalesHeader, SalesLine, TempVATAmountLine, TempVATAmountLineRemainder);
                         if TempVATAmountLine."VAT Base" = 0 then
                             TempVATAmountLineRemainder."VAT Amount" := 0
                         else
@@ -2326,6 +2337,7 @@ codeunit 80 "Sales-Post"
                           TempVATAmountLineRemainder."VAT Amount" - "Amount Including VAT" + Amount;
                     end;
 
+                OnDivideAmountOnBeforeTempVATAmountLineRemainderModify(SalesHeader, SalesLine, TempVATAmountLine, TempVATAmountLineRemainder);
                 TempVATAmountLineRemainder.Modify();
                 if "Deferral Code" <> '' then
                     CalcDeferralAmounts(SalesHeader, SalesLine, OriginalDeferralAmount);
@@ -2354,6 +2366,7 @@ codeunit 80 "Sales-Post"
 
             xSalesLine := SalesLine;
             SalesLineACY := SalesLine;
+            OnRoundAmountOnAfterAssignSalesLines(xSalesLine, SalesLineACY, SalesHeader);
 
             if SalesHeader."Currency Code" <> '' then begin
                 if SalesHeader."Posting Date" = 0D then
@@ -3263,11 +3276,10 @@ codeunit 80 "Sales-Post"
         end;
     end;
 
-    local procedure WhseHandlingRequired(SalesLine: Record "Sales Line"): Boolean
+    local procedure WhseHandlingRequired(SalesLine: Record "Sales Line") Required: Boolean
     var
         WhseSetup: Record "Warehouse Setup";
         IsHandled: Boolean;
-        Required: Boolean;
     begin
         IsHandled := false;
         OnBeforeWhseHandlingRequired(SalesLine, Required, IsHandled);
@@ -3533,7 +3545,7 @@ codeunit 80 "Sales-Post"
             UpdateSalesLineDimSetIDFromAppliedEntry(SalesLineToPost, SalesLine);
             SalesLineToPost."Line No." := "Document Line No.";
 
-            OnPostItemChargeOnBeforePostItemJnlLine(SalesLineToPost, SalesLine, QtyToAssign);
+            OnPostItemChargeOnBeforePostItemJnlLine(SalesLineToPost, SalesLine, QtyToAssign, TempItemChargeAssgntSales);
 
             PostItemJnlLine(
               SalesHeader, SalesLineToPost, 0, 0, -QuantityBase, -QuantityBase,
@@ -4044,12 +4056,13 @@ codeunit 80 "Sales-Post"
               GetAmountRoundingPrecisionInLCY("Document Type", "Document No.", "Currency Code");
 
             if (Abs(TotalRoundingAmount[1]) <= AmountRoundingPrecision) and
-               (Abs(TotalRoundingAmount[2]) <= AmountRoundingPrecision)
+               (Abs(TotalRoundingAmount[2]) <= AmountRoundingPrecision) and
+               ("Prepayment %" = 100)
             then begin
-                if "Prepayment %" = 100 then
-                    Prepmt100PctVATRoundingAmt := TotalRoundingAmount[1];
+                Prepmt100PctVATRoundingAmt := TotalRoundingAmount[1];
                 TotalRoundingAmount[1] := 0;
             end;
+
             "Prepmt. Amount Inv. (LCY)" := TotalRoundingAmount[1];
             Amount := TotalPrepmtAmount[1] + TotalRoundingAmount[1];
 
@@ -4214,7 +4227,7 @@ codeunit 80 "Sales-Post"
 
             CopyDocumentFields(GenJnlLineDocType, GenJnlLineDocNo, GenJnlLineExtDocNo, SrcCode, SalesHeader."Posting No. Series");
 
-            Validate("Account Type", "Account Type"::"IC Partner");
+            "Account Type" := "Account Type"::"IC Partner";
             Validate("Account No.", SalesLine."IC Partner Code");
             "Source Currency Code" := SalesHeader."Currency Code";
             "Source Currency Amount" := Amount;
@@ -4537,7 +4550,12 @@ codeunit 80 "Sales-Post"
     local procedure PostCustomerEntry(var SalesHeader: Record "Sales Header"; TotalSalesLine2: Record "Sales Line"; TotalSalesLineLCY2: Record "Sales Line"; DocType: Option; DocNo: Code[20]; ExtDocNo: Code[35]; SourceCode: Code[10])
     var
         GenJnlLine: Record "Gen. Journal Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeRunPostCustomerEntry(SalesHeader, TotalSalesLine2, TotalSalesLineLCY2, SuppressCommit, PreviewMode, DocType, DocNo, ExtDocNo, SourceCode, GenJnlPostLine, IsHandled);
+        if IsHandled then
+            exit;
         with GenJnlLine do begin
             InitNewLine(
               SalesHeader."Posting Date", SalesHeader."Document Date", SalesHeader."Posting Description",
@@ -4708,7 +4726,7 @@ codeunit 80 "Sales-Post"
     begin
         with SalesHeader do begin
             if not PreviewMode then
-                OnCheckSalesPostRestrictions;
+                CheckSalesPostRestrictions();
 
             CheckCustBlockage(SalesHeader, "Sell-to Customer No.", true);
             ValidateSalesPersonOnSalesHeader(SalesHeader, true, true);
@@ -4871,7 +4889,13 @@ codeunit 80 "Sales-Post"
     local procedure PostATOAssocItemJnlLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var PostedATOLink: Record "Posted Assemble-to-Order Link"; var RemQtyToBeInvoiced: Decimal; var RemQtyToBeInvoicedBase: Decimal)
     var
         DummyTrackingSpecification: Record "Tracking Specification";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostATOAssocItemJnlLine(SalesHeader, SalesLine, PostedATOLink, RemQtyToBeInvoiced, RemQtyToBeInvoicedBase, ItemLedgShptEntryNo, IsHandled);
+        if IsHandled then
+            exit;
+
         with PostedATOLink do begin
             DummyTrackingSpecification.Init();
             if SalesLine."Document Type" = SalesLine."Document Type"::Order then begin
@@ -4946,7 +4970,13 @@ codeunit 80 "Sales-Post"
     var
         AsmHeader: Record "Assembly Header";
         Window: Dialog;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInitPostATO(SalesHeader, SalesLine, AsmPost, HideProgressWindow, IsHandled);
+        if IsHandled then
+            exit;
+
         if SalesLine.AsmToOrderExists(AsmHeader) then begin
             if not HideProgressWindow then begin
                 Window.Open(AssemblyCheckProgressMsg);
@@ -5130,7 +5160,13 @@ codeunit 80 "Sales-Post"
         ATOLineFound: Boolean;
         NonATOLineFound: Boolean;
         TotalSalesShptLineQty: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostWhseShptLines(WhseShptLine2, SalesShptLine2, SalesLine2, IsHandled);
+        if IsHandled then
+            exit;
+
         WhseShptLine2.GetATOAndNonATOLines(ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound);
         if ATOLineFound then
             TotalSalesShptLineQty += ATOWhseShptLine."Qty. to Ship";
@@ -5392,6 +5428,8 @@ codeunit 80 "Sales-Post"
                         GenJnlLineExtDocNo := SalesCrMemoHeader."External Document No.";
                     end;
         end;
+
+        OnAfterInsertPostedHeaders(SalesHeader, SalesShptHeader, SalesInvHeader, SalesCrMemoHeader, ReturnRcptHeader);
     end;
 
     local procedure InsertShipmentHeader(var SalesHeader: Record "Sales Header"; var SalesShptHeader: Record "Sales Shipment Header")
@@ -5645,12 +5683,8 @@ codeunit 80 "Sales-Post"
             if WhseReceive then
                 if WhseRcptLine.GetWhseRcptLine(
                      WhseRcptHeader."No.", DATABASE::"Sales Line", SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.")
-                then begin
-                    WhseRcptLine.TestField("Qty. to Receive", -SalesShptLine.Quantity);
-                    SaveTempWhseSplitSpec(SalesLine, TempHandlingSpecification);
-                    WhsePostRcpt.CreatePostedRcptLine(
-                      WhseRcptLine, PostedWhseRcptHeader, PostedWhseRcptLine, TempWhseSplitSpecification);
-                end;
+                then
+                    PostWhseRcptLineFromShipmentLine(WhseRcptLine, SalesLine, SalesShptLine);
 
             SalesShptLine."Item Shpt. Entry No." :=
               InsertShptEntryRelation(SalesShptLine); // ItemLedgShptEntryNo
@@ -5682,6 +5716,21 @@ codeunit 80 "Sales-Post"
                     if TempServiceItemComp2.Insert() then;
                 until TempServiceItemComp1.Next() = 0;
         end;
+    end;
+
+    local procedure PostWhseRcptLineFromShipmentLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var SalesLine: Record "Sales Line"; var SalesShptLine: Record "Sales Shipment Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforePostWhseRcptLineFromShipmentLine(WhseRcptLine, SalesShptLine, SalesLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        WhseRcptLine.TestField("Qty. to Receive", -SalesShptLine.Quantity);
+        SaveTempWhseSplitSpec(SalesLine, TempHandlingSpecification);
+        WhsePostRcpt.CreatePostedRcptLine(
+          WhseRcptLine, PostedWhseRcptHeader, PostedWhseRcptLine, TempWhseSplitSpecification);
     end;
 
     local procedure InsertReturnReceiptLine(ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line"; CostBaseAmount: Decimal)
@@ -6288,7 +6337,7 @@ codeunit 80 "Sales-Post"
                     ReturnRcptLine."Return Qty. Rcd. Not Invd." :=
                       ReturnRcptLine.Quantity - ReturnRcptLine."Quantity Invoiced";
 
-                    OnPostItemTrackingForReceiptOnBeforeReturnRcptLineModify(SalesHeader, ReturnRcptLine);
+                    OnPostItemTrackingForReceiptOnBeforeReturnRcptLineModify(SalesHeader, ReturnRcptLine, SalesLine);
                     ReturnRcptLine.Modify();
 
                     OnBeforePostItemTrackingReturnRcpt(
@@ -6442,6 +6491,7 @@ codeunit 80 "Sales-Post"
     var
         TempSalesLine: Record "Sales Line" temporary;
         SetDefaultQtyBlank: Boolean;
+        IsHandled: Boolean;
     begin
         OnBeforePostUpdateOrderLine(SalesHeader, TempSalesLineGlobal, SuppressCommit, SalesSetup);
 
@@ -6461,26 +6511,31 @@ codeunit 80 "Sales-Post"
                         "Return Qty. Received (Base)" += "Return Qty. to Receive (Base)";
                     end;
                     if SalesHeader.Invoice then begin
-                        if "Document Type" = "Document Type"::Order then begin
-                            if Abs("Quantity Invoiced" + "Qty. to Invoice") > Abs("Quantity Shipped") then begin
-                                Validate("Qty. to Invoice", "Quantity Shipped" - "Quantity Invoiced");
-                                "Qty. to Invoice (Base)" := "Qty. Shipped (Base)" - "Qty. Invoiced (Base)";
-                            end
-                        end else
-                            if Abs("Quantity Invoiced" + "Qty. to Invoice") > Abs("Return Qty. Received") then begin
-                                Validate("Qty. to Invoice", "Return Qty. Received" - "Quantity Invoiced");
-                                "Qty. to Invoice (Base)" := "Return Qty. Received (Base)" - "Qty. Invoiced (Base)";
-                            end;
+                        // FN Event ..
+                        IsHandled := false;
+                        OnPostUpdateOrderLineOnBeforeUpdateInvoicedValues_FN(SalesHeader, TempSalesLine, IsHandled);
+                        if not IsHandled then begin // .. FN Event
+                            if "Document Type" = "Document Type"::Order then begin
+                                if Abs("Quantity Invoiced" + "Qty. to Invoice") > Abs("Quantity Shipped") then begin
+                                    Validate("Qty. to Invoice", "Quantity Shipped" - "Quantity Invoiced");
+                                    "Qty. to Invoice (Base)" := "Qty. Shipped (Base)" - "Qty. Invoiced (Base)";
+                                end
+                            end else
+                                if Abs("Quantity Invoiced" + "Qty. to Invoice") > Abs("Return Qty. Received") then begin
+                                    Validate("Qty. to Invoice", "Return Qty. Received" - "Quantity Invoiced");
+                                    "Qty. to Invoice (Base)" := "Return Qty. Received (Base)" - "Qty. Invoiced (Base)";
+                                end;
 
-                        "Quantity Invoiced" += "Qty. to Invoice";
-                        "Qty. Invoiced (Base)" += "Qty. to Invoice (Base)";
-                        if "Qty. to Invoice" <> 0 then begin
-                            "Prepmt Amt Deducted" += "Prepmt Amt to Deduct";
-                            "Prepmt VAT Diff. Deducted" += "Prepmt VAT Diff. to Deduct";
-                            DecrementPrepmtAmtInvLCY(
-                              TempSalesLine, "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)");
-                            "Prepmt Amt to Deduct" := "Prepmt. Amt. Inv." - "Prepmt Amt Deducted";
-                            "Prepmt VAT Diff. to Deduct" := 0;
+                            "Quantity Invoiced" += "Qty. to Invoice";
+                            "Qty. Invoiced (Base)" += "Qty. to Invoice (Base)";
+                            if "Qty. to Invoice" <> 0 then begin
+                                "Prepmt Amt Deducted" += "Prepmt Amt to Deduct";
+                                "Prepmt VAT Diff. Deducted" += "Prepmt VAT Diff. to Deduct";
+                                DecrementPrepmtAmtInvLCY(
+                                TempSalesLine, "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)");
+                                "Prepmt Amt to Deduct" := "Prepmt. Amt. Inv." - "Prepmt Amt Deducted";
+                                "Prepmt VAT Diff. to Deduct" := 0;
+                            end;
                         end;
                     end;
 
@@ -6544,6 +6599,7 @@ codeunit 80 "Sales-Post"
                     SalesOrderLine."Qty. Invoiced (Base)" += "Qty. to Invoice (Base)";
                     if Abs(SalesOrderLine."Quantity Invoiced") > Abs(SalesOrderLine."Quantity Shipped") then
                         Error(InvoiceMoreThanShippedErr, SalesOrderLine."Document No.");
+                    OnPostUpdateInvoiceLineOnBeforeInitQtyToInvoice(SalesOrderLine, TempSalesLine);
                     SalesOrderLine.InitQtyToInvoice;
                     if SalesOrderLine."Prepayment %" <> 0 then begin
                         SalesOrderLine."Prepmt Amt Deducted" += "Prepmt Amt to Deduct";
@@ -6588,6 +6644,7 @@ codeunit 80 "Sales-Post"
                     SalesOrderLine."Qty. Invoiced (Base)" += "Qty. to Invoice (Base)";
                     if Abs(SalesOrderLine."Quantity Invoiced") > Abs(SalesOrderLine."Return Qty. Received") then
                         Error(InvoiceMoreThanReceivedErr, SalesOrderLine."Document No.");
+                    OnPostUpdateReturnReceiptLineOnBeforeInitQtyToInvoice(SalesOrderLine, TempSalesLine);
                     SalesOrderLine.InitQtyToInvoice();
                     SalesOrderLine.InitOutstanding();
                     SalesOrderLine.Modify();
@@ -6801,6 +6858,11 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcInvoice(var TempSalesLine: Record "Sales Line" temporary; var NewInvoice: Boolean; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCheckSalesDoc(var SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; WhseShip: Boolean; WhseReceive: Boolean)
     begin
     end;
@@ -6832,6 +6894,11 @@ codeunit 80 "Sales-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetGLSetup(var GLSetup: Record "General Ledger Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetSalesAccount(SalesLine: Record "Sales Line"; GenPostingSetup: Record "General Posting Setup"; var SalesAccountNo: Code[20])
     begin
     end;
 
@@ -6886,6 +6953,11 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertPostedHeaders(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHdr: Record "Sales Cr.Memo Header"; var ReceiptHeader: Record "Return Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterPostSalesDoc(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20]; CommitIsSuppressed: Boolean; InvtPickPutaway: Boolean)
     begin
     end;
@@ -6921,7 +6993,7 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterPostSalesLine(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; CommitIsSuppressed: Boolean)
+    local procedure OnAfterPostSalesLine(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; CommitIsSuppressed: Boolean; var SalesInvLine: Record "Sales Invoice Line"; var SalesCrMemoLine: Record "Sales Cr.Memo Line"; var xSalesLine: Record "Sales Line")
     begin
     end;
 
@@ -7147,6 +7219,11 @@ codeunit 80 "Sales-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostCustomerEntry(var GenJnlLine: Record "Gen. Journal Line"; var SalesHeader: Record "Sales Header"; var TotalSalesLine: Record "Sales Line"; var TotalSalesLineLCY: Record "Sales Line"; CommitIsSuppressed: Boolean; PreviewMode: Boolean; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRunPostCustomerEntry(var SalesHeader: Record "Sales Header"; var TotalSalesLine2: Record "Sales Line"; var TotalSalesLineLCY2: Record "Sales Line"; CommitIsSuppressed: Boolean; PreviewMode: Boolean; DocType: Enum "Gen. Journal Document Type"; DocNo: Code[20]; ExtDocNo: Code[35]; SourceCode: Code[10]; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7377,6 +7454,11 @@ codeunit 80 "Sales-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostUpdateOrderLineModifyTempLine(var TempSalesLine: Record "Sales Line" temporary; WhseShip: Boolean; WhseReceive: Boolean; CommitIsSuppressed: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostWhseRcptLineFromShipmentLine(var WhseRcptLine: Record "Warehouse Receipt Line"; SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7726,6 +7808,7 @@ codeunit 80 "Sales-Post"
                       TempDropShptPostBuffer."Order No.", TempDropShptPostBuffer."Order Line No.");
                     PurchOrderLine."Qty. to Receive" := TempDropShptPostBuffer.Quantity;
                     PurchOrderLine."Qty. to Receive (Base)" := TempDropShptPostBuffer."Quantity (Base)";
+                    OnArchivePurchaseOrdersOnBeforePurchOrderLineModify(PurchOrderLine, TempDropShptPostBuffer);
                     PurchOrderLine.Modify();
                 until TempDropShptPostBuffer.Next() = 0;
                 PurchPost.ArchiveUnpostedOrder(PurchOrderHeader);
@@ -7739,6 +7822,25 @@ codeunit 80 "Sales-Post"
         IsHandled := false;
         OnBeforeItemJnlPostLine(ItemJnlLine, SalesLine, SalesHeader, SuppressCommit, IsHandled);
         exit(IsHandled);
+    end;
+
+    local procedure CalcVATBaseAmount(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCalcVATBaseAmount(SalesHeader, SalesLine, TempVATAmountLine, TempVATAmountLineRemainder, Currency, IsHandled);
+        if IsHandled then
+            exit;
+
+        SalesLine."VAT Base Amount" :=
+          Round(
+            SalesLine.Amount * (1 - SalesHeader."VAT Base Discount %" / 100), Currency."Amount Rounding Precision");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnArchivePurchaseOrdersOnBeforePurchOrderLineModify(var PurchOrderLine: Record "Purchase Line"; var TempDropShptPostBuffer: Record "Drop Shpt. Post. Buffer" temporary)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -7762,7 +7864,17 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitPostATO(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var AsmPost: Codeunit "Assembly-Post"; HideProgressWindow: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertReturnReceiptLine(SalesLine: Record "Sales Line"; ReturnRcptLine: Record "Return Receipt Line"; var RemQtyToBeInvoiced: Decimal; var RemQtyToBeInvoicedBase: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostATOAssocItemJnlLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var PostedATOLink: Record "Posted Assemble-to-Order Link"; var RemQtyToBeInvoiced: Decimal; var RemQtyToBeInvoicedBase: Decimal; var ItemLedgShptEntryNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
@@ -7783,6 +7895,11 @@ codeunit 80 "Sales-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeShouldPostWhseJnlLine(SalesLine: Record "Sales Line"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostWhseShptLines(var WhseShptLine2: Record "Warehouse Shipment Line"; SalesShptLine2: Record "Sales Shipment Line"; var SalesLine2: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7817,7 +7934,7 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostSalesLineOnAfterTestUpdatedSalesLine(var SalesLine: Record "Sales Line"; var EverythingInvoiced: Boolean)
+    local procedure OnPostSalesLineOnAfterTestUpdatedSalesLine(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var EverythingInvoiced: Boolean)
     begin
     end;
 
@@ -7932,7 +8049,7 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostItemChargeOnBeforePostItemJnlLine(var SalesLineToPost: Record "Sales Line"; var SalesLine: Record "Sales Line"; QtyToAssign: Decimal)
+    local procedure OnPostItemChargeOnBeforePostItemJnlLine(var SalesLineToPost: Record "Sales Line"; var SalesLine: Record "Sales Line"; QtyToAssign: Decimal; var TempItemChargeAssgntSales: Record "Item Charge Assignment (Sales)" temporary)
     begin
     end;
 
@@ -7977,12 +8094,12 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostSalesLineOnBeforeInsertCrMemoLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnPostSalesLineOnBeforeInsertCrMemoLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var IsHandled: Boolean; xSalesLine: Record "Sales Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostSalesLineOnBeforeInsertInvoiceLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    local procedure OnPostSalesLineOnBeforeInsertInvoiceLine(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var IsHandled: Boolean; xSalesLine: Record "Sales Line"; SalesInvHeader: Record "Sales Invoice Header")
     begin
     end;
 
@@ -8017,6 +8134,16 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPostUpdateInvoiceLineOnBeforeInitQtyToInvoice(var SalesOrderLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostUpdateReturnReceiptLineOnBeforeInitQtyToInvoice(var SalesOrderLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnRoundAmountOnBeforeIncrAmount(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; SalesLineQty: Decimal; var TotalSalesLine: Record "Sales Line"; var TotalSalesLineLCY: Record "Sales Line")
     begin
     end;
@@ -8042,12 +8169,17 @@ codeunit 80 "Sales-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostItemTrackingForReceiptOnBeforeReturnRcptLineModify(SalesHeader: Record "Sales Header"; var ReturnRcptLine: Record "Return Receipt Line")
+    local procedure OnPostItemTrackingForReceiptOnBeforeReturnRcptLineModify(SalesHeader: Record "Sales Header"; var ReturnRcptLine: Record "Return Receipt Line"; SalesLine: Record "Sales Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnReleaseSalesDocumentOnBeforeSetStatus(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRoundAmountOnAfterAssignSalesLines(var xSalesLine: Record "Sales Line"; var SalesLineACY: Record "Sales Line"; SalesHeader: Record "Sales Header");
     begin
     end;
 
@@ -8104,6 +8236,34 @@ codeunit 80 "Sales-Post"
     [IntegrationEvent(false, false)]
     local procedure OnUpdateBlanketOrderLineOnBeforeInitOutstanding(var BlanketOrderSalesLine: Record "Sales Line"; SalesLine: Record "Sales Line"; Ship: Boolean; Receive: Boolean; Invoice: Boolean)
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDivideAmountOnBeforeTempVATAmountLineRemainderModify(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcVATBaseAmount(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary; Currency: Record Currency; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostUpdateInvoiceLine_FN(SalesHeader: Record "Sales Header" temporary; var IsHandled: Boolean)
+    begin
+        // FN Event
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostUpdateReturnReceiptLine_FN(SalesHeader: Record "Sales Header" temporary; var IsHandled: Boolean)
+    begin
+        // FN Event
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostUpdateOrderLineOnBeforeUpdateInvoicedValues_FN(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line" temporary; var IsHandled: Boolean)
+    begin
+        // FN Event
     end;
 }
 

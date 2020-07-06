@@ -25,15 +25,23 @@ page 5079472 "IN INVRPT"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Has Error"; "Has Error")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the document has an error.';
                     }
                     field("Error Text"; "Error Text")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079245)
@@ -41,12 +49,18 @@ page 5079472 "IN INVRPT"
                     ShowCaption = false;
                     field("Document created"; "Document created")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; "Document Creation Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; "Document Creation Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Time.';
                     }
                 }
                 group(Control5079246)
@@ -54,26 +68,39 @@ page 5079472 "IN INVRPT"
                     ShowCaption = false;
                     field("Record Key"; "Record Key")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Record Key.';
                     }
                     field("Message Name"; "Message Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Name.';
                     }
                     field("Message Version"; "Message Version")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Version.';
                     }
                     field("Message Release"; "Message Release")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Release.';
                     }
                     field("ID Receiver"; "ID Receiver")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Receiver ID.';
                     }
                     field("ID Sender"; "ID Sender")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sender ID.';
                     }
                 }
             }
             part(Control31; "IN INVRPT Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
             group("Header Data")
@@ -81,59 +108,93 @@ page 5079472 "IN INVRPT"
                 Caption = 'Header Data';
                 field("Record Key 2"; "Record Key 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key 2.';
                 }
                 field("Inventory Report No."; "Inventory Report No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory Report No.';
                 }
                 field("Document Date"; "Document Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date.';
                 }
                 field("Inventory Report Date"; "Inventory Report Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory Report Date.';
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                     Visible = false;
                 }
                 field("End Date"; "End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the End Date.';
                     Visible = false;
                 }
                 field("GLN Seller"; "GLN Seller")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Seller.';
                 }
                 field("GLN Supplier"; "GLN Supplier")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Supplier.';
                     Visible = false;
                 }
                 field("GLN Reporter"; "GLN Reporter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Reporter.';
                 }
                 field("Purchasing Department"; "Purchasing Department")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchasing Department.';
                     Visible = false;
                 }
                 field("GLN Location"; "GLN Location")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Location.';
                 }
                 field("Report Document Type"; "Report Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Report Document Type.';
                 }
                 field("GLN Sender Location"; "GLN Sender Location")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Sender Location.';
                 }
                 field("GLN Receiver Location"; "GLN Receiver Location")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Receiver Location.';
                 }
                 field("Transfer Date"; "Transfer Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transfer Date.';
                 }
                 field("Department of Branch Inv. Rep."; "Department of Branch Inv. Rep.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Department of Branch Inv. Rep.';
                     Visible = false;
                 }
                 field("Department of Receiving Branch"; "Department of Receiving Branch")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Department of Receiving Branch.';
                     Visible = false;
                 }
             }
@@ -142,36 +203,58 @@ page 5079472 "IN INVRPT"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                 }
                 field("Document Date (internal)"; "Document Date (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date (internal).';
                 }
                 field("Inventory Report Date (int.)"; "Inventory Report Date (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory Report Date (internal).';
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer No.';
                 }
                 field("Bill-to Customer No."; "Bill-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Currency Code (internal)"; "Currency Code (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code (internal).';
                 }
                 field("Location Code (internal)"; "Location Code (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code (internal).';
                 }
                 field("Transfer-From Loc. Code (int.)"; "Transfer-From Loc. Code (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transfer-From Loc. Code (internal).';
                 }
                 field("Transfer-To Loc. Code (int.)"; "Transfer-To Loc. Code (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transfer-To Loc. Code (internal).';
                 }
                 field("Transfer Date (internal)"; "Transfer Date (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transfer Date (internal).';
                 }
                 field("New Posting Date"; "New Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the New Posting Date.';
                 }
             }
             group(Processing)
@@ -179,48 +262,78 @@ page 5079472 "IN INVRPT"
                 Caption = 'Processing';
                 field("Process Inventory"; "Process Inventory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Process Inventory.';
                 }
                 field("Transit Location Code Branch"; "Transit Location Code Branch")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transit Location Code Branch.';
                 }
                 field("Transit Location Code Central"; "Transit Location Code Central")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transit Location Code Central.';
                 }
                 field("Multiple INVRPTs allowed"; "Multiple INVRPTs allowed")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Multiple INVRPTs allowed.';
                 }
                 field("Allow Lines without Phys. Inv"; "Allow Lines without Phys. Inv")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allow Lines without Phys. Inv.';
                 }
                 field("Process Transfer"; "Process Transfer")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the transfer was processed.';
                 }
                 field("Process Transit Transfer"; "Process Transit Transfer")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Transit Transfer is processed.';
                 }
                 field("Process Inventory Correction"; "Process Inventory Correction")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Inventory Correction is processed.';
                 }
                 field("Process Returned Quantity"; "Process Returned Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Returned Quantity is processed.';
                 }
                 field("Process Inventory Withdraw"; "Process Inventory Withdraw")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Inventory Withdraw is processed.';
                 }
                 field("Post INVRPT Correction as Sale"; "Post INVRPT Correction as Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if INVRPT Correction is posted as Sale.';
                 }
                 field("Post INVRPT Returned Qty Imm."; "Post INVRPT Returned Qty Imm.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if INVRPT Returns to vendor are posted immediately.';
                 }
                 field("Post INVRPT Inventory Imm."; "Post INVRPT Inventory Imm.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if INVRPT Inventory is posted immediately.';
                 }
                 field("Return Order Mandatory"; "Return Order Mandatory")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a return order is mandatory.';
                 }
                 field("Return Order for Invt. Withdr."; "Return Order for Invt. Withdr.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a return order is used for negative withdrawings.';
                 }
             }
             group("Datei Informationen")
@@ -229,15 +342,23 @@ page 5079472 "IN INVRPT"
                 Editable = false;
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                 }
                 field("Import Date"; "Import Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; "Import Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
             }
         }
@@ -245,14 +366,17 @@ page 5079472 "IN INVRPT"
         {
             part(Control5079235; "IN INVRPT Statistic FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No.");
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -264,7 +388,9 @@ page 5079472 "IN INVRPT"
         {
             action("Sales Orders / Return Orders")
             {
+                ApplicationArea = All;
                 Caption = 'Sales Orders / Return Orders';
+                Tooltip = 'Sales Orders / Return Orders';
                 Image = "Order";
                 Promoted = true;
                 PromotedCategory = Process;
@@ -274,7 +400,9 @@ page 5079472 "IN INVRPT"
             }
             action("Posted Shipments")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Shipments';
+                Tooltip = 'Posted Shipments';
                 Image = SalesShipment;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -284,7 +412,9 @@ page 5079472 "IN INVRPT"
             }
             action("Posted Sales Invoice")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Sales Invoice';
+                Tooltip = 'Posted Sales Invoice';
                 Image = Invoice;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -294,7 +424,9 @@ page 5079472 "IN INVRPT"
             }
             action("Posted Return Receipts")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Return Receipts';
+                Tooltip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -304,7 +436,9 @@ page 5079472 "IN INVRPT"
             }
             action("Posted Credit Memos")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Credit Memos';
+                Tooltip = 'Posted Credit Memos';
                 Image = CreditMemo;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -314,7 +448,9 @@ page 5079472 "IN INVRPT"
             }
             action("Phys. Inventory Orders")
             {
+                ApplicationArea = All;
                 Caption = 'Phys. Inventory Orders';
+                Tooltip = 'Phys. Inventory Orders';
                 Image = PhysicalInventory;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -324,7 +460,9 @@ page 5079472 "IN INVRPT"
             }
             action("Posted Phys. Inventory Orders")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Phys. Inventory Orders';
+                Tooltip = 'Posted Phys. Inventory Orders';
                 Image = PhysicalInventoryLedger;
                 RunObject = Page "Posted Phys. Invt. Order List";
                 RunPageLink = "Source Type" = CONST(5079465),
@@ -332,7 +470,9 @@ page 5079472 "IN INVRPT"
             }
             action("&Navigate")
             {
+                ApplicationArea = All;
                 Caption = '&Navigate';
+                Tooltip = '&Navigate';
                 Image = Navigate;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -350,7 +490,9 @@ page 5079472 "IN INVRPT"
                 Caption = 'F&unctions';
                 action("Check &IN INVRPT")
                 {
+                    ApplicationArea = All;
                     Caption = 'Check &IN INVRPT';
+                    Tooltip = 'Check &IN INVRPT';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -368,7 +510,9 @@ page 5079472 "IN INVRPT"
                 }
                 action("Process IN INVRPT")
                 {
+                    ApplicationArea = All;
                     Caption = 'Process IN INVRPT';
+                    Tooltip = 'Process IN INVRPT';
                     Image = New;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -384,7 +528,9 @@ page 5079472 "IN INVRPT"
                 }
                 action("Archive Document manually")
                 {
+                    ApplicationArea = All;
                     Caption = 'Archive Document manually';
+                    Tooltip = 'Archive Document manually';
                     Image = DeleteAllBreakpoints;
 
                     trigger OnAction()

@@ -14,6 +14,7 @@ page 5232722 "Fashion Document Source Tables"
             {
                 field("Source Table No."; "Source Table No.")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the table id where fashion documents should be attached.';
 
                     trigger OnValidate()
@@ -23,6 +24,7 @@ page 5232722 "Fashion Document Source Tables"
                 }
                 field(TableCaption; TableCaption_G)
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the caption of the source table.';
                     Caption = 'Table Caption';
                     Editable = false;
@@ -30,23 +32,23 @@ page 5232722 "Fashion Document Source Tables"
                 }
                 field("Document Storage Type"; "Document Storage Type")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the storage type of the file.';
                 }
                 field("Show Colour Code"; "Show Colour Code")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies if the colour code is visible in the fashion document list.';
                 }
                 field("Show Output Sequence"; "Show Output Sequence")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies if the output sequence is visible in the fashion document list.';
                 }
                 field("Use Media on Source Table"; "Use Media on Source Table")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies if the default image will also be stored on the media field of the item an colours assigned table.';
-                }
-                field("Shrink Media on Source Table"; "Shrink Media on Source Table")
-                {
-                    ToolTip = 'Specifies if the default picture that is transfered to the item and colours assigned table will be shrinked to save storage space.';
                 }
             }
         }
@@ -54,9 +56,11 @@ page 5232722 "Fashion Document Source Tables"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -70,6 +74,7 @@ page 5232722 "Fashion Document Source Tables"
                 Caption = 'Fashion Doc. Source Tables';
                 action(DocTypes)
                 {
+                    ApplicationArea = All;
                     Caption = 'Assigned Attachment Types';
                     Image = EditList;
                     Promoted = true;

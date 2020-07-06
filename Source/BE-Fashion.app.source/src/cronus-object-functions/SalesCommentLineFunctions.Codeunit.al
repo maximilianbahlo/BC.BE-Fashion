@@ -9,7 +9,7 @@ codeunit 5138708 "Sales Comment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopyDiffDocsCommentLines_FN(FromDocumentType_P: Integer; ToDocumentType_P: Integer; FromNo_P: Code[20]; ToNo_P: Code[20])
+    procedure CopyDiffDocsCommentLines_FN(FromDocumentType_P: Enum "Sales Comment Document Type"; ToDocumentType_P: Enum "Sales Comment Document Type"; FromNo_P: Code[20]; ToNo_P: Code[20])
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         NewSalesCommentLine_LT: Record "Sales Comment Line";
@@ -54,7 +54,7 @@ codeunit 5138708 "Sales Comment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopyExtCommentLines_FN(FromDocumentType_P: Integer; ToDocumentType_P: Integer; FromNo_P: Code[20]; ToNo_P: Code[20]; FromLineNo_P: Integer; ToLineNo_P: Integer)
+    procedure CopyExtCommentLines_FN(FromDocumentType_P: Enum "Sales Comment Document Type"; ToDocumentType_P: Enum "Sales Comment Document Type"; FromNo_P: Code[20]; ToNo_P: Code[20]; FromLineNo_P: Integer; ToLineNo_P: Integer)
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         NewSalesCommentLine_LT: Record "Sales Comment Line";

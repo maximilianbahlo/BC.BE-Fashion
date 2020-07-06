@@ -13,32 +13,48 @@ page 5079269 "Whse. Additional Costs"
             {
                 field("Warehouse Shipment No."; "Warehouse Shipment No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Warehouse Shipment No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Resource; Resource)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Resource.';
                 }
                 field("Resource Description"; "Resource Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Resource Description.';
                 }
                 field("Is Freight"; "Is Freight")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Is Freight.';
                     Editable = false;
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                 }
                 field("Unit Price"; "Unit Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price.';
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                     Editable = false;
                 }
             }
@@ -51,7 +67,9 @@ page 5079269 "Whse. Additional Costs"
         {
             action("Calculate Freight Costs")
             {
+                ApplicationArea = All;
                 Caption = 'Calculate Freight Costs';
+                Tooltip = 'Calculate Freight Costs';
                 Image = Costs;
                 Visible = false;
 

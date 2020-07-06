@@ -26,11 +26,13 @@ table 5079216 "Colours Assigned"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'Code10=> Code35;';
             TableRelation = Colour;
@@ -90,11 +92,13 @@ table 5079216 "Colours Assigned"
         }
         field(4; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'Text30=>Text50';
         }
         field(5; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -102,6 +106,7 @@ table 5079216 "Colours Assigned"
         }
         field(20; "Statistic Colour Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             TableRelation = "Statistic Colour";
 
@@ -142,6 +147,7 @@ table 5079216 "Colours Assigned"
         }
         field(31; "Nos. Seasons"; Integer)
         {
+
             CalcFormula = Count ("Season Colour" WHERE("Item No." = FIELD("Item No."),
                                                        "Colour Code" = FIELD("Colour Code")));
             Caption = 'Season Colour';
@@ -150,6 +156,7 @@ table 5079216 "Colours Assigned"
         }
         field(32; "Last Season"; Code[10])
         {
+
             CalcFormula = Max ("Season Colour"."Season Code" WHERE("Item No." = FIELD("Item No."),
                                                                    "Colour Code" = FIELD("Colour Code")));
             Caption = 'Last Season';
@@ -158,6 +165,7 @@ table 5079216 "Colours Assigned"
         }
         field(33; "Restocking by"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Restocking by';
             Description = 'NOS';
             OptionCaption = ' ,Keep on Stock Quantities,Sales';
@@ -165,11 +173,13 @@ table 5079216 "Colours Assigned"
         }
         field(34; NOS; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'NOS';
             Description = 'NOS';
         }
         field(35; "NOS Starting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'NOS Starting Date';
             Description = 'NOS';
 
@@ -183,6 +193,7 @@ table 5079216 "Colours Assigned"
         }
         field(36; "NOS Ending Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'NOS Ending Date';
             Description = 'NOS';
 
@@ -196,12 +207,14 @@ table 5079216 "Colours Assigned"
         }
         field(50; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'PDM';
             SubType = Bitmap;
         }
         field(51; "RGB Value (Red)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
 
@@ -213,6 +226,7 @@ table 5079216 "Colours Assigned"
         }
         field(52; "RGB Value (Green)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
 
@@ -224,6 +238,7 @@ table 5079216 "Colours Assigned"
         }
         field(53; "RGB Value (Blue)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
 
@@ -233,12 +248,14 @@ table 5079216 "Colours Assigned"
                 ValidateColour("RGB Value");
             end;
         }
-        field(54; "Picture (Media)"; Media)
+        field(54; "Picture (Media)"; MediaSet)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture (Media)';
         }
         field(5138670; "RGB Value"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value';
             Description = 'PDM';
 
@@ -251,12 +268,14 @@ table 5079216 "Colours Assigned"
         }
         field(5407541; "Webshop Colour"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Colour';
             Description = 'BE.Commerce';
             TableRelation = "Webshop Colour";
         }
         field(5407542; "Webshop Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407569),
                                                                  Code = FIELD("Webshop Colour"),
                                                                  "Line Type" = CONST("Table ID")));

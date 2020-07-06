@@ -6,10 +6,12 @@ table 5407690 "Receipt Differences"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; "Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -25,47 +27,57 @@ table 5407690 "Receipt Differences"
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(5; "Correction Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Correction Quantity';
         }
         field(6; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(7; "Purch. Credit Memo Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Purch. Credit Memo Created';
         }
         field(8; "Purch. Credit Memo No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purch. Credit Memo No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST("Credit Memo"));
         }
         field(9; Finished; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finished';
         }
         field(10; "Buy-From Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Buy-From Vendor No.';
             TableRelation = Vendor;
         }
         field(11; "Pay-To Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Pay-To Vendor No.';
             TableRelation = Vendor;
         }
         field(12; "Entry Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry Type';
             OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
             OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output";
@@ -73,6 +85,7 @@ table 5407690 "Receipt Differences"
         }
         field(13; "Source Item Ledg. Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Item Ledg. Entry No.';
         }
     }

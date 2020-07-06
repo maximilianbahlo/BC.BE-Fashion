@@ -83,7 +83,7 @@ codeunit 5232561 "Sales Shipment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure BeforeInsertInvLineFromShptLine_FN(SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesLine_PT: Record "Sales Line")
+    procedure BeforeInsertInvLineFromShptLine_FN(SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesLine_PT: Record "Sales Line"; SalesOrderLine_PT: Record "Sales Line")
     var
         SalesInvHeader: Record "Sales Header";
     begin

@@ -15,21 +15,33 @@ page 5407535 "Inventory Journal Batches"
                 ShowCaption = false;
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("No. Series"; "No. Series")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No. Series.';
                 }
                 field("Posting No. Series"; "Posting No. Series")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the posting number series.';
                 }
                 field("Reason Code"; "Reason Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reason Code.';
                 }
                 field("Stockout Warning"; "Stockout Warning")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Stockout Warning.';
                 }
             }
         }
@@ -37,10 +49,12 @@ page 5407535 "Inventory Journal Batches"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -55,7 +69,9 @@ page 5407535 "Inventory Journal Batches"
                 Caption = 'Phys. Inventory';
                 action("Phys. Inventory Management")
                 {
+                    ApplicationArea = All;
                     Caption = 'Phys. Inventory Management';
+                    Tooltip = 'Phys. Inventory Management';
                     Image = ChangeDates;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -64,7 +80,9 @@ page 5407535 "Inventory Journal Batches"
                 }
                 action("Stocktaking  Depreciation Card")
                 {
+                    ApplicationArea = All;
                     Caption = 'Stocktaking  Depreciation Card';
+                    Tooltip = 'Stocktaking  Depreciation Card';
                     Image = DepreciationBooks;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -80,7 +98,9 @@ page 5407535 "Inventory Journal Batches"
                 Caption = 'Function';
                 action("Edit Journal")
                 {
+                    ApplicationArea = All;
                     Caption = 'Edit Journal';
+                    Tooltip = 'Edit Journal';
                     Image = OpenJournal;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -98,7 +118,9 @@ page 5407535 "Inventory Journal Batches"
                 Caption = 'P&osting';
                 action("Test Report")
                 {
+                    ApplicationArea = All;
                     Caption = 'Test Report';
+                    Tooltip = 'Test Report';
                     Ellipsis = true;
                     Image = TestReport;
 
@@ -109,7 +131,9 @@ page 5407535 "Inventory Journal Batches"
                 }
                 action("P&ost")
                 {
+                    ApplicationArea = All;
                     Caption = 'P&ost';
+                    Tooltip = 'Post';
                     Image = Post;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -119,7 +143,9 @@ page 5407535 "Inventory Journal Batches"
                 }
                 action("Post and &Print")
                 {
+                    ApplicationArea = All;
                     Caption = 'Post and &Print';
+                    Tooltip = 'Post and Print';
                     Image = PostPrint;
                     Promoted = true;
                     PromotedCategory = Process;

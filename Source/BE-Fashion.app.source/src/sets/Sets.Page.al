@@ -15,40 +15,63 @@ page 5079362 Sets
                 Editable = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
                 field("No. of Size Runs"; "No. of Size Runs")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Size Runs.';
                 }
                 field("No. of Colours"; "No. of Colours")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Colours.';
                 }
                 field("No. of Variants"; "No. of Variants")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Variants.';
                 }
                 field("Unit Cost"; "Unit Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost.';
                 }
                 field("Standard Cost"; "Standard Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Standard Cost.';
                 }
                 field("Last Direct Cost"; "Last Direct Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Direct Cost.';
                 }
                 field("Unit Price"; "Unit Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price.';
                 }
                 field("Profit %"; "Profit %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Profit %.';
                 }
             }
             part(Control13; "Bill of Materials Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Parent Item No." = FIELD("No.");
             }
         }
@@ -63,7 +86,9 @@ page 5079362 Sets
                 Caption = '&Set';
                 action("Set Variants")
                 {
+                    ApplicationArea = All;
                     Caption = 'Set Variants';
+                    Tooltip = 'Set Variants';
                     RunObject = Page "Item Variants";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
@@ -76,7 +101,9 @@ page 5079362 Sets
                 Caption = 'F&unctions';
                 action("Calculate Set Unit Cost")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Set Unit Cost';
+                    Tooltip = 'Calculate Set Unit Cost';
 
                     trigger OnAction()
                     var

@@ -154,7 +154,7 @@ codeunit 5232589 "Stock Value Entries Mgt."
             if StockValueEntry_GT."Valued Quantity" > 0 then
                 if not FashionSetup_GT."Non Gross Sales Price necess." then
                     if StockValueEntry_GT."Sales Stock Value" = 0 then
-                        Error(StrSubstNo(NonGrossSalesValueFoundForPostingErr, StockValueEntry_GT."Item Ledger Entry Type", StockValueEntry_GT."Item No.", StockValueEntry_GT."Variant Code", StockValueEntry_GT."Valued Quantity"));
+                        Error(NonGrossSalesValueFoundForPostingErr, StockValueEntry_GT."Item Ledger Entry Type", StockValueEntry_GT."Item No.", StockValueEntry_GT."Variant Code", StockValueEntry_GT."Valued Quantity");
             // ...BEDAV FL 26.09.14
 
             Insert();

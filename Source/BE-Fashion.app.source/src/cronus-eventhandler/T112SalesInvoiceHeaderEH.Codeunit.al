@@ -8,7 +8,7 @@ codeunit 5407814 T_112_SalesInvoiceHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 112, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
     var
         SalesInvoiceHeaderExtended_LT: Record "Sales Invoice Header Extended";
@@ -18,7 +18,7 @@ codeunit 5407814 T_112_SalesInvoiceHeader_EH
             SalesInvoiceHeaderExtended_LT.InsertSalesInvHeaderExtFromSalesInvHeader(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 112, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
     var
         SalesInvoiceHeaderExtended_LT: Record "Sales Invoice Header Extended";

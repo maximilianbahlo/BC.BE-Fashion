@@ -142,7 +142,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
 
             FinalizePosting(TransHeader, TransLine);
 
-            OnRunOnBeforeCommit(TransHeader, TransShptHeader);
+            OnRunOnBeforeCommit(TransHeader, TransShptHeader, PostedWhseShptHeader);
             if not (InvtPickPutaway or "Direct Transfer" or SuppressCommit) then begin
                 Commit();
                 UpdateAnalysisView.UpdateAll(0, true);
@@ -421,7 +421,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
         TransShptHeader."No. Series" := NoSeries;
         OnBeforeGenNextNo(TransShptHeader, TransHeader);
         if TransShptHeader."No." = '' then
-            TransShptHeader."No." := NoSeriesMgt.GetNextNo(NoSeries, TransHeader."Posting Date", true);
+            TransShptHeader."No." := NoSeriesMgt.GetNextNo(TransShptHeader."No. Series", TransHeader."Posting Date", true);
         OnBeforeInsertTransShptHeader(TransShptHeader, TransHeader, SuppressCommit);
         TransShptHeader.Insert();
         OnAfterInsertTransShptHeader(TransHeader, TransShptHeader);
@@ -646,6 +646,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
         NewTransferLine."Outstanding Qty. (Base)" := NewTransferLine."Quantity (Base)";
         OnBeforeNewTransferLineInsert(NewTransferLine, TransferLine);
         NewTransferLine.Insert();
+        OnAfterCopyTransLine(NewTransferLine, TransferLine);
     end;
 
     local procedure ReleaseDocument(var TransferHeader: Record "Transfer Header")
@@ -684,6 +685,11 @@ codeunit 5704 "TransferOrder-Post Shipment"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyTransLine(var NewTransferLine: Record "Transfer Line"; TransferLine: Record "Transfer Line")
     begin
     end;
 
@@ -783,7 +789,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnRunOnBeforeCommit(var TransferHeader: Record "Transfer Header"; TransferShipmentHeader: Record "Transfer Shipment Header")
+    local procedure OnRunOnBeforeCommit(var TransferHeader: Record "Transfer Header"; TransferShipmentHeader: Record "Transfer Shipment Header"; PostedWhseShptHeader: Record "Posted Whse. Shipment Header")
     begin
     end;
 }

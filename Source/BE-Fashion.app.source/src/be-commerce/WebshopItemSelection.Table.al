@@ -11,71 +11,84 @@ table 5407555 "Webshop Item Selection"
     {
         field(1; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(2; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(3; "Source Code 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 1';
             Editable = false;
             TableRelation = Item."No.";
         }
         field(4; "Source Code 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 2';
             Editable = false;
         }
         field(5; "Source Code 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 3';
             Editable = false;
         }
         field(10; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
         }
-        field(11; Description; Text[50])
+        field(11; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Editable = false;
         }
         field(12; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(13; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(14; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 20.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(15; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 20.10.15 Text30 => Text50';
             Editable = false;
         }
         field(16; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Editable = false;
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(20; "Webshop Item"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Item';
 
             trigger OnValidate()
@@ -85,10 +98,12 @@ table 5407555 "Webshop Item Selection"
         }
         field(21; Released; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Released';
         }
         field(22; "Release as from date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Release as from date';
 
             trigger OnValidate()
@@ -98,10 +113,12 @@ table 5407555 "Webshop Item Selection"
         }
         field(23; "First Released Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'First Released Date';
         }
         field(24; "Manually Reset Released"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Manually Reset Released';
 
             trigger OnValidate()
@@ -122,14 +139,17 @@ table 5407555 "Webshop Item Selection"
         }
         field(25; "Manually Reset Released by"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Manually Reset Released by';
         }
         field(26; "Manually Reset Released at"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Manually Reset Released at';
         }
         field(27; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
 
             trigger OnLookup()
@@ -161,35 +181,43 @@ table 5407555 "Webshop Item Selection"
         }
         field(100; Indentation; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Indentation';
             MinValue = 0;
         }
         field(101; Sorting; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sort';
         }
         field(1000; "Sent to Webshop"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sent to Webshop';
         }
         field(1001; "Changed for Webshop at"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Changed for Webshop at';
         }
         field(1002; "Inventory Sent to Webshop"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Inventory Sent to Webshop';
         }
         field(1003; "Last Stock Change at"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Stock Change at';
         }
         field(1004; "Sales Prices Sent to Webshop"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Prices Sent to Webshop';
         }
         field(1005; "Last Sales Price Change at"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Sales Price Change at';
         }
     }
@@ -289,7 +317,7 @@ table 5407555 "Webshop Item Selection"
                     end;
 
                 else
-                    Error(StrSubstNo(FieldNotDefinedErr, ChangedFieldName_P));
+                    Error(FieldNotDefinedErr, ChangedFieldName_P);
             end;
     end;
 }

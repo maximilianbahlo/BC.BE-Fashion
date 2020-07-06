@@ -10,491 +10,611 @@ table 5138710 "Required Components"
     {
         field(1; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(3; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(5; "Unit Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Direct Unit Cost';
         }
         field(6; "Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Price';
         }
         field(7; "Last Direct Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Direct Cost';
         }
         field(8; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(9; "Vendor Item No."; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
         }
         field(10; "Variant Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Category";
         }
         field(11; "Size Run Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(12; "Size Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run Code"));
         }
         field(13; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(14; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category".Code;
         }
         field(16; "Negative Total"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Neg. Total';
         }
         field(17; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Text';
         }
         field(400; "1."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '1.';
         }
         field(401; "2."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '2.';
         }
         field(402; "3."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '3.';
         }
         field(403; "4."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '4.';
         }
         field(404; "5."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '5.';
         }
         field(405; "6."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '6.';
         }
         field(406; "7."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '7.';
         }
         field(407; "8."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '8.';
         }
         field(408; "9."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '9.';
         }
         field(409; "10."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '10.';
         }
         field(410; "11."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '11.';
         }
         field(411; "12."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '12.';
         }
         field(412; "13."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '13.';
         }
         field(413; "14."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '14.';
         }
         field(414; "15."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '15.';
         }
         field(415; "16."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '16.';
         }
         field(416; "17."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '17.';
         }
         field(417; "18."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '18.';
         }
         field(418; "19."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '19.';
         }
         field(419; "20."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '20.';
         }
         field(420; "21."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '21.';
         }
         field(421; "22."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '22.';
         }
         field(422; "23."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '23.';
         }
         field(423; "24."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '24.';
         }
         field(424; "25."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '25.';
         }
         field(425; "26."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '26.';
         }
         field(426; "27."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '27.';
         }
         field(427; "28."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '28.';
         }
         field(428; "29."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '29.';
         }
         field(429; "30."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '30.';
         }
         field(430; "31."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '31.';
         }
         field(431; "32."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '32.';
         }
         field(432; "33."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '33.';
         }
         field(433; "34."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '34.';
         }
         field(434; "35."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '35.';
         }
         field(435; "36."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '36.';
         }
         field(436; "37."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '37.';
         }
         field(437; "38."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '38.';
         }
         field(438; "39."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '39.';
         }
         field(439; "40."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '40.';
         }
         field(440; "41."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '41.';
         }
         field(441; "42."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '42.';
         }
         field(442; "43."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '43.';
         }
         field(443; "44."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '44.';
         }
         field(444; "45."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '45.';
         }
         field(445; "46."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '46.';
         }
         field(446; "47."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '47.';
         }
         field(447; "48."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '48.';
         }
         field(448; "49."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '49.';
         }
         field(449; "50."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '50.';
         }
         field(450; "51."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '51.';
         }
         field(451; "52."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '52.';
         }
         field(452; "53."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '53.';
         }
         field(453; "54."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '54.';
         }
         field(454; "55."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '55.';
         }
         field(455; "56."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '56.';
         }
         field(456; "57."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '57.';
         }
         field(457; "58."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '58.';
         }
         field(458; "59."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '59.';
         }
         field(459; "60."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '60.';
         }
         field(460; "61."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '61.';
         }
         field(461; "62."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '62.';
         }
         field(462; "63."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '63.';
         }
         field(463; "64."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '64.';
         }
         field(464; "65."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '65.';
         }
         field(465; "66."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '66.';
         }
         field(466; "67."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '67.';
         }
         field(467; "68."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '68.';
         }
         field(468; "69."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '69.';
         }
         field(469; "70."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '70.';
         }
         field(470; "71."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '71.';
         }
         field(471; "72."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '72.';
         }
         field(472; "73."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '73.';
         }
         field(473; "74."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '74.';
         }
         field(474; "75."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '75.';
         }
         field(475; "76."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '76.';
         }
         field(476; "77."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '77.';
         }
         field(477; "78."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '78.';
         }
         field(478; "79."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '79.';
         }
         field(479; "80."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '80.';
         }
         field(480; "81."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '81.';
         }
         field(481; "82."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '82.';
         }
         field(482; "83."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '83.';
         }
         field(483; "84."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '84.';
         }
         field(484; "85."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '85.';
         }
         field(485; "86."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '86.';
         }
         field(486; "87."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '87.';
         }
         field(487; "88."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '88.';
         }
         field(488; "89."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '89.';
         }
         field(489; "90."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '90.';
         }
         field(490; "91."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '91.';
         }
         field(491; "92."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '92.';
         }
         field(492; "93."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '93.';
         }
         field(493; "94."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '94.';
         }
         field(494; "95."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '95.';
         }
         field(495; "96."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '96.';
         }
         field(496; "97."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '97.';
         }
         field(497; "98."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '98.';
         }
         field(498; "99."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '99.';
         }
         field(499; "100."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '100.';
         }
         field(500; "101."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '101.';
         }
         field(501; "102."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '102.';
         }
         field(502; "103."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '103.';
         }
         field(503; "104."; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = '104.';
         }
     }

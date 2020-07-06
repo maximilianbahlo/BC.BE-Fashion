@@ -14,15 +14,23 @@ page 5232673 "Quality Check Setup"
                 Caption = 'General';
                 field("Create QS Document by Whs.Rece"; "Create QS Document by Whs.Rece")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Create QS Document by Whs.Rece.';
                 }
                 field("Quality Check Document Nos."; "Quality Check Document Nos.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quality Check Document number-series.';
                 }
                 field("Quality Check Doc.PostingGroup"; "Quality Check Doc.PostingGroup")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quality Check Doc.PostingGroup.';
                 }
                 field("Disable Quality CheckDoc.Appr."; "Disable Quality CheckDoc.Appr.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Disable Quality CheckDoc.Appr.';
                 }
             }
         }
@@ -30,9 +38,11 @@ page 5232673 "Quality Check Setup"
         {
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }

@@ -43,6 +43,7 @@ report 5079386 "Create Stocktaking Shelfs"
                     Caption = 'Options';
                     field("Quan. Areas"; QuanAreas_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'How much Areas do you want to create?';
                         MaxValue = 10000;
                         MinValue = 1;

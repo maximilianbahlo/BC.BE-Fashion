@@ -7,7 +7,7 @@ codeunit 5407766 C_5895_InventoryAdjustment_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5895, 'OnPostItemJnlLineCopyFromValueEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Inventory Adjustment", 'OnPostItemJnlLineCopyFromValueEntry', '', false, false)]
     local procedure OnPostItemJnlLineCopyFromValueEntry(var ItemJournalLine: Record "Item Journal Line"; ValueEntry: Record "Value Entry")
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";

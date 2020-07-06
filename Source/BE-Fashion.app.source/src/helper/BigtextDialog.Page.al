@@ -15,6 +15,8 @@ page 5232592 "Bigtext Dialog"
         {
             field(BigTextFieldCtrl; BigTextField_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Text.';
                 MultiLine = true;
             }
         }

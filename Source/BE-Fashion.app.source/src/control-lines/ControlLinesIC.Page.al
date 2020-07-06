@@ -17,19 +17,27 @@ page 5232709 "Control Lines IC"
             {
                 field(Company; Company)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Company.';
                 }
                 field("IC Error"; "IC Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies No. of IC Errors.';
                     Style = Unfavorable;
                     StyleExpr = TRUE;
                 }
                 field("IC Queue"; "IC Queue")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies No. of IC Queues.';
                     Style = Unfavorable;
                     StyleExpr = TRUE;
                 }
                 field("IC Handled Transactions"; "IC Handled Transactions")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies No. of Handled IC Transactions.';
                 }
             }
         }
@@ -37,10 +45,12 @@ page 5232709 "Control Lines IC"
         {
             systempart(Control5079206; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079207; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -52,7 +62,9 @@ page 5232709 "Control Lines IC"
         {
             action("Update View")
             {
+                ApplicationArea = All;
                 Caption = 'Update View';
+                Tooltip = 'Update View';
                 Image = Recalculate;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -68,10 +80,10 @@ page 5232709 "Control Lines IC"
         {
             action("Controll Line Company Setup")
             {
+                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
+                Tooltip = 'Controll Line Company Setup';
                 Image = SetupLines;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
                 RunObject = Page "Control Line Company Setup";
             }
         }

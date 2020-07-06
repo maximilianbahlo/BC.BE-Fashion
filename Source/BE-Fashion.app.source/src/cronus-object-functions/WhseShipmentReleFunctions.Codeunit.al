@@ -143,12 +143,16 @@ codeunit 5138677 "Whse.-Shipment Rele. Functions"
 
     [Scope('OnPrem')]
     procedure FillFNFieldsOnRelease(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
+    var
+        FashionSetup_LT: Record "Fashion Setup";
     begin
         // beterna SKe 11.07.2019
         // FN Felder bei Release füllen
         WarehouseShipmentLine_PT.FindSet(true, false);
         repeat
-            WarehouseShipmentLine_PT.Validate("Qty. to Ship", 0);
+            FashionSetup_LT.Get();
+            if FashionSetup_LT."Init. Whse. Qty. to Ship" then
+                WarehouseShipmentLine_PT.Validate("Qty. to Ship", 0);
             WarehouseShipmentLine_PT."Header Status" := WarehouseShipmentHeader_PT.Status;
             WarehouseShipmentLine_PT.Modify();
         until WarehouseShipmentLine_PT.Next() = 0;

@@ -32,6 +32,7 @@ report 5138643 "BOM Selector"
                     Caption = 'Options';
                     field("Production BOM Header No."; ProductionBOMHeaderNo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'BOM';
                         TableRelation = "Production BOM Header";
 
@@ -46,11 +47,13 @@ report 5138643 "BOM Selector"
                     }
                     field("Model No."; ProductionBOMHeader_GT."Model No.")
                     {
+                        ApplicationArea = All;
                         Caption = 'Style';
                         Editable = false;
                     }
                     field("Size Run Filter Text"; SizeRunFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Size Run Filter';
                         TableRelation = "Size Runs Total";
 
@@ -62,6 +65,7 @@ report 5138643 "BOM Selector"
                     }
                     field("Size Filter Text"; SizeFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Size Filter';
                         TableRelation = "Sizes Total";
 
@@ -73,6 +77,7 @@ report 5138643 "BOM Selector"
                     }
                     field("Colour Filter Text"; ColourFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Colour Filter';
                         TableRelation = Colour;
 
@@ -84,6 +89,7 @@ report 5138643 "BOM Selector"
                     }
                     field("ProductionBOMHeader_GT.Description"; ProductionBOMHeader_GT.Description)
                     {
+                        ApplicationArea = All;
                         Caption = 'Description';
                         Editable = false;
                     }
@@ -124,9 +130,20 @@ report 5138643 "BOM Selector"
     begin
         // BEDAV USC 24.06.16...
         ProductionBOMHeader_P.Get(ProductionBOMHeader_GT."No.");
-        ProductionBOMHeader_P."Model Size Run Filter" := ProductionBOMHeader_GT."Model Size Run Filter";
-        ProductionBOMHeader_P."Model Size Filter" := ProductionBOMHeader_GT."Model Size Filter";
-        ProductionBOMHeader_P."Model Colour Filter" := ProductionBOMHeader_GT."Model Colour Filter";
+        // beterna CLI 21.02.19...
+        // statt:
+        // ProductionBOMHeader_P."Model Size Run Filter" := ProductionBOMHeader_GT."Model Size Run Filter";
+        // ProductionBOMHeader_P."Model Size Filter" := ProductionBOMHeader_GT."Model Size Filter";
+        // ProductionBOMHeader_P."Model Colour Filter" := ProductionBOMHeader_GT."Model Colour Filter";
+        IF SizeRunFilterText_G <> '' THEN
+            ProductionBOMHeader_P.SETFILTER("Model Size Run Filter", SizeRunFilterText_G);
+
+        IF SizeFilterText_G <> '' THEN
+            ProductionBOMHeader_P.SETFILTER("Model Size Filter", SizeFilterText_G);
+
+        IF ColourFilterText_G <> '' THEN
+            ProductionBOMHeader_P.SETFILTER("Model Colour Filter", ColourFilterText_G);
+        // ...beterna CLI 21.02.19
         // statt: ProductionBOMHeader_P.COPYFILTERS(ProductionBOMHeader_GT);
         // ...BEDAV USC 24.06.16
     end;

@@ -16,26 +16,38 @@ page 5407669 "Sanction Template Subform"
                 ShowCaption = false;
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field("Task No."; "Task No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Task No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                     Style = Strong;
                     StyleExpr = "Description (Engl.)Emphasize";
                 }
                 field("Base Quantity"; "Base Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Base Quantity.';
                     HideValue = "Base QuantityHideValue";
                 }
                 field("Unit Price (LCY)"; "Unit Price (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price (LCY).';
                     HideValue = "Unit Price (LCY)HideValue";
                 }
             }
@@ -48,7 +60,9 @@ page 5407669 "Sanction Template Subform"
         {
             action("Indent left")
             {
+                ApplicationArea = All;
                 Caption = 'Indent left';
+                Tooltip = 'Indent left';
                 Promoted = true;
                 PromotedCategory = Process;
 
@@ -59,7 +73,9 @@ page 5407669 "Sanction Template Subform"
             }
             action("Indent right")
             {
+                ApplicationArea = All;
                 Caption = 'Indent right';
+                Tooltip = 'Indent right';
                 Promoted = true;
                 PromotedCategory = Process;
 

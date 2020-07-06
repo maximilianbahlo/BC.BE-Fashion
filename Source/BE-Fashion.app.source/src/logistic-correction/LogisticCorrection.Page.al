@@ -14,6 +14,8 @@ page 5407658 "Logistic Correction"
             {
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Importance = Promoted;
 
                     trigger OnAssistEdit()
@@ -24,43 +26,62 @@ page 5407658 "Logistic Correction"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Importance = Promoted;
                 }
                 field("Document Date"; "Document Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date.';
                     Importance = Additional;
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                     Importance = Promoted;
                 }
                 field("Entry Type"; "Entry Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry Type.';
                     Importance = Promoted;
                 }
                 field("Reason Code"; "Reason Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reason Code.';
                 }
                 field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension 1 Code.';
                     Importance = Additional;
                 }
                 field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension 2 Code.';
                     Importance = Additional;
                 }
                 field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the General Business Posting Group.';
                     Editable = false;
                     Importance = Additional;
                 }
             }
             part(Lines; "Logistic Correction Subpage")
             {
+                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = FIELD("No.");
             }
@@ -69,6 +90,8 @@ page 5407658 "Logistic Correction"
                 Caption = 'Item';
                 field(ScanField; Barcode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Scanfield.';
                     Caption = 'Scannen';
 
                     trigger OnValidate()
@@ -78,10 +101,13 @@ page 5407658 "Logistic Correction"
                 }
                 field(Cancel; Cancel_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item should be canceled.';
                     Caption = 'Cancel';
                 }
                 usercontrol(PingPong; "Microsoft.Dynamics.Nav.Client.PingPong")
                 {
+                    ApplicationArea = All;
 
                     trigger AddInReady()
                     begin
@@ -96,31 +122,43 @@ page 5407658 "Logistic Correction"
                     Caption = 'Information';
                     field("Last Scan Item No."; LastScanItemNo_G)
                     {
-                        Caption = 'Itemno.';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
+                        Caption = 'Item No.';
                         Editable = false;
                     }
                     field("Last Scan Item Description"; LastScanItemDescription_G)
                     {
-                        Caption = 'Itemdescription';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Description.';
+                        Caption = 'Item Description';
                         Editable = false;
                     }
                     field("Last Scan Colour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour.';
                         Caption = 'Colour';
                         Editable = false;
                     }
                     field("Last Scan Size"; LastScanSize_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size.';
                         Caption = 'Size';
                         Editable = false;
                     }
                     field("Last EAN"; LastEAN_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the EAN.';
                         Caption = 'EAN';
                         Editable = false;
                     }
                     field("Qty. Scanned Last SKU"; QtyScannedLastSKU_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of the scanned SKU.';
                         BlankZero = true;
                         Caption = 'Qty. last SKU scanned from User';
                         DecimalPlaces = 0 : 2;
@@ -128,6 +166,8 @@ page 5407658 "Logistic Correction"
                     }
                     field("Qty. Total Scanned"; QtyTotalScanned_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the total scanned quantity.';
                         BlankZero = true;
                         Caption = 'Total Qty. scanned';
                         DecimalPlaces = 0 : 2;
@@ -143,10 +183,14 @@ page 5407658 "Logistic Correction"
                     Caption = 'Values';
                     field("Qty. Positive Adjustment"; "Qty. Positive Adjustment")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the positive adjustment quantity.';
                         Importance = Promoted;
                     }
                     field("Qty. Negative Adjustment"; "Qty. Negative Adjustment")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the negative adjustment quantity .';
                         Importance = Promoted;
                     }
                 }
@@ -155,14 +199,20 @@ page 5407658 "Logistic Correction"
                     Caption = 'Created';
                     field("Created by User"; "Created by User")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creating User.';
                         Editable = false;
                     }
                     field("Creation Date"; "Creation Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creation Date.';
                         Editable = false;
                     }
                     field("Creation Time"; "Creation Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creation Time.';
                         Editable = false;
                     }
                 }
@@ -170,17 +220,20 @@ page 5407658 "Logistic Correction"
         }
         area(factboxes)
         {
-            part(Control63016; "Item Picture")
+            part(Control63016; "Item Picture Part")
             {
+                ApplicationArea = All;
                 Provider = Lines;
                 SubPageLink = "No." = FIELD("Item No.");
             }
             systempart(Control63015; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control63014; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -192,8 +245,10 @@ page 5407658 "Logistic Correction"
         {
             action(Dimensions)
             {
+                ApplicationArea = All;
                 AccessByPermission = TableData Dimension = R;
                 Caption = 'Dimensions';
+                Tooltip = 'Dimensions';
                 Image = Dimensions;
                 ShortCutKey = 'Shift+Ctrl+D';
 
@@ -212,7 +267,9 @@ page 5407658 "Logistic Correction"
                 Image = "Action";
                 action("Get completly Inventory")
                 {
+                    ApplicationArea = All;
                     Caption = 'Get completly Inventory';
+                    Tooltip = 'Get completly Inventory';
                     Image = GetEntries;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -232,7 +289,9 @@ page 5407658 "Logistic Correction"
                 Image = Post;
                 action(Post)
                 {
+                    ApplicationArea = All;
                     Caption = 'Post';
+                    Tooltip = 'Post';
                     Image = Post;
                     Promoted = true;
                     PromotedCategory = Process;

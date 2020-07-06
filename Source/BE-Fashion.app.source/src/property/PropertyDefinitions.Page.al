@@ -15,15 +15,23 @@ page 5138714 "Property Definitions"
                 ShowCaption = false;
                 field(Property; Property)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Property.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field("Property Class"; "Property Class")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Property Class.';
                 }
             }
         }
@@ -31,10 +39,12 @@ page 5138714 "Property Definitions"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

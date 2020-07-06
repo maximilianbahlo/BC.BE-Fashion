@@ -8,7 +8,7 @@ codeunit 5407824 T_5401_ItemVariant_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5401, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; RunTrigger: Boolean)
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
@@ -19,7 +19,7 @@ codeunit 5407824 T_5401_ItemVariant_EH
             WebshopMgt_LC.WebshopCallUpdateItemVariant(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5401, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
@@ -30,7 +30,7 @@ codeunit 5407824 T_5401_ItemVariant_EH
             ItemVariantFunctions_LC.CheckAttributHasVariant_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5401, 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModify(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
@@ -41,7 +41,7 @@ codeunit 5407824 T_5401_ItemVariant_EH
             ItemVariantFunctions_LC.CheckAttributHasVariant_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5401, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
@@ -54,7 +54,7 @@ codeunit 5407824 T_5401_ItemVariant_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5401, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
@@ -65,14 +65,15 @@ codeunit 5407824 T_5401_ItemVariant_EH
             ItemVariantFunctions_LC.DeleteKeepInStockQuantities(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5401, 'OnBeforeRenameEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnBeforeRenameEvent', '', false, false)]
     local procedure OnBeforeRename(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; RunTrigger: Boolean)
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
     begin
         // beterna KWE 16.08.2019
         // Rename not allowed
-        ItemVariantFunctions_LC.RenameIsNotAllowed(Rec);
+        if RunTrigger then
+            ItemVariantFunctions_LC.RenameIsNotAllowed(Rec);
     end;
 }
 

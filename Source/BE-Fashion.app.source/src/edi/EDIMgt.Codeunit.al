@@ -351,18 +351,18 @@ codeunit 5079459 "EDI Mgt."
         if FileName_P <> '' then //begin
             EDIEventJournal_PT."File Name" := FileName_P;
 
-            // if not SkipGetStamp_G then begin // ... BEDAV BSF 31.03.16 ...
+        // if not SkipGetStamp_G then begin // ... BEDAV BSF 31.03.16 ...
 
-                // beterna SKe 19.07.2019 ... auskommentiert für Business Central
-                //    IF GUIALLOWED THEN
-                //      DateTime_L := DotNetFunctions_LC.GetFileCreationTimeClient(FileName_P)
-                //    ELSE
-                //      DateTime_L := DotNetFunctions_LC.GetFileCreationTimeServer(FileName_P);
-                //    EDIEventJournal_PT."File Date" := DT2DATE(DateTime_L);
-                //    EDIEventJournal_PT."File Time" := DT2TIME(DateTime_L);
-                // ... beterna SKe 19.07.2019
+        // beterna SKe 19.07.2019 ... auskommentiert für Business Central
+        //    IF GUIALLOWED THEN
+        //      DateTime_L := DotNetFunctions_LC.GetFileCreationTimeClient(FileName_P)
+        //    ELSE
+        //      DateTime_L := DotNetFunctions_LC.GetFileCreationTimeServer(FileName_P);
+        //    EDIEventJournal_PT."File Date" := DT2DATE(DateTime_L);
+        //    EDIEventJournal_PT."File Time" := DT2TIME(DateTime_L);
+        // ... beterna SKe 19.07.2019
 
-            // end;                             // ... BEDAV BSF 31.03.16 ...
+        // end;                             // ... BEDAV BSF 31.03.16 ...
 
         //end;
 
@@ -1118,7 +1118,7 @@ codeunit 5079459 "EDI Mgt."
             if SkipError_G then
                 ErrorText_P := StrSubstNo(CouldNotFindUniqueGlnErr, InternalParticipantNo_P, ParticipantType_P, Ship_BillToCode_P)
             else
-                Error(StrSubstNo(CouldNotFindUniqueGlnErr, InternalParticipantNo_P, ParticipantType_P, Ship_BillToCode_P));
+                Error(CouldNotFindUniqueGlnErr, InternalParticipantNo_P, ParticipantType_P, Ship_BillToCode_P);
 
             exit('');
         end;
@@ -1335,9 +1335,9 @@ codeunit 5079459 "EDI Mgt."
                 end;
             // BEDAV BL 06.04.2016
             else begin
-                ErrorText_P := NoValidInputErr;
-                exit(false);
-            end;
+                    ErrorText_P := NoValidInputErr;
+                    exit(false);
+                end;
 
         end;
 
@@ -1962,10 +1962,10 @@ codeunit 5079459 "EDI Mgt."
                 ErrorText_P := StrSubstNo(ValueMustBeErr, Vendor_LT."No.", Vendor_LT.Name, Vendor_LT.FieldCaption(Blocked), Vendor_LT.Blocked, Vendor_LT.Blocked::Payment, Vendor_LT.Blocked::" ");
                 exit(false);
             end
-        else begin
-            ErrorText_P := StrSubstNo(VendorNoDoesNotExistErr, VendorNo_P);
-            exit(false);
-        end;
+            else begin
+                ErrorText_P := StrSubstNo(VendorNoDoesNotExistErr, VendorNo_P);
+                exit(false);
+            end;
 
         exit(true);
     end;
@@ -2227,11 +2227,11 @@ codeunit 5079459 "EDI Mgt."
                 EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
                 exit(false);
             end
-        else
-            if Exists(FileName_P) then begin
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
-                exit(false);
-            end;
+            else
+                if Exists(FileName_P) then begin
+                    EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_PT, FileName_P, true, FileAlreadyExistsErr, EdiDocumentType_P);
+                    exit(false);
+                end;
 
         TempFileName_P := TemporaryPath() +
                           FileManagement_LC.GetFileName(FileName_P);

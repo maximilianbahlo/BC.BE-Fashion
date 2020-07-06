@@ -15,56 +15,76 @@ page 5232534 "Whse. Doc. Statistics"
                 ShowCaption = false;
                 label(OutstandingQuantity)
                 {
+                    ApplicationArea = All;
                     Caption = 'Outstanding Quantity';
                     Visible = OutstandingQuantityVisible;
                 }
                 label(Quantity)
                 {
+                    ApplicationArea = All;
                     Caption = 'Quantity';
                     Visible = QuantityVisible;
                 }
                 field(Quantity_G; VarQuantity_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     BlankZero = true;
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 5;
                 }
                 field(Amount_G; VarAmount_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount.';
                     BlankZero = true;
                     Caption = 'Amount';
                 }
                 field(CurrencyCode_G; VarCurrencyCode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
                     Caption = 'Currency Code';
                 }
                 field(AmountLCY_G; VarAmountLCY_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount (LCY).';
                     BlankZero = true;
                     Caption = 'Amount (LCY)';
                 }
                 field(DelivStatus12; DeliveryStatus_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Status %.';
                     Caption = 'Delivery Status %';
                     Visible = DelivStatus12Visible;
                 }
                 field(DelivStatus22; TotalOrderAmtLCY_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Order Amount net (LCY).';
                     Caption = 'Outst. Order Amount net (LCY)';
                     Visible = DelivStatus22Visible;
                 }
                 field(DelivStatus32; TotalOrderAmtWorkdateLCY_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the outstanding net Order Amount (LCY).';
                     Caption = 'Upto today outst. Order Amount net (LCY)';
                     Visible = DelivStatus32Visible;
                 }
                 field(DelivStatus42; OtherAllocatedAmtLCY_G)
                 {
-                    Caption = 'Allready allocated Order Amount net (LCY)';
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Already allocated net Order Amount (LCY).';
+                    Caption = 'Already allocated Order Amount net (LCY)';
                     Visible = DelivStatus42Visible;
                 }
                 field(DelivStatus52; NotAllocOrdersDueLCY_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the not allocated, due Order Amount net (LCY).';
                     Caption = 'Not allocated, due Order Amount net (LCY)';
                     Visible = DelivStatus52Visible;
                 }
@@ -74,11 +94,14 @@ page 5232534 "Whse. Doc. Statistics"
                 ShowCaption = false;
                 label(LabelToShip)
                 {
+                    ApplicationArea = All;
                     Caption = 'Quantity to ship / to receive';
                     Visible = LabelToShipVisible;
                 }
                 field(QuantityShip; QuantityShip_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     BlankZero = true;
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 5;
@@ -86,17 +109,23 @@ page 5232534 "Whse. Doc. Statistics"
                 }
                 field(AmountShip; AmountShip_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount.';
                     BlankZero = true;
                     Caption = 'Amount';
                     Visible = AmountShipVisible;
                 }
                 field(CurrencyCode; VarCurrencyCode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
                     Caption = 'Currency Code';
                     Visible = CurrencyCodeVisible;
                 }
                 field(AmountLCYShip; AmountLCYShip_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount (LCY).';
                     BlankZero = true;
                     Caption = 'Amount (LCY)';
                     Visible = AmountLCYShipVisible;

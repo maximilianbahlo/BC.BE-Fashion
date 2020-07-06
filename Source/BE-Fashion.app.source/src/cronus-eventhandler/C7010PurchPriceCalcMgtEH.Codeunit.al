@@ -1,11 +1,11 @@
-codeunit 5232621 C_7010_PurchPriceCalcMgt_EH
+codeunit 5079220 C_7010_PurchPriceCalcMgt_EH
 {
     trigger OnRun()
     begin
-        
+
     end;
-    
-    [EventSubscriber(ObjectType::Codeunit, 7010, 'OnFindItemJnlLinePriceOnBeforeCalcBestDirectUnitCost', '', false, false)]
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch. Price Calc. Mgt.", 'OnFindItemJnlLinePriceOnBeforeCalcBestDirectUnitCost', '', false, false)]
     local procedure OnFindItemJnlLinePriceOnBeforeCalcBestDirectUnitCost(var ItemJournalLine: Record "Item Journal Line"; var TempPurchasePrice: Record "Purchase Price" temporary)
     var
         PurchPriceCalcFunctions_LC: Codeunit "Purch. Price Calc. Functions";

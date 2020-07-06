@@ -20,33 +20,43 @@ page 5079239 "Agent List"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
                 }
                 field("Commission %"; "Commission %")
                 {
+                    ApplicationArea = All;
                 }
                 field("Commission Code"; "Commission Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("No Commission"; "No Commission")
                 {
+                    ApplicationArea = All;
                 }
                 field("Only Paid Documents"; "Only Paid Documents")
                 {
+                    ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                 }
                 field("No. of Sub Agents"; "No. of Sub Agents")
                 {
+                    ApplicationArea = All;
                 }
                 field("Accounting Type"; "Accounting Type")
                 {
+                    ApplicationArea = All;
                 }
                 field("Assigned No."; "Assigned No.")
                 {
+                    ApplicationArea = All;
                 }
                 field("G/L Account Commission"; "G/L Account Commission")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -54,10 +64,12 @@ page 5079239 "Agent List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -69,6 +81,7 @@ page 5079239 "Agent List"
         {
             action(SubAgent)
             {
+                ApplicationArea = All;
                 Caption = 'Sub Agents';
                 Image = ContactPerson;
                 Promoted = true;
@@ -79,6 +92,7 @@ page 5079239 "Agent List"
             }
             action("Order Commission Lines")
             {
+                ApplicationArea = All;
                 Caption = 'Order Commission Lines';
                 Image = Documents;
                 RunObject = Page "Document Commission Lines";
@@ -88,6 +102,7 @@ page 5079239 "Agent List"
             }
             action("Posted Inv. Commission Lines")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Inv. Commission Lines';
                 Image = Documents;
                 RunObject = Page "Posted Doc. Commission Lines";
@@ -97,6 +112,7 @@ page 5079239 "Agent List"
             }
             action("Posted Cr. Memos Commission Lines")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Cr. Memos Commission Lines';
                 Image = Documents;
                 RunObject = Page "Posted Doc. Commission Lines";
@@ -106,6 +122,7 @@ page 5079239 "Agent List"
             }
             action("Commission Documents")
             {
+                ApplicationArea = All;
                 Caption = 'Commission Documents';
                 Image = Compress;
                 RunObject = Page "Commission Calculation List";
@@ -116,6 +133,7 @@ page 5079239 "Agent List"
         {
             action("Create Commission for marked Agents")
             {
+                ApplicationArea = All;
                 Caption = 'Create Commission for marked Agents';
                 Image = CreateDocument;
                 Promoted = true;

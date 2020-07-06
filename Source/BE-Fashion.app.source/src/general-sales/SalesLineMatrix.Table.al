@@ -12,31 +12,34 @@ table 5079331 "Sales Line Matrix"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Sales Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
-            OptionCaption = 'Request/Offer,Order,Invoice,Credit Memo,Blanket Order';
-            OptionMembers = "Request/Offer","Order",Invoice,"Credit Memo","Blanket Order";
         }
         field(2; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
         }
         field(4; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             Editable = false;
         }
         field(5; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             Editable = false;
             OptionCaption = 'Qty.,Size,Size Run,Unit Cost,Gross S. Price,Label Price,Print Size,Total,Amount,Separator';
@@ -44,27 +47,32 @@ table 5079331 "Sales Line Matrix"
         }
         field(6; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = IF ("Line Type" = CONST("Qty.")) "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(7; Number; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Number';
             Editable = false;
         }
         field(9; Transmitted; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transmitted';
             Editable = false;
         }
         field(10; Text; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
             Editable = false;
         }
         field(11; "Direct Unit Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Direct Unit Cost';
             Editable = false;
 
@@ -75,28 +83,33 @@ table 5079331 "Sales Line Matrix"
         }
         field(12; "Gross Sales Price (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Gross Sales Amount (LCY)';
             Editable = false;
         }
         field(13; "Vendor Item No."; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
             Editable = false;
         }
         field(15; Calculation; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation';
             Editable = false;
         }
         field(18; "Lot Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             Editable = false;
             TableRelation = "Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(19; "Lot Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Lot Quantity';
             DecimalPlaces = 0 : 3;
@@ -105,6 +118,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(25; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
@@ -112,35 +126,41 @@ table 5079331 "Sales Line Matrix"
         }
         field(27; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(40; Total; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Total';
             Editable = false;
         }
         field(42; Amount; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Amount';
             Editable = false;
         }
         field(53; "Assigned Order Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Assigned Order Line No.';
             Editable = false;
         }
         field(92; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "Size Runs Total";
         }
         field(100; "Document Class"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Class';
             Editable = false;
             OptionCaption = 'Purchase,Sale';
@@ -148,30 +168,36 @@ table 5079331 "Sales Line Matrix"
         }
         field(101; "Size Line Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Line Line No.';
             Editable = false;
         }
         field(103; "Label Price (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
             Editable = false;
         }
         field(106; "Line Discount %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Discount %';
             Editable = false;
         }
         field(108; Prefacing; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Prefacing';
             Editable = false;
         }
         field(109; "Unit Price New"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Price New';
         }
         field(401; "Field 1"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 1';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -184,6 +210,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(402; "Field 2"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 2';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -196,6 +223,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(403; "Field 3"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 3';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -208,6 +236,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(404; "Field 4"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 4';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -220,6 +249,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(405; "Field 5"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 5';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -232,6 +262,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(406; "Field 6"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 6';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -244,6 +275,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(407; "Field 7"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 7';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -256,6 +288,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(408; "Field 8"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 8';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -268,6 +301,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(409; "Field 9"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 9';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -280,6 +314,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(410; "Field 10"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 10';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -292,6 +327,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(411; "Field 11"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 11';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -304,6 +340,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(412; "Field 12"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 12';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -316,6 +353,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(413; "Field 13"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 13';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -328,6 +366,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(414; "Field 14"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 14';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -340,6 +379,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(415; "Field 15"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 15';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -352,6 +392,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(416; "Field 16"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 16';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -364,6 +405,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(417; "Field 17"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 17';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -376,6 +418,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(418; "Field 18"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 18';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -388,6 +431,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(419; "Field 19"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 19';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -400,6 +444,7 @@ table 5079331 "Sales Line Matrix"
         }
         field(420; "Field 20"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 20';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -412,8 +457,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(421; "Field 21"; Code[10])
         {
+
             Caption = 'Size 21';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -425,8 +471,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(422; "Field 22"; Code[10])
         {
+
             Caption = 'Size 22';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -438,8 +485,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(423; "Field 23"; Code[10])
         {
+
             Caption = 'Size 23';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -451,8 +499,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(424; "Field 24"; Code[10])
         {
+
             Caption = 'Size 24';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -464,8 +513,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(425; "Field 25"; Code[10])
         {
+
             Caption = 'Size 25';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -477,8 +527,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(426; "Field 26"; Code[10])
         {
+
             Caption = 'Size 26';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -490,8 +541,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(427; "Field 27"; Code[10])
         {
+
             Caption = 'Size 27';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -503,8 +555,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(428; "Field 28"; Code[10])
         {
+
             Caption = 'Size 28';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -516,8 +569,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(429; "Field 29"; Code[10])
         {
+
             Caption = 'Size 29';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -529,8 +583,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(430; "Field 30"; Code[10])
         {
+
             Caption = 'Size 30';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -542,8 +597,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(431; "Field 31"; Code[10])
         {
+
             Caption = 'Size 31';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -555,8 +611,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(432; "Field 32"; Code[10])
         {
+
             Caption = 'Size 32';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -568,8 +625,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(433; "Field 33"; Code[10])
         {
+
             Caption = 'Size 33';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -581,8 +639,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(434; "Field 34"; Code[10])
         {
+
             Caption = 'Size 34';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -594,8 +653,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(435; "Field 35"; Code[10])
         {
+
             Caption = 'Size 35';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -607,8 +667,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(436; "Field 36"; Code[10])
         {
+
             Caption = 'Size 36';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -620,8 +681,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(437; "Field 37"; Code[10])
         {
+
             Caption = 'Size 37';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -633,8 +695,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(438; "Field 38"; Code[10])
         {
+
             Caption = 'Size 38';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -646,8 +709,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(439; "Field 39"; Code[10])
         {
+
             Caption = 'Size 39';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -659,8 +723,9 @@ table 5079331 "Sales Line Matrix"
         }
         field(440; "Field 40"; Code[10])
         {
+
             Caption = 'Size 40';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -708,7 +773,7 @@ table 5079331 "Sales Line Matrix"
         MatrixLineFieldRefSize_G: FieldRef;
         Prefacing_G: Boolean;
         CurrentColour_G: Code[10];
-        
+
     [Scope('OnPrem')]
     procedure AddColourLine(SizeLineNo_P: Integer; xLine_PT: Record "Sales Line Matrix")
     var

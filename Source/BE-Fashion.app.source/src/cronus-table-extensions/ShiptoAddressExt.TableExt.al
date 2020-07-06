@@ -1,0 +1,76 @@
+tableextension 5232677 "Ship-to Address Ext" extends "Ship-to Address"
+{
+    // Fashion KS
+    // 
+    // BEDAV SF 16.02.16 Vorm löschen prüfen, ob in Verwendung
+    // BEDAV SF 14.03.16 new field 5079200 .. 5079202 Struktur
+    // BEDAV BL 25.05.2016 FlowField "No. of GLN" angepasst
+    // BEDAV BL 27.05.2016 "EDI alternative Consignee" gelöscht
+    // beterna KWE 22.08.2019 - OnDelete(), OnRename(), OnModify(), OnInsert() in COD5407644 ausgelagert
+
+    fields
+    {
+        field(5079200; "Distribution Center"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Distribution Center';
+            Description = 'FN KS BEDAV SF 14.03.16';
+
+            trigger OnValidate()
+            var
+                DestinationCustomer_LT: Record Customer;
+                CustomerStructureMgt_LC: Codeunit "Customer Structure Mgt.";
+            begin
+                // Fashion BEDAV SF 14.03.16 Struktur ..
+                TestField("Source Ship-to-Addr. Cust. No.", '');
+                TestField("Source Ship-to Code", '');
+                Modify();
+
+                if "Distribution Center" then begin
+                    //2. Ebene
+                    DestinationCustomer_LT.Reset();
+                    DestinationCustomer_LT.SetRange("Head Establishment", "Customer No.");
+                    if DestinationCustomer_LT.FindSet() then
+                        repeat
+                            if DestinationCustomer_LT."No." <> "Customer No." then
+                                CustomerStructureMgt_LC.SetDCAddress(DestinationCustomer_LT);
+                        until DestinationCustomer_LT.Next() = 0;
+
+                    //3. Ebene
+                    DestinationCustomer_LT.Reset();
+                    DestinationCustomer_LT.SetRange("Organization Unit No.", "Customer No.");
+                    if DestinationCustomer_LT.FindSet() then
+                        repeat
+                            if DestinationCustomer_LT."No." <> "Customer No." then
+                                CustomerStructureMgt_LC.SetDCAddress(DestinationCustomer_LT);
+                        until DestinationCustomer_LT.Next() = 0;
+                end else
+                    CustomerStructureMgt_LC.DeleteDCAdress(Rec);
+            end;
+        }
+        field(5079201; "Source Ship-to-Addr. Cust. No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Ship-to-Addr. Cust. No.';
+            Description = 'FN KS BEDAV SF 14.03.16';
+            TableRelation = "Ship-to Address"."Customer No.";
+        }
+        field(5079202; "Source Ship-to Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Ship-to Code';
+            Description = 'FN KS BEDAV SF 14.03.16';
+            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Customer No."));
+        }
+        field(5079441; "No. of GLN"; Integer)
+        {
+
+            CalcFormula = Count ("GLN Participants" WHERE("Source Type" = CONST("Ship-to Address"),
+                                                          "Source No." = FIELD("Customer No."),
+                                                          "Source No. 2" = FIELD(Code)));
+            Caption = 'No. of GLN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+    }
+}

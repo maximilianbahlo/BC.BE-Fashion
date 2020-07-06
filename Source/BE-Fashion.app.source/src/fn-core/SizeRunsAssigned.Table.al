@@ -16,11 +16,13 @@ table 5079206 "Size Runs Assigned"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             NotBlank = true;
             TableRelation = "Size Runs Total";
@@ -37,10 +39,12 @@ table 5079206 "Size Runs Assigned"
         }
         field(3; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Size Run Group"; Code[10])
         {
+
             CalcFormula = Lookup ("Size Runs Total"."Size Run Group" WHERE(Code = FIELD("Size Run")));
             Caption = 'Size Run Group';
             Description = 'BEDAV USC 11.06.13';
@@ -49,6 +53,7 @@ table 5079206 "Size Runs Assigned"
         }
         field(5; "Size Run Group Sequence"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Group Sequence';
             Description = 'BEDAV USC 11.06.13';
             MinValue = 0;
@@ -132,7 +137,7 @@ table 5079206 "Size Runs Assigned"
                     SizeRunsAssigned_PT.Validate("Size Run", ItemCategorySizeRun_LT."Size Run");
             end else begin
                 if not ItemCategorySizeRun_LT.Get(ItemCategory_LT.Code, SizeRunsAssigned_PT."Size Run") then
-                    Error(StrSubstNo(SizeRunNotFoundErr, SizeRunsAssigned_PT."Size Run"));
+                    Error(SizeRunNotFoundErr, SizeRunsAssigned_PT."Size Run");
 
                 SizeRunsTotal_LT.Get(ItemCategorySizeRun_LT."Size Run");
                 SizeRunsAssigned_PT.Description := SizeRunsTotal_LT.Description;
@@ -144,7 +149,7 @@ table 5079206 "Size Runs Assigned"
                     SizeRunsAssigned_PT.Validate("Size Run", SizeRunsTotal_LT.Code);
             end else begin
                 if not SizeRunsTotal_LT.Get(SizeRunsAssigned_PT."Size Run") then
-                    Error(StrSubstNo(SizeRunDoesNotExistErr, SizeRunsAssigned_PT."Size Run"));
+                    Error(SizeRunDoesNotExistErr, SizeRunsAssigned_PT."Size Run");
 
                 SizeRunsAssigned_PT.Description := SizeRunsTotal_LT.Description;
             end;

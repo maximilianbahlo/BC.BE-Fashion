@@ -29,31 +29,34 @@ table 5079330 "Purchase Line Matrix"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Purchase Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
-            OptionCaption = 'Request/Offer,Order';
-            OptionMembers = "Request/Offer","Order";
         }
         field(2; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
         }
         field(4; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             Editable = false;
         }
         field(5; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             Editable = false;
             OptionCaption = 'Qty.,Size,Size Run,Unit Cost,Gross Sales Price,Label Price,Print Size,Total,Amount,----------,Source Qty.,Reference Size';
@@ -61,6 +64,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(6; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'ValidateTableRelation=No, BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = IF ("Line Type" = CONST("Qty.")) "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -98,11 +102,13 @@ table 5079330 "Purchase Line Matrix"
         }
         field(7; Number; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Number';
             Editable = false;
         }
         field(8; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
 
@@ -121,16 +127,19 @@ table 5079330 "Purchase Line Matrix"
         }
         field(9; Transmitted; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transmitted';
             Editable = false;
         }
         field(10; Text; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
             Editable = false;
         }
         field(11; "Direct Unit Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Direct Unit Cost';
             Editable = false;
 
@@ -141,34 +150,40 @@ table 5079330 "Purchase Line Matrix"
         }
         field(12; "Gross Sales Price (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Gross Sales Amount (LCY)';
             Editable = false;
         }
         field(13; "Vendor Item No."; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
             Editable = false;
         }
         field(15; Calculation; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation';
             Editable = false;
         }
         field(16; "Buy-from Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             Editable = false;
             TableRelation = Vendor;
         }
         field(18; "Lot Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             Editable = false;
             TableRelation = "Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(19; "Lot Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Lot Quantity';
             DecimalPlaces = 0 : 3;
@@ -177,6 +192,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(25; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
@@ -184,12 +200,14 @@ table 5079330 "Purchase Line Matrix"
         }
         field(27; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(40; "Total Qty."; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Total Qty.';
             DecimalPlaces = 0 : 3;
@@ -197,23 +215,27 @@ table 5079330 "Purchase Line Matrix"
         }
         field(42; Amount; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Amount';
             Editable = false;
         }
         field(53; "Assigned Order Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Assigned Order Line No.';
             Editable = false;
         }
         field(60; "Statistic Colour Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 15.10.15';
             TableRelation = "Statistic Colour";
         }
         field(61; "Vendor Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Colour';
             Description = 'BEDAV USC 15.10.15';
             Editable = true;
@@ -269,6 +291,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(62; "Vendor Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
             Description = 'BEDAV USC 15.10.15';
 
@@ -295,12 +318,14 @@ table 5079330 "Purchase Line Matrix"
         }
         field(92; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "Size Runs Total";
         }
         field(100; "Document Class"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Class';
             Editable = false;
             OptionCaption = 'Purchase,Sale';
@@ -308,26 +333,31 @@ table 5079330 "Purchase Line Matrix"
         }
         field(101; "Size Line Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Line Line No.';
             Editable = false;
         }
         field(103; "Label Price (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
             Editable = false;
         }
         field(106; "Line Discount %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Discount %';
             Editable = false;
         }
         field(108; Prefacing; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Prefacing';
             Editable = false;
         }
         field(401; "Field 1"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 1';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -340,6 +370,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(402; "Field 2"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 2';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -352,6 +383,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(403; "Field 3"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 3';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -364,6 +396,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(404; "Field 4"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 4';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -376,6 +409,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(405; "Field 5"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 5';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -388,6 +422,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(406; "Field 6"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 6';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -400,6 +435,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(407; "Field 7"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 7';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -412,6 +448,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(408; "Field 8"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 8';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -424,6 +461,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(409; "Field 9"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 9';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -436,6 +474,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(410; "Field 10"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 10';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -448,6 +487,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(411; "Field 11"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 11';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -460,6 +500,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(412; "Field 12"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 12';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -472,6 +513,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(413; "Field 13"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 13';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -484,6 +526,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(414; "Field 14"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 14';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -496,6 +539,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(415; "Field 15"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 15';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -508,6 +552,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(416; "Field 16"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 16';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -520,6 +565,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(417; "Field 17"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 17';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -532,6 +578,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(418; "Field 18"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 18';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -544,6 +591,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(419; "Field 19"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 19';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -556,6 +604,7 @@ table 5079330 "Purchase Line Matrix"
         }
         field(420; "Field 20"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 20';
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
@@ -568,8 +617,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(421; "Field 21"; Code[10])
         {
+
             Caption = 'Size 21';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -581,8 +631,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(422; "Field 22"; Code[10])
         {
+
             Caption = 'Size 22';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -594,8 +645,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(423; "Field 23"; Code[10])
         {
+
             Caption = 'Size 23';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -607,8 +659,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(424; "Field 24"; Code[10])
         {
+
             Caption = 'Size 24';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -620,8 +673,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(425; "Field 25"; Code[10])
         {
+
             Caption = 'Size 25';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -633,8 +687,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(426; "Field 26"; Code[10])
         {
+
             Caption = 'Size 26';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -646,8 +701,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(427; "Field 27"; Code[10])
         {
+
             Caption = 'Size 27';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -659,8 +715,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(428; "Field 28"; Code[10])
         {
+
             Caption = 'Size 28';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -672,8 +729,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(429; "Field 29"; Code[10])
         {
+
             Caption = 'Size 29';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -685,8 +743,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(430; "Field 30"; Code[10])
         {
+
             Caption = 'Size 30';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -698,8 +757,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(431; "Field 31"; Code[10])
         {
+
             Caption = 'Size 31';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -711,8 +771,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(432; "Field 32"; Code[10])
         {
+
             Caption = 'Size 32';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -724,8 +785,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(433; "Field 33"; Code[10])
         {
+
             Caption = 'Size 33';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -737,8 +799,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(434; "Field 34"; Code[10])
         {
+
             Caption = 'Size 34';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -750,8 +813,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(435; "Field 35"; Code[10])
         {
+
             Caption = 'Size 35';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -763,8 +827,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(436; "Field 36"; Code[10])
         {
+
             Caption = 'Size 36';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -776,8 +841,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(437; "Field 37"; Code[10])
         {
+
             Caption = 'Size 37';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -789,8 +855,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(438; "Field 38"; Code[10])
         {
+
             Caption = 'Size 38';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -802,8 +869,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(439; "Field 39"; Code[10])
         {
+
             Caption = 'Size 39';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -815,8 +883,9 @@ table 5079330 "Purchase Line Matrix"
         }
         field(440; "Field 40"; Code[10])
         {
+
             Caption = 'Size 40';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = IF ("Line Type" = FILTER(Size | "Print Size")) "Sizes Total".Code
             ELSE
             IF ("Line Type" = CONST("Size Run")) "Size Runs Total".Code;
@@ -1518,80 +1587,80 @@ table 5079330 "Purchase Line Matrix"
                         TempOldPurchLine_GT.Insert();
                     end;
             until MatrixLine_LT.Next() = 0;
-            MatrixLine_LT.Find('-');
-            repeat
-                MatrixLineSize_LT.SetRange("Document Class", MatrixLine_LT."Document Class");
-                MatrixLineSize_LT.SetRange("Document Type", MatrixLine_LT."Document Type");
-                MatrixLineSize_LT.SetRange("Document No.", MatrixLine_LT."Document No.");
-                MatrixLineSize_LT.SetRange("Entry No.", MatrixLine_LT."Size Line Line No.");
-                MatrixLineSize_LT.Find('-');
-                MatrixLineRefSize_GTR.GetTable(MatrixLineSize_LT);
+        MatrixLine_LT.Find('-');
+        repeat
+            MatrixLineSize_LT.SetRange("Document Class", MatrixLine_LT."Document Class");
+            MatrixLineSize_LT.SetRange("Document Type", MatrixLine_LT."Document Type");
+            MatrixLineSize_LT.SetRange("Document No.", MatrixLine_LT."Document No.");
+            MatrixLineSize_LT.SetRange("Entry No.", MatrixLine_LT."Size Line Line No.");
+            MatrixLineSize_LT.Find('-');
+            MatrixLineRefSize_GTR.GetTable(MatrixLineSize_LT);
 
-                // Unit Cost Line
-                MatrixLine_PT.SetRange("Document Class", MatrixLine_LT."Document Class");
-                MatrixLine_PT.SetRange("Document Type", MatrixLine_LT."Document Type");
-                MatrixLine_PT.SetRange("Document No.", MatrixLine_LT."Document No.");
-                MatrixLine_PT.SetRange("Size Line Line No.", MatrixLine_LT."Size Line Line No.");
-                MatrixLine_PT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Unit Cost");
-                MatrixLine_PT.Find('-');
-                MatrixLineRefEKPrice_LTR.GetTable(MatrixLine_PT);
+            // Unit Cost Line
+            MatrixLine_PT.SetRange("Document Class", MatrixLine_LT."Document Class");
+            MatrixLine_PT.SetRange("Document Type", MatrixLine_LT."Document Type");
+            MatrixLine_PT.SetRange("Document No.", MatrixLine_LT."Document No.");
+            MatrixLine_PT.SetRange("Size Line Line No.", MatrixLine_LT."Size Line Line No.");
+            MatrixLine_PT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Unit Cost");
+            MatrixLine_PT.Find('-');
+            MatrixLineRefEKPrice_LTR.GetTable(MatrixLine_PT);
 
-                // Unit Price Line
-                MatrixLine_PT.SetRange("Document Class", MatrixLine_LT."Document Class");
-                MatrixLine_PT.SetRange("Document Type", MatrixLine_LT."Document Type");
-                MatrixLine_PT.SetRange("Document No.", MatrixLine_LT."Document No.");
-                MatrixLine_PT.SetRange("Size Line Line No.", MatrixLine_LT."Size Line Line No.");
-                MatrixLine_PT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Gross Sales Price");
-                MatrixLine_PT.Find('-');
-                MatrixLineRefVKPrice_LTR.GetTable(MatrixLine_PT);
+            // Unit Price Line
+            MatrixLine_PT.SetRange("Document Class", MatrixLine_LT."Document Class");
+            MatrixLine_PT.SetRange("Document Type", MatrixLine_LT."Document Type");
+            MatrixLine_PT.SetRange("Document No.", MatrixLine_LT."Document No.");
+            MatrixLine_PT.SetRange("Size Line Line No.", MatrixLine_LT."Size Line Line No.");
+            MatrixLine_PT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Gross Sales Price");
+            MatrixLine_PT.Find('-');
+            MatrixLineRefVKPrice_LTR.GetTable(MatrixLine_PT);
 
-                // LabelPrice Line
-                MatrixLine_PT.SetRange("Document Class", MatrixLine_LT."Document Class");
-                MatrixLine_PT.SetRange("Document Type", MatrixLine_LT."Document Type");
-                MatrixLine_PT.SetRange("Document No.", MatrixLine_LT."Document No.");
-                MatrixLine_PT.SetRange("Size Line Line No.", MatrixLine_LT."Size Line Line No.");
-                MatrixLine_PT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Label Price");
-                MatrixLine_PT.Find('-');
-                MatrixLineRefLPrice_LTR.GetTable(MatrixLine_PT);
+            // LabelPrice Line
+            MatrixLine_PT.SetRange("Document Class", MatrixLine_LT."Document Class");
+            MatrixLine_PT.SetRange("Document Type", MatrixLine_LT."Document Type");
+            MatrixLine_PT.SetRange("Document No.", MatrixLine_LT."Document No.");
+            MatrixLine_PT.SetRange("Size Line Line No.", MatrixLine_LT."Size Line Line No.");
+            MatrixLine_PT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Label Price");
+            MatrixLine_PT.Find('-');
+            MatrixLineRefLPrice_LTR.GetTable(MatrixLine_PT);
 
-                MatrixLineRef_GTR.GetTable(MatrixLine_LT);
+            MatrixLineRef_GTR.GetTable(MatrixLine_LT);
 
-                //FN ROP 11.06.18...
-                for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 40") do begin
-                    //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
-                    // ...FN ROP 11.06.18
-                    MatrixLineFieldRefSize_G := MatrixLineRef_GTR.Field(FieldNo_L);
-                    Clear(Quantity_L);
+            //FN ROP 11.06.18...
+            for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 40") do begin
+                //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+                // ...FN ROP 11.06.18
+                MatrixLineFieldRefSize_G := MatrixLineRef_GTR.Field(FieldNo_L);
+                Clear(Quantity_L);
 
-                    if not Evaluate(Quantity_L, Format(MatrixLineFieldRefSize_G.Value())) then
-                        Quantity_L := 0;
-                    if Quantity_L >= 0 then begin
-                        MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
-                        MatrixLineFieldEKRefPrice_L := MatrixLineRefEKPrice_LTR.Field(FieldNo_L);
-                        MatrixLineFieldVKRefPrice_L := MatrixLineRefVKPrice_LTR.Field(FieldNo_L);
-                        MatrixLineFieldLRefPrice_L := MatrixLineRefLPrice_LTR.Field(FieldNo_L);
+                if not Evaluate(Quantity_L, Format(MatrixLineFieldRefSize_G.Value())) then
+                    Quantity_L := 0;
+                if Quantity_L >= 0 then begin
+                    MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
+                    MatrixLineFieldEKRefPrice_L := MatrixLineRefEKPrice_LTR.Field(FieldNo_L);
+                    MatrixLineFieldVKRefPrice_L := MatrixLineRefVKPrice_LTR.Field(FieldNo_L);
+                    MatrixLineFieldLRefPrice_L := MatrixLineRefLPrice_LTR.Field(FieldNo_L);
 
-                        if not Evaluate(DirectCost_L, Format(MatrixLineFieldEKRefPrice_L.Value())) then
-                            Clear(DirectCost_L);
-                        if not Evaluate(VKPrice_L, Format(MatrixLineFieldVKRefPrice_L.Value())) then
-                            Clear(VKPrice_L);
-                        if not Evaluate(LPrice_L, Format(MatrixLineFieldLRefPrice_L.Value())) then
-                            Clear(LPrice_L);
+                    if not Evaluate(DirectCost_L, Format(MatrixLineFieldEKRefPrice_L.Value())) then
+                        Clear(DirectCost_L);
+                    if not Evaluate(VKPrice_L, Format(MatrixLineFieldVKRefPrice_L.Value())) then
+                        Clear(VKPrice_L);
+                    if not Evaluate(LPrice_L, Format(MatrixLineFieldLRefPrice_L.Value())) then
+                        Clear(LPrice_L);
 
-                        WriteOrderline(MatrixLine_LT, MatrixLineSize_LT, Quantity_L, Format(MatrixLineFieldRefSize_G.Value()),
-                            DirectCost_L, VKPrice_L, LPrice_L, true);
-                    end;
+                    WriteOrderline(MatrixLine_LT, MatrixLineSize_LT, Quantity_L, Format(MatrixLineFieldRefSize_G.Value()),
+                        DirectCost_L, VKPrice_L, LPrice_L, true);
                 end;
-                // delete Assigned OrderLine
-                if OrderLine_LT.Get(MatrixLineSize_LT."Document Type",
-                                    MatrixLineSize_LT."Document No.",
-                                    MatrixLineSize_LT."Assigned Order Line No.") and
-                  ((OrderLine_LT.Colour = '') or
-                  (OrderLine_LT."Size Run" = '') or
-                  (OrderLine_LT.Size = ''))
-                then
-                    OrderLine_LT.Delete();
-            until MatrixLine_LT.Next() = 0;
+            end;
+            // delete Assigned OrderLine
+            if OrderLine_LT.Get(MatrixLineSize_LT."Document Type",
+                                MatrixLineSize_LT."Document No.",
+                                MatrixLineSize_LT."Assigned Order Line No.") and
+              ((OrderLine_LT.Colour = '') or
+              (OrderLine_LT."Size Run" = '') or
+              (OrderLine_LT.Size = ''))
+            then
+                OrderLine_LT.Delete();
+        until MatrixLine_LT.Next() = 0;
 
         MatrixLine_LT.Reset();
         MatrixLine_LT.SetRange("Document Class", MatrixLine_PT."Document Class");
@@ -2049,51 +2118,51 @@ table 5079330 "Purchase Line Matrix"
                 else
                     NewOrderLineNo_G := NewOrderLineNo_G + 10;
 
-                NewPurchLine_LT.Init();
-                NewPurchLine_LT."Document Type" := MatrixLine_PT."Document Type";
-                NewPurchLine_LT."Document No." := MatrixLine_PT."Document No.";
+        NewPurchLine_LT.Init();
+        NewPurchLine_LT."Document Type" := MatrixLine_PT."Document Type";
+        NewPurchLine_LT."Document No." := MatrixLine_PT."Document No.";
+        NewPurchLine_LT."Line No." := NewOrderLineNo_G;
+
+        if not NewPurchLine_LT.Insert(true) then
+            repeat
+                NewOrderLineNo_G := NewOrderLineNo_G + 10;
                 NewPurchLine_LT."Line No." := NewOrderLineNo_G;
+            until NewPurchLine_LT.Insert(true);
 
-                if not NewPurchLine_LT.Insert(true) then
-                    repeat
-                        NewOrderLineNo_G := NewOrderLineNo_G + 10;
-                        NewPurchLine_LT."Line No." := NewOrderLineNo_G;
-                    until NewPurchLine_LT.Insert(true);
+        NewPurchLine_LT.Validate(Type, NewPurchLine_LT.Type::Item);
+        NewPurchLine_LT.Validate("No.", SizeLine_PT."Item No.");
+        NewPurchLine_LT.Validate(Colour, MatrixLine_PT.Colour);
+        NewPurchLine_LT.Validate("Size Run", MatrixLine_PT."Size Run");
+        NewPurchLine_LT.Validate(Size, Size_P);
+        NewPurchLine_LT."Lot Code" := MatrixLine_PT."Lot Code";
+        NewPurchLine_LT."Lot Quantity" := MatrixLine_PT."Lot Quantity";
+        NewPurchLine_LT."Lot Quantity (Base)" := QuantBase_L;
+        NewPurchLine_LT.Validate(Quantity, Quant_P);
+        NewPurchLine_LT."Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";  // BEDAV USC 15.10.15
+        NewPurchLine_LT."Colour Description" := MatrixLine_PT."Colour Description";
+        NewPurchLine_LT."Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";  // BEDAV USC 15.10.15
+        NewPurchLine_LT."Vendor Colour Description" := MatrixLine_PT."Vendor Colour Description";  // BEDAV USC 15.10.15
 
-                NewPurchLine_LT.Validate(Type, NewPurchLine_LT.Type::Item);
-                NewPurchLine_LT.Validate("No.", SizeLine_PT."Item No.");
-                NewPurchLine_LT.Validate(Colour, MatrixLine_PT.Colour);
-                NewPurchLine_LT.Validate("Size Run", MatrixLine_PT."Size Run");
-                NewPurchLine_LT.Validate(Size, Size_P);
-                NewPurchLine_LT."Lot Code" := MatrixLine_PT."Lot Code";
-                NewPurchLine_LT."Lot Quantity" := MatrixLine_PT."Lot Quantity";
-                NewPurchLine_LT."Lot Quantity (Base)" := QuantBase_L;
-                NewPurchLine_LT.Validate(Quantity, Quant_P);
-                NewPurchLine_LT."Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";  // BEDAV USC 15.10.15
-                NewPurchLine_LT."Colour Description" := MatrixLine_PT."Colour Description";
-                NewPurchLine_LT."Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";  // BEDAV USC 15.10.15
-                NewPurchLine_LT."Vendor Colour Description" := MatrixLine_PT."Vendor Colour Description";  // BEDAV USC 15.10.15
+        NewPurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
+        NewPurchLine_LT.Validate("Gross Sales Price (LCY)", VKPrice_P);
+        NewPurchLine_LT.Validate("Label Price (LCY)", LPrice_P);
 
-                NewPurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
-                NewPurchLine_LT.Validate("Gross Sales Price (LCY)", VKPrice_P);
-                NewPurchLine_LT.Validate("Label Price (LCY)", LPrice_P);
-
-                NewPurchLine_LT.Brand := TempOldPurchLine_GT.Brand;
-                NewPurchLine_LT.Division := TempOldPurchLine_GT.Division;
-                NewPurchLine_LT."Main Waregroup" := TempOldPurchLine_GT."Main Waregroup";
-                NewPurchLine_LT."Campaign No." := TempOldPurchLine_GT."Campaign No.";
-                NewPurchLine_LT."Order Season" := TempOldPurchLine_GT."Order Season";
-                if NewPurchLine_LT."Ident Numbers Type" = NewPurchLine_LT."Ident Numbers Type"::EAN then begin
-                    ItemIdentifier_LT.Reset();
-                    ItemIdentifier_LT.SetCurrentKey("Item No.", "Vendor Colour", "Size Run", Size);
-                    ItemIdentifier_LT.SetRange("Item No.", SizeLine_PT."Item No.");
-                    ItemIdentifier_LT.SetRange("Colour Code", MatrixLine_PT.Colour);  // BEDAV USC 15.10.15
-                    ItemIdentifier_LT.SetRange("Size Run", MatrixLine_PT."Size Run");
-                    ItemIdentifier_LT.SetRange(Size, Size_P);
-                    if ItemIdentifier_LT.FindFirst() then  // BEDAV USC 15.10.15
-                        NewPurchLine_LT."EAN-Code" := ItemIdentifier_LT.Code;
-                end;
-                NewPurchLine_LT.Modify();
+        NewPurchLine_LT.Brand := TempOldPurchLine_GT.Brand;
+        NewPurchLine_LT.Division := TempOldPurchLine_GT.Division;
+        NewPurchLine_LT."Main Waregroup" := TempOldPurchLine_GT."Main Waregroup";
+        NewPurchLine_LT."Campaign No." := TempOldPurchLine_GT."Campaign No.";
+        NewPurchLine_LT."Order Season" := TempOldPurchLine_GT."Order Season";
+        if NewPurchLine_LT."Ident Numbers Type" = NewPurchLine_LT."Ident Numbers Type"::EAN then begin
+            ItemIdentifier_LT.Reset();
+            ItemIdentifier_LT.SetCurrentKey("Item No.", "Vendor Colour", "Size Run", Size);
+            ItemIdentifier_LT.SetRange("Item No.", SizeLine_PT."Item No.");
+            ItemIdentifier_LT.SetRange("Colour Code", MatrixLine_PT.Colour);  // BEDAV USC 15.10.15
+            ItemIdentifier_LT.SetRange("Size Run", MatrixLine_PT."Size Run");
+            ItemIdentifier_LT.SetRange(Size, Size_P);
+            if ItemIdentifier_LT.FindFirst() then  // BEDAV USC 15.10.15
+                NewPurchLine_LT."EAN-Code" := ItemIdentifier_LT.Code;
+        end;
+        NewPurchLine_LT.Modify();
     end;
 
     [Scope('OnPrem')]

@@ -24,65 +24,63 @@ codeunit 5079345 "TransferOrder-Without Transfer"
     var
         InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
         Inbound_L: Boolean;
+        PostingType_L: Option Shipment,Receipt,WithoutTransit;
     begin
-        //Fashion BEDAV TJ 08.02.17...
-        PostAsSales_G := InnercompanyPostingMgt_LC.IsSalesNeeded(Rec, Inbound_L, 2); //2 = Without Transit
-
-        if PostAsSales_G then
-            //Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen --> Location mit Umlagerung über Rechnung
-            InnercompanyPostingMgt_LC.PostTransferAsInvoiceFromTransferDocument(Rec, Inbound_L, 2);    //2 = Without Transit
-        //...Fashion BEDAV TJ 08.02.17
+        // Innercompany Umlagerungen: Es wird keine Umlagerung gebucht, sondern über VK- und EK-Rechnung gebucht.
+        PostAsInnercompany_G := InnercompanyPostingMgt_LC.IsSalesNeeded(Rec, Inbound_L, PostingType_L::WithoutTransit);
+        if PostAsInnercompany_G then
+            InnercompanyPostingMgt_LC.PostTransferAsInvoiceFromTransferDocument(Rec, Inbound_L, PostingType_L::WithoutTransit);
 
         FashionPostShipment(Rec);
     end;
 
     var
-        InvtSetup_GT: Record "Inventory Setup";
+        GLEntry_GT: Record "G/L Entry";
         InventoryPostingSetup_GT: Record "Inventory Posting Setup";
-        TransShptHeader_GT: Record "Transfer Shipment Header";
-        TransShptLine_GT: Record "Transfer Shipment Line";
-        TransHeader_GT: Record "Transfer Header";
-        TransLine_GT: Record "Transfer Line";
-        TransLine2_GT: Record "Transfer Line";
-        Location_GT: Record Location;
+        InvtSetup_GT: Record "Inventory Setup";
+        ItemEntryRelation_GTT: Record "Item Entry Relation" temporary;
         ItemJnlLine_GT: Record "Item Journal Line";
-        TempWhseSplitSpecification_GT: Record "Tracking Specification" temporary;
+        Location_GT: Record Location;
+        NoSeriesLine_GT: Record "No. Series Line";
+        PostedWhseShptHeader_GT: Record "Posted Whse. Shipment Header";
+        PostedWhseShptLine_GT: Record "Posted Whse. Shipment Line";
         TempHandlingSpecification_GT: Record "Tracking Specification" temporary;
+        TempWhseSplitSpecification_GT: Record "Tracking Specification" temporary;
+        TransferHeader_GT: Record "Transfer Header";
+        TransHeader_GT: Record "Transfer Header";
+        TransferLine_PT: Record "Transfer Line";
+        TransLine2_GT: Record "Transfer Line";
+        TransRcptHeader_GT: Record "Transfer Receipt Header";
+        TransRcptLine_GT: Record "Transfer Receipt Line";
+        TransShptHeader_GT: Record "Transfer Shipment Header";
+        TempWhseRcptHeader_GTT: Record "Warehouse Receipt Header" temporary;
         WhseRqst_GT: Record "Warehouse Request";
         WhseShptHeader_GT: Record "Warehouse Shipment Header";
         TempWhseShptHeader_GT: Record "Warehouse Shipment Header" temporary;
         WhseShptLine_GT: Record "Warehouse Shipment Line";
-        PostedWhseShptHeader_GT: Record "Posted Whse. Shipment Header";
-        PostedWhseShptLine_GT: Record "Posted Whse. Shipment Line";
-        NoSeriesLine_GT: Record "No. Series Line";
-        GLEntry_GT: Record "G/L Entry";
-        TransRcptHeader_GT: Record "Transfer Receipt Header";
-        TransRcptLine_GT: Record "Transfer Receipt Line";
-        TransferHeader_GT: Record "Transfer Header";
-        WhseJournalLine_GTT: Record "Warehouse Journal Line" temporary;
-        ItemEntryRelation_GTT: Record "Item Entry Relation" temporary;
+        InvtAdjmt_GC: Codeunit "Inventory Adjustment";
         ItemJnlPostLine_GC: Codeunit "Item Jnl.-Post Line";
         ReserveTransLine_GC: Codeunit "Transfer Line-Reserve";
         WhsePostShpt_GC: Codeunit "Whse.-Post Shipment";
         WhseTransferRelease_GC: Codeunit "Whse.-Transfer Release";
-        InvtAdjmt_GC: Codeunit "Inventory Adjustment";
-        SourceCode_G: Code[10];
         HideValidationDialog_G: Boolean;
+        InvtPickPutaway_G: Boolean;
+        PostAsInnercompany_G: Boolean;
+        WhsePosting_G: Boolean;
+        WhsePostingReceipt_G: Boolean;
+        WhseReceive_G: Boolean;
+        WhseShip_G: Boolean;
+        SourceCode_G: Code[10];
         OriginalQuantity_G: Decimal;
         OriginalQuantityBase_G: Decimal;
         Window_G: Dialog;
-        WhseShip_G: Boolean;
-        WhsePosting_G: Boolean;
-        InvtPickPutaway_G: Boolean;
         WhseReference_G: Integer;
-        PostAsSales_G: Boolean;
-        OrderMustBeCompleteShipmentErr: Label 'This order must be a complete shipment.';
-        NothingToPostErr: Label 'There is nothing to post.';
-        WhseHandlingRequiredForTransferOrderErr: Label 'Warehouse handling is required for Transfer order = %1, %2 = %3.', Comment = '%1 %2 %3';
         PostingTransferLinesLbl: Label 'Posting transfer lines     #2######';
+        NothingToPostErr: Label 'There is nothing to post.';
+        OrderMustBeCompleteShipmentErr: Label 'This order must be a complete shipment.';
         TransferOrderLbl: Label 'Transfer Order %1', Comment = '%1';
+        WhseHandlingRequiredForTransferOrderErr: Label 'Warehouse handling is required for Transfer order = %1, %2 = %3.', Comment = '%1 %2 %3';
 
-    [Scope('OnPrem')]
     procedure FashionPostShipment(var Rec_PT: Record "Transfer Header")
     var
         Item_LT: Record Item;
@@ -102,12 +100,9 @@ codeunit 5079345 "TransferOrder-Without Transfer"
             Rec_PT.Status := Rec_PT.Status::Released;
         end;
 
-        // Fashion WHS PSB...
-        WhseJournalLine_GTT.DeleteAll();
         TransferHeader_GT := Rec_PT;
-        // ...Fashion WHS PSB
 
-        ItemEntryRelation_GTT.DeleteAll();  // beterna DAN 08.11.17
+        ItemEntryRelation_GTT.DeleteAll();
 
         TransHeader_GT := Rec_PT;
         TransHeader_GT.SetHideValidationDialog(HideValidationDialog_G);
@@ -115,65 +110,41 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         with TransHeader_GT do begin
             TestField("Transfer-from Code");
             TestField("Transfer-to Code");
-
-            // Fashion WHS PSB...
-            // IF ("Transfer-from Code" <> '') AND
-            // ("Transfer-from Code" = "Transfer-to Code")
-            // THEN
-            // ERROR
-            // (Text000_G,
-            // "No.",FIELDCAPTION("Transfer-from Code"),FIELDCAPTION("Transfer-to Code"));
-            // ...Fashion WHS PSB
-
             TestField("In-Transit Code", '');
             TestField(Status, Status::Released);
 
-            // Fashion WHS PSB...
             WHSPostWhseJnlLineBatch_LC.TransOrderPostWithoutTransPreparePosting(TransHeader_GT);
-            // ...Fashion WHS PSB
 
             TestField("Posting Date");
 
-            // PostWhs...
             WhseReference_G := "Posting from Whse. Ref.";
             "Posting from Whse. Ref." := 0;
-            // ...PostWhs
 
             if ("Shipping Advice" = "Shipping Advice"::Complete) then
                 if not GetShippingAdvice() then
                     Error(OrderMustBeCompleteShipmentErr);
 
-            TransLine_GT.Reset();
-            TransLine_GT.SetRange("Document No.", "No.");
-            TransLine_GT.SetRange("Derived From Line No.", 0);
-            TransLine_GT.SetFilter(Quantity, '<>0');
-            TransLine_GT.SetFilter("Qty. to Ship", '<>0');
-            if not TransLine_GT.Find('-') then
+            TransferLine_PT.Reset();
+            TransferLine_PT.SetRange("Document No.", "No.");
+            TransferLine_PT.SetRange("Derived From Line No.", 0);
+            TransferLine_PT.SetFilter(Quantity, '<>0');
+            TransferLine_PT.SetFilter("Qty. to Ship", '<>0');
+            if not TransferLine_PT.Find('-') then
                 Error(NothingToPostErr);
 
-            // PostWhs...
             WhseShip_G := TempWhseShptHeader_GT.Find('-');
             InvtPickPutaway_G := WhseReference_G <> 0;
 
-            // Fashion WHS PSB...
-            // IF NOT (WhseShip_G OR InvtPickPutaway_G) THEN
-            // CheckWarehouse(TransLine_GT);
-            // ...Fashion WHS PSB
-
-            // ...PostWhs
-
             GetLocation("Transfer-from Code");
-
-            // PostWhs...
             if Location_GT."Bin Mandatory" and not (WhseShip_G or InvtPickPutaway_G) then
                 WhsePosting_G := true;
-            // ...PostWhs
 
-            Window_G.Open(
-              '#1#################################\\' +
-              PostingTransferLinesLbl);
-
-            Window_G.Update(1, StrSubstNo(TransferOrderLbl, "No."));
+            if GuiAllowed then begin
+                Window_G.Open(
+                  '#1#################################\\' +
+                  PostingTransferLinesLbl);
+                Window_G.Update(1, StrSubstNo(TransferOrderLbl, "No."));
+            end;
 
             SourceCodeSetup_LT.Get();
             SourceCode_G := SourceCodeSetup_LT.Transfer;
@@ -193,217 +164,39 @@ codeunit 5079345 "TransferOrder-Without Transfer"
                 end;
             end;
 
-            // Insert shipment header
-            PostedWhseShptHeader_GT.LockTable();     // PostWhs
-            TransShptHeader_GT.LockTable();
-            TransShptHeader_GT.Init();
-            TransShptHeader_GT."Transfer-from Code" := "Transfer-from Code";
-            TransShptHeader_GT."Transfer-from Name" := "Transfer-from Name";
-            TransShptHeader_GT."Transfer-from Name 2" := "Transfer-from Name 2";
-            TransShptHeader_GT."Transfer-from Address" := "Transfer-from Address";
-            TransShptHeader_GT."Transfer-from Address 2" := "Transfer-from Address 2";
-            TransShptHeader_GT."Transfer-from Post Code" := "Transfer-from Post Code";
-            TransShptHeader_GT."Transfer-from City" := "Transfer-from City";
-            TransShptHeader_GT."Transfer-from County" := "Transfer-from County";
-            TransShptHeader_GT."Trsf.-from Country/Region Code" := "Trsf.-from Country/Region Code";
-            TransShptHeader_GT."Transfer-from Contact" := "Transfer-from Contact";
-            TransShptHeader_GT."Transfer-to Code" := "Transfer-to Code";
-            TransShptHeader_GT."Transfer-to Name" := "Transfer-to Name";
-            TransShptHeader_GT."Transfer-to Name 2" := "Transfer-to Name 2";
-            TransShptHeader_GT."Transfer-to Address" := "Transfer-to Address";
-            TransShptHeader_GT."Transfer-to Address 2" := "Transfer-to Address 2";
-            TransShptHeader_GT."Transfer-to Post Code" := "Transfer-to Post Code";
-            TransShptHeader_GT."Transfer-to City" := "Transfer-to City";
-            TransShptHeader_GT."Transfer-to County" := "Transfer-to County";
-            TransShptHeader_GT."Trsf.-to Country/Region Code" := "Trsf.-to Country/Region Code";
-            TransShptHeader_GT."Transfer-to Contact" := "Transfer-to Contact";
-            TransShptHeader_GT."Transfer Order Date" := "Posting Date";
-            TransShptHeader_GT."Posting Date" := "Posting Date";
-            TransShptHeader_GT."Shipment Date" := "Shipment Date";
-            TransShptHeader_GT."Receipt Date" := "Receipt Date";
-            TransShptHeader_GT."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            TransShptHeader_GT."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            TransShptHeader_GT."Dimension Set ID" := "Dimension Set ID";
-            TransShptHeader_GT."Transfer Order No." := "No.";
-            TransShptHeader_GT."External Document No." := "External Document No.";
-            TransShptHeader_GT."In-Transit Code" := "In-Transit Code";    // hier leer
-            TransShptHeader_GT."Shipping Agent Code" := "Shipping Agent Code";
-            TransShptHeader_GT."Shipping Agent Service Code" := "Shipping Agent Service Code";
-            TransShptHeader_GT."Shipment Method Code" := "Shipment Method Code";
-            TransShptHeader_GT."Transaction Type" := "Transaction Type";
-            TransShptHeader_GT."Transport Method" := "Transport Method";
-            TransShptHeader_GT."Entry/Exit Point" := "Entry/Exit Point";
-            TransShptHeader_GT.Area := Area;
-            TransShptHeader_GT."Transaction Specification" := "Transaction Specification";
-            TransShptHeader_GT."No. Series" := InvtSetup_GT."Posted Transfer Shpt. Nos.";
-
-            //BEDAV SF 30.05.16 ...
-            TransShptHeader_GT."Source Type" := "Source Type";
-            TransShptHeader_GT."Source Subtype" := "Source Subtype";
-            TransShptHeader_GT."Source No." := "Source No.";
-            //...BEDAV SF 30.05.16
-
-            // Fashion WHS PSB...
-            TransShptHeader_GT."Creation Date" := "Creation Date";
-            TransShptHeader_GT."Creation Time" := "Creation Time";
-
-            if ("Shipping No." <> '') then
-                TransShptHeader_GT."No." := "Shipping No."
-            else
-                // ...Fashion WHS PSB
-
-                TransShptHeader_GT."No." :=
-            NoSeriesMgt_LC.GetNextNo(
-              InvtSetup_GT."Posted Transfer Shpt. Nos.", "Posting Date", true);
-
-            // Fashion WHS PSB...
-            TransShptHeader_GT."Creation From User" := "Creation From User";
-            TransShptHeader_GT."Creation Date" := "Creation Date";
-
-            TransShptHeader_GT."Transfer-from Zone Code" := "Transfer-from Zone Code";
-            TransShptHeader_GT."Transfer-to Zone Code" := "Transfer-to Zone Code";
-            // ...Fashion WHS PSB
-
-            TransShptHeader_GT."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";  // BEDAV CZ 22.04.15
-
-
-
-            TransShptHeader_GT.Insert();
+            InsertTransShptHeader(TransHeader_GT);
 
             if InvtSetup_GT."Copy Comments Order to Shpt." then
                 CopyCommentLines(1, 2, "No.", TransShptHeader_GT."No.");
 
-            // PostWhs...
             if WhseShip_G then begin
                 WhseShptHeader_GT.Get(TempWhseShptHeader_GT."No.");
                 WhsePostShpt_GC.CreatePostedShptHeader(PostedWhseShptHeader_GT, WhseShptHeader_GT, TransShptHeader_GT."No.", "Posting Date");
             end;
-            // ...PostWhs
 
             // Insert shipment lines
             LineCount_L := 0;
-            // PostWhs...
+
             if WhseShip_G then
                 PostedWhseShptLine_GT.LockTable();
             if InvtPickPutaway_G then
                 WhseRqst_GT.LockTable();
-            // ...PostWhs
 
-            TransShptLine_GT.LockTable();
-            TransLine_GT.SetRange(Quantity);
-            TransLine_GT.SetRange("Qty. to Ship");
-            if TransLine_GT.Find('-') then
+            TransferLine_PT.SetRange(Quantity);
+            TransferLine_PT.SetRange("Qty. to Ship");
+            if TransferLine_PT.Find('-') then
                 repeat
                     LineCount_L := LineCount_L + 1;
                     Window_G.Update(2, LineCount_L);
 
-                    if TransLine_GT."Item No." <> '' then begin
-                        Item_LT.Get(TransLine_GT."Item No.");
+                    if TransferLine_PT."Item No." <> '' then begin
+                        Item_LT.Get(TransferLine_PT."Item No.");
                         Item_LT.TestField(Blocked, false);
                     end;
 
-                    TransShptLine_GT.Init();
-                    TransShptLine_GT."Document No." := TransShptHeader_GT."No.";
-                    TransShptLine_GT."Line No." := TransLine_GT."Line No.";
-                    TransShptLine_GT."Item No." := TransLine_GT."Item No.";
-                    TransShptLine_GT.Description := TransLine_GT.Description;
-                    TransShptLine_GT.Quantity := TransLine_GT."Qty. to Ship";
-                    TransShptLine_GT."Unit of Measure" := TransLine_GT."Unit of Measure";
-                    TransShptLine_GT."Shortcut Dimension 1 Code" := TransLine_GT."Shortcut Dimension 1 Code";
-                    TransShptLine_GT."Shortcut Dimension 2 Code" := TransLine_GT."Shortcut Dimension 2 Code";
-                    TransShptLine_GT."Dimension Set ID" := TransLine_GT."Dimension Set ID";
+                    InsertTransShptLine(TransShptHeader_GT, TransferLine_PT);
 
-                    // Fahion DIM FL 29.09.14...
-                    TransShptLine_GT."New Shortcut Dimension 1 Code" := TransLine_GT."New Shortcut Dimension 1 Code";
-                    TransShptLine_GT."New Shortcut Dimension 2 Code" := TransLine_GT."New Shortcut Dimension 2 Code";
-                    TransShptLine_GT."Transit Shortcut Dim. 1 Code" := TransLine_GT."Transit Shortcut Dim. 1 Code";
-                    TransShptLine_GT."Transit Shortcut Dim. 2 Code" := TransLine_GT."Transit Shortcut Dim. 2 Code";
-                    TransShptLine_GT."New Dimension Set ID" := TransLine_GT."New Dimension Set ID";
-                    TransShptLine_GT."Transit Dimension Set ID" := TransLine_GT."Transit Dimension Set ID";
-                    // ...Fahion DIM FL 29.09.14
-
-                    TransShptLine_GT."Gen. Prod. Posting Group" := TransLine_GT."Gen. Prod. Posting Group";
-                    TransShptLine_GT."Inventory Posting Group" := TransLine_GT."Inventory Posting Group";
-                    TransShptLine_GT."Quantity (Base)" := TransLine_GT."Qty. to Ship (Base)";
-                    TransShptLine_GT."Qty. per Unit of Measure" := TransLine_GT."Qty. per Unit of Measure";
-                    TransShptLine_GT."Unit of Measure Code" := TransLine_GT."Unit of Measure Code";
-                    TransShptLine_GT."Gross Weight" := TransLine_GT."Gross Weight";
-                    TransShptLine_GT."Net Weight" := TransLine_GT."Net Weight";
-                    TransShptLine_GT."Unit Volume" := TransLine_GT."Unit Volume";
-                    TransShptLine_GT."Variant Code" := TransLine_GT."Variant Code";
-                    TransShptLine_GT."Units per Parcel" := TransLine_GT."Units per Parcel";
-                    TransShptLine_GT."Description 2" := TransLine_GT."Description 2";
-                    TransShptLine_GT."Transfer Order No." := TransLine_GT."Document No.";
-                    TransShptLine_GT."Shipment Date" := TransLine_GT."Shipment Date";
-                    TransShptLine_GT."Shipping Agent Code" := TransLine_GT."Shipping Agent Code";
-                    TransShptLine_GT."Shipping Agent Service Code" := TransLine_GT."Shipping Agent Service Code";
-                    TransShptLine_GT."In-Transit Code" := TransLine_GT."In-Transit Code";
-                    TransShptLine_GT."Transfer-from Code" := TransLine_GT."Transfer-from Code";
-                    TransShptLine_GT."Transfer-to Code" := TransLine_GT."Transfer-to Code";
-                    TransShptLine_GT."Transfer-from Bin Code" := TransLine_GT."Transfer-from Bin Code";
-                    TransShptLine_GT."Shipping Time" := TransLine_GT."Shipping Time";
-                    TransShptLine_GT."Item Category Code" := TransLine_GT."Item Category Code";
-                    //TransShptLine_GT."Product Group Code" := TransLine_GT."Product Group Code";  // beterna CLI 09.12.2018
-                    TransShptLine_GT."Ident Numbers Type" := TransLine_GT."Ident Numbers Type";
-                    TransShptLine_GT."Size Run" := TransLine_GT."Size Run";
-                    TransShptLine_GT.Size := TransLine_GT.Size;
-                    TransShptLine_GT.Colour := TransLine_GT.Colour;
-                    TransShptLine_GT."EAN-Code" := TransLine_GT."EAN-Code";
-
-                    // Fashion WHS PSB...
-                    TransShptLine_GT."Item No. 2" := TransLine_GT."Item No. 2";
-                    // ...Fashion WHS PSB
-
-                    TransShptLine_GT."Gen. Bus. Posting Group" := TransLine_GT."Gen. Bus. Posting Group";     // BEDAV CZ 22.04.15
-
-                    //BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen
-                    TransShptLine_GT."Source Type" := TransLine_GT."Source Type";
-                    TransShptLine_GT."Source Subtype" := TransLine_GT."Source Subtype";
-                    TransShptLine_GT."Source No." := TransLine_GT."Source No.";
-                    TransShptLine_GT."Source Line No." := TransLine_GT."Source Line No.";
-                    TransShptLine_GT."Source Subline No." := TransLine_GT."Source Subline No.";
-                    //ENDE 459
-
-
-                    TransShptLine_GT."VAT Bus. Posting Gr. (Price)" := TransLine_GT."VAT Bus. Posting Gr. (Price)";
-                    TransShptLine_GT."VAT Prod. Posting Group" := TransLine_GT."VAT Prod. Posting Group";
-
-                    TransShptLine_GT."Retail Consigment Type" := TransLine_GT."Retail Consigment Type";   // BEDAV CZ 12.02.16
-
-                    if TransLine_GT."Qty. to Ship" > 0 then begin
-                        OriginalQuantity_G := TransLine_GT."Qty. to Ship";
-                        OriginalQuantityBase_G := TransLine_GT."Qty. to Ship (Base)";
-
-                        if not PostAsSales_G then  //Fashion BEDAV TJ 08.02.17
-                            PostItemJnlLine(TransLine_GT, TransShptHeader_GT, TransShptLine_GT);
-
-                        TransShptLine_GT."Item Shpt. Entry No." := InsertShptEntryRelation(TransShptLine_GT);
-                        // PostWhs...
-                        if WhseShip_G then begin
-                            WhseShptLine_GT.SetCurrentKey(
-                              "No.", "Source Type", "Source Subtype", "Source No.", "Source Line No.");
-                            WhseShptLine_GT.SetRange("No.", WhseShptHeader_GT."No.");
-                            WhseShptLine_GT.SetRange("Source Type", Database::"Transfer Line");
-                            WhseShptLine_GT.SetRange("Source No.", TransLine_GT."Document No.");
-                            WhseShptLine_GT.SetRange("Source Line No.", TransLine_GT."Line No.");
-                            WhseShptLine_GT.Find('-');
-                            WhseShptLine_GT.TestField("Qty. to Ship", TransShptLine_GT.Quantity);
-                            WhsePostShpt_GC.CreatePostedShptLine(
-                              WhseShptLine_GT, PostedWhseShptHeader_GT, PostedWhseShptLine_GT, TempWhseSplitSpecification_GT);
-                        end;
-
-                        // Fashion WHS PSB...
-                        BEWarehouseSetup_LT.Get();
-                        if not BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then
-                            if WhsePosting_G then
-                                PostWhseJnlLine(ItemJnlLine_GT, OriginalQuantity_G, OriginalQuantityBase_G);
-                        // ...Fashion WHS PSB
-
-                        // ...PostWhs
-                    end;
-                    TransShptLine_GT.Insert();
-
-                until TransLine_GT.Next() = 0;
+                until TransferLine_PT.Next() = 0;
 
             InvtSetup_GT.Get();
             if InvtSetup_GT."Automatic Cost Adjustment" <>
@@ -413,26 +206,26 @@ codeunit 5079345 "TransferOrder-Without Transfer"
                 InvtAdjmt_GC.MakeMultiLevelAdjmt();
             end;
 
-            // PostWhs...
+
             if WhseShip_G then
                 WhseShptLine_GT.LockTable();
-            // ...PostWhs
-            TransLine_GT.LockTable();
-            TransLine_GT.SetFilter(Quantity, '<>0');
-            TransLine_GT.SetFilter("Qty. to Ship", '<>0');
-            if TransLine_GT.Find('-') then begin
-                NextLineNo_L := AssignLineNo(TransLine_GT."Document No.");
+
+            TransferLine_PT.LockTable();
+            TransferLine_PT.SetFilter(Quantity, '<>0');
+            TransferLine_PT.SetFilter("Qty. to Ship", '<>0');
+            if TransferLine_PT.Find('-') then begin
+                NextLineNo_L := AssignLineNo(TransferLine_PT."Document No.");
                 repeat
-                    if TransLine_GT."In-Transit Code" <> '' then begin
+                    if TransferLine_PT."In-Transit Code" <> '' then begin
                         TransLine2_GT.Init();
-                        TransLine2_GT := TransLine_GT;
-                        TransLine2_GT."Transfer-from Code" := TransLine_GT."In-Transit Code";
+                        TransLine2_GT := TransferLine_PT;
+                        TransLine2_GT."Transfer-from Code" := TransferLine_PT."In-Transit Code";
                         TransLine2_GT."In-Transit Code" := '';
-                        TransLine2_GT."Derived From Line No." := TransLine_GT."Line No.";
+                        TransLine2_GT."Derived From Line No." := TransferLine_PT."Line No.";
                         TransLine2_GT."Line No." := NextLineNo_L;
                         NextLineNo_L := NextLineNo_L + 10000;
-                        TransLine2_GT.Quantity := TransLine_GT."Qty. to Ship";
-                        TransLine2_GT."Quantity (Base)" := TransLine_GT."Qty. to Ship (Base)";
+                        TransLine2_GT.Quantity := TransferLine_PT."Qty. to Ship";
+                        TransLine2_GT."Quantity (Base)" := TransferLine_PT."Qty. to Ship (Base)";
                         TransLine2_GT."Qty. to Ship" := TransLine2_GT.Quantity;
                         TransLine2_GT."Qty. to Ship (Base)" := TransLine2_GT."Quantity (Base)";
                         TransLine2_GT."Qty. to Receive" := TransLine2_GT.Quantity;
@@ -447,43 +240,42 @@ codeunit 5079345 "TransferOrder-Without Transfer"
                         TransLine2_GT."Outstanding Qty. (Base)" := TransLine2_GT."Quantity (Base)";
                         TransLine2_GT.Insert();
 
-                        TransferTracking(TransLine_GT, TransLine2_GT, TransLine_GT."Qty. to Ship (Base)");
+                        TransferTracking(TransferLine_PT, TransLine2_GT, TransferLine_PT."Qty. to Ship (Base)");
                     end;
 
-                    TransLine_GT.Validate("Quantity Shipped", TransLine_GT."Quantity Shipped" + TransLine_GT."Qty. to Ship");
+                    TransferLine_PT.Validate("Quantity Shipped", TransferLine_PT."Quantity Shipped" + TransferLine_PT."Qty. to Ship");
 
-                    TransLine_GT.Modify();
-                until TransLine_GT.Next() = 0;
+                    TransferLine_PT.Modify();
+                until TransferLine_PT.Next() = 0;
             end;
 
-            // PostWhs...
             if WhseShip_G then
                 WhseShptLine_GT.LockTable();
-            // ...PostWhs
 
             LockTable();
-            // PostWhs...
             if WhseShip_G then begin
                 WhsePostShpt_GC.PostUpdateWhseDocuments(WhseShptHeader_GT);
                 TempWhseShptHeader_GT.Delete();
             end;
-            // ...PostWhs
             "Last Shipment No." := TransShptHeader_GT."No.";
-            FashionPostReceipt(TransHeader_GT);   // Fashion without Transit
+
+            // Post receipt
+            FashionPostReceipt(TransHeader_GT);
+
             Modify();
 
-            TransLine_GT.SetRange(Quantity);
-            TransLine_GT.SetRange("Qty. to Ship");
-            // beterna USC 21.03.18 notwendige Anpassungen nach Upgrade auf NAV 2018...
-            if ShouldDeleteOneTransferOrder(TransLine_GT) then begin
-                DeleteOneTransferOrder(TransHeader_GT, TransLine_GT);
-                ProcessReceiptReservationEntry(TransHeader_GT);  // beterna DAN 08.11.17
+            TransferLine_PT.SetRange(Quantity);
+            TransferLine_PT.SetRange("Qty. to Ship");
+
+            if ShouldDeleteOneTransferOrder(TransferLine_PT) then begin
+                DeleteOneTransferOrder(TransHeader_GT, TransferLine_PT);
+                ProcessReceiptReservationEntry(TransHeader_GT);
             end else begin
-                WhseTransferRelease_GC.Release(TransHeader_GT);   // PostWhs
-                ReserveTransLine_GC.UpdateItemTrackingAfterPosting(TransHeader_GT, 0);
+                WhseTransferRelease_GC.Release(TransHeader_GT);
+                ReserveTransLine_GC.UpdateItemTrackingAfterPosting(TransHeader_GT, Enum::"Transfer Direction"::Outbound);
             end;
-            // ...beterna USC 21.03.208
-            Clear(WhsePostShpt_GC);           // PostWhs
+
+            Clear(WhsePostShpt_GC);
             Clear(InvtAdjmt_GC);
 
             Window_G.Close();
@@ -492,12 +284,8 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         UpdateItemAnalysisView_LC.UpdateAll(0, true);
         Rec_PT := TransHeader_GT;
 
-        // Fashion WHS PSB...
-        FashionWhsePosting(WhseJournalLine_GTT, TransferHeader_GT, true);
-        // ...Fashion WHS PSB
     end;
 
-    [Scope('OnPrem')]
     procedure FashionPostReceipt(var TransHeader_PT: Record "Transfer Header")
     var
         Item_LT: Record Item;
@@ -505,88 +293,19 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         LineCount_L: Integer;
     begin
         with TransHeader_PT do begin
-            TransLine_GT.Reset();
-            TransLine_GT.SetRange("Document No.", "No.");
-            TransLine_GT.SetRange("Derived From Line No.", 0);
-            TransLine_GT.SetFilter(Quantity, '<>0');
-            TransLine_GT.SetFilter("Qty. to Receive", '<>0');
-            if not TransLine_GT.Find('-') then
+            TransferLine_PT.Reset();
+            TransferLine_PT.SetRange("Document No.", "No.");
+            TransferLine_PT.SetRange("Derived From Line No.", 0);
+            TransferLine_PT.SetFilter(Quantity, '<>0');
+            TransferLine_PT.SetFilter("Qty. to Receive", '<>0');
+            if not TransferLine_PT.Find('-') then
                 Error(NothingToPostErr);
 
             GetLocation("Transfer-to Code");
+            WhseReceive_G := TempWhseRcptHeader_GTT.FindFirst();
+            WhsePostingReceipt_G := IsWarehousePostingReceipt(Location_GT.Code);
 
-            // Insert receipt header
-            TransRcptHeader_GT.LockTable();
-            TransRcptHeader_GT.Init();
-            TransRcptHeader_GT."Transfer-from Code" := "Transfer-from Code";
-            TransRcptHeader_GT."Transfer-from Name" := "Transfer-from Name";
-            TransRcptHeader_GT."Transfer-from Name 2" := "Transfer-from Name 2";
-            TransRcptHeader_GT."Transfer-from Address" := "Transfer-from Address";
-            TransRcptHeader_GT."Transfer-from Address 2" := "Transfer-from Address 2";
-            TransRcptHeader_GT."Transfer-from Post Code" := "Transfer-from Post Code";
-            TransRcptHeader_GT."Transfer-from City" := "Transfer-from City";
-            TransRcptHeader_GT."Transfer-from County" := "Transfer-from County";
-            TransRcptHeader_GT."Trsf.-from Country/Region Code" := "Trsf.-from Country/Region Code";
-            TransRcptHeader_GT."Transfer-from Contact" := "Transfer-from Contact";
-            TransRcptHeader_GT."Transfer-to Code" := "Transfer-to Code";
-            TransRcptHeader_GT."Transfer-to Name" := "Transfer-to Name";
-            TransRcptHeader_GT."Transfer-to Name 2" := "Transfer-to Name 2";
-            TransRcptHeader_GT."Transfer-to Address" := "Transfer-to Address";
-            TransRcptHeader_GT."Transfer-to Address 2" := "Transfer-to Address 2";
-            TransRcptHeader_GT."Transfer-to Post Code" := "Transfer-to Post Code";
-            TransRcptHeader_GT."Transfer-to City" := "Transfer-to City";
-            TransRcptHeader_GT."Transfer-to County" := "Transfer-to County";
-            TransRcptHeader_GT."Trsf.-to Country/Region Code" := "Trsf.-to Country/Region Code";
-            TransRcptHeader_GT."Transfer-to Contact" := "Transfer-to Contact";
-            TransRcptHeader_GT."Transfer Order Date" := "Posting Date";
-            TransRcptHeader_GT."Posting Date" := "Posting Date";
-            TransRcptHeader_GT."Shipment Date" := "Shipment Date";
-            TransRcptHeader_GT."Receipt Date" := "Receipt Date";
-            TransRcptHeader_GT."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            TransRcptHeader_GT."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            TransRcptHeader_GT."Dimension Set ID" := "Dimension Set ID";
-            TransRcptHeader_GT."Transfer Order No." := "No.";
-            TransRcptHeader_GT."External Document No." := "External Document No.";
-            TransRcptHeader_GT."In-Transit Code" := "In-Transit Code";
-            TransRcptHeader_GT."Shipping Agent Code" := "Shipping Agent Code";
-            TransRcptHeader_GT."Shipping Agent Service Code" := "Shipping Agent Service Code";
-            TransRcptHeader_GT."Shipment Method Code" := "Shipment Method Code";
-            TransRcptHeader_GT."Transaction Type" := "Transaction Type";
-            TransRcptHeader_GT."Transport Method" := "Transport Method";
-            TransRcptHeader_GT."Entry/Exit Point" := "Entry/Exit Point";
-            TransRcptHeader_GT.Area := Area;
-            TransRcptHeader_GT."Transaction Specification" := "Transaction Specification";
-            TransRcptHeader_GT."No. Series" := InvtSetup_GT."Posted Transfer Rcpt. Nos.";
-
-            //BEDAV SF 30.05.16...
-            TransRcptHeader_GT."Source Type" := "Source Type";
-            TransRcptHeader_GT."Source Subtype" := "Source Subtype";
-            TransRcptHeader_GT."Source No." := "Source No.";
-            //...BEDAV SF 30.05.16
-
-            // Fashion WHS PSB...
-            if ("Receiving No." <> '') then
-                TransRcptHeader_GT."No." := "Receiving No."
-            else
-                // ...Fashion WHS PSB
-
-                TransRcptHeader_GT."No." :=
-            NoSeriesMgt_LC.GetNextNo(
-              InvtSetup_GT."Posted Transfer Rcpt. Nos.", "Posting Date", true);
-
-            // Fashion WHS PSB...
-            TransRcptHeader_GT."Creation From User" := "Creation From User";
-            TransRcptHeader_GT."Creation Date" := "Creation Date";
-
-            TransRcptHeader_GT."Creation Time" := "Creation Time";
-
-            TransRcptHeader_GT."Transfer-from Zone Code" := "Transfer-from Zone Code";
-            TransRcptHeader_GT."Transfer-to Zone Code" := "Transfer-to Zone Code";
-            // ...Fashion WHS PSB
-
-            TransRcptHeader_GT."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";      // BEDAV CZ 22.04.15
-
-            TransRcptHeader_GT.Insert();
+            InsertTransRcptHeader(TransHeader_PT);
 
             if InvtSetup_GT."Copy Comments Order to Rcpt." then
                 RCopyCommentLines(1, 3, "No.", TransRcptHeader_GT."No.");
@@ -594,113 +313,51 @@ codeunit 5079345 "TransferOrder-Without Transfer"
             // Insert receipt lines
             LineCount_L := 0;
             TransRcptLine_GT.LockTable();
-            TransLine_GT.SetRange(Quantity);
-            TransLine_GT.SetRange("Qty. to Receive");
-            if TransLine_GT.Find('-') then
+            TransferLine_PT.SetRange(Quantity);
+            TransferLine_PT.SetRange("Qty. to Receive");
+            if TransferLine_PT.Find('-') then
                 repeat
                     LineCount_L := LineCount_L + 1;
                     Window_G.Update(2, LineCount_L);
 
-                    if TransLine_GT."Item No." <> '' then begin
-                        Item_LT.Get(TransLine_GT."Item No.");
+                    if TransferLine_PT."Qty. to Receive" > 0 then begin
+                        OriginalQuantity_G := TransferLine_PT."Qty. to Receive";
+                        OriginalQuantityBase_G := TransferLine_PT."Qty. to Receive (Base)";
+                    end;
+
+                    if TransferLine_PT."Item No." <> '' then begin
+                        Item_LT.Get(TransferLine_PT."Item No.");
                         Item_LT.TestField(Blocked, false);
                     end;
 
-                    TransRcptLine_GT.Init();
-                    TransRcptLine_GT."Document No." := TransRcptHeader_GT."No.";
-                    TransRcptLine_GT."Line No." := TransLine_GT."Line No.";
-                    TransRcptLine_GT."Item No." := TransLine_GT."Item No.";
-                    TransRcptLine_GT.Description := TransLine_GT.Description;
-                    TransRcptLine_GT.Quantity := TransLine_GT."Qty. to Receive";
-                    TransRcptLine_GT."Unit of Measure" := TransLine_GT."Unit of Measure";
-                    TransRcptLine_GT."Shortcut Dimension 1 Code" := TransLine_GT."Shortcut Dimension 1 Code";
-                    TransRcptLine_GT."Shortcut Dimension 2 Code" := TransLine_GT."Shortcut Dimension 2 Code";
-                    TransRcptLine_GT."Dimension Set ID" := TransLine_GT."Dimension Set ID";
+                    InsertTransRcptLine(TransRcptHeader_GT, TransferLine_PT);
+                until TransferLine_PT.Next() = 0;
 
-                    // Fashion DIM FL 29.09.14...
-                    TransRcptLine_GT."New Shortcut Dimension 1 Code" := TransLine_GT."New Shortcut Dimension 1 Code";
-                    TransRcptLine_GT."New Shortcut Dimension 2 Code" := TransLine_GT."New Shortcut Dimension 2 Code";
-                    TransRcptLine_GT."Transit Shortcut Dim. 1 Code" := TransLine_GT."Transit Shortcut Dim. 1 Code";
-                    TransRcptLine_GT."Transit Shortcut Dim. 2 Code" := TransLine_GT."Transit Shortcut Dim. 2 Code";
-                    TransRcptLine_GT."New Dimension Set ID" := TransLine_GT."New Dimension Set ID";
-                    TransRcptLine_GT."Transit Dimension Set ID" := TransLine_GT."Transit Dimension Set ID";
-                    // ...Fashion DIM FL 29.09.14
-
-                    TransRcptLine_GT."Gen. Prod. Posting Group" := TransLine_GT."Gen. Prod. Posting Group";
-                    TransRcptLine_GT."Inventory Posting Group" := TransLine_GT."Inventory Posting Group";
-                    TransRcptLine_GT."Quantity (Base)" := TransLine_GT."Qty. to Receive (Base)";
-                    TransRcptLine_GT."Qty. per Unit of Measure" := TransLine_GT."Qty. per Unit of Measure";
-                    TransRcptLine_GT."Unit of Measure Code" := TransLine_GT."Unit of Measure Code";
-                    TransRcptLine_GT."Gross Weight" := TransLine_GT."Gross Weight";
-                    TransRcptLine_GT."Net Weight" := TransLine_GT."Net Weight";
-                    TransRcptLine_GT."Unit Volume" := TransLine_GT."Unit Volume";
-                    TransRcptLine_GT."Variant Code" := TransLine_GT."Variant Code";
-                    TransRcptLine_GT."Units per Parcel" := TransLine_GT."Units per Parcel";
-                    TransRcptLine_GT."Description 2" := TransLine_GT."Description 2";
-                    TransRcptLine_GT."Transfer Order No." := TransLine_GT."Document No.";
-                    TransRcptLine_GT."Receipt Date" := TransLine_GT."Receipt Date";
-                    TransRcptLine_GT."Shipping Agent Code" := TransLine_GT."Shipping Agent Code";
-                    TransRcptLine_GT."Shipping Agent Service Code" := TransLine_GT."Shipping Agent Service Code";
-                    TransRcptLine_GT."In-Transit Code" := TransLine_GT."In-Transit Code";
-                    TransRcptLine_GT."Transfer-from Code" := TransLine_GT."Transfer-from Code";
-                    TransRcptLine_GT."Transfer-to Code" := TransLine_GT."Transfer-to Code";
-                    TransRcptLine_GT."Transfer-To Bin Code" := TransLine_GT."Transfer-To Bin Code";
-                    TransRcptLine_GT."Shipping Time" := TransLine_GT."Shipping Time";
-                    TransRcptLine_GT."Item Category Code" := TransLine_GT."Item Category Code";
-                    //TransRcptLine_GT."Product Group Code" := TransLine_GT."Product Group Code";  // beterna CLI 09.12.2018
-                    TransRcptLine_GT."Ident Numbers Type" := TransLine_GT."Ident Numbers Type";
-                    TransRcptLine_GT."Size Run" := TransLine_GT."Size Run";
-                    TransRcptLine_GT.Size := TransLine_GT.Size;
-                    TransRcptLine_GT.Colour := TransLine_GT.Colour;
-                    TransRcptLine_GT."EAN-Code" := TransLine_GT."EAN-Code";
-
-                    // Fashion WHS PSB...
-                    TransRcptLine_GT."Item No. 2" := TransLine_GT."Item No. 2";
-                    // ...Fashion WHS PSB
-
-                    TransRcptLine_GT."VAT Bus. Posting Gr. (Price)" := TransLine_GT."VAT Bus. Posting Gr. (Price)";
-                    TransRcptLine_GT."VAT Prod. Posting Group" := TransLine_GT."VAT Prod. Posting Group";
-
-                    TransRcptLine_GT."Gen. Bus. Posting Group" := TransLine_GT."Gen. Bus. Posting Group";       // BEDAV CZ 22.04.15
-
-                    //BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen
-                    TransRcptLine_GT."Source Type" := TransLine_GT."Source Type";
-                    TransRcptLine_GT."Source Subtype" := TransLine_GT."Source Subtype";
-                    TransRcptLine_GT."Source No." := TransLine_GT."Source No.";
-                    TransRcptLine_GT."Source Line No." := TransLine_GT."Source Line No.";
-                    TransRcptLine_GT."Source Subline No." := TransLine_GT."Source Subline No.";
-                    //ENDE 459
-
-                    TransRcptLine_GT."Retail Consigment Type" := TransLine_GT."Retail Consigment Type";         // BEDAV CZ 12.02.16
-
-                    TransRcptLine_GT.Insert();
-
-                    TransLine_GT.Validate("Quantity Received", TransLine_GT."Quantity Shipped");
-                    TransLine_GT.Modify();
-                until TransLine_GT.Next() = 0;
-            
             "Last Receipt No." := TransRcptHeader_GT."No.";
 
-            // Fashion WHS PSB...
             "Receiving No." := '';
-            // ...Fashion WHS PSB
-
         end;
     end;
 
-    local procedure PostItemJnlLine(var TransLine3_PT: Record "Transfer Line"; TransShptHeader2_PT: Record "Transfer Shipment Header"; TransShptLine2_PT: Record "Transfer Shipment Line")
+    local procedure CreateItemJnlLine(var TransLine3_PT: Record "Transfer Line"; TransShptHeader2_PT: Record "Transfer Shipment Header"; TransShptLine2_PT: Record "Transfer Shipment Line")
     var
         Item_LT: Record Item;
+        Location_LT: Record Location;
+        Location2_LT: Record Location;
     begin
+        // Create Item Journal Line to post the item transfer.
         ItemJnlLine_GT.Init();
         ItemJnlLine_GT."Posting Date" := TransShptHeader2_PT."Posting Date";
         ItemJnlLine_GT."Document Date" := TransShptHeader2_PT."Posting Date";
         ItemJnlLine_GT."Document No." := TransShptHeader2_PT."No.";
         ItemJnlLine_GT."Order Type" := ItemJnlLine_GT."Order Type"::Transfer;
         ItemJnlLine_GT."Order No." := TransShptHeader2_PT."Transfer Order No.";
+        ItemJnlLine_GT."Document Line No." := TransShptLine2_PT."Line No.";
+        ItemJnlLine_GT."Order Line No." := TransLine3_PT."Line No.";
         ItemJnlLine_GT."External Document No." := TransShptHeader2_PT."External Document No.";
         ItemJnlLine_GT."Entry Type" := ItemJnlLine_GT."Entry Type"::Transfer;
         ItemJnlLine_GT."Item No." := TransShptLine2_PT."Item No.";
+        ItemJnlLine_GT."Item No. 2" := TransShptLine2_PT."Item No. 2";
         ItemJnlLine_GT.Description := TransShptLine2_PT.Description;
         ItemJnlLine_GT."Shortcut Dimension 1 Code" := TransShptLine2_PT."Shortcut Dimension 1 Code";
         ItemJnlLine_GT."New Shortcut Dimension 1 Code" := TransShptLine2_PT."Shortcut Dimension 1 Code";
@@ -708,19 +365,13 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         ItemJnlLine_GT."New Shortcut Dimension 2 Code" := TransShptLine2_PT."Shortcut Dimension 2 Code";
         ItemJnlLine_GT."New Shortcut Dimension 1 Code" := ItemJnlLine_GT."Shortcut Dimension 1 Code";
         ItemJnlLine_GT."New Shortcut Dimension 2 Code" := ItemJnlLine_GT."Shortcut Dimension 2 Code";
-        ItemJnlLine_GT."Dimension Set ID" := TransShptLine2_PT."Dimension Set ID";  // BEDAV USC 11.10.13
+        ItemJnlLine_GT."Dimension Set ID" := TransShptLine2_PT."Dimension Set ID";
         ItemJnlLine_GT."New Dimension Set ID" := ItemJnlLine_GT."Dimension Set ID";
-
-        // DIM FL 29.09.14...
         ItemJnlLine_GT."New Shortcut Dimension 1 Code" := TransShptLine2_PT."New Shortcut Dimension 1 Code";
         ItemJnlLine_GT."New Shortcut Dimension 2 Code" := TransShptLine2_PT."New Shortcut Dimension 2 Code";
         ItemJnlLine_GT."New Dimension Set ID" := TransShptLine2_PT."New Dimension Set ID";
-        // ...DIM FL 29.09.14
-        // FL 29.09.14...
         ItemJnlLine_GT."New Gross Sales Price (LCY)" := TransLine3_PT."New Gross Sales Price (LCY)";
         ItemJnlLine_GT."New Valuation Price" := ItemJnlLine_GT."New Gross Sales Price (LCY)";
-        // ...FL 29.09.14
-
         ItemJnlLine_GT."Location Code" := TransShptHeader2_PT."Transfer-from Code";
         ItemJnlLine_GT."New Location Code" := TransHeader_GT."Transfer-to Code";
         ItemJnlLine_GT.Quantity := TransShptLine2_PT.Quantity;
@@ -733,11 +384,8 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         ItemJnlLine_GT."Unit of Measure Code" := TransShptLine2_PT."Unit of Measure Code";
         ItemJnlLine_GT."Qty. per Unit of Measure" := TransShptLine2_PT."Qty. per Unit of Measure";
         ItemJnlLine_GT."Variant Code" := TransShptLine2_PT."Variant Code";
-        ItemJnlLine_GT."Bin Code" := TransLine_GT."Transfer-from Bin Code";
-
-        // Fashion WHS PSB...
-        ItemJnlLine_GT."New Bin Code" := TransLine_GT."Transfer-To Bin Code";
-        // ...Fashion WHS PSB
+        ItemJnlLine_GT."Bin Code" := TransferLine_PT."Transfer-from Bin Code";
+        ItemJnlLine_GT."New Bin Code" := TransferLine_PT."Transfer-To Bin Code";
 
         ItemJnlLine_GT."Country/Region Code" := TransShptHeader2_PT."Trsf.-from Country/Region Code";
         ItemJnlLine_GT."Transaction Type" := TransShptHeader2_PT."Transaction Type";
@@ -745,23 +393,19 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         ItemJnlLine_GT."Entry/Exit Point" := TransShptHeader2_PT."Entry/Exit Point";
         ItemJnlLine_GT.Area := TransShptHeader2_PT.Area;
         ItemJnlLine_GT."Transaction Specification" := TransShptHeader2_PT."Transaction Specification";
-        //ItemJnlLine_GT."Product Group Code" := TransLine_GT."Product Group Code";  // beterna CLI 09.12.2018
-        ItemJnlLine_GT."Item Category Code" := TransLine_GT."Item Category Code";
+        ItemJnlLine_GT."Item Category Code" := TransferLine_PT."Item Category Code";
 
         ReserveTransLine_GC.TransferTransferToItemJnlLine(TransLine3_PT,
-          ItemJnlLine_GT, ItemJnlLine_GT."Quantity (Base)", 0);
+          ItemJnlLine_GT, ItemJnlLine_GT."Quantity (Base)", Enum::"Transfer Direction".FromInteger(0));
 
-        ItemJnlLine_GT.Colour := TransLine_GT.Colour;
-        ItemJnlLine_GT."Size Run" := TransLine_GT."Size Run";
-        ItemJnlLine_GT.Size := TransLine_GT.Size;
+        ItemJnlLine_GT.Colour := TransferLine_PT.Colour;
+        ItemJnlLine_GT."Size Run" := TransferLine_PT."Size Run";
+        ItemJnlLine_GT.Size := TransferLine_PT.Size;
+        ItemJnlLine_GT."EAN-Code" := TransferLine_PT."EAN-Code";
 
-        ItemJnlLine_GT."EAN-Code" := TransLine_GT."EAN-Code";
-
-        Item_LT.Reset();
         Item_LT.Get(ItemJnlLine_GT."Item No.");
         ItemJnlLine_GT."Ident Numbers Type" := Item_LT."Ident Numbers Type";
         ItemJnlLine_GT."Item Category Code" := Item_LT."Item Category Code";
-        //ItemJnlLine_GT."Product Group Code" := Item_LT."Product Group Code";  // beterna CLI 09.12.2018
         ItemJnlLine_GT.Season := Item_LT.Season;
         ItemJnlLine_GT."Vendor No." := Item_LT."Vendor No.";
         ItemJnlLine_GT."Label Price (LCY)" := Item_LT."Label Price (LCY)";
@@ -769,30 +413,21 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         ItemJnlLine_GT."Main Waregroup" := Item_LT."Main Waregroup";
         ItemJnlLine_GT.Brand := Item_LT.Brand;
 
-        // Fashion WHS PSB...
-        ItemJnlLine_GT."Item No. 2" := TransShptLine2_PT."Item No. 2";
-        // ...Fashion WHS PSB
+        ItemJnlLine_GT."Gen. Bus. Posting Group" := TransLine3_PT."Gen. Bus. Posting Group";
+        ItemJnlLine_GT."VAT Bus. Posting Gr. (Price)" := TransferLine_PT."VAT Bus. Posting Gr. (Price)";
+        ItemJnlLine_GT."VAT Prod. Posting Group" := TransferLine_PT."VAT Prod. Posting Group";
+        ItemJnlLine_GT."Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";
+    end;
 
-        ItemJnlLine_GT."Gen. Bus. Posting Group" := TransLine3_PT."Gen. Bus. Posting Group";      // BEDAV CZ 22.04.15
-
-        ItemJnlLine_GT."VAT Bus. Posting Gr. (Price)" := TransLine_GT."VAT Bus. Posting Gr. (Price)";
-        ItemJnlLine_GT."VAT Prod. Posting Group" := TransLine_GT."VAT Prod. Posting Group";
-
-        ItemJnlLine_GT."Retail Consigment Type" := TransLine_GT."Retail Consigment Type";     // BEDAV CZ 12.02.16
-
-        // beterna CLI 04.07.2019...
-        // // Fashion WHS PSB...
-        // ItemJnlPostLine_GC.DontPostFashWhsePostingInC22_FN(TRUE);
-        // // ...Fashion WHS PSB
-        // ...beterna CLI 04.07.2019
-
+    local procedure PostItemJnlLine(var TransLine3_PT: Record "Transfer Line"; TransShptHeader2_PT: Record "Transfer Shipment Header"; TransShptLine2_PT: Record "Transfer Shipment Line")
+    var
+        Item_LT: Record Item;
+        Location_LT: Record Location;
+        Location2_LT: Record Location;
+    begin
+        // Post transfer
+        CreateItemJnlLine(TransLine3_PT, TransShptHeader2_PT, TransShptLine2_PT);
         ItemJnlPostLine_GC.RunWithCheck(ItemJnlLine_GT);
-
-        // beterna CLI 04.07.2019...
-        // // Fashion WHS PSB...
-        // FashionWhsePosting(WhseJournalLine_GTT,TransferHeader_GT,FALSE);
-        // // ...Fashion WHS PSB
-        // ...beterna CLI 04.07.2019
     end;
 
     local procedure CopyCommentLines(FromDocumentType_P: Integer; ToDocumentType_P: Integer; FromNumber_P: Code[20]; ToNumber_P: Code[20])
@@ -848,13 +483,11 @@ codeunit 5079345 "TransferOrder-Without Transfer"
                 repeat
                     // PostWhs...
                     if WhsePosting_G or WhseShip_G or InvtPickPutaway_G then begin
-                        ItemTrackingMgt_LC.CheckWhseItemTrkgSetup(
-                          TransShptLine_PT."Item No.", WhseSNRequired_L, WhseLNRequired_L, false);
-                        if WhseSNRequired_L or WhseLNRequired_L then begin
+                        if ItemTrackingMgt_LC.GetWhseItemTrkgSetup(TransShptLine_PT."Item No.") then begin // if tracking required
                             TempWhseSplitSpecification_GT := TempHandlingSpecification2_LT;
                             TempWhseSplitSpecification_GT."Source Type" := Database::"Transfer Line";
-                            TempWhseSplitSpecification_GT."Source ID" := TransLine_GT."Document No.";
-                            TempWhseSplitSpecification_GT."Source Ref. No." := TransLine_GT."Line No.";
+                            TempWhseSplitSpecification_GT."Source ID" := TransferLine_PT."Document No.";
+                            TempWhseSplitSpecification_GT."Source Ref. No." := TransferLine_PT."Line No.";
                             TempWhseSplitSpecification_GT.Insert();
                         end;
                     end;
@@ -892,7 +525,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         if TempHandlingSpecification_GT.Find('-') then begin
             repeat
                 ReserveTransLine_GC.TransferTransferToTransfer(
-                  FromTransLine_PT, ToTransLine_PT, -TempHandlingSpecification_GT."Quantity (Base)", 1, TempHandlingSpecification_GT);
+                  FromTransLine_PT, ToTransLine_PT, -TempHandlingSpecification_GT."Quantity (Base)", Enum::"Transfer Direction"::Inbound, TempHandlingSpecification_GT);
                 TransferQty_P += TempHandlingSpecification_GT."Quantity (Base)";
             until TempHandlingSpecification_GT.Next() = 0;
             TempHandlingSpecification_GT.DeleteAll();
@@ -900,7 +533,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
 
         if TransferQty_P > 0 then
             ReserveTransLine_GC.TransferTransferToTransfer(
-              FromTransLine_PT, ToTransLine_PT, TransferQty_P, 1, DummySpecification_LT);
+              FromTransLine_PT, ToTransLine_PT, TransferQty_P, Enum::"Transfer Direction"::Inbound, DummySpecification_LT);
     end;
 
     local procedure CheckWarehouse(var TransLine_PT: Record "Transfer Line")
@@ -962,7 +595,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
             until InvtCommentLine_LT.Next() = 0;
     end;
 
-    local procedure PostWhseJnlLine(ItemJnlLine_PT: Record "Item Journal Line"; OriginalQuantity_P: Decimal; OriginalQuantityBase_P: Decimal)
+    local procedure PostWhseJnlLineForShipment(ItemJnlLine_PT: Record "Item Journal Line"; OriginalQuantity_P: Decimal; OriginalQuantityBase_P: Decimal)
     var
         WhseJnlLine_LT: Record "Warehouse Journal Line";
         TempWhseJnlLine2_LT: Record "Warehouse Journal Line" temporary;
@@ -976,15 +609,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
             GetLocation("Location Code");
             if Location_GT."Bin Mandatory" then
                 if WMSMgmt_LC.CreateWhseJnlLine(ItemJnlLine_PT, 1, WhseJnlLine_LT, false) then begin
-                    WMSMgmt_LC.SetTransferLine(TransLine_GT, WhseJnlLine_LT, 0, TransShptHeader_GT."No.");
-
-                    // Fashion WHS...
-                    if "Location Code" = "New Location Code" then begin
-                        TestField("New Bin Code");
-                        WhseJnlLine_LT.Validate("To Bin Code", "New Bin Code");
-                        WhseJnlLine_LT."Entry Type" := WhseJnlLine_LT."Entry Type"::Movement;
-                    end;
-                    //... Fashion WHS
+                    WMSMgmt_LC.SetTransferLine(TransferLine_PT, WhseJnlLine_LT, 0, TransShptHeader_GT."No.");
 
                     ItemTrackingMgt_LC.SplitWhseJnlLine(
                       WhseJnlLine_LT, TempWhseJnlLine2_LT, TempWhseSplitSpecification_GT, true);
@@ -997,7 +622,41 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         end;
     end;
 
-    [Scope('OnPrem')]
+    local procedure PostWhseJnlLineForReceipt(ItemJnlLine: Record "Item Journal Line"; OriginalQuantity: Decimal; OriginalQuantityBase: Decimal; var TempHandlingSpecification: Record "Tracking Specification" temporary)
+    var
+        WhseJnlLine: Record "Warehouse Journal Line";
+        TempWhseJnlLine2: Record "Warehouse Journal Line" temporary;
+        ItemTrackingMgt: Codeunit "Item Tracking Management";
+        WMSMgmt: Codeunit "WMS Management";
+        WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
+    begin
+        // Post warehouse journal line for transfer receipt
+        with ItemJnlLine do begin
+            Quantity := OriginalQuantity;
+            "Quantity (Base)" := OriginalQuantityBase;
+            GetLocation("New Location Code");
+            if Location_GT."Bin Mandatory" then
+                if WMSMgmt.CreateWhseJnlLine(ItemJnlLine, 1, WhseJnlLine, true) then begin
+                    WMSMgmt.SetTransferLine(TransferLine_PT, WhseJnlLine, 1, TransRcptHeader_GT."No.");
+                    ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine, TempWhseJnlLine2, TempHandlingSpecification, true);
+                    if TempWhseJnlLine2.Find('-') then
+                        repeat
+                            WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine2, 1, 0, true);
+                            WhseJnlRegisterLine_LC.RegisterWhseJnlLine(TempWhseJnlLine2);
+                        until TempWhseJnlLine2.Next() = 0;
+                end;
+        end;
+    end;
+
+    local procedure IsWarehousePostingReceipt(LocationCode: Code[10]): Boolean
+    begin
+        // SKe
+        GetLocation(LocationCode);
+        if Location_GT."Bin Mandatory" and not (WhseReceive_G or InvtPickPutaway_G) then
+            exit(true);
+        exit(false);
+    end;
+
     procedure SetWhseShptHeader(var WhseShptHeader2_PT: Record "Warehouse Shipment Header")
     begin
         WhseShptHeader_GT := WhseShptHeader2_PT;
@@ -1018,60 +677,6 @@ codeunit 5079345 "TransferOrder-Without Transfer"
                     exit(false);
             until TransLine_LT.Next() = 0;
         exit(true);
-    end;
-
-    [Scope('OnPrem')]
-    procedure FashionWhsePosting(var WhseJournalLine_PT: Record "Warehouse Journal Line"; TransferHeader_PT: Record "Transfer Header"; PostBatch_P: Boolean)
-    // var
-    //     WhseJournalLine_LTT: Record "Warehouse Journal Line" temporary;
-    //     BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
-    //     WhseJnlRegLine_LC: Codeunit "Whse. Jnl.-Register Line";
-    //     NextCounter_L: Integer;
-    begin
-        // beterna CLI 04.07.2019...
-        // // Fashion WHS PSB...
-        // BEWarehouseSetup_LT.GET;
-        // IF BEWarehouseSetup_LT."Fashion Whse. Entry Posting" THEN BEGIN
-        //  IF PostBatch_P THEN BEGIN
-        //    IF NOT TransferHeader_PT.DontPostFashWhsePostingInC80 THEN BEGIN
-        //      IF WhseJournalLine_PT.FIND('-') THEN
-        //        REPEAT
-        //          CLEAR(WhseJnlRegLine_LC);
-        //          WhseJnlRegLine_LC.RUN(WhseJournalLine_PT);
-        //        UNTIL WhseJournalLine_PT.Next() = 0;
-        //      WhseJournalLine_PT.DELETEALL;
-        //    END;
-        //  END ELSE BEGIN
-        //    ItemJnlPostLine_GC.FashionGetWhseJnlLine_FN(WhseJournalLine_LTT);
-        //    IF WhseJournalLine_GTT.FindLast() THEN
-        //      NextCounter_L := WhseJournalLine_GTT."Line No." + 10000
-        //    ELSE
-        //      NextCounter_L := 10000;
-        //    IF WhseJournalLine_LTT.FIND('-') THEN
-        //      REPEAT
-        //        WhseJournalLine_GTT := WhseJournalLine_LTT;
-        //        WhseJournalLine_GTT."Line No." := NextCounter_L;
-        //        NextCounter_L += 1;
-        //        WhseJournalLine_GTT.INSERT;
-        //      UNTIL WhseJournalLine_LTT.Next() = 0;
-        //  END;
-        // END;
-        // // ...Fashion WHS PSB
-        // ...beterna CLI 04.07.2019
-    end;
-
-    [Scope('OnPrem')]
-    procedure FashionGetWhseJnlLine(var WhseJournalLine_PT: Record "Warehouse Journal Line")
-    begin
-        // beterna CLI 04.07.2019...
-        // // Fashion WHS PSB...
-        // IF WhseJournalLine_GTT.FIND('-') THEN
-        //  REPEAT
-        //    WhseJournalLine_PT := WhseJournalLine_GTT;
-        //    WhseJournalLine_PT.INSERT;
-        //  UNTIL WhseJournalLine_GTT.Next() = 0;
-        // // ...Fashion WHS PSB
-        // ...beterna CLI 04.07.2019
     end;
 
     local procedure ProcessReceiptReservationEntry(TransferHeader_PT: Record "Transfer Header")
@@ -1135,5 +740,317 @@ codeunit 5079345 "TransferOrder-Without Transfer"
                 until ItemApplicationEntry_LT.Next() = 0;
         end;
     end;
+
+    local procedure InsertTransShptHeader(TransferHeader_LT: Record "Transfer Header")
+    var
+        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+    begin
+        PostedWhseShptHeader_GT.LockTable();
+        TransShptHeader_GT.LockTable();
+        TransShptHeader_GT.Init();
+        TransShptHeader_GT."Transfer-from Code" := TransferHeader_LT."Transfer-from Code";
+        TransShptHeader_GT."Transfer-from Name" := TransferHeader_LT."Transfer-from Name";
+        TransShptHeader_GT."Transfer-from Name 2" := TransferHeader_LT."Transfer-from Name 2";
+        TransShptHeader_GT."Transfer-from Address" := TransferHeader_LT."Transfer-from Address";
+        TransShptHeader_GT."Transfer-from Address 2" := TransferHeader_LT."Transfer-from Address 2";
+        TransShptHeader_GT."Transfer-from Post Code" := TransferHeader_LT."Transfer-from Post Code";
+        TransShptHeader_GT."Transfer-from City" := TransferHeader_LT."Transfer-from City";
+        TransShptHeader_GT."Transfer-from County" := TransferHeader_LT."Transfer-from County";
+        TransShptHeader_GT."Trsf.-from Country/Region Code" := TransferHeader_LT."Trsf.-from Country/Region Code";
+        TransShptHeader_GT."Transfer-from Contact" := TransferHeader_LT."Transfer-from Contact";
+        TransShptHeader_GT."Transfer-to Code" := TransferHeader_LT."Transfer-to Code";
+        TransShptHeader_GT."Transfer-to Name" := TransferHeader_LT."Transfer-to Name";
+        TransShptHeader_GT."Transfer-to Name 2" := TransferHeader_LT."Transfer-to Name 2";
+        TransShptHeader_GT."Transfer-to Address" := TransferHeader_LT."Transfer-to Address";
+        TransShptHeader_GT."Transfer-to Address 2" := TransferHeader_LT."Transfer-to Address 2";
+        TransShptHeader_GT."Transfer-to Post Code" := TransferHeader_LT."Transfer-to Post Code";
+        TransShptHeader_GT."Transfer-to City" := TransferHeader_LT."Transfer-to City";
+        TransShptHeader_GT."Transfer-to County" := TransferHeader_LT."Transfer-to County";
+        TransShptHeader_GT."Trsf.-to Country/Region Code" := TransferHeader_LT."Trsf.-to Country/Region Code";
+        TransShptHeader_GT."Transfer-to Contact" := TransferHeader_LT."Transfer-to Contact";
+        TransShptHeader_GT."Transfer Order Date" := TransferHeader_LT."Posting Date";
+        TransShptHeader_GT."Posting Date" := TransferHeader_LT."Posting Date";
+        TransShptHeader_GT."Shipment Date" := TransferHeader_LT."Shipment Date";
+        TransShptHeader_GT."Receipt Date" := TransferHeader_LT."Receipt Date";
+        TransShptHeader_GT."Shortcut Dimension 1 Code" := TransferHeader_LT."Shortcut Dimension 1 Code";
+        TransShptHeader_GT."Shortcut Dimension 2 Code" := TransferHeader_LT."Shortcut Dimension 2 Code";
+        TransShptHeader_GT."Dimension Set ID" := TransferHeader_LT."Dimension Set ID";
+        TransShptHeader_GT."Transfer Order No." := TransferHeader_LT."No.";
+        TransShptHeader_GT."External Document No." := TransferHeader_LT."External Document No.";
+        TransShptHeader_GT."In-Transit Code" := TransferHeader_LT."In-Transit Code";    // hier leer
+        TransShptHeader_GT."Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
+        TransShptHeader_GT."Shipping Agent Service Code" := TransferHeader_LT."Shipping Agent Service Code";
+        TransShptHeader_GT."Shipment Method Code" := TransferHeader_LT."Shipment Method Code";
+        TransShptHeader_GT."Transaction Type" := TransferHeader_LT."Transaction Type";
+        TransShptHeader_GT."Transport Method" := TransferHeader_LT."Transport Method";
+        TransShptHeader_GT."Entry/Exit Point" := TransferHeader_LT."Entry/Exit Point";
+        TransShptHeader_GT.Area := TransferHeader_LT.Area;
+        TransShptHeader_GT."Transaction Specification" := TransferHeader_LT."Transaction Specification";
+        TransShptHeader_GT."No. Series" := InvtSetup_GT."Posted Transfer Shpt. Nos.";
+
+        TransShptHeader_GT."Source Type" := TransferHeader_LT."Source Type";
+        TransShptHeader_GT."Source Subtype" := TransferHeader_LT."Source Subtype";
+        TransShptHeader_GT."Source No." := TransferHeader_LT."Source No.";
+
+        TransShptHeader_GT."Creation Date" := TransferHeader_LT."Creation Date";
+        TransShptHeader_GT."Creation Time" := TransferHeader_LT."Creation Time";
+
+        if (TransferHeader_LT."Shipping No." <> '') then
+            TransShptHeader_GT."No." := TransferHeader_LT."Shipping No."
+        else
+            TransShptHeader_GT."No." :=
+            NoSeriesMgt_LC.GetNextNo(
+              InvtSetup_GT."Posted Transfer Shpt. Nos.", TransferHeader_LT."Posting Date", true);
+
+        TransShptHeader_GT."Creation From User" := TransferHeader_LT."Creation From User";
+        TransShptHeader_GT."Creation Date" := TransferHeader_LT."Creation Date";
+
+        TransShptHeader_GT."Transfer-from Zone Code" := TransferHeader_LT."Transfer-from Zone Code";
+        TransShptHeader_GT."Transfer-to Zone Code" := TransferHeader_LT."Transfer-to Zone Code";
+
+        TransShptHeader_GT."Gen. Bus. Posting Group" := TransferHeader_LT."Gen. Bus. Posting Group";
+        TransShptHeader_GT.Insert();
+    end;
+
+    local procedure InsertTransShptLine(TransShptHeader_LT: Record "Transfer Shipment Header"; TransferLine_LT: Record "Transfer Line")
+    var
+        TransShptLine_LT: Record "Transfer Shipment Line";
+    begin
+        TransShptLine_LT.Init();
+        TransShptLine_LT."Document No." := TransShptHeader_LT."No.";
+        TransShptLine_LT."Line No." := TransferLine_LT."Line No.";
+        TransShptLine_LT."Item No." := TransferLine_LT."Item No.";
+        TransShptLine_LT."Item No. 2" := TransferLine_LT."Item No. 2";
+        TransShptLine_LT.Description := TransferLine_LT.Description;
+        TransShptLine_LT.Quantity := TransferLine_LT."Qty. to Ship";
+        TransShptLine_LT."Unit of Measure" := TransferLine_LT."Unit of Measure";
+        TransShptLine_LT."Shortcut Dimension 1 Code" := TransferLine_LT."Shortcut Dimension 1 Code";
+        TransShptLine_LT."Shortcut Dimension 2 Code" := TransferLine_LT."Shortcut Dimension 2 Code";
+        TransShptLine_LT."Dimension Set ID" := TransferLine_LT."Dimension Set ID";
+
+        TransShptLine_LT."New Shortcut Dimension 1 Code" := TransferLine_LT."New Shortcut Dimension 1 Code";
+        TransShptLine_LT."New Shortcut Dimension 2 Code" := TransferLine_LT."New Shortcut Dimension 2 Code";
+        TransShptLine_LT."Transit Shortcut Dim. 1 Code" := TransferLine_LT."Transit Shortcut Dim. 1 Code";
+        TransShptLine_LT."Transit Shortcut Dim. 2 Code" := TransferLine_LT."Transit Shortcut Dim. 2 Code";
+        TransShptLine_LT."New Dimension Set ID" := TransferLine_LT."New Dimension Set ID";
+        TransShptLine_LT."Transit Dimension Set ID" := TransferLine_LT."Transit Dimension Set ID";
+
+        TransShptLine_LT."Gen. Prod. Posting Group" := TransferLine_LT."Gen. Prod. Posting Group";
+        TransShptLine_LT."Inventory Posting Group" := TransferLine_LT."Inventory Posting Group";
+        TransShptLine_LT."Quantity (Base)" := TransferLine_LT."Qty. to Ship (Base)";
+        TransShptLine_LT."Qty. per Unit of Measure" := TransferLine_LT."Qty. per Unit of Measure";
+        TransShptLine_LT."Unit of Measure Code" := TransferLine_LT."Unit of Measure Code";
+        TransShptLine_LT."Gross Weight" := TransferLine_LT."Gross Weight";
+        TransShptLine_LT."Net Weight" := TransferLine_LT."Net Weight";
+        TransShptLine_LT."Unit Volume" := TransferLine_LT."Unit Volume";
+        TransShptLine_LT."Variant Code" := TransferLine_LT."Variant Code";
+        TransShptLine_LT."Units per Parcel" := TransferLine_LT."Units per Parcel";
+        TransShptLine_LT."Description 2" := TransferLine_LT."Description 2";
+        TransShptLine_LT."Transfer Order No." := TransferLine_LT."Document No.";
+        TransShptLine_LT."Shipment Date" := TransferLine_LT."Shipment Date";
+        TransShptLine_LT."Shipping Agent Code" := TransferLine_LT."Shipping Agent Code";
+        TransShptLine_LT."Shipping Agent Service Code" := TransferLine_LT."Shipping Agent Service Code";
+        TransShptLine_LT."In-Transit Code" := TransferLine_LT."In-Transit Code";
+        TransShptLine_LT."Transfer-from Code" := TransferLine_LT."Transfer-from Code";
+        TransShptLine_LT."Transfer-to Code" := TransferLine_LT."Transfer-to Code";
+        TransShptLine_LT."Transfer-from Bin Code" := TransferLine_LT."Transfer-from Bin Code";
+        TransShptLine_LT."Shipping Time" := TransferLine_LT."Shipping Time";
+        TransShptLine_LT."Item Category Code" := TransferLine_LT."Item Category Code";
+        TransShptLine_LT."Ident Numbers Type" := TransferLine_LT."Ident Numbers Type";
+        TransShptLine_LT."Size Run" := TransferLine_LT."Size Run";
+        TransShptLine_LT.Size := TransferLine_LT.Size;
+        TransShptLine_LT.Colour := TransferLine_LT.Colour;
+        TransShptLine_LT."EAN-Code" := TransferLine_LT."EAN-Code";
+        TransShptLine_LT."Gen. Bus. Posting Group" := TransferLine_LT."Gen. Bus. Posting Group";     // BEDAV CZ 22.04.15
+
+        TransShptLine_LT."Source Type" := TransferLine_LT."Source Type";
+        TransShptLine_LT."Source Subtype" := TransferLine_LT."Source Subtype";
+        TransShptLine_LT."Source No." := TransferLine_LT."Source No.";
+        TransShptLine_LT."Source Line No." := TransferLine_LT."Source Line No.";
+        TransShptLine_LT."Source Subline No." := TransferLine_LT."Source Subline No.";
+
+        TransShptLine_LT."VAT Bus. Posting Gr. (Price)" := TransferLine_LT."VAT Bus. Posting Gr. (Price)";
+        TransShptLine_LT."VAT Prod. Posting Group" := TransferLine_LT."VAT Prod. Posting Group";
+
+        TransShptLine_LT."Retail Consigment Type" := TransferLine_LT."Retail Consigment Type";
+
+        if TransferLine_LT."Qty. to Ship" > 0 then begin
+            OriginalQuantity_G := TransferLine_LT."Qty. to Ship";
+            OriginalQuantityBase_G := TransferLine_LT."Qty. to Ship (Base)";
+
+            if not PostAsInnercompany_G then
+                PostItemJnlLine(TransferLine_LT, TransShptHeader_LT, TransShptLine_LT);
+
+            TransShptLine_LT."Item Shpt. Entry No." := InsertShptEntryRelation(TransShptLine_LT);
+            if WhseShip_G then begin
+                WhseShptLine_GT.SetCurrentKey(
+                  "No.", "Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                WhseShptLine_GT.SetRange("No.", WhseShptHeader_GT."No.");
+                WhseShptLine_GT.SetRange("Source Type", Database::"Transfer Line");
+                WhseShptLine_GT.SetRange("Source No.", TransferLine_LT."Document No.");
+                WhseShptLine_GT.SetRange("Source Line No.", TransferLine_LT."Line No.");
+                WhseShptLine_GT.Find('-');
+                WhseShptLine_GT.TestField("Qty. to Ship", TransShptLine_LT.Quantity);
+                WhsePostShpt_GC.CreatePostedShptLine(
+                  WhseShptLine_GT, PostedWhseShptHeader_GT, PostedWhseShptLine_GT, TempWhseSplitSpecification_GT);
+            end;
+
+            if WhsePosting_G then
+                PostWhseJnlLineForShipment(ItemJnlLine_GT, OriginalQuantity_G, OriginalQuantityBase_G);
+
+        end;
+        TransShptLine_LT.Insert();
+    end;
+
+    local procedure InsertTransRcptHeader(TransferHeader_LT: Record "Transfer Header")
+    var
+        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+    begin
+        TransRcptHeader_GT.LockTable();
+        TransRcptHeader_GT.Init();
+        TransRcptHeader_GT."Transfer-from Code" := TransferHeader_LT."Transfer-from Code";
+        TransRcptHeader_GT."Transfer-from Name" := TransferHeader_LT."Transfer-from Name";
+        TransRcptHeader_GT."Transfer-from Name 2" := TransferHeader_LT."Transfer-from Name 2";
+        TransRcptHeader_GT."Transfer-from Address" := TransferHeader_LT."Transfer-from Address";
+        TransRcptHeader_GT."Transfer-from Address 2" := TransferHeader_LT."Transfer-from Address 2";
+        TransRcptHeader_GT."Transfer-from Post Code" := TransferHeader_LT."Transfer-from Post Code";
+        TransRcptHeader_GT."Transfer-from City" := TransferHeader_LT."Transfer-from City";
+        TransRcptHeader_GT."Transfer-from County" := TransferHeader_LT."Transfer-from County";
+        TransRcptHeader_GT."Trsf.-from Country/Region Code" := TransferHeader_LT."Trsf.-from Country/Region Code";
+        TransRcptHeader_GT."Transfer-from Contact" := TransferHeader_LT."Transfer-from Contact";
+        TransRcptHeader_GT."Transfer-to Code" := TransferHeader_LT."Transfer-to Code";
+        TransRcptHeader_GT."Transfer-to Name" := TransferHeader_LT."Transfer-to Name";
+        TransRcptHeader_GT."Transfer-to Name 2" := TransferHeader_LT."Transfer-to Name 2";
+        TransRcptHeader_GT."Transfer-to Address" := TransferHeader_LT."Transfer-to Address";
+        TransRcptHeader_GT."Transfer-to Address 2" := TransferHeader_LT."Transfer-to Address 2";
+        TransRcptHeader_GT."Transfer-to Post Code" := TransferHeader_LT."Transfer-to Post Code";
+        TransRcptHeader_GT."Transfer-to City" := TransferHeader_LT."Transfer-to City";
+        TransRcptHeader_GT."Transfer-to County" := TransferHeader_LT."Transfer-to County";
+        TransRcptHeader_GT."Trsf.-to Country/Region Code" := TransferHeader_LT."Trsf.-to Country/Region Code";
+        TransRcptHeader_GT."Transfer-to Contact" := TransferHeader_LT."Transfer-to Contact";
+        TransRcptHeader_GT."Transfer Order Date" := TransferHeader_LT."Posting Date";
+        TransRcptHeader_GT."Posting Date" := TransferHeader_LT."Posting Date";
+        TransRcptHeader_GT."Shipment Date" := TransferHeader_LT."Shipment Date";
+        TransRcptHeader_GT."Receipt Date" := TransferHeader_LT."Receipt Date";
+        TransRcptHeader_GT."Shortcut Dimension 1 Code" := TransferHeader_LT."Shortcut Dimension 1 Code";
+        TransRcptHeader_GT."Shortcut Dimension 2 Code" := TransferHeader_LT."Shortcut Dimension 2 Code";
+        TransRcptHeader_GT."Dimension Set ID" := TransferHeader_LT."Dimension Set ID";
+        TransRcptHeader_GT."Transfer Order No." := TransferHeader_LT."No.";
+        TransRcptHeader_GT."External Document No." := TransferHeader_LT."External Document No.";
+        TransRcptHeader_GT."In-Transit Code" := TransferHeader_LT."In-Transit Code";
+        TransRcptHeader_GT."Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
+        TransRcptHeader_GT."Shipping Agent Service Code" := TransferHeader_LT."Shipping Agent Service Code";
+        TransRcptHeader_GT."Shipment Method Code" := TransferHeader_LT."Shipment Method Code";
+        TransRcptHeader_GT."Transaction Type" := TransferHeader_LT."Transaction Type";
+        TransRcptHeader_GT."Transport Method" := TransferHeader_LT."Transport Method";
+        TransRcptHeader_GT."Entry/Exit Point" := TransferHeader_LT."Entry/Exit Point";
+        TransRcptHeader_GT.Area := TransferHeader_LT.Area;
+        TransRcptHeader_GT."Transaction Specification" := TransferHeader_LT."Transaction Specification";
+        TransRcptHeader_GT."No. Series" := InvtSetup_GT."Posted Transfer Rcpt. Nos.";
+
+        TransRcptHeader_GT."Source Type" := TransferHeader_LT."Source Type";
+        TransRcptHeader_GT."Source Subtype" := TransferHeader_LT."Source Subtype";
+        TransRcptHeader_GT."Source No." := TransferHeader_LT."Source No.";
+
+        if (TransferHeader_LT."Receiving No." <> '') then
+            TransRcptHeader_GT."No." := TransferHeader_LT."Receiving No."
+        else
+            TransRcptHeader_GT."No." :=
+            NoSeriesMgt_LC.GetNextNo(
+              InvtSetup_GT."Posted Transfer Rcpt. Nos.", TransferHeader_LT."Posting Date", true);
+
+        TransRcptHeader_GT."Creation From User" := TransferHeader_LT."Creation From User";
+        TransRcptHeader_GT."Creation Date" := TransferHeader_LT."Creation Date";
+        TransRcptHeader_GT."Creation Time" := TransferHeader_LT."Creation Time";
+
+        TransRcptHeader_GT."Transfer-from Zone Code" := TransferHeader_LT."Transfer-from Zone Code";
+        TransRcptHeader_GT."Transfer-to Zone Code" := TransferHeader_LT."Transfer-to Zone Code";
+
+        TransRcptHeader_GT."Gen. Bus. Posting Group" := TransferHeader_LT."Gen. Bus. Posting Group";
+
+        TransRcptHeader_GT.Insert();
+    end;
+
+    local procedure InsertTransRcptLine(TransRcptHeader_PT: Record "Transfer Receipt Header"; var TransferLine_PT: Record "Transfer Line")
+    var
+        TransShptLine_LT: Record "Transfer Shipment Line";
+    begin
+        TransRcptLine_GT.Init();
+        TransRcptLine_GT."Document No." := TransRcptHeader_PT."No.";
+        TransRcptLine_GT."Line No." := TransferLine_PT."Line No.";
+        TransRcptLine_GT."Item No." := TransferLine_PT."Item No.";
+        TransRcptLine_GT."Item No. 2" := TransferLine_PT."Item No. 2";
+        TransRcptLine_GT.Description := TransferLine_PT.Description;
+        TransRcptLine_GT.Quantity := TransferLine_PT."Qty. to Receive";
+        TransRcptLine_GT."Unit of Measure" := TransferLine_PT."Unit of Measure";
+        TransRcptLine_GT."Shortcut Dimension 1 Code" := TransferLine_PT."Shortcut Dimension 1 Code";
+        TransRcptLine_GT."Shortcut Dimension 2 Code" := TransferLine_PT."Shortcut Dimension 2 Code";
+        TransRcptLine_GT."Dimension Set ID" := TransferLine_PT."Dimension Set ID";
+
+        TransRcptLine_GT."New Shortcut Dimension 1 Code" := TransferLine_PT."New Shortcut Dimension 1 Code";
+        TransRcptLine_GT."New Shortcut Dimension 2 Code" := TransferLine_PT."New Shortcut Dimension 2 Code";
+        TransRcptLine_GT."Transit Shortcut Dim. 1 Code" := TransferLine_PT."Transit Shortcut Dim. 1 Code";
+        TransRcptLine_GT."Transit Shortcut Dim. 2 Code" := TransferLine_PT."Transit Shortcut Dim. 2 Code";
+        TransRcptLine_GT."New Dimension Set ID" := TransferLine_PT."New Dimension Set ID";
+        TransRcptLine_GT."Transit Dimension Set ID" := TransferLine_PT."Transit Dimension Set ID";
+
+        TransRcptLine_GT."Gen. Prod. Posting Group" := TransferLine_PT."Gen. Prod. Posting Group";
+        TransRcptLine_GT."Inventory Posting Group" := TransferLine_PT."Inventory Posting Group";
+        TransRcptLine_GT."Quantity (Base)" := TransferLine_PT."Qty. to Receive (Base)";
+        TransRcptLine_GT."Qty. per Unit of Measure" := TransferLine_PT."Qty. per Unit of Measure";
+        TransRcptLine_GT."Unit of Measure Code" := TransferLine_PT."Unit of Measure Code";
+        TransRcptLine_GT."Gross Weight" := TransferLine_PT."Gross Weight";
+        TransRcptLine_GT."Net Weight" := TransferLine_PT."Net Weight";
+        TransRcptLine_GT."Unit Volume" := TransferLine_PT."Unit Volume";
+        TransRcptLine_GT."Variant Code" := TransferLine_PT."Variant Code";
+        TransRcptLine_GT."Units per Parcel" := TransferLine_PT."Units per Parcel";
+        TransRcptLine_GT."Description 2" := TransferLine_PT."Description 2";
+        TransRcptLine_GT."Transfer Order No." := TransferLine_PT."Document No.";
+        TransRcptLine_GT."Receipt Date" := TransferLine_PT."Receipt Date";
+        TransRcptLine_GT."Shipping Agent Code" := TransferLine_PT."Shipping Agent Code";
+        TransRcptLine_GT."Shipping Agent Service Code" := TransferLine_PT."Shipping Agent Service Code";
+        TransRcptLine_GT."In-Transit Code" := TransferLine_PT."In-Transit Code";
+        TransRcptLine_GT."Transfer-from Code" := TransferLine_PT."Transfer-from Code";
+        TransRcptLine_GT."Transfer-to Code" := TransferLine_PT."Transfer-to Code";
+        TransRcptLine_GT."Transfer-To Bin Code" := TransferLine_PT."Transfer-To Bin Code";
+        TransRcptLine_GT."Shipping Time" := TransferLine_PT."Shipping Time";
+        TransRcptLine_GT."Item Category Code" := TransferLine_PT."Item Category Code";
+        TransRcptLine_GT."Ident Numbers Type" := TransferLine_PT."Ident Numbers Type";
+        TransRcptLine_GT."Size Run" := TransferLine_PT."Size Run";
+        TransRcptLine_GT.Size := TransferLine_PT.Size;
+        TransRcptLine_GT.Colour := TransferLine_PT.Colour;
+        TransRcptLine_GT."EAN-Code" := TransferLine_PT."EAN-Code";
+
+        TransRcptLine_GT."VAT Bus. Posting Gr. (Price)" := TransferLine_PT."VAT Bus. Posting Gr. (Price)";
+        TransRcptLine_GT."VAT Prod. Posting Group" := TransferLine_PT."VAT Prod. Posting Group";
+        TransRcptLine_GT."Gen. Bus. Posting Group" := TransferLine_PT."Gen. Bus. Posting Group";
+
+        TransRcptLine_GT."Source Type" := TransferLine_PT."Source Type";
+        TransRcptLine_GT."Source Subtype" := TransferLine_PT."Source Subtype";
+        TransRcptLine_GT."Source No." := TransferLine_PT."Source No.";
+        TransRcptLine_GT."Source Line No." := TransferLine_PT."Source Line No.";
+        TransRcptLine_GT."Source Subline No." := TransferLine_PT."Source Subline No.";
+
+        TransRcptLine_GT."Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";
+
+        TransRcptLine_GT.Insert();
+
+        TransferLine_PT.Validate("Quantity Received", TransferLine_PT."Quantity Shipped");
+        TransferLine_PT.Modify();
+
+        if WhsePostingReceipt_G then begin
+            Clear(ItemJnlLine_GT);
+            Clear(TempWhseSplitSpecification_GT);
+            TransShptLine_LT.Reset();
+            TransShptLine_LT.SetRange("Transfer Order No.", TransferLine_PT."Document No.");
+            TransShptLine_LT.SetRange("Line No.", TransferLine_PT."Line No.");
+            TransShptLine_LT.FindFirst();
+            TransShptLine_LT.TestField("Item No.", TransferLine_PT."Item No.");
+            TransShptLine_LT.TestField("Variant Code", TransferLine_PT."Variant Code");
+            CreateItemJnlLine(TransferLine_PT, TransShptHeader_GT, TransShptLine_LT); // create dummy journal line
+            PostWhseJnlLineForReceipt(ItemJnlLine_GT, OriginalQuantity_G, OriginalQuantityBase_G, TempWhseSplitSpecification_GT);
+        end;
+    end;
+
 }
 

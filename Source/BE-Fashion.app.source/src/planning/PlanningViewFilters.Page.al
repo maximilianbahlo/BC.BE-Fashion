@@ -18,6 +18,8 @@ page 5138650 "Planning View Filters"
                     Caption = 'Filters';
                     field(IF1; IndexFilterArray_G[1])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the IF1.';
                         CaptionClass = IndexCaption_G[1];
                         Enabled = IF1Enable_G;
                         Visible = IF1Visible_G;
@@ -39,6 +41,8 @@ page 5138650 "Planning View Filters"
                     }
                     field(IF2; IndexFilterArray_G[2])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the IF2.';
                         CaptionClass = IndexCaption_G[2];
                         Enabled = IF2Enable_G;
                         Visible = IF2Visible_G;
@@ -60,6 +64,8 @@ page 5138650 "Planning View Filters"
                     }
                     field(IF3; IndexFilterArray_G[3])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the IF3.';
                         CaptionClass = IndexCaption_G[3];
                         Enabled = IF3Enable_G;
                         Visible = IF3Visible_G;
@@ -81,6 +87,8 @@ page 5138650 "Planning View Filters"
                     }
                     field(IF4; IndexFilterArray_G[4])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the IF4.';
                         CaptionClass = IndexCaption_G[4];
                         Enabled = IF4Enable_G;
                         Visible = IF4Visible_G;
@@ -102,6 +110,8 @@ page 5138650 "Planning View Filters"
                     }
                     field(IF5; IndexFilterArray_G[5])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the IF5.';
                         CaptionClass = IndexCaption_G[5];
                         Enabled = IF5Enable_G;
                         Visible = IF5Visible_G;
@@ -123,6 +133,8 @@ page 5138650 "Planning View Filters"
                     }
                     field(IF6; IndexFilterArray_G[6])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the IF6.';
                         CaptionClass = IndexCaption_G[6];
                         Enabled = IF6Enable_G;
                         Visible = IF6Visible_G;
@@ -148,6 +160,8 @@ page 5138650 "Planning View Filters"
                     Caption = 'Quick access';
                     field("QuickAccessArray_G[1]"; QuickAccessArray_G[1])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the QuickAccessArray_G[1].';
                         CaptionClass = QACaption_G[1];
                         Visible = IF1Visible_G;
 
@@ -158,6 +172,8 @@ page 5138650 "Planning View Filters"
                     }
                     field("QuickAccessArray_G[2]"; QuickAccessArray_G[2])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the QuickAccessArray_G[2].';
                         CaptionClass = QACaption_G[2];
                         Visible = IF2Visible_G;
 
@@ -168,6 +184,8 @@ page 5138650 "Planning View Filters"
                     }
                     field("QuickAccessArray_G[3]"; QuickAccessArray_G[3])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the QuickAccessArray_G[3].';
                         CaptionClass = QACaption_G[3];
                         Visible = IF3Visible_G;
 
@@ -178,6 +196,8 @@ page 5138650 "Planning View Filters"
                     }
                     field("QuickAccessArray_G[4]"; QuickAccessArray_G[4])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the QuickAccessArray_G[4].';
                         CaptionClass = QACaption_G[4];
                         Visible = IF4Visible_G;
 
@@ -188,6 +208,8 @@ page 5138650 "Planning View Filters"
                     }
                     field("QuickAccessArray_G[5]"; QuickAccessArray_G[5])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the QuickAccessArray_G[5].';
                         CaptionClass = QACaption_G[5];
                         Visible = IF5Visible_G;
 
@@ -198,6 +220,8 @@ page 5138650 "Planning View Filters"
                     }
                     field("QuickAccessArray_G[6]"; QuickAccessArray_G[6])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the QuickAccessArray_G[6].';
                         CaptionClass = QACaption_G[6];
                         Visible = IF6Visible_G;
 
@@ -213,6 +237,8 @@ page 5138650 "Planning View Filters"
                 ShowCaption = false;
                 field(Control_DateFilter; DateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the date filter.';
                     Caption = 'Date Filter';
                     Enabled = Control_DateFilterEnable_G;
 
@@ -223,6 +249,8 @@ page 5138650 "Planning View Filters"
                 }
                 field("Date Filter Activated"; DateFilterActivated_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the date filter is activated.';
                     Caption = 'Show Date Level';
                     Editable = DateFilterEditable_G;
 
@@ -233,6 +261,8 @@ page 5138650 "Planning View Filters"
                 }
                 field("QuickAccessArray_G[7]"; QuickAccessArray_G[7])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the QuickAccessArray_G[7].';
                     Caption = 'Schnellzugriff Datum';
                     Enabled = Control_DateFilterEnable_G;
 
@@ -243,6 +273,8 @@ page 5138650 "Planning View Filters"
                 }
                 field("QuickAccessArray_G[8]"; QuickAccessArray_G[8])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the QuickAccessArray_G[8].';
                     Caption = 'No quick access';
 
                     trigger OnValidate()
@@ -260,7 +292,9 @@ page 5138650 "Planning View Filters"
         {
             action(ResetFiltersAction)
             {
+                ApplicationArea = All;
                 Caption = 'Reset filters';
+                Tooltip = 'Reset filters';
                 Image = RemoveFilterLines;
                 Promoted = true;
                 PromotedIsBig = true;

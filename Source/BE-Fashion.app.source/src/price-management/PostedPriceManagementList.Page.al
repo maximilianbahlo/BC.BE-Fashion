@@ -19,18 +19,28 @@ page 5232621 "Posted Price Management List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Reduction Date"; "Reduction Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Date.';
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                 }
                 field("Reduction Amount"; "Reduction Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Amount.';
                 }
                 field("Inventory Sales Value"; "Inventory Sales Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales value of the inventory.';
                 }
             }
         }
@@ -38,10 +48,12 @@ page 5232621 "Posted Price Management List"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -56,7 +68,9 @@ page 5232621 "Posted Price Management List"
                 Caption = 'Price Management';
                 action(Entries)
                 {
+                    ApplicationArea = All;
                     Caption = 'Entries';
+                    Tooltip = 'Entries';
                     Image = EntriesList;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -66,38 +80,14 @@ page 5232621 "Posted Price Management List"
                 }
                 action("Location Messages")
                 {
+                    ApplicationArea = All;
                     Caption = 'Location Messages';
+                    Tooltip = 'Location Messages';
                     Image = ExportMessage;
                     Promoted = true;
                     PromotedCategory = Process;
                     RunObject = Page "Price Management Locations";
                     RunPageLink = "Document No." = FIELD("Source Document No.");
-                }
-                action("Create Printjob")
-                {
-                    Caption = 'Create Printjob';
-                    Image = PrintForm;
-                    Promoted = true;
-                    PromotedCategory = Process;
-
-                    trigger OnAction()
-                    var
-                        Printjob_LT: Record Printjob;
-                        CreatePrintjob_LC: Codeunit "Create Printjob";
-                        PrintjobList_LP: Page "Printjob List";
-                    begin
-                        // Beterna PhK 16.03.18 #1099
-                        Clear(CreatePrintjob_LC);
-                        CreatePrintjob_LC.PrintjobFromPostedPriceManagement(Printjob_LT, Rec);
-                        CurrPage.Update();
-
-                        Commit();
-                        Printjob_LT.Reset();
-                        Printjob_LT.SetRange("Document Type", Printjob_LT."Document Type"::"Price Management");
-                        Printjob_LT.SetRange("Source Document No.", "No.");
-                        PrintjobList_LP.SetTableView(Printjob_LT);
-                        PrintjobList_LP.RunModal();
-                    end;
                 }
             }
         }

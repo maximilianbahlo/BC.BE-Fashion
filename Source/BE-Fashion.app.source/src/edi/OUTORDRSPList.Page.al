@@ -19,42 +19,68 @@ page 5079488 "OUT ORDRSP List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
                 field("Creation Time"; "Creation Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Time.';
                 }
                 field("File created"; "File created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File created.';
                 }
                 field("File Creation Date"; "File Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Creation Date.';
                 }
                 field("File Creation Time"; "File Creation Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Creation Time.';
                 }
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
                 field("Record Key"; "Record Key")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; "Message Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; "ID Receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; "ID Sender")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender ID.';
                 }
             }
         }
@@ -62,10 +88,12 @@ page 5079488 "OUT ORDRSP List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -80,7 +108,9 @@ page 5079488 "OUT ORDRSP List"
                 Caption = 'F&unctions';
                 action("Selected Lines &Export to file")
                 {
+                    ApplicationArea = All;
                     Caption = 'Selected Lines &Export to file';
+                    Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
                     Promoted = true;
                     PromotedCategory = Process;

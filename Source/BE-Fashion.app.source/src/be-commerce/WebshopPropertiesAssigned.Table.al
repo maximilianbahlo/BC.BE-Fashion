@@ -14,31 +14,37 @@ table 5407557 "Webshop Properties Assigned"
     {
         field(1; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(2; "Source Code 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 1';
             Editable = false;
         }
         field(3; "Source Code 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 2';
             Editable = false;
         }
         field(4; "Source Code 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 3';
             Editable = false;
         }
         field(5; "Destination Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(6; "Destination Code 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 1';
             TableRelation = IF ("Destination Type" = CONST(6)) "Customer Price Group".Code
             ELSE
@@ -54,14 +60,17 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(7; "Destination Code 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 2';
         }
         field(8; "Destination Code 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Code 3';
         }
         field(1000; "Destination Type Description"; Text[50])
         {
+
             CalcFormula = Lookup (AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
                                                                            "Object ID" = FIELD("Destination Type")));
             Caption = 'Destination Type Description';
@@ -69,6 +78,7 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(1001; "Source Type Description"; Text[50])
         {
+
             CalcFormula = Lookup (AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
                                                                            "Object ID" = FIELD("Source Type")));
             Caption = 'Source Type Description';
@@ -76,6 +86,7 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(50000; "Freight Charge Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Freight Charge Type';
             OptionCaption = ' ,G/L Account,Resource';
             OptionMembers = " ","G/L Account",Resource;
@@ -88,6 +99,7 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(50001; "Freight Charge No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Freight Charge No.';
             TableRelation = IF ("Freight Charge Type" = CONST("G/L Account")) "G/L Account"
             ELSE
@@ -95,6 +107,7 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(50002; "Voucher Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Voucher Type';
             OptionCaption = ' ,G/L Account,Resource';
             OptionMembers = " ","G/L Account",Resource;
@@ -107,6 +120,7 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(50003; "Voucher No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Voucher No.';
             TableRelation = IF ("Voucher Type" = CONST("G/L Account")) "G/L Account"
             ELSE
@@ -114,6 +128,7 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(50004; "Discount Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Discount Type';
             OptionCaption = ' ,G/L Account,Resource';
             OptionMembers = " ","G/L Account",Resource;
@@ -126,6 +141,7 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(50005; "Discount No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Discount No.';
             TableRelation = IF ("Discount Type" = CONST("G/L Account")) "G/L Account"
             ELSE
@@ -133,24 +149,28 @@ table 5407557 "Webshop Properties Assigned"
         }
         field(50006; "Customer Posting Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Customer Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Customer Posting Group";
         }
         field(50007; "Gen. Bus. Posting Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
         }
         field(50008; "VAT Bus. Posting Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'VAT Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Business Posting Group";
         }
         field(50009; "Customer Price Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Customer Price Group';
             TableRelation = "Customer Price Group";
         }

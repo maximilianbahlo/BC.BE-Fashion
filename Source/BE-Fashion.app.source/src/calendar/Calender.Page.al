@@ -18,14 +18,20 @@ page 5079447 Calender
                 Caption = 'General';
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                     Editable = false;
                 }
                 field(City; City)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the City.';
                     Editable = false;
                 }
                 field("Salesman Purchaser Filter"; SalesmanPurchaserFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Salesman Purchaser Filter.';
                     Caption = 'Person Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -46,6 +52,7 @@ page 5079447 Calender
             }
             part(KalenderSubform; "Calender Subform")
             {
+                ApplicationArea = All;
                 SubPageView = SORTING("Period Type", "Period Start");
             }
         }
@@ -53,10 +60,12 @@ page 5079447 Calender
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -71,7 +80,9 @@ page 5079447 Calender
                 Caption = '&Base Calendar';
                 // action("&Monthly Calendar")
                 // {
+                //    ApplicationArea = All;
                 //     Caption = '&Monthly Calendar';
+                //     Tooltip = '&Monthly Calendar';
 
                 //     trigger OnAction()
                 //     var
@@ -83,7 +94,9 @@ page 5079447 Calender
                 // }
                 action("&Where-Used List")
                 {
+                    ApplicationArea = All;
                     Caption = '&Where-Used List';
+                    Tooltip = 'Where-Used List';
 
                     trigger OnAction()
                     var
@@ -104,7 +117,9 @@ page 5079447 Calender
                 Caption = 'F&unctions';
                 action("&Maintain Base Calendar Changes")
                 {
+                    ApplicationArea = All;
                     Caption = '&Maintain Base Calendar Changes';
+                    Tooltip = 'Maintain Base Calendar Changes';
                     RunObject = Page "Base Calendar Changes";
                     RunPageLink = "Base Calendar Code" = FIELD("Primary Key");
                 }

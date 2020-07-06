@@ -10,15 +10,18 @@ table 5079408 "Location Group"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. of Locations assigned"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Location assigned" WHERE("Location Group Code" = FIELD(Code)));
             Caption = 'No. of Locations assigned';

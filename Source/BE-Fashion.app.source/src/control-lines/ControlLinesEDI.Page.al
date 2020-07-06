@@ -18,14 +18,20 @@ page 5232707 "Control Lines EDI"
             {
                 field(Company; Company)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Company.';
                 }
                 field("IN PRICAT Without Error"; "IN PRICAT Without Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming PRICAT-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN PRICAT Error"; "IN PRICAT Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming PRICAT -documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -33,11 +39,15 @@ page 5232707 "Control Lines EDI"
                 }
                 field("IN ORDRSP Without Error"; "IN ORDRSP Without Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming ORDRSP-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN ORDRSP Error"; "IN ORDRSP Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming ORDRSP -documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -45,11 +55,15 @@ page 5232707 "Control Lines EDI"
                 }
                 field("IN DESADV Without Error"; "IN DESADV Without Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming DESADV-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN DESADV Error"; "IN DESADV Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming DESADV-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -57,11 +71,15 @@ page 5232707 "Control Lines EDI"
                 }
                 field("IN SLSRPT Without Error"; "IN SLSRPT Without Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming SLSRPT-documents with error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN SLSRPT Error"; "IN SLSRPT Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming SLSRPT-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -69,11 +87,15 @@ page 5232707 "Control Lines EDI"
                 }
                 field("IN INVRPT Without Error"; "IN INVRPT Without Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming INVRPT-documents with error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN INVRPT Error"; "IN INVRPT Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming INVRPT-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -81,11 +103,15 @@ page 5232707 "Control Lines EDI"
                 }
                 field("IN INVOIC Without Error"; "IN INVOIC Without Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming INVOIC-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN INVOIC Error"; "IN INVOIC Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of incoming INVOIC-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -93,6 +119,8 @@ page 5232707 "Control Lines EDI"
                 }
                 field("OUT ORDERS To Create"; "OUT ORDERS To Create")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of outgoing ORDER-documents To Create.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -100,6 +128,8 @@ page 5232707 "Control Lines EDI"
                 }
                 field("OUT ORDERS To Create Error"; "OUT ORDERS To Create Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of outgoing ORDER-documents To Create with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -107,6 +137,8 @@ page 5232707 "Control Lines EDI"
                 }
                 field("OUT ORDERS To Export"; "OUT ORDERS To Export")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of outgoing ORDER-documents To Export.';
                     BlankZero = true;
                     Style = Favorable;
                     StyleExpr = TRUE;
@@ -114,6 +146,8 @@ page 5232707 "Control Lines EDI"
                 }
                 field("OUT ORDERS To Export Error"; "OUT ORDERS To Export Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of outgoing ORDER-documents To Export with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = TRUE;
@@ -125,9 +159,11 @@ page 5232707 "Control Lines EDI"
         {
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -138,7 +174,9 @@ page 5232707 "Control Lines EDI"
         {
             action("Update View")
             {
+                ApplicationArea = All;
                 Caption = 'Update View';
+                Tooltip = 'Update View';
                 Image = Recalculate;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -155,12 +193,10 @@ page 5232707 "Control Lines EDI"
                 Caption = 'Visibility';
                 action("All Columns Visible")
                 {
+                    ApplicationArea = All;
                     Caption = 'All Columns Visible';
+                    Tooltip = 'All Columns Visible';
                     Image = UpdateXML;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Category4;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -169,12 +205,10 @@ page 5232707 "Control Lines EDI"
                 }
                 action("All Without Error")
                 {
+                    ApplicationArea = All;
                     Caption = 'All Without Error';
+                    Tooltip = 'All Without Error';
                     Image = UpdateXML;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Category4;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -183,12 +217,10 @@ page 5232707 "Control Lines EDI"
                 }
                 action("All with Error")
                 {
+                    ApplicationArea = All;
                     Caption = 'All with Error';
+                    Tooltip = 'All with Error';
                     Image = UpdateXML;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Category4;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -197,12 +229,10 @@ page 5232707 "Control Lines EDI"
                 }
                 action("All to Create")
                 {
+                    ApplicationArea = All;
                     Caption = 'All to Create';
+                    Tooltip = 'All to Create';
                     Image = UpdateXML;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Category4;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -211,12 +241,10 @@ page 5232707 "Control Lines EDI"
                 }
                 action("All to Export")
                 {
+                    ApplicationArea = All;
                     Caption = 'All to Export';
+                    Tooltip = 'All to Export';
                     Image = UpdateXML;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
-                    //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedIsBig = true;
 
                     trigger OnAction()
                     begin
@@ -229,10 +257,10 @@ page 5232707 "Control Lines EDI"
         {
             action("Controll Line Company Setup")
             {
+                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
+                Tooltip = 'Controll Line Company Setup';
                 Image = SetupLines;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
                 RunObject = Page "Control Line Company Setup";
             }
         }

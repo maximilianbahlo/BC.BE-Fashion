@@ -18,10 +18,12 @@ page 5232610 "Logistician Activities"
                 Caption = 'Inbound';
                 field("Advices - All"; "Advices - All")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Advice List";
                 }
                 field("Warehouse Receipts - All"; "Warehouse Receipts - All")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Warehouse Receipts";
                 }
 
@@ -29,6 +31,7 @@ page 5232610 "Logistician Activities"
                 {
                     action("New Warehouse Receipt")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Warehouse Receipt';
                         RunObject = Page "Warehouse Receipt";
                         RunPageMode = Create;
@@ -40,16 +43,19 @@ page 5232610 "Logistician Activities"
                 Caption = 'Outbound';
                 field("Warehouse Shipments - All"; "Warehouse Shipments - All")
                 {
+                    ApplicationArea = All;
                     DrillDown = true;
                     DrillDownPageID = "Warehouse Shipment List";
                 }
                 field("Whse.Ship.Prepayment to Create"; "Whse.Ship.Prepayment to Create")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
                 }
                 field("Whse.Ship.Prepayment not Payed"; "Whse.Ship.Prepayment not Payed")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
                 }
@@ -58,31 +64,36 @@ page 5232610 "Logistician Activities"
                 {
                     action("New Picking Proposal")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Picking Proposal';
                         RunObject = Page "Picking Proposal";
                         RunPageMode = Create;
                     }
                     action(Picking)
                     {
+                        ApplicationArea = All;
                         Caption = 'Picking';
                         RunObject = Page Scanpage;
                     }
                 }
             }
-            cuegroup(Printjobs)
+            cuegroup("Label Print Jobs")
             {
-                Caption = 'Printjobs';
-                field("Printjobs - All"; "Printjobs - All")
+                Caption = 'Label Print Jobs';
+                field("Label Print Jobs - All"; "Label Print Jobs - All")
                 {
-                    DrillDownPageID = "Printjob List";
+                    ApplicationArea = All;
+                    Caption = 'All';
+                    DrillDownPageID = "Label Print Jobs";
                 }
 
                 actions
                 {
-                    action("New Printjob")
+                    action("New Label Print Job")
                     {
-                        Caption = 'New Printjob';
-                        RunObject = Page Printjob;
+                        ApplicationArea = All;
+                        Caption = 'New Label Print Job';
+                        RunObject = Page "Label Print Job";
                         RunPageMode = Create;
                     }
                 }
@@ -92,11 +103,13 @@ page 5232610 "Logistician Activities"
                 Caption = 'Quality Checks';
                 field("Not Relased QC Documents"; "Not Relased QC Documents")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
                 }
                 field("Not Finished QC Documents"; "Not Finished QC Documents")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
                 }

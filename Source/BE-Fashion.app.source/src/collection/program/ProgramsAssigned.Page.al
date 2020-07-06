@@ -14,16 +14,19 @@ page 5079229 "Programs Assigned"
                 ShowCaption = false;
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                     Visible = false;
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
                     Editable = false;
                     Visible = false;
                 }
                 field("Program"; "Program")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -31,10 +34,12 @@ page 5079229 "Programs Assigned"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

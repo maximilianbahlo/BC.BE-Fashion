@@ -154,6 +154,7 @@ report 5079366 "Purchase Inventory per Vendor"
                     Caption = 'Options';
                     field("Only Sum"; OnlySum_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print only Sum';
                     }
                 }

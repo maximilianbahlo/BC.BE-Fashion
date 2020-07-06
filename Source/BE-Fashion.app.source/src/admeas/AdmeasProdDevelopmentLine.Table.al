@@ -10,6 +10,7 @@ table 5138693 "Admeas. Prod. Development Line"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -21,20 +22,24 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(2; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(3; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
-        field(4; Description; Text[80])
+        field(4; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->80';
         }
         field(5; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line';
             InitValue = Admeasurement;
             OptionCaption = 'Size,Admeasurement';
@@ -42,33 +47,39 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(6; "Admeasurement Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeasurement Code';
         }
         field(7; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'beterna FD 21.06.17';
             TableRelation = "Admeas. Prod. Development"."No.";
         }
         field(8; "Admeas. Scale No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Scale No.';
             Description = 'beterna FD 22.06.17';
             TableRelation = "Admeasurement Scale";
         }
         field(9; "Admeas. Scale Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Scale Line No.';
             Description = 'beterna FD 22.06.17';
         }
         field(100; "Default Value"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Default Value';
             DecimalPlaces = 2 : 2;
         }
         field(101; "1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '1';
 
             trigger OnValidate()
@@ -79,6 +90,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(102; "2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '2';
 
             trigger OnValidate()
@@ -89,6 +101,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(103; "3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '3';
 
             trigger OnValidate()
@@ -99,6 +112,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(104; "4"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '4';
 
             trigger OnValidate()
@@ -109,6 +123,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(105; "5"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '5';
 
             trigger OnValidate()
@@ -119,6 +134,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(106; "6"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '6';
 
             trigger OnValidate()
@@ -129,6 +145,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(107; "7"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '7';
 
             trigger OnValidate()
@@ -139,6 +156,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(108; "8"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '8';
 
             trigger OnValidate()
@@ -149,6 +167,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(109; "9"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '9';
 
             trigger OnValidate()
@@ -159,6 +178,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(110; "10"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '10';
 
             trigger OnValidate()
@@ -169,6 +189,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(111; "11"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '11';
 
             trigger OnValidate()
@@ -179,6 +200,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(112; "12"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '12';
 
             trigger OnValidate()
@@ -189,6 +211,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(113; "13"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '13';
 
             trigger OnValidate()
@@ -199,6 +222,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(114; "14"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '14';
             Editable = true;
 
@@ -210,6 +234,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(115; "15"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '15';
 
             trigger OnValidate()
@@ -220,6 +245,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(116; "16"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '16';
 
             trigger OnValidate()
@@ -230,6 +256,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(117; "17"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '17';
 
             trigger OnValidate()
@@ -240,6 +267,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(118; "18"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '18';
 
             trigger OnValidate()
@@ -250,6 +278,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(119; "19"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '19';
 
             trigger OnValidate()
@@ -260,6 +289,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(120; "20"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = '20';
             Editable = true;
 
@@ -271,10 +301,12 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(121; Tolerance; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Tolerance';
         }
         field(201; "Difference 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -286,6 +318,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(202; "Difference 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -297,6 +330,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(203; "Difference 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -308,6 +342,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(204; "Difference 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -319,6 +354,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(205; "Difference 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -330,6 +366,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(206; "Difference 6"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -341,6 +378,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(207; "Difference 7"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -352,6 +390,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(208; "Difference 8"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -363,6 +402,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(209; "Difference 9"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -374,6 +414,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(210; "Difference 10"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -385,6 +426,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(211; "Difference 11"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -396,6 +438,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(212; "Difference 12"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -407,6 +450,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(213; "Difference 13"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -418,6 +462,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(214; "Difference 14"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -430,6 +475,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(215; "Difference 15"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -441,6 +487,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(216; "Difference 16"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -452,6 +499,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(217; "Difference 17"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -463,6 +511,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(218; "Difference 18"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -474,6 +523,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(219; "Difference 19"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -485,6 +535,7 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(220; "Difference 20"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
@@ -497,15 +548,18 @@ table 5138693 "Admeas. Prod. Development Line"
         }
         field(67500; "Template Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Name';
             TableRelation = "Admeasurement Template";
         }
         field(67501; "Template Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Line No.';
         }
         field(67502; Hinweis; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Hint';
         }
     }

@@ -10,10 +10,12 @@ table 5232664 "RECADV Diff. in Qty. Reason"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

@@ -32,7 +32,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
     begin
-        SalesHeader_PT.TestField(Status, SalesHeader_PT.Status::Open);
+        SalesHeader_PT.TestStatusOpen();
 
         // beterna DAN 27.09.17..
         SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
@@ -150,7 +150,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         if Barcode_P = '' then
             exit;
 
-        SalesHeader_PT.TestField(Status, SalesHeader_PT.Status::Open);
+        SalesHeader_PT.TestStatusOpen();
 
         InsertEANFromBarcodeToSalesLine(Barcode_P, SalesHeader_PT, IsCancel_P, ReturnReason_P);
     end;
@@ -269,7 +269,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
     begin
-        PurchHeader_PT.TestField(Status, PurchHeader_PT.Status::Open);
+        PurchHeader_PT.TestStatusOpen();
 
         // beterna DAN 27.09.17..
         SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
@@ -377,7 +377,7 @@ codeunit 5079472 "Barcode Scan Mgt."
             exit;
         // ..beterna DAN 29.09.17
 
-        PurchHeader_PT.TestField(Status, PurchHeader_PT.Status::Open);
+        PurchHeader_PT.TestStatusOpen();
 
         InsertEANFromBarcodeToPurch(Barcode_P, PurchHeader_PT, IsCancel_P, ReturnReason_P);
     end;
@@ -403,7 +403,7 @@ codeunit 5079472 "Barcode Scan Mgt."
 
                     // Prüfe ob EAN-Code existiert
                     if not EAN_LT.Get(Barcode_P) then
-                        Error(StrSubstNo(EANCodeDoesNotExistErr, Barcode_P));
+                        Error(EANCodeDoesNotExistErr, Barcode_P);
 
                     // Prüfe ob Artikel enthalten
                     PriceManagementLine_LT.Reset();
@@ -587,7 +587,7 @@ codeunit 5079472 "Barcode Scan Mgt."
 
         if Factor_P <> 1 then
             UserSetup_LT.Get(UserId());
-            //TODOUserSetup_LT.TESTFIELD("Inv. Change Scan Qty. allowed",TRUE);
+        //TODOUserSetup_LT.TESTFIELD("Inv. Change Scan Qty. allowed",TRUE);
 
         //Prüfung das nicht mehr stoniert als gescannt wird!
         PhysInvtRecordingLine_LT.Reset();
@@ -636,7 +636,7 @@ codeunit 5079472 "Barcode Scan Mgt."
                     PhysInvtRecordingLine_LT.Validate("Serial No.", Barcode_P)
                 else
                     PhysInvtRecordingLine_LT.Validate("Lot No.", Barcode_P);
-            
+
             if SourceTable_L = Database::EAN then
                 PhysInvtRecordingLine_LT."EAN-Code" := Barcode_P;
 

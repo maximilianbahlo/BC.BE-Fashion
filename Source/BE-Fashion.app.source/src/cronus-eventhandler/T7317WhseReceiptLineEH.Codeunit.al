@@ -7,7 +7,7 @@ codeunit 5232640 T_7317_WhseReceiptLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7317, 'OnBeforeValidateEvent', 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", 'OnBeforeValidateEvent', 'Variant Code', false, false)]
     local procedure OnBeforeValidateVariantCode(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
@@ -16,7 +16,7 @@ codeunit 5232640 T_7317_WhseReceiptLine_EH
         WhseRcptLineFunctions_LC.OnBeforeValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7317, 'OnBeforeValidateEvent', 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", 'OnBeforeValidateEvent', 'Item No.', false, false)]
     local procedure OnBeforeValidateItemNo(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
@@ -25,7 +25,7 @@ codeunit 5232640 T_7317_WhseReceiptLine_EH
         WhseRcptLineFunctions_LC.OnBeforeValidateItemNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7317, 'OnBeforeValidateEvent', 'Qty. to Receive', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", 'OnBeforeValidateEvent', 'Qty. to Receive', false, false)]
     local procedure OnBeforeValidateQtytoReceive(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
@@ -34,7 +34,7 @@ codeunit 5232640 T_7317_WhseReceiptLine_EH
         WhseRcptLineFunctions_LC.OnBeforeValidateQtytoReceive_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7317, 'OnAfterValidateEvent', 'Qty. to Receive', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", 'OnAfterValidateEvent', 'Qty. to Receive', false, false)]
     local procedure OnAfterValidateQtytoReceive(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";

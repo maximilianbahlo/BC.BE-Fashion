@@ -5,7 +5,7 @@ codeunit 5407865 C_5762_WhsePostRecPrint_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5762, 'OnBeforeCode', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt + Print", 'OnBeforeCode', '', false, false)]
     local procedure OnBeforeCode(var WhseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
     var
         WhsePostRecPrintFun_LC: Codeunit "Whse.-Post Rec. + Print Fun.";

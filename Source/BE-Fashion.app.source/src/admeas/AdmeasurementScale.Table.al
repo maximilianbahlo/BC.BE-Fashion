@@ -17,6 +17,7 @@ table 5138689 "Admeasurement Scale"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -28,16 +29,19 @@ table 5138689 "Admeasurement Scale"
         }
         field(2; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
-        field(3; Description; Text[50])
+        field(3; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->50';
         }
         field(4; "Template Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Name';
             TableRelation = "Admeasurement Template"."Template Name" WHERE("Gradin Size Run" = FIELD("Size Run"));
 
@@ -48,6 +52,7 @@ table 5138689 "Admeasurement Scale"
         }
         field(5; "Template Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Template Description';
             Description = 'beterna FD 21.06.17 Length 30->50';
@@ -56,6 +61,7 @@ table 5138689 "Admeasurement Scale"
         }
         field(6; "Gradin Size Run"; Code[10])
         {
+
             CalcFormula = Lookup ("Admeasurement Template"."Gradin Size Run" WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Gradin Size Run';
             Editable = false;
@@ -64,6 +70,7 @@ table 5138689 "Admeasurement Scale"
         }
         field(7; "Gradin Reference Size"; Code[10])
         {
+
             CalcFormula = Lookup ("Admeasurement Template"."Gradin Reference Size" WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Gradin Reference Size';
             Editable = false;
@@ -72,6 +79,7 @@ table 5138689 "Admeasurement Scale"
         }
         field(8; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released';
@@ -79,6 +87,7 @@ table 5138689 "Admeasurement Scale"
         }
         field(9; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Description = 'beterna FD 21.06.17';
 
@@ -94,17 +103,20 @@ table 5138689 "Admeasurement Scale"
         }
         field(10; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna FD 21.06.17, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(11; "Active Version"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Active Version';
             Description = 'beterna FD 21.06.17';
         }
         field(12; "Version No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Version No.';
             Description = 'beterna FD 21.06.17';
             Editable = false;
@@ -112,26 +124,31 @@ table 5138689 "Admeasurement Scale"
         }
         field(13; "Last Date/Time Modified"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Date/Time Modified';
             Description = 'beterna FD 21.06.17';
         }
         field(14; "Last Modified by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Modified by User';
             Description = 'beterna FD 21.06.17';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date/Time';
             Description = 'beterna FD 21.06.17';
         }
         field(16; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by User';
             Description = 'beterna FD 21.06.17';
         }
         field(50000; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'BEDAV USC 30.08.13';
             SubType = Bitmap;

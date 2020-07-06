@@ -18,45 +18,71 @@ page 5232578 "Model Assigned Colours"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Nos. Seasons"; "Nos. Seasons")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Seasons.';
                     Visible = false;
                 }
                 field("Last Season"; "Last Season")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Season.';
                     Visible = false;
                 }
                 field(NOS; NOS)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the colour is defined as a "never out of stock"-colour.';
                 }
                 field("Restocking by"; "Restocking by")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restocking by-Option.';
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; "RGB Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; "RGB Value (Red)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; "RGB Value (Green)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; "RGB Value (Blue)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }
@@ -64,10 +90,12 @@ page 5232578 "Model Assigned Colours"
         {
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -82,7 +110,9 @@ page 5232578 "Model Assigned Colours"
                 Caption = '&Colour';
                 action("&Season")
                 {
+                    ApplicationArea = All;
                     Caption = '&Season';
+                    Tooltip = 'Season';
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -93,7 +123,9 @@ page 5232578 "Model Assigned Colours"
                 }
                 action("Vendor Colours")
                 {
+                    ApplicationArea = All;
                     Caption = 'Vendor Colours';
+                    Tooltip = 'Vendor Colours';
                     Image = Category;
                     RunObject = Page "Vendor Colours Assigned";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -103,7 +135,9 @@ page 5232578 "Model Assigned Colours"
             }
             action("&External Dokumente")
             {
+                ApplicationArea = All;
                 Caption = '&External Dokumente';
+                Tooltip = 'External Dokumente';
                 Image = ExternalDocument;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -127,7 +161,9 @@ page 5232578 "Model Assigned Colours"
                 Caption = '&Functions';
                 action("&Delete Colour Picture")
                 {
+                    ApplicationArea = All;
                     Caption = '&Delete Colour Picture';
+                    Tooltip = 'Delete Colour Picture';
                     Image = Delete;
                     Promoted = true;
                     PromotedCategory = Process;

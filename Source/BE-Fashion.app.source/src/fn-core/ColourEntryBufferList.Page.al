@@ -21,19 +21,27 @@ page 5232599 "Colour Entry Buffer List"
                 Editable = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                     Editable = false;
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                     Editable = false;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
             }
         }
@@ -45,7 +53,9 @@ page 5232599 "Colour Entry Buffer List"
         {
             action("Neue Farbe")
             {
-                Caption = 'Neue Farbe';
+                ApplicationArea = All;
+                Caption = 'Create New Colour';
+                Tooltip = 'Create New Colour';
                 Image = New;
                 ShortCutKey = 'Ctrl+F3';
 

@@ -17,53 +17,85 @@ page 5232571 "Posted Order Correction Subf."
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("New Shipment Date"; "New Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the New Shipment Date.';
                 }
                 field("Substitute Item No."; "Substitute Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Item No.';
                 }
                 field("Substitute Variant Code"; "Substitute Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Variant Code.';
                     Visible = false;
                 }
                 field("Substitute Colour"; "Substitute Colour")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Colour.';
                 }
                 field("Substitute Colour Description"; "Substitute Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Colour Description.';
                 }
                 field("Substitute Size Run"; "Substitute Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Size Run.';
                 }
                 field("Substitute Size"; "Substitute Size")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Size.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                 }
             }
         }
@@ -75,7 +107,9 @@ page 5232571 "Posted Order Correction Subf."
         {
             action("Item Text")
             {
+                ApplicationArea = All;
                 Caption = 'Item Text';
+                Tooltip = 'Item Text';
 
                 trigger OnAction()
                 var
@@ -86,7 +120,9 @@ page 5232571 "Posted Order Correction Subf."
             }
             action("Substitute Item Text")
             {
+                ApplicationArea = All;
                 Caption = 'Substitute Item Text';
+                Tooltip = 'Substitute Item Text';
 
                 trigger OnAction()
                 var

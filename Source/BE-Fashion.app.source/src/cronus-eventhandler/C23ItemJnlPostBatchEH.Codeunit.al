@@ -7,7 +7,7 @@ codeunit 5407757 C_23_ItemJnlPostBatch_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 23, 'OnBeforeCheckLines', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Batch", 'OnBeforeCheckLines', '', false, false)]
     local procedure OnBeforeCheckLines_FN(var ItemJnlLine: Record "Item Journal Line")
     var
         WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";

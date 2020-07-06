@@ -19,6 +19,7 @@ table 5079311 "Distribution Header Purchase"
     {
         field(1; "Allocation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             Editable = false;
             OptionCaption = 'Inventory,Purchase,Receipt';
@@ -26,6 +27,7 @@ table 5079311 "Distribution Header Purchase"
         }
         field(2; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -37,12 +39,14 @@ table 5079311 "Distribution Header Purchase"
                 end;
             end;
         }
-        field(3; Description; Text[30])
+        field(3; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -72,6 +76,7 @@ table 5079311 "Distribution Header Purchase"
         }
         field(5; "Distribute %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribute %';
             InitValue = 100;
 
@@ -87,30 +92,36 @@ table 5079311 "Distribution Header Purchase"
         }
         field(6; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned" WHERE("Item No." = FIELD("Item No."));
         }
         field(7; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(8; "Distribute from Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribute from Location Code';
             TableRelation = Location;
         }
         field(9; "Inventory Filter"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Inventory Filter';
         }
         field(16; "Source Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(17; Stored; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Stored';
 
             trigger OnValidate()
@@ -157,6 +168,7 @@ table 5079311 "Distribution Header Purchase"
         }
         field(18; "Purchasers Distribution Ranki."; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchasers Distribution Ranki.';
 
             trigger OnValidate()
@@ -167,22 +179,26 @@ table 5079311 "Distribution Header Purchase"
         }
         field(19; "Purchaser Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(20; "Distribution Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribution Key';
             TableRelation = IF ("Purchasers Distribution Ranki." = CONST(true)) "Branch Ranking";
         }
         field(21; "Qty. of Proposal Lines"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. Of Proposal Lines';
             InitValue = 2;
         }
         field(23; "Distribution Option"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribution Option';
             InitValue = Ranking;
             OptionCaption = 'Proposal,Packing Unit,Ranking,Shop Class';
@@ -208,6 +224,7 @@ table 5079311 "Distribution Header Purchase"
         }
         field(25; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -215,6 +232,7 @@ table 5079311 "Distribution Header Purchase"
         }
         field(26; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
@@ -224,14 +242,17 @@ table 5079311 "Distribution Header Purchase"
         }
         field(50; "Transfer Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer Date';
         }
         field(52; "Transfer Posted"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer Posted';
         }
         field(66; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
@@ -239,15 +260,18 @@ table 5079311 "Distribution Header Purchase"
         }
         field(67; "Distribute Rests"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribute Rests';
         }
         field(500; "Date Filter for Keep in Stock"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date Filter for Keep in Stock';
             Description = 'BEDAV YB 29.11.16 NUR FÜR FILTERPAGE VERWENDEN!!.';
         }
         field(501; "Delete ex. Keep in Stock Qty"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Delete existing Keep in Stock Qty.';
             Description = 'BEDAV YB 29.11.16 NUR FÜR FILTERPAGE VERWENDEN!!.';
         }

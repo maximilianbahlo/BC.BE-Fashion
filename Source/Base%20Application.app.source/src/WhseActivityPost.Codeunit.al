@@ -60,7 +60,7 @@ codeunit 7324 "Whse.-Activity-Post"
     begin
         OnBeforeCode(WhseActivLine, SuppressCommit);
 
-        PostingReference := WhseSetup.GetNextReference;
+        GetPostingReference();
 
         with WhseActivHeader do begin
             WhseActivLine.SetRange("Activity Type", WhseActivLine."Activity Type");
@@ -109,6 +109,7 @@ codeunit 7324 "Whse.-Activity-Post"
                     ItemTrackingRequired := CheckItemTracking(WhseActivLine);
                     InsertTempWhseActivLine(WhseActivLine, ItemTrackingRequired);
                 until WhseActivLine.Next = 0;
+                CheckWhseItemTrackingAgainstSource();
             end;
             NoOfRecords := LineCount;
 
@@ -205,6 +206,18 @@ codeunit 7324 "Whse.-Activity-Post"
         end;
     end;
 
+    local procedure GetPostingReference()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeGetPostingReference(PostingReference, IsHandled);
+        if IsHandled then
+            exit;
+
+        PostingReference := WhseSetup.GetNextReference();
+    end;
+
     local procedure InitSourceDocument()
     var
         SalesLine: Record "Sales Line";
@@ -228,7 +241,7 @@ codeunit 7324 "Whse.-Activity-Post"
                                 else
                                     PurchLine.Validate("Return Qty. to Ship", 0);
                                 PurchLine.Validate("Qty. to Invoice", 0);
-                                PurchLine.Modify();
+                                ModifyPurchaseLine(PurchLine);
                                 OnAfterPurchLineModify(PurchLine);
                             until PurchLine.Next = 0;
 
@@ -251,8 +264,7 @@ codeunit 7324 "Whse.-Activity-Post"
                                 PurchHeader."Vendor Cr. Memo No." := "External Document No.2";
                             ModifyHeader := true;
                         end;
-                        if ModifyHeader then
-                            PurchHeader.Modify();
+                        ModifyPurchaseHeader(PurchHeader, WhseActivHeader, ModifyHeader);
                     end;
                 DATABASE::"Sales Line":
                     begin
@@ -268,7 +280,7 @@ codeunit 7324 "Whse.-Activity-Post"
                                 else
                                     SalesLine.Validate("Return Qty. to Receive", 0);
                                 SalesLine.Validate("Qty. to Invoice", 0);
-                                SalesLine.Modify();
+                                ModifySalesLine(SalesLine);
                                 OnAfterSalesLineModify(SalesLine);
                             until SalesLine.Next = 0;
 
@@ -284,8 +296,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             SalesHeader."External Document No." := "External Document No.";
                             ModifyHeader := true;
                         end;
-                        if ModifyHeader then
-                            SalesHeader.Modify();
+                        ModifySalesHeader(SalesHeader, WhseActivHeader, ModifyHeader);
                     end;
                 DATABASE::"Transfer Line":
                     begin
@@ -297,7 +308,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             repeat
                                 TransLine.Validate("Qty. to Ship", 0);
                                 TransLine.Validate("Qty. to Receive", 0);
-                                TransLine.Modify();
+                                ModifyTransferLine(TransLine);
                                 OnAfterTransLineModify(TransLine);
                             until TransLine.Next = 0;
 
@@ -310,12 +321,50 @@ codeunit 7324 "Whse.-Activity-Post"
                             TransHeader."External Document No." := "External Document No.";
                             ModifyHeader := true;
                         end;
-                        if ModifyHeader then
-                            TransHeader.Modify();
+                        ModifyTransferHeader(TransHeader, WhseActivHeader, ModifyHeader);
                     end;
             end;
 
         OnAfterInitSourceDocument(WhseActivHeader);
+    end;
+
+    local procedure ModifyPurchaseHeader(var PurchaseHeader: Record "Purchase Header"; WarehouseActivityHeader: Record "Warehouse Activity Header"; ModifyHeader: Boolean)
+    begin
+        OnBeforeModifyPurchaseHeader(PurchaseHeader, WarehouseActivityHeader, ModifyHeader);
+        if ModifyHeader then
+            PurchaseHeader.Modify();
+    end;
+
+    local procedure ModifyPurchaseLine(var PurchaseLine: Record "Purchase Line")
+    begin
+        OnBeforeModifyPurchaseLine(PurchaseLine);
+        PurchaseLine.Modify();
+    end;
+
+    local procedure ModifySalesHeader(var SalesHeader: Record "Sales Header"; WarehouseActivityHeader: Record "Warehouse Activity Header"; ModifyHeader: Boolean)
+    begin
+        OnBeforeModifySalesHeader(SalesHeader, WarehouseActivityHeader, ModifyHeader);
+        if ModifyHeader then
+            SalesHeader.Modify();
+    end;
+
+    local procedure ModifySalesLine(var SalesLine: Record "Sales Line")
+    begin
+        OnBeforeModifySalesLine(SalesLine);
+        SalesLine.Modify();
+    end;
+
+    local procedure ModifyTransferHeader(var TransferHeader: Record "Transfer Header"; WarehouseActivityHeader: Record "Warehouse Activity Header"; ModifyHeader: Boolean)
+    begin
+        OnBeforeModifyTransferHeader(TransferHeader, WarehouseActivityHeader, ModifyHeader);
+        if ModifyHeader then
+            TransferHeader.Modify();
+    end;
+
+    local procedure ModifyTransferLine(var TransferLine: Record "Transfer Line")
+    begin
+        OnBeforeModifyTransferLine(TransferLine);
+        TransferLine.Modify();
     end;
 
     local procedure UpdateSourceDocument()
@@ -358,6 +407,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             "Qty. to Handle (Base)" := -"Qty. to Handle (Base)";
                         end;
                         SalesLine.Get("Source Subtype", "Source No.", "Source Line No.");
+                        OnUpdateSourceDocumentOnAfterGetSalesLine(SalesLine, TempWhseActivLine);
                         if "Source Document" = "Source Document"::"Sales Order" then begin
                             SalesLine.Validate("Qty. to Ship", -"Qty. to Handle");
                             SalesLine."Qty. to Ship (Base)" := -"Qty. to Handle (Base)";
@@ -439,6 +489,7 @@ codeunit 7324 "Whse.-Activity-Post"
                             PurchHeader.Ship := true;
                         PurchHeader.Invoice := InvoiceSourceDoc;
                         PurchHeader."Posting from Whse. Ref." := PostingReference;
+                        OnPostSourceDocumentOnBeforePurchPostRun(WhseActivHeader, PurchHeader);
                         PurchPost.Run(PurchHeader);
                         if "Source Document" = "Source Document"::"Purchase Order" then begin
                             PostedSourceType := DATABASE::"Purch. Rcpt. Header";
@@ -461,6 +512,7 @@ codeunit 7324 "Whse.-Activity-Post"
                         SalesHeader.Invoice := InvoiceSourceDoc;
                         SalesHeader."Posting from Whse. Ref." := PostingReference;
                         SalesPost.SetWhseJnlRegisterCU(WhseJnlRegisterLine);
+                        OnPostSourceDocumentOnBeforeSalesPostRun(WhseActivHeader, SalesHeader);
                         SalesPost.Run(SalesHeader);
                         if "Source Document" = "Source Document"::"Sales Order" then begin
                             PostedSourceType := DATABASE::"Sales Shipment Header";
@@ -542,6 +594,8 @@ codeunit 7324 "Whse.-Activity-Post"
                 CreatePostedActivLine(WhseActivLine, PostedInvtPutAwayHeader, PostedInvtPickHeader);
             until WhseActivLine.Next = 0;
         end;
+
+        OnAfterPostWhseActivityLine(WhseActivHeader, WhseActivLine, PostedSourceNo, PostedSourceType, PostedSourceSubType);
     end;
 
     local procedure UpdateWhseActivityLine(var WhseActivLine: Record "Warehouse Activity Line")
@@ -954,6 +1008,21 @@ codeunit 7324 "Whse.-Activity-Post"
         SuppressCommit := NewSuppressCommit;
     end;
 
+    local procedure CheckWhseItemTrackingAgainstSource()
+    var
+        TrackingSpecification: Record "Tracking Specification";
+    begin
+        with TempWhseActivLine do begin
+            Reset();
+            if FindSet() then
+                repeat
+                    TrackingSpecification.CheckItemTrackingQuantity(
+                      "Source Type", "Source Subtype", "Source No.", "Source Line No.",
+                      "Qty. to Handle (Base)", "Qty. to Handle (Base)", true, InvoiceSourceDoc);
+                until Next() = 0;
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCode(var WarehouseActivityLine: Record "Warehouse Activity Line"; var SuppressCommit: Boolean; PrintDoc: Boolean)
     begin
@@ -986,6 +1055,11 @@ codeunit 7324 "Whse.-Activity-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostedInvtPutAwayHeaderInsert(var PostedInvtPutAwayHeader: Record "Posted Invt. Put-Away Header"; WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostWhseActivityLine(WhseActivHeader: Record "Warehouse Activity Header"; var WhseActivLine: Record "Warehouse Activity Line"; PostedSourceNo: Code[20]; PostedSourceType: Integer; PostedSourceSubType: Integer)
     begin
     end;
 
@@ -1031,6 +1105,41 @@ codeunit 7324 "Whse.-Activity-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckItemTracking(var WarehouseActivityLine: Record "Warehouse Activity Line"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPostingReference(var PostReference: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseHeader(var PurchaseHeader: Record "Purchase Header"; WarehouseActivityHeader: Record "Warehouse Activity Header"; var ModifyHeader: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseLine(var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; WarehouseActivityHeader: Record "Warehouse Activity Header"; var ModifyHeader: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifySalesLine(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTransferHeader(var TransferHeader: Record "Transfer Header"; WarehouseActivityHeader: Record "Warehouse Activity Header"; var ModifyHeader: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTransferLine(var TransferLine: Record "Transfer Line")
     begin
     end;
 
@@ -1105,6 +1214,16 @@ codeunit 7324 "Whse.-Activity-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPostSourceDocumentOnBeforePurchPostRun(WarehouseActivityHeader: Record "Warehouse Activity Header"; var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostSourceDocumentOnBeforeSalesPostRun(WarehouseActivityHeader: Record "Warehouse Activity Header"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostWhseActivityLineOnBeforePosting(var WhseActivityHeader: Record "Warehouse Activity Header"; var WhseActivityLine: Record "Warehouse Activity Line"; var PostedSourceNo: Code[20]; var PostedSourceType: Integer; var PostedSourceSubType: Integer; var IsHandled: Boolean)
     begin
     end;
@@ -1126,6 +1245,11 @@ codeunit 7324 "Whse.-Activity-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnUpdateSourceDocumentOnAfterTransLineModify(var TransferLine: Record "Transfer Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateSourceDocumentOnAfterGetSalesLine(var SalesLine: Record "Sales Line"; TempWhseActivLine: Record "Warehouse Activity Line" temporary)
     begin
     end;
 }

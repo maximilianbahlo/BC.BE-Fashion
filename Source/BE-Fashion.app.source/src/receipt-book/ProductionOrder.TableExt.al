@@ -4,6 +4,7 @@ tableextension 5079207 "Production Order Ext" extends "Production Order"
     {
         field(5138661; "Remaining Qty. (Base)"; Decimal)
         {
+
             CalcFormula = Sum ("Prod. Order Line"."Remaining Qty. (Base)" WHERE(Status = FIELD(Status),
                                                                                 "Prod. Order No." = FIELD("No.")));
             Caption = 'Remaining Qty. (Base)';
@@ -14,6 +15,7 @@ tableextension 5079207 "Production Order Ext" extends "Production Order"
         }
         field(5138662; "Finished Qty. (Base)"; Decimal)
         {
+
             CalcFormula = Sum ("Prod. Order Line"."Finished Qty. (Base)" WHERE(Status = FIELD(Status),
                                                                                "Prod. Order No." = FIELD("No.")));
             Caption = 'Finished Qty. (Base)';
@@ -24,11 +26,13 @@ tableextension 5079207 "Production Order Ext" extends "Production Order"
         }
         field(5138663; Split; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Splitted';
             Description = 'FN';
         }
         field(5138664; "Source No. Fashion"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No. Fashion';
             Description = 'FN';
 
@@ -93,6 +97,7 @@ tableextension 5079207 "Production Order Ext" extends "Production Order"
         }
         field(5138665; "Ingredients completed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ingredients completed';
             Description = 'FN';
         }

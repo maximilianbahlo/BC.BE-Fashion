@@ -12,16 +12,19 @@ table 5138697 "Admeasurement Template"
     {
         field(1; "Template Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Name';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30 -> 50';
         }
         field(3; "Gradin Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size Run';
             TableRelation = "Size Runs Total";
 
@@ -33,6 +36,7 @@ table 5138697 "Admeasurement Template"
         }
         field(4; "Gradin Reference Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Reference Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Gradin Size Run"));
 
@@ -44,11 +48,13 @@ table 5138697 "Admeasurement Template"
         }
         field(5; "Template Column Header"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Column Header';
             TableRelation = "Admeas. Column Template".Code;
         }
         field(50000; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'BEDAV USC 30.08.13';
             SubType = Bitmap;

@@ -18,6 +18,8 @@ page 5232639 "Advanced Text Mgt. Lines"
                 ShowCaption = false;
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                 }
             }
         }

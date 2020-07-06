@@ -16,10 +16,12 @@ table 5079390 "Receipt Book"
     {
         field(1; "Receipt Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Receipt Date';
         }
         field(2; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -33,6 +35,7 @@ table 5079390 "Receipt Book"
         }
         field(4; "Vendor/Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor/Customer No.';
             Description = 'FD 17.12.15 Feldname wg. Customer';
             TableRelation = IF ("Vendor/Customer" = CONST(Vendor)) Vendor
@@ -46,6 +49,7 @@ table 5079390 "Receipt Book"
         }
         field(5; Name; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor/Customer No.")));
             Caption = 'Name';
             Editable = false;
@@ -53,6 +57,7 @@ table 5079390 "Receipt Book"
         }
         field(6; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -60,25 +65,30 @@ table 5079390 "Receipt Book"
         }
         field(9; "Qty. Units Of Measure"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. Units Of Measure';
             DecimalPlaces = 0 : 3;
         }
         field(10; "Units Of Measure"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Units Of Measure';
             TableRelation = "Unit of Measure";
         }
         field(11; "Receipt Qty."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Receipt Qty.';
             DecimalPlaces = 0 : 3;
         }
         field(12; Description; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(13; "Hang/Lie Goods"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Hang/Lie Goods';
             InitValue = Lie;
             OptionCaption = 'Hang,Lie';
@@ -86,6 +96,7 @@ table 5079390 "Receipt Book"
         }
         field(15; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,In Process,Finished';
             OptionMembers = Open,"In Process",Finished;
@@ -98,38 +109,46 @@ table 5079390 "Receipt Book"
         }
         field(16; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(28; "Purchaser Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(29; Comment; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
         field(30; "Package Nos."; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Package Nos.';
         }
         field(31; "End Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'End Date';
         }
         field(32; "Shipping Agent Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
         }
         field(33; Costs; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Costs';
         }
         field(34; "Vendor/Customer"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor/Debitor';
             Description = 'USC 13.04.11 Field Name, OptionString';
             OptionCaption = 'Vendor,Customer';
@@ -137,16 +156,19 @@ table 5079390 "Receipt Book"
         }
         field(35; Time; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Time';
             Editable = false;
         }
         field(36; "User ID"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'User ID';
             Editable = false;
         }
         field(37; "Source Document"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Document';
             Description = 'FD 17.12.15 SM';
             OptionCaption = ' ,Purchase Order,Advice,Sales Return Order';
@@ -154,6 +176,7 @@ table 5079390 "Receipt Book"
         }
         field(38; "Source Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
             Description = 'FD 17.12.15 SM';
             TableRelation = IF ("Source Document" = CONST("Purchase Order"),

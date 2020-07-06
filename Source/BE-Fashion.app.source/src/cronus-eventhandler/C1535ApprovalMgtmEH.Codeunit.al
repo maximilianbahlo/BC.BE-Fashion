@@ -5,9 +5,9 @@ codeunit 5407822 C_1535_ApprovalMgtm_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 1535, 'OnSendPurchaseDocForApproval', '', false, false)]
-    local procedure OnSendPurchaseDocForApproval(var PurchaseHeader: Record "Purchase Header")
-    begin
-    end;
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Approvals Mgmt.", 'OnSendPurchaseDocForApproval', '', false, false)]
+    // local procedure OnSendPurchaseDocForApproval(var PurchaseHeader: Record "Purchase Header")
+    // begin
+    // end;
 }
 

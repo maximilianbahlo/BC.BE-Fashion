@@ -9,21 +9,25 @@ table 5079222 "Vendor Oversizes"
     {
         field(1; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(2; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Total";
         }
         field(3; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(4; "Oversize Charge %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Oversize Charge %';
         }
     }

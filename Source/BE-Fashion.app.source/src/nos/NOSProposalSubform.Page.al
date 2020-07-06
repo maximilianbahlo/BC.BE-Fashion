@@ -17,11 +17,15 @@ page 5079375 "NOS Proposal Subform"
                 ShowCaption = false;
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Pos."; "Pos.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Pos.';
                     Editable = false;
 
                     trigger OnValidate()
@@ -31,175 +35,243 @@ page 5079375 "NOS Proposal Subform"
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Caption = 'Item No.';
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field("Lot Code"; "Lot Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     Editable = "Field 1Editable";
                     Style = Strong;
                     StyleExpr = "Field 1Emphasize";
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     Editable = "Field 2Editable";
                     Style = Strong;
                     StyleExpr = "Field 2Emphasize";
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     Editable = "Field 3Editable";
                     Style = Strong;
                     StyleExpr = "Field 3Emphasize";
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     Editable = "Field 4Editable";
                     Style = Strong;
                     StyleExpr = "Field 4Emphasize";
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     Editable = "Field 5Editable";
                     Style = Strong;
                     StyleExpr = "Field 5Emphasize";
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     Editable = "Field 6Editable";
                     Style = Strong;
                     StyleExpr = "Field 6Emphasize";
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     Editable = "Field 7Editable";
                     Style = Strong;
                     StyleExpr = "Field 7Emphasize";
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     Editable = "Field 8Editable";
                     Style = Strong;
                     StyleExpr = "Field 8Emphasize";
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     Editable = "Field 9Editable";
                     Style = Strong;
                     StyleExpr = "Field 9Emphasize";
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     Editable = "Field 10Editable";
                     Style = Strong;
                     StyleExpr = "Field 10Emphasize";
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     Editable = "Field 11Editable";
                     Style = Strong;
                     StyleExpr = "Field 11Emphasize";
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     Editable = "Field 12Editable";
                     Style = Strong;
                     StyleExpr = "Field 12Emphasize";
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     Editable = "Field 13Editable";
                     Style = Strong;
                     StyleExpr = "Field 13Emphasize";
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     Editable = "Field 14Editable";
                     Style = Strong;
                     StyleExpr = "Field 14Emphasize";
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     Editable = "Field 15Editable";
                     Style = Strong;
                     StyleExpr = "Field 15Emphasize";
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     Editable = "Field 16Editable";
                     Style = Strong;
                     StyleExpr = "Field 16Emphasize";
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     Editable = "Field 17Editable";
                     Style = Strong;
                     StyleExpr = "Field 17Emphasize";
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     Editable = "Field 18Editable";
                     Style = Strong;
                     StyleExpr = "Field 18Emphasize";
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     Editable = "Field 19Editable";
                     Style = Strong;
                     StyleExpr = "Field 19Emphasize";
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     Editable = "Field 20Editable";
                     Style = Strong;
                     StyleExpr = "Field 20Emphasize";
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity.';
                 }
                 field("Unit Cost"; "Unit Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost.';
                 }
                 field("Unit Price"; "Unit Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price.';
                 }
                 field("Gross Sales Price"; "Gross Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Sales Price.';
                 }
                 field("Unit Cost Amount"; "Unit Cost Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost Amount.';
                 }
                 field("Whole Sales Amount"; "Whole Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Whole Sales Amount.';
                 }
                 field("Gross Sales Amount"; "Gross Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Sales Amount.';
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                 }
             }
         }

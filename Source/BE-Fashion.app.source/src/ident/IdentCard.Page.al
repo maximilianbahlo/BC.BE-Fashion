@@ -19,75 +19,113 @@ page 5079438 "Ident Card"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Editable = false;
                     TableRelation = "Ident Card";
                 }
                 field("Ident Numbers Type"; "Ident Numbers Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ident Numbers Type.';
                     Editable = false;
                 }
                 field("Main Ident No."; "Main Ident No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main Ident No.';
                     Editable = false;
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Editable = false;
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                     Editable = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Variant Code.';
                     Editable = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                     Visible = true;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Campaign No."; "Campaign No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Campaign No.';
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                 }
                 field(Division; Division)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Division.';
                 }
                 field("Main Waregroup"; "Main Waregroup")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main Waregroup.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
             }
             group(Dimensions)
@@ -95,51 +133,71 @@ page 5079438 "Ident Card"
                 Caption = 'Dimensions';
                 field(FDim1; FDim1)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = DimCaption_G[1];
                     Editable = false;
                 }
                 field(FDim2; FDim2)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = DimCaption_G[2];
                     Editable = false;
                 }
                 field(FDim3; FDim3)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 3.';
                     CaptionClass = DimCaption_G[3];
                     Editable = false;
                 }
                 field(FDim4; FDim4)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 4.';
                     CaptionClass = DimCaption_G[4];
                     Editable = false;
                 }
                 field(FDim5; FDim5)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 5.';
                     CaptionClass = DimCaption_G[5];
                     Editable = false;
                 }
                 field(FDim6; FDim6)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 6.';
                     CaptionClass = DimCaption_G[6];
                     Editable = false;
                 }
                 field(FDim7; FDim7)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 7.';
                     CaptionClass = DimCaption_G[7];
                     Editable = false;
                 }
                 field(FDim8; FDim8)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 8.';
                     CaptionClass = DimCaption_G[8];
                     Editable = false;
                 }
                 field(FDim9; FDim9)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 9.';
                     CaptionClass = DimCaption_G[9];
                     Editable = false;
                 }
                 field(FDim10; FDim10)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 10.';
                     CaptionClass = DimCaption_G[10];
                     Editable = false;
                 }
@@ -149,10 +207,12 @@ page 5079438 "Ident Card"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -167,7 +227,9 @@ page 5079438 "Ident Card"
                 Caption = '&Identnumber';
                 action("&Statistics")
                 {
+                    ApplicationArea = All;
                     Caption = '&Statistics';
+                    Tooltip = 'Statistics';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -182,7 +244,9 @@ page 5079438 "Ident Card"
                     Image = Entries;
                     action("&Remaining Quantity")
                     {
+                        ApplicationArea = All;
                         Caption = '&Remaining Quantity';
+                        Tooltip = 'Remaining Quantity';
                         Image = ItemLedger;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -194,7 +258,9 @@ page 5079438 "Ident Card"
                     }
                     action("&All Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&All Entries';
+                        Tooltip = 'All Entries';
                         Image = ItemLedger;
                         Promoted = true;
                         PromotedCategory = Process;

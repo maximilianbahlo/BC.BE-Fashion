@@ -14,70 +14,110 @@ page 5232563 "Advice Lines"
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Posted Whse. Receipt No."; "Posted Whse. Receipt No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posted Whse. Receipt No.';
                 }
                 field("Posted Whse. Receipt Line No."; "Posted Whse. Receipt Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posted Whse. Receipt Line No.';
                 }
                 field("Source No."; "Source No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
                 }
                 field("Source Line No."; "Source Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Line No.';
                 }
                 field("Expected Receipt Date"; "Expected Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Receipt Date.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Variant Code.';
                     Visible = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     BlankZero = true;
                 }
                 field("EAN-Code"; "EAN-Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EAN-Code.';
                     Visible = false;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Quantity Received Total"; "Quantity Received Total")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Received Total.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Outstanding Quantity"; "Outstanding Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Style = Strong;
@@ -85,23 +125,33 @@ page 5232563 "Advice Lines"
                 }
                 field("Not orderd"; "Not orderd")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item was not ordered.';
                 }
                 field("Purch. Order Outst. Quantity"; "Purch. Order Outst. Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purch. Order Outst. Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity (Order)"; "Quantity (Order)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity (Order).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field(Canceled; Canceled)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the line is canceled.';
                     Editable = false;
                 }
                 field("Canceled Qty."; "Canceled Qty.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the cancelled quantity.';
                     Editable = false;
                 }
             }
@@ -110,10 +160,12 @@ page 5232563 "Advice Lines"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -128,7 +180,9 @@ page 5232563 "Advice Lines"
                 Caption = 'Avis';
                 action(Advice)
                 {
+                    ApplicationArea = All;
                     Caption = 'Advice';
+                    Tooltip = 'Advice';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;

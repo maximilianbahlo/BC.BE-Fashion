@@ -213,6 +213,7 @@ report 5407613 "Short Term Profit"
                     Caption = 'Evaluation Period';
                     field(From; StartDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
 
                         trigger OnValidate()
@@ -223,6 +224,7 @@ report 5407613 "Short Term Profit"
                     }
                     field("To"; EndDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'To';
 
                         trigger OnValidate()
@@ -237,6 +239,7 @@ report 5407613 "Short Term Profit"
                     Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -258,6 +261,7 @@ report 5407613 "Short Term Profit"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -279,6 +283,7 @@ report 5407613 "Short Term Profit"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -300,6 +305,7 @@ report 5407613 "Short Term Profit"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -321,6 +327,7 @@ report 5407613 "Short Term Profit"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -342,6 +349,7 @@ report 5407613 "Short Term Profit"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -363,6 +371,7 @@ report 5407613 "Short Term Profit"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -384,6 +393,7 @@ report 5407613 "Short Term Profit"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean

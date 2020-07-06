@@ -105,7 +105,7 @@ codeunit 5079200 "Fashion Initialize"
     var
         NoSeries_LT: Record "No. Series";
         NoSeriesLine_LT: Record "No. Series Line";
-        PrintjobTxt: Label 'Printjob';
+        PrintjobTxt: Label 'LabelPrintJob';
     begin
         FashionSetup_GT."Group Ident Nos." := GIDNOTxt;
         if not NoSeries_LT.Get(GIDNOTxt) then begin
@@ -172,7 +172,7 @@ codeunit 5079200 "Fashion Initialize"
             NoSeriesLine_LT.Insert();
         end;
 
-        FashionSetup_GT.Printjobs := PrintjobTxt;
+        FashionSetup_GT."Label Print Job Nos." := PrintjobTxt;
         if not NoSeries_LT.Get(PrintjobTxt) then begin
             NoSeries_LT.Init();
             NoSeries_LT.Code := PrintjobTxt;

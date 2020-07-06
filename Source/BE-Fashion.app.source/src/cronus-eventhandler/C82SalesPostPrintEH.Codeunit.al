@@ -4,7 +4,7 @@ codeunit 5407839 C_82_SalesPostPrint_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 82, 'OnBeforeConfirmPost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post + Print", 'OnBeforeConfirmPost', '', false, false)]
     local procedure OnBeforeConfirmPost_FN(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean; var SendReportAsEmail: Boolean; var DefaultOption: Integer)
     var
         SalesPostPrintFN_LC: Codeunit "Sales-Post + Print FN";

@@ -17,29 +17,39 @@ page 5138674 "Calculation Lines Subform"
                 ShowCaption = false;
                 field("Row No."; "Row No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Row No.';
                     Caption = 'Line no.';
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
                 field("Row Description"; "Row Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Row Description.';
                     Caption = 'Line Description';
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }
                 field(Totaling; Totaling)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Totaling.';
                     Caption = 'Summary';
                     Style = Strong;
                     StyleExpr = TotalingEmphasize;
                 }
                 field("Comment from Template"; "Comment from Template")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Comment from Template.';
                     Caption = 'Comment from template';
                     Visible = false;
                 }
                 field("Calculation 1"; "Calculation 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation 1.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[1];
                     Editable = "Calculation 1Editable";
@@ -53,6 +63,8 @@ page 5138674 "Calculation Lines Subform"
                 }
                 field("Calculation 2"; "Calculation 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation 2.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[2];
                     Editable = "Calculation 2Editable";
@@ -66,6 +78,8 @@ page 5138674 "Calculation Lines Subform"
                 }
                 field("Calculation 3"; "Calculation 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation 3.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[3];
                     Editable = "Calculation 3Editable";
@@ -79,6 +93,8 @@ page 5138674 "Calculation Lines Subform"
                 }
                 field("Calculation 4"; "Calculation 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation 4.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[4];
                     Editable = "Calculation 4Editable";
@@ -93,6 +109,8 @@ page 5138674 "Calculation Lines Subform"
                 }
                 field("Calculation 5"; "Calculation 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation 5.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[5];
                     Editable = "Calculation 5Editable";
@@ -107,16 +125,22 @@ page 5138674 "Calculation Lines Subform"
                 }
                 field(Uncalculated; Uncalculated)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Uncalculated.';
                     Caption = 'Warning';
                     Editable = false;
                 }
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Style = Strong;
                     StyleExpr = "Line TypeEmphasize";
                 }
                 field("Amount / %"; "Amount / %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount / %.';
                     BlankZero = true;
                     Caption = 'Amount / %';
                     Style = Strong;
@@ -124,6 +148,8 @@ page 5138674 "Calculation Lines Subform"
                 }
                 field(Currency; Currency)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency.';
                     Caption = 'Currency';
 
                     trigger OnValidate()
@@ -133,6 +159,8 @@ page 5138674 "Calculation Lines Subform"
                 }
                 field("Currency Factor"; "Currency Factor")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Factor.';
                     BlankZero = true;
                     Caption = 'Currency rate';
 
@@ -143,30 +171,46 @@ page 5138674 "Calculation Lines Subform"
                 }
                 field("Target Value"; "Target Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Target Value.';
                     BlankZero = true;
                 }
                 field("Target Value Comment"; "Target Value Comment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Target Value Comment.';
                     Style = Strong;
                     StyleExpr = "Target Value CommentEmphasize";
                 }
                 field("Sales Type"; "Sales Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Type.';
                 }
                 field("Sales Code"; "Sales Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Code.';
                 }
                 field("For Calc.List is Purch Price"; "For Calc.List is Purch Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the For Calc.List is Purch Price.';
                 }
                 field("For Calc.List is Sales Price"; "For Calc.List is Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the For Calc.List is Sales Price.';
                 }
                 field("For Calc.List is GrSales Price"; "For Calc.List is GrSales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the For Calc.List is GrSales Price.';
                 }
                 field("For Calc.List is Margin"; "For Calc.List is Margin")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the For Calc.List is Margin.';
                 }
             }
         }

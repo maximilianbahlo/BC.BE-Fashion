@@ -10,18 +10,21 @@ table 5407714 "EDI Partner Season Conversion"
     {
         field(1; "EDI Partner Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             NotBlank = true;
             TableRelation = "EDI Partner";
         }
         field(2; "Season Code (int.)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code (int.)';
             NotBlank = true;
             TableRelation = Season;
         }
         field(4; "EDI Partner Season Code"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Season Code';
         }
     }

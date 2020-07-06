@@ -567,7 +567,7 @@ codeunit 5079252 "Price Management Mgt."
                 PriceManagementLine_LT.SetRange("Colour Code", ColoursAssigned_LT."Colour Code");
                 if PriceManagementLine_LT.FindFirst() then
                     Error(ItemIsAlreadyInAnotherPriceManagementDocumentMsg, Item_PT."No.", PriceManagementLine_LT."Document No.", PriceManagementLine_LT."Line No.");
-                
+
             until ColoursAssigned_LT.Next() = 0
         else
             if PriceManagementLine_LT.FindFirst() then
@@ -849,7 +849,7 @@ codeunit 5079252 "Price Management Mgt."
         MatrixBuffer_PTT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
         MatrixBuffer_PTT.SetRange(Colour, PriceMgtDetailLine_PT."Colour Code");
         MatrixBuffer_PTT.SetRange("Description 3", SizeRunGroup_P);
-        MatrixBuffer_PTT.SetRange("Source Subtype", MatrixBuffer_PTT."Source Subtype"::"2");
+        MatrixBuffer_PTT.SetRange("Source Subtype", 2);
         if not MatrixBuffer_PTT.FindSet(true, false) then begin
             ColoursAssigned_LT.Get(PriceMgtDetailLine_PT."Item No.", PriceMgtDetailLine_PT."Colour Code");
             MatrixBuffer_PTT.Init();
@@ -857,7 +857,7 @@ codeunit 5079252 "Price Management Mgt."
             MatrixBuffer_PTT."Entry No." := EntryNo_P;
             MatrixBuffer_PTT.Description := ColourTxt + ColoursAssigned_LT."Colour Description";
             MatrixBuffer_PTT."Description 3" := SizeRunGroup_P;
-            MatrixBuffer_PTT."Source Subtype" := MatrixBuffer_PTT."Source Subtype"::"2";
+            MatrixBuffer_PTT."Source Subtype" := 2;
             MatrixBuffer_PTT."Line Type" := MatrixBuffer_PTT."Line Type"::Price;
             MatrixBuffer_PTT."Item No." := PriceMgtDetailLine_PT."Item No.";
             MatrixBuffer_PTT.Colour := PriceMgtDetailLine_PT."Colour Code";
@@ -879,7 +879,7 @@ codeunit 5079252 "Price Management Mgt."
         MatrixBuffer_PTT.SetRange(Colour, PriceMgtDetailLine_PT."Colour Code");
         MatrixBuffer_PTT.SetRange("Description 3", SizeRunGroup_P);
         MatrixBuffer_PTT.SetRange("Size Run", PriceMgtDetailLine_PT."Size Run");
-        MatrixBuffer_PTT.SetRange("Source Subtype", MatrixBuffer_PTT."Source Subtype"::"0");
+        MatrixBuffer_PTT.SetRange("Source Subtype", 0);
         if MatrixBuffer_PTT.FindSet(true, false) then begin
             SetSizePrice(MatrixBuffer_PTT, PriceMgtDetailLine_PT);
             MatrixBuffer_PTT.Modify();
@@ -891,7 +891,7 @@ codeunit 5079252 "Price Management Mgt."
             MatrixBuffer_PTT.Description := OldPriceTxt;
             MatrixBuffer_PTT."Description 2" := PriceMgtDetailLine_PT."Size Run";
             MatrixBuffer_PTT."Description 3" := SizeRunGroup_P;
-            MatrixBuffer_PTT."Source Subtype" := MatrixBuffer_PTT."Source Subtype"::"0";  // old price line
+            MatrixBuffer_PTT."Source Subtype" := 0;  // old price line
             MatrixBuffer_PTT."Line Type" := MatrixBuffer_PTT."Line Type"::Price;
             MatrixBuffer_PTT."Item No." := PriceMgtDetailLine_PT."Item No.";
             MatrixBuffer_PTT.Colour := PriceMgtDetailLine_PT."Colour Code";
@@ -914,7 +914,7 @@ codeunit 5079252 "Price Management Mgt."
         MatrixBuffer_PTT.SetRange(Colour, PriceMgtDetailLine_PT."Colour Code");
         MatrixBuffer_PTT.SetRange("Description 3", SizeRunGroup_P);
         MatrixBuffer_PTT.SetRange("Size Run", PriceMgtDetailLine_PT."Size Run");
-        MatrixBuffer_PTT.SetRange("Source Subtype", MatrixBuffer_PTT."Source Subtype"::"1");
+        MatrixBuffer_PTT.SetRange("Source Subtype", 1);
         if MatrixBuffer_PTT.FindSet(true, false) then begin
             SetSizePrice(MatrixBuffer_PTT, PriceMgtDetailLine_PT);
             MatrixBuffer_PTT.Modify();
@@ -926,7 +926,7 @@ codeunit 5079252 "Price Management Mgt."
             MatrixBuffer_PTT.Description := NewPriceTxt;
             MatrixBuffer_PTT."Description 2" := PriceMgtDetailLine_PT."Size Run";
             MatrixBuffer_PTT."Description 3" := SizeRunGroup_P;
-            MatrixBuffer_PTT."Source Subtype" := MatrixBuffer_PTT."Source Subtype"::"1";  // new price line
+            MatrixBuffer_PTT."Source Subtype" := 1;  // new price line
             MatrixBuffer_PTT."Line Type" := MatrixBuffer_PTT."Line Type"::Price;
             MatrixBuffer_PTT."Item No." := PriceMgtDetailLine_PT."Item No.";
             MatrixBuffer_PTT.Colour := PriceMgtDetailLine_PT."Colour Code";
@@ -949,7 +949,7 @@ codeunit 5079252 "Price Management Mgt."
         MatrixBuffer_PTT.SetRange(Colour, PriceMgtDetailLine_PT."Colour Code");
         MatrixBuffer_PTT.SetRange("Description 3", SizeRunGroup_P);
         MatrixBuffer_PTT.SetRange("Size Run", PriceMgtDetailLine_PT."Size Run");
-        MatrixBuffer_PTT.SetRange("Source Subtype", MatrixBuffer_PTT."Source Subtype"::"3");
+        MatrixBuffer_PTT.SetRange("Source Subtype", 3);
         if not MatrixBuffer_PTT.FindSet(true, false) then begin
             ColoursAssigned_LT.Get(PriceMgtDetailLine_PT."Item No.", PriceMgtDetailLine_PT."Colour Code");
             MatrixBuffer_PTT.Init();
@@ -957,7 +957,7 @@ codeunit 5079252 "Price Management Mgt."
             MatrixBuffer_PTT."Entry No." := EntryNo_P;
             MatrixBuffer_PTT.Description := '';
             MatrixBuffer_PTT."Description 3" := SizeRunGroup_P;
-            MatrixBuffer_PTT."Source Subtype" := MatrixBuffer_PTT."Source Subtype"::"3";  // Footer
+            MatrixBuffer_PTT."Source Subtype" := 3;  // Footer
             MatrixBuffer_PTT."Line Type" := MatrixBuffer_PTT."Line Type"::Price;
             MatrixBuffer_PTT."Item No." := PriceMgtDetailLine_PT."Item No.";
             MatrixBuffer_PTT.Colour := PriceMgtDetailLine_PT."Colour Code";
@@ -995,10 +995,10 @@ codeunit 5079252 "Price Management Mgt."
                 if SizesAssigned_LT.Size = PriceMgtDetailLine_PT."Size Code" then begin
                     Clear(MatrixMgt_LC);
                     FieldRef_L := RecRef_LTR.Field(FieldNo_L);
-                    if MatrixBuffer_PTT."Source Subtype" = MatrixBuffer_PTT."Source Subtype"::"0" then
+                    if MatrixBuffer_PTT."Source Subtype" = 0 then
                         Value_L := Format(PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)")
                     else
-                        if MatrixBuffer_PTT."Source Subtype" = MatrixBuffer_PTT."Source Subtype"::"1" then
+                        if MatrixBuffer_PTT."Source Subtype" = 1 then
                             Value_L := Format(PriceMgtDetailLine_PT."New Gross Sales Price (LCY)");
                     MatrixMgt_LC.FormatValue(Value_L, false);
                     FieldRef_L.Value(Value_L);
@@ -1024,7 +1024,7 @@ codeunit 5079252 "Price Management Mgt."
         MatrixBuffer_PTT.Reset();
         MatrixBuffer_PTT.SetRange("Line Type", MatrixBuffer_PTT."Line Type"::Price);
         MatrixBuffer_PTT.SetRange("Line Modified", true);
-        MatrixBuffer_PTT.SetRange("Source Subtype", MatrixBuffer_PTT."Source Subtype"::"1");
+        MatrixBuffer_PTT.SetRange("Source Subtype", 1);
         if MatrixBuffer_PTT.FindSet() then
             repeat
                 RecRef_LTR.GetTable(MatrixBuffer_PTT);
@@ -1051,14 +1051,14 @@ codeunit 5079252 "Price Management Mgt."
                                 RecalcDetailLine(PriceMgtDetailLine2_LT, PriceMgtLine_PT);
                                 PriceMgtDetailLine2_LT.Modify();
                             end else
-                                Error(StrSubstNo(ItemVariantNotFoundErr,
+                                Error(ItemVariantNotFoundErr,
                                                  MatrixBuffer_PTT."Item No.",
                                                  SizesAssigned_LT.FieldCaption("Size Run"),
                                                  MatrixBuffer_PTT."Size Run",
                                                  SizesAssigned_LT.FieldCaption(Size),
                                                  SizesAssigned_LT.Size,
                                                  MatrixBuffer_PTT.FieldCaption(Colour),
-                                                 MatrixBuffer_PTT.Colour));
+                                                 MatrixBuffer_PTT.Colour);
                         end;
                         FieldNo_L := FieldNo_L + 1;
                     until SizesAssigned_LT.Next() = 0;

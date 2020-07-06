@@ -13,6 +13,7 @@ table 5407837 "Collective Invoice List Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -27,10 +28,12 @@ table 5407837 "Collective Invoice List Header"
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Association No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Association No.';
 
             trigger OnValidate()
@@ -40,6 +43,7 @@ table 5407837 "Collective Invoice List Header"
         }
         field(4; "Date Filter"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Date Filter';
 
             trigger OnValidate()
@@ -57,20 +61,24 @@ table 5407837 "Collective Invoice List Header"
         }
         field(5; "No. Series"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             TableRelation = "No. Series";
         }
         field(6; "Bill-to Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Bill-to Customer No.';
             TableRelation = Customer;
         }
         field(10; "Document Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Date';
         }
         field(100; Canceled; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Canceled';
 
             trigger OnValidate()
@@ -86,16 +94,19 @@ table 5407837 "Collective Invoice List Header"
         }
         field(101; "Cancel DateTime"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Cancel DateTime';
         }
         field(102; "Cancel User ID"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Cancel User ID';
         }
         field(150; Status; Option)
         {
+
             Caption = 'Status';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
         }

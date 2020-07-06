@@ -12,12 +12,14 @@ table 5079208 "Sizes Assigned"
     {
         field(1; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             NotBlank = true;
             TableRelation = "Size Runs Total";
         }
         field(2; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             NotBlank = true;
             TableRelation = "Sizes Total";
@@ -39,29 +41,35 @@ table 5079208 "Sizes Assigned"
         }
         field(3; Sequence; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
         field(4; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(12; "Statistic Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Statistic Size Run';
             TableRelation = "Size Runs Total";
         }
         field(13; "Statistic Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Statistic Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Statistic Size Run"));
         }
         field(20; "Print Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Print Size';
             Description = 'BEDAV USC 20.05.14';
         }
         field(65200; "Capture Disabled"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Capture Disabled';
             Description = 'Fashion EKM';
 
@@ -72,12 +80,14 @@ table 5079208 "Sizes Assigned"
         }
         field(65201; "Size Run Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Group';
             Description = 'Fashion EKM';
             TableRelation = "Size Run Group";
         }
         field(65202; "Short Description"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Short Description';
             Description = 'Fashion EKM';
         }
@@ -154,7 +164,7 @@ table 5079208 "Sizes Assigned"
                     SizesAssigned_LT.SetRange("Size Run", SizesAssigned_PT."Size Run");
                     Cnt_L := 40;
                     if SizesAssigned_LT.Count() >= Cnt_L then
-                        Error(StrSubstNo(CannotAssignMoreErr, Cnt_L, SizesErr));
+                        Error(CannotAssignMoreErr, Cnt_L, SizesErr);
                 end;
         end;
         // ...FN ROP 07.06.18

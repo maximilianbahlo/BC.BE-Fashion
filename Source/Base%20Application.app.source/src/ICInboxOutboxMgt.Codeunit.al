@@ -881,7 +881,13 @@ codeunit 427 ICInboxOutboxMgt
         HandledICInboxPurchHeader: Record "Handled IC Inbox Purch. Header";
         HandledICInboxPurchLine: Record "Handled IC Inbox Purch. Line";
         DimensionSetIDArr: array[10] of Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreatePurchDocument(ICInboxPurchHeader, ReplacePostingDate, PostingDate, IsHandled);
+        if IsHandled then
+            exit;
+
         with ICInboxPurchHeader do begin
             PurchHeader.Init();
             PurchHeader."No." := '';
@@ -1914,7 +1920,7 @@ codeunit 427 ICInboxOutboxMgt
                 ICPartner.Get(ICInboxTrans."IC Partner Code");
             end;
         if ICPartner."Customer No." = '' then
-            Error(Text001, ICPartner.TableCaption, ICPartner.Code, Customer.TableCaption);
+            Error(Text001, ICPartner.TableCaption, ICPartner.Code, Customer.TableCaption, ICOutboxPurchHeader."IC Partner Code");
 
         with ICInboxSalesHeader do begin
             "IC Transaction No." := ICInboxTrans."Transaction No.";
@@ -2320,7 +2326,13 @@ codeunit 427 ICInboxOutboxMgt
         ICPartner: Record "IC Partner";
         ItemCrossReference: Record "Item Cross Reference";
         GLAccount: Record "G/L Account";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdatePurchLineICPartnerReference(PurchaseLine, PurchaseHeader, ICInboxPurchLine, IsHandled);
+        if IsHandled then
+            exit;
+
         with ICInboxPurchLine do
             if ("IC Partner Ref. Type" <> "IC Partner Ref. Type"::"G/L Account") and
                ("IC Partner Ref. Type" <> 0) and
@@ -2630,6 +2642,11 @@ codeunit 427 ICInboxOutboxMgt
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePurchLineICPartnerReference(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; ICInboxPurchLine: Record "IC Inbox Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCreateOutboxPurchDocTransOnAfterICOutBoxPurchLineInsert(var ICOutboxPurchaseLine: Record "IC Outbox Purchase Line"; PurchaseLine: Record "Purchase Line")
     begin
     end;
@@ -2736,6 +2753,11 @@ codeunit 427 ICInboxOutboxMgt
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterICOutBoxSalesHeaderTransferFields(var ICOutboxSalesHeader: Record "IC Outbox Sales Header"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePurchDocument(ICInboxPurchaseHeader: Record "IC Inbox Purchase Header"; ReplacePostingDate: Boolean; PostingDate: Date; var IsHandled: Boolean)
     begin
     end;
 

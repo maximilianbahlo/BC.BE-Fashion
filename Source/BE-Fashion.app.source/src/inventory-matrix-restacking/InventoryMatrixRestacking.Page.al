@@ -19,31 +19,45 @@ page 5407804 "Inventory Matrix Restacking"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                         Editable = false;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Editable = false;
                     }
                     field("Item Category Code"; "Item Category Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Category Code.';
                         Editable = false;
                     }
                     field("Vendor No."; "Vendor No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor No.';
                         Editable = false;
                     }
                     field("Vendor Item No."; "Vendor Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Item No.';
                         Editable = false;
                     }
                     field("Lines Existing"; LinesExisting_G)
                     {
-                        Caption = 'Zeilen vorhanden (F9)';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if lines are existing.';
+                        Caption = 'Lines Existing (F9)';
                         Editable = false;
                     }
                     field("Restacking Quantity"; Restacking_Quantity)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Restacking Quantity.';
                         Caption = 'Current Quantity';
 
                         trigger OnValidate()
@@ -57,6 +71,8 @@ page 5407804 "Inventory Matrix Restacking"
                     ShowCaption = false;
                     field("Colour Filter Text"; ColourFilterText_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Filter.';
                         Caption = 'Colourfilter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -84,6 +100,8 @@ page 5407804 "Inventory Matrix Restacking"
                     }
                     field("Size Run Filter Text"; SizeRunFilterText_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run Filter.';
                         Caption = 'Size Run Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -112,6 +130,8 @@ page 5407804 "Inventory Matrix Restacking"
                     }
                     field("Date Filter Text"; DateFilterText_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for Purchase Orders.';
                         Caption = 'Date Filter Purchase Orders';
 
                         trigger OnValidate()
@@ -124,13 +144,19 @@ page 5407804 "Inventory Matrix Restacking"
                     }
                     field("Show Inventory"; ShowInventory_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the inventory will be shown.';
                         Caption = 'Inventory';
                     }
                     field(Inventory; Inventory)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                     }
                     field("Show Sale"; ShowSale_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the sales will be shown.';
                         Caption = 'Sale';
 
                         trigger OnValidate()
@@ -140,9 +166,13 @@ page 5407804 "Inventory Matrix Restacking"
                     }
                     field("Sales (Qty.)"; "Sales (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of sales.';
                     }
                     field("Show Purchase Order"; ShowPurchaseOrder_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if purchase orders will be shown.';
                         Caption = 'Purchase Order';
 
                         trigger OnValidate()
@@ -152,11 +182,14 @@ page 5407804 "Inventory Matrix Restacking"
                     }
                     field("Qty. on Purch. Order"; "Qty. on Purch. Order")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity in purchase orders.';
                     }
                 }
             }
             part(MatrixSub; "Inventory MatrixSub Restacking")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("No.");
             }
             group(Lieferdaten)
@@ -166,22 +199,30 @@ page 5407804 "Inventory Matrix Restacking"
                     ShowCaption = false;
                     field("First Shipment"; FirstShipment)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the date of the First Shipment.';
                         Caption = 'First Shipment';
                         Editable = false;
                     }
                     field("First Shipped Qty."; FirstShippedQty)
                     {
-                        Caption = 'Qty. Firt Shipment';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of the First Shipment.';
+                        Caption = 'Qty. First Shipment';
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                     }
                     field("Last Shipment"; LastShipment)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the date of the Last Shipment.';
                         Caption = 'Last Shipment';
                         Editable = false;
                     }
                     field("Last Shipped Qty."; LastShippedQty)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity of the Last Shipment.';
                         Caption = 'Qty. Last Shipment';
                         DecimalPlaces = 0 : 2;
                         Editable = false;
@@ -192,11 +233,15 @@ page 5407804 "Inventory Matrix Restacking"
                     ShowCaption = false;
                     field("Next Shipment"; NextShipment)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the date of the Next Shipment.';
                         Caption = 'Next Shipment';
                         Editable = false;
                     }
                     field("Purch Qty."; PurchQty)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity of the Next Shipment.';
                         Caption = 'Qty. Next Shipment';
                         DecimalPlaces = 0 : 2;
                         Editable = false;
@@ -208,19 +253,22 @@ page 5407804 "Inventory Matrix Restacking"
         {
             // part(AttachmentPreviewPart; "Attachment Preview Part")
             // {
+            //    ApplicationArea = All;
             //     Caption = 'Preview';
             //     Provider = MatrixSub;
             //     SubPageLink = "Item Filter" = FIELD("Item No."),
             //                   "Colour Filter" = FIELD(Colour);
             // }
-            part(ItemPicturePart; "Item Picture")
+            part(ItemPicturePart; "Item Picture Part")
             {
+                ApplicationArea = All;
                 Provider = MatrixSub;
                 SubPageLink = "No." = FIELD("Item No.");
                 SubPageView = SORTING("No.");
             }
             part(Control5079240; "Fashion Item Detail Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("No."),
                               "Date Filter" = FIELD("Date Filter"),
                               "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
@@ -241,7 +289,9 @@ page 5407804 "Inventory Matrix Restacking"
         {
             action(UpdateMatrixAction)
             {
+                ApplicationArea = All;
                 Caption = 'Update Inventory Matrix';
+                Tooltip = 'Update Inventory Matrix';
                 Image = Refresh;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -254,7 +304,9 @@ page 5407804 "Inventory Matrix Restacking"
             }
             action(Statistics)
             {
+                ApplicationArea = All;
                 Caption = 'Statistics';
+                Tooltip = 'Statistics';
                 Image = Statistics;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -274,7 +326,9 @@ page 5407804 "Inventory Matrix Restacking"
                 Caption = 'Release';
                 action(ReleasePrint)
                 {
+                    ApplicationArea = All;
                     Caption = 'Release and Print';
+                    Tooltip = 'Release and Print';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -293,7 +347,9 @@ page 5407804 "Inventory Matrix Restacking"
                 }
                 action(ReleaseMail)
                 {
+                    ApplicationArea = All;
                     Caption = 'Release and Send Mail';
+                    Tooltip = 'Release and Send Mail';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -316,7 +372,9 @@ page 5407804 "Inventory Matrix Restacking"
         {
             action(RegRestocking)
             {
+                ApplicationArea = All;
                 Caption = 'reg. Restockings';
+                Tooltip = 'Show Reg. Inv. Restacking Lines';
                 Image = RegisteredDocs;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -337,7 +395,9 @@ page 5407804 "Inventory Matrix Restacking"
         {
             action(Preview)
             {
+                ApplicationArea = All;
                 Caption = 'Preview';
+                Tooltip = 'Preview';
                 Image = "Report";
                 Promoted = true;
                 PromotedCategory = "Report";

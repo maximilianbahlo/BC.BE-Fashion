@@ -6,9 +6,11 @@ table 5079232 "Job Queue Statistic Field No."
     {
         field(1; "Queue Code"; Code[10])
         {
+            DataClassification = CustomerContent;
         }
         field(2; "Field No."; Integer)
         {
+            DataClassification = CustomerContent;
         }
     }
 

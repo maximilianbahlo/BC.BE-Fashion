@@ -8,7 +8,7 @@ codeunit 5407832 T_352_DefaultDimension_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 352, 'OnAfterUpdateGlobalDimCode', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Default Dimension", 'OnAfterUpdateGlobalDimCode', '', false, false)]
     local procedure OnAfterUpdateGlobalDimCode_FN(GlobalDimCodeNo: Integer; TableID: Integer; AccNo: Code[20]; NewDimValue: Code[20])
     var
         GlobalDimensionFunctions_LC: Codeunit "Global Dimension Functions";

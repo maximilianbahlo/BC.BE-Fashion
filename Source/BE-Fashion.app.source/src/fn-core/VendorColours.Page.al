@@ -16,23 +16,34 @@ page 5079214 "Vendor Colours"
                 // ShowCaption = false;
                 field("Vendor No."; "Vendor No.")
                 {
-                    // Visible = false;
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Colour Code"; "Vendor Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Colour Code.';
                 }
                 field("Vendor Colour Description"; "Vendor Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Colour Description.';
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                     Visible = (NOT UseVendorColourInternal_G);
                 }
                 field("Edit Statistic Colour Code"; "Edit Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Edit Statistic Colour Code.';
                     Visible = UseVendorColourInternal_G;
 
                     trigger OnValidate()
@@ -42,6 +53,8 @@ page 5079214 "Vendor Colours"
                 }
                 field("Statistic Colour Description"; "Statistic Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Description.';
                     Visible = UseVendorColourInternal_G;
                 }
             }
@@ -50,10 +63,12 @@ page 5079214 "Vendor Colours"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

@@ -15,24 +15,35 @@ page 5079342 "Material Card"
                 Caption = 'General';
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                     Importance = Promoted;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Class of Material"; "Class of Material")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Class of Material.';
                 }
                 field("Function"; "Function")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Function.';
                 }
                 field("Ingredient Content"; "Ingredient Content")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ingredient Content.';
                 }
             }
             part(Control5079209; "Material Description")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Code" = FIELD(Code);
                 SubPageView = SORTING(Type, "Source Code", "Line No.")
                               WHERE(Type = CONST(Material));
@@ -42,14 +53,17 @@ page 5079342 "Material Card"
         {
             part(Control5079207; "Material Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = Code = FIELD(Code);
             }
             systempart(Control5079206; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -64,7 +78,9 @@ page 5079342 "Material Card"
                 Caption = '&Material';
                 action("&External Procedures")
                 {
+                    ApplicationArea = All;
                     Caption = '&External Procedures';
+                    Tooltip = '&External Procedures';
                     Image = ExternalDocument;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -82,7 +98,9 @@ page 5079342 "Material Card"
                 }
                 action("&Season colours")
                 {
+                    ApplicationArea = All;
                     Caption = '&Season colours';
+                    Tooltip = '&Season colours';
                     Image = Category;
                     RunObject = Page "Material Season Colours";
                     RunPageLink = "Material Code" = FIELD(Code);
@@ -90,7 +108,9 @@ page 5079342 "Material Card"
                 }
                 action("&Producer")
                 {
+                    ApplicationArea = All;
                     Caption = '&Producer';
+                    Tooltip = '&Producer';
                     Image = Vendor;
                     RunObject = Page "Material Producer";
                     RunPageLink = Type = CONST(Material),

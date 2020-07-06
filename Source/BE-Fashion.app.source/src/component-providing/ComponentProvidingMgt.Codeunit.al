@@ -259,14 +259,22 @@ codeunit 5407731 "Component Providing Mgt."
 
     local procedure CalculateInventory(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
+        Item_LT: Record Item;
         InventoryperLocation_LQ: Query "Inventory per Location";
         InventoryQty_L: Decimal;
     begin
         //### Berechnung Bestand Rohwarenlager:
         Clear(InventoryperLocation_LQ);
-        InventoryperLocation_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        InventoryperLocation_LQ.SetRange(Variant_Filter, VariantCode_P);
-        InventoryperLocation_LQ.SetFilter(Location_Filter, LocationCode_P);
+        // beterna CLI 20.05.20 #1238...
+        // statt:
+        // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,ItemNo_P);
+        // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,Variant_P);
+        // InventoryPerLocation_LQ.SETFILTER(Location_Filter,LocationFilter_P);
+        InventoryperLocation_LQ.SETRANGE(ItemNo,ItemNo_P);
+        InventoryperLocation_LQ.SETRANGE(VariantCode,VariantCode_P);
+        InventoryperLocation_LQ.SETFILTER(LocationCode,LocationCode_P);
+        InventoryperLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+        // ...beterna CLI 20.05.20
         InventoryperLocation_LQ.Open();
         if InventoryperLocation_LQ.Read() then
             InventoryQty_L := InventoryperLocation_LQ.InventoryQty_Sum

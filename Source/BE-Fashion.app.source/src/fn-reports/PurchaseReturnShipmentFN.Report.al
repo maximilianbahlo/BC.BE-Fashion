@@ -345,14 +345,14 @@ report 5079407 "Purchase - Return Shipment FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         if (not ShowCorrectionLines) and Correction then
                             CurrReport.Skip();
 
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
-                        TypeInt := Type;
+                        TypeInt := Type.AsInteger();
 
                         // FN TB 12.08.14 ...
                         Clear(Item_GT);
@@ -853,7 +853,7 @@ report 5079407 "Purchase - Return Shipment FN"
                         ReturnReason_LT: Record "Return Reason";
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
@@ -1087,23 +1087,28 @@ report 5079407 "Purchase - Return Shipment FN"
                     Caption = 'Options';
                     field("No. Of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Info"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
                     }
                     field("Show Correction Lines"; ShowCorrectionLines)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Correction Lines';
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
                     }
                     field("Print Matrix"; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -1116,6 +1121,7 @@ report 5079407 "Purchase - Return Shipment FN"
                     }
                     field("Print All Sizes"; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1129,6 +1135,7 @@ report 5079407 "Purchase - Return Shipment FN"
                     }
                     field("Compress Sizes"; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1142,10 +1149,12 @@ report 5079407 "Purchase - Return Shipment FN"
                     }
                     field("Print Logo"; PrintLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Logo';
                     }
                     field("Print Item Picture"; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                 }
@@ -1247,7 +1256,7 @@ report 5079407 "Purchase - Return Shipment FN"
         ReturnReasonLbl: Label 'Return Reason';
         [InDataSet]
         CompressSizes_G: Boolean;
-        
+
     [Scope('OnPrem')]
     procedure InitializeRequest(NewNoOfCopies: Decimal; NewShowInternalInfo: Boolean; NewShowCorrectionLines: Boolean; NewLogInteraction: Boolean)
     begin

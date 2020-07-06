@@ -7,7 +7,7 @@ codeunit 5407888 "C_900_Assembly-Post_EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 900, 'OnBeforePostItemConsumption', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", 'OnBeforePostItemConsumption', '', false, false)]
     local procedure OnBeforePostItemConsumption(var AssemblyHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; var ItemJournalLine: Record "Item Journal Line")
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
@@ -17,7 +17,7 @@ codeunit 5407888 "C_900_Assembly-Post_EH"
         AssemblyLineFunctions_LC.FillFNFieldsInPostItemConsumption(AssemblyHeader, AssemblyLine, ItemJournalLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 900, 'OnAfterCreateItemJnlLineFromAssemblyHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly-Post", 'OnAfterCreateItemJnlLineFromAssemblyHeader', '', false, false)]
     local procedure OnAfterCreateItemJnlLineFromAssemblyHeader(var ItemJournalLine: Record "Item Journal Line"; AssemblyHeader: Record "Assembly Header")
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";

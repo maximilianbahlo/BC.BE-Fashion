@@ -7,18 +7,22 @@ table 5407731 "Admeas. Prod. Rec. Text"
     {
         field(1; "Admeas. Prod. Dev. Doc. No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Prod. Dev. Doc. No.';
         }
         field(2; "Recording No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recording No.';
         }
         field(3; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; Description; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

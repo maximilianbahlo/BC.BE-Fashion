@@ -10,12 +10,14 @@ table 5407713 "EDI Partner Item Hirarchy Conv"
     {
         field(1; "EDI Partner Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             NotBlank = true;
             TableRelation = "EDI Partner";
         }
         field(2; "Allocation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             OptionCaption = 'All Items,,Division,Main Waregroup,Item Category,Item';
             OptionMembers = "All Items",,Division,"Main Waregroup","Item Category",Item;
@@ -28,6 +30,7 @@ table 5407713 "EDI Partner Item Hirarchy Conv"
         }
         field(3; "Allocation No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocation No.';
             TableRelation = IF ("Allocation Type" = CONST(Division)) Division.Code
             ELSE
@@ -39,6 +42,7 @@ table 5407713 "EDI Partner Item Hirarchy Conv"
         }
         field(4; "EDI Partner Waregroup"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Waregroup';
         }
     }

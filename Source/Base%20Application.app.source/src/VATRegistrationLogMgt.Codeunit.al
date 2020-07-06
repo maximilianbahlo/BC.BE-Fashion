@@ -22,6 +22,8 @@ codeunit 249 "VAT Registration Log Mgt."
         VATSrvDisclaimerUrlTok: Label 'https://go.microsoft.com/fwlink/?linkid=841741', Locked = true;
         DescriptionLbl: Label 'EU VAT Reg. No. Validation Service Setup';
         UnexpectedResponseErr: Label 'The VAT registration number could not be verified because the VIES VAT Registration No. service may be currently unavailable for the selected EU state, %1.', Comment = '%1 - Country / Region Code';
+        EUVATRegNoValidationServiceTok: Label 'EUVATRegNoValidationServiceTelemetryCategoryTok', Locked = true;
+        ValidationFailureMsg: Label 'VIES service may be currently unavailable', Locked = true;
 
     procedure LogCustomer(Customer: Record Customer)
     var
@@ -68,8 +70,10 @@ codeunit 249 "VAT Registration Log Mgt."
         XMLDOMMgt: Codeunit "XML DOM Management";
         FoundXmlNode: DotNet XmlNode;
     begin
-        if not XMLDOMMgt.FindNodeWithNamespace(XMLDoc.DocumentElement, ValidPathTxt, 'vat', Namespace, FoundXmlNode) then
+        if not XMLDOMMgt.FindNodeWithNamespace(XMLDoc.DocumentElement, ValidPathTxt, 'vat', Namespace, FoundXmlNode) then begin
+            SendTraceTag('0000C4T', EUVATRegNoValidationServiceTok, VERBOSITY::Error, ValidationFailureMsg, DATACLASSIFICATION::SystemMetadata);
             Error(UnexpectedResponseErr, VATRegistrationLog."Country/Region Code");
+        end;
 
         case LowerCase(FoundXmlNode.InnerText) of
             'true':
@@ -207,7 +211,25 @@ codeunit 249 "VAT Registration Log Mgt."
             SetRange("Account No.", Customer."No.");
             if IsEmpty then
                 LogUnloggedVATRegistrationNumbers;
+
+            CheckIfCountryCodeIsSet(Customer);
             PAGE.RunModal(PAGE::"VAT Registration Log", VATRegistrationLog);
+        end;
+    end;
+
+    procedure CheckIfCountryCodeIsSet(Customer: Record Customer)
+    var
+        VATRegNoSrvConfig: Record "VAT Reg. No. Srv Config";
+        CountryRegion: Record "Country/Region";
+        EmptyCountryCodeErr: Label 'You must specify the country that issued the VAT registration number. Choose the country in the Country/Region Code field.';
+        EmptyEUCountryCodeErr: Label 'You must specify the EU Country/Region Code for the country that issued the VAT registration number. You can specify that on the Country/Regions page.';
+    begin
+        if VATRegNoSrvConfig.VATRegNoSrvIsEnabled() then begin
+            if Customer."Country/Region Code" = '' then
+                Error(EmptyCountryCodeErr);
+
+            if not CountryRegion.IsEUCountry(Customer."Country/Region Code") then
+                Error(EmptyEUCountryCodeErr);
         end;
     end;
 

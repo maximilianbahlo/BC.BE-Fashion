@@ -12,12 +12,14 @@ table 5138698 "Admeasurement Template Line"
     {
         field(1; "Template Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Name';
             NotBlank = true;
             TableRelation = "Admeasurement Template";
         }
         field(2; "Template Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Template Description';
             Description = 'beterna FD 21.06.17 Length 30->50';
@@ -26,15 +28,18 @@ table 5138698 "Admeasurement Template Line"
         }
         field(3; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; "Admeasurement Description"; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeasurement Description';
             Description = 'beterna FD 21.06.17 Length 30->80';
         }
         field(5; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line';
             Description = 'beterna FD 23.06.17';
             InitValue = Admeasurement;
@@ -43,15 +48,18 @@ table 5138698 "Admeasurement Template Line"
         }
         field(6; "Admeasurement Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeasurement Code';
         }
         field(7; Tolerance; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Tolerance';
             Description = 'beterna FD 25.07.17';
         }
         field(100; "Gradin Size 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 1';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -62,6 +70,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(101; "Gradin Size 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 2';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -72,6 +81,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(102; "Gradin Size 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 3';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -82,6 +92,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(103; "Gradin Size 4"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 4';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -92,6 +103,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(104; "Gradin Size 5"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 5';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -102,6 +114,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(105; "Gradin Size 6"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 6';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -112,6 +125,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(106; "Gradin Size 7"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 7';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -122,6 +136,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(107; "Gradin Size 8"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 8';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -132,6 +147,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(108; "Gradin Size 9"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 9';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -142,6 +158,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(109; "Gradin Size 10"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 10';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -152,6 +169,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(110; "Gradin Size 11"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 11';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -162,6 +180,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(111; "Gradin Size 12"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 12';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -172,6 +191,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(112; "Gradin Size 13"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 13';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -182,6 +202,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(113; "Gradin Size 14"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 14';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -192,6 +213,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(114; "Gradin Size 15"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 15';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -202,6 +224,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(115; "Gradin Size 16"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 16';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -212,6 +235,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(116; "Gradin Size 17"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 17';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -222,6 +246,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(117; "Gradin Size 18"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 18';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -232,6 +257,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(118; "Gradin Size 19"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 19';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -242,6 +268,7 @@ table 5138698 "Admeasurement Template Line"
         }
         field(119; "Gradin Size 20"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size 20';
             Description = 'beterna FD 23.06.17 Decimal->Code20';
 
@@ -252,11 +279,13 @@ table 5138698 "Admeasurement Template Line"
         }
         field(300; "Gradin Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Size Run';
             TableRelation = "Size Runs Total";
         }
         field(301; "Gradin Reference Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Reference Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Gradin Size Run"));
         }

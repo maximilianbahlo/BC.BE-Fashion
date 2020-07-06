@@ -18,6 +18,8 @@ page 5138693 "Admeasurement Scale Text"
                 ShowCaption = false;
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -25,10 +27,12 @@ page 5138693 "Admeasurement Scale Text"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -40,7 +44,9 @@ page 5138693 "Admeasurement Scale Text"
         {
             action(EditText)
             {
+                ApplicationArea = All;
                 Caption = 'Edit &Text';
+                Tooltip ='Edit &Text';
                 Image = EditLines;
                 Promoted = true;
                 PromotedCategory = Process;

@@ -2,7 +2,7 @@ page 5232588 "Fashion Doc. Preview Part"
 {
     // Show default picture from fashion document. Use "Picture"-field on item table or fashion documents.
 
-    Caption = 'Picture';
+    Caption = 'Fashion Document';
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -17,13 +17,15 @@ page 5232588 "Fashion Doc. Preview Part"
         {
             field(Media; "Media")
             {
+                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the media preview.';
             }
             field(NoOfPicturesText; NoOfPicturesText_G)
             {
+                ApplicationArea = All;
                 ShowCaption = false;
-                ToolTip = 'Specifies the no. of assigned pictures.';
+                ToolTip = 'Specifies the number of assigned pictures.';
 
                 trigger OnDrillDown()
                 begin
@@ -59,7 +61,6 @@ page 5232588 "Fashion Doc. Preview Part"
 
     trigger OnAfterGetRecord()
     begin
-        GetPicture();
     end;
 
     trigger OnOpenPage()
@@ -83,7 +84,7 @@ page 5232588 "Fashion Doc. Preview Part"
     local procedure GetNoOfPicturesText(): Text
     var
         FashionDocument_LT: Record "Fashion Document";
-        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1';
+        NoOfPicturesTextLbl: Label 'Fashion Documents: %1', Comment = '%1';
     begin
         // Get no. of pictures for current Rec
         FashionDocument_LT.Reset();
@@ -98,24 +99,6 @@ page 5232588 "Fashion Doc. Preview Part"
             FashionDocument_LT.SetRange("Source Field 4", "Source Field 4");
         FashionDocument_LT.SetRange("Use for Factbox Scrolling", true);
         exit(StrSubstNo(NoOfPicturesTextLbl, FashionDocument_LT.Count()));
-    end;
-
-    local procedure GetPicture()
-    var
-        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-    begin
-        if UserHideAttachment_G then
-            Clear(Rec.Media);
-
-        // Get picture from url for external images
-        case "Storage Type" of
-            "Storage Type"::External:
-                begin
-                    if "Storage Pointer" = '' then
-                        exit;
-                    FashionDocumentMgt_LC.GetImageFromURLForFashionDocument(Rec);
-                end;
-        end;
     end;
 
     local procedure OpenFashionDocuments()

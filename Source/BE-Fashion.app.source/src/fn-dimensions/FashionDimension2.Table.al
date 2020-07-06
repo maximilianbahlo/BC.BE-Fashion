@@ -8,10 +8,12 @@ table 5079358 "Fashion Dimension 2"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'USC 11.06.14 Text30 =>Text50';
         }

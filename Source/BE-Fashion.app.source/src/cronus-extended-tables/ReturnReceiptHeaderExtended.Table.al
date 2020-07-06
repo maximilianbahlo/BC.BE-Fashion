@@ -8,8 +8,9 @@ table 5232551 "Return Receipt Header Extended"
     {
         field(3; "No."; Code[20])
         {
+
             Caption = 'No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
     }
 

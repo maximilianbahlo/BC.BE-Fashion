@@ -19,6 +19,8 @@ page 5407510 "Scanpage Retoure Scanning"
                 Caption = 'Scan Value';
                 field(Input; Input_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Input.';
                     Caption = 'Input';
 
                     trigger OnValidate()
@@ -28,6 +30,8 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 field(Multiplier_N; Multiplier_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Multiplier_N.';
                     Caption = 'No.';
                     Visible = MultiplierEditable_G;
 
@@ -48,6 +52,8 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 field("Error Msg"; ErrorMsg_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Msg.';
                     Caption = 'Error Msg.';
                     Editable = false;
                     Style = Unfavorable;
@@ -55,6 +61,8 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 field(Hint; Hint_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Hint.';
                     Caption = 'Hint';
                     Editable = false;
                 }
@@ -67,26 +75,36 @@ page 5407510 "Scanpage Retoure Scanning"
                     Caption = 'Shipment Informations';
                     field("Whse. Shipment No."; WarehouseShipmentHeader_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Whse. Shipment No.';
                         Caption = 'Whs. Shipment No.';
                         Editable = false;
                     }
                     field("Shipping Agent Code"; WarehouseShipmentHeader_GT."Shipping Agent Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipping Agent Code.';
                         Caption = 'Shipment Agent';
                         Editable = false;
                     }
                     field("Customer No."; Customer_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer No.';
                         Caption = 'Customer No.';
                         Editable = false;
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer_GT.Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field("Qty. Total To Pack"; QtyTotalToPack_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity Total To Pack.';
                         BlankZero = true;
                         Caption = 'Total Whs. Ship. to pick';
                         DecimalPlaces = 0 : 2;
@@ -96,11 +114,15 @@ page 5407510 "Scanpage Retoure Scanning"
                     }
                     field("Total Qty."; GetTextQtyRemOfTotal())
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Qty.';
                         Caption = 'Qty. packed / Total Qty.';
                         Editable = false;
                     }
                     field("Package Count"; PackageCount_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of packages.';
                         BlankZero = true;
                         Caption = 'Package Count';
                         Editable = false;
@@ -111,21 +133,29 @@ page 5407510 "Scanpage Retoure Scanning"
                     Caption = 'Package Informations';
                     field("ShippingUnit_GT.Code"; ShippingUnit_GT.Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package Type.';
                         Caption = 'Package Type';
                         Editable = false;
                     }
                     field("ShippingUnit_GT.Description"; ShippingUnit_GT.Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package Type Description.';
                         Caption = 'Package Type Descr.';
                         Editable = false;
                     }
                     field("Package No."; PackageHeader_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package No.';
                         Caption = 'Package No.';
                         Editable = false;
                     }
                     field(Weight; PackageHeader_GT.Weight)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Weight.';
                         BlankZero = true;
                         Caption = 'Package Weight';
                         DecimalPlaces = 0 : 2;
@@ -133,6 +163,8 @@ page 5407510 "Scanpage Retoure Scanning"
                     }
                     field("PackageHeader_GT.Quantity"; PackageHeader_GT.Quantity)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of items in the package.';
                         BlankZero = true;
                         Caption = 'Items in Package';
                         DecimalPlaces = 0 : 2;
@@ -144,31 +176,43 @@ page 5407510 "Scanpage Retoure Scanning"
                     Caption = 'Item Informations';
                     field("Item No. 2"; Item_GT."No. 2")
                     {
-                        Caption = 'Item No.';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No. 2.';
+                        Caption = 'Item No. 2';
                         Editable = false;
                     }
                     field("Item_GT.Description"; Item_GT.Description)
                     {
-                        Caption = 'Description';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Description.';
+                        Caption = 'Item Description';
                         Editable = false;
                     }
                     field("Colour_GT.Code"; Colour_GT.Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Code.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
                     field("Colour_GT.Description"; Colour_GT.Description)
                     {
-                        Caption = 'Farbbeschreibung';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Description.';
+                        Caption = 'Colour Description';
                         Editable = false;
                     }
                     field("Size_GT.Code"; Size_GT.Code)
                     {
-                        Caption = 'Größe';
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size.';
+                        Caption = 'Size';
                         Editable = false;
                     }
                     field(Total; GetTextEanQtyRemOfTotal())
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total.';
                         Caption = 'Actual No. / Total';
                         Editable = false;
                         Style = Unfavorable;
@@ -189,7 +233,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 Image = Shipment;
                 action("Main Scanpage")
                 {
+                    ApplicationArea = All;
                     Caption = 'Main Scanpage';
+                    Tooltip = 'Main Scanpage';
                     Image = BarCode;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -205,7 +251,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 action("Choose Package manually")
                 {
+                    ApplicationArea = All;
                     Caption = 'Choose Package manually';
+                    Tooltip = 'Choose Package manually';
                     Image = CopyItem;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -218,7 +266,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 action("Paket &löschen")
                 {
+                    ApplicationArea = All;
                     Caption = 'Paket &löschen';
+                    Tooltip = 'Paket &löschen';
                     Image = Delete;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -231,7 +281,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 action("Open Whse. Shipment for posting")
                 {
+                    ApplicationArea = All;
                     Caption = 'Open Whse. Shipment for posting';
+                    Tooltip = 'Open Whse. Shipment for posting';
                     Enabled = false;
                     Image = PostedShipment;
                     Promoted = true;
@@ -245,7 +297,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 action("P&ost Shipment")
                 {
+                    ApplicationArea = All;
                     Caption = 'P&ost Shipment';
+                    Tooltip = 'P&ost Shipment';
                     Ellipsis = true;
                     Image = PostPrint;
                     Promoted = true;
@@ -268,7 +322,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 Image = Shipment;
                 action(PStatistic_N)
                 {
+                    ApplicationArea = All;
                     Caption = '&Pack. Statistic';
+                    Tooltip = '&Pack. Statistic';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -287,7 +343,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 action("&Details")
                 {
+                    ApplicationArea = All;
                     Caption = '&Details';
+                    Tooltip = '&Details';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -305,7 +363,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 action(Statistic_N)
                 {
+                    ApplicationArea = All;
                     Caption = '&WS Statistic';
+                    Tooltip = '&WS Statistic';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";
@@ -324,7 +384,9 @@ page 5407510 "Scanpage Retoure Scanning"
                 }
                 action("Shipemtn &Details")
                 {
+                    ApplicationArea = All;
                     Caption = 'Shipemtn &Details';
+                    Tooltip = 'Shipemtn &Details';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = "Report";

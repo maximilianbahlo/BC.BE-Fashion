@@ -16,9 +16,13 @@ page 5138697 "Admeas. Column Template"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -26,10 +30,12 @@ page 5138697 "Admeas. Column Template"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -44,7 +50,9 @@ page 5138697 "Admeas. Column Template"
                 Caption = '&Admeasurement scale column';
                 action("&Column")
                 {
+                    ApplicationArea = All;
                     Caption = '&Column';
+                    Tooltip = '&Column';
                     Image = Column;
                     RunObject = Page "Admeas. Column Template Line";
                     RunPageLink = "Admeas. Template Column Header" = FIELD(Code);

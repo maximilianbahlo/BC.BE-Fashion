@@ -228,6 +228,7 @@ report 5079261 "Correction Document"
                     Caption = 'Options';
                     field(Language; Language_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Language';
                         TableRelation = Language;
                     }

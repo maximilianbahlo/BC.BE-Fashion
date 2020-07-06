@@ -7,7 +7,7 @@ codeunit 5407650 "T_123_Purch.Inv.Line_EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 123, 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Inv. Line", 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Purch. Inv. Line"; var xRec: Record "Purch. Inv. Line"; CurrFieldNo: Integer)
     var
         PurchInvLineFunctions_LC: Codeunit "Purch. Inv. Line Functions";

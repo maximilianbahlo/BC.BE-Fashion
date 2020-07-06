@@ -53,7 +53,7 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
         WhseShpmtHeader_PT."Shipment Method Code" := SalesHeader_LT."Shipment Method Code";
 
         WhseShpmtHeader_PT."Source Type" := Database::"Sales Line";
-        WhseShpmtHeader_PT."Source Subtype" := SalesLine_PT."Document Type";
+        WhseShpmtHeader_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
         WhseShpmtHeader_PT."Source Document" := WhseShpmtHeader_PT."Source Document"::"Sales Order";
         WhseShpmtHeader_PT."Source No." := SalesLine_PT."Document No.";
 
@@ -283,7 +283,7 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
         with WarehouseShipmentHeader_PT do
             // FASHION BEDAV FL 26.04.16...
             PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, FieldNo("Shipping Agent Service Code"));
-            // ... FASHION BEDAV FL 26.04.16
+        // ... FASHION BEDAV FL 26.04.16
     end;
 
     [Scope('OnPrem')]
@@ -304,6 +304,8 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
             if not PrepaymentFNMgt_LC.CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_PT) then
                 Error(ExistingPrepaymentsErr, "No.");
             // ...BEDAV SF 15.03.16
+
+            DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT);
         end;
     end;
 
@@ -324,6 +326,48 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
 
         if TransferLine."Document No." <> '' then  // Source Doc is Transfer Header
             WhseShpmtHeaderFunctions_LC.FillWhseShpmtHeaderFieldsTrans_FN(WarehouseShipmentHeader, TransferLine);
+    end;
+
+    procedure DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    var
+        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
+        WarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
+    begin
+        // beterna SFI 18.04.20
+        // Beim Buchen WA wird per FN Einrichtung der WA gelöscht, aber offene Kommissionierbelege werden nicht gelöscht.
+        // Daher über Zeilen gehen und löschen. Danach prüfen, ob Kopf keine Zeilen mehr hat.
+        // Es können in einem Kommissionierbeleg mehrere WAs enthalten sein
+        WarehouseActivityLine_LT.Reset();
+        WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
+        WarehouseActivityLine_LT.SetRange("Whse. Document No.", WarehouseShipmentHeader_PT."No.");
+        WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
+        if WarehouseActivityLine_LT.FindSet(true, true) then begin
+            WarehouseActivityHeader_LTT.Reset();
+            WarehouseActivityHeader_LTT.DeleteAll();
+            repeat
+                if not WarehouseActivityHeader_LTT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.") then begin
+                    WarehouseActivityHeader_LTT.Init();
+                    WarehouseActivityHeader_LTT.Type := WarehouseActivityLine_LT."Activity Type";
+                    WarehouseActivityHeader_LTT."No." := WarehouseActivityLine_LT."No.";
+                    WarehouseActivityHeader_LTT.Insert();
+                end;
+                WarehouseActivityLine_LT.Delete(true);
+
+            until WarehouseActivityLine_LT.Next() = 0;
+            //Kopf prüfen ob leer, dann auch löschen
+            WarehouseActivityHeader_LTT.Reset();
+            WarehouseActivityHeader_LTT.FindSet(false, false);
+            repeat
+                WarehouseActivityLine_LT.Reset();
+                WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_LTT.Type);
+                WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_LTT."No.");
+                if WarehouseActivityLine_LT.IsEmpty then begin
+                    WarehouseActivityHeader_LT.Get(WarehouseActivityHeader_LTT.Type, WarehouseActivityHeader_LTT."No.");
+                    WarehouseActivityHeader_LT.Delete(true);
+                end;
+            until WarehouseActivityHeader_LTT.Next() = 0;
+        end;
     end;
 }
 

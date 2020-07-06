@@ -14,19 +14,29 @@ page 5079241 "Price Class Ranges"
                 ShowCaption = false;
                 field("Price Class Code"; "Price Class Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price Class Code.';
                     Visible = false;
                 }
                 field("Area"; Area)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Area.';
                 }
                 field("From Price"; "From Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the start of the price range.';
                 }
                 field("To Price"; "To Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the end of the price range.';
                 }
                 field("Price Class Sign"; "Price Class Sign")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price Class Sign.';
                 }
             }
         }
@@ -34,10 +44,12 @@ page 5079241 "Price Class Ranges"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

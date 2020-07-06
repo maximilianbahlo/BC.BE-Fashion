@@ -8,12 +8,14 @@ table 5079348 "Sales Bonus Item"
     {
         field(1; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Item,Brand,Vendor,Sales Person';
             OptionMembers = Item,Brand,Vendor,"Sales Person";
         }
         field(2; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             TableRelation = IF (Type = CONST(Item)) Item
             ELSE
@@ -38,6 +40,7 @@ table 5079348 "Sales Bonus Item"
         }
         field(3; "Item Variant"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD(Code));
 
@@ -55,6 +58,7 @@ table 5079348 "Sales Bonus Item"
         }
         field(4; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 27.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD(Code));
@@ -66,6 +70,7 @@ table 5079348 "Sales Bonus Item"
         }
         field(5; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD(Code));
 
@@ -76,6 +81,7 @@ table 5079348 "Sales Bonus Item"
         }
         field(6; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
@@ -86,6 +92,7 @@ table 5079348 "Sales Bonus Item"
         }
         field(7; Subtype; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Subtype';
             OptionCaption = ' ,Division,Main Waregroup,Item Category';
             OptionMembers = " ",Division,"Main Waregroup","Item Category";
@@ -98,6 +105,7 @@ table 5079348 "Sales Bonus Item"
         }
         field(8; "Sub Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sub Code';
             TableRelation = IF (Subtype = CONST(Division)) Division
             ELSE
@@ -107,16 +115,19 @@ table 5079348 "Sales Bonus Item"
         }
         field(10; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(12; "Bonus Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Bonus Code';
             TableRelation = "Sales Bonus";
         }
         field(13; "Bonus Amount"; Decimal)
         {
+
             CalcFormula = Lookup ("Sales Bonus".Amount WHERE(Code = FIELD("Bonus Code")));
             Caption = 'Bonus Amount';
             Editable = false;
@@ -124,14 +135,17 @@ table 5079348 "Sales Bonus Item"
         }
         field(14; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(15; "End Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'End Date';
         }
         field(16; "Bonus Type"; Option)
         {
+
             CalcFormula = Lookup ("Sales Bonus".Type WHERE(Code = FIELD("Bonus Code")));
             Caption = 'Bonus Type';
             Editable = false;

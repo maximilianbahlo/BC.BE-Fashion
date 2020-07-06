@@ -13,15 +13,23 @@ page 5232565 "Report PDF Path Storages"
             {
                 field("Report ID"; "Report ID")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Report ID.';
                 }
                 field("Report Name"; "Report Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Report Name.';
                 }
                 field("Storage Mask"; "Storage Mask")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Storage Mask.';
                 }
                 field("Filename Mask"; "Filename Mask")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Filename Mask.';
                 }
             }
         }

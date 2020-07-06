@@ -12,13 +12,14 @@ codeunit 5407779 T_5875_PhysInvtOrderHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5875, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record "Phys. Invt. Order Header"; RunTrigger: Boolean)
     var
         PhysInventoryMgt_LC: Codeunit "Phys. Inventory Mgt.";
     begin
         // beterna CLI 21.08.19
-        PhysInventoryMgt_LC.DeletePhysInvtMgtByInvtOrder(Rec);
+        if RunTrigger then
+            PhysInventoryMgt_LC.DeletePhysInvtMgtByInvtOrder(Rec);
     end;
 }
 

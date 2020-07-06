@@ -13,32 +13,38 @@ table 5079353 "Stockt. Depr. Inventory"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = "Stocktaking Depreciation";
         }
         field(2; "Stocktaking Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
         }
         field(3; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(4; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(6; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 27.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(7; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity';
 
             trigger OnValidate()
@@ -48,10 +54,12 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(8; "Valuation Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Valuation Price';
         }
         field(9; "Season Age Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Age Group';
 
             trigger OnLookup()
@@ -70,17 +78,20 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(10; "Previous Stocktaking"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Previous Stocktaking';
             TableRelation = "Stocktaking Depreciation";
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             Editable = false;
             TableRelation = "Stocktaking Depreciation";
         }
         field(20; "Item Category Depreciation %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Depreciation %';
             DecimalPlaces = 1 : 1;
             Editable = false;
@@ -92,6 +103,7 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(21; "Fashion Risk %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Risk %';
             DecimalPlaces = 1 : 1;
 
@@ -102,23 +114,28 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(22; "Value before Depreciation"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Value before Depreciation';
         }
         field(23; "Value after Depreciation"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Value after Depreciation';
         }
         field(24; "Valuation Price after Depr."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Valuation Price after Depr.';
         }
         field(25; "Average Unit Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Average Unit Cost';
             Editable = false;
         }
         field(26; Description; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Description';
             Editable = false;
@@ -126,29 +143,35 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(27; "Depreciation Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Depreciation Amount';
         }
         field(28; Manual; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Manuel';
             Editable = false;
         }
         field(29; Division; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Division Code';
             TableRelation = Division;
         }
         field(30; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(31; "Fashion Risk Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Fashion Risk Group';
         }
         field(40; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Text';
             Editable = false;
@@ -156,6 +179,7 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(42; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 27.10.15 Text30 => Text50';
@@ -164,6 +188,7 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(43; "Item Category Text"; Text[100])
         {
+
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Text';
             Editable = false;
@@ -171,6 +196,7 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(44; "Comparison Quantity"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Stockt. Depr. Inventory".Quantity WHERE("No." = FIELD("Comparison Stocktaking"),
                                                                         "Item No." = FIELD("Item No."),
@@ -181,6 +207,7 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(45; "Comparison Price"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value after Depreciation" WHERE("No." = FIELD("Comparison Stocktaking"),
                                                                                           "Item No." = FIELD("Item No."),
@@ -191,6 +218,7 @@ table 5079353 "Stockt. Depr. Inventory"
         }
         field(46; "Depreciation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
             OptionCaption = 'Season,Age Group';
             OptionMembers = Season,"Age Group";

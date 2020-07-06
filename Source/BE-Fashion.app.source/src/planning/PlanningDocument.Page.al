@@ -16,6 +16,8 @@ page 5138640 "Planning Document"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     var
@@ -28,13 +30,19 @@ page 5138640 "Planning Document"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                     Editable = DocNotCreated_G;
                 }
                 field("Planning Type"; "Planning Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Type.';
                     Editable = DocNotCreated_G;
 
                     trigger OnValidate()
@@ -51,6 +59,8 @@ page 5138640 "Planning Document"
                     Caption = 'Planning Period';
                     field("Financial Year"; "Financial Year")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Financial Year.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -60,6 +70,8 @@ page 5138640 "Planning Document"
                     }
                     field("Start Date"; "Start Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Start Date.';
                         Caption = 'Start Date';
                         Editable = DocNotCreated_G;
 
@@ -70,6 +82,8 @@ page 5138640 "Planning Document"
                     }
                     field("End Date"; "End Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the End Date.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -79,6 +93,8 @@ page 5138640 "Planning Document"
                     }
                     field("No. of Date-Records"; "No. of Date-Records")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of Date-Records.';
                         Caption = 'No. of Months';
                         Editable = false;
                         Enabled = false;
@@ -86,6 +102,8 @@ page 5138640 "Planning Document"
                     }
                     field("Planning Season"; "Planning Season")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Planning Season.';
                         Caption = 'Season';
                         Editable = DocNotCreated_G;
                     }
@@ -95,6 +113,8 @@ page 5138640 "Planning Document"
                     Caption = 'Reference Period';
                     field("Financial Year Ref. Period"; "Financial Year Ref. Period")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Financial Year Ref. Period.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -104,6 +124,8 @@ page 5138640 "Planning Document"
                     }
                     field("Start Date Ref. Period"; "Start Date Ref. Period")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Start Date Ref. Period.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -113,6 +135,8 @@ page 5138640 "Planning Document"
                     }
                     field("End Date Ref. Period"; "End Date Ref. Period")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the End Date Ref. Period.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -122,12 +146,16 @@ page 5138640 "Planning Document"
                     }
                     field("No. of Ref.-Records"; "No. of Ref.-Records")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of Ref.-Records.';
                         Editable = false;
                         Enabled = false;
                         StyleExpr = NoOfMonthStyle_G;
                     }
                     field("Comparing Season"; "Comparing Season")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Comparing Season.';
                         Editable = DocNotCreated_G;
                         Lookup = true;
                     }
@@ -138,18 +166,26 @@ page 5138640 "Planning Document"
                 Caption = 'Status';
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Is Copy"; "Is Copy")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Is Copy.';
                     Editable = false;
                 }
                 field("Copy From Document No."; "Copy From Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Copy From Document No.';
                     Editable = false;
                 }
                 field("Related Planning Document No."; "Related Planning Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Related Planning Document No.';
                     Editable = false;
                 }
                 group(TimeStamps)
@@ -157,23 +193,33 @@ page 5138640 "Planning Document"
                     Caption = 'Time Stamps';
                     field("Planning Document Created"; "Planning Document Created")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Planning Document Created.';
                         Editable = false;
                     }
                     field("Timestamp Reference Values"; "Timestamp Reference Values")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Timestamp Reference Values.';
                         Caption = 'Reference Values Created';
                         Editable = false;
                     }
                     field("Timestamp Planning Values"; "Timestamp Planning Values")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Timestamp Planning Values.';
                         Editable = false;
                     }
                     field("Planning Values Exported"; "Planning Values Exported")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Planning Values Exported.';
                         Editable = false;
                     }
                     field("Last Update Control Doc."; "Last Update Control Doc.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Last Update Control Doc.';
                         Editable = false;
                     }
                 }
@@ -183,6 +229,8 @@ page 5138640 "Planning Document"
                 Caption = 'Extra';
                 field("Layout Template"; "Layout Template")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Layout Template.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -213,28 +261,44 @@ page 5138640 "Planning Document"
                 }
                 field("Use Global Layout"; "Use Global Layout")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Use Global Layout.';
                 }
                 field("Calculation Type"; "Calculation Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Type.';
                     Editable = DocNotCreated_G;
                 }
                 field("Distribution Type"; "Distribution Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Distribution Type.';
                 }
                 field("Auto Filter On Level Changing"; "Auto Filter On Level Changing")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Auto Filter On Level Changing.';
                 }
                 field("Starting Level"; "Starting Level")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Level.';
                 }
                 field("Show Date Description"; "Show Date Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Show Date Description.';
                 }
                 field("Purchaser Code"; "Purchaser Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Code.';
                 }
                 field("Purchaser Name"; "Purchaser Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Name.';
                 }
             }
         }
@@ -242,10 +306,12 @@ page 5138640 "Planning Document"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -260,11 +326,13 @@ page 5138640 "Planning Document"
                 Caption = 'Prepare Planning';
                 action(DefineLevels)
                 {
+                    ApplicationArea = All;
                     Caption = 'Define Planning Levels';
+                    Tooltip = 'Define Planning Levels';
                     Image = CheckList;
                     Promoted = true;
                     PromotedIsBig = true;
-                    
+
                     trigger OnAction()
                     begin
                         ShowPlanningLevels();
@@ -272,11 +340,13 @@ page 5138640 "Planning Document"
                 }
                 action(CreateDocument)
                 {
+                    ApplicationArea = All;
                     Caption = '&Create Planning Document';
+                    Tooltip = '&Create Planning Document';
                     Image = CreateDocument;
                     Promoted = true;
                     PromotedIsBig = true;
-                    
+
                     trigger OnAction()
                     begin
                         CreatePlanningDocument();
@@ -284,11 +354,13 @@ page 5138640 "Planning Document"
                 }
                 action(CalcRefValues)
                 {
+                    ApplicationArea = All;
                     Caption = '&Get Reference Values';
+                    Tooltip = '&Get Reference Values';
                     Image = Statistics;
                     Promoted = true;
                     PromotedIsBig = true;
-                    
+
                     trigger OnAction()
                     begin
                         GetReferenceValues();
@@ -296,11 +368,13 @@ page 5138640 "Planning Document"
                 }
                 action(ResetDoc)
                 {
+                    ApplicationArea = All;
                     Caption = '&Reset Planning Document';
+                    Tooltip = '&Reset Planning Document';
                     Image = Delete;
                     Promoted = true;
                     PromotedIsBig = true;
-                    
+
                     trigger OnAction()
                     begin
                         ResetPlanningDocument();
@@ -312,7 +386,9 @@ page 5138640 "Planning Document"
                 Caption = '&Document';
                 action(OpenPlanDoc)
                 {
+                    ApplicationArea = All;
                     Caption = 'Open Planning View';
+                    Tooltip = 'Open Planning View';
                     Image = PlanningWorksheet;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -325,7 +401,9 @@ page 5138640 "Planning Document"
                 }
                 action(CopyPlanDoc)
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy Document';
+                    Tooltip = 'Copy Document';
                     Image = CopyDocument;
                     ShortCutKey = 'Ctrl+D';
 
@@ -336,7 +414,9 @@ page 5138640 "Planning Document"
                 }
                 action(CreateControlDoc)
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Control Document';
+                    Tooltip = 'Create Control Document';
                     Image = CalculatePlanChange;
                     Promoted = true;
                     PromotedIsBig = true;
@@ -349,11 +429,13 @@ page 5138640 "Planning Document"
                 }
                 action(UpdateDescriptionsAction)
                 {
+                    ApplicationArea = All;
                     Caption = 'Update Descriptions';
+                    Tooltip = 'Update Descriptions';
                     Image = RefreshText;
                     Promoted = true;
                     PromotedIsBig = true;
-                    
+
                     trigger OnAction()
                     begin
                         UpdateDescriptions();
@@ -361,7 +443,9 @@ page 5138640 "Planning Document"
                 }
                 action(PrintDocument)
                 {
+                    ApplicationArea = All;
                     Caption = 'Beleg Drucken';
+                    Tooltip = 'Beleg Drucken';
                     Image = PrintDocument;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -378,11 +462,13 @@ page 5138640 "Planning Document"
                 Caption = 'Status';
                 action(ReleaseDoc)
                 {
+                    ApplicationArea = All;
                     Caption = 'Release planning document';
+                    Tooltip = 'Release planning document';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedIsBig = true;
-                    
+
                     trigger OnAction()
                     begin
                         ReleaseDocument();
@@ -390,11 +476,13 @@ page 5138640 "Planning Document"
                 }
                 action(ResetStatus)
                 {
+                    ApplicationArea = All;
                     Caption = 'Reset status';
+                    Tooltip = 'Reset status';
                     Image = ResetStatus;
                     Promoted = true;
                     PromotedIsBig = true;
-                    
+
                     trigger OnAction()
                     begin
                         ReopenPlanDoc();
@@ -402,7 +490,9 @@ page 5138640 "Planning Document"
                 }
                 action(ImportPlanningValues)
                 {
+                    ApplicationArea = All;
                     Caption = 'Import Planning Data...';
+                    Tooltip = 'Import Planning Data...';
                     Visible = ControlDocVisible_G;
 
                     trigger OnAction()
@@ -420,7 +510,9 @@ page 5138640 "Planning Document"
                 Visible = false;
                 action(DeleteInvalidLines)
                 {
+                    ApplicationArea = All;
                     Caption = 'Delete invalid Records';
+                    Tooltip = 'Delete invalid Records';
 
                     trigger OnAction()
                     var
@@ -431,7 +523,9 @@ page 5138640 "Planning Document"
                 }
                 action(FindUnsavedLines)
                 {
+                    ApplicationArea = All;
                     Caption = 'Find not saved views';
+                    Tooltip = 'Find not saved views';
                     Visible = false;
 
                     trigger OnAction()

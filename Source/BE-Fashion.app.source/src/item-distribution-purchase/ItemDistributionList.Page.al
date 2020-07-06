@@ -19,35 +19,55 @@ page 5079312 "Item Distribution List"
                 ShowCaption = false;
                 field("Allocation Type"; "Allocation Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocation Type.';
                     Visible = false;
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Visible = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Distribute %"; "Distribute %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the percentage that will be distributed.';
                 }
                 field("Distribute from Location Code"; "Distribute from Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the location code from which will be distributed.';
                 }
                 field(Stored; Stored)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies "Stored".';
                 }
                 field("Distribution Option"; "Distribution Option")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Distribution Option.';
                 }
             }
         }
@@ -55,10 +75,12 @@ page 5079312 "Item Distribution List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -70,7 +92,9 @@ page 5079312 "Item Distribution List"
         {
             action(Verteilerposten)
             {
-                Caption = 'Verteilerposten';
+                ApplicationArea = All;
+                Caption = 'Distribution Entries';
+                Tooltip = 'Show Distribution Entries';
                 Image = Entries;
                 Promoted = true;
                 PromotedCategory = Process;

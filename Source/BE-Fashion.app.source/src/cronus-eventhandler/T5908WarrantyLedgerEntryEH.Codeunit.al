@@ -7,7 +7,7 @@ codeunit 5232607 T_5908_WarrantyLedgerEntry_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5908, 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warranty Ledger Entry", 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnBeforeValidateVendorItemNo_FN(var Rec: Record "Warranty Ledger Entry"; var xRec: Record "Warranty Ledger Entry"; CurrFieldNo: Integer)
     var
         WarrantyLedgerEntryFunction_LC: Codeunit "Warranty Ledger Entry Function";

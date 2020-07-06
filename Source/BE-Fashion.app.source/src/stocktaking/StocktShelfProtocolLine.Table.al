@@ -6,15 +6,18 @@ table 5079287 "Stockt. Shelf Protocol Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Stockt. Shelf Protocol Header"."No.";
         }
         field(2; "Shelf/Bin No."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shelf/Bin No.';
         }
         field(11; Quantity; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Shelf Protocol Entry".Quantity WHERE("Document No." = FIELD("Document No."),
                                                                              "Shelf/Bin No." = FIELD("Shelf/Bin No.")));
             Caption = 'Quantity';
@@ -24,6 +27,7 @@ table 5079287 "Stockt. Shelf Protocol Line"
         }
         field(12; Entries; Integer)
         {
+
             CalcFormula = Count ("Stockt. Shelf Protocol Entry" WHERE("Document No." = FIELD("Document No."),
                                                                       "Shelf/Bin No." = FIELD("Shelf/Bin No.")));
             Caption = 'Entries';
@@ -32,6 +36,7 @@ table 5079287 "Stockt. Shelf Protocol Line"
         }
         field(13; "Entries (incorrect)"; Integer)
         {
+
             CalcFormula = Count ("Stockt. Shelf Protocol Entry" WHERE("Document No." = FIELD("Document No."),
                                                                       "Shelf/Bin No." = FIELD("Shelf/Bin No."),
                                                                       "Unknown Barcode" = FILTER(<> '')));
@@ -41,6 +46,7 @@ table 5079287 "Stockt. Shelf Protocol Line"
         }
         field(14; "Quantity (incorrect)"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Shelf Protocol Entry".Quantity WHERE("Document No." = FIELD("Document No."),
                                                                              "Shelf/Bin No." = FIELD("Shelf/Bin No."),
                                                                              "Unknown Barcode" = FILTER(<> '')));

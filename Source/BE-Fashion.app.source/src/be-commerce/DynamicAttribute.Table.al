@@ -12,11 +12,13 @@ table 5407548 "Dynamic Attribute"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407548),
                                                                  Code = FIELD(Code),
                                                                  "Line Type" = CONST("Table ID"),
@@ -27,10 +29,12 @@ table 5407548 "Dynamic Attribute"
         }
         field(3; "Filter"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Filter';
         }
         field(4; Show; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show';
         }
     }

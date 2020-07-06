@@ -10,26 +10,31 @@ table 5138700 "Bundle Line"
     {
         field(1; "Bundle No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Bundle No.';
             TableRelation = Item;
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Colour,Size';
             OptionMembers = Colour,Size;
         }
         field(6; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -52,6 +57,7 @@ table 5138700 "Bundle Line"
         }
         field(7; "Packing Units"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Packing Units';
 
             trigger OnValidate()
@@ -78,6 +84,7 @@ table 5138700 "Bundle Line"
         }
         field(8; "Lot Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Code';
 
             trigger OnValidate()
@@ -94,6 +101,7 @@ table 5138700 "Bundle Line"
         }
         field(9; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -117,10 +125,12 @@ table 5138700 "Bundle Line"
         }
         field(10; Text; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(11; "Unit Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Cost';
 
             trigger OnValidate()
@@ -130,16 +140,19 @@ table 5138700 "Bundle Line"
         }
         field(12; "Gross Sales Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Gross Sales Price';
         }
         field(13; "Vendor Item No."; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
         }
         field(30; "Field 1"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -163,6 +176,7 @@ table 5138700 "Bundle Line"
         }
         field(31; "Field 2"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -187,6 +201,7 @@ table 5138700 "Bundle Line"
         }
         field(32; "Field 3"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -211,6 +226,7 @@ table 5138700 "Bundle Line"
         }
         field(33; "Field 4"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -235,6 +251,7 @@ table 5138700 "Bundle Line"
         }
         field(34; "Field 5"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -259,6 +276,7 @@ table 5138700 "Bundle Line"
         }
         field(35; "Field 6"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -283,6 +301,7 @@ table 5138700 "Bundle Line"
         }
         field(36; "Field 7"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -307,6 +326,7 @@ table 5138700 "Bundle Line"
         }
         field(37; "Field 8"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -331,6 +351,7 @@ table 5138700 "Bundle Line"
         }
         field(38; "Field 9"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -355,6 +376,7 @@ table 5138700 "Bundle Line"
         }
         field(39; "Field 10"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -379,6 +401,7 @@ table 5138700 "Bundle Line"
         }
         field(40; "Field 11"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -403,6 +426,7 @@ table 5138700 "Bundle Line"
         }
         field(41; "Field 12"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -427,6 +451,7 @@ table 5138700 "Bundle Line"
         }
         field(42; "Field 13"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -451,6 +476,7 @@ table 5138700 "Bundle Line"
         }
         field(43; "Field 14"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 14';
 
             trigger OnValidate()
@@ -475,6 +501,7 @@ table 5138700 "Bundle Line"
         }
         field(44; "Field 15"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -499,6 +526,7 @@ table 5138700 "Bundle Line"
         }
         field(45; "Field 16"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -523,6 +551,7 @@ table 5138700 "Bundle Line"
         }
         field(46; "Field 17"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -547,6 +576,7 @@ table 5138700 "Bundle Line"
         }
         field(47; "Field 18"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -571,6 +601,7 @@ table 5138700 "Bundle Line"
         }
         field(48; "Field 19"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -595,6 +626,7 @@ table 5138700 "Bundle Line"
         }
         field(49; "Field 20"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 20';
 
             trigger OnValidate()
@@ -619,6 +651,7 @@ table 5138700 "Bundle Line"
         }
         field(60; "Qty. per Lot Colour"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. per Lot Colour';
             DecimalPlaces = 0 : 3;
             Description = 'Anzahl=1';
@@ -626,6 +659,7 @@ table 5138700 "Bundle Line"
         }
         field(61; "Quantity per Lot"; Decimal)
         {
+
             CalcFormula = Sum ("Bundle Line"."Qty. per Lot Colour" WHERE("Bundle No." = FIELD("Bundle No."),
                                                                          "Line Type" = CONST(Colour)));
             Caption = 'Quantity per Lot';
@@ -636,6 +670,7 @@ table 5138700 "Bundle Line"
         }
         field(62; "Amount per Lot Colour"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Amount per Lot Colour';
             Description = 'Anzahl=1';
@@ -643,6 +678,7 @@ table 5138700 "Bundle Line"
         }
         field(63; "Sales Amount per Lot"; Decimal)
         {
+
             AutoFormatType = 2;
             BlankZero = true;
             CalcFormula = Sum ("Bundle Line"."Amount per Lot Colour" WHERE("Bundle No." = FIELD("Bundle No."),
@@ -654,12 +690,14 @@ table 5138700 "Bundle Line"
         }
         field(65; "Total Quantity (Colour,Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Total Quantity (Colour,Base)';
             Description = 'Anzahl>1';
             Editable = false;
         }
         field(66; "Sales Amount (Colour,Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Sales Amount (Colour,Base)';
             Description = 'Anzahl>1';
@@ -667,6 +705,7 @@ table 5138700 "Bundle Line"
         }
         field(68; "Purchase Amount (Colour,Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Purchase Amount (Colour,Base)';
             Description = 'Anzahl>1';
@@ -674,12 +713,14 @@ table 5138700 "Bundle Line"
         }
         field(72; "Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Unit Price';
             Description = 'pro Teil';
         }
         field(73; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;

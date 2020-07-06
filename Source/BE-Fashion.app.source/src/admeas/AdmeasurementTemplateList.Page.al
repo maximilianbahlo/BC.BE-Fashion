@@ -18,15 +18,23 @@ page 5138701 "Admeasurement Template List"
                 ShowCaption = false;
                 field("Template Name"; "Template Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Template Name.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Gradin Size Run"; "Gradin Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gradin Size Run.';
                 }
                 field("Gradin Reference Size"; "Gradin Reference Size")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gradin Reference Size.';
                 }
             }
         }
@@ -34,6 +42,7 @@ page 5138701 "Admeasurement Template List"
         {
             part(Control5079200; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138697),
                               "Source Field 1" = FIELD("Template Name"),
                               "Default Picture" = CONST(true);
@@ -41,10 +50,12 @@ page 5138701 "Admeasurement Template List"
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }

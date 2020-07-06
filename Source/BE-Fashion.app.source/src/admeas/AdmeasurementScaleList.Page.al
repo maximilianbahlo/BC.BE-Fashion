@@ -18,21 +18,33 @@ page 5138700 "Admeasurement Scale List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Version No."; "Version No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Version No.';
                 }
                 field("Active Version"; "Active Version")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Active Version.';
                 }
             }
         }
@@ -40,6 +52,7 @@ page 5138700 "Admeasurement Scale List"
         {
             part(Control5079200; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138689),
                               "Source Field 1" = FIELD("Item No."),
                               "Source Field 2" = FIELD("Size Run"),
@@ -48,10 +61,12 @@ page 5138700 "Admeasurement Scale List"
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -62,7 +77,9 @@ page 5138700 "Admeasurement Scale List"
         {
             action(ExtDocs)
             {
+                ApplicationArea = All;
                 Caption = 'External Documents';
+                Tooltip = 'External Documents';
                 Image = ExternalDocument;
                 Promoted = true;
                 PromotedCategory = Process;

@@ -9,20 +9,24 @@ table 5138670 "Calculation BOM"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = ' ,Item,Item Category,Text,Material,Work,Accessories';
             OptionMembers = " ",Item,"Item Category",Text,Material,Work,Accessories;
         }
         field(4; "Component No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Type No.';
             TableRelation = IF (Type = CONST(Item)) Item
             ELSE
@@ -70,18 +74,21 @@ table 5138670 "Calculation BOM"
                 end;
             end;
         }
-        field(5; Description; Text[50])
+        field(5; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(6; "Unit of Measure"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit of Measure';
             TableRelation = "Unit of Measure";
         }
         field(9; "Using 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Using 1';
 
             trigger OnValidate()
@@ -92,6 +99,7 @@ table 5138670 "Calculation BOM"
         }
         field(10; "Price 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price 1';
 
             trigger OnValidate()
@@ -102,6 +110,7 @@ table 5138670 "Calculation BOM"
         }
         field(11; Currency; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency';
 
             trigger OnValidate()
@@ -112,6 +121,7 @@ table 5138670 "Calculation BOM"
         }
         field(12; "Currency Factor"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Factor';
 
             trigger OnValidate()
@@ -122,14 +132,17 @@ table 5138670 "Calculation BOM"
         }
         field(13; "Amount 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount 1';
         }
         field(14; "Amount (LCY) 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) 1';
         }
         field(15; "Using 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Using 2';
 
             trigger OnValidate()
@@ -140,6 +153,7 @@ table 5138670 "Calculation BOM"
         }
         field(16; "Price 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price 2';
 
             trigger OnValidate()
@@ -150,14 +164,17 @@ table 5138670 "Calculation BOM"
         }
         field(17; "Amount 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount 2';
         }
         field(18; "Amount (LCY) 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) 2';
         }
         field(19; "Using 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Using 3';
 
             trigger OnValidate()
@@ -168,6 +185,7 @@ table 5138670 "Calculation BOM"
         }
         field(20; "Price 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price 3';
 
             trigger OnValidate()
@@ -178,14 +196,17 @@ table 5138670 "Calculation BOM"
         }
         field(21; "Amount 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount 3';
         }
         field(22; "Amount (LCY) 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) 3';
         }
         field(23; "Using 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Using 4';
 
             trigger OnValidate()
@@ -196,6 +217,7 @@ table 5138670 "Calculation BOM"
         }
         field(24; "Price 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price 4';
 
             trigger OnValidate()
@@ -206,14 +228,17 @@ table 5138670 "Calculation BOM"
         }
         field(25; "Amount 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount 4';
         }
         field(26; "Amount (LCY) 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) 4';
         }
         field(27; "Using 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Using 5';
 
             trigger OnValidate()
@@ -224,6 +249,7 @@ table 5138670 "Calculation BOM"
         }
         field(28; "Price 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price 5';
 
             trigger OnValidate()
@@ -234,10 +260,12 @@ table 5138670 "Calculation BOM"
         }
         field(29; "Amount 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount 5';
         }
         field(30; "Amount (LCY) 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) 5';
         }
     }

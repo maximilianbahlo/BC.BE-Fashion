@@ -48,7 +48,7 @@ codeunit 5232605 "IC Posting Mgt."
     procedure CheckIfInboxTransIsRetRcpt(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
     begin
         // statt "Document Type" - eigene FN-Typen
-        exit((ICInboxTransaction_PT."Document Type FN" = ICInboxTransaction_PT."Document Type FN"::"Posted Return Shipment/Receipt") and 
+        exit((ICInboxTransaction_PT."Document Type FN" = ICInboxTransaction_PT."Document Type FN"::"Posted Return Shipment/Receipt") and
           (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Sales Document") and
           (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
     end;
@@ -57,7 +57,7 @@ codeunit 5232605 "IC Posting Mgt."
     procedure CheckIfInboxTransIsRetShpmt(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
     begin
         // statt "Document Type" - eigene FN-Typen
-        exit((ICInboxTransaction_PT."Document Type FN" = ICInboxTransaction_PT."Document Type FN"::"Posted Return Shipment/Receipt") and 
+        exit((ICInboxTransaction_PT."Document Type FN" = ICInboxTransaction_PT."Document Type FN"::"Posted Return Shipment/Receipt") and
           (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Purchase Document") and
           (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
     end;
@@ -177,7 +177,7 @@ codeunit 5232605 "IC Posting Mgt."
             SalesHeader_LT."Order Season" := SourcePurchHeader_LT."Order Season";
 
             SalesHeader_LT."IC Source Company" := ICPartner_LT."Inbox Details";
-            SalesHeader_LT."IC Source Subtype" := SourcePurchHeader_LT."Document Type";
+            SalesHeader_LT."IC Source Subtype" := SourcePurchHeader_LT."Document Type".AsInteger();
             SalesHeader_LT."IC Source No." := SourcePurchHeader_LT."No.";
 
             case SourcePurchHeader_LT."Order Type (variable)" of
@@ -189,7 +189,7 @@ codeunit 5232605 "IC Posting Mgt."
             SalesHeader_LT.Modify();
 
             SourcePurchHeader_LT."IC Destination Company" := CompanyName();
-            SourcePurchHeader_LT."IC Destination Subtype" := SalesHeader_LT."Document Type";
+            SourcePurchHeader_LT."IC Destination Subtype" := SalesHeader_LT."Document Type".AsInteger();
             SourcePurchHeader_LT."IC Destination No." := SalesHeader_LT."No.";
             SourcePurchHeader_LT.Modify();
         end;
@@ -201,7 +201,7 @@ codeunit 5232605 "IC Posting Mgt."
         if SalesLine_LT.FindSet(true, false) then
             repeat
                 SourcePurchLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                if not SourcePurchLine_LT.Get(SalesLine_LT."IC Source Subtype", SalesLine_LT."IC Source No.", SalesLine_LT."IC Source Line No.") then begin
+                if not SourcePurchLine_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesLine_LT."IC Source Subtype"), SalesLine_LT."IC Source No.", SalesLine_LT."IC Source Line No.") then begin
                     SalesLineForDelete_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
                     SalesLineForDelete_LT.Delete(true);
                 end;
@@ -252,13 +252,13 @@ codeunit 5232605 "IC Posting Mgt."
                     SalesLine_LT.Validate("Shipment Date", SourcePurchLine_LT."Expected Receipt Date");
 
                     SalesLine_LT."IC Source Company" := ICPartner_LT."Inbox Details";
-                    SalesLine_LT."IC Source Subtype" := SourcePurchLine_LT."Document Type";
+                    SalesLine_LT."IC Source Subtype" := SourcePurchLine_LT."Document Type".AsInteger();
                     SalesLine_LT."IC Source No." := SourcePurchLine_LT."Document No.";
                     SalesLine_LT."IC Source Line No." := SourcePurchLine_LT."Line No.";
                     SalesLine_LT.Modify();
 
                     SourcePurchLine_LT."IC Destination Company" := CompanyName();
-                    SourcePurchLine_LT."IC Destination Subtype" := SalesLine_LT."Document Type";
+                    SourcePurchLine_LT."IC Destination Subtype" := SalesLine_LT."Document Type".AsInteger();
                     SourcePurchLine_LT."IC Destination No." := SalesLine_LT."Document No.";
                     SourcePurchLine_LT."IC Destination Line No." := SalesLine_LT."Line No.";
                     SourcePurchLine_LT.Modify();
@@ -504,8 +504,8 @@ codeunit 5232605 "IC Posting Mgt."
                         NewPurchLine_PT.FieldError(NewPurchLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
                             SalesLine_LT.FieldCaption("Outst. Qty. in Warehouse"), NewPurchLine_PT."IC Destination Company"));
                 0: // delete
-                        // BEDAV USC 06.07.15...
-                        // statt: IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
+                   // BEDAV USC 06.07.15...
+                   // statt: IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
                     if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
                         (SalesLine_LT."Outst. Qty. in Warehouse" <> 0)
                     then
@@ -636,7 +636,7 @@ codeunit 5232605 "IC Posting Mgt."
         WhseRcptHeader_PT."No." := '';
         WhseRcptHeader_PT.Insert(true);
 
-        PurchHeader_LT.Get(SalesShpmtHeader_PT."IC Source Subtype", SalesShpmtHeader_PT."IC Source No.");
+        PurchHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesShpmtHeader_PT."IC Source Subtype"), SalesShpmtHeader_PT."IC Source No.");
         WhseRcptHeader_PT.Validate("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
         WhseRcptHeader_PT.Validate("Location Code", PurchHeader_LT."Location Code");
         WhseRcptHeader_PT."Currency Code" := PurchHeader_LT."Currency Code";
@@ -654,7 +654,7 @@ codeunit 5232605 "IC Posting Mgt."
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
         WhseCreateSourceDoc_LC: Codeunit "Whse.-Create Source Document";
     begin
-        PurchaseLine_LT.Get(SalesShpmtLine_PT."IC Source Subtype", SalesShpmtLine_PT."IC Source No.", SalesShpmtLine_PT."IC Source Line No.");
+        PurchaseLine_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesShpmtLine_PT."IC Source Subtype"), SalesShpmtLine_PT."IC Source No.", SalesShpmtLine_PT."IC Source Line No.");
         WhseCreateSourceDoc_LC.PurchLine2ReceiptLine(WhseRcptHeader_PT, PurchaseLine_LT);
 
         WhseRcptLine_LT.Reset();
@@ -960,7 +960,15 @@ codeunit 5232605 "IC Posting Mgt."
 
                 case PurchLine_LT.Type of
                     PurchLine_LT.Type::"G/L Account":
-                        PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesInvoiceLine_LTT."No."));
+                        // beterna CLI 08.07.2019...#1322
+                        // statt: PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesInvoiceLine_LTT."No."));
+                        if (SalesInvoiceLine_LTT."IC Partner Ref. Type" = SalesInvoiceLine_LTT."IC Partner Ref. Type"::"G/L Account") and
+                            (SalesInvoiceLine_LTT."IC Partner Reference" <> '')
+                        then
+                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesInvoiceLine_LTT."IC Partner Reference"))
+                        else
+                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesInvoiceLine_LTT."No."));
+                    // ...beterna CLI 08.07.2019
                     PurchLine_LT.Type::Item,
                   PurchLine_LT.Type::"Charge (Item)": // BEDAV THK 28.02.17
                         PurchLine_LT.Validate("No.", SalesInvoiceLine_LTT."No.");
@@ -1449,7 +1457,15 @@ codeunit 5232605 "IC Posting Mgt."
                 PurchLine_LT.Validate(Type, SalesCrMemoLine_LTT.Type);
                 case PurchLine_LT.Type of
                     PurchLine_LT.Type::"G/L Account":
-                        PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."No."));
+                        // beterna CLI 10.07.2019...#1322
+                        // statt:  PurchLine_LT.VALIDATE("No.",ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."No."));
+                        if (SalesCrMemoLine_LTT."IC Partner Ref. Type" = SalesCrMemoLine_LTT."IC Partner Ref. Type"::"G/L Account") and
+                            (SalesCrMemoLine_LTT."IC Partner Reference" <> '')
+                        then
+                            PurchLine_LT.validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."IC Partner Reference"))
+                        else
+                            PurchLine_LT.validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."No."));
+                    // ...beterna CLI 10.07.2019
                     PurchLine_LT.Type::Item,
                   PurchLine_LT.Type::"Charge (Item)": // BEDAV THK 28.02.17
                         PurchLine_LT.Validate("No.", SalesCrMemoLine_LTT."No.");
@@ -1823,7 +1839,7 @@ codeunit 5232605 "IC Posting Mgt."
             SalesHeader_PT.Modify();
         end;
 
-        CreateICInboxOutboxItemChargeAss(1, SalesHeader_PT."Document Type", SalesHeader_PT."No.", ICOutboxTransaction_PT."Transaction No."); // BEDAV THK 17.02.17
+        CreateICInboxOutboxItemChargeAss(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", ICOutboxTransaction_PT."Transaction No."); // BEDAV THK 17.02.17
     end;
 
     [Scope('OnPrem')]
@@ -1905,7 +1921,7 @@ codeunit 5232605 "IC Posting Mgt."
         DestSalesHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
         DestSalesHeader_LT.Get(DestSalesHeader_LT."Document Type"::Order, ICInboxTransaction_PT."Document No.");
         if DestSalesHeader_LT."IC Source Company" <> '' then begin
-            PurchHeader_LT.Get(DestSalesHeader_LT."IC Source Subtype", DestSalesHeader_LT."IC Source No.");
+            PurchHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(DestSalesHeader_LT."IC Source Subtype"), DestSalesHeader_LT."IC Source No.");
 
             PurchHeader_LT.TestField("Buy-from Vendor No.", ICPartner_LT."Vendor No.");
             PurchHeader_LT.TestField("IC Destination No.", DestSalesHeader_LT."No.");
@@ -1950,7 +1966,7 @@ codeunit 5232605 "IC Posting Mgt."
             PurchHeader_LT."Order Season" := DestSalesHeader_LT."Order Season";
 
             PurchHeader_LT."IC Destination Company" := ICPartner_LT."Inbox Details";
-            PurchHeader_LT."IC Destination Subtype" := DestSalesHeader_LT."Document Type";
+            PurchHeader_LT."IC Destination Subtype" := DestSalesHeader_LT."Document Type".AsInteger();
             PurchHeader_LT."IC Destination No." := DestSalesHeader_LT."No.";
 
             case DestSalesHeader_LT."Order Type (variable)" of
@@ -1964,7 +1980,7 @@ codeunit 5232605 "IC Posting Mgt."
             PurchHeader_LT.Modify();
 
             DestSalesHeader_LT."IC Source Company" := CompanyName();
-            DestSalesHeader_LT."IC Source Subtype" := PurchHeader_LT."Document Type";
+            DestSalesHeader_LT."IC Source Subtype" := PurchHeader_LT."Document Type".AsInteger();
             DestSalesHeader_LT."IC Source No." := PurchHeader_LT."No.";
             DestSalesHeader_LT.Modify();
         end;
@@ -1991,7 +2007,7 @@ codeunit 5232605 "IC Posting Mgt."
         if DestSalesLine_LT.FindSet(true, false) then
             repeat
                 if DestSalesLine_LT."IC Source Company" <> '' then begin
-                    PurchLine_LT.Get(DestSalesLine_LT."IC Source Subtype", DestSalesLine_LT."IC Source No.",
+                    PurchLine_LT.Get(Enum::"Purchase Document Type".FromInteger(DestSalesLine_LT."IC Source Subtype"), DestSalesLine_LT."IC Source No.",
                       DestSalesLine_LT."IC Source Line No.");
 
                     UpdateICPurchLineDest(PurchLine_LT, DestSalesLine_LT);
@@ -2029,7 +2045,7 @@ codeunit 5232605 "IC Posting Mgt."
                     PurchLine_LT.Validate("Expected Receipt Date", DestSalesLine_LT."Shipment Date");
 
                     PurchLine_LT."IC Destination Company" := ICPartner_LT."Inbox Details";
-                    PurchLine_LT."IC Destination Subtype" := DestSalesLine_LT."Document Type";
+                    PurchLine_LT."IC Destination Subtype" := DestSalesLine_LT."Document Type".AsInteger();
                     PurchLine_LT."IC Destination No." := DestSalesLine_LT."Document No.";
                     PurchLine_LT."IC Destination Line No." := DestSalesLine_LT."Line No.";
                     PurchLine_LT."Return Reason Code" := DestSalesLine_LT."Return Reason Code";
@@ -2037,7 +2053,7 @@ codeunit 5232605 "IC Posting Mgt."
                     PurchLine_LT.Modify();
 
                     DestSalesLine_LT."IC Source Company" := CompanyName();
-                    DestSalesLine_LT."IC Source Subtype" := PurchLine_LT."Document Type";
+                    DestSalesLine_LT."IC Source Subtype" := PurchLine_LT."Document Type".AsInteger();
                     DestSalesLine_LT."IC Source No." := PurchLine_LT."Document No.";
                     DestSalesLine_LT."IC Source Line No." := PurchLine_LT."Line No.";
                     DestSalesLine_LT.Modify();
@@ -2356,8 +2372,8 @@ codeunit 5232605 "IC Posting Mgt."
                         NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
                             SalesLine_LT.FieldCaption("Outst. Qty. in Warehouse"), CompanyName()));
                 0:// delete
-                        // beterna IC TB 04.09.17 ...
-                        //IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
+                  // beterna IC TB 04.09.17 ...
+                  //IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN
                     if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
                         // ... beterna IC TB 04.09.17
                         Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
@@ -2540,8 +2556,8 @@ codeunit 5232605 "IC Posting Mgt."
                             case ItemChargeAssignmentSales_LT."Applies-to Doc. Type" of
                                 ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::Invoice,
                                 ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::"Credit Memo":
-                                    if SalesLine_LT.Get(ItemChargeAssignmentSales_LT."Applies-to Doc. Type", 
-                                        ItemChargeAssignmentSales_LT."Applies-to Doc. No.", 
+                                    if SalesLine_LT.Get(ItemChargeAssignmentSales_LT."Applies-to Doc. Type",
+                                        ItemChargeAssignmentSales_LT."Applies-to Doc. No.",
                                         ItemChargeAssignmentSales_LT."Applies-to Doc. Line No."
                                     ) then
                                         ICOutboxItemChargeAs_LT."Variant Code" := SalesLine_LT."Variant Code";

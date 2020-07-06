@@ -17,7 +17,7 @@ codeunit 5407859 "External Link Mgt."
     begin
         ExternalLink_LT.Reset();
         if not ExternalLink_LT.Get(TableID_P, Code_P) then
-            Error(StrSubstNo(NoPathExistsErr, Code_P, TableID_P));
+            Error(NoPathExistsErr, Code_P, TableID_P);
         FullPath_L := ExternalLink_LT.Path1 + ExternalLink_LT.Path2 + ExternalLink_LT.Path3;
         exit(FullPath_L);
     end;

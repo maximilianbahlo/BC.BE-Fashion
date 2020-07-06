@@ -68,6 +68,11 @@ codeunit 5138703 "Get Source Doc. Inbound Func."
         GetSourceDocuments_LR.SetTableView(WhseRqst_LT);
         GetSourceDocuments_LR.RunModal();
 
+        // beterna CLI 30.01.19...
+        WhseReceiptHeader_PT.LockTable();;
+        WhseReceiptHeader_PT.Get(WhseReceiptHeader_PT."No.");
+        // ...beterna CLI 30.01.19
+
         WhseReceiptHeader_PT."Document Status" := WhseReceiptHeader_PT.GetHeaderStatus(0);
         WhseReceiptHeader_PT.Modify();
 

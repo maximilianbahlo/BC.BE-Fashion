@@ -97,16 +97,15 @@ codeunit 5138713 "Create Prod. Order Lines Func."
                     if not CopyFromSalesOrder(SalesHeader) then
                         ErrorOccured := true;
                 end;
-        // "Item Group" not supported in BC/AL    
-        // ProdOrder."Source Type"::"Item Group":
-        //     begin
-        //         InsertNew := true;
-        //         if ProdOrder.Status <> ProdOrder.Status::Simulated then
-        //             SalesHeader.Get(SalesHeader."Document Type"::Order, ProdOrder."Source No.")
-        //         else
-        //             SalesHeader.Get(SalesHeader."Document Type"::Quote, ProdOrder."Source No.");
-        //         CopyFromSalesOrder(SalesHeader);
-        //     end;
+            ProdOrder."Source Type"::"Item Group":
+                begin
+                    InsertNew := true;
+                    if ProdOrder.Status <> ProdOrder.Status::Simulated then
+                        SalesHeader.Get(SalesHeader."Document Type"::Order, ProdOrder."Source No.")
+                    else
+                        SalesHeader.Get(SalesHeader."Document Type"::Quote, ProdOrder."Source No.");
+                    CopyFromSalesOrder(SalesHeader);
+                end;
         end;
 
         if not ProcessProdOrderLines(Direction_P, LetDueDateDecrease_P) then
@@ -162,10 +161,9 @@ codeunit 5138713 "Create Prod. Order Lines Func."
         // beterna CLI 26.07.19 aus COD99000787
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        // beterna SKe 12.02.2020 auskommentiert: "Item Group" in BC/AL nicht mehr vorhanden
-        // if ProdOrder."Source Type" = ProdOrder."Source Type"::"Item Group" then begin
-        //     SalesLine.SetRange("No.", ProdOrder."Source No. Fashion");
-        // end;
+        if ProdOrder."Source Type" = ProdOrder."Source Type"::"Item Group" then begin
+            SalesLine.SetRange("No.", ProdOrder."Source No. Fashion");
+        end;
         if SalesLine.FindSet() then
             repeat
                 SalesLine.CalcFields("Reserved Quantity");

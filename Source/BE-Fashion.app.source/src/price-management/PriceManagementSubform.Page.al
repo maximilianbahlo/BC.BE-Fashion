@@ -22,6 +22,8 @@ page 5079253 "Price Management Subform"
             {
                 field("Perform Reduction"; "Perform Reduction")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Perform Reduction.';
 
                     trigger OnValidate()
                     begin
@@ -30,6 +32,8 @@ page 5079253 "Price Management Subform"
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
 
                     trigger OnValidate()
                     begin
@@ -38,34 +42,52 @@ page 5079253 "Price Management Subform"
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                     Editable = false;
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                     Editable = false;
                     Visible = true;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                 }
                 field("Reduction Method"; "Reduction Method")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Method.';
                 }
                 field(Value; Value)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value.';
 
                     trigger OnValidate()
                     begin
@@ -74,71 +96,105 @@ page 5079253 "Price Management Subform"
                 }
                 field("Variant Prices Exist"; "Variant Prices Exist")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Prices Exist.';
                     Editable = false;
                 }
                 field("Curr. Gross Sales Price (LCY)"; "Curr. Gross Sales Price (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the current Gross Sales Price (LCY).';
                     Editable = false;
                 }
                 field("Last Reduction Date"; "Last Reduction Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Reduction Date.';
                 }
                 field("Exp. Reduction Amount"; "Exp. Reduction Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the expected reduction amount.';
                 }
                 field("Use Rounded Prices Table"; "Use Rounded Prices Table")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the prices will be rounded according to the defined rounded prices.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Expected Quantity"; "Expected Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Quantity.';
                 }
                 field("Exp. Inventory Sales Value"; "Exp. Inventory Sales Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales value for the expected inventory.';
                 }
                 field("Exp. New Inventory Sales Value"; "Exp. New Inventory Sales Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales value for the expected new inventory .';
                     Visible = false;
                 }
                 field("Change Gross Sales Prices"; "Change Gross Sales Prices")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Gross Sales Prices will be changed.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Change Sales Price Table"; "Change Sales Price Table")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the sales price in the sales price table will be changed.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Change Item Cards"; "Change Item Cards")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the sales price on the item will be changed.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Change Label Prices"; "Change Label Prices")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the label prices will be changed.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Inventory Sales Value"; "Inventory Sales Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales value of the inventory.';
                     Visible = false;
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     Visible = false;
                 }
                 field("New Inventory Sales Value"; "New Inventory Sales Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the sales value of the new inventory.';
                     Visible = false;
                 }
                 field("Reduction Amount"; "Reduction Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Amount.';
                     Visible = false;
                 }
                 field("Customer Price Group"; "Customer Price Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Price Group.';
                     Enabled = false;
                     Visible = false;
                 }
@@ -152,7 +208,9 @@ page 5079253 "Price Management Subform"
         {
             action("Gross Sales Price Matrix")
             {
+                ApplicationArea = All;
                 Caption = 'Price Management Matrix';
+                Tooltip = 'Price Management Matrix';
                 ShortCutKey = 'Alt+F7';
 
                 trigger OnAction()
@@ -167,7 +225,9 @@ page 5079253 "Price Management Subform"
             }
             action("&Detail Lines")
             {
+                ApplicationArea = All;
                 Caption = '&Detail Lines';
+                Tooltip = 'Detail Lines';
                 RunObject = Page "Price Management Detail Lines";
                 RunPageLink = "Document No." = FIELD("Document No."),
                               "Line No." = FIELD("Line No.");

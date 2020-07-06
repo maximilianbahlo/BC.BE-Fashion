@@ -14,6 +14,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 Caption = 'General';
                 field("Document No. Filter"; DocumentNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No. Filter.';
                     Caption = 'Document No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -38,6 +40,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Vendor No. Filter"; VendorNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No. Filter.';
                     Caption = 'Sell-to Customer No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -59,6 +63,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -80,6 +86,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Colour Filter"; ColourFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Filter.';
                     Caption = 'Colour Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -104,6 +112,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Size Run Filter"; SizeRunFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Filter.';
                     Caption = 'Size Run Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -129,6 +139,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Location Code Filter"; LocationCodeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code Filter.';
                     Caption = 'Location Code Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -150,6 +162,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Order Type Filter"; OrderTypeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type Filter.';
                     Caption = 'Order Type Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -174,6 +188,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Order Season Filter"; OrderSeasonFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Season Filter.';
                     Caption = 'Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -197,6 +213,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Brand Filter"; BrandFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand Filter.';
                     Caption = 'Brand Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -220,6 +238,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Exp. Whse. Receipt Date Filter"; ExpWhsReceiptDateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Exp. Whse. Receipt Date Filter.';
                     Caption = 'Exp. Whs. Receipt Date Filter';
 
                     trigger OnValidate()
@@ -229,6 +249,8 @@ page 5232538 "Purchase Order Statistic Filt."
                 }
                 field("Status Filter"; StatusFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status Filter.';
                     Caption = 'Status Filter';
 
                     trigger OnValidate()
@@ -249,7 +271,9 @@ page 5232538 "Purchase Order Statistic Filt."
                 Caption = 'F&unctions';
                 action("Calucalate Values")
                 {
+                    ApplicationArea = All;
                     Caption = 'Calucalate Values';
+                    Tooltip = 'Calucalate Values';
                     Image = Refresh;
                     Promoted = true;
                     PromotedCategory = Process;

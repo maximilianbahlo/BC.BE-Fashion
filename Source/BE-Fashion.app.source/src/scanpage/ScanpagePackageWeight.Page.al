@@ -19,6 +19,8 @@ page 5407511 "Scanpage Package Weight"
                     ShowCaption = false;
                     field(Input; Input_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Input.';
                         Caption = 'Input';
 
                         trigger OnValidate()
@@ -43,9 +45,9 @@ page 5407511 "Scanpage Package Weight"
                                         ExpectedInput_G := ExpectedInput_G::Gewicht;
                                         LastPackageNo_G := PackageHeader_GT."No.";
                                     end;
-                                    // else
-                                    //     if not IsServiceTier then
-                                    //         Beep(2000, 1000);
+                                // else
+                                //     if not IsServiceTier then
+                                //         Beep(2000, 1000);
                                 ExpectedInput_G::Gewicht:
                                     if Evaluate(DecimalBuffer_L, Input_G) then begin
                                         PackageHeader_GT.Validate(Weight, DecimalBuffer_L);
@@ -71,9 +73,9 @@ page 5407511 "Scanpage Package Weight"
                                         Clear(CustFromCompany_G);
                                         Clear(WarehouseShipmentHeader_GT);
                                     end;
-                                    // else
-                                    //     if not IsServiceTier then
-                                    //         Beep(2000, 1000);
+                            // else
+                            //     if not IsServiceTier then
+                            //         Beep(2000, 1000);
                             end;
 
                             Input_G := '';
@@ -81,6 +83,8 @@ page 5407511 "Scanpage Package Weight"
                     }
                     field("Expected Input"; ExpectedInput_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Expected Input.';
                         Caption = 'Expected Input';
                         Editable = false;
                     }
@@ -94,16 +98,22 @@ page 5407511 "Scanpage Package Weight"
                     ShowCaption = false;
                     field("Package No."; PackageHeader_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Package No.';
                         Caption = 'Package No.';
                         Editable = false;
                     }
                     field("Shipment No."; PackageHeader_GT."Shipment No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipment No.';
                         Caption = 'Shipment No.';
                         Editable = false;
                     }
                     field("Document No."; WarehouseShipmentHeader_GT."No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document No.';
                         Caption = 'Document No.';
                         Editable = false;
                         Style = Strong;
@@ -111,6 +121,8 @@ page 5407511 "Scanpage Package Weight"
                     }
                     field("Cust. No."; CustNo_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Cust. No.';
                         Caption = 'Customer No.';
                         Editable = false;
                         Style = Strong;
@@ -118,11 +130,15 @@ page 5407511 "Scanpage Package Weight"
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer_GT.Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field("PackageHeader_GT.Weight"; PackageHeader_GT.Weight)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the PackageHeader_GT.Weight.';
                         BlankZero = true;
                         Caption = 'Weight';
                         DecimalPlaces = 0 : 5;
@@ -132,6 +148,8 @@ page 5407511 "Scanpage Package Weight"
                     }
                     field("Last Package No."; LastPackageNo_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Last Package No.';
                         Caption = 'Last Packageno. scanned';
                         Editable = false;
                     }
@@ -151,7 +169,9 @@ page 5407511 "Scanpage Package Weight"
             }
             action(PackageTracking_N)
             {
+                ApplicationArea = All;
                 Caption = 'Scan &Tracking';
+                Tooltip = 'Scan &Tracking';
                 Image = Track;
                 Promoted = true;
                 PromotedCategory = Category4;

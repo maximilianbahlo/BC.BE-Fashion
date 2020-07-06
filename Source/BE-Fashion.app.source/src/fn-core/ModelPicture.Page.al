@@ -18,6 +18,8 @@ page 5232576 "Model Picture"
         {
             field(Picture; "Preview Picture")
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Picture.';
                 ShowCaption = false;
             }
         }

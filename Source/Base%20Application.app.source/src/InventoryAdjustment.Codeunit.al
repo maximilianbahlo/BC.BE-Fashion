@@ -1114,7 +1114,7 @@ codeunit 5895 "Inventory Adjustment"
                 DeleteAvgBuffers(OutbndValueEntry, ExcludedValueEntry);
                 FindSet;
                 repeat
-                    if "Partial Revaluation" then begin
+                    if "Entry Type" = "Entry Type"::Revaluation then begin
                         RevaluationPoint.Number := "Entry No.";
                         if RevaluationPoint.Insert() then;
                         FillFixApplBuffer("Item Ledger Entry No.");
@@ -1830,6 +1830,7 @@ codeunit 5895 "Inventory Adjustment"
                         Found := true;
                         "Valued Quantity" := ValueEntry."Valued Quantity";
                         "Invoiced Quantity" := ValueEntry."Invoiced Quantity";
+                        OnGetOrigValueEntryOnAfterOrigValueEntryFound(OrigValueEntry, ValueEntry);
                     end else
                         IsLastEntry := Next = 0;
                 until Found or IsLastEntry;
@@ -2232,6 +2233,8 @@ codeunit 5895 "Inventory Adjustment"
         Job: Record Job;
         UpdateJobItemCost: Report "Update Job Item Cost";
     begin
+        OnBeforeUpdateJobItemCost(TempJobToAdjustBuf);
+
         if JobsSetup.Find then
             if JobsSetup."Automatic Update Job Item Cost" then begin
                 if TempJobToAdjustBuf.FindSet() then
@@ -2526,6 +2529,7 @@ codeunit 5895 "Inventory Adjustment"
             "Invoiced Quantity" := CostElementBuffer."Invoiced Quantity";
             "Valued Quantity" := CostElementBuffer."Remaining Quantity";
             "Expected Cost" := CostElementBuffer."Inbound Completely Invoiced";
+            OnCopyCostElementBufToValueEntryBufOnBeforeValueEntryBufInsert(ValueEntryBuf, CostElementBuffer);
             Insert();
         end;
     end;
@@ -2545,6 +2549,7 @@ codeunit 5895 "Inventory Adjustment"
             "Invoiced Quantity" := ValueEntryBuf."Invoiced Quantity";
             "Remaining Quantity" := ValueEntryBuf."Valued Quantity";
             "Inbound Completely Invoiced" := ValueEntryBuf."Expected Cost";
+            OnCopyValueEntryBufToCostElementBufOnBeforeCostElementBufferInsert(CostElementBuffer, ValueEntryBuf);
             Insert();
         end;
     end;
@@ -2590,7 +2595,22 @@ codeunit 5895 "Inventory Adjustment"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCopyCostElementBufToValueEntryBufOnBeforeValueEntryBufInsert(var ValueEntryBuf: Record "Value Entry"; CostElementBuffer: Record "Cost Element Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyValueEntryBufToCostElementBufOnBeforeCostElementBufferInsert(var CostElementBuffer: Record "Cost Element Buffer"; ValueEntryBuf: Record "Value Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnForwardAppliedCostOnAfterSetAppliedQty(ItemLedgerEntry: Record "Item Ledger Entry"; var AppliedQty: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetOrigValueEntryOnAfterOrigValueEntryFound(var OrigValueEntry: Record "Value Entry"; ValueEntry: Record "Value Entry")
     begin
     end;
 
@@ -2606,6 +2626,11 @@ codeunit 5895 "Inventory Adjustment"
 
     [IntegrationEvent(false, false)]
     local procedure OnMakeSingleLevelAdjmtOnAfterUpdateItemUnitCost(var TheItem: Record Item; var TempAvgCostAdjmtEntryPoint: Record "Avg. Cost Adjmt. Entry Point" temporary; var LevelExceeded: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateJobItemCost(var Job: Record Job);
     begin
     end;
 }

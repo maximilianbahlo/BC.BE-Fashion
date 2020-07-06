@@ -10,20 +10,24 @@ table 5079325 "Commission Line"
     {
         field(1; "Commission Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Commission Code';
             NotBlank = true;
             TableRelation = Commission.Code;
         }
         field(2; "Minimum Amount (Document)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Minimum Amount';
         }
         field(3; "Commission %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Commission %';
         }
         field(4; "Maximum Line Discount %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Maximum Discount %';
         }
     }

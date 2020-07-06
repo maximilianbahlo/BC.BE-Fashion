@@ -10,30 +10,33 @@ table 5407831 "Purchase Component Line"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Purchase Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(2; "Document No."; Code[20])
         {
+
             Caption = 'Document No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = FIELD("Document Type"));
         }
         field(3; "Document Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Line No.';
         }
         field(4; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(10; "Item No."; Code[20])
         {
+
             Caption = 'Item No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = Item;
 
             trigger OnValidate()
@@ -77,8 +80,9 @@ table 5407831 "Purchase Component Line"
         }
         field(11; "Variant Code"; Code[10])
         {
+
             Caption = 'Variant Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -97,16 +101,19 @@ table 5407831 "Purchase Component Line"
         }
         field(12; "Component Buy-from Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Component Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(13; "Unit of Measure Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(14; "Qty. per Unit of Measure"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -114,6 +121,7 @@ table 5407831 "Purchase Component Line"
         }
         field(15; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
@@ -124,6 +132,7 @@ table 5407831 "Purchase Component Line"
         }
         field(16; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("Colour Code")));
             Caption = 'Colour Description';
@@ -132,6 +141,7 @@ table 5407831 "Purchase Component Line"
         }
         field(17; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -142,6 +152,7 @@ table 5407831 "Purchase Component Line"
         }
         field(18; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
@@ -152,51 +163,59 @@ table 5407831 "Purchase Component Line"
         }
         field(19; "Ident Numbers Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
         }
         field(20; "Production BOM No."; Code[20])
         {
+
             Caption = 'Production BOM No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "Production BOM Header";
         }
         field(21; "Production BOM Version Code"; Code[20])
         {
+
             Caption = 'Production BOM Version Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = "Production BOM Version"."Version Code" WHERE("Production BOM No." = FIELD("Production BOM No."));
         }
         field(22; "Production BOM Line No."; Integer)
         {
+
             BlankZero = true;
             Caption = 'Production BOM Line No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(25; "Item No. 2"; Code[20])
         {
+
             Caption = 'Item No. 2';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
-        field(26; Description; Text[50])
+        field(26; Description; Text[100])
         {
+
             Caption = 'Description';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(30; "Purchase Quantity"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Purchase Quantity';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(31; "Component Quantity"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Component Quantity';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
 
@@ -230,9 +249,10 @@ table 5407831 "Purchase Component Line"
         }
         field(32; Quantity; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Quantity';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
 
@@ -252,17 +272,19 @@ table 5407831 "Purchase Component Line"
         }
         field(33; "Outstanding Quantity"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Outstanding Quantity';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
         field(34; "Quantity Provided"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Quantity Provided';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
 
@@ -273,9 +295,10 @@ table 5407831 "Purchase Component Line"
         }
         field(35; "Canceled Qty. to Provide"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Canceled Qty. to Provide';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -285,9 +308,10 @@ table 5407831 "Purchase Component Line"
         }
         field(36; "Consumed Quantity"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Consumed Quantity';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -297,111 +321,127 @@ table 5407831 "Purchase Component Line"
         }
         field(37; "Original Component Quantity"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Original Component Quantity';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(38; "Quantity Provided not Consumed"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Quantity Provided not Consumed';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(39; "Purchase Outstanding Qty."; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Purchase Outstanding Qty.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(40; "Purchase Quantity (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Purchase Quantity';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(41; "Component Quantity (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Component Quantity (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(42; "Quantity (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Quantity (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(43; "Outstanding Quantity (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Outstanding Quantity (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(44; "Quantity Provided (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Quantity Provided (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(45; "Cancel. Qty. to Provide (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Cancel. Qty. to Provide (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(46; "Consumed Quantity (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Consumed Quantity (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(48; "Qty. Prov. not Consumed (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Qty. Prov. not Consumed (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(49; "Purch. Outstanding Qty. (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Purchase Outstanding Qty. (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(50; "Component Location Code"; Code[10])
         {
+
             Caption = 'Component Location Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(51; "Vendor Component Location Code"; Code[10])
         {
+
             Caption = 'Vendor Component Location Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(52; "In Providing Document"; Boolean)
         {
+
             Caption = 'In Providing Document';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(60; "Unit Cost (LCY)"; Decimal)
         {
+
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Cost (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -411,54 +451,63 @@ table 5407831 "Purchase Component Line"
         }
         field(61; "Unit Amount (LCY)"; Decimal)
         {
+
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Unit Amount (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(62; "Outstanding Unit Amount (LCY)"; Decimal)
         {
+
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Outstanding Unit Amount (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(63; "Unit Cost last Invoice (LCY)"; Decimal)
         {
+
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Cost last Invoice (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(64; "Unit Amount last Invoice (LCY)"; Decimal)
         {
+
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Unit Amount last Invoice (LCY)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(70; "Providing Date"; Date)
         {
+
             Caption = 'Providing Date';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(71; "Manual changed"; Boolean)
         {
+
             Caption = 'Manual changed';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(72; "Manual Created"; Boolean)
         {
+
             Caption = 'Manual Created';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
         field(80; "Model No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Model No.';
             TableRelation = Item;
         }
         field(81; "Model Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Model Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Model No."));
         }
@@ -560,7 +609,7 @@ table 5407831 "Purchase Component Line"
     begin
 
         PurchaseHeader_LT.Get("Document Type", "Document No.");
-        PurchaseHeader_LT.TestField(Status, PurchaseHeader_LT.Status::Open);
+        PurchaseHeader_LT.TestStatusOpen();
     end;
 
     local procedure InitOutstandingQty()

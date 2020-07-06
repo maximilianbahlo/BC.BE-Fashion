@@ -12,7 +12,7 @@ codeunit 5407787 T_7302_BinContent_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnBeforeGetWhseLocation', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeGetWhseLocation', '', false, false)]
     local procedure OnBeforeGetWhseLocation(LocationCode: Code[10]; ZoneCode: Code[10]; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
@@ -21,17 +21,17 @@ codeunit 5407787 T_7302_BinContent_EH
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Bin Content"; RunTrigger: Boolean)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
     begin
         // beterna KWE 26.08.2019
-        if RunTrigger then
-            BinContentFunctions_LC.OnBeforeInsert_FN(Rec);
+        // if RunTrigger then  // beterna THK 11.05.20 auskommentiert
+        BinContentFunctions_LC.OnBeforeInsert_FN(Rec,RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Bin Content"; RunTrigger: Boolean)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
@@ -41,7 +41,7 @@ codeunit 5407787 T_7302_BinContent_EH
             BinContentFunctions_LC.OnBeforeDelete_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnBeforeRenameEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeRenameEvent', '', false, false)]
     local procedure OnBeforeRename(var Rec: Record "Bin Content"; var xRec: Record "Bin Content"; RunTrigger: Boolean)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
@@ -50,7 +50,7 @@ codeunit 5407787 T_7302_BinContent_EH
         BinContentFunctions_LC.OnBeforeRename_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnAfterValidateEvent', 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnAfterValidateEvent', 'Variant Code', false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "Bin Content"; var xRec: Record "Bin Content"; CurrFieldNo: Integer)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
@@ -59,7 +59,7 @@ codeunit 5407787 T_7302_BinContent_EH
         BinContentFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnAfterValidateEvent', 'Zone Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnAfterValidateEvent', 'Zone Code', false, false)]
     local procedure OnAfterValidateZoneCode(var Rec: Record "Bin Content"; xRec: Record "Bin Content"; CurrFieldNo: Integer)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
@@ -68,7 +68,7 @@ codeunit 5407787 T_7302_BinContent_EH
         BinContentFunctions_LC.OnAfterValidateZoneCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnBeforeCheckManualChange', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeCheckManualChange', '', false, false)]
     local procedure OnBeforeCheckManualChange_FN(var BinContent: Record "Bin Content"; xBinContent: Record "Bin Content"; CaptionField: Text[80]; var IsHandled: Boolean)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
@@ -77,7 +77,7 @@ codeunit 5407787 T_7302_BinContent_EH
         BinContentFunctions_LC.OnBeforeCheckManualChange_FN(CaptionField, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnValidateItemNoOnAfterValidateUoMCode', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnValidateItemNoOnAfterValidateUoMCode', '', false, false)]
     local procedure OnValidateItemNoOnAfterValidateUoMCode(var BinContent: Record "Bin Content"; Item: Record Item)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
@@ -86,7 +86,7 @@ codeunit 5407787 T_7302_BinContent_EH
         BinContentFunctions_LC.OnValidateItemNoOnAfterValidateUoMCode_FN(BinContent, Item);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7302, 'OnValidateItemNoOnBeforeValidateVariantCode', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnValidateItemNoOnBeforeValidateVariantCode', '', false, false)]
     local procedure OnValidateItemNoOnBeforeValidateVariantCode(var BinContent: Record "Bin Content"; var IsHandled: Boolean)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";

@@ -7,7 +7,7 @@ codeunit 5407855 C_903_ReleaseAssemblyDoc_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 903, 'OnBeforeReleaseAssemblyDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Assembly Document", 'OnBeforeReleaseAssemblyDoc', '', false, false)]
     local procedure OnBeforeReleaseAssemblyDoc(var AssemblyHeader: Record "Assembly Header")
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";

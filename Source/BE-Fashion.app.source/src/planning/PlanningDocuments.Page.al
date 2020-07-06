@@ -19,27 +19,43 @@ page 5138643 "Planning Documents"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Financial Year"; "Financial Year")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Financial Year.';
                 }
                 field("Planning Type"; "Planning Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Type.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Is Copy"; "Is Copy")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Is Copy.';
                 }
                 field("Copy From Document No."; "Copy From Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Copy From Document No.';
                 }
             }
         }
@@ -47,10 +63,12 @@ page 5138643 "Planning Documents"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

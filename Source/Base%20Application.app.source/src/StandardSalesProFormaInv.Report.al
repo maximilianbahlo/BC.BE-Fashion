@@ -102,7 +102,7 @@ report 1302 "Standard Sales - Pro Forma Inv"
             column(PageLbl; PageLbl)
             {
             }
-            column(DocumentTitleLbl; DocumentTitleLbl)
+            column(DocumentTitleLbl; DocumentCaption())
             {
             }
             column(YourReferenceLbl; FieldCaption("Your Reference"))
@@ -286,6 +286,7 @@ report 1302 "Standard Sales - Pro Forma Inv"
 
             trigger OnAfterGetRecord()
             begin
+                CurrReport.Language := Language.GetLanguageIdOrDefault("Language Code");
                 FormatDocumentFields(Header);
             end;
         }
@@ -322,6 +323,7 @@ report 1302 "Standard Sales - Pro Forma Inv"
         DummyShipmentMethod: Record "Shipment Method";
         DummyCurrency: Record Currency;
         Currency: Record Currency;
+        Language: Codeunit Language;
         AutoFormat: Codeunit "Auto Format";
         CompanyAddress: array[8] of Text[100];
         CustomerAddress: array[8] of Text[100];
@@ -387,8 +389,23 @@ report 1302 "Standard Sales - Pro Forma Inv"
         end;
     end;
 
+    local procedure DocumentCaption(): Text
+    var
+        DocCaption: Text;
+    begin
+        OnBeforeGetDocumentCaption(Header, DocCaption);
+        if DocCaption <> '' then
+            exit(DocCaption);
+        exit(DocumentTitleLbl);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterLineOnPreDataItem(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDocumentCaption(SalesHeader: Record "Sales Header"; var DocCaption: Text)
     begin
     end;
 

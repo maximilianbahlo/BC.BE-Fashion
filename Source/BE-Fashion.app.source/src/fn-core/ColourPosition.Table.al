@@ -8,19 +8,23 @@ table 5138671 "Colour Position"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Colour Position"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Position';
         }
         field(3; Description; Text[25])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; Material; Code[10])
         {
+
             CalcFormula = Lookup ("Model Property".Value WHERE(Type = CONST(Material),
                                                                "Item No." = FIELD("Item No."),
                                                                "Colour Position" = FIELD("Colour Position")));
@@ -30,6 +34,7 @@ table 5138671 "Colour Position"
         }
         field(5; "No. of Textlines"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Colour Position Text" WHERE("Item No." = FIELD("Item No."),
                                                               "Colour Position" = FIELD("Colour Position")));

@@ -14,12 +14,18 @@ page 5407546 "Notification Template Card"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("No. of Receipents"; "No. of Receipents")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Receipents.';
                     Importance = Additional;
                 }
             }
@@ -28,6 +34,7 @@ page 5407546 "Notification Template Card"
                 Caption = 'Informations assigned';
                 part(Receiver; "Not. Temp. Receip. assigned")
                 {
+                    ApplicationArea = All;
                     Caption = 'Receiver';
                     SubPageLink = "Notification Template Code" = FIELD(Code);
                     SubPageView = SORTING("Notification Template Code", "Line No.");
@@ -38,10 +45,12 @@ page 5407546 "Notification Template Card"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }

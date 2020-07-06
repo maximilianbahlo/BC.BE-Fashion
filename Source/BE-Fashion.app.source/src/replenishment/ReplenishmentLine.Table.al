@@ -11,69 +11,83 @@ table 5079397 "Replenishment Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(10; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(11; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(12; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(13; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(14; "Item Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Description';
             Description = 'BEDAV USC 30=>50';
         }
         field(15; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(16; "Replenishment from Location"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Replenishment from Location';
             TableRelation = Location;
         }
         field(18; "Restocking by"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Restocking by';
             OptionCaption = ' ,Keep on Stock Quantities,Sales';
             OptionMembers = " ","Keep on Stock Quantities",Sales;
         }
         field(19; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(20; "Document Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Created';
         }
         field(21; "Ranking Location"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ranking Location';
         }
         field(23; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
@@ -83,19 +97,23 @@ table 5079397 "Replenishment Line"
         }
         field(24; "Correction Factor"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Correction Factor';
         }
         field(25; "Size Sequence"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Sequence';
         }
         field(26; "Not to Replenish"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Not to Replenish';
         }
         field(27; "Location Name"; Text[100])
         {
+
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Editable = false;
@@ -103,6 +121,7 @@ table 5079397 "Replenishment Line"
         }
         field(28; "NOS Order Limit Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'NOS Order Limit Quantity';
             DecimalPlaces = 0 : 2;
@@ -110,6 +129,7 @@ table 5079397 "Replenishment Line"
         }
         field(29; "NOS Pick Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'NOS Pick Quantity';
             DecimalPlaces = 0 : 2;
@@ -117,66 +137,77 @@ table 5079397 "Replenishment Line"
         }
         field(100; "Keep in Stock / Sales Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Keep in Stock / Sales Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(101; "Inventory Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inventory Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(102; "Qty. Not repl. from Last Doc."; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. Not repl. from Last Doc.';
             DecimalPlaces = 0 : 2;
         }
         field(103; "Purchase Order Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Purchase Order Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(104; "Quantity in Transfer Order"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Transfer Order';
             DecimalPlaces = 0 : 2;
         }
         field(105; "Quantity in Transit Location"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Transit Location';
             DecimalPlaces = 0 : 2;
         }
         field(106; "Quantity not possible to repl."; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity not possible to repl.';
             DecimalPlaces = 0 : 2;
         }
         field(107; "Qty. Surcharge Corr.Fact."; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. Surcharge Corr.Fact.';
             DecimalPlaces = 0 : 2;
         }
         field(108; "Intentory Qty. Repl. Loc."; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Intentory Qty. Repl. Loc.';
             DecimalPlaces = 0 : 2;
         }
         field(120; "Source Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(121; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;

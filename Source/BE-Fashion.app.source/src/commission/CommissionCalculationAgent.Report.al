@@ -162,14 +162,17 @@ report 5079327 "Commission Calculation Agent"
                     Caption = 'Options';
                     field(PrintItemInfo; PrintItemInfo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Info';
                     }
                     field(PrintDocInfo; PrintDocInfo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Doc. Info';
                     }
                     field(PrintDetail; PrintDetail_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Detail';
                     }
                 }

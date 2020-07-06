@@ -19,7 +19,7 @@ codeunit 5407734 "NAS Picking Proposal Mgt."
         PickPropBatchSetup_LT.Reset();
         PickPropBatchSetup_LT.SetCurrentKey(Sequence, Active);
         PickPropBatchSetup_LT.SetRange(Active, true);
-        PickPropBatchSetup_LT.SetRange(NextDocumentDate, WorkDate());
+        PickPropBatchSetup_LT.SetRange(NextDocumentDate, 0D, WorkDate());
         if PickPropBatchSetup_LT.FindSet() then
             repeat
                 CreateProcessPickingProposal(PickPropBatchSetup_LT, true);
@@ -69,7 +69,7 @@ codeunit 5407734 "NAS Picking Proposal Mgt."
         PickPropHeader_LT.Insert(true);
         PickPropHeader_LT."Pick. Prop. Template Code" := PickPropBatchSetup_PT.Code;
         PickPropHeader_LT.Description := StrSubstNo(AutomaticRunTxt, PickPropBatchSetup_PT.Code);
-        PickPropHeader_LT."Allocation sequence" := PickPropHeader_LT."Allocation sequence"::"Order     Sort:Priority/Order Date";
+        PickPropHeader_LT."Allocation sequence" := PickPropHeader_LT."Allocation sequence"::"Order sorted by Priority and Order Date";  // beterna CLI 07.05.2020 #1363
         PickPropHeader_LT."Created From Batch" := true;
         PickPropHeader_LT.Modify();
 

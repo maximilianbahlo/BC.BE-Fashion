@@ -10,17 +10,20 @@ table 5407833 "Component Providing Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'PK';
             TableRelation = "Component Providing Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
             Description = 'PK';
         }
         field(10; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -54,6 +57,7 @@ table 5407833 "Component Providing Line"
         }
         field(11; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
             TableRelation = Item."No. 2";
 
@@ -71,28 +75,33 @@ table 5407833 "Component Providing Line"
                     Validate("Item No.", '');
             end;
         }
-        field(12; Description; Text[50])
+        field(12; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(13; "Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(14; "Component Base Unit of Measure"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Component Base Unit of Measure';
             TableRelation = "Unit of Measure";
             ValidateTableRelation = false;
         }
         field(15; "Ident Numbers Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
         }
         field(20; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -130,6 +139,7 @@ table 5407833 "Component Providing Line"
         }
         field(21; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -141,6 +151,7 @@ table 5407833 "Component Providing Line"
         }
         field(22; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = IF ("Size Run" = FILTER(<> '')) "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
             ELSE
@@ -154,6 +165,7 @@ table 5407833 "Component Providing Line"
         }
         field(23; Colour; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
@@ -170,15 +182,18 @@ table 5407833 "Component Providing Line"
         }
         field(24; "Colour Description"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
         }
         field(30; "Providing Unit of Measure"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Providing Unit of Measure';
             TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(31; "Qty. per Unit of Measure"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -186,30 +201,35 @@ table 5407833 "Component Providing Line"
         }
         field(50; "Component Location Code"; Code[10])
         {
+
             Caption = 'Component Location Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(100; "Quantity Reqiured (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity Reqiured (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(101; "Inv.Qty. Vend. Location (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inv. Qty. Vendor Location (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(102; "Inv. Qty. Comp. Loc. (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inv. Qty. Component Location (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(103; "Quantity to Provide (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity to Provide (Base)';
             DecimalPlaces = 0 : 5;
@@ -221,6 +241,7 @@ table 5407833 "Component Providing Line"
         }
         field(104; "Quantity to Transfer (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity to Transfer (Base)';
             DecimalPlaces = 0 : 5;
@@ -232,15 +253,17 @@ table 5407833 "Component Providing Line"
         }
         field(105; "Qty. in Transf (Vendor) (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Transfer (Vendor) (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(106; "Quantity Provided (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Quantity Provided (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -250,24 +273,28 @@ table 5407833 "Component Providing Line"
         }
         field(107; "Avail. Qty. (Vendor) (Base)"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Available Quantity (Vendor) (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(108; "Balance to Provide"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Balance to Provide';
             DecimalPlaces = 0 : 5;
         }
         field(109; "Balance to Transfer"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Balance to Transfer';
             DecimalPlaces = 0 : 5;
         }
         field(110; "Quantity to Provide"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity to Provide';
             DecimalPlaces = 0 : 5;
@@ -280,6 +307,7 @@ table 5407833 "Component Providing Line"
         }
         field(111; "Quantity to Transfer"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity to Transfer';
             DecimalPlaces = 0 : 5;
@@ -292,23 +320,26 @@ table 5407833 "Component Providing Line"
         }
         field(112; "Balance to Provide (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Balance to Provide (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(113; "Balance to Transfer (Base)"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Balance to Transfer (Base)';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(114; "Quantity Provided"; Decimal)
         {
+
             BlankZero = true;
             Caption = 'Quantity Provided';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -318,8 +349,9 @@ table 5407833 "Component Providing Line"
         }
         field(200; "Providing Registered"; Boolean)
         {
+
             Caption = 'Providing Registered';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
         }
     }
 

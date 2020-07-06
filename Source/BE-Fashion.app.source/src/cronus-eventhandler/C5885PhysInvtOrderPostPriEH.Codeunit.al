@@ -7,7 +7,7 @@ codeunit 5407623 C_5885_PhysInvtOrderPostPri_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5885, 'OnAfterPostPhysInvtOrder', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post + Print", 'OnAfterPostPhysInvtOrder', '', false, false)]
     local procedure OnAfterPostPhysInvtOrder_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
     var
         PhysInvtOrderPPFunctions_LC: Codeunit "Phys. Invt. Order PP Functions";

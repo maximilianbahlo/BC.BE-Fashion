@@ -72,7 +72,7 @@ codeunit 5232650 "WHS Good Data Mgt."
             exit;
 
         if StrLen(Bin_PT.Code) <> BinLen_L then
-            Error(StrSubstNo(BinCodeLengthInvalidErr, BinLen_L, BEWarehouseSetup_LT.TableCaption()));
+            Error(BinCodeLengthInvalidErr, BinLen_L, BEWarehouseSetup_LT.TableCaption());
 
         BinCode_L := Bin_PT.Code;
         Bin_PT.Description := '';
@@ -104,7 +104,7 @@ codeunit 5232650 "WHS Good Data Mgt."
 
         if BEWarehouseSetup_LT."Field Length Bin Level 6" > 0 then
             Bin_PT.Description := Bin_PT.Description + CopyStr(BinCode_L, 1, BEWarehouseSetup_LT."Field Length Bin Level 6") + '-';
-        
+
         Bin_PT.Description := CopyStr(Bin_PT.Description, 1, StrLen(Bin_PT.Description) - 1);
     end;
 
@@ -346,6 +346,7 @@ codeunit 5232650 "WHS Good Data Mgt."
     procedure CheckBinForWhseJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ShowError_P: Boolean): Boolean
     var
         Location_LT: Record Location;
+        WarehouseJournalLine_LT: Record "Warehouse Journal Line";
         Window_L: Dialog;
         Count1: Integer;
         Count2: Integer;
@@ -355,7 +356,8 @@ codeunit 5232650 "WHS Good Data Mgt."
         FromBinIsMissingErr: Label 'From-Bin is missing for line %1 (Item %2, variant %3).', Comment = '%1 %2 %3';
         BinCheckingLineLbl: Label 'Bin checking Line #1######## @2@@@@@@@@@@@@@@@@@@';
     begin
-        with WarehouseJournalLine_PT do begin
+        WarehouseJournalLine_LT.CopyFilters(WarehouseJournalLine_PT);
+        with WarehouseJournalLine_LT do begin
             Window_L.Open(BinCheckingLineLbl);
             Count1 := Count();
             Count2 := Count1 div 100;
@@ -375,7 +377,7 @@ codeunit 5232650 "WHS Good Data Mgt."
                         if "Entry Type" <> "Entry Type"::Movement then
                             if ("Bin Code" = '') then begin
                                 if ShowError_P then
-                                    Error(StrSubstNo(BinIsMissingErr, "Line No.", "Item No.", "Variant Code"));
+                                    Error(BinIsMissingErr, "Line No.", "Item No.", "Variant Code");
                                 Window_L.Close();
                                 exit(false);
                             end;
@@ -383,14 +385,14 @@ codeunit 5232650 "WHS Good Data Mgt."
                         if "Entry Type" = "Entry Type"::Movement then begin
                             if ("To Bin Code" = '') then begin
                                 if ShowError_P then
-                                    Error(StrSubstNo(BinToIsMissingErr, "Line No.", "Item No.", "Variant Code", FieldCaption("To Bin Code")));
+                                    Error(BinToIsMissingErr, "Line No.", "Item No.", "Variant Code", FieldCaption("To Bin Code"));
                                 Window_L.Close();
                                 exit(false);
                             end;
 
                             if ("From Bin Code" = '') then begin
                                 if ShowError_P then
-                                    Error(StrSubstNo(FromBinIsMissingErr, "Line No.", "Item No.", "Variant Code"));
+                                    Error(FromBinIsMissingErr, "Line No.", "Item No.", "Variant Code");
                                 Window_L.Close();
                                 exit(false);
                             end;
@@ -437,7 +439,7 @@ codeunit 5232650 "WHS Good Data Mgt."
                          Location_LT."Bin Mandatory" and
                          ("Bin Code" = '') then begin
                             if ShowError_P then
-                                Error(StrSubstNo(BinNotDefinedErr, "Line No.", "Item No.", "Variant Code"));
+                                Error(BinNotDefinedErr, "Line No.", "Item No.", "Variant Code");
                             Window_L.Close();
                             exit(false);
                         end;
@@ -447,7 +449,7 @@ codeunit 5232650 "WHS Good Data Mgt."
                              Location_LT."Bin Mandatory" and
                              ("New Bin Code" = '') then begin
                                 if ShowError_P then
-                                    Error(StrSubstNo(NotDefinedForLineErr, "Line No.", "Item No.", "Variant Code"));
+                                    Error(NotDefinedForLineErr, "Line No.", "Item No.", "Variant Code");
                                 exit(false);
                                 // Window_L.Close();
                             end;

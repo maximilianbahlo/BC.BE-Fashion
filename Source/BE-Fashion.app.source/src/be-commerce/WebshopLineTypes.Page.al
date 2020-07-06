@@ -14,9 +14,13 @@ page 5407581 "Webshop Line Types"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -24,9 +28,11 @@ page 5407581 "Webshop Line Types"
         {
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

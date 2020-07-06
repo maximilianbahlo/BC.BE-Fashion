@@ -17,15 +17,23 @@ page 5079204 "Size List"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Sequence; Sequence)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sequence.';
                 }
                 field("Transfer To Cash Reg."; "Transfer To Cash Reg.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if size is transfered to Cash Register.';
                 }
             }
         }
@@ -33,10 +41,12 @@ page 5079204 "Size List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1117300000; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

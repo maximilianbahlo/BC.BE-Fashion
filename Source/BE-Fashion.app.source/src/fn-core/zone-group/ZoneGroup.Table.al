@@ -8,14 +8,17 @@ table 5232654 "Zone Group"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. of Zones assigned"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Zone assigned" WHERE("Zone Group" = FIELD(Code)));
             Caption = 'No. of Zones assigned';

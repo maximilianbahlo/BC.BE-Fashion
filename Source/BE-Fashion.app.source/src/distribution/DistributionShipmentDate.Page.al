@@ -17,30 +17,48 @@ page 5079295 "Distribution Shipment Date"
                 Editable = false;
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer No.';
                 }
                 field("Sell-to Customer Name"; "Sell-to Customer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer Name.';
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
             }
             repeater(Control1117300000)
@@ -48,23 +66,33 @@ page 5079295 "Distribution Shipment Date"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
                 field("Orders created"; "Orders created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Orders created.';
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
                 field("Item Allocation Type"; "Item Allocation Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Allocation Type.';
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -72,10 +100,12 @@ page 5079295 "Distribution Shipment Date"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -87,7 +117,9 @@ page 5079295 "Distribution Shipment Date"
         {
             action("&Input Quantities")
             {
+                ApplicationArea = All;
                 Caption = '&Input Quantities';
+                Tooltip = '&Input Quantities';
                 Image = EditLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -125,27 +157,27 @@ page 5079295 "Distribution Shipment Date"
                                 FilterGroup(0);
                                 Page.RunModal(Page::"Distribution Order", DistribHead_LT);
                             end;
-                        // "Item Allocation Type"::Branch:
-                        //     begin
-                        //         /*
-                        //         CLEAR(DistributionBranch_LP);
-                        //         SalesLine_LT.RESET;
-                        //         SalesLine_LT.SETRANGE("Document Type","Document Type");
-                        //         SalesLine_LT.SETRANGE("Document No.","Document No.");
-                        //         SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-                        //         SalesLine_LT.SETRANGE(Colour,Colour);
-                        //         SalesLine_LT.SETRANGE("Size Run","Size Run");
-                        //         DistributionBranch_LP.GetDistributionHeader(Rec);
-                        //         DistributionBranch_LP.SETTABLEVIEW(SalesLine_LT);
+                    // "Item Allocation Type"::Branch:
+                    //     begin
+                    //         /*
+                    //         CLEAR(DistributionBranch_LP);
+                    //         SalesLine_LT.RESET;
+                    //         SalesLine_LT.SETRANGE("Document Type","Document Type");
+                    //         SalesLine_LT.SETRANGE("Document No.","Document No.");
+                    //         SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+                    //         SalesLine_LT.SETRANGE(Colour,Colour);
+                    //         SalesLine_LT.SETRANGE("Size Run","Size Run");
+                    //         DistributionBranch_LP.GetDistributionHeader(Rec);
+                    //         DistributionBranch_LP.SETTABLEVIEW(SalesLine_LT);
 
-                        //         DistributionLine_LT.RESET;
-                        //         DistributionLine_LT.SETRANGE("Distribution No.","No.");
-                        //         IF DistributionLine_LT.ISEMPTY THEN
-                        //           CreateDistributionTypeSize(Rec);
+                    //         DistributionLine_LT.RESET;
+                    //         DistributionLine_LT.SETRANGE("Distribution No.","No.");
+                    //         IF DistributionLine_LT.ISEMPTY THEN
+                    //           CreateDistributionTypeSize(Rec);
 
-                        //         DistributionBranch_LP.RUN;
-                        //         */
-                        //     end;
+                    //         DistributionBranch_LP.RUN;
+                    //         */
+                    //     end;
                     end;
 
                 end;

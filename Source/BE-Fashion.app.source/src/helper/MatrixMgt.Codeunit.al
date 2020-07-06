@@ -1155,11 +1155,11 @@ codeunit 5079202 "Matrix Mgt."
         PurchaseLine_LT: Record "Purchase Line";
         PurchaseLineCheck_LT: Record "Purchase Line";
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
-        NextLineNo_L: Integer;
-        SavePrice_P: Decimal;
-        SaveDiscount_P: Decimal;
         ModifyLine_L: Boolean;
+        SaveDiscount_P: Decimal;
         SaveGrossSalesPrice_L: Decimal;
+        SavePrice_P: Decimal;
+        NextLineNo_L: Integer;
         MustNotBeLessThanErr: Label 'must not be less than %1', Comment = '%1';
     begin
         PurchaseLine_LT.Reset();
@@ -1363,7 +1363,7 @@ codeunit 5079202 "Matrix Mgt."
                     NextLineNo_L := 10000;
 
                 PurchaseLine_LT.Init();
-                PurchaseLine_LT."Document Type" := MatrixBuffer_PT."Source Subtype";
+                PurchaseLine_LT."Document Type" := "Purchase Document Type".FromInteger(MatrixBuffer_PT."Source Subtype");
                 PurchaseLine_LT."Document No." := MatrixBuffer_PT."Source No.";
                 PurchaseLine_LT."Line No." := NextLineNo_L;
                 PurchaseLine_LT.Insert(true);
@@ -1373,6 +1373,7 @@ codeunit 5079202 "Matrix Mgt."
                     PurchaseLine_LT.Validate("Variant Code", VariantCode_P);
                     PurchaseLine_LT."Vendor Colour Code" := MatrixBuffer_PT."Vendor Colour Code";               // BEDAV THK 30.12.15
                     PurchaseLine_LT."Vendor Colour Description" := MatrixBuffer_PT."Vendor Colour Description"; // BEDAV THK 30.12.15
+                    MatrixBuffer_PT.CalcFields("Statistic Colour Code");  // beterna CLI 11.10.19 #1349
                     PurchaseLine_LT."Statistic Colour Code" := MatrixBuffer_PT."Statistic Colour Code";   //beterna MTH 15.02.17
                     PurchaseLine_LT.Validate(Quantity, Quantity_P);
                 end else begin
@@ -1606,8 +1607,10 @@ codeunit 5079202 "Matrix Mgt."
                 ColoursAssigned_LT."Colour Code" := MatrixBuffer_PT.Colour;
                 ColoursAssigned_LT.Insert();
             end else begin
-                if ColoursAssigned_LT."Statistic Colour Code" = '' then  // BEDAV USC 16.10.15
+                if ColoursAssigned_LT."Statistic Colour Code" = '' then begin  // BEDAV USC 16.10.15
+                    MatrixBuffer_PT.CalcFields("Statistic Colour Code");  // beterna CLI 11.10.19 #1349
                     ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");  // BEDAV USC 16.10.15
+                end;  // beterna CLI 11.10.19 #1349
                 ColoursAssigned_LT.Modify();
             end;
     end;
@@ -1698,17 +1701,17 @@ codeunit 5079202 "Matrix Mgt."
                     MatrixBufferTemp_LTT.TransferFields(MatrixBuffer_PT);
                     MatrixBufferTemp_LTT.Insert();
                 end else
-                    Error(StrSubstNo(DifferentConditionsFoundErr, MatrixBuffer_PT.FieldCaption("Item No."), MatrixBuffer_PT."Item No.",
+                    Error(DifferentConditionsFoundErr, MatrixBuffer_PT.FieldCaption("Item No."), MatrixBuffer_PT."Item No.",
                       MatrixBuffer_PT.FieldCaption(Colour), MatrixBuffer_PT.Colour,
                       MatrixBuffer_PT.FieldCaption("Size Run"), MatrixBuffer_PT."Size Run",
                       MatrixBuffer_PT.FieldCaption("Location Code"), MatrixBuffer_PT."Location Code",
                       MatrixBuffer_PT.FieldCaption("Delivery Date"), MatrixBuffer_PT."Delivery Date",
-                      MatrixBuffer_PT.FieldCaption("Delivery Date 2"), MatrixBuffer_PT."Delivery Date 2"));
+                      MatrixBuffer_PT.FieldCaption("Delivery Date 2"), MatrixBuffer_PT."Delivery Date 2");
             until MatrixBuffer_PT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
-    procedure CreateMatrixCompleteDocument(var MatrixBuffer_PT: Record "Matrix Buffer"; TableID_P: Integer; DocumentType_P: Integer; DocumentNo_P: Code[20])
+    procedure CreateMatrixCompleteDocument(var MatrixBuffer_PT: Record "Matrix Buffer"; TableID_P: Integer; DocumentType_P: Enum "Purchase Document Type"; DocumentNo_P: Code[20])
     var
         SalesLine_LT: Record "Sales Line";
         PurchLine_LT: Record "Purchase Line";
@@ -1996,7 +1999,7 @@ codeunit 5079202 "Matrix Mgt."
                                 MatrixBuffer_PT."Size Run" := FilterSizeRunCode_L;
                                 MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Size;
                                 MatrixBuffer_PT."Source Type" := Database::"Sales Line";
-                                MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type";
+                                MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
                                 MatrixBuffer_PT."Source No." := SalesLine_PT."Document No.";
                                 MatrixBuffer_PT."Entry No. Size" := MatrixBuffer_PT."Entry No.";
                                 MatrixBuffer_PT.Insert();
@@ -2155,7 +2158,7 @@ codeunit 5079202 "Matrix Mgt."
                                                         MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::"Reference Size";
                                                         MatrixBuffer_PT."Entry No. Size" := CurrentEntryNoSize_L;
                                                         MatrixBuffer_PT."Source Type" := Database::"Sales Line";
-                                                        MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type";
+                                                        MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
                                                         MatrixBuffer_PT."Source No." := SalesLine_PT."Document No.";
                                                         MatrixBuffer_PT.Insert();
                                                         SetReferenceSizes(RecRefCurrentSize_LTR, MatrixBuffer_PT, Item_LT, NextEntryNo_L, SalesLine_PT."Ship-to Country/Region Code");
@@ -2187,7 +2190,7 @@ codeunit 5079202 "Matrix Mgt."
                                                     MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Quantity;
                                                     MatrixBuffer_PT."Entry No. Size" := CurrentEntryNoSize_L;
                                                     MatrixBuffer_PT."Source Type" := Database::"Sales Line";
-                                                    MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type";
+                                                    MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
                                                     MatrixBuffer_PT."Source No." := SalesLine_PT."Document No.";
                                                     MatrixBuffer_PT.Insert();
 
@@ -2219,7 +2222,7 @@ codeunit 5079202 "Matrix Mgt."
                         // beterna SFI 01.08.18 MatrixBuffer_PT."Size Run" := FilterSizeRunCode_L;
                         MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Total;
                         MatrixBuffer_PT."Source Type" := Database::"Sales Line";
-                        MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type";
+                        MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
                         MatrixBuffer_PT."Source No." := SalesLine_PT."Document No.";
                         MatrixBuffer_PT."Entry No. Size" := CurrentEntryNoSize_L;
                         MatrixBuffer_PT.Insert();
@@ -2232,7 +2235,7 @@ codeunit 5079202 "Matrix Mgt."
                         // beterna SFI 01.08.18 MatrixBuffer_PT."Size Run" := FilterSizeRunCode_L;
                         MatrixBuffer_PT."Line Type" := MatrixBuffer_PT."Line Type"::Space;
                         MatrixBuffer_PT."Source Type" := Database::"Sales Line";
-                        MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type";
+                        MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
                         MatrixBuffer_PT."Source No." := SalesLine_PT."Document No.";
                         MatrixBuffer_PT."Entry No. Size" := CurrentEntryNoSize_L;
                         MatrixBuffer_PT.Insert();
@@ -2555,7 +2558,7 @@ codeunit 5079202 "Matrix Mgt."
                     NextLineNo_L := 10000;
 
                 SalesLine_LT.Init();
-                SalesLine_LT."Document Type" := MatrixBuffer_PT."Source Subtype";
+                SalesLine_LT."Document Type" := "Sales Document Type".FromInteger(MatrixBuffer_PT."Source Subtype");
                 SalesLine_LT."Document No." := MatrixBuffer_PT."Source No.";
                 SalesLine_LT."Line No." := NextLineNo_L;
                 SalesLine_LT.Insert(true);
@@ -4375,6 +4378,7 @@ codeunit 5079202 "Matrix Mgt."
                 ColoursAssigned_LT."Item No." := MatrixBuffer_PT."Item No.";
                 ColoursAssigned_LT.Validate("Colour Code", MatrixBuffer_PT.Colour);
                 ColoursAssigned_LT."Colour Description" := MatrixBuffer_PT."Description 2";
+                MatrixBuffer_PT.CalcFields("Statistic Colour Code");  // beterna CLI 11.10.19 #1349
                 ColoursAssigned_LT.Validate("Statistic Colour Code", MatrixBuffer_PT."Statistic Colour Code");  // BEDAV USC 16.10.15
                 ColoursAssigned_LT.Insert();
 
@@ -5070,7 +5074,7 @@ codeunit 5079202 "Matrix Mgt."
 
         MatrixBuffer_PT."Entry No. Size" := CurrentEntryNoSize_P;
         MatrixBuffer_PT."Source Type" := Database::"Purchase Line";
-        MatrixBuffer_PT."Source Subtype" := PurchaseLine_PT."Document Type";
+        MatrixBuffer_PT."Source Subtype" := PurchaseLine_PT."Document Type".AsInteger();
         MatrixBuffer_PT."Source No." := PurchaseLine_PT."Document No.";
         MatrixBuffer_PT.Insert();
     end;
@@ -7009,17 +7013,18 @@ codeunit 5079202 "Matrix Mgt."
     [Scope('OnPrem')]
     procedure FillPrintContainerFromT122_FN(PurchaseInvoiceHeader_PT: Record "Purch. Inv. Header"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
     var
-        PurchaseInvoiceLine_LT: Record "Purch. Inv. Line";
         PrintContainerCompSetup_LT: Record "Print Container Setup";
         PrintMatrixContainerBuffer_LT: Record "Print Matrix Container";
+        PurchaseInvoiceLine_LT: Record "Purch. Inv. Line";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
-        NextEntryNo_L: Integer;
-        i_L: Integer;
-        QuantityBuffer_L: Decimal;
-        SizeCount_L: Integer;
         SizeBuffer_L: Code[10];
         DecimalBuffer_L: Decimal;
+        QuantityBuffer_L: Decimal;
+        PrintMatrixContDocType_LE: Enum "Print Matrix Cont. Doc. Type";
+        i_L: Integer;
+        NextEntryNo_L: Integer;
+        SizeCount_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         PrintContainerCompSetup_LT.Get();
@@ -7087,7 +7092,7 @@ codeunit 5079202 "Matrix Mgt."
 
                 CreatePrintContainerEntryLine_FN(PrintMatrixContainer_PT
                                                 , PrintMatrixContainerEntry_PT,
-                                                2  // Invoice
+                                                PrintMatrixContDocType_LE::Invoice // Invoice
                                                 , PurchaseInvoiceLine_LT."Document No."
                                                 , PurchaseInvoiceLine_LT."Line No."
                                                 );
@@ -7139,12 +7144,13 @@ codeunit 5079202 "Matrix Mgt."
     [Scope('OnPrem')]
     procedure FillPrintContainerFromT124_FN(PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr."; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean; PrintReferenceSize_P: Boolean)
     var
+        PrintMatrixContainerBuffer_LT: Record "Print Matrix Container";
         PurchCrMemoLine_LT: Record "Purch. Cr. Memo Line";
         Vendor_LT: Record Vendor;
-        PrintMatrixContainerBuffer_LT: Record "Print Matrix Container";
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
         CreateNewLine_L: Boolean;
+        QuantityBuffer_L: Decimal;
+        PrintMatrixContDocType_LE: Enum "Print Matrix Cont. Doc. Type";
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         PrintMatrixContainer_PT.Reset();
@@ -7219,7 +7225,7 @@ codeunit 5079202 "Matrix Mgt."
 
                 CreatePrintContainerEntryLine_FN(PrintMatrixContainer_PT
                                                 , PrintMatrixContainerEntry_PT
-                                                , 3  // Credit Memo
+                                                , PrintMatrixContDocType_LE::"Credit Memo"  // Credit Memo
                                                 , PurchCrMemoLine_LT."Document No."
                                                 , PurchCrMemoLine_LT."Line No."
                                                 );
@@ -7254,6 +7260,7 @@ codeunit 5079202 "Matrix Mgt."
         QuantityBuffer_L: Decimal;
         CreateNewLine_L: Boolean;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
+        PrintMatrixContDocType_LE: Enum "Print Matrix Cont. Doc. Type";
     begin
         //PrintContainerCompSetup_LT.GET;
 
@@ -7312,7 +7319,7 @@ codeunit 5079202 "Matrix Mgt."
 
                 CreatePrintContainerEntryLine_FN(PrintMatrixContainer_PT
                                                 , PrintMatrixContainerEntry_PT
-                                                , 3  // Credit Memo
+                                                , PrintMatrixContDocType_LE::"Credit Memo" // Credit Memo
                                                 , ReturnShipmentLine_LT."Document No."
                                                 , ReturnShipmentLine_LT."Line No."
                                                 );
@@ -7657,7 +7664,7 @@ codeunit 5079202 "Matrix Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreatePrintContainerEntryLine_FN(PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry"; DocumentType_P: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer)
+    procedure CreatePrintContainerEntryLine_FN(PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry"; DocumentType_P: Enum "Print Matrix Cont. Doc. Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer)
     begin
         PrintMatrixContainerEntry_PT.Init();
         PrintMatrixContainerEntry_PT."Entry No." := PrintMatrixContainer_PT."Entry No.";

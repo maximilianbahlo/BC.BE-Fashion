@@ -18,66 +18,92 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 ShowCaption = false;
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = "No.Emphasize";
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = "Sell-to Customer No.Emphasize";
                 }
                 field("Sell-to Name"; "Sell-to Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Name.';
                     Visible = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Ship-to Code"; "Ship-to Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Code.';
                     Editable = false;
                 }
                 field("Logistic Special Handling"; "Logistic Special Handling")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Logistic Special Handling.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Allocation Comment"; "Allocation Comment")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocation Comment.';
                     Visible = false;
                 }
                 field("Shipping Agent"; "Shipping Agent")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Shipping Agent Name"; "Shipping Agent Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Shipping Advice"; "Shipping Advice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Advice.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Priority; Priority)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Priority.';
                     BlankZero = true;
                     Editable = false;
                 }
                 field("Block Allocation"; "Block Allocation")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Block Allocation.';
 
                     trigger OnValidate()
                     begin
@@ -86,31 +112,45 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 }
                 field("Blocking Code"; "Blocking Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Blocking Code.';
                 }
                 field("Blocking Code Description"; "Blocking Code Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Blocking Code Description.';
                 }
                 field("Order Date"; "Order Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Date.';
                     Editable = false;
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                     Editable = false;
                 }
                 field("Fixed Shipment Date"; "Fixed Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fixed Shipment Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Outstanding Quantity"; "Outstanding Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Outstanding Amount (LCY)"; "Outstanding Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -119,12 +159,16 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 }
                 field("Max. Shipment Quantity"; "Max. Shipment Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Max. Shipment Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Max. Shipment Amount (LCY)"; "Max. Shipment Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Max. Shipment Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -133,43 +177,59 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 }
                 field(Allocated; Allocated)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocated.';
                     Editable = false;
                 }
                 field("Allocable Quantity"; "Allocable Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocable Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Allocable Amount (LCY)"; "Allocable Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocable Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field(Allocable; Allocable_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocable.';
                     Caption = 'Allocatable Amount (LCY) %';
                     ExtendedDatatype = Ratio;
                 }
                 field("Not complete Allocated"; "Not complete Allocated")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Not complete Allocated.';
                     Editable = false;
                 }
                 field("Not Allocable Quantity"; "Not Allocable Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Not Allocable Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Not Allocable Amount (LCY)"; "Not Allocable Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Not Allocable Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Whs. Shipment created"; "Whs. Shipment created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Whs. Shipment created.';
                     Editable = false;
                 }
             }
@@ -186,7 +246,9 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 Image = "Action";
                 action("Allocation Proposal")
                 {
+                    ApplicationArea = All;
                     Caption = 'Allocation Proposal';
+                    Tooltip = 'Allocation Proposal';
                     Image = AutofillQtyToHandle;
                     Promoted = false;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -199,7 +261,9 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 }
                 action("Reset Allocation Proposal")
                 {
+                    ApplicationArea = All;
                     Caption = 'Reset Allocation Proposal';
+                    Tooltip = 'Reset Allocation Proposal';
                     Image = DeleteQtyToHandle;
                     Promoted = false;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -212,7 +276,9 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 }
                 action("Create Warehouse Shipments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Warehouse Shipments';
+                    Tooltip = 'Create Warehouse Shipments';
                     Image = NewWarehouseShipment;
                     Promoted = false;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -230,7 +296,9 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 Image = Line;
                 action("Sales Order Lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Sales Order Lines';
+                    Tooltip = 'Sales Order Lines';
                     Image = SourceDocLine;
                     Promoted = false;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -243,7 +311,9 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
                 }
                 action("Allocable Detail")
                 {
+                    ApplicationArea = All;
                     Caption = 'Allocable Detail';
+                    Tooltip = 'Allocable Detail';
                     Image = View;
                     Promoted = false;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -269,17 +339,20 @@ page 5232719 "Picking Prpsl. CustOrder Subf."
     begin
         Allocable_G := 0;
         if PickingProposalHeader_LT.Get("Document No.") then
-            // beterna CLI 21.10.19...
+            // beterna CLI 07.05.2020 #1363...
+            // statt:
             // if PickingProposalHeader_LT."Allocation sequence" =
             // PickingProposalHeader_LT."Allocation sequence"::"2"
             // then begin
             //     if "Max. Shipment Amount (LCY)" <> 0 then
             //         Allocable_G := Round("Allocable Amount (LCY)" * 10000 / "Max. Shipment Amount (LCY)", 1);
             // end else begin
-            // ...beterna CLI 21.10.19
-                if "Outstanding Amount (LCY)" <> 0 then
-                    Allocable_G := Round("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)", 1);
-            // end;  // beterna CLI 21.10.19
+            //   if "Outstanding Amount (LCY)" <> 0 then
+            //     Allocable_G := Round("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)",1);
+            // end;
+            IF "Outstanding Amount (LCY)" <> 0 THEN
+            Allocable_G := ROUND("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)",1);
+            // ...beterna CLI 07.05.2020
 
         NoOnFormat();
         SelltoCustomerNoOnFormat();

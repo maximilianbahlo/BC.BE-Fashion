@@ -9,15 +9,18 @@ table 5138685 "Property Text Line"
     {
         field(1; "Text Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text Code';
             TableRelation = "Property Text Header";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Text; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
         }
     }

@@ -8,24 +8,29 @@ table 5138658 "Scenario Dimension Line"
     {
         field(1; "Scenario Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Scenario Code';
             Description = 'Szenario';
         }
         field(2; "Dimension Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension Code';
             Description = 'Dimension';
         }
         field(3; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(4; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; Active; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Active';
 
             trigger OnValidate()
@@ -46,11 +51,13 @@ table 5138658 "Scenario Dimension Line"
         }
         field(6; "Sorting No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sorting No.';
             Description = 'speziell für Monate, da Datum in Codefeld';
         }
         field(10; Weight; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Weight';
 
             trigger OnValidate()
@@ -61,10 +68,12 @@ table 5138658 "Scenario Dimension Line"
         }
         field(11; Percentage; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Percentage';
         }
         field(12; "Avg. Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Avg. Price';
             Description = 'für Ermittlung v. Mengen';
         }

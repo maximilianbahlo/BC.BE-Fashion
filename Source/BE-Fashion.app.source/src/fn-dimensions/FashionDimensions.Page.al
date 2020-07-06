@@ -14,15 +14,23 @@ page 5079387 "Fashion Dimensions"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                 }
                 field("Code Caption"; "Code Caption")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code Caption.';
                 }
                 field("Filter Caption"; "Filter Caption")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Filter Caption.';
                 }
             }
         }
@@ -30,10 +38,12 @@ page 5079387 "Fashion Dimensions"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -48,7 +58,9 @@ page 5079387 "Fashion Dimensions"
                 Caption = 'Di&mension';
                 action("&Values")
                 {
+                    ApplicationArea = All;
                     Caption = '&Values';
+                    Tooltip = '&Values';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;

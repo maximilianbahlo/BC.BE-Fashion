@@ -58,18 +58,26 @@ page 5407702 "Purchase Order Selection List"
                 }
                 field("Buy-from Vendor Name 2"; "Buy-from Vendor Name 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor Name 2.';
                     Visible = false;
                 }
                 field("Buy-from Address"; "Buy-from Address")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Address.';
                     Visible = false;
                 }
                 field("Buy-from Address 2"; "Buy-from Address 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Address 2.';
                     Visible = false;
                 }
                 field("Buy-from City"; "Buy-from City")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from City.';
                     Visible = false;
                 }
                 field("Buy-from Post Code"; "Buy-from Post Code")
@@ -80,6 +88,8 @@ page 5407702 "Purchase Order Selection List"
                 }
                 field("Buy-from County"; "Buy-from County")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from County.';
                     Visible = false;
                 }
                 field("Buy-from Country/Region Code"; "Buy-from Country/Region Code")
@@ -90,15 +100,23 @@ page 5407702 "Purchase Order Selection List"
                 }
                 field("Order Date"; "Order Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Date.';
                 }
                 field("Order Season"; "Order Season")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Season.';
                 }
                 field("Order Type (variable)"; "Order Type (variable)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type (variable).';
                 }
                 field("Expected Receipt Date"; "Expected Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Receipt Date.';
                     StyleExpr = ExpRecptDateStyle_G;
                 }
                 field("Buy-from Contact"; "Buy-from Contact")
@@ -169,18 +187,26 @@ page 5407702 "Purchase Order Selection List"
                 }
                 field("Agency No."; "Agency No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agency No.';
                     Visible = false;
                 }
                 field("Agency Name"; "Agency Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agency Name.';
                     Visible = false;
                 }
                 field("Factory No."; "Factory No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Factory No.';
                     Visible = false;
                 }
                 field("Factory Name"; "Factory Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Factory Name.';
                     Visible = false;
                 }
                 field("Posting Date"; "Posting Date")
@@ -203,9 +229,13 @@ page 5407702 "Purchase Order Selection List"
                 }
                 field("Total Quantity Items"; "Total Quantity Items")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the total quantity of items in the purchase order.';
                 }
                 field("Total Outst. Quantity Items"; "Total Outst. Quantity Items")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Outstanding Quantity of Items.';
                 }
                 field("Location Code"; "Location Code")
                 {
@@ -294,9 +324,13 @@ page 5407702 "Purchase Order Selection List"
                 }
                 field("Replenishment No."; "Replenishment No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Replenishment No.';
                 }
                 field("NOS Order"; "NOS Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the order is a NOS-Order.';
                 }
                 field("Amount Received Not Invoiced excl. VAT (LCY)"; "A. Rcd. Not Inv. Ex. VAT (LCY)")
                 {
@@ -835,6 +869,7 @@ page 5407702 "Purchase Order Selection List"
                 }
                 action("OTB Statistic")
                 {
+                    ApplicationArea = All;
                     Caption = 'OTB Statistic';
                     Description = 'FN';
                     Image = CalculatePlan;

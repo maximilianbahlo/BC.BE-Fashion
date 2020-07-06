@@ -288,7 +288,7 @@ report 5079413 "Whse. - Posted Shipment FN"
                     SizesAssigned_LT: Record "Sizes Assigned";
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
                     // FN TB 12.08.14 ...
@@ -775,7 +775,7 @@ report 5079413 "Whse. - Posted Shipment FN"
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
                     InStream_L: InStream;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                 begin
                     if Number = 1 then
                         TempPrintMatrixContainer_GTT.FindSet()
@@ -916,6 +916,7 @@ report 5079413 "Whse. - Posted Shipment FN"
                     Caption = 'Options';
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -928,6 +929,7 @@ report 5079413 "Whse. - Posted Shipment FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -941,6 +943,7 @@ report 5079413 "Whse. - Posted Shipment FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -954,24 +957,29 @@ report 5079413 "Whse. - Posted Shipment FN"
                     }
                     field(PrintReferenceSize; PrintReferenceSize_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Reference Size';
                     }
                     field(PrintLogo; PrintLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Logo';
                         Enabled = ShowPrintLogo_G;
                         Visible = ShowPrintLogo_G;
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                     field(PrintPrices; PrintPrices_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Prices';
                     }
                     field(PrintEpostLayout; UseEpostLayout_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
                     }
                 }

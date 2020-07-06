@@ -8,20 +8,24 @@ table 5079389 "Sales Area"
     {
         field(1; "Area Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Area Code';
             TableRelation = "Sales Zone";
         }
         field(2; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(3; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(4; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             InitValue = "Sales Zone";
             OptionCaption = 'Division,Main Waregroup,Item Category,Sales Zone';
@@ -35,6 +39,7 @@ table 5079389 "Sales Area"
         }
         field(5; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             TableRelation = IF (Type = CONST(Division)) Division
             ELSE
@@ -64,11 +69,13 @@ table 5079389 "Sales Area"
         }
         field(6; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Editable = false;
         }
         field(7; "Area"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Area';
         }
     }

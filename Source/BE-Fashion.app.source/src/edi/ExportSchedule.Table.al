@@ -8,14 +8,17 @@ table 5407708 "Export Schedule"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(3; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(6; Recurrence; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recurrence';
             InitValue = Week;
             OptionCaption = 'Day,Week,Monthly First,Year';
@@ -23,47 +26,58 @@ table 5407708 "Export Schedule"
         }
         field(7; "Export on Mondays"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export on Mondays';
             InitValue = true;
         }
         field(8; "Export on Tuesdays"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export on Tuesdays';
         }
         field(9; "Export on Wednesdays"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export on Wednesdays';
         }
         field(10; "Export on Thursdays"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export on Thursdays';
         }
         field(11; "Export on Fridays"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export on Fridays';
         }
         field(12; "Export on Saturdays"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export on Saturdays';
         }
         field(13; "Export on Sundays"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export on Sundays';
         }
         field(14; "Earliest Export Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Earliest Export Date';
         }
         field(15; "Last Export Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Export Date';
         }
         field(16; "Use for OUT SLSRPT"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'OUT SLSRPT';
         }
         field(17; "Use for OUT INVRPT"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'OUT INVRPT';
         }
     }

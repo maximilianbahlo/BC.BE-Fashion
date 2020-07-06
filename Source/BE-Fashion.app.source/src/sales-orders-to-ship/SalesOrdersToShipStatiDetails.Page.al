@@ -18,16 +18,22 @@ page 5232549 SalesOrdersToShipStatiDetails
                 ShowCaption = false;
                 field("Order No."; OrderNo_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order No.';
                     Caption = 'Order No.';
                     Editable = false;
                 }
                 field("Sell To"; SellTo_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell To.';
                     Caption = 'Sell-to Customer No.';
                     Editable = false;
                 }
                 field("Sell To Name"; SellToName_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell To Name.';
                     Caption = 'Sell-to Customer Name';
                     Editable = false;
                 }
@@ -38,57 +44,83 @@ page 5232549 SalesOrdersToShipStatiDetails
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                 }
                 field("Order Quantity Total"; "Order Quantity Total")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Quantity Total.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Order Quantity Outstanding"; "Order Quantity Outstanding")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Quantity Outstanding.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Order Quantity not allocated"; "Order Quantity not allocated")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Quantity not allocated.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm."; "Quantity in Whs.Shipm.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity in Whs.Shipm.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm. Packed"; "Quantity in Whs.Shipm. Packed")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity in Whs.Shipm. Packed.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm. To Pack"; "Quantity in Whs.Shipm. To Pack")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity in Whs.Shipm. To Pack.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
@@ -98,6 +130,8 @@ page 5232549 SalesOrdersToShipStatiDetails
                 ShowCaption = false;
                 field("Order Qty."; OrderQty_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Qty.';
                     BlankZero = true;
                     Caption = 'Order Qty.';
                     DecimalPlaces = 0 : 2;
@@ -105,6 +139,8 @@ page 5232549 SalesOrdersToShipStatiDetails
                 }
                 field("Not Allocated Order Qty."; NotAllocatedOrderQty_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Not Allocated Order Qty.';
                     BlankZero = true;
                     Caption = 'Not allocated Qty.';
                     DecimalPlaces = 0 : 2;
@@ -112,6 +148,8 @@ page 5232549 SalesOrdersToShipStatiDetails
                 }
                 field("Qty. In Whse. Ship To Pack"; QtyInWhsShipToPack_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity In Whse. Ship To Pack.';
                     BlankZero = true;
                     Caption = 'Qty. to pack in Whs. Shipment';
                     DecimalPlaces = 0 : 2;
@@ -123,18 +161,22 @@ page 5232549 SalesOrdersToShipStatiDetails
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1908000107; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control1908000207; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -149,7 +191,9 @@ page 5232549 SalesOrdersToShipStatiDetails
                 Caption = 'F&unctions';
                 action("Inventory Matri&x")
                 {
+                    ApplicationArea = All;
                     Caption = 'Inventory Matri&x';
+                    Tooltip = 'Inventory Matri&x';
                     Image = ItemTrackingLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -168,7 +212,9 @@ page 5232549 SalesOrdersToShipStatiDetails
                 }
                 action("&Availability")
                 {
+                    ApplicationArea = All;
                     Caption = '&Availability';
+                    Tooltip = '&Availability';
                     Image = CalculateLines;
                     Promoted = true;
                     PromotedCategory = Process;

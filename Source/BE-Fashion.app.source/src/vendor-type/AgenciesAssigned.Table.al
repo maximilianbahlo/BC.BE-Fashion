@@ -10,18 +10,21 @@ table 5407727 "Agencies Assigned"
     {
         field(1; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(2; "Agency No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Agency No.';
             NotBlank = true;
             TableRelation = Vendor WHERE("Vendor Type" = CONST(Agency));
         }
         field(3; "Agency Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Agency No.")));
             Caption = 'Agency Name';
             Editable = false;
@@ -29,10 +32,12 @@ table 5407727 "Agencies Assigned"
         }
         field(4; Default; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Default';
         }
         field(5; "Vendor Name"; Text[50])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;

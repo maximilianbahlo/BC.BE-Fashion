@@ -32,11 +32,15 @@ codeunit 5079437 "Sales-Post Functions"
         // Leere Zeilen abfiltern im Verkauf
         // TODO DAN: Macht die Abfrage tatsächlich Sinn oder lässt sich das an anderer Stelle besser lösen?
         //          Sobald eine Textzeile da ist, wird der Filter ohnehin nicht beachtet
+        if (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order) or SalesHeader_PT.Receive or (not SalesHeader_PT.Ship) then
+            exit;
+
+        if not SalesHeader_PT."Transfer Customer" then // transfer customer orders are always posted with invoice-flag
+            if SalesHeader_PT.Invoice then
+                exit;
+
         FashionSetup_LT.Get();
-        if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order)
-          and (not SalesHeader_PT.Receive) and (SalesHeader_PT.Ship) and (not SalesHeader_PT.Invoice) and
-          FashionSetup_LT."Filter empty lines (Sales)" and (not TextLinesExisting_FN(SalesHeader_PT))
-        then
+        if FashionSetup_LT."Filter empty lines (Sales)" and (not TextLinesExisting_FN(SalesHeader_PT)) then
             SalesLine_PT.SetFilter("Qty. to Ship", '<>%1', 0);
     end;
 
@@ -206,7 +210,7 @@ codeunit 5079437 "Sales-Post Functions"
                         SalesInvoiceHeader_LT.SetCurrentKey("Prepayment Order No.", "Prepayment Invoice");
                         SalesInvoiceHeader_LT.SetRange("Prepayment Invoice", true);
                         SalesInvoiceHeader_LT.SetRange("Prepayment Order No.", SalesShipmentHeader_LT."Order No.");
-                        SalesInvoiceHeader_LT.SetRange("Prepayment for Whse.Shipm.",PostedWhseShipmentHeader_LT."Whse. Shipment No.");
+                        SalesInvoiceHeader_LT.SetRange("Prepayment for Whse.Shipm.", PostedWhseShipmentHeader_LT."Whse. Shipment No.");
                         if SalesInvoiceHeader_LT.FindLast() THEN BEGIN
                             TempPrepmtSalesLine_PT.Init();
                             TempPrepmtSalesLine_PT."Document Type" := SalesHeader_PT."Document Type";
@@ -298,14 +302,22 @@ codeunit 5079437 "Sales-Post Functions"
         if ReturnRecHeader_PT."IC Source No." <> '' then
             exit;
 
+        // beterna CLI 07.05.2020 #1355...
+        IF ReturnRecHeader_PT."Source Type" IN [Database::"IN SLSRPT Header", Database::"IN INVRPT Header"] THEN
+            EXIT;
+        // ...beterna CLI 07.05.2020
+
         SalesHeader_LT.Reset();
         SalesHeader_LT.Init();
         SalesHeader_LT."Document Type" := SalesHeader_LT."Document Type"::"Credit Memo";
         SalesHeader_LT."No." := '';
         SalesHeader_LT.Insert(true);
 
-        SalesHeader_LT.Validate("Posting Date", ReturnRecHeader_PT."Posting Date");
+        // beterna CLI 16.04.2019 #1285...
+        // SalesHeader_LT.Validate("Posting Date", ReturnRecHeader_PT."Posting Date");
         SalesHeader_LT.Validate("Sell-to Customer No.", ReturnRecHeader_PT."Sell-to Customer No.");
+        SalesHeader_LT.Validate("Posting Date", ReturnRecHeader_PT."Posting Date");
+        // ...beterna CLI 16.04.2019
         SalesHeader_LT.Validate("Currency Code", ReturnRecHeader_PT."Currency Code");
         SalesHeader_LT.Validate("Currency Factor", ReturnRecHeader_PT."Currency Factor");
 
@@ -319,6 +331,7 @@ codeunit 5079437 "Sales-Post Functions"
         SalesHeader_LT."Sell-to County" := ReturnRecHeader_PT."Sell-to County";
         SalesHeader_LT."Sell-to Country/Region Code" := ReturnRecHeader_PT."Sell-to Country/Region Code";
         SalesHeader_LT."External Document No." := ReturnRecHeader_PT."External Document No.";
+        SalesHeader_LT."Webshop Channel Code" := ReturnRecHeader_PT."Webshop Channel Code";
         SalesHeader_LT.Modify();
 
         ReturnRecLine_LT.Reset();
@@ -371,7 +384,7 @@ codeunit 5079437 "Sales-Post Functions"
         if BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then
             with ItemJnlLine_PT do begin
                 "Whse. Source Type" := Database::"Sales Line";
-                "Whse. Source Subtype" := SalesLine_PT."Document Type";
+                "Whse. Source Subtype" := SalesLine_PT."Document Type".AsInteger();
                 "Whse. Source No." := SalesLine_PT."Document No.";
                 "Whse. Source Line No." := SalesLine_PT."Line No.";
                 "Whse. Source Subline No." := 0;
@@ -641,7 +654,7 @@ codeunit 5079437 "Sales-Post Functions"
                 if "Sell-to IC Partner Code" <> '' then
                     if Ship and Invoice and (not WhseShip) and ("Document Type" = "Document Type"::Order) then
                         Error(NotSupportedForDirectlyPostedOrdersErr);
-                
+
                 if Ship and not WhseShip then // VK-Lieferung ohne WA
                     ICPostingMgt_LC.CreateSalesShpmtTrans(SalesShipmentHeader);
                 if Invoice then

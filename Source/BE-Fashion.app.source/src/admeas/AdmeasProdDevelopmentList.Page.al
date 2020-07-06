@@ -18,27 +18,43 @@ page 5138694 "Admeas. Prod. Development List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Admeasurement Scale No."; "Admeasurement Scale No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Admeasurement Scale No.';
                 }
                 field("Gradin Size Run"; "Gradin Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gradin Size Run.';
                 }
                 field("Gradin Reference Size"; "Gradin Reference Size")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gradin Reference Size.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
             }
         }
@@ -46,6 +62,7 @@ page 5138694 "Admeas. Prod. Development List"
         {
             part(Control5079200; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138689),
                               "Source Field 1" = FIELD("Item No."),
                               "Source Field 2" = FIELD("Size Run"),
@@ -54,10 +71,12 @@ page 5138694 "Admeas. Prod. Development List"
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }

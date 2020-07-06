@@ -7,7 +7,7 @@ codeunit 5407630 "T_81_Gen.JournalLine_EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 81, 'OnAfterCopyGenJnlLineFromPurchHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", 'OnAfterCopyGenJnlLineFromPurchHeader', '', false, false)]
     local procedure OnAfterCopyGenJnlLineFromPurchHeader(PurchaseHeader: Record "Purchase Header"; var GenJournalLine: Record "Gen. Journal Line")
     var
         GenJnlLineFunctions_LC: Codeunit "Gen. Jnl. Line Functions";
@@ -16,7 +16,7 @@ codeunit 5407630 "T_81_Gen.JournalLine_EH"
         GenJnlLineFunctions_LC.OnAfterCopyGenJnlLineFromPurchHeader(PurchaseHeader, GenJournalLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 81, 'OnAfterCopyGenJnlLineFromSalesHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", 'OnAfterCopyGenJnlLineFromSalesHeader', '', false, false)]
     local procedure OnAfterCopyGenJnlLineFromSalesHeader(SalesHeader: Record "Sales Header"; var GenJournalLine: Record "Gen. Journal Line")
     var
         GenJnlLineFunctions_LC: Codeunit "Gen. Jnl. Line Functions";

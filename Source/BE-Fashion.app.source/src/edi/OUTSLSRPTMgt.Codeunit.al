@@ -452,7 +452,10 @@ codeunit 5079469 "OUT SLSRPT Mgt."
         // Neue Funktion zu Erstellung von OUT SLSRPT
 
         EDISetup_LT.Get();
-        EDISetup_LT.TestField(EDISetup_LT."ORDERS Message name");
+        // beterna CLI 30.04.2020 #1259...
+        // statt: EDISetup_LT.TESTFIELD(EDISetup_LT."ORDERS Message name");
+        EDISetup_LT.TESTFIELD(EDISetup_LT."SLSRPT Message name");
+        // ...beterna CLI 30.04.2020
 
         OUTSLSRPTHeader_PT.Init();
         OUTSLSRPTHeader_PT."No." := '';

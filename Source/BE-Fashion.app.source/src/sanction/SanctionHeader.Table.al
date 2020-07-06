@@ -10,6 +10,7 @@ table 5407665 "Sanction Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -23,6 +24,7 @@ table 5407665 "Sanction Header"
         }
         field(2; "Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -37,6 +39,7 @@ table 5407665 "Sanction Header"
         }
         field(3; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             Editable = false;
             TableRelation = Vendor;
@@ -52,21 +55,25 @@ table 5407665 "Sanction Header"
         }
         field(4; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created at';
             Editable = false;
         }
         field(5; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             TableRelation = "No. Series";
         }
-        field(6; "Vendor Name"; Text[50])
+        field(6; "Vendor Name"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Name';
             Editable = false;
         }
         field(7; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
 
             trigger OnValidate()
@@ -76,6 +83,7 @@ table 5407665 "Sanction Header"
         }
         field(8; "Sanction Template No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sanct. Template No.';
             Description = 'beterna USC 06.04.18 Code10 => Code20';
             TableRelation = "Sanction Template Header";
@@ -94,6 +102,7 @@ table 5407665 "Sanction Header"
         }
         field(9; "Credit Memo created"; Boolean)
         {
+
             CalcFormula = Exist ("Purchase Header" WHERE("Document Type" = CONST("Credit Memo"),
                                                          "Source Type" = CONST(5407665),
                                                          "Source No." = FIELD("No.")));
@@ -103,6 +112,7 @@ table 5407665 "Sanction Header"
         }
         field(10; "Credit Memo posted"; Boolean)
         {
+
             CalcFormula = Exist ("Purch. Cr. Memo Hdr." WHERE("Source Type" = CONST(5407665),
                                                               "Source No." = FIELD("No.")));
             Caption = 'Credit Memo posted';
@@ -111,16 +121,19 @@ table 5407665 "Sanction Header"
         }
         field(11; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released,Finished';
             OptionMembers = Open,Released,Finished;
         }
         field(12; Comment; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
         field(13; "Total Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Sanction Line"."Amount (LCY)" WHERE("Document No." = FIELD("No.")));
             Caption = 'Total Amount';
             Editable = false;
@@ -128,6 +141,7 @@ table 5407665 "Sanction Header"
         }
         field(14; "No. of Faults"; Integer)
         {
+
             CalcFormula = Count ("Sanction Line" WHERE("Document No." = FIELD("No."),
                                                        Fault = CONST(true)));
             Caption = 'No. of Faults';
@@ -136,16 +150,19 @@ table 5407665 "Sanction Header"
         }
         field(15; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(16; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(17; "Purchaser Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser" WHERE("Purchaser Y/N" = CONST(true));

@@ -16,14 +16,20 @@ page 5138710 "Property Text Line"
                 ShowCaption = false;
                 field("Text Code"; "Text Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text Code.';
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                 }
             }
         }
@@ -31,10 +37,12 @@ page 5138710 "Property Text Line"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

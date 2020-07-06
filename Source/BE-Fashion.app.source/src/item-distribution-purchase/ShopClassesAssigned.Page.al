@@ -12,18 +12,28 @@ page 5079317 "Shop Classes Assigned"
             {
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
                 field("Item Category Description"; "Item Category Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Description.';
                 }
                 field("Shop Class Code"; "Shop Class Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shop Class Code.';
                 }
                 field("Location Active"; "Location Active")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the location is active.';
                 }
             }
         }
@@ -35,7 +45,9 @@ page 5079317 "Shop Classes Assigned"
         {
             action(CalcOverall)
             {
+                ApplicationArea = All;
                 Caption = 'Recalculate Shop Classes';
+                Tooltip = 'Recalculate Shop Classes';
                 Image = CalculateHierarchy;
                 Promoted = true;
                 PromotedCategory = Process;

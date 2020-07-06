@@ -10,6 +10,7 @@ table 5407832 "Component Providing Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Description = 'PK';
 
@@ -25,10 +26,12 @@ table 5407832 "Component Providing Header"
         }
         field(2; Description; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
 
@@ -51,12 +54,14 @@ table 5407832 "Component Providing Header"
         }
         field(11; "Vendor Component Location Code"; Code[10])
         {
+
             Caption = 'Vendor Component Location Code';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(21; "Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
 
             trigger OnValidate()
@@ -69,10 +74,12 @@ table 5407832 "Component Providing Header"
         }
         field(22; "Initial Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Initial Shipment Date';
         }
         field(50; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
@@ -80,12 +87,14 @@ table 5407832 "Component Providing Header"
         }
         field(100; "No. Series"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Editable = false;
             TableRelation = "No. Series";
         }
         field(200; "Providing Registered"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Providing Registered';
 
             trigger OnValidate()

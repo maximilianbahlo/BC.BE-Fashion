@@ -17,12 +17,18 @@ page 5407774 "EDI Partner Season Conversions"
                 ShowCaption = false;
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                 }
                 field("Season Code (int.)"; "Season Code (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Code (internal).';
                 }
                 field("EDI Partner Season Code"; "EDI Partner Season Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Season Code.';
                 }
             }
         }
@@ -30,10 +36,12 @@ page 5407774 "EDI Partner Season Conversions"
         {
             systempart(Control5079203; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079202; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

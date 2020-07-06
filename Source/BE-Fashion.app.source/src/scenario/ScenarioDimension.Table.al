@@ -8,12 +8,14 @@ table 5138657 "Scenario Dimension"
     {
         field(1; "Scenario Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Scenario Code';
             NotBlank = true;
             TableRelation = Scenario.Code;
         }
         field(2; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'siehe Planning Level';
             NotBlank = true;
@@ -32,14 +34,17 @@ table 5138657 "Scenario Dimension"
         }
         field(3; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Table No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Table No.';
         }
         field(5; Lines; Integer)
         {
+
             CalcFormula = Count ("Scenario Dimension Line" WHERE("Scenario Code" = FIELD("Scenario Code"),
                                                                  "Dimension Code" = FIELD(Code),
                                                                  Active = CONST(true)));
@@ -61,6 +66,7 @@ table 5138657 "Scenario Dimension"
         }
         field(6; Dateline; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Dateline';
         }
     }

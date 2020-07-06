@@ -6,15 +6,15 @@ table 5232540 "Sales Header Extended"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Sales Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(3; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }

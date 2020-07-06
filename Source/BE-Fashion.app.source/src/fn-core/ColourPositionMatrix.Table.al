@@ -8,11 +8,13 @@ table 5138672 "Colour Position Matrix"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -38,60 +40,74 @@ table 5138672 "Colour Position Matrix"
         }
         field(3; Text; Text[120])
         {
+            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(4; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Colour,Code,Text,Position';
             OptionMembers = Colour,"Code",Text,Position;
         }
         field(5; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(11; "1."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '1.';
         }
         field(12; "2."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '2.';
         }
         field(13; "3."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '3.';
         }
         field(14; "4."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '4.';
         }
         field(15; "5."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '5.';
         }
         field(16; "6."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '6.';
         }
         field(17; "7."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '7.';
         }
         field(18; "8."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '8.';
         }
         field(19; "9."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '9.';
         }
         field(20; "10."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = '10.';
         }
         field(30; "No. of Textlines"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Colour Position Matrix Text" WHERE("Item No." = FIELD("Item No."),
                                                                      Colour = FIELD(Colour),

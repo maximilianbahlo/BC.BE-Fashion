@@ -13,7 +13,7 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
         WhseShptHeader_LT: Record "Warehouse Shipment Header";
         FashionSetup_LT: Record "Fashion Setup";
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
-        CreatePrintjob_LC: Codeunit "Create Printjob";
+        LabelPrintJobMgt_LC: Codeunit "Label Print Job Mgt.";
         WhseShipmentMustBeReleasedBeforePrintingErr: Label 'Warehouse Shipment ''%1'' must be released before posting.', Comment = '%1';
     begin
         // beterna SKe 10.05.2019
@@ -32,7 +32,7 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
         CheckQty_FN(WhseShptHeader_LT);
 
         // Prüfen, ob Etikettendruckauftrag erstellt wurde
-        CreatePrintjob_LC.CheckPrintJobWhsShipment(WhseShptHeader_LT);
+        CheckPrintJobWhsShipment(WhseShptHeader_LT);
     end;
 
     [Scope('OnPrem')]
@@ -177,7 +177,10 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
             ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Shipping No.", false);
 
         // Webshop Historie
-        PostedWhseShpmtHeader_LT.Get(WarehouseShipmentHeader_PT."Shipping No.");
+        if WarehouseShipmentHeader_PT."Last Shipping No." <> '' then
+            PostedWhseShpmtHeader_LT.Get(WarehouseShipmentHeader_PT."Last Shipping No.")
+        else
+            PostedWhseShpmtHeader_LT.Get(WarehouseShipmentHeader_PT."Shipping No.");
         WebshopMgt_LC.InsertHistoricalWhseShipmentHeader(PostedWhseShpmtHeader_LT);
 
         // Pakete archivieren
@@ -219,6 +222,23 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
         EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Posted Whse. Shipment Header", 0, PostedWhseShpmtHeader_PT."No.",
                                                     EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
                                                     EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 3); //3: Whse. Shipment Post
+    end;
+
+    local procedure CheckPrintJobWhsShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    var
+        LabelPrintJobMgt_LC: Codeunit "Label Print Job Mgt.";
+        Location_LT: Record Location;
+        DocNotFoundQst: Label 'No label print job found for warehouse shipment %1. Should the warehouse shipment be posted?';
+        DocNotFoundErr: Label 'No label print job found for warehouse shipment %1.';
+    begin
+        Location_LT.Reset();
+        Location_LT.Get(WarehouseShipmentHeader_PT."Location Code");
+        if not Location_LT."Check Printjob Exists Whs.Shp." then
+            exit;
+
+        if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Shipment Header", 0, WarehouseShipmentHeader_PT."No.") then
+            if not Confirm(DocNotFoundQst, false, WarehouseShipmentHeader_PT."No.") then
+                Error(DocNotFoundErr, WarehouseShipmentHeader_PT."No.");
     end;
 }
 

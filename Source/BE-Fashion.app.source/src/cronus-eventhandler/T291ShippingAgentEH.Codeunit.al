@@ -7,7 +7,7 @@ codeunit 5407638 T_291_ShippingAgent_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 291, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Shipping Agent", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Shipping Agent"; RunTrigger: Boolean)
     var
         ShippingAgentFunctions_LC: Codeunit "Shipping Agent Functions";

@@ -8,33 +8,40 @@ table 5138648 "Planning Type"
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Beschreibung';
         }
         field(5; "Write Planning Entries"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Schreibe Planungsposten';
         }
         field(6; "Layout Template"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Layoutvorlage';
             TableRelation = "Planning Layout Template";
         }
         field(7; "Company Plan"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Company Plan';
             Description = 'Kennzeichen für Umsatzplanung';
         }
         field(8; "Purchase Plan"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Purchase Plan';
             Description = 'Kennzeichen für Einkaufsplanung';
         }
         field(10; Level1; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ebene 1';
             TableRelation = "Planning Level" WHERE(Activated = CONST(true));
 
@@ -50,6 +57,7 @@ table 5138648 "Planning Type"
         }
         field(11; Level2; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ebene 2';
             TableRelation = "Planning Level" WHERE(Activated = CONST(true));
 
@@ -65,6 +73,7 @@ table 5138648 "Planning Type"
         }
         field(12; Level3; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ebene 3';
             TableRelation = "Planning Level" WHERE(Activated = CONST(true));
 
@@ -80,6 +89,7 @@ table 5138648 "Planning Type"
         }
         field(13; Level4; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ebene 4';
             TableRelation = "Planning Level" WHERE(Activated = CONST(true));
 
@@ -95,6 +105,7 @@ table 5138648 "Planning Type"
         }
         field(14; Level5; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ebene 5';
             TableRelation = "Planning Level" WHERE(Activated = CONST(true));
 
@@ -110,6 +121,7 @@ table 5138648 "Planning Type"
         }
         field(15; Level6; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ebene 6';
 
             trigger OnValidate()
@@ -124,11 +136,13 @@ table 5138648 "Planning Type"
         }
         field(18; "Use Date Level"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Use Date Level';
             Description = 'Datumsebene optional';
         }
         field(20; "Starting Level"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Starting Level';
             Description = 'Einstieg bei Öffnen des Belegs';
             OptionCaption = ' ,Ebene 1,Ebene 2,Ebene 3,Ebene 4,Ebene 5';
@@ -141,6 +155,7 @@ table 5138648 "Planning Type"
         }
         field(120; "Auto Filter On Level Changing"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Auto Filter On Level Changing';
             Description = 'automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
         }

@@ -12,11 +12,13 @@ table 5407569 "Webshop Colour"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407569),
                                                                  Code = FIELD(Code),
                                                                  "Line Type" = CONST("Table ID")));

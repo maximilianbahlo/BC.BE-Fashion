@@ -23,15 +23,23 @@ page 5079431 "IN DESADV Archive"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Has Error"; "Has Error")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the document has an error.';
                     }
                     field("Error Text"; "Error Text")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079201)
@@ -39,18 +47,28 @@ page 5079431 "IN DESADV Archive"
                     ShowCaption = false;
                     field("Manual Archived"; "Manual Archived")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the document was manually archived.';
                     }
                     field("Date Archived"; "Date Archived")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Archive Date.';
                     }
                     field("Time Archived"; "Time Archived")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Archive Time.';
                     }
                     field("Archived By"; "Archived By")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the archiving user.';
                     }
                     field("Version No."; "Version No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Version No.';
                     }
                 }
                 group(Control5079205)
@@ -58,18 +76,28 @@ page 5079431 "IN DESADV Archive"
                     ShowCaption = false;
                     field("Document created"; "Document created")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; "Document Creation Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; "Document Creation Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Time.';
                     }
                     field("Document No."; "Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document No.';
                     }
                     field("Posted Document No."; "Posted Document No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Posted Document No.';
                     }
                 }
                 group(Control5079206)
@@ -77,23 +105,34 @@ page 5079431 "IN DESADV Archive"
                     ShowCaption = false;
                     field("Record Key"; "Record Key")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Record Key.';
                     }
                     field("Message Name"; "Message Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Name.';
                     }
                     field("ID Receiver"; "ID Receiver")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Receiver ID.';
                     }
                     field("Receiver Name"; "Receiver Name")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Receiver Name.';
                     }
                     field("ID Sender"; "ID Sender")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sender ID.';
                     }
                 }
             }
             part(Control1000000042; "IN DESADV Archive Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No."),
                               "Version No." = FIELD("Version No.");
             }
@@ -102,25 +141,39 @@ page 5079431 "IN DESADV Archive"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
                 field("EDI Partner Description"; "EDI Partner Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Vendor (internal)"; "GLN Vendor (internal)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("GLN Participant Name"; "GLN Participant Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Participant Name.';
                 }
                 field("Delivery Receipt No. (int.)"; "Delivery Receipt No. (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Receipt No. (internal).';
                 }
                 field("Delivery Receipt Date (int.)"; "Delivery Receipt Date (int.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Delivery Receipt Date (internal).';
                 }
                 field("Buy-from Vendor No."; "Buy-from Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor No.';
                 }
             }
             group(Processing)
@@ -133,15 +186,23 @@ page 5079431 "IN DESADV Archive"
                 Editable = false;
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                 }
                 field("Import Date"; "Import Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; "Import Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
             }
         }
@@ -149,10 +210,12 @@ page 5079431 "IN DESADV Archive"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -164,7 +227,9 @@ page 5079431 "IN DESADV Archive"
         {
             action("Öffne Geb. Wareneingänge")
             {
+                ApplicationArea = All;
                 Caption = 'Öffne Geb. Wareneingänge';
+                Tooltip = 'Öffne Geb. Wareneingänge';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -191,7 +256,9 @@ page 5079431 "IN DESADV Archive"
                 Visible = false;
                 action("Correction Protocol")
                 {
+                    ApplicationArea = All;
                     Caption = 'Correction Protocol';
+                    Tooltip = 'Correction Protocol';
                     RunObject = Page "IN DESADV Correction Protocol";
                     RunPageLink = "IN DESADV No." = FIELD("No.");
                     RunPageView = SORTING("Source No.");
@@ -199,7 +266,9 @@ page 5079431 "IN DESADV Archive"
             }
             action(VERPAC)
             {
+                ApplicationArea = All;
                 Caption = 'VERPAC';
+                Tooltip = 'VERPAC';
                 Image = List;
                 RunObject = Page VERPAC;
                 RunPageLink = "Document No." = FIELD("No.");

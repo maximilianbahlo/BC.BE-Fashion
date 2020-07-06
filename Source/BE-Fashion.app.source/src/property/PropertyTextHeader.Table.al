@@ -8,14 +8,17 @@ table 5138684 "Property Text Header"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Textclass; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Textclass';
             TableRelation = "Property Text Class";
         }

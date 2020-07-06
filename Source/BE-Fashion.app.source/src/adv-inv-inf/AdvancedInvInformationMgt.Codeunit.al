@@ -474,13 +474,21 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     [Scope('OnPrem')]
     procedure CalculateInventory(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Variant_P: Code[10]; var Quantity_R: Decimal)
     var
+        Item_LT: Record Item;
         InventoryPerLocation_LQ: Query "Inventory per Location";
     begin
         Clear(Quantity_R);
         Clear(InventoryPerLocation_LQ);
-        InventoryPerLocation_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        InventoryPerLocation_LQ.SetRange(Variant_Filter, Variant_P);
-        InventoryPerLocation_LQ.SetFilter(Location_Filter, LocationFilter_P);
+        // beterna CLI 20.05.20 #1238...
+        // statt:
+        // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,ItemNo_P);
+        // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,Variant_P);
+        // InventoryPerLocation_LQ.SETFILTER(Location_Filter,LocationFilter_P);
+        InventoryPerLocation_LQ.SETRANGE(ItemNo,ItemNo_P);
+        InventoryPerLocation_LQ.SETRANGE(VariantCode,Variant_P);
+        InventoryPerLocation_LQ.SETFILTER(LocationCode,LocationFilter_P);
+        InventoryPerLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+        // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         while InventoryPerLocation_LQ.Read() do
             Quantity_R += InventoryPerLocation_LQ.InventoryQty_Sum;

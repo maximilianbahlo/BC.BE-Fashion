@@ -17,40 +17,58 @@ page 5079279 "Ident Card Statistic"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Ident Numbers Type"; "Ident Numbers Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ident Numbers Type.';
                     Editable = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                     Editable = false;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                     Editable = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
             }
@@ -59,6 +77,8 @@ page 5079279 "Ident Card Statistic"
                 Caption = 'Filter';
                 field("Location Filter"; LocationFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     Importance = Promoted;
 
@@ -91,28 +111,40 @@ page 5079279 "Ident Card Statistic"
                     Visible = LotFrameVisible;
                     field("Sum Inventory"; "Sum Inventory")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         Caption = 'Inventory';
                     }
                     field("Sum Purchases (Qty.)"; "Sum Purchases (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of purchases.';
                         Caption = 'Purchase (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
                     field("Sum Sales (Qty.)"; "Sum Sales (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of sales.';
                         Caption = 'Sale (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
                     field("Sum Pos Adjmt. (Qty.)"; "Sum Pos Adjmt. (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of positive adjustments.';
                         Caption = 'Pos. Adjmt. (Qty)';
                     }
                     field("Sum Neg Adjmt. (Qty.)"; "Sum Neg Adjmt. (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of negative adjustments.';
                         Caption = 'Neg. Adjmt. (Qty)';
                     }
                     field("Sum Transfer (Qty.)"; "Sum Transfer (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of transfers.';
                         Caption = 'Transfer (Qty)';
                     }
                 }
@@ -122,28 +154,40 @@ page 5079279 "Ident Card Statistic"
                     Visible = SerialFrameVisible;
                     field(SerialInv; "Serial No. Inventory")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         Caption = 'Inventory';
                     }
                     field(SerialPurch; "Serial No. Purchases (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of purchases.';
                         Caption = 'Purchase (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
                     field(SerialSale; "Serial No. Sales (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of sales.';
                         Caption = 'Sale (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
                     field(SerZug; "Serial No. Pos Adjmt. (Qty)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of positive adjustments.';
                         Caption = 'Pos. Adjmt. (Qty)';
                     }
                     field(SerAbg; "Serial No. Neg Adjmt. (Qty)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of negative adjustments.';
                         Caption = 'Neg. Adjmt. (Qty)';
                     }
                     field(SerialTransfer; "Serial No. Transfer (Qty.)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of transfers.';
                         Caption = 'Transfer (Qty)';
                     }
                 }
@@ -156,6 +200,8 @@ page 5079279 "Ident Card Statistic"
                     ShowCaption = false;
                     field("InvQty_G[1]"; InvQty_G[1])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[1] + LocationName_G[1]);
                         DecimalPlaces = 0 : 0;
@@ -163,6 +209,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[2]"; InvQty_G[2])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[2] + LocationName_G[2]);
                         DecimalPlaces = 0 : 0;
@@ -170,6 +218,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[3]"; InvQty_G[3])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[3] + LocationName_G[3]);
                         DecimalPlaces = 0 : 0;
@@ -177,6 +227,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[4]"; InvQty_G[4])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[4] + LocationName_G[4]);
                         DecimalPlaces = 0 : 0;
@@ -184,6 +236,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[5]"; InvQty_G[5])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[5] + LocationName_G[5]);
                         DecimalPlaces = 0 : 0;
@@ -191,6 +245,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[6]"; InvQty_G[6])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[6] + LocationName_G[6]);
                         DecimalPlaces = 0 : 0;
@@ -198,6 +254,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[7]"; InvQty_G[7])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[7] + LocationName_G[7]);
                         DecimalPlaces = 0 : 0;
@@ -205,6 +263,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[8]"; InvQty_G[8])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[8] + LocationName_G[8]);
                         DecimalPlaces = 0 : 0;
@@ -212,6 +272,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[9]"; InvQty_G[9])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[9] + LocationName_G[9]);
                         DecimalPlaces = 0 : 0;
@@ -219,6 +281,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[10]"; InvQty_G[10])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[10] + LocationName_G[10]);
                         DecimalPlaces = 0 : 0;
@@ -230,6 +294,8 @@ page 5079279 "Ident Card Statistic"
                     ShowCaption = false;
                     field("InvQty_G[11]"; InvQty_G[11])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[11] + LocationName_G[11]);
                         DecimalPlaces = 0 : 0;
@@ -237,6 +303,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[12]"; InvQty_G[12])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[12] + LocationName_G[12]);
                         DecimalPlaces = 0 : 0;
@@ -244,6 +312,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[13]"; InvQty_G[13])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[13] + LocationName_G[13]);
                         DecimalPlaces = 0 : 0;
@@ -251,6 +321,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[14]"; InvQty_G[14])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[14] + LocationName_G[14]);
                         DecimalPlaces = 0 : 0;
@@ -258,6 +330,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[15]"; InvQty_G[15])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[15] + LocationName_G[15]);
                         DecimalPlaces = 0 : 0;
@@ -265,6 +339,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[16]"; InvQty_G[16])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[16] + LocationName_G[16]);
                         DecimalPlaces = 0 : 0;
@@ -272,6 +348,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[17]"; InvQty_G[17])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[17] + LocationName_G[17]);
                         DecimalPlaces = 0 : 0;
@@ -279,6 +357,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[18]"; InvQty_G[18])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[18] + LocationName_G[18]);
                         DecimalPlaces = 0 : 0;
@@ -286,6 +366,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[19]"; InvQty_G[19])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[19] + LocationName_G[19]);
                         DecimalPlaces = 0 : 0;
@@ -293,6 +375,8 @@ page 5079279 "Ident Card Statistic"
                     }
                     field("InvQty_G[20]"; InvQty_G[20])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
                         BlankZero = true;
                         CaptionClass = Format(Location_G[20] + LocationName_G[20]);
                         DecimalPlaces = 0 : 0;
@@ -305,10 +389,12 @@ page 5079279 "Ident Card Statistic"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

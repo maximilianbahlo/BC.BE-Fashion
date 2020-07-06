@@ -8,24 +8,29 @@ table 5138647 "Planning Doc. Date Reference"
     {
         field(1; "Planning Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Planning Document No.';
             NotBlank = true;
             TableRelation = "Planning Document";
         }
         field(2; Date; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(3; "Reference Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference Date';
         }
         field(1003; Percentage; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Percentage';
         }
         field(1005; Weight; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Weight';
 
             trigger OnValidate()

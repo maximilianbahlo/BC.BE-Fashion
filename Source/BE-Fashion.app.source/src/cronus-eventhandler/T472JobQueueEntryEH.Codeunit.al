@@ -7,7 +7,7 @@ codeunit 5407643 T_472_JobQueueEntry_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 472, 'OnBeforeInsertLogEntry', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Job Queue Entry", 'OnBeforeInsertLogEntry', '', false, false)]
     local procedure OnBeforeInsertLogEntry(var JobQueueLogEntry: Record "Job Queue Log Entry"; var JobQueueEntry: Record "Job Queue Entry")
     var
         JobQueueEntryFunctions_LC: Codeunit "Job Queue Entry Functions";

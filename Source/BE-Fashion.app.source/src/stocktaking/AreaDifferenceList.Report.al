@@ -133,6 +133,7 @@ report 5079285 "Area Difference List"
                     Caption = 'Options';
                     field(ShowAllLines; ShowAllLines_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show all';
                     }
                 }

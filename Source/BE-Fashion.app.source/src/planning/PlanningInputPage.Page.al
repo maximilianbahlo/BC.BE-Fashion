@@ -8,6 +8,8 @@ page 5138661 "Planning Input Page"
         {
             field(InputText; InputText_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the InputText.';
                 Caption = 'Input';
             }
         }

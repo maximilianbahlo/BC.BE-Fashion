@@ -8,7 +8,7 @@ codeunit 5407751 C_905_AssemblyLineMgt_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 905, 'OnBeforeReplaceAssemblyLines', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly Line Management", 'OnBeforeReplaceAssemblyLines', '', false, false)]
     local procedure OnBeforeReplaceAssemblyLines(AssemblyHeader: Record "Assembly Header"; var TempAssemblyLine: Record "Assembly Line" temporary; var IsHandled: Boolean)
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";

@@ -14,14 +14,17 @@ table 5079375 "NOS Proposal Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -43,16 +46,19 @@ table 5079375 "NOS Proposal Line"
         }
         field(4; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(6; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
@@ -62,6 +68,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(7; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -101,16 +108,19 @@ table 5079375 "NOS Proposal Line"
         }
         field(8; "Pos."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pos.';
         }
         field(9; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line type';
             OptionCaption = 'Size,Lot,Quantity,Empty';
             OptionMembers = Size,Lot,Quantity,Empty;
         }
         field(10; "Lot Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Code';
 
             trigger OnLookup()
@@ -134,22 +144,26 @@ table 5079375 "NOS Proposal Line"
         }
         field(12; "Price Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Group';
             Editable = false;
             TableRelation = "Customer Price Group";
         }
         field(13; "Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(17; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(21; "Field 1"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -165,6 +179,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(22; "Field 2"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -180,6 +195,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(23; "Field 3"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -195,6 +211,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(24; "Field 4"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -210,6 +227,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(25; "Field 5"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -225,6 +243,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(26; "Field 6"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -240,6 +259,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(27; "Field 7"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -255,6 +275,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(28; "Field 8"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -270,6 +291,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(29; "Field 9"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -285,6 +307,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(30; "Field 10"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -300,6 +323,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(31; "Field 11"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -315,6 +339,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(32; "Field 12"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -330,6 +355,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(33; "Field 13"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -345,6 +371,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(34; "Field 14"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 14';
 
             trigger OnValidate()
@@ -360,6 +387,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(35; "Field 15"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -375,6 +403,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(36; "Field 16"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -390,6 +419,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(37; "Field 17"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -405,6 +435,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(38; "Field 18"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -420,6 +451,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(39; "Field 19"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -435,6 +467,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(40; "Field 20"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 20';
 
             trigger OnValidate()
@@ -450,6 +483,7 @@ table 5079375 "NOS Proposal Line"
         }
         field(51; "Total Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 3;
@@ -464,12 +498,14 @@ table 5079375 "NOS Proposal Line"
         }
         field(52; "Unit Cost"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Unit Cost';
             Editable = false;
         }
         field(53; "Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Unit Price';
             DecimalPlaces = 2 : 5;
@@ -479,17 +515,20 @@ table 5079375 "NOS Proposal Line"
         }
         field(55; "Gross Sales Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Gross Sales Price';
         }
         field(56; "Unit Cost Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Unit Cost Amount';
             Editable = false;
         }
         field(57; "Whole Sales Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Whole Sales Amount';
             DecimalPlaces = 2 : 5;
@@ -499,36 +538,362 @@ table 5079375 "NOS Proposal Line"
         }
         field(58; "Gross Sales Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Gross Sales Amount';
             Editable = false;
         }
         field(60; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
         field(81; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(83; "Lead Time"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lead Time';
             DateFormula = true;
         }
         field(84; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(101; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(121; "Field 21"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 21';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 21") then begin
+                        "Field 21" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(122; "Field 22"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 22';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 22") then begin
+                        "Field 22" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(123; "Field 23"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 23';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 23") then begin
+                        "Field 23" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(124; "Field 24"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 24';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 24") then begin
+                        "Field 24" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(125; "Field 25"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 25';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 25") then begin
+                        "Field 25" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(126; "Field 26"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 26';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 26") then begin
+                        "Field 26" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(127; "Field 27"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 27';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 27") then begin
+                        "Field 27" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(128; "Field 28"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 28';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 28") then begin
+                        "Field 28" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(129; "Field 29"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 29';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 29") then begin
+                        "Field 29" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(130; "Field 30"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 30';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 30") then begin
+                        "Field 30" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(131; "Field 31"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 31';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 31") then begin
+                        "Field 31" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(132; "Field 32"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 32';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 32") then begin
+                        "Field 32" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(133; "Field 33"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 33';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 33") then begin
+                        "Field 33" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(134; "Field 34"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 34';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 34") then begin
+                        "Field 34" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(135; "Field 35"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 35';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 35") then begin
+                        "Field 35" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(136; "Field 36"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 36';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 36") then begin
+                        "Field 36" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(137; "Field 37"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 37';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 37") then begin
+                        "Field 37" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(138; "Field 38"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 38';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 38") then begin
+                        "Field 38" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(139; "Field 39"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 39';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 39") then begin
+                        "Field 39" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
+        }
+        field(140; "Field 40"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size 40';
+
+            trigger OnValidate()
+            begin
+                if "Line Type" = "Line Type"::Quantity then begin
+                    if not Evaluate(NewQty_G, "Field 40") then begin
+                        "Field 40" := '';
+                        NewQty_G := 0;
+                    end;
+                    CalculateSum(Rec);
+                end;
+            end;
         }
     }
 
@@ -591,12 +956,12 @@ table 5079375 "NOS Proposal Line"
         NOSPropLine_GT: Record "NOS Proposal Line";
         LotLine2_GT: Record "Lot Line";
         NOSProposalHeader_GT: Record "NOS Proposal Header";
-        Size_G: array[20] of Code[10];
-        LotSize_G: array[20] of Code[10];
-        LotQty_G: array[20] of Integer;
+        Size_G: array[40] of Code[10];
+        LotSize_G: array[40] of Code[10];
+        LotQty_G: array[40] of Integer;
         Counter_G: Integer;
         Counter1_G: Integer;
-        Quantity_G: array[20] of Integer;
+        Quantity_G: array[40] of Integer;
         NewQty_G: Integer;
         LineNo_G: Integer;
         
@@ -633,6 +998,28 @@ table 5079375 "NOS Proposal Line"
         "Field 18" := Size_G[18];
         "Field 19" := Size_G[19];
         "Field 20" := Size_G[20];
+        // beterna CLI 19.05.20 #1405...
+        "Field 21" := Size_G[21];
+        "Field 22" := Size_G[22];
+        "Field 23" := Size_G[23];
+        "Field 24" := Size_G[24];
+        "Field 25" := Size_G[25];
+        "Field 26" := Size_G[26];
+        "Field 27" := Size_G[27];
+        "Field 28" := Size_G[28];
+        "Field 29" := Size_G[29];
+        "Field 30" := Size_G[30];
+        "Field 31" := Size_G[31];
+        "Field 32" := Size_G[32];
+        "Field 33" := Size_G[33];
+        "Field 34" := Size_G[34];
+        "Field 35" := Size_G[35];
+        "Field 36" := Size_G[36];
+        "Field 37" := Size_G[37];
+        "Field 38" := Size_G[38];
+        "Field 39" := Size_G[39];
+        "Field 40" := Size_G[40];
+        // ...beterna CLI 19.05.20
     end;
 
     [Scope('OnPrem')]
@@ -641,8 +1028,13 @@ table 5079375 "NOS Proposal Line"
         // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
         GetLot(Type_P, SizeRun_P, Colour_P, LotNo_P);
         GetSize(SizeRun_P, Colour_P);
-        for Counter_G := 1 to 20 do
-            for Counter1_G := 1 to 20 do
+        // beterna CLI 19.05.20 #1405...
+        // statt:
+        // for Counter_G := 1 to 40 do
+        //   for Counter1_G := 1 to 40 do
+        for Counter_G := 1 to 40 do
+            for Counter1_G := 1 to 40 do
+        // ...beterna CLI 19.05.20
                 if Size_G[Counter_G] = LotSize_G[Counter1_G] then
                     Quantity_G[Counter_G] := LotQty_G[Counter1_G];
         if "Line Type" <> "Line Type"::Lot then begin
@@ -732,6 +1124,88 @@ table 5079375 "NOS Proposal Line"
             "Field 20" := Format(Quantity_G[20])
         else
             "Field 20" := '';
+        // beterna CLI 19.05.20 #1405...
+        IF Quantity_G[21] <> 0 THEN
+            "Field 21" := FORMAT(Quantity_G[21])
+        ELSE
+            "Field 21" := '';
+        IF Quantity_G[22] <> 0 THEN
+            "Field 22" := FORMAT(Quantity_G[22])
+        ELSE
+            "Field 22" := '';
+        IF Quantity_G[23] <> 0 THEN
+            "Field 23" := FORMAT(Quantity_G[23])
+        ELSE
+            "Field 23" := '';
+        IF Quantity_G[24] <> 0 THEN
+            "Field 24" := FORMAT(Quantity_G[24])
+        ELSE
+            "Field 24" := '';
+        IF Quantity_G[25] <> 0 THEN
+            "Field 25" := FORMAT(Quantity_G[25])
+        ELSE
+            "Field 25" := '';
+        IF Quantity_G[26] <> 0 THEN
+            "Field 26" := FORMAT(Quantity_G[26])
+        ELSE
+            "Field 26" := '';
+        IF Quantity_G[27] <> 0 THEN
+            "Field 27" := FORMAT(Quantity_G[27])
+        ELSE
+            "Field 27" := '';
+        IF Quantity_G[28] <> 0 THEN
+            "Field 28" := FORMAT(Quantity_G[28])
+        ELSE
+            "Field 28" := '';
+        IF Quantity_G[29] <> 0 THEN
+            "Field 29" := FORMAT(Quantity_G[29])
+        ELSE
+            "Field 29" := '';
+        IF Quantity_G[30] <> 0 THEN
+            "Field 30" := FORMAT(Quantity_G[30])
+        ELSE
+            "Field 30" := '';
+        IF Quantity_G[31] <> 0 THEN
+            "Field 31" := FORMAT(Quantity_G[31])
+        ELSE
+            "Field 31" := '';
+        IF Quantity_G[32] <> 0 THEN
+            "Field 32" := FORMAT(Quantity_G[32])
+        ELSE
+            "Field 32" := '';
+        IF Quantity_G[33] <> 0 THEN
+            "Field 33" := FORMAT(Quantity_G[33])
+        ELSE
+            "Field 33" := '';
+        IF Quantity_G[34] <> 0 THEN
+            "Field 34" := FORMAT(Quantity_G[34])
+        ELSE
+            "Field 34" := '';
+        IF Quantity_G[35] <> 0 THEN
+            "Field 35" := FORMAT(Quantity_G[35])
+        ELSE
+            "Field 35" := '';
+        IF Quantity_G[36] <> 0 THEN
+            "Field 36" := FORMAT(Quantity_G[36])
+        ELSE
+            "Field 36" := '';
+        IF Quantity_G[37] <> 0 THEN
+            "Field 37" := FORMAT(Quantity_G[37])
+        ELSE
+            "Field 37" := '';
+        IF Quantity_G[38] <> 0 THEN
+            "Field 38" := FORMAT(Quantity_G[38])
+        ELSE
+            "Field 38" := '';
+        IF Quantity_G[39] <> 0 THEN
+            "Field 39" := FORMAT(Quantity_G[39])
+        ELSE
+            "Field 39" := '';
+        IF Quantity_G[40] <> 0 THEN
+            "Field 40" := FORMAT(Quantity_G[40])
+        ELSE
+            "Field 40" := '';
+        // ...beterna CLI 19.05.20
     end;
 
     [Scope('OnPrem')]
@@ -893,6 +1367,103 @@ table 5079375 "NOS Proposal Line"
             if LotLine1_GT."Field 20" <> '' then
                 Evaluate(Counter_G, LotLine1_GT."Field 20");
             LotQty_G[20] := Counter_G;
+            // beterna CLI 19.05.20 #1405...
+            LotSize_G[21] := LotLine_GT."Field 21";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 21" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 21");
+            LotQty_G[21] := Counter_G;
+            LotSize_G[22] := LotLine_GT."Field 22";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 22" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 22");
+            LotQty_G[22] := Counter_G;
+            LotSize_G[23] := LotLine_GT."Field 23";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 23" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 23");
+            LotQty_G[23] := Counter_G;
+            LotSize_G[24] := LotLine_GT."Field 24";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 24" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 24");
+            LotQty_G[25] := Counter_G;
+            LotSize_G[26] := LotLine_GT."Field 26";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 26" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 26");
+            LotQty_G[26] := Counter_G;
+            LotSize_G[27] := LotLine_GT."Field 27";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 27" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 27");
+            LotQty_G[27] := Counter_G;
+            LotSize_G[28] := LotLine_GT."Field 28";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 28" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 28");
+            LotQty_G[28] := Counter_G;
+            LotSize_G[29] := LotLine_GT."Field 29";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 29" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 29");
+            LotQty_G[29] := Counter_G;
+            LotSize_G[30] := LotLine_GT."Field 30";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 30" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 30");
+            LotQty_G[30] := Counter_G;
+            LotSize_G[31] := LotLine_GT."Field 31";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 31" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 31");
+            LotQty_G[31] := Counter_G;
+            LotSize_G[32] := LotLine_GT."Field 32";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 32" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 32");
+            LotQty_G[32] := Counter_G;
+            LotSize_G[33] := LotLine_GT."Field 33";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 33" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 33");
+            LotQty_G[33] := Counter_G;
+            LotSize_G[34] := LotLine_GT."Field 34";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 34" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 34");
+            LotQty_G[34] := Counter_G;
+            LotSize_G[35] := LotLine_GT."Field 35";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 35" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 35");
+            LotQty_G[35] := Counter_G;
+            LotSize_G[36] := LotLine_GT."Field 36";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 36" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 36");
+            LotQty_G[36] := Counter_G;
+            LotSize_G[37] := LotLine_GT."Field 37";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 37" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 37");
+            LotQty_G[37] := Counter_G;
+            LotSize_G[38] := LotLine_GT."Field 38";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 38" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 38");
+            LotQty_G[38] := Counter_G;
+            LotSize_G[39] := LotLine_GT."Field 39";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 39" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 39");
+            LotQty_G[39] := Counter_G;
+            LotSize_G[40] := LotLine_GT."Field 40";
+            Counter_G := 0;
+            IF LotLine1_GT."Field 40" <> '' THEN
+                EVALUATE(Counter_G,LotLine1_GT."Field 40");
+            LotQty_G[40] := Counter_G;
+            // ...beterna CLI 19.05.20
         end;
     end;
 
@@ -926,6 +1497,28 @@ table 5079375 "NOS Proposal Line"
             Size_G[18] := NOSPropLine_GT."Field 18";
             Size_G[19] := NOSPropLine_GT."Field 19";
             Size_G[20] := NOSPropLine_GT."Field 20";
+            // beterna CLI 19.05.20 #1405...
+            Size_G[21] := NOSPropLine_GT."Field 21";
+            Size_G[22] := NOSPropLine_GT."Field 22";
+            Size_G[23] := NOSPropLine_GT."Field 23";
+            Size_G[24] := NOSPropLine_GT."Field 24";
+            Size_G[25] := NOSPropLine_GT."Field 25";
+            Size_G[26] := NOSPropLine_GT."Field 26";
+            Size_G[27] := NOSPropLine_GT."Field 27";
+            Size_G[28] := NOSPropLine_GT."Field 28";
+            Size_G[29] := NOSPropLine_GT."Field 29";
+            Size_G[30] := NOSPropLine_GT."Field 30";
+            Size_G[31] := NOSPropLine_GT."Field 31";
+            Size_G[32] := NOSPropLine_GT."Field 32";
+            Size_G[33] := NOSPropLine_GT."Field 33";
+            Size_G[34] := NOSPropLine_GT."Field 34";
+            Size_G[35] := NOSPropLine_GT."Field 35";
+            Size_G[36] := NOSPropLine_GT."Field 36";
+            Size_G[37] := NOSPropLine_GT."Field 37";
+            Size_G[38] := NOSPropLine_GT."Field 38";
+            Size_G[39] := NOSPropLine_GT."Field 39";
+            Size_G[40] := NOSPropLine_GT."Field 40";
+            // ...beterna CLI 19.05.20
         end;
     end;
 
@@ -992,7 +1585,48 @@ table 5079375 "NOS Proposal Line"
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
         if Evaluate(S_L, LotLine_PT."Field 20") then
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-
+        // beterna CLI 19.05.20 #1405...
+        IF EVALUATE(S_L,LotLine_PT."Field 21") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 22") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 23") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 24") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 25") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 26") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 27") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 28") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 29") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 30") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 31") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 32") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 33") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 34") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 35") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 36") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 37") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 38") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 39") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        IF EVALUATE(S_L,LotLine_PT."Field 40") THEN
+            LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
+        // ...beterna CLI 19.05.20
         LotLine_PT.Validate("Total Quantity");
     end;
 

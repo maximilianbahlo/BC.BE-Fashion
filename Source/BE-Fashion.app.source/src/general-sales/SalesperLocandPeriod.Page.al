@@ -23,6 +23,8 @@ page 5232730 "Sales per Loc. and Period"
             {
                 field("Branch Filter"; BranchFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Branch Filter.';
                     Caption = 'Branch Filter';
                     TableRelation = Location WHERE(Active = CONST(true));
 
@@ -34,6 +36,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Item Category Filter"; ItemCategoryFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     TableRelation = "Item Category";
                     Visible = false;
@@ -45,6 +49,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
                     TableRelation = Item;
                     Visible = false;
@@ -56,6 +62,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Date Filter"; DateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
@@ -68,6 +76,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Period Type"; PeriodType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Period Type.';
                     Caption = 'View by';
                     OptionCaption = 'Day,Week,Month,Quarter,Year,Accounting Period';
 
@@ -78,6 +88,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Qty. Type"; QtyType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Type.';
                     Caption = 'View as';
                     OptionCaption = 'Net Change,Balance at Date';
                     Visible = false;
@@ -89,6 +101,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Type Col"; Type_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                     Caption = 'Type';
                     OptionCaption = 'Sales,Purchase,Positive Adjt.,Negative Adjt.,Inventory';
 
@@ -104,6 +118,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Value Type"; ValueType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Value Type.';
                     Caption = 'Show As';
                     OptionCaption = 'Real. Gross Sales Amount,Net Sales Amount,Purchase Amount,Exp. Sales Value,Menge';
 
@@ -114,6 +130,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Show Column Name"; ShowColumnName_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the column name will be shown.';
                     Caption = 'Show Column Name';
                     Visible = false;
 
@@ -124,6 +142,8 @@ page 5232730 "Sales per Loc. and Period"
                 }
                 field("Start Calculation"; StartCalculation_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Calculation is started.';
                     Caption = 'Calculate';
 
                     trigger OnValidate()
@@ -140,20 +160,30 @@ page 5232730 "Sales per Loc. and Period"
                     ShowCaption = false;
                     field("Code"; Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Code.';
                     }
                     field(Name; Name)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Name.';
                     }
                     field(Address; Address)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Address.';
                         Visible = false;
                     }
                     field(City; City)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the City.';
                         Visible = false;
                     }
                     field(Field1; MATRIX_CellData_G[1])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 1.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[1];
                         DecimalPlaces = 0 : 0;
@@ -172,6 +202,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field2; MATRIX_CellData_G[2])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 2.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[2];
                         DecimalPlaces = 0 : 0;
@@ -190,6 +222,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field3; MATRIX_CellData_G[3])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 3.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[3];
                         DecimalPlaces = 0 : 0;
@@ -208,6 +242,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field4; MATRIX_CellData_G[4])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 4.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[4];
                         DecimalPlaces = 0 : 0;
@@ -226,6 +262,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field5; MATRIX_CellData_G[5])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 5.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[5];
                         DecimalPlaces = 0 : 0;
@@ -244,6 +282,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field6; MATRIX_CellData_G[6])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 6.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[6];
                         DecimalPlaces = 0 : 0;
@@ -262,6 +302,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field7; MATRIX_CellData_G[7])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 7.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[7];
                         DecimalPlaces = 0 : 0;
@@ -280,6 +322,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field8; MATRIX_CellData_G[8])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 8.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[8];
                         DecimalPlaces = 0 : 0;
@@ -298,6 +342,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field9; MATRIX_CellData_G[9])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 9.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[9];
                         DecimalPlaces = 0 : 0;
@@ -316,6 +362,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field10; MATRIX_CellData_G[10])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 10.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[10];
                         DecimalPlaces = 0 : 0;
@@ -334,6 +382,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field11; MATRIX_CellData_G[11])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 11.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[11];
                         DecimalPlaces = 0 : 0;
@@ -352,6 +402,8 @@ page 5232730 "Sales per Loc. and Period"
                     }
                     field(Field12; MATRIX_CellData_G[12])
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Field 12.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[12];
                         DecimalPlaces = 0 : 0;
@@ -384,6 +436,7 @@ page 5232730 "Sales per Loc. and Period"
             }
             action("Previous Set")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
                 Promoted = true;
@@ -398,7 +451,9 @@ page 5232730 "Sales per Loc. and Period"
             }
             action("Previous Column")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Column';
+                Tooltip = 'Previous Column';
                 Image = PreviousRecord;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -411,7 +466,9 @@ page 5232730 "Sales per Loc. and Period"
             }
             action("Next Column")
             {
+                ApplicationArea = All;
                 Caption = 'Next Column';
+                Tooltip = 'Next Column';
                 Image = NextRecord;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -424,6 +481,7 @@ page 5232730 "Sales per Loc. and Period"
             }
             action("Next Set")
             {
+                ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
                 Promoted = true;
@@ -438,13 +496,11 @@ page 5232730 "Sales per Loc. and Period"
             }
             action("Berechne Werte")
             {
-                Caption = 'Berechne Werte';
+                ApplicationArea = All;
+                Caption = 'Calculate Values';
+                Tooltip = 'Calculate Values';
                 Image = CalculateCost;
                 Promoted = false;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
                 ShortCutKey = 'F7';
 
                 trigger OnAction()
@@ -643,25 +699,25 @@ page 5232730 "Sales per Loc. and Period"
         if not ValueEntry_LT.IsEmpty() then
             case Type_G of
                 0:        // Verkäufe
-                    // begin
-                        // if ValueType_G = ValueType_G::Gross then begin
-                        //     ValueEntry_LT.CalcSums("Realized Gross Sales Amount");
-                        //     MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Realized Gross Sales Amount";
-                        // end else
-                        //     if ValueType_G = ValueType_G::Net then begin
-                        //         ValueEntry_LT.CalcSums("Sales Amount (Actual)", "Sales Amount (Expected)");
-                        //         MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Sales Amount (Actual)" +
-                        //                                                ValueEntry_LT."Sales Amount (Expected)";
-                        //     end else
-                        //         if ValueType_G = ValueType_G::Quantity then begin
-                        //             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-                        //             MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Item Ledger Entry Quantity";
-                        //         end else
-                        //             if ValueType_G = ValueType_G::Purchase then begin
-                        //                 ValueEntry_LT.CalcSums("Cost Amount (Expected)", "Cost Amount (Actual)");
-                        //                 MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Cost Amount (Actual)" +
-                        //                                                       -ValueEntry_LT."Cost Amount (Expected)";
-                        //             end;
+                          // begin
+                          // if ValueType_G = ValueType_G::Gross then begin
+                          //     ValueEntry_LT.CalcSums("Realized Gross Sales Amount");
+                          //     MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Realized Gross Sales Amount";
+                          // end else
+                          //     if ValueType_G = ValueType_G::Net then begin
+                          //         ValueEntry_LT.CalcSums("Sales Amount (Actual)", "Sales Amount (Expected)");
+                          //         MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Sales Amount (Actual)" +
+                          //                                                ValueEntry_LT."Sales Amount (Expected)";
+                          //     end else
+                          //         if ValueType_G = ValueType_G::Quantity then begin
+                          //             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+                          //             MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Item Ledger Entry Quantity";
+                          //         end else
+                          //             if ValueType_G = ValueType_G::Purchase then begin
+                          //                 ValueEntry_LT.CalcSums("Cost Amount (Expected)", "Cost Amount (Actual)");
+                          //                 MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Cost Amount (Actual)" +
+                          //                                                       -ValueEntry_LT."Cost Amount (Expected)";
+                          //             end;
                     case ValueType_G of
                         ValueType_G::Gross:
                             begin
@@ -727,7 +783,7 @@ page 5232730 "Sales per Loc. and Period"
                                                                     ValueEntry_LT."Cost Amount (Expected)";
                         end;
             end else
-                MATRIX_CellData_G[ColumnOrdinal_P] := 0;
+            MATRIX_CellData_G[ColumnOrdinal_P] := 0;
 
         // VK - Lagerwert
         StockValueEntry_LT.Reset();

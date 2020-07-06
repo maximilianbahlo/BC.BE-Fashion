@@ -132,7 +132,7 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
             if ColourAssi_LT.FindFirst() and (ColourAssi_LT.Next() = 0) then
                 Validate(Colour, ColourAssi_LT."Colour Code");
 
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2, "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
+            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
             "Label Price" := Item_LT."Label Price (LCY)";
             Brand := Item_LT.Brand;
             Division := Item_LT.Division;
@@ -162,7 +162,7 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
             Validate("Size Run", ItemVariant_LT."Size Run");
             Validate(Size, ItemVariant_LT.Size);
 
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2, "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
+            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
             GetEAN_FN(PhysInvtOrderLine_PT);
         end;
     end;
@@ -176,7 +176,7 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Location Code - OnValidate
         with PhysInvtOrderLine_PT do begin
             PhysInvtOrderHeader_LT.Get("Document No.");
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2, "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
+            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
 
             // DIM vom Lagerort
             CreateDim(Database::Location, "Location Code"); // beterna KWE 06.09.2019

@@ -8,10 +8,13 @@ codeunit 5520 "Get Unplanned Demand"
 
     trigger OnRun()
     begin
+        if IncludeMetDemandForSpecificSalesOrderNo <> '' then
+            SetFilterToSpecificSalesOrder();
+
         DeleteAll();
         SalesLine.SetFilter("Document Type", '%1|%2', SalesLine."Document Type"::Order, SalesLine."Document Type"::"Return Order");
         ProdOrderComp.SetFilter(
-          Status, '%1|%2|%3', ProdOrderComp.Status::Planned, ProdOrderComp.Status::"Firm Planned", ProdOrderComp.Status::Released);
+            Status, '%1|%2|%3', ProdOrderComp.Status::Planned, ProdOrderComp.Status::"Firm Planned", ProdOrderComp.Status::Released);
         ServLine.SetRange("Document Type", ServLine."Document Type"::Order);
         AsmLine.SetRange("Document Type", AsmLine."Document Type"::Order);
         JobPlanningLine.SetRange(Status, JobPlanningLine.Status::Order);
@@ -25,6 +28,7 @@ codeunit 5520 "Get Unplanned Demand"
         GetUnplannedAsmLine(Rec);
         GetUnplannedServLine(Rec);
         GetUnplannedJobPlanningLine(Rec);
+
         OnAfterGetUnplanned(Rec);
 
         OnBeforeClosePlanningWindow(Rec, Window, NoOfRecords);
@@ -52,36 +56,97 @@ codeunit 5520 "Get Unplanned Demand"
         DemandQtyBase: Decimal;
         IncludeMetDemandForSpecificSalesOrderNo: Code[20];
         RecordCounter: Integer;
+        FilterStringBuilderLbl: Label '%1|', Locked = true;
+        SendTraceCategoryLbl: Label 'Planning', Locked = true;
+        FilterTooLongMsg: Label 'Item filter is too long.', Locked = true;
 
     procedure SetIncludeMetDemandForSpecificSalesOrderNo(SalesOrderNo: Code[20])
     begin
         IncludeMetDemandForSpecificSalesOrderNo := SalesOrderNo;
     end;
 
+    local procedure SetFilterToSpecificSalesOrder()
+    var
+        SalesOrderLine: Record "Sales Line";
+        TempItem: Record Item temporary;
+        Item: Record Item;
+        TypeHelper: Codeunit "Type Helper";
+        ItemFilter: Text;
+    begin
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        AsmLine.SetRange(Type, AsmLine.Type::Item);
+        JobPlanningLine.SetRange(Type, JobPlanningLine.Type::Item);
+
+        SalesOrderLine.SetRange("Document No.", IncludeMetDemandForSpecificSalesOrderNo);
+        SalesOrderLine.SetRange("Document Type", SalesOrderLine."Document Type"::Order);
+        SalesOrderLine.SetRange(Type, SalesOrderLine.Type::Item);
+
+        if SalesOrderLine.FindSet() then begin
+            repeat
+                // Find all the items needed to be planned and add it to a temp item bufffer
+                if not TempItem.Get(SalesOrderLine."No.") then
+                    if Item.Get(SalesOrderLine."No.") then begin
+                        TempItem := Item;
+                        TempItem.Insert();
+                    end;
+            until SalesOrderLine.Next() = 0;
+
+            if TempItem.Count() >= (TypeHelper.GetMaxNumberOfParametersInSQLQuery() - 100) then
+                exit;
+
+            // Build a filter string from the temperory item buffer
+            if not TempItem.FindSet() then
+                exit;
+
+            repeat
+                if (StrLen(ItemFilter) + StrLen(TempItem."No.") + 1) > MaxStrLen(ItemFilter) then begin
+                    SendTraceTag('0000CG7', SendTraceCategoryLbl, Verbosity::Warning, FilterTooLongMsg);
+                    exit;
+                end;
+
+                ItemFilter += StrSubstNo(FilterStringBuilderLbl, TempItem."No.");
+            Until TempItem.Next() = 0;
+
+            ItemFilter := CopyStr(ItemFilter, 1, StrLen(ItemFilter) - 1);
+
+            SalesLine.SetFilter("No.", ItemFilter);
+            ProdOrderComp.SetFilter("Item No.", ItemFilter);
+            AsmLine.SetFilter("No.", ItemFilter);
+            JobPlanningLine.SetFilter("No.", ItemFilter);
+        end;
+    end;
+
     local procedure GetUnplannedSalesLine(var UnplannedDemand: Record "Unplanned Demand")
     var
         SalesHeader: Record "Sales Header";
+        IsHandled: Boolean;
     begin
+        OnBeforeGetUnplannedSalesLine(UnplannedDemand, SalesLine);
+
         with UnplannedDemand do
             if SalesLine.Find('-') then
                 repeat
                     UpdateWindow;
                     DemandQtyBase := GetSalesLineNeededQty(SalesLine);
-                    if DemandQtyBase > 0 then begin
-                        if not ((SalesLine."Document Type" = "Demand SubType") and
-                                (SalesLine."Document No." = "Demand Order No."))
-                        then begin
-                            SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
-                            InsertUnplannedDemand(
-                              UnplannedDemand, "Demand Type"::Sales, SalesLine."Document Type", SalesLine."Document No.", SalesHeader.Status);
+                    OnGetUnplannedSalesLineOnBeforeCheckDemandQtyBase(SalesLine, IsHandled);
+                    if not IsHandled then
+                        if DemandQtyBase > 0 then begin
+                            if not ((SalesLine."Document Type".AsInteger() = "Demand SubType") and
+                                    (SalesLine."Document No." = "Demand Order No."))
+                            then begin
+                                SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+                                InsertUnplannedDemand(
+                                UnplannedDemand, "Demand Type"::Sales, SalesLine."Document Type".AsInteger(), SalesLine."Document No.", SalesHeader.Status.AsInteger());
+                            end;
+                            InsertSalesLine(UnplannedDemand);
                         end;
-                        InsertSalesLine(UnplannedDemand);
-                    end;
                 until SalesLine.Next = 0;
     end;
 
     local procedure GetUnplannedProdOrderComp(var UnplannedDemand: Record "Unplanned Demand")
     begin
+        OnBeforeGetUnplannedProdOrderComp(UnplannedDemand, ProdOrderComp);
+
         with UnplannedDemand do
             if ProdOrderComp.Find('-') then
                 repeat
@@ -102,6 +167,8 @@ codeunit 5520 "Get Unplanned Demand"
     var
         AsmHeader: Record "Assembly Header";
     begin
+        OnBeforeGetUnplannedAsmLine(UnplannedDemand, AsmLine);
+
         with UnplannedDemand do
             if AsmLine.Find('-') then
                 repeat
@@ -124,6 +191,8 @@ codeunit 5520 "Get Unplanned Demand"
     var
         ServHeader: Record "Service Header";
     begin
+        OnBeforeGetUnplannedServLine(UnplannedDemand, ServLine);
+
         with UnplannedDemand do
             if ServLine.Find('-') then
                 repeat
@@ -146,6 +215,8 @@ codeunit 5520 "Get Unplanned Demand"
     var
         Job: Record Job;
     begin
+        OnBeforeGetUnplannedJobPlanningLine(UnplannedDemand, JobPlanningLine);
+
         with UnplannedDemand do
             if JobPlanningLine.Find('-') then
                 repeat
@@ -182,7 +253,15 @@ codeunit 5520 "Get Unplanned Demand"
     end;
 
     local procedure GetProdOrderCompNeededQty(ProdOrderComp: Record "Prod. Order Component"): Decimal
+    var
+        NeededQty: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetProdOrderCompNeededQty(ProdOrderComp, NeededQty, IsHandled);
+        if IsHandled then
+            exit(NeededQty);
+
         with ProdOrderComp do begin
             if "Item No." = '' then
                 exit(0);
@@ -330,7 +409,6 @@ codeunit 5520 "Get Unplanned Demand"
         TempUnplannedDemand: Record "Unplanned Demand" temporary;
         OrderPlanningMgt: Codeunit "Order Planning Mgt.";
         HeaderExists: Boolean;
-        ForceIncludeDemand: Boolean;
     begin
         with TempUnplannedDemand do begin
             UnplannedDemand.Reset();
@@ -352,14 +430,7 @@ codeunit 5520 "Get Unplanned Demand"
                             CalcDemand(TempUnplannedDemand, false) + CalcDemand(UnplannedDemand, true),
                             "Quantity (Base)");
 
-                    ForceIncludeDemand :=
-                      (UnplannedDemand."Demand Order No." = IncludeMetDemandForSpecificSalesOrderNo) and
-                      (UnplannedDemand."Demand Type" = UnplannedDemand."Demand Type"::Sales) and
-                      (UnplannedDemand."Demand SubType" = SalesLine."Document Type"::Order);
-
-                    if ForceIncludeDemand or
-                       (IncludeMetDemandForSpecificSalesOrderNo = '') and (UnplannedDemand."Needed Qty. (Base)" > 0)
-                    then begin
+                    if UnplannedDemand."Needed Qty. (Base)" > 0 then begin
                         UnplannedDemand.Insert();
                         if not HeaderExists then begin
                             InsertUnplannedDemandHeader(TempUnplannedDemand, UnplannedDemand);
@@ -389,6 +460,7 @@ codeunit 5520 "Get Unplanned Demand"
             SetRange("Item No.", "Item No.");
             SetRange("Variant Code", "Variant Code");
             SetRange("Location Code", "Location Code");
+
             if Planned then begin
                 SetRange("Demand Date", 0D, "Demand Date");
                 CalcSums("Needed Qty. (Base)");
@@ -470,6 +542,41 @@ codeunit 5520 "Get Unplanned Demand"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeClosePlanningWindow(UnplannedDemand: Record "Unplanned Demand"; var Window: Dialog; NoOfRecords: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetUnplannedSalesLine(var UnplannedDemand: Record "Unplanned Demand"; var SalesLine: Record "Sales Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetUnplannedProdOrderComp(var UnplannedDemand: Record "Unplanned Demand"; var ProdOrderComponent: Record "Prod. Order Component");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetUnplannedAsmLine(var UnplannedDemand: Record "Unplanned Demand"; var AssemblyLine: Record "Assembly Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetUnplannedServLine(var UnplannedDemand: Record "Unplanned Demand"; var ServiceLine: Record "Service Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetUnplannedJobPlanningLine(var UnplannedDemand: Record "Unplanned Demand"; var JobPlanningLine: Record "Job Planning Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetProdOrderCompNeededQty(ProdOrderComponent: Record "Prod. Order Component"; var NeededQty: Decimal; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetUnplannedSalesLineOnBeforeCheckDemandQtyBase(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 }

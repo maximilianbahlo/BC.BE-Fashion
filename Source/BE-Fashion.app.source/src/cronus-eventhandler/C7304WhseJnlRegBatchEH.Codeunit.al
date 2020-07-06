@@ -7,7 +7,7 @@ codeunit 5407624 C_7304_WhseJnlRegBatch_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7304, 'OnBeforeRegisterLines', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Batch", 'OnBeforeRegisterLines', '', false, false)]
     [Scope('OnPrem')]
     procedure OnBeforeRegisterLines_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary)
     var

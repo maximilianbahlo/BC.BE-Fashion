@@ -9,75 +9,90 @@ table 5138637 "Planning Setup"
     {
         field(1; Index; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Zeilennr.';
         }
         field(50; "Last Value Entry in FSE"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Value Entry in FSE';
         }
         field(60; "SQL User"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Benutzer für SQL-Abfragen';
             Description = 'BEDAV ASH 140317: für Verwendung von Stored Procedures';
         }
         field(61; "SQL PW"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Passwort für SQL-Abfragen';
             Description = 'BEDAV ASH 140317: für Verwendung von Stored Procedures';
         }
         field(62; "SQL Server"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'EXEC Server';
             Description = 'BEDAV ASH 140317: für Verwendung von Stored Procedures';
         }
         field(63; "SQL Database"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'EXEC Database';
             Description = 'BEDAV ASH 140317: für Verwendung von Stored Procedures';
         }
         field(101; "No. of Records for Warning"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'No. of Records for Warning';
         }
         field(102; "Calc. Start Inventory"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Anfangsbestand berechnen';
             Description = 'Hochrechnung Anfangsbestand bei Belegaufbau';
         }
         field(103; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'Nummernserie';
             TableRelation = "No. Series";
         }
         field(105; "No Future Seasons"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'No Future Seasons';
             Description = 'BEDAV ASH 140821: Berechnung der IST-Werte im OTB: Saisonware zukünftiger Saisons kann ausgeschlossen werden';
         }
         field(106; "Assume Reference Values"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Assume Reference Values';
             Description = 'Übernahme der VJ-Kalkulationen + DS-Preise in Plan';
         }
         field(107; "Dateformula Outst. Orders"; DateFormula)
         {
+            DataClassification = CustomerContent;
             Caption = 'Dateformula Outst. Orders';
             Description = 'BEDAV ASH 140826: für Berechnung der Ist-Orders im Kontrollbeleg werden die x letzten Monate zusammengefaßt';
         }
         field(108; "Default Dependency Template"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Dependency Template';
             Description = 'OBSOLETE in PL6';
             TableRelation = "Dependency Matrix Template";
         }
         field(109; "Show Line Information"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show Line Information';
             Description = 'BEDAV ASH 160122 : bei Verwendung von vielen Spalten und nicht fixierbarer Spalten kann das Infofeld eingeblendet werden (zeigt Infos der akt. Zeile)';
         }
         field(110; "Export Table No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export Table No.';
             Description = 'Export';
 
@@ -102,6 +117,7 @@ table 5138637 "Planning Setup"
         }
         field(111; "Date Field in Export Table"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date Field in Export Table';
             Description = 'Export';
 
@@ -117,6 +133,7 @@ table 5138637 "Planning Setup"
         }
         field(112; "PK Field in Export Table"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'PK Field in Export Table';
             Description = 'Export';
 
@@ -132,6 +149,7 @@ table 5138637 "Planning Setup"
         }
         field(113; "Doc. No. Field in Export Table"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No. Field in Export Table';
             Description = 'Export';
 
@@ -147,11 +165,13 @@ table 5138637 "Planning Setup"
         }
         field(114; "Export Season"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export Season';
             Description = 'Export';
         }
         field(115; "Season Field in Export Table"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Field in Export Table';
             Description = 'Export';
 
@@ -167,17 +187,20 @@ table 5138637 "Planning Setup"
         }
         field(119; "Default Layout Template"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Layout Template';
             Description = 'Standardlayouvorlage';
             TableRelation = "Planning Layout Template";
         }
         field(120; "Auto Filter On Level Changing"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Auto Filter On Level Changing';
             Description = 'BEDAV LINK 110119: automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
         }
         field(121; "Default Calculation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Calculation Type';
             Description = 'BEDAV LINK 120326: Umschaltung zwischen Aufschlags- und Abschlagskalkulation';
             OptionCaption = 'Calculation,Margin';
@@ -185,11 +208,13 @@ table 5138637 "Planning Setup"
         }
         field(122; "Show Fixed Column"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Fixiert-Spalte anzeigen';
             Description = 'BEDAV LINK 120502';
         }
         field(150; "Next Update Fash. Stat. Entr."; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Next Update Fash. Stat. Entr.';
             Description = 'für autom. Update der FSE';
             OptionCaption = 'None,Partially,Complete';
@@ -197,6 +222,7 @@ table 5138637 "Planning Setup"
         }
         field(156; "Calculation RIT"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation RIT';
             Description = 'BEDAV ASH 131121';
             OptionCaption = 'Sale,Purchase,Quantity';
@@ -204,6 +230,7 @@ table 5138637 "Planning Setup"
         }
         field(200; "OTB Level 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'OTB Level 1';
             Description = 'für Limitüberwachung in Einkaufsbestellung';
             TableRelation = "Planning Level";
@@ -221,6 +248,7 @@ table 5138637 "Planning Setup"
         }
         field(201; "OTB Level 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'OTB Level 2';
             Description = 'für Limitüberwachung in Einkaufsbestellung';
             TableRelation = "Planning Level";
@@ -242,6 +270,7 @@ table 5138637 "Planning Setup"
         }
         field(202; "OTB Level 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'OTB Level 3';
             Description = 'für Limitüberwachung in Einkaufsbestellung';
             TableRelation = "Planning Level";
@@ -263,6 +292,7 @@ table 5138637 "Planning Setup"
         }
         field(203; "OTB Level 4"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'OTB Level 4';
             Description = 'für Limitüberwachung in Einkaufsbestellung';
             TableRelation = "Planning Level";

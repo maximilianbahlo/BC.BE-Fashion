@@ -16,6 +16,8 @@ page 5079332 "Freight Document"
             {
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     QuickEntry = false;
 
                     trigger OnAssistEdit()
@@ -26,27 +28,39 @@ page 5079332 "Freight Document"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     QuickEntry = false;
                 }
                 field("Shipping Agent Code"; "Shipping Agent Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent Code.';
                     QuickEntry = false;
                     ShowMandatory = true;
                 }
                 field("Shipping Agent Name"; "Shipping Agent Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent Name.';
                     QuickEntry = false;
                 }
                 field("Shipping Agent Service Code"; "Shipping Agent Service Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent Service Code.';
                     QuickEntry = false;
                 }
                 field("Customer No."; "Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer No.';
                     QuickEntry = false;
                 }
                 field("Shipment Date Filter"; "Shipment Date Filter")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date Filter.';
                     QuickEntry = false;
                     ShowMandatory = true;
                 }
@@ -54,23 +68,33 @@ page 5079332 "Freight Document"
                 {
                     field("License plate truck"; "License plate truck")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the License plate truck.';
                         QuickEntry = false;
                     }
                     field("Seal Number"; "Seal Number")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Seal Number.';
                         QuickEntry = false;
                     }
                     field("Total Quantity"; "Total Quantity")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Quantity.';
                         QuickEntry = false;
                     }
                     field("Total Weight"; "Total Weight")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Weight.';
                         QuickEntry = false;
                     }
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     QuickEntry = false;
                 }
             }
@@ -79,6 +103,8 @@ page 5079332 "Freight Document"
                 Caption = 'Scan';
                 field(ScanField; Barcode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Scanfield.';
                     Caption = 'Scan';
 
                     trigger OnValidate()
@@ -98,6 +124,8 @@ page 5079332 "Freight Document"
                 }
                 field(Cancel; Cancel_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item will be canceled.';
                     Caption = 'Cancel';
                     QuickEntry = false;
                     Visible = false;
@@ -105,6 +133,7 @@ page 5079332 "Freight Document"
             }
             part(Control5079243; "Freight Document Sub")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
                 SubPageView = SORTING("Document No.", "Line No.");
             }
@@ -115,14 +144,20 @@ page 5079332 "Freight Document"
                     ShowCaption = false;
                     field("Created Date"; "Created Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creation date.';
                         QuickEntry = false;
                     }
                     field("Created Time"; "Created Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creation Time.';
                         QuickEntry = false;
                     }
                     field("Created by user"; "Created by user")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creating user.';
                         QuickEntry = false;
                     }
                 }
@@ -131,14 +166,20 @@ page 5079332 "Freight Document"
                     ShowCaption = false;
                     field("Printed Date"; "Printed Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the printing date.';
                         QuickEntry = false;
                     }
                     field("Printed Time"; "Printed Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the printing time.';
                         QuickEntry = false;
                     }
                     field("Printed by user"; "Printed by user")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the printing user.';
                         QuickEntry = false;
                     }
                 }
@@ -148,42 +189,62 @@ page 5079332 "Freight Document"
                 Caption = 'Ship-to Address';
                 field("Ship-to Name"; "Ship-to Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Name.';
                     QuickEntry = false;
                 }
                 field("Ship-to Name 2"; "Ship-to Name 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Name 2.';
                     QuickEntry = false;
                 }
                 field("Ship-to Name 3"; "Ship-to Name 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Name 3.';
                     QuickEntry = false;
                 }
                 field(Control5079215; "Ship-to Address")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Address.';
                     QuickEntry = false;
                 }
                 field("Ship-to Address 2"; "Ship-to Address 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Address 2.';
                     QuickEntry = false;
                 }
                 field("Ship-to City"; "Ship-to City")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to City.';
                     QuickEntry = false;
                 }
                 field("Ship-to Contact"; "Ship-to Contact")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Contact.';
                     QuickEntry = false;
                 }
                 field("Ship-to Post Code"; "Ship-to Post Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Post Code.';
                     QuickEntry = false;
                 }
                 field("Ship-to County"; "Ship-to County")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to County.';
                     QuickEntry = false;
                 }
                 field("Ship-to Country/Region Code"; "Ship-to Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Country/Region Code.';
                     QuickEntry = false;
                 }
             }
@@ -192,34 +253,50 @@ page 5079332 "Freight Document"
                 Caption = 'Ship-to Address';
                 field("Sender Name"; "Sender Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender Name.';
                     QuickEntry = false;
                 }
                 field("Sender Name 2"; "Sender Name 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender Name 2.';
                     QuickEntry = false;
                 }
                 field("Sender Address"; "Sender Address")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender Address.';
                     QuickEntry = false;
                 }
                 field("Sender Address 2"; "Sender Address 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender Address 2.';
                     QuickEntry = false;
                 }
                 field("Sender City"; "Sender City")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender City.';
                     QuickEntry = false;
                 }
                 field("Sender Post Code"; "Sender Post Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender Post Code.';
                     QuickEntry = false;
                 }
                 field("Sender County"; "Sender County")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender County.';
                     QuickEntry = false;
                 }
                 field("Sender Country/Region Code"; "Sender Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender Country/Region Code.';
                     QuickEntry = false;
                 }
             }
@@ -228,9 +305,11 @@ page 5079332 "Freight Document"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -244,7 +323,9 @@ page 5079332 "Freight Document"
                 Caption = 'F&unctions';
                 action("Get Source Documents")
                 {
+                    ApplicationArea = All;
                     Caption = 'Get Source Documents';
+                    Tooltip = 'Get Source Documents';
                     Image = GetSourceDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -263,7 +344,9 @@ page 5079332 "Freight Document"
                 Image = ReleaseDoc;
                 action(Release)
                 {
+                    ApplicationArea = All;
                     Caption = 'Re&lease';
+                    Tooltip = 'Re&lease';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -278,7 +361,9 @@ page 5079332 "Freight Document"
                 }
                 action("Re&open")
                 {
+                    ApplicationArea = All;
                     Caption = 'Re&open';
+                    Tooltip = 'Re&open';
                     Image = ReOpen;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -299,6 +384,7 @@ page 5079332 "Freight Document"
                 {
                     ApplicationArea = Warehouse;
                     Caption = '&Register';
+                    Tooltip = '&Register';
                     Image = RegisterPutAway;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -315,6 +401,7 @@ page 5079332 "Freight Document"
                 {
                     ApplicationArea = Warehouse;
                     Caption = '&Register and Print';
+                    Tooltip = '&Register and Print';
                     Image = RegisteredDocs;
                     Promoted = true;
                     PromotedCategory = Process;

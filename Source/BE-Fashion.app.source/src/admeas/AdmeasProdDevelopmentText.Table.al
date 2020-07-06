@@ -10,6 +10,7 @@ table 5138694 "Admeas. Prod. Development Text"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -21,20 +22,24 @@ table 5138694 "Admeas. Prod. Development Text"
         }
         field(2; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(3; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
-        field(4; Description; Text[80])
+        field(4; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->80';
         }
         field(5; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'beterna FD 21.06.17';
             TableRelation = "Admeas. Prod. Development"."No.";

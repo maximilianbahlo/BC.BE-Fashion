@@ -16,43 +16,69 @@ page 5138675 "Calculation List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Visible = false;
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("Calculation from Template"; "Calculation from Template")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation from Template.';
                 }
                 field("Calculation Templ. Descr."; "Calculation Templ. Descr.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Templ. Descr.';
                 }
                 field("Purchase Price"; "Purchase Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Price.';
                 }
                 field("Sales Price"; "Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Price.';
                 }
                 field("Gross Sales Price"; "Gross Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Sales Price.';
                 }
                 field(Margin; Margin)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Margin.';
                 }
             }
         }
@@ -60,10 +86,12 @@ page 5138675 "Calculation List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

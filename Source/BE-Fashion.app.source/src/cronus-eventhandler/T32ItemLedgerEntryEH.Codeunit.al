@@ -8,7 +8,7 @@ codeunit 5407845 T_32_ItemLedgerEntry_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 32, 'OnBeforeVerifyOnInventory', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Ledger Entry", 'OnBeforeVerifyOnInventory', '', false, false)]
     local procedure OnBeforeVerifyOnInventory(var ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean)
     var
         ItemLedgerEntryFunctions_LC: Codeunit "Item Ledger Entry Functions";

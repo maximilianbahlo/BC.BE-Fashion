@@ -9,6 +9,8 @@ page 5232543 "Purchase Lines Statistic"
         {
             field(Quantity; Quantity_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 5;
@@ -16,6 +18,8 @@ page 5232543 "Purchase Lines Statistic"
             }
             field("Outstanding Quantity"; OutstandingQuantity_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Outstanding Quantity.';
                 BlankZero = true;
                 Caption = 'Outstanding Quantity';
                 DecimalPlaces = 0 : 5;
@@ -23,6 +27,8 @@ page 5232543 "Purchase Lines Statistic"
             }
             field("Received Quantity"; ReceivedQuantity_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Received Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity Received';
                 DecimalPlaces = 0 : 5;
@@ -30,6 +36,8 @@ page 5232543 "Purchase Lines Statistic"
             }
             field("Received Not Inv. Quantity"; ReceivedNotInvQuantity_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Received Not Inv. Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity Received not Invoiced';
                 DecimalPlaces = 0 : 5;
@@ -37,37 +45,49 @@ page 5232543 "Purchase Lines Statistic"
             }
             field("Overshipped Quantity"; OvershippedQuantity_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Overshipped Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity overship';
                 DecimalPlaces = 0 : 5;
                 Editable = false;
             }
-            field("Amount LCY"; AmountLCY_G)
+            field("Amount (LCY)"; AmountLCY_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount (LCY)';
                 Editable = false;
             }
-            field("Outstanding Amount LCY"; OutstandingAmountLCY_G)
+            field("Outstanding Amount (LCY)"; OutstandingAmountLCY_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Outstanding Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount Outstanding (LCY)';
                 Editable = false;
             }
-            field("Received Amount LCY"; ReceivedAmountLCY_G)
+            field("Received Amount (LCY)"; ReceivedAmountLCY_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Received Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount (LCY) received';
                 Editable = false;
             }
-            field("Received Not Invoiced Amount LCY"; ReceivedNotInvoicedAmountLCY_G)
+            field("Received Not Invoiced Amount (LCY)"; ReceivedNotInvoicedAmountLCY_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Received Not Invoiced Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount (LCY) received not invoiced';
                 Editable = false;
             }
-            field("Overshipped Amount LCY"; OvershippedAmountLCY_G)
+            field("Overshipped Amount (LCY)"; OvershippedAmountLCY_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Overshipped Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount (LCY) overship';
                 Editable = false;

@@ -8,18 +8,22 @@ table 5079347 "Sales Bonus"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Amount; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount';
         }
         field(4; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Amount,Percent';
             OptionMembers = Amount,Percent;

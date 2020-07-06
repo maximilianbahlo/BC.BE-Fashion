@@ -19,6 +19,8 @@ page 5079252 "Price Management"
             {
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -27,30 +29,46 @@ page 5079252 "Price Management"
                 }
                 field("Reduction Date"; "Reduction Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction Date.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Customer Price Group"; "Customer Price Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Price Group.';
                 }
                 field("Expected Reduction Amount"; "Expected Reduction Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Reduction Amount.';
                 }
                 field("Expected Inventory Sales Value"; "Expected Inventory Sales Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Inventory Sales Value.';
                 }
                 field("Created by User"; "Created by User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creating user.';
                     Visible = false;
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                     Visible = false;
                 }
                 field(Barcode; Barcode_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Scanfield.';
                     Caption = 'Scanfield';
 
                     trigger OnValidate()
@@ -72,22 +90,26 @@ page 5079252 "Price Management"
             }
             part(Subpage; "Price Management Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
         }
         area(factboxes)
         {
-            part(Control5079210; "Item Picture")
+            part(Control5079210; "Item Picture Part")
             {
+                ApplicationArea = All;
                 Provider = Subpage;
                 SubPageLink = "No." = FIELD("Item No.");
             }
             systempart(Control5079209; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079208; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -102,7 +124,9 @@ page 5079252 "Price Management"
                 Caption = 'F&unctions';
                 action("Create Price Management Lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Price Management Lines';
+                    Tooltip = 'Create Price Management Lines';
                     Image = CreateLinesFromJob;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -119,7 +143,9 @@ page 5079252 "Price Management"
                 }
                 action("Finish Processing")
                 {
+                    ApplicationArea = All;
                     Caption = 'Finish Processing';
+                    Tooltip = 'Finish Processing';
                     Image = Close;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -132,7 +158,9 @@ page 5079252 "Price Management"
                 }
                 action(Reopen)
                 {
+                    ApplicationArea = All;
                     Caption = 'Reopen';
+                    Tooltip = 'Reopen';
                     Image = ResetStatus;
 
                     trigger OnAction()
@@ -143,7 +171,9 @@ page 5079252 "Price Management"
                 }
                 action(Release)
                 {
+                    ApplicationArea = All;
                     Caption = 'Release';
+                    Tooltip = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -157,7 +187,9 @@ page 5079252 "Price Management"
                 }
                 action("Print Change List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Print Change List';
+                    Tooltip = 'Print Change List';
                     Image = PrintReport;
 
                     trigger OnAction()
@@ -168,30 +200,20 @@ page 5079252 "Price Management"
                         Report.RunModal(Report::"Gross Sales Price Mod.", true, false, PriceManagement_LT);
                     end;
                 }
-                action("Create Printjob")
+                action("Create Label Print Jobs")
                 {
-                    Caption = 'Create Printjob';
+                    ApplicationArea = All;
+                    Caption = 'Create Label Print Jobs';
+                    Description = 'FN,LPJ';
                     Image = PrintForm;
-                    Promoted = true;
-                    PromotedCategory = Process;
+                    ToolTip = 'One label print job per label type of the used items in the price management will be created.';
 
                     trigger OnAction()
                     var
-                        Printjob_LT: Record Printjob;
-                        CreatePrintjob_LC: Codeunit "Create Printjob";
-                        PrintjobList_LP: Page "Printjob List";
+                        LabelPrintJobMgt_LC: Codeunit "Label Print Job Mgt.";
                     begin
-                        // Beterna PhK 16.03.18 #1099
-                        Clear(CreatePrintjob_LC);
-                        CreatePrintjob_LC.PrintjobFromPriceManagement(Printjob_LT, Rec);
-                        CurrPage.Update();
-
-                        Commit();
-                        Printjob_LT.Reset();
-                        Printjob_LT.SetRange("Document Type", Printjob_LT."Document Type"::"Price Management");
-                        Printjob_LT.SetRange("Source Document No.", "No.");
-                        PrintjobList_LP.SetTableView(Printjob_LT);
-                        PrintjobList_LP.RunModal();
+                        // beterna THK 20.04.20
+                        LabelPrintJobMgt_LC.CreateLabelPrintJobFromPriceManagement(Rec, false, false, false, true);
                     end;
                 }
             }
@@ -200,7 +222,9 @@ page 5079252 "Price Management"
                 Caption = 'P&osting';
                 action("&Post")
                 {
+                    ApplicationArea = All;
                     Caption = '&Post';
+                    Tooltip = '&Post';
                     Image = Post;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -226,7 +250,9 @@ page 5079252 "Price Management"
                 Caption = 'Price Management';
                 action("Location Messages")
                 {
+                    ApplicationArea = All;
                     Caption = 'Location Messages';
+                    Tooltip = 'Location Messages';
                     Image = ExportMessage;
                     Promoted = true;
                     PromotedCategory = Process;

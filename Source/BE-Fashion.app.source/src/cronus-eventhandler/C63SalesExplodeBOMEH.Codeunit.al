@@ -8,7 +8,7 @@ codeunit 5407640 C_63_SalesExplodeBOM
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 63, 'OnBeforeOnRun', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnBeforeOnRun', '', false, false)]
     local procedure OnBeforeRun_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesExplodeBOMFunctions_LC: Codeunit "Sales-Explode BOM Functions";
@@ -18,7 +18,7 @@ codeunit 5407640 C_63_SalesExplodeBOM
         SalesExplodeBOMFunctions_LC.CheckVariantCodeInSalesLine(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 63, 'OnAfterFromBOMCompSetFilters', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnAfterFromBOMCompSetFilters', '', false, false)]
     local procedure OnAfterFromBOMCompSetfilter_FN(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "Sales-Explode BOM Functions";
@@ -28,7 +28,7 @@ codeunit 5407640 C_63_SalesExplodeBOM
         SalesExplodeBOMFunctions_LC.SetBOMFilters(BOMComponent, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 63, 'OnBeforeCopyFromBOMToSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnBeforeCopyFromBOMToSalesLine', '', false, false)]
     local procedure OnBeforeCopyFromBOM_FN(var SalesLine: Record "Sales Line"; BOMComponent: Record "BOM Component")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "Sales-Explode BOM Functions";
@@ -38,7 +38,7 @@ codeunit 5407640 C_63_SalesExplodeBOM
         SalesExplodeBOMFunctions_LC.CheckVariantCodeInBOM(BOMComponent);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 63, 'OnInsertOfExplodedBOMLineToSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnInsertOfExplodedBOMLineToSalesLine', '', false, false)]
     local procedure OnInsertOfExplodedBOMLineToSalesLine_FN(var ToSalesLine: Record "Sales Line"; SalesLine: Record "Sales Line"; BOMComponent: Record "BOM Component")
     var
         SalesExplodeBOMFunctions_LC: Codeunit "Sales-Explode BOM Functions";

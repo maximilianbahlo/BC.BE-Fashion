@@ -11,14 +11,17 @@ table 5079218 "Statistic Colour"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5138670; "RGB Value"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value';
             Description = 'PDM';
 
@@ -31,6 +34,7 @@ table 5079218 "Statistic Colour"
         }
         field(5138671; "RGB Value (Red)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
 
@@ -42,6 +46,7 @@ table 5079218 "Statistic Colour"
         }
         field(5138672; "RGB Value (Green)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
 
@@ -53,6 +58,7 @@ table 5079218 "Statistic Colour"
         }
         field(5138673; "RGB Value (Blue)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
 
@@ -64,6 +70,7 @@ table 5079218 "Statistic Colour"
         }
         field(5138674; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
         }

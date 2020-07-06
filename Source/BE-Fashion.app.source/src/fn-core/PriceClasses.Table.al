@@ -9,14 +9,17 @@ table 5079241 "Price Classes"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(5; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(20; "No. of Price Ranges"; Integer)
         {
+
             CalcFormula = Count ("Price Class Ranges" WHERE("Price Class Code" = FIELD(Code)));
             Caption = 'No. of Price Ranges';
             Editable = false;
@@ -24,6 +27,7 @@ table 5079241 "Price Classes"
         }
         field(21; "No. of Low"; Integer)
         {
+
             CalcFormula = Count ("Price Class Ranges" WHERE("Price Class Code" = FIELD(Code),
                                                             "Price Class Sign" = CONST(low)));
             Caption = 'No. of Low';
@@ -32,6 +36,7 @@ table 5079241 "Price Classes"
         }
         field(22; "No. of Normal"; Integer)
         {
+
             CalcFormula = Count ("Price Class Ranges" WHERE("Price Class Code" = FIELD(Code),
                                                             "Price Class Sign" = CONST(middle)));
             Caption = 'No. of Normal';
@@ -40,6 +45,7 @@ table 5079241 "Price Classes"
         }
         field(23; "No. of High"; Integer)
         {
+
             CalcFormula = Count ("Price Class Ranges" WHERE("Price Class Code" = FIELD(Code),
                                                             "Price Class Sign" = CONST(high)));
             Caption = 'No. of High';
@@ -48,6 +54,7 @@ table 5079241 "Price Classes"
         }
         field(24; "No. of Exclusiv"; Integer)
         {
+
             CalcFormula = Count ("Price Class Ranges" WHERE("Price Class Code" = FIELD(Code),
                                                             "Price Class Sign" = CONST(exclusive)));
             Caption = 'No. of Exclusiv';

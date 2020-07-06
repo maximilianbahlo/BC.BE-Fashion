@@ -15,41 +15,49 @@ page 5079284 "Prod. BOM Colour Variants"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Model No."; "Model No.")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Model No. 2"; "Model No. 2")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                     Editable = false;
                 }
             }
             part(SubPage; "Prod. BOM Colour Variants Sub.")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("Model No.");
             }
         }
         area(factboxes)
         {
-            part(Control50000; "Item Picture")
+            part(Control50000; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Model No.");
                 SubPageView = SORTING("No.");
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -64,6 +72,7 @@ page 5079284 "Prod. BOM Colour Variants"
                 Caption = 'Model &BOM';
                 action("Prod. &BOM (Details)")
                 {
+                    ApplicationArea = All;
                     Caption = 'Prod. &BOM (Details)';
                     Image = BOM;
                     Promoted = true;
@@ -77,6 +86,7 @@ page 5079284 "Prod. BOM Colour Variants"
                 }
                 action("&Colour Matrix")
                 {
+                    ApplicationArea = All;
                     Caption = '&Colour Matrix';
                     Image = AnalysisViewDimension;
                     Promoted = true;
@@ -93,6 +103,7 @@ page 5079284 "Prod. BOM Colour Variants"
                 }
                 action("Size &matrix")
                 {
+                    ApplicationArea = All;
                     Caption = 'Size &matrix';
                     Image = AnalysisView;
                     Promoted = true;
@@ -116,6 +127,7 @@ page 5079284 "Prod. BOM Colour Variants"
                 Caption = '&Functions';
                 action("&BOM Model Variants create")
                 {
+                    ApplicationArea = All;
                     Caption = '&BOM Model Variants create';
                     Image = BulletList;
                     Promoted = true;

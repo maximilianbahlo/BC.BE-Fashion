@@ -21,47 +21,67 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Location; "Location Code" + ' ' + "Location Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location.';
                     Caption = 'Location';
                     Editable = false;
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Visible = false;
                 }
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                     Editable = false;
                 }
                 field("<Line Type_>"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
@@ -69,6 +89,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -80,6 +102,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -91,6 +115,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -102,6 +128,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -113,6 +141,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -124,6 +154,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -135,6 +167,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -146,6 +180,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -157,6 +193,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -168,6 +206,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -179,6 +219,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -190,6 +232,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -201,6 +245,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -212,6 +258,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -223,6 +271,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -234,6 +284,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -245,6 +297,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -256,6 +310,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -267,6 +323,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -278,6 +336,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -289,6 +349,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 21"; "Field 21")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -300,6 +362,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 22"; "Field 22")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -311,6 +375,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 23"; "Field 23")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -322,6 +388,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 24"; "Field 24")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -333,6 +401,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 25"; "Field 25")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -344,6 +414,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 26"; "Field 26")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -355,6 +427,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 27"; "Field 27")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -366,6 +440,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 28"; "Field 28")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -377,6 +453,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 29"; "Field 29")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -388,6 +466,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 30"; "Field 30")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -399,6 +479,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 31"; "Field 31")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -410,6 +492,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 32"; "Field 32")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -421,6 +505,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 33"; "Field 33")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -432,6 +518,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 34"; "Field 34")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -443,6 +531,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 35"; "Field 35")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -454,6 +544,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 36"; "Field 36")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -465,6 +557,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 37"; "Field 37")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -476,6 +570,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 38"; "Field 38")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -487,6 +583,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 39"; "Field 39")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -498,6 +596,8 @@ page 5079281 "Warehouse Receipt Matrix Subf."
                 }
                 field("Field 40"; "Field 40")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;

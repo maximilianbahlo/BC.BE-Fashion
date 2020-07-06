@@ -30,7 +30,7 @@ codeunit 5079207 "E - Mail Document Mgt."
         CreateEMailDocumentEntry(Database::"Sales Cr.Memo Header", 0, Rec."No.", false);
     end;
 
-    local procedure CreateEMailDocumentEntry(SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; Manual_P: Boolean): Integer
+    local procedure CreateEMailDocumentEntry(SourceType_P: Integer; SourceSubType_P: Integer; SourceNo_P: Code[20]; Manual_P: Boolean): Integer
     var
         EMailDocumentEntry_LT: Record "E - Mail Document Entry";
     begin
@@ -60,7 +60,7 @@ codeunit 5079207 "E - Mail Document Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreateAndSendEMailDocumentEntryFromDocument(SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20])
+    procedure CreateAndSendEMailDocumentEntryFromDocument(SourceType_P: Integer; SourceSubType_P: Integer; SourceNo_P: Code[20])
     var
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
@@ -110,7 +110,7 @@ codeunit 5079207 "E - Mail Document Mgt."
         Message(EmailWasSentMsg);
     end;
 
-    local procedure ExistsEMailDocumentEntry(SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; var EntryNo_P: Integer): Boolean
+    local procedure ExistsEMailDocumentEntry(SourceType_P: Integer; SourceSubType_P: Integer; SourceNo_P: Code[20]; var EntryNo_P: Integer): Boolean
     var
         EMailDocumentEntry_LT: Record "E - Mail Document Entry";
     begin
@@ -408,7 +408,7 @@ codeunit 5079207 "E - Mail Document Mgt."
         exit(true);
     end;
 
-    local procedure CheckSendEMailNecessary(SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]): Boolean
+    local procedure CheckSendEMailNecessary(SourceType_P: Integer; SourceSubType_P: Integer; SourceNo_P: Code[20]): Boolean
     var
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
@@ -548,7 +548,7 @@ codeunit 5079207 "E - Mail Document Mgt."
 
             if FileName_L = '' then
                 FileName_L := StrSubstNo(FilenameTxt, DocumentNo_P);
-            
+
             ServerAttachmentFilePath_L := ReportPDFPathStorage_LT."Storage Mask" + FileName_L;
         end;
 

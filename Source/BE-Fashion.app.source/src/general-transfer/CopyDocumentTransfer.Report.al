@@ -18,11 +18,13 @@ report 5079234 "Copy Document Transfer"
             {
                 field(DocType; DocType_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Document Type';
                     OptionCaption = 'Transfer Order,Posted Transfer Shpt.';
                 }
                 field("Document No."; DocNo)
                 {
+                    ApplicationArea = All;
                     Caption = 'Document No.';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -42,10 +44,12 @@ report 5079234 "Copy Document Transfer"
                     Editable = false;
                     field(TransferFromCode; TransferFromCode_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
                     }
                     field(TransferFromName; TransferFromName_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
                     }
                 }
@@ -55,19 +59,23 @@ report 5079234 "Copy Document Transfer"
                     Editable = false;
                     field(TransferToCode; TransferToCode_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
                     }
                     field(TransferToName; TransferToName_G)
                     {
+                        ApplicationArea = All;
                         ShowCaption = false;
                     }
                 }
                 field("Include Header"; IncludeHeader)
                 {
+                    ApplicationArea = All;
                     Caption = 'Incl. Header';
                 }
                 field(LinesWithQuantity; LinesWithQuantity_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Lines with Quantities';
                 }
             }

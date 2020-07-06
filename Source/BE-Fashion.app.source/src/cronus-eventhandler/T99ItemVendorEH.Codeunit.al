@@ -7,7 +7,7 @@ codeunit 5407647 T_99_ItemVendor_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 99, 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Vendor", 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Item Vendor"; var xRec: Record "Item Vendor"; CurrFieldNo: Integer)
     var
         ItemVendorFunctions_LC: Codeunit "Item Vendor Functions";

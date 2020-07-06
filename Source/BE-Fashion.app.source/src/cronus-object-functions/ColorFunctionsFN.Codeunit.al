@@ -35,7 +35,7 @@ codeunit 5407590 ColorFunctions_FN
     procedure CreateImageFromColor(NavColor_P: Integer; var Width_P: Integer; var Height_P: Integer; var OutStream_P: OutStream)
     var
         DotNet_Image_LC: Codeunit DotNet_Image_FN;
-        DotNet_ImageFormat_LC: Codeunit DotNet_ImageFormat_FN;
+        DotNet_ImageFormat_LC: Codeunit DotNet_ImageFormat;
         DotNet_Graphics_LC: Codeunit DotNet_Graphics_FN;
         DotNet_Color_LC: Codeunit DotNet_Color_FN;
         Red_L: Integer;

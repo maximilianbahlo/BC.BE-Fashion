@@ -18,6 +18,8 @@ page 5138673 Calculation
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Caption = 'No.';
 
                     trigger OnAssistEdit()
@@ -28,6 +30,8 @@ page 5138673 Calculation
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                     Caption = 'Season';
 
                     trigger OnValidate()
@@ -37,9 +41,13 @@ page 5138673 Calculation
                 }
                 field("Season Description"; "Season Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Description.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Caption = 'Item no.';
 
                     trigger OnValidate()
@@ -49,55 +57,77 @@ page 5138673 Calculation
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                     Caption = 'Item description';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Caption = 'Description';
                 }
                 field("Start Date for Sales Price"; "Start Date for Sales Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date for Sales Price.';
                 }
                 field("Create from User"; "Create from User")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creating user.';
                     Caption = 'Created by user';
                     Editable = false;
                 }
                 field("Create Date"; "Create Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                     Caption = 'Created on';
                     Editable = false;
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Caption = 'Status';
                 }
                 field("No. of Calc. per Item Season"; "No. of Calc. per Item Season")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Nr. of calc. item season.';
                     Caption = 'Nr. of calc. item season';
                 }
                 field("Calculation from Template"; "Calculation from Template")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies Calculation from template.';
                     Caption = 'Calculation from template';
                 }
                 field("Calculation Templ. Descr."; "Calculation Templ. Descr.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Templ. Descr.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Item Size Run"; "Item Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Size Run.';
                     Visible = false;
                 }
             }
             part(CalcBOM; "Calculation BOM Subform")
             {
+                ApplicationArea = All;
                 Caption = 'Calculation BOM';
                 SubPageLink = "No." = FIELD("No.");
             }
             part(Subform; "Calculation Lines Subform")
             {
+                ApplicationArea = All;
                 Caption = 'Surcharges';
                 SubPageLink = "No." = FIELD("No.");
             }
@@ -114,36 +144,50 @@ page 5138673 Calculation
                         Editable = false;
                         field("Compare Code 1"; "Compare Code 1")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Compare Code 1.';
                             Editable = "Compare Code 1Editable";
                             ShowCaption = false;
                         }
                         field("Compare Code 2"; "Compare Code 2")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Compare Code 2.';
                             Editable = "Compare Code 2Editable";
                             ShowCaption = false;
                         }
                         field("Compare Code 3"; "Compare Code 3")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Compare Code 3.';
                             Editable = "Compare Code 3Editable";
                             ShowCaption = false;
                         }
                         field("Compare Code 4"; "Compare Code 4")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Compare Code 4.';
                             Editable = "Compare Code 4Editable";
                             ShowCaption = false;
                         }
                         field("Compare Code 5"; "Compare Code 5")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Compare Code 5.';
                             Editable = "Compare Code 5Editable";
                             ShowCaption = false;
                         }
                         field(Text000; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field("Compare Type"; "Compare Type")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Compare Type.';
 
                             trigger OnValidate()
                             begin
@@ -152,6 +196,8 @@ page 5138673 Calculation
                         }
                         field("Base Amount Source"; "Base Amount Source")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Base Amount Source.';
                             Editable = "Base Amount SourceEditable";
                         }
                     }
@@ -161,41 +207,57 @@ page 5138673 Calculation
                         Editable = false;
                         field("Description Calculation 1"; "Description Calculation 1")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Description Calculation 1.';
                             Editable = DescriptionCalculation1Editabl;
                             ShowCaption = false;
                         }
                         field("Description Calculation 2"; "Description Calculation 2")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Description Calculation 2.';
                             Editable = DescriptionCalculation2Editabl;
                             ShowCaption = false;
                         }
                         field("Description Calculation 3"; "Description Calculation 3")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Description Calculation 3.';
                             Editable = DescriptionCalculation3Editabl;
                             ShowCaption = false;
                         }
                         field("Description Calculation 4"; "Description Calculation 4")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Description Calculation 4.';
                             Editable = DescriptionCalculation4Editabl;
                             ShowCaption = false;
                         }
                         field("Description Calculation 5"; "Description Calculation 5")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Description Calculation 5.';
                             Editable = DescriptionCalculation5Editabl;
                             ShowCaption = false;
                         }
                         field(Control5079215; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control5079211; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control1117300026; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
@@ -206,36 +268,52 @@ page 5138673 Calculation
                         Editable = false;
                         field("Total BOM Amount (LCY) 1"; "Total BOM Amount (LCY) 1")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Total BOM Amount (LCY) 1.';
                             ShowCaption = false;
                         }
                         field("Total BOM Amount (LCY) 2"; "Total BOM Amount (LCY) 2")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Total BOM Amount (LCY) 2.';
                             ShowCaption = false;
                         }
                         field("Total BOM Amount (LCY) 3"; "Total BOM Amount (LCY) 3")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Total BOM Amount (LCY) 3.';
                             ShowCaption = false;
                         }
                         field("Total BOM Amount (LCY) 4"; "Total BOM Amount (LCY) 4")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Total BOM Amount (LCY) 4.';
                             ShowCaption = false;
                         }
                         field("Total BOM Amount (LCY) 5"; "Total BOM Amount (LCY) 5")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Total BOM Amount (LCY) 5.';
                             ShowCaption = false;
                         }
                         field(Control5079216; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control5079212; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control1117300024; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             Visible = false;
                         }
                     }
@@ -245,36 +323,52 @@ page 5138673 Calculation
                         Editable = true;
                         field("Create Sales Price Calc 1"; "Create Sales Price Calc 1")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if the sales price should be created.';
                             Editable = true;
                             ShowCaption = false;
                         }
                         field("Create Sales Price Calc 2"; "Create Sales Price Calc 2")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if the sales price should be created.';
                             ShowCaption = false;
                         }
                         field("Create Sales Price Calc 3"; "Create Sales Price Calc 3")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if the sales price should be created.';
                             ShowCaption = false;
                         }
                         field("Create Sales Price Calc 4"; "Create Sales Price Calc 4")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if the sales price should be created.';
                             ShowCaption = false;
                         }
                         field("Create Sales Price Calc 5"; "Create Sales Price Calc 5")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies if the sales price should be created.';
                             ShowCaption = false;
                         }
                         field(Control5079217; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             Visible = false;
                         }
                         field(Control5079213; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control5079209; PlaceholderLbl)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Placeholder.';
                             Visible = false;
                         }
                     }
@@ -285,10 +379,12 @@ page 5138673 Calculation
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -304,7 +400,9 @@ page 5138673 Calculation
                 Visible = false;
                 action(Calculationsheet)
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculationsheet';
+                    Tooltip = 'Calculationsheet';
 
                     trigger OnAction()
                     var
@@ -321,7 +419,9 @@ page 5138673 Calculation
                 Caption = 'F&unctions';
                 action("Fill Calculation BOM from BOM")
                 {
+                    ApplicationArea = All;
                     Caption = 'Fill Calculation BOM from BOM';
+                    Tooltip = 'Fill Calculation BOM from BOM';
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -334,7 +434,9 @@ page 5138673 Calculation
                 }
                 action("Import Template")
                 {
+                    ApplicationArea = All;
                     Caption = 'Import Template';
+                    Tooltip = 'Import Template';
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -359,7 +461,9 @@ page 5138673 Calculation
                 }
                 action("Actualize Calculation")
                 {
+                    ApplicationArea = All;
                     Caption = 'Actualize Calculation';
+                    Tooltip = 'Actualize Calculation';
                     Image = Refresh;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -381,7 +485,9 @@ page 5138673 Calculation
                 }
                 action("Create Sales Prices")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Sales Prices';
+                    Tooltip = 'Create Sales Prices';
                     Image = SalesPrices;
                     Promoted = true;
                     PromotedCategory = Process;

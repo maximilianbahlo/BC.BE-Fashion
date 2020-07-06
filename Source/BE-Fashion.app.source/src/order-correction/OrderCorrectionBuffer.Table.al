@@ -7,24 +7,26 @@ table 5079254 "Order Correction Buffer"
 
     fields
     {
-        field(1; "Document Type"; Option)
+        field(1; "Document Type"; Enum "Sales Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
-            OptionCaption = '0,1,2,3,4,5,6';
-            OptionMembers = "0","1","2","3","4","5","6";
         }
         field(2; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(3; "Source Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             OptionCaption = 'Customer,Locaton';
             OptionMembers = Customer,Locaton;
         }
         field(4; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             TableRelation = IF ("Source Type" = CONST(Customer)) Customer."No."
             ELSE
@@ -32,112 +34,136 @@ table 5079254 "Order Correction Buffer"
         }
         field(5; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(6; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(7; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(8; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(9; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(10; "Substitute Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Item No.';
             TableRelation = Item;
         }
         field(11; "Substitute Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Substitute Item No."));
         }
         field(12; "Substitute Colour"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Colour';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Substitute Item No."));
         }
         field(13; "Substitute Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Substitute Item No."));
         }
         field(14; "Substitute Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Substitute Size Run"));
         }
         field(15; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(16; "Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(17; "Substitute Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(18; "Substitute Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Description 2';
         }
         field(19; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Source No.,Source No - Item Variant';
             OptionMembers = "Source No.","Source No - Item Variant";
         }
         field(20; "Source No. Address"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No. Address';
         }
         field(21; "Source No. Address 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No. Address 2';
         }
         field(22; "Source No. Address 3"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No. Address 3';
         }
         field(23; "Source No. Address 4"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.Address 4';
         }
         field(24; "Source No. Address 5"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.Address 5';
         }
         field(25; "Source No. Address 6"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.Address 6';
         }
         field(26; "Source No. Address 7"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.Address 7';
         }
         field(27; "Source No. Address 8"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.Address 8';
         }
         field(30; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
@@ -147,6 +173,7 @@ table 5079254 "Order Correction Buffer"
         }
         field(31; "Substitute Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Substitute Item No."),
                                                                                 "Colour Code" = FIELD("Substitute Colour")));
             Caption = 'Substitute Colour Description';
@@ -156,25 +183,30 @@ table 5079254 "Order Correction Buffer"
         }
         field(32; "New Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'New Shipment Date';
         }
         field(65700; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
         field(65701; "Document Table No."; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Document Table No.';
         }
         field(65702; "Affected Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Affected Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
         field(65703; "Customer Name"; Text[50])
         {
+
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Source No.")));
             Caption = 'Customer Name';
             FieldClass = FlowField;

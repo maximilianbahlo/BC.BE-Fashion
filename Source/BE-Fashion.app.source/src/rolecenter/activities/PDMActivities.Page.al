@@ -17,41 +17,51 @@ page 5232619 "PDM Activities"
                 Caption = 'Master Datas';
                 field("Models - All"; "Models - All")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Model List";
                     LookupPageID = "Model List";
                 }
                 field("Ingredients - All"; "Ingredients - All")
                 {
+                    ApplicationArea = All;
+                    LookupPageId = "Ingredient List";
+                    DrillDownPageId = "Ingredient List";
                 }
                 field("Production BOM - All"; "Production BOM - All")
                 {
+                    ApplicationArea = All;
                 }
                 field("Calculations - All"; "Calculations - All")
                 {
+                    ApplicationArea = All;
                 }
 
                 actions
                 {
                     action("New Modell")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Modell';
                         RunObject = Page "Model Card";
                         RunPageMode = Create;
                     }
                     action("New Ingredient")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Ingredient';
                         RunObject = Page "Ingredient Card";
                         RunPageMode = Create;
                     }
                     action("New BOM")
                     {
+                        ApplicationArea = All;
                         Caption = 'New BOM';
                         RunObject = Page "Production BOM";
                         RunPageMode = Create;
                     }
                     action("New Calculation")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Calculation';
                         RunObject = Page Calculation;
                         RunPageMode = Create;
@@ -63,6 +73,7 @@ page 5232619 "PDM Activities"
                 Caption = 'Tasks';
                 field("Modell Procedure Tasks open"; "Modell Procedure Tasks open")
                 {
+                    ApplicationArea = All;
                 }
             }
             cuegroup(Documents)
@@ -70,11 +81,13 @@ page 5232619 "PDM Activities"
                 Caption = 'Documents';
                 field("Sample Orders"; "Sample Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                     LookupPageID = "Purchase Order List";
                 }
                 field("QS Documents"; "QS Documents")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
                 }
@@ -83,6 +96,7 @@ page 5232619 "PDM Activities"
                 {
                     action("New Order")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Order';
                         RunObject = Page "Purchase Order";
                         RunPageMode = Create;

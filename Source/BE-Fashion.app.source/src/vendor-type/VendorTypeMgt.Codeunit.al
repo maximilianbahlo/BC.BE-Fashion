@@ -104,7 +104,7 @@ codeunit 5407718 "Vendor Type Mgt."
 
         with Rec do begin
             if "Agency No." <> xRec."Agency No." then
-                TestField(Status, Status::Open);
+                TestStatusOpen();
 
             PurchHeaderExt_LT.LockTable();
             if PurchHeaderExt_LT.Get("Document Type", "No.") then begin    //beterna DAN 16.10.17 IF
@@ -174,7 +174,7 @@ codeunit 5407718 "Vendor Type Mgt."
 
         with Rec do begin
             if "Factory No." <> xRec."Factory No." then
-                TestField(Status, Status::Open);
+                Rec.TestStatusOpen();
 
             PurchHeaderExt_LT.LockTable();
             if PurchHeaderExt_LT.Get("Document Type", "No.") then begin              //beterna DAN 16.10.17 IF
@@ -224,15 +224,7 @@ codeunit 5407718 "Vendor Type Mgt."
     begin
         // beterna FD 23.05.17
         if PurchHeaderExt_LT.Get(PurchHeaderExt_LT."Document Type"::Order, PurchRcptHeader_PT."Order No.") then begin
-            PurchRcptHeaderExt_PT."Agency Name" := PurchHeaderExt_LT."Agency Name";
-            PurchRcptHeaderExt_PT."Agency Name 2" := PurchHeaderExt_LT."Agency Name 2";
-            PurchRcptHeaderExt_PT."Agency Address" := PurchHeaderExt_LT."Agency Address";
-            PurchRcptHeaderExt_PT."Agency Address 2" := PurchHeaderExt_LT."Agency Address 2";
-            PurchRcptHeaderExt_PT."Agency City" := PurchHeaderExt_LT."Agency City";
-            PurchRcptHeaderExt_PT."Agency Post Code" := PurchHeaderExt_LT."Agency Post Code";
-            PurchRcptHeaderExt_PT."Agency County" := PurchHeaderExt_LT."Agency County";
-            PurchRcptHeaderExt_PT."Agency Country/Region Code" := PurchHeaderExt_LT."Agency Country/Region Code";
-            PurchRcptHeaderExt_PT."Factory Name" := PurchHeaderExt_LT."Factory Name";
+            PurchRcptHeaderExt_PT.TransferFields(PurchHeaderExt_LT, FALSE);
         end;
     end;
 
@@ -243,15 +235,7 @@ codeunit 5407718 "Vendor Type Mgt."
     begin
         // beterna FD 23.05.17
         if PurchHeaderExt_LT.Get(PurchHeaderArchive_PT."Document Type", PurchHeaderArchive_PT."No.") then begin
-            PurchHeaderArchiveExt_PT."Agency Name" := PurchHeaderExt_LT."Agency Name";
-            PurchHeaderArchiveExt_PT."Agency Name 2" := PurchHeaderExt_LT."Agency Name 2";
-            PurchHeaderArchiveExt_PT."Agency Address" := PurchHeaderExt_LT."Agency Address";
-            PurchHeaderArchiveExt_PT."Agency Address 2" := PurchHeaderExt_LT."Agency Address 2";
-            PurchHeaderArchiveExt_PT."Agency City" := PurchHeaderExt_LT."Agency City";
-            PurchHeaderArchiveExt_PT."Agency Post Code" := PurchHeaderExt_LT."Agency Post Code";
-            PurchHeaderArchiveExt_PT."Agency County" := PurchHeaderExt_LT."Agency County";
-            PurchHeaderArchiveExt_PT."Agency Country/Region Code" := PurchHeaderExt_LT."Agency Country/Region Code";
-            PurchHeaderArchiveExt_PT."Factory Name" := PurchHeaderExt_LT."Factory Name";
+            PurchHeaderArchiveExt_PT.TransferFields(PurchHeaderExt_LT, FALSE);
         end;
     end;
 }

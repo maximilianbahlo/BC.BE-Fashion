@@ -703,11 +703,11 @@ report 5407616 "Chief Executive Info"
                                 VendorOrderCostAmount_G := VendorOrderCostAmount_G + "Cost Amount New" + "Cost Amount Old";
                             end;
 
-                        // "Line Type"::Profitability:
-                            //ItemCatProfitLUG_G := //später
-                            //ItemProfitLUG_G := //später
-                            //ItemCatProfitSuccessFigure_G := //später
-                            //ItemProfitSuccessFigure_G := //später
+                    // "Line Type"::Profitability:
+                    //ItemCatProfitLUG_G := //später
+                    //ItemProfitLUG_G := //später
+                    //ItemCatProfitSuccessFigure_G := //später
+                    //ItemProfitSuccessFigure_G := //später
                     end;
 
                     //Verkaufsrate
@@ -758,6 +758,7 @@ report 5407616 "Chief Executive Info"
                     Caption = 'Evaluation Period';
                     field(From; StartDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
                         NotBlank = true;
 
@@ -769,6 +770,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field("To"; EndDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'To';
                         NotBlank = true;
 
@@ -784,6 +786,7 @@ report 5407616 "Chief Executive Info"
                     Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
                         Editable = true;
                         HideValue = false;
@@ -807,6 +810,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -828,6 +832,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -849,6 +854,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -870,6 +876,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -891,6 +898,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -912,6 +920,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -933,6 +942,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -954,6 +964,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field(Agent; AgentFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Agent';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -975,6 +986,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field(Customer; CustomerFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Customer';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -996,6 +1008,7 @@ report 5407616 "Chief Executive Info"
                     }
                     field("Order Type"; OrderTypeFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Order Type';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -1021,10 +1034,12 @@ report 5407616 "Chief Executive Info"
                     Caption = 'Options';
                     field("Show Size Matrix"; ShowSizeMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Size Matrix';
                     }
                     field("Show Old Goods"; ShowOldGoods_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Old Goods';
                     }
                 }

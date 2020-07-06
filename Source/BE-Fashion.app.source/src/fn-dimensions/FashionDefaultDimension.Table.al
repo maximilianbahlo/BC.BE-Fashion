@@ -8,12 +8,14 @@ table 5079368 "Fashion Default Dimension"
     {
         field(1; "Table ID"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Table ID';
             NotBlank = true;
             TableRelation = Object.ID WHERE(Type = CONST(Table));
         }
         field(2; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = IF ("Table ID" = CONST(13)) "Salesperson/Purchaser"
             ELSE
@@ -51,6 +53,7 @@ table 5079368 "Fashion Default Dimension"
         }
         field(3; "Dimension Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension Code';
             NotBlank = true;
             TableRelation = "Fashion Dimensions";
@@ -63,6 +66,7 @@ table 5079368 "Fashion Default Dimension"
         }
         field(4; "Dimension Value Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension Value Code';
 
             trigger OnLookup()
@@ -189,6 +193,7 @@ table 5079368 "Fashion Default Dimension"
         }
         field(5; "Value Posting"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Value Posting';
             InitValue = "Code Mandatory";
             OptionCaption = ' ,Code Mandatory,Same Code,No Code';
@@ -196,6 +201,7 @@ table 5079368 "Fashion Default Dimension"
         }
         field(6; "Table Name"; Text[80])
         {
+
             CalcFormula = Lookup (AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
                                                                            "Object ID" = FIELD("Table ID")));
             Caption = 'Table Name';
@@ -204,6 +210,7 @@ table 5079368 "Fashion Default Dimension"
         }
         field(11; "Dimension Name"; Text[80])
         {
+
             CalcFormula = Lookup ("Fashion Dimensions".Name WHERE(Code = FIELD("Dimension Code")));
             Caption = 'Dimension Name';
             Editable = false;

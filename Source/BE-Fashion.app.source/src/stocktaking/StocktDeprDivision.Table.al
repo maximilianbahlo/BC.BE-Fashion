@@ -9,14 +9,17 @@ table 5079355 "Stockt. Depr. Division"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
         }
         field(4; Description; Text[30])
         {
+
             CalcFormula = Lookup (Division.Description WHERE(Code = FIELD(Division)));
             Caption = 'Description';
             Editable = false;
@@ -24,11 +27,13 @@ table 5079355 "Stockt. Depr. Division"
         }
         field(5; Division; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = Division;
         }
         field(7; Quantity; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory".Quantity WHERE("No." = FIELD("No."),
                                                                         Division = FIELD(Division)));
             Caption = 'Quantity';
@@ -38,6 +43,7 @@ table 5079355 "Stockt. Depr. Division"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value before Depreciation" WHERE("No." = FIELD("No."),
                                                                                            Division = FIELD(Division)));
             Caption = 'Value before Depreciation';
@@ -46,6 +52,7 @@ table 5079355 "Stockt. Depr. Division"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value after Depreciation" WHERE("No." = FIELD("No."),
                                                                                           Division = FIELD(Division)));
             Caption = 'Value after Depreciation';
@@ -54,6 +61,7 @@ table 5079355 "Stockt. Depr. Division"
         }
         field(10; "Depreciation Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Depreciation Amount" WHERE("No." = FIELD("No."),
                                                                                      Division = FIELD(Division)));
             Caption = 'Depreciation Amount';
@@ -62,11 +70,13 @@ table 5079355 "Stockt. Depr. Division"
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             TableRelation = "Stocktaking Depreciation";
         }
         field(16; "Depreciation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
             OptionCaption = 'Season,Age Group';
             OptionMembers = Season,"Age Group";

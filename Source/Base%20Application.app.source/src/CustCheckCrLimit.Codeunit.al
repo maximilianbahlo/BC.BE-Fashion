@@ -43,19 +43,19 @@ codeunit 312 "Cust-Check Cr. Limit"
         if IsHandled then
             exit;
 
-        if GuiAllowed then
+        if GuiAllowed then begin
             OnNewCheckRemoveCustomerNotifications(SalesHeader.RecordId, true);
 
-        if not CustCheckCreditLimit.SalesHeaderShowWarningAndGetCause(SalesHeader, AdditionalContextId) then
-            SalesHeader.OnCustomerCreditLimitNotExceeded
-        else begin
-            CreditLimitExceeded := true;
+            if not CustCheckCreditLimit.SalesHeaderShowWarningAndGetCause(SalesHeader, AdditionalContextId) then
+                SalesHeader.CustomerCreditLimitNotExceeded()
+            else begin
+                CreditLimitExceeded := true;
 
-            if GuiAllowed then
                 if InstructionMgt.IsEnabled(GetInstructionType(Format(SalesHeader."Document Type"), SalesHeader."No.")) then
                     CreateAndSendNotification(SalesHeader.RecordId, AdditionalContextId, '');
 
-            SalesHeader.OnCustomerCreditLimitExceeded;
+                SalesHeader.CustomerCreditLimitExceeded();
+            end;
         end;
     end;
 
@@ -71,13 +71,13 @@ codeunit 312 "Cust-Check Cr. Limit"
             OnNewCheckRemoveCustomerNotifications(SalesHeader.RecordId, false);
 
         if not CustCheckCreditLimit.SalesLineShowWarningAndGetCause(SalesLine, AdditionalContextId) then
-            SalesHeader.OnCustomerCreditLimitNotExceeded
+            SalesHeader.CustomerCreditLimitNotExceeded()
         else begin
             if GuiAllowed then
                 if InstructionMgt.IsEnabled(GetInstructionType(Format(SalesLine."Document Type"), SalesLine."Document No.")) then
                     CreateAndSendNotification(SalesHeader.RecordId, AdditionalContextId, '');
 
-            SalesHeader.OnCustomerCreditLimitExceeded;
+            SalesHeader.CustomerCreditLimitExceeded();
         end;
     end;
 

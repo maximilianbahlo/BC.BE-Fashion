@@ -1211,6 +1211,7 @@ report 5079395 "NOS Order Matrix"
                     Caption = 'Options';
                     field("Send Fax"; SendFax_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Send fax';
                     }
                 }

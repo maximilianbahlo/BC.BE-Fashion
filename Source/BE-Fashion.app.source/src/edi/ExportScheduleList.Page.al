@@ -16,12 +16,18 @@ page 5407764 "Export Schedule List"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Recurrence; Recurrence)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Recurrence.';
 
                     trigger OnValidate()
                     begin
@@ -30,43 +36,65 @@ page 5407764 "Export Schedule List"
                 }
                 field("Export on Mondays"; "Export on Mondays")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Export is active on Mondays.';
                     Editable = DaysEditable_G;
                 }
                 field("Export on Tuesdays"; "Export on Tuesdays")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Export is active on Tuesdays.';
                     Editable = DaysEditable_G;
                 }
                 field("Export on Wednesdays"; "Export on Wednesdays")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Export is active on Wednesdays.';
                     Editable = DaysEditable_G;
                 }
                 field("Export on Thursdays"; "Export on Thursdays")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Export is active on Thursdays.';
                     Editable = DaysEditable_G;
                 }
                 field("Export on Fridays"; "Export on Fridays")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Export is active on Fridays.';
                     Editable = DaysEditable_G;
                 }
                 field("Export on Saturdays"; "Export on Saturdays")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Export is active on Saturdays.';
                     Editable = DaysEditable_G;
                 }
                 field("Export on Sundays"; "Export on Sundays")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Export is active on Sundays.';
                     Editable = DaysEditable_G;
                 }
                 field("Earliest Export Date"; "Earliest Export Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the earliest export date.';
                 }
                 field("Last Export Date"; "Last Export Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the last export date.';
                 }
                 field("Use for OUT SLSRPT"; "Use for OUT SLSRPT")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if export schedule is used for OUT SLSRPT-documents.';
                 }
                 field("Use for OUT INVRPT"; "Use for OUT INVRPT")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if export schedule is used for OUT INVRPT-documents.';
                 }
             }
         }
@@ -78,12 +106,10 @@ page 5407764 "Export Schedule List"
         {
             action("Berechne nächstes Export Datum")
             {
+                ApplicationArea = All;
                 Caption = 'Berechne nächstes Export Datum';
+                Tooltip = 'Berechne nächstes Export Datum';
                 Image = CalculateHierarchy;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
                 Visible = false;
 
                 trigger OnAction()
@@ -93,6 +119,7 @@ page 5407764 "Export Schedule List"
             }
             action("Verarbeite Zeile")
             {
+                ApplicationArea = All;
 
                 trigger OnAction()
                 var

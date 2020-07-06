@@ -440,24 +440,25 @@ codeunit 5232714 "Picking Proposal Mgt."
     [Scope('OnPrem')]
     procedure CreateWhseShipments(var PickingProposalHeader_PT: Record "Picking Proposal Header"; PickingProposalAggregation_PT: Record "Picking Proposal Aggregation"; FilteredByAggregation_P: Boolean; var CreatedWhseShpmtHeader_PT: Record "Warehouse Shipment Header"; var CheckedCustomer_PT: Record Customer; FilterAllocationDocNo_P: Boolean)
     var
+        Location_LT: Record Location;
         PickingProposalLine_LT: Record "Picking Proposal Line";
-        WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
         SalesLine_LT: Record "Sales Line";
+        WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
         WhseCreateSourceDoc_LC: Codeunit "Whse.-Create Source Document";
-        Window_L: Dialog;
-        Index_L: Integer;
-        Count_L: Integer;
-        QuantityToShip_L: Decimal;
-        UpdateIterations_L: Integer;
-        WindowText_L: Text[80];
         AllocationDocumentNo_L: Code[20];
+        DecimalBuffer_L: Decimal;
+        QuantityToShip_L: Decimal;
         SalesLineCorrQty_L: Decimal;
         WhseShpmtLineCorrQty_L: Decimal;
-        DecimalBuffer_L: Decimal;
+        Window_L: Dialog;
+        Count_L: Integer;
+        Index_L: Integer;
+        UpdateIterations_L: Integer;
         CreatingWhseShipmentsLbl: Label 'Creating Whse. Shipments';
         OrderItemLocationLbl: Label 'Order %1, Item %2, Location %3', Comment = '%1 %2 %3';
         StatusMustBePresetErr: Label 'Status muss Vorauswahl erstellt / zugeteilt sein.';
+        WindowText_L: Text[80];
     begin
         if not (PickingProposalHeader_PT.Status in [PickingProposalHeader_PT.Status::"Preselection created",
                                                     PickingProposalHeader_PT.Status::Allocated])
@@ -492,6 +493,9 @@ codeunit 5232714 "Picking Proposal Mgt."
                 SalesLine_LT.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.",
                   PickingProposalLine_LT."Source Line No.");
 
+                IF Location_LT.GET(SalesLine_LT."Location Code") THEN
+                    Location_LT.TestField("Require Shipment");
+
                 WhseShpmtLine_LT.Reset();
                 WhseShpmtLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
                 WhseShpmtLine_LT.SetRange("Source Type", Database::"Sales Line");
@@ -502,7 +506,7 @@ codeunit 5232714 "Picking Proposal Mgt."
 
                 QuantityToShip_L := PickingProposalLine_LT.Quantity;
 
-                //prueüfen, ob unterdessen mehr zuteilabar ist wg. Umlagerungen...
+                // Prüfen, ob unterdessen mehr zuteilbar ist wegen Umlagerungen...
                 if PickingProposalLine_LT."Qty. not allocated" > 0 then begin
                     DecimalBuffer_L := GetQuantityToAllocate(SalesLine_LT);
 
@@ -990,9 +994,9 @@ codeunit 5232714 "Picking Proposal Mgt."
         PickingProposalHeader_PT.Modify();
 
         case PickingProposalHeader_PT."Allocation sequence" of
-            PickingProposalHeader_PT."Allocation sequence"::"Customer+Order     Sort: Max. Shipment Amount":
+            PickingProposalHeader_PT."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
                 CreatePreselectionCustOrder(PickingProposalHeader_PT);
-            PickingProposalHeader_PT."Allocation sequence"::"Order     Sort:Priority/Order Date":
+            PickingProposalHeader_PT."Allocation sequence"::"Order sorted by Priority and Order Date":
                 CreatePreselectionOrder(PickingProposalHeader_PT);
             else
                 Error(CancelledErr);
@@ -1002,7 +1006,7 @@ codeunit 5232714 "Picking Proposal Mgt."
         //Filter Sendungswert
         if PickingProposalHeader_PT."Max. Outst. Amount Filter" <> 0 then
             case PickingProposalHeader_PT."Allocation sequence" of
-                PickingProposalHeader_PT."Allocation sequence"::"Customer+Order     Sort: Max. Shipment Amount":
+                PickingProposalHeader_PT."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
                     begin
                         PickingProposalPreselection_LT.Reset();
                         PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
@@ -1032,7 +1036,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                         end;
                     end;
 
-                PickingProposalHeader_PT."Allocation sequence"::"Order     Sort:Priority/Order Date":
+                PickingProposalHeader_PT."Allocation sequence"::"Order sorted by Priority and Order Date":
                     begin
                         PickingProposalPreselection_LT.Reset();
                         PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
@@ -1285,15 +1289,16 @@ codeunit 5232714 "Picking Proposal Mgt."
         PickingProposalPreselection_LT.Reset();
 
         if PickingProposalHeader_PT."Allocation sequence" =
-        PickingProposalHeader_PT."Allocation sequence"::"Customer+Order     Sort: Max. Shipment Amount"
+            PickingProposalHeader_PT."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount"
         then
             PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
 
-        // Allocation sequence"::"2" Currently not supported #todo
-        // if PickingProposalHeader_PT."Allocation sequence" =
+        // beterna CLI 07.05.2020 #1363...
+        // IF PickingProposalHeader_PT."Allocation sequence" =
         // PickingProposalHeader_PT."Allocation sequence"::"2"
-        // then
-        //     PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Max. Shipment Amount (LCY)");
+        // THEN
+        //  PickingProposalPreselection_LT.SETCURRENTKEY("Document No.","Max. Shipment Amount (LCY)");
+        // ...beterna CLI 07.05.2020
 
         PickingProposalPreselection_LT.Ascending(false);
         PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
@@ -1892,6 +1897,7 @@ codeunit 5232714 "Picking Proposal Mgt."
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item); // beterna CLI 08.11.2018 #1236
+        SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);  // beterna CLI 16.04.2019 #1295
 
         NextLineNo_L := 0;
         Clear(PickingProposalMgt_LC);
@@ -1956,7 +1962,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                     repeat
                         if WarehouseShipmentLine_LT."Source Type" = Database::"Sales Line" then
                             if not SalesHeader_LTT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then begin
-                                SalesHeader_LTT."Document Type" := WarehouseShipmentLine_LT."Source Subtype";
+                                SalesHeader_LTT."Document Type" := "Sales Document Type".FromInteger(WarehouseShipmentLine_LT."Source Subtype");
                                 SalesHeader_LTT."No." := WarehouseShipmentLine_LT."Source No.";
                                 SalesHeader_LTT.Insert();
                             end;

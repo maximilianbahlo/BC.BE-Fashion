@@ -8,7 +8,7 @@ codeunit 5407626 C_99000792_CreateProdOrderF_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 99000792, 'OnCreateProdOrderOnAfterProdOrderInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Prod. Order from Sale", 'OnCreateProdOrderOnAfterProdOrderInsert', '', false, false)]
     local procedure OnAfterInitProdOrder_FN(var ProductionOrder: Record "Production Order")
     var
         CreateProdOrderfromFunc_LC: Codeunit "Create Prod. Order from Func.";

@@ -13,21 +13,33 @@ page 5407760 "EDI Participant FactBox"
             {
                 field(GLN; GLN)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN.';
                 }
                 field("Source No."; "Source No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                 }
                 field("Source No. 2"; "Source No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No. 2.';
                 }
                 field("Source Name"; "Source Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Name.';
                 }
                 field("Source Name 2"; "Source Name 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Name 2.';
                 }
             }
             group("Ungemappte Informationen")
@@ -35,6 +47,8 @@ page 5407760 "EDI Participant FactBox"
                 Visible = false;
                 field("Unmapped Item Category"; UnmappedItemCategory_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unmapped Item Category.';
                     Caption = 'Unmapped Item Categories';
                     LookupPageID = "EDI Item Category Conversion";
                     TableRelation = "EDI Item Category Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
@@ -42,6 +56,8 @@ page 5407760 "EDI Participant FactBox"
                 }
                 field("Unmapped Sizes"; UnmappedSizes_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unmapped Sizes.';
                     Caption = 'Unmapped Sizes';
                     LookupPageID = "EDI Size Conversion";
                     TableRelation = "EDI Size Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
@@ -49,6 +65,8 @@ page 5407760 "EDI Participant FactBox"
                 }
                 field("Unmapped Seasons"; UnmappedSeasons_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unmapped Seasons.';
                     Caption = 'Unmapped Seasons';
                     LookupPageID = "EDI Season Conversion";
                     TableRelation = "EDI Season Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
@@ -56,6 +74,8 @@ page 5407760 "EDI Participant FactBox"
                 }
                 field("Unmapped Brands"; UnmappedBrands_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unmapped Brands.';
                     Caption = 'Unmapped Brands';
                     LookupPageID = "EDI Brand Conversion";
                     TableRelation = "EDI Brand Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
@@ -63,6 +83,8 @@ page 5407760 "EDI Participant FactBox"
                 }
                 field("Unmapped Colours"; UnmappedColours_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unmapped Colours.';
                     Caption = 'Unmapped Colours';
                     LookupPageID = "EDI Colour Conversion";
                     TableRelation = "EDI Colour Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),

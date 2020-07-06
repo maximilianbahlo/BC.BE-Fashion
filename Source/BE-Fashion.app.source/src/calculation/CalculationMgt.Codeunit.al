@@ -612,9 +612,15 @@ codeunit 5138651 "Calculation Mgt."
             ProductionBOMLine_LT.SetRange("Base BOM", true)
         else begin
             ProductionBOMLine_LT.SetRange("Base BOM", false);
-            ProductionBOMLine_LT.SetFilter("Ingredient Size Run", ProductionBOMHeader_LT.GetFilter("Model Size Run Filter"));
-            ProductionBOMLine_LT.SetFilter("Ingredient Size", ProductionBOMHeader_LT.GetFilter("Model Size Filter"));
-            ProductionBOMLine_LT.SetFilter("Ingredient Colour", ProductionBOMHeader_LT.GetFilter("Model Colour Filter"));
+            // beterna CLI 21.02.19...
+            //statt:
+            //  ProductionBOMLine_LT.SETFILTER("Ingredient Size Run",ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter"));
+            //  ProductionBOMLine_LT.SETFILTER("Ingredient Size",ProductionBOMHeader_LT.GETFILTER("Model Size Filter"));
+            //  ProductionBOMLine_LT.SETFILTER("Ingredient Colour",ProductionBOMHeader_LT.GETFILTER("Model Colour Filter"));
+            ProductionBOMLine_LT.SETFILTER("Model Size Run",ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter"));
+            ProductionBOMLine_LT.SETFILTER("Model Size",ProductionBOMHeader_LT.GETFILTER("Model Size Filter"));
+            ProductionBOMLine_LT.SETFILTER("Model Colour",ProductionBOMHeader_LT.GETFILTER("Model Colour Filter"));
+            // ...beterna CLI 21.02.19
         end;
         Window_L.Open(LineLbl);
         Count1 := ProductionBOMLine_LT.Count();

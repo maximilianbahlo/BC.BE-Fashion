@@ -13,21 +13,31 @@ page 5138729 "Collection Line Item Subform"
                 ShowCaption = false;
                 field(Division; Division)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Division.';
                     Visible = false;
                 }
                 field("Main Waregroup"; "Main Waregroup")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main Waregroup.';
                     Visible = false;
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Model Status"; "Model Status")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Model Status.';
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Style = Strong;
                     StyleExpr = "No.Emphasize";
 
@@ -38,20 +48,30 @@ page 5138729 "Collection Line Item Subform"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Target Group"; "Target Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Target Group.';
                     Editable = false;
                 }
                 field("Price Level"; "Price Level")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Price Level.';
                     Editable = false;
                 }
                 field("Unit Price"; "Unit Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price.';
                     Visible = false;
                 }
             }
@@ -64,7 +84,9 @@ page 5138729 "Collection Line Item Subform"
         {
             action("&Model Card")
             {
+                ApplicationArea = All;
                 Caption = '&Model Card';
+                Tooltip = '&Model Card';
                 Image = ViewPage;
 
                 trigger OnAction()
@@ -214,7 +236,7 @@ page 5138729 "Collection Line Item Subform"
                     "No.Attention" := true;
                 end;
             "Model Status"::Production:
-                    "No.Emphasize" := true;
+                "No.Emphasize" := true;
         end;
     end;
 }

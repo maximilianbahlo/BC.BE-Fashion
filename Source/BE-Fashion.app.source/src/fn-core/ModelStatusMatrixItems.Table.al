@@ -12,23 +12,28 @@ table 5138699 "Model Status Matrix Items"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
         }
         field(3; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
         field(11; Collection; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Collection';
             TableRelation = "Collection Header";
         }

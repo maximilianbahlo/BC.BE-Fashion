@@ -11,6 +11,7 @@ table 5079250 "Item Category Vendor"
     {
         field(1; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             NotBlank = true;
@@ -27,11 +28,13 @@ table 5079250 "Item Category Vendor"
         }
         field(2; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(3; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
@@ -39,15 +42,18 @@ table 5079250 "Item Category Vendor"
         }
         field(4; "Sort Field"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sort Field';
         }
         field(6; "Main Waregroup"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
             TableRelation = "Main Waregroup";
         }
         field(7; Division; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = Division;
         }

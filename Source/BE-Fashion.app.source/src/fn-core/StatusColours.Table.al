@@ -10,17 +10,20 @@ table 5138731 "Status Colours"
     {
         field(10; Status; Option)
         {
+            DataClassification = CustomerContent;
             NotBlank = true;
             OptionCaption = 'Not used,Open,Finished,Delayed,Canceled';
             OptionMembers = "Not used",Open,Finished,Delayed,Canceled;
         }
         field(20; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
         }
         field(21; "RGB Value"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value';
 
             trigger OnValidate()
@@ -32,6 +35,7 @@ table 5138731 "Status Colours"
         }
         field(22; "RGB Value (Red)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
 
             trigger OnValidate()
@@ -42,6 +46,7 @@ table 5138731 "Status Colours"
         }
         field(23; "RGB Value (Green)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
 
             trigger OnValidate()
@@ -52,6 +57,7 @@ table 5138731 "Status Colours"
         }
         field(24; "RGB Value (Blue)"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
 
             trigger OnValidate()

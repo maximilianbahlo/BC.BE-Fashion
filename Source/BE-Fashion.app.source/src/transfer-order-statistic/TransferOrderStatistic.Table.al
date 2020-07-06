@@ -8,35 +8,43 @@ table 5407540 "Transfer Order Statistic"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(10; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(20; "Transfer-from Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-from Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(21; "Transfer-from Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-from Name';
         }
         field(22; "Transfer-from Name 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-from Name 2';
         }
         field(23; "Transfer-from Address"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-from Address';
         }
         field(24; "Transfer-from Address 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-from Address 2';
         }
         field(25; "Transfer-from Post Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-from Post Code';
             TableRelation = IF ("Trsf.-from Country/Region Code" = CONST('')) "Post Code"
             ELSE
@@ -47,6 +55,7 @@ table 5407540 "Transfer Order Statistic"
         }
         field(26; "Transfer-from City"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-from City';
             TableRelation = IF ("Trsf.-from Country/Region Code" = CONST('')) "Post Code".City
             ELSE
@@ -57,32 +66,39 @@ table 5407540 "Transfer Order Statistic"
         }
         field(28; "Trsf.-from Country/Region Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Trsf.-from Country/Region Code';
             TableRelation = "Country/Region";
         }
         field(30; "Transfer-to Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-to Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(31; "Transfer-to Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-to Name';
         }
         field(32; "Transfer-to Name 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-to Name 2';
         }
         field(33; "Transfer-to Address"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-to Address';
         }
         field(34; "Transfer-to Address 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-to Address 2';
         }
         field(35; "Transfer-to Post Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-to Post Code';
             TableRelation = "Post Code";
             //This property is currently not supported
@@ -91,6 +107,7 @@ table 5407540 "Transfer Order Statistic"
         }
         field(36; "Transfer-to City"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer-to City';
             TableRelation = IF ("Trsf.-to Country/Region Code" = CONST('')) "Post Code".City
             ELSE
@@ -101,11 +118,13 @@ table 5407540 "Transfer Order Statistic"
         }
         field(38; "Trsf.-to Country/Region Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Trsf.-to Country/Region Code';
             TableRelation = "Country/Region";
         }
         field(40; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released';
@@ -113,69 +132,83 @@ table 5407540 "Transfer Order Statistic"
         }
         field(41; "Order Season"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Season';
             TableRelation = Season;
         }
         field(100; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(101; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
         field(102; "Item Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Description';
         }
         field(103; "Item Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Description';
         }
         field(104; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(105; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(106; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
         }
         field(107; Brand; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand';
             Enabled = false;
             TableRelation = Brand;
         }
         field(108; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season';
             TableRelation = Season;
         }
         field(110; "Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(111; "Receipt Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Receipt Date';
         }
         field(200; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(201; "Outstanding Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 2;
@@ -183,12 +216,14 @@ table 5407540 "Transfer Order Statistic"
         }
         field(202; "Quantity Shipped"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity Shipped';
             DecimalPlaces = 0 : 2;
         }
         field(203; "Quantity Received"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 2;
@@ -196,51 +231,60 @@ table 5407540 "Transfer Order Statistic"
         }
         field(204; "Quantity in Whs. Shipment"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Whs. Shipment';
             DecimalPlaces = 0 : 2;
         }
         field(205; "Quantity in Whs. Receipt"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Whs. Shipment';
             DecimalPlaces = 0 : 2;
         }
         field(1000; "Document No. Filter"; Code[20])
         {
+
             Caption = 'Document No.';
             FieldClass = FlowFilter;
         }
         field(1001; "Transfer-from Code Filter"; Code[10])
         {
+
             Caption = 'Transfer-from Code';
             FieldClass = FlowFilter;
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(1002; "Transfer-to Code Filter"; Code[10])
         {
+
             Caption = 'Transfer-to Code';
             FieldClass = FlowFilter;
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(1003; "Shipment Date Filter"; Date)
         {
+
             Caption = 'Shipment Date';
             FieldClass = FlowFilter;
         }
         field(1004; "Receipt Date Filter"; Date)
         {
+
             Caption = 'Receipt Date';
             FieldClass = FlowFilter;
         }
         field(1005; "Order Season Filter"; Code[10])
         {
+
             Caption = 'Order Season Filter';
             FieldClass = FlowFilter;
             TableRelation = Season;
         }
         field(1006; "Status Filter"; Option)
         {
+
             Caption = 'Status Filter';
             FieldClass = FlowFilter;
             OptionCaption = ' ,Open,Released';
@@ -248,23 +292,27 @@ table 5407540 "Transfer Order Statistic"
         }
         field(1010; "Item No. Filter"; Code[50])
         {
+
             Caption = 'Item No. Filter';
             FieldClass = FlowFilter;
         }
         field(1011; "Brand Filter"; Code[50])
         {
+
             Caption = 'Brand Filter';
             Enabled = false;
             FieldClass = FlowFilter;
         }
         field(1012; "Size Run Filter"; Code[10])
         {
+
             Caption = 'Size Run Filter';
             FieldClass = FlowFilter;
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No. Filter"));
         }
         field(1013; "Colour Filter"; Code[35])
         {
+
             Caption = 'Colour Filter';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
@@ -272,6 +320,7 @@ table 5407540 "Transfer Order Statistic"
         }
         field(1014; "Item No. 2 Filter"; Code[50])
         {
+
             Caption = 'Item No. 2 Filter';
             FieldClass = FlowFilter;
         }

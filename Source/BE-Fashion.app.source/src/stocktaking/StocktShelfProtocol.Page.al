@@ -14,6 +14,8 @@ page 5079285 "Stockt. Shelf Protocol"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -23,31 +25,46 @@ page 5079285 "Stockt. Shelf Protocol"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Calculated Quantity"; "Calculated Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculated Quantity.';
                 }
                 field(Transferred; Transferred)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Transferred.';
                     Editable = false;
                 }
                 field("Journal Template Name"; "Journal Template Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Journal Template Name.';
                     Editable = false;
                 }
                 field("Journal Batch Name"; "Journal Batch Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Journal Batch Name.';
                     Editable = false;
                 }
             }
             part(Subform; "Stockt. Shelf Protocol Line")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
                 SubPageView = SORTING("Document No.", "Shelf/Bin No.");
             }
@@ -56,10 +73,12 @@ page 5079285 "Stockt. Shelf Protocol"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -74,7 +93,9 @@ page 5079285 "Stockt. Shelf Protocol"
                 Caption = 'F&unctions';
                 action("Create &Areas")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &Areas';
+                    Tooltip = 'Create &Areas';
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -90,7 +111,9 @@ page 5079285 "Stockt. Shelf Protocol"
                 }
                 action("Record Phys. Inventory")
                 {
+                    ApplicationArea = All;
                     Caption = 'Record Phys. Inventory';
+                    Tooltip = 'Record Phys. Inventory';
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -107,7 +130,9 @@ page 5079285 "Stockt. Shelf Protocol"
                 }
                 action("&Transfer Phys. Inventory")
                 {
+                    ApplicationArea = All;
                     Caption = '&Transfer Phys. Inventory';
+                    Tooltip = '&Transfer Phys. Inventory';
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -125,7 +150,9 @@ page 5079285 "Stockt. Shelf Protocol"
                 Caption = '&Print';
                 action("&Area Label")
                 {
+                    ApplicationArea = All;
                     Caption = '&Area Label';
+                    Tooltip = '&Area Label';
                     Image = Print;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -142,7 +169,9 @@ page 5079285 "Stockt. Shelf Protocol"
                 }
                 action("Area &Difference List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Area &Difference List';
+                    Tooltip = 'Area &Difference List';
                     Image = PrintChecklistReport;
                     Promoted = true;
                     PromotedCategory = Process;

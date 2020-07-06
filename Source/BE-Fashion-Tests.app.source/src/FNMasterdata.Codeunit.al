@@ -13,31 +13,28 @@ codeunit 92002 "FN Masterdata"
     end;
 
     var
-        LibraryTestInitialize_GC: Codeunit "Library - Test Initialize";
         LibraryVariableStorage_GC: Codeunit "Library - Variable Storage";
+        Assert_GC: Codeunit Assert;
         isInitialized_G: Boolean;
 
     [Test]
     procedure TestCreateFNItemAndVariant()
     var
-        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
-        SizesAssigned_LT: Record "Sizes Assigned";
-        SizesTotal_LT: Record "Sizes Total";
-        SizeRunsTotal_LT: Record "Size Runs Total";
-        StatisticColour_LT: Record "Statistic Colour";
         ColoursAssigned_LT: Record "Colours Assigned";
-        SizeRunsAssigned_LT: Record "Size Runs Assigned";
-        SalesPrice_LT: Record "Sales Price";
         EAN_LT: Record "EAN";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        SalesPrice_LT: Record "Sales Price";
+        SizeRunsAssigned_LT: Record "Size Runs Assigned";
+        SizesAssigned_LT: Record "Sizes Assigned";
+        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Item]
         // [SCENARIO] Create full FN item with item variant.
 
         // [GIVEN] Setup demonstration data.
-        Initialize;
+        Initialize();
 
         // [WHEN] Create FN item with item variant.
         LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
@@ -58,50 +55,50 @@ codeunit 92002 "FN Masterdata"
         ItemVariant_LT.TESTFIELD("Description 2", Item_LT."Description 2");
 
         // [THEN] Colours assigned must be created.
-        ColoursAssigned_LT.RESET;
-        ColoursAssigned_LT.SETRANGE("Item No.", Item_LT."No.");
-        ColoursAssigned_LT.SETRANGE("Colour Code", ItemVariant_LT.Colour);
-        ColoursAssigned_LT.FINDFIRST;
+        ColoursAssigned_LT.Reset();
+        ColoursAssigned_LT.SetRange("Item No.", Item_LT."No.");
+        ColoursAssigned_LT.SetRange("Colour Code", ItemVariant_LT.Colour);
+        Assert_GC.RecordIsNotEmpty(ColoursAssigned_LT);
 
         // [THEN] Size runs assigned must be created.
-        SizeRunsAssigned_LT.RESET;
-        SizeRunsAssigned_LT.SETRANGE("Item No.", Item_LT."No.");
-        SizeRunsAssigned_LT.SETRANGE("Size Run", ItemVariant_LT."Size Run");
-        SizeRunsAssigned_LT.FINDFIRST;
+        SizeRunsAssigned_LT.Reset();
+        SizeRunsAssigned_LT.SetRange("Item No.", Item_LT."No.");
+        SizeRunsAssigned_LT.SetRange("Size Run", ItemVariant_LT."Size Run");
+        Assert_GC.RecordIsNotEmpty(SizeRunsAssigned_LT);
 
-        SizesAssigned_LT.RESET;
-        SizesAssigned_LT.SETRANGE("Size Run", ItemVariant_LT."Size Run");
-        SizesAssigned_LT.SETRANGE(Size, ItemVariant_LT.Size);
-        SizesAssigned_LT.FINDFIRST;
+        SizesAssigned_LT.Reset();
+        SizesAssigned_LT.SetRange("Size Run", ItemVariant_LT."Size Run");
+        SizesAssigned_LT.SetRange(Size, ItemVariant_LT.Size);
+        Assert_GC.RecordIsNotEmpty(SizesAssigned_LT);
 
         // [THEN] Sales Price must be created.
-        SalesPrice_LT.RESET;
-        SalesPrice_LT.SETRANGE("Item No.", Item_LT."No.");
-        SalesPrice_LT.FINDFIRST;
+        SalesPrice_LT.Reset();
+        SalesPrice_LT.SetRange("Item No.", Item_LT."No.");
+        Assert_GC.RecordIsNotEmpty(SalesPrice_LT);
 
         // [THEN] EAN must be created.
-        EAN_LT.RESET;
-        EAN_LT.SETRANGE("Item No.", Item_LT."No.");
-        EAN_LT.FINDFIRST;
+        EAN_LT.Reset();
+        EAN_LT.SetRange("Item No.", Item_LT."No.");
+        Assert_GC.RecordIsNotEmpty(EAN_LT);
     end;
 
     [Test]
     procedure CreateContactAndCustomer()
     var
+        BusinessRelation_LT: Record "Business Relation";
+        Contact_LT: Record Contact;
+        Customer_LT: Record Customer;
+        RMSetup_LT: Record "Marketing Setup";
+        Salesperson_LT: Record "Salesperson/Purchaser";
         LibraryMarketing_LC: Codeunit "Library - Marketing";
         LibrarySales_LC: Codeunit "Library - Sales";
-        Customer_LT: Record Customer;
-        Contact_LT: Record Contact;
-        RMSetup_LT: Record "Marketing Setup";
-        BusinessRelation_LT: Record "Business Relation";
-        Salesperson_LT: Record "Salesperson/Purchaser";
     begin
         // beterna SKe 05.02.2020
         // [FEATURE] [Contact] [Customer]
         // [SCENARIO] Create contact and customer and check FN fields
 
         // [GIVEN] Setup demonstration data.
-        Initialize;
+        Initialize();
 
         LibraryMarketing_LC.CreateBusinessRelation(BusinessRelation_LT);
         RMSetup_LT.Get();
@@ -118,32 +115,27 @@ codeunit 92002 "FN Masterdata"
         // [THEN] Contact for Customer No. exists
         Contact_LT.Reset();
         Contact_LT.SetRange("Customer No.", Customer_LT."No.");
-        Contact_LT.findfirst;
+        Assert_GC.RecordIsNotEmpty(Contact_LT);
     end;
 
     [Test]
     procedure TestCreateFNItemVariants()
     var
-        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
-        SizesAssigned_LT: Record "Sizes Assigned";
-        SizesTotal_LT: Record "Sizes Total";
-        SizeRunsTotal_LT: Record "Size Runs Total";
-        StatisticColour_LT: Record "Statistic Colour";
         ColoursAssigned_LT: Record "Colours Assigned";
-        SizeRunsAssigned_LT: Record "Size Runs Assigned";
-        SalesPrice_LT: Record "Sales Price";
         EAN_LT: Record "EAN";
-        NoOfRecords: Integer;
-        NoOfSequences: Integer;
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        SalesPrice_LT: Record "Sales Price";
+        SizeRunsAssigned_LT: Record "Size Runs Assigned";
+        SizesAssigned_LT: Record "Sizes Assigned";
+        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
     begin
         // beterna CLI 25.02.2020
         // [FEATURE] [Item]
         // [SCENARIO] Create full FN item with different variants including sequence
 
         // [GIVEN] Setup demonstration data.
-        Initialize;
+        Initialize();
 
         // [WHEN] Create a FN item with at least 11 item variants
         LibraryInventoryFN_LC.CreateItemWithDifferentVariants(Item_LT, ItemVariant_LT);
@@ -169,43 +161,42 @@ codeunit 92002 "FN Masterdata"
             ItemVariant_LT.TestField(Sequence);
 
             // [THEN] Colours assigned must be created.
-            ColoursAssigned_LT.RESET;
-            ColoursAssigned_LT.SETRANGE("Item No.", Item_LT."No.");
-            ColoursAssigned_LT.SETRANGE("Colour Code", ItemVariant_LT.Colour);
-            ColoursAssigned_LT.FINDFIRST;
+            ColoursAssigned_LT.Reset();
+            ColoursAssigned_LT.SetRange("Item No.", Item_LT."No.");
+            ColoursAssigned_LT.SetRange("Colour Code", ItemVariant_LT.Colour);
+            Assert_GC.RecordIsNotEmpty(ColoursAssigned_LT);
 
             // [THEN] Size runs assigned must be created.
-            SizeRunsAssigned_LT.RESET;
-            SizeRunsAssigned_LT.SETRANGE("Item No.", Item_LT."No.");
-            SizeRunsAssigned_LT.SETRANGE("Size Run", ItemVariant_LT."Size Run");
-            SizeRunsAssigned_LT.FINDFIRST;
+            SizeRunsAssigned_LT.Reset();
+            SizeRunsAssigned_LT.SetRange("Item No.", Item_LT."No.");
+            SizeRunsAssigned_LT.SetRange("Size Run", ItemVariant_LT."Size Run");
+            Assert_GC.RecordIsNotEmpty(SizeRunsAssigned_LT);
 
-            SizesAssigned_LT.RESET;
-            SizesAssigned_LT.SETRANGE("Size Run", ItemVariant_LT."Size Run");
-            SizesAssigned_LT.SETRANGE(Size, ItemVariant_LT.Size);
-            SizesAssigned_LT.FINDFIRST;
+            SizesAssigned_LT.Reset();
+            SizesAssigned_LT.SetRange("Size Run", ItemVariant_LT."Size Run");
+            SizesAssigned_LT.SetRange(Size, ItemVariant_LT.Size);
+            Assert_GC.RecordIsNotEmpty(SizesAssigned_LT);
         until ItemVariant_LT.Next() = 0;
 
         // [THEN] Sales Price must be created.
-        SalesPrice_LT.RESET;
-        SalesPrice_LT.SETRANGE("Item No.", Item_LT."No.");
-        SalesPrice_LT.FINDFIRST;
+        SalesPrice_LT.Reset();
+        SalesPrice_LT.SetRange("Item No.", Item_LT."No.");
+        Assert_GC.RecordIsNotEmpty(SalesPrice_LT);
 
         // [THEN] EAN must be created.
-        EAN_LT.RESET;
-        EAN_LT.SETRANGE("Item No.", Item_LT."No.");
-        EAN_LT.FINDFIRST;
+        EAN_LT.Reset();
+        EAN_LT.SetRange("Item No.", Item_LT."No.");
+        Assert_GC.RecordIsNotEmpty(EAN_LT);
     end;
 
     local procedure Initialize()
     var
-        FashionSetupMgt_LC: Codeunit "Fashion Setup Mgt.";
         CreateFNTestData_LC: Codeunit "Create Fashion Demo Data";
         InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
     begin
         // beterna SKe 23.05.2019
         // Lazy Setup.
-        LibraryVariableStorage_GC.Clear;
+        LibraryVariableStorage_GC.Clear();
         IF isInitialized_G THEN
             EXIT;
 
@@ -213,10 +204,10 @@ codeunit 92002 "FN Masterdata"
         CreateFNTestData_LC.Run();
 
         // Activate FN default checks
-        InitializeBeFashion_LC.EnableDefaultFNChecks;
+        InitializeBeFashion_LC.EnableDefaultFNChecks();
 
         isInitialized_G := TRUE;
-        COMMIT;
+        Commit();
     end;
 }
 

@@ -271,7 +271,7 @@ table 846 "Cash Flow Worksheet Line"
     var
         TableID2: array[10] of Integer;
         No2: array[10] of Code[20];
-        Dimension: Code[10];
+        Dimension: Code[20];
     begin
         TableID2[1] := TableID;
         No2[1] := No;
@@ -317,6 +317,8 @@ table 846 "Cash Flow Worksheet Line"
                              "Source Type"::Job]
         then
             ApplyCFPaymentTerm := true;
+
+        OnCalculateCFAmountAndCFDateOnAfterAssignApplyCFPaymentTerm(Rec, ApplyCFPaymentTerm);
 
         if not ApplyCFPaymentTerm then begin
             if not CashFlowForecast."Consider Discount" then
@@ -386,6 +388,11 @@ table 846 "Cash Flow Worksheet Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShortcutDimCode(var CashFlowWorksheetLine: Record "Cash Flow Worksheet Line"; var xCashFlowWorksheetLine: Record "Cash Flow Worksheet Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateCFAmountAndCFDateOnAfterAssignApplyCFPaymentTerm(CashFlowWorksheetLine: Record "Cash Flow Worksheet Line"; var ApplyCFPaymentTerm: Boolean)
     begin
     end;
 }

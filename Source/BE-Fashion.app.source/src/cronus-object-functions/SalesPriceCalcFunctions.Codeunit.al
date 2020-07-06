@@ -68,7 +68,7 @@ codeunit 5138715 "Sales Price Calc. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure GetGrossSalesPriceForLocation_FN(SourceType_P: Option " ","G/L Account",Item,Resource,"Fixed Asset","Charge (Item)"; SourceNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; StartDate_P: Date): Decimal
+    procedure GetGrossSalesPriceForLocation_FN(SourceType_P: Enum "Sales Line Type"; SourceNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; StartDate_P: Date): Decimal
     var
         ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;

@@ -11,7 +11,7 @@ codeunit 5407870 C_5704_TransOrderPostShip_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5704, 'OnBeforePostItemJournalLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforePostItemJournalLine', '', false, false)]
     local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line"; CommitIsSuppressed: Boolean)
     var
         ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
@@ -21,7 +21,7 @@ codeunit 5407870 C_5704_TransOrderPostShip_EH
         ItemJnlLineFunctions_LC.OnBeforePostItemJournalLine_FN(ItemJournalLine, TransferLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5704, 'OnAfterCreateItemJnlLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnAfterCreateItemJnlLine', '', false, false)]
     local procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
     var
         ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
@@ -31,7 +31,7 @@ codeunit 5407870 C_5704_TransOrderPostShip_EH
         ItemJnlLineFunctions_LC.OnAfterCreateItemJnlLine_FN(ItemJournalLine, TransferLine, TransferShipmentLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5704, 'OnBeforeCheckDimValuePosting', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforeCheckDimValuePosting', '', false, false)]
     local procedure OnBeforeCheckDimValuePosting_FN(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
     var
         DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";
@@ -41,7 +41,7 @@ codeunit 5407870 C_5704_TransOrderPostShip_EH
         DimensionMgtFunctions_LC.CheckDimValuePostingForTransferOrderPost_FN(TransferHeader, TransferLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5704, 'OnBeforeTransferOrderPostShipment', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforeTransferOrderPostShipment', '', false, false)]
     local procedure OnBeforeTransferOrderPostShipment_FN(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean)
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
@@ -54,7 +54,7 @@ codeunit 5407870 C_5704_TransOrderPostShip_EH
         TransferHeaderFunctions_LC.CheckDirectTransferWithFN(TransferHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5704, 'OnBeforePostItem', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforePostItem', '', false, false)]
     local procedure OnBeforePostItem_FN(var TransferShipmentHeader: Record "Transfer Shipment Header"; var IsHandled: Boolean)
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";

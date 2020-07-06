@@ -183,7 +183,7 @@ report 5079414 "Package Contentlist"
                     SizesAssigned_LT: Record "Sizes Assigned";
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
                     if Number = 1 then
@@ -534,7 +534,7 @@ report 5079414 "Package Contentlist"
                 var
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
                     if Number = 1 then
@@ -586,7 +586,7 @@ report 5079414 "Package Contentlist"
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                 FormatAddressFunctions_LC: Codeunit "Format Address Functions";
                 Language_LC: Codeunit Language;
-                OutStream_L: OutStream; 
+                OutStream_L: OutStream;
                 InStream_L: InStream;
             begin
                 WhsShipHeader_GT.Get("Shipment No.");
@@ -658,10 +658,12 @@ report 5079414 "Package Contentlist"
                     Caption = 'Options';
                     field(PrintCompanyLogo; PrintCompanyLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Company Logo';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -674,10 +676,12 @@ report 5079414 "Package Contentlist"
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -691,6 +695,7 @@ report 5079414 "Package Contentlist"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 

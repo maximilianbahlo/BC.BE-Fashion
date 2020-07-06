@@ -237,6 +237,7 @@ report 5407609 "Brief Info by Month"
                     Caption = 'Evaluation Period';
                     field(From; StartDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
 
                         trigger OnValidate()
@@ -247,6 +248,7 @@ report 5407609 "Brief Info by Month"
                     }
                     field("To"; EndDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'To';
 
                         trigger OnValidate()
@@ -261,6 +263,7 @@ report 5407609 "Brief Info by Month"
                     Caption = 'Filter';
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -282,6 +285,7 @@ report 5407609 "Brief Info by Month"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -303,6 +307,7 @@ report 5407609 "Brief Info by Month"
                     }
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -324,6 +329,7 @@ report 5407609 "Brief Info by Month"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -345,6 +351,7 @@ report 5407609 "Brief Info by Month"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -366,6 +373,7 @@ report 5407609 "Brief Info by Month"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -387,6 +395,7 @@ report 5407609 "Brief Info by Month"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -408,6 +417,7 @@ report 5407609 "Brief Info by Month"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean

@@ -10,7 +10,7 @@ codeunit 5407755 C_7312_CreatePick_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7312, 'OnCreateTempActivityLineOnAfterTransferFrom', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Pick", 'OnCreateTempActivityLineOnAfterTransferFrom', '', false, false)]
     local procedure OnCreateTempActivityLineOnAfterTransferFrom_FN(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";

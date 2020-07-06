@@ -15,15 +15,23 @@ page 5079277 "Branch Ranking"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Purchaser Code"; "Purchaser Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Code.';
                 }
                 field("No. of Branches"; "No. of Branches")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Branches.';
                 }
             }
         }
@@ -31,10 +39,12 @@ page 5079277 "Branch Ranking"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -49,7 +59,9 @@ page 5079277 "Branch Ranking"
                 Caption = '&Branch Ranking';
                 action(Shares)
                 {
+                    ApplicationArea = All;
                     Caption = 'Shares';
+                    Tooltip = 'Shares';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -67,7 +79,9 @@ page 5079277 "Branch Ranking"
                 Caption = 'F&unctions';
                 action(Initialize)
                 {
+                    ApplicationArea = All;
                     Caption = 'Initialize';
+                    Tooltip = 'Initialize';
                     Image = Start;
                     Promoted = true;
                     PromotedCategory = Process;

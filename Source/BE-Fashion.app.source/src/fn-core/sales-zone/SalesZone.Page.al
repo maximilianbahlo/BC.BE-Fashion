@@ -14,19 +14,24 @@ page 5079388 "Sales Zone"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Area Type"; "Area Type")
                 {
+                    ApplicationArea = All;
                 }
                 field("Sales Area"; "Sales Area")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -34,10 +39,12 @@ page 5079388 "Sales Zone"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -52,6 +59,7 @@ page 5079388 "Sales Zone"
                 Caption = '&Sales Area';
                 action("Area")
                 {
+                    ApplicationArea = All;
                     Caption = 'Area';
                     Image = WorkCenter;
                     Promoted = true;
@@ -73,6 +81,7 @@ page 5079388 "Sales Zone"
                     Image = CreateDocument;
                     action("Initialize &Sales Area level")
                     {
+                        ApplicationArea = All;
                         Caption = 'Initialize &Sales Area level';
                         Image = CreateDocument;
                         Promoted = true;
@@ -106,6 +115,7 @@ page 5079388 "Sales Zone"
                     }
                     action("Initialize &Division level")
                     {
+                        ApplicationArea = All;
                         Caption = 'Initialize &Division level';
                         Image = CreateDocument;
                         Promoted = true;
@@ -143,6 +153,7 @@ page 5079388 "Sales Zone"
                     }
                     action("Initialize &Main Waregroup level")
                     {
+                        ApplicationArea = All;
                         Caption = 'Initialize &Main Waregroup level';
                         Image = CreateDocument;
                         Promoted = true;
@@ -180,6 +191,7 @@ page 5079388 "Sales Zone"
                     }
                     action("Initialize &Item Category level")
                     {
+                        ApplicationArea = All;
                         Caption = 'Initialize &Item Category level';
                         Image = CreateDocument;
                         Promoted = true;

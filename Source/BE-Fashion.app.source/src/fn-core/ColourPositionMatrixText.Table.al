@@ -10,11 +10,13 @@ table 5138674 "Colour Position Matrix Text"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -24,14 +26,17 @@ table 5138674 "Colour Position Matrix Text"
         }
         field(3; "Colour Postion Matrix Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Postion Matrix Line No.';
         }
         field(4; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; Description; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

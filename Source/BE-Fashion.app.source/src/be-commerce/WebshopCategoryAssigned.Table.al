@@ -12,6 +12,7 @@ table 5407547 "Webshop Category Assigned"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -41,11 +42,13 @@ table 5407547 "Webshop Category Assigned"
         }
         field(2; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(3; "Webshop Category Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Category Code';
             NotBlank = true;
             TableRelation = "Webshop Category".Code;
@@ -84,6 +87,7 @@ table 5407547 "Webshop Category Assigned"
         }
         field(6; "Main Category"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Main Category';
 
             trigger OnValidate()
@@ -103,6 +107,7 @@ table 5407547 "Webshop Category Assigned"
         }
         field(7; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -110,30 +115,36 @@ table 5407547 "Webshop Category Assigned"
         }
         field(20; "Webshop Category Path"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Path';
             Editable = false;
         }
         field(21; "Item Category"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(22; "Main Waregroup"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Main WareGroup';
             TableRelation = "Main Waregroup";
         }
-        field(23; "Item Category Description"; Text[50])
+        field(23; "Item Category Description"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Description';
         }
         field(24; "Main Waregroup Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Main Waregroup Description';
         }
         field(27; Description; Text[50])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407546),
                                                                  Code = FIELD("Webshop Channel Code"),
                                                                  "Code 2" = FIELD("Webshop Category Code"),
@@ -145,6 +156,7 @@ table 5407547 "Webshop Category Assigned"
         }
         field(28; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
 
             trigger OnLookup()

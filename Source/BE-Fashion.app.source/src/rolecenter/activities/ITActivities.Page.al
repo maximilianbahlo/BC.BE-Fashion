@@ -16,15 +16,19 @@ page 5407551 "IT Activities"
                 Caption = 'NAS';
                 field("Job Que Entry Ready"; "Job Que Entry Ready")
                 {
+                    ApplicationArea = All;
                 }
                 field("Job Que Entry In Process"; "Job Que Entry In Process")
                 {
+                    ApplicationArea = All;
                 }
                 field("Job Que Entry On Hold"; "Job Que Entry On Hold")
                 {
+                    ApplicationArea = All;
                 }
                 field("Job Que Entry Error"; "Job Que Entry Error")
                 {
+                    ApplicationArea = All;
                 }
             }
             cuegroup(General)
@@ -32,6 +36,7 @@ page 5407551 "IT Activities"
                 Caption = 'General';
                 field("Active Sessions"; "Active Sessions")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Active Session List";
                     LookupPageID = "Active Session List";
                 }
@@ -41,21 +46,25 @@ page 5407551 "IT Activities"
                 Caption = 'E-Mail';
                 field("No. of Open EMail Invoiced"; "No. of Open EMail Invoiced")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "E - Mail Document Entries";
                     LookupPageID = "E - Mail Document Entries";
                 }
                 field("No. of Open EMail Credit Memo"; "No. of Open EMail Credit Memo")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "E - Mail Document Entries";
                     LookupPageID = "E - Mail Document Entries";
                 }
                 field("No. of Errors EMail Invoiced"; "No. of Errors EMail Invoiced")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "E - Mail Document Entries";
                     LookupPageID = "E - Mail Document Entries";
                 }
                 field("No. of Errors EMail CrMemo"; "No. of Errors EMail CrMemo")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "E - Mail Document Entries";
                     LookupPageID = "E - Mail Document Entries";
                 }

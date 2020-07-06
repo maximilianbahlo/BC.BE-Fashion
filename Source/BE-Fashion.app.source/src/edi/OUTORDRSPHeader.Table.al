@@ -10,15 +10,18 @@ table 5079473 "OUT ORDRSP Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -26,80 +29,96 @@ table 5079473 "OUT ORDRSP Header"
         }
         field(4; "Has Error"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Has Error';
         }
         field(5; "Error Text"; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Error Text';
         }
         field(10; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(11; "File created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'File created';
         }
         field(12; "File Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'File Creation Date';
         }
         field(13; "File Name"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'File Name';
         }
         field(14; "Creation Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Time';
         }
         field(15; "File Creation Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'File Creation Time';
         }
         field(16; "Event No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Event No.';
             TableRelation = "EDI Event Journal"."Event No.";
         }
         field(102; "EDI Partner Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             TableRelation = "EDI Partner";
         }
         field(103; "Export Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Export Entry No.';
         }
         field(104; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
         }
-        field(105; "Source Subtype"; Option)
+        field(105; "Source Subtype"; Enum "Purchase Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9";
         }
         field(106; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
         field(1001; "Record Key"; Text[6])
         {
+            DataClassification = CustomerContent;
             Caption = 'Record Key';
             Description = '#BTERSP';
         }
         field(1002; "Message Name"; Text[6])
         {
+            DataClassification = CustomerContent;
             Caption = 'Message Name';
             Description = 'ORDRSP';
         }
         field(1003; "ID Receiver"; Text[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'ID Receiver';
         }
         field(1004; "ID Sender"; Text[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'ID Sender';
         }
     }

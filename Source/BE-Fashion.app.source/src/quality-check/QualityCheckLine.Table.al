@@ -9,15 +9,18 @@ table 5407591 "Quality Check Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Quality Check Header";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -34,6 +37,7 @@ table 5407591 "Quality Check Line"
         }
         field(4; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -56,40 +60,48 @@ table 5407591 "Quality Check Line"
         }
         field(7; Colour; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(8; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(9; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(10; Released; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Released';
         }
         field(11; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
         }
         field(12; "Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(13; "QM Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Location Code';
             TableRelation = Location;
         }
         field(14; "Post Neg. Adjustment"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Post Neg. Adjustment';
 
             trigger OnValidate()
@@ -100,6 +112,7 @@ table 5407591 "Quality Check Line"
         }
         field(15; "Qty. Neg. Adjustment"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. Neg. Adjustment';
             DecimalPlaces = 0 : 5;
@@ -130,22 +143,27 @@ table 5407591 "Quality Check Line"
         }
         field(16; "Neg. Adjustment Posted"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Neg. Adjustment Posted';
         }
         field(17; Blocked; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Blocked';
         }
         field(18; "Neg. Adjmt. Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Neg. Adjmt. Posting Date';
         }
         field(19; "Release Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Release Date';
         }
         field(20; "Quality Check Type"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Quality Check Type';
             TableRelation = "Quality Check Type";
 
@@ -167,6 +185,7 @@ table 5407591 "Quality Check Line"
         }
         field(30; "Short Comment"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Short Comment';
 
             trigger OnValidate()
@@ -176,6 +195,7 @@ table 5407591 "Quality Check Line"
         }
         field(31; "Qty. Received"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. Received';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -187,50 +207,60 @@ table 5407591 "Quality Check Line"
         }
         field(33; "Unit Of Measure Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Of Measure Code';
             Editable = false;
             TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(34; "Whse. Receipt No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Whse. Receipt No.';
             Editable = false;
         }
         field(35; "Whse Receipt Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Whse Receipt Line No.';
             Editable = false;
         }
         field(36; "Posted Whse. Receipt No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Whse. Receipt No.';
             Editable = false;
         }
         field(37; "Posted Whse Receipt Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Whse Receipt Line No.';
             Editable = false;
         }
         field(90; "Return Putaway Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Return Putaway Created';
         }
         field(91; "Return Putaway Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Return Putaway Creation Date';
         }
         field(92; "Return Putaway Created By"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Return Putaway Created By';
         }
         field(94; "Global Dimension 1 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
         }
         field(95; "Neg. Adj. Reason Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Neg. Adj. Reason Code';
             TableRelation = "Reason Code";
 
@@ -241,6 +271,7 @@ table 5407591 "Quality Check Line"
         }
         field(96; "Neg. Adj. Reason Descr."; Text[100])
         {
+
             CalcFormula = Lookup ("Reason Code".Description WHERE(Code = FIELD("Neg. Adj. Reason Code")));
             Caption = 'Neg. Adj. Reason Descr.';
             Editable = false;
@@ -248,14 +279,17 @@ table 5407591 "Quality Check Line"
         }
         field(97; "Release Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Release Time';
         }
         field(98; "Released By User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Released By User';
         }
         field(100; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -263,6 +297,7 @@ table 5407591 "Quality Check Line"
         }
         field(102; "Colour Text"; Text[60])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Text';
@@ -271,6 +306,7 @@ table 5407591 "Quality Check Line"
         }
         field(105; "Comments Exists"; Boolean)
         {
+
             CalcFormula = Exist ("Quality Check Comment Line" WHERE("No." = FIELD("Document No."),
                                                                     "Document Line No." = FIELD("Line No.")));
             Caption = 'Comments Exists';
@@ -279,11 +315,13 @@ table 5407591 "Quality Check Line"
         }
         field(106; "Release Reason"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Release Reason';
             TableRelation = "Reason Code";
         }
         field(107; "Qty. To Pick from HRL"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. To Pick from HRL';
             DecimalPlaces = 0 : 5;
@@ -302,6 +340,7 @@ table 5407591 "Quality Check Line"
         }
         field(108; "Net Weight in kg"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Net Weight in kg';
             DecimalPlaces = 3 : 3;
@@ -309,6 +348,7 @@ table 5407591 "Quality Check Line"
         }
         field(109; "Gross Weight in kg"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Gross Weight in kg';
             DecimalPlaces = 3 : 3;
@@ -316,6 +356,7 @@ table 5407591 "Quality Check Line"
         }
         field(110; "Release Reason Text"; Text[100])
         {
+
             CalcFormula = Lookup ("Reason Code".Description WHERE(Code = FIELD("Release Reason")));
             Caption = 'Release Reason Text';
             Editable = false;
@@ -323,27 +364,33 @@ table 5407591 "Quality Check Line"
         }
         field(111; "Direct Transfer To Target Loc."; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Direct Transfer To Target Loc.';
         }
         field(112; "Block Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Block Date';
         }
         field(113; "Block Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Block Time';
         }
         field(114; "Blocked by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Blocked by User';
         }
         field(120; "Colour Blob"; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Blob';
             SubType = Bitmap;
         }
         field(130; "No. of Check Lines"; Integer)
         {
+
             CalcFormula = Count ("Ass. Quality Check Line Crit." WHERE("Source Type" = CONST(5407591),
                                                                        "Source No." = FIELD("Document No."),
                                                                        "Source Line No." = FIELD("Line No.")));
@@ -353,6 +400,7 @@ table 5407591 "Quality Check Line"
         }
         field(131; "No. of Lines to Check"; Integer)
         {
+
             CalcFormula = Count ("Ass. Quality Check Line Crit." WHERE("Source Type" = CONST(5407591),
                                                                        "Source No." = FIELD("Document No."),
                                                                        "Source Line No." = FIELD("Line No."),

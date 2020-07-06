@@ -16,6 +16,8 @@ page 5079262 "Order Correction Subform"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
 
                     trigger OnValidate()
                     begin
@@ -25,6 +27,8 @@ page 5079262 "Order Correction Subform"
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
 
                     trigger OnValidate()
                     begin
@@ -34,36 +38,54 @@ page 5079262 "Order Correction Subform"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Editable = ItemEDITABLE_G;
                     Visible = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = ItemEDITABLE_G;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = ItemEDITABLE_G;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Editable = ItemEDITABLE_G;
                 }
                 field("New Shipment Date"; "New Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the New Shipment Date.';
                     Visible = NewShipmentDateVISIBLE_G;
                 }
                 field("Substitute Item No."; "Substitute Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Item No.';
                     Visible = SubstFieldsVISIBLE_G;
 
                     trigger OnValidate()
@@ -74,6 +96,8 @@ page 5079262 "Order Correction Subform"
                 }
                 field("Substitute Item No. 2"; "Substitute Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Item No. 2.';
                     Visible = SubstFieldsVISIBLE_G;
 
                     trigger OnValidate()
@@ -84,25 +108,35 @@ page 5079262 "Order Correction Subform"
                 }
                 field("Substitute Variant Code"; "Substitute Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Variant Code.';
                     Editable = SubsEDITABLE_G;
                     Visible = false;
                 }
                 field("Substitute Colour"; "Substitute Colour")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Colour.';
                     Editable = SubsEDITABLE_G;
                     Visible = SubstFieldsVISIBLE_G;
                 }
                 field("Substitute Colour Description"; "Substitute Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Colour Description.';
                     Visible = SubstFieldsVISIBLE_G;
                 }
                 field("Substitute Size Run"; "Substitute Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Size Run.';
                     Editable = SubsEDITABLE_G;
                     Visible = SubstFieldsVISIBLE_G;
                 }
                 field("Substitute Size"; "Substitute Size")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Substitute Size.';
                     Editable = SubsEDITABLE_G;
                     Visible = SubstFieldsVISIBLE_G;
                 }
@@ -120,7 +154,9 @@ page 5079262 "Order Correction Subform"
                 Image = "Action";
                 action("&Get All Variants")
                 {
+                    ApplicationArea = All;
                     Caption = '&Get All Variants';
+                    Tooltip = '&Get All Variants';
                     Image = ItemVariant;
 
                     trigger OnAction()
@@ -132,7 +168,9 @@ page 5079262 "Order Correction Subform"
                 }
                 action("Item Text")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Text';
+                    Tooltip = 'Item Text';
 
                     trigger OnAction()
                     var
@@ -143,7 +181,9 @@ page 5079262 "Order Correction Subform"
                 }
                 action("Substitute Item Text")
                 {
+                    ApplicationArea = All;
                     Caption = 'Substitute Item Text';
+                    Tooltip = 'Substitute Item Text';
 
                     trigger OnAction()
                     var

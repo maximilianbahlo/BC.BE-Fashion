@@ -760,7 +760,7 @@ report 5079403 "Sales - Credit Memo FN"
                 dataitem("Print Matrix Loop"; "Integer")
                 {
                     DataItemTableView = SORTING(Number);
-                    column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.") 
+                    column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
                     column(MatrixLine_Type; Format(TempPrintMatrixContainer_GTT.Type, 0, 2))
@@ -1805,19 +1805,23 @@ report 5079403 "Sales - Credit Memo FN"
                     Caption = 'Options';
                     field("No. Of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Info"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -1830,6 +1834,7 @@ report 5079403 "Sales - Credit Memo FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Editable = PrintMatrix_G;
 
@@ -1843,6 +1848,7 @@ report 5079403 "Sales - Credit Memo FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1856,18 +1862,22 @@ report 5079403 "Sales - Credit Memo FN"
                     }
                     field(PrintReferenceSize; PrintReferenceSize_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Reference Size';
                     }
                     field(PrintLogo; PrintLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Logo';
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                     field(PrintEpostLayout; UseEpostLayout_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
                     }
                 }
@@ -2031,7 +2041,7 @@ report 5079403 "Sales - Credit Memo FN"
         PrintNonItemLineCaptions_G: Boolean;
         PrintNonItemDiscountCaption_G: Boolean;
         FirstComment_G: Boolean;
-       ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
+        ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
         DocCreditMemoLbl: Label 'Sales - Credit Memo %1', Comment = 'Substitute can be COPY or blank';
         DocCreditMemoPrepmtLbl: Label 'Sales - Prepmt. Credit Memo %1', Comment = 'Substitute can be COPY or blank';
         DocDELbl: Label 'Sales - Invoice Correction %1', Comment = 'Subsitute can be COPY or blank';

@@ -7,7 +7,7 @@ codeunit 5407792 C_212_ResJnlPostLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 212, 'OnBeforeResLedgEntryInsert', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Res. Jnl.-Post Line", 'OnBeforeResLedgEntryInsert', '', false, false)]
     local procedure OnBeforeResLedgEntryInsert(var ResLedgerEntry: Record "Res. Ledger Entry"; ResJournalLine: Record "Res. Journal Line")
     var
         ResJournalLineFunctions_LC: Codeunit "Res. Journal Line Functions";

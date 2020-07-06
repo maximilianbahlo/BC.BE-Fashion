@@ -15,15 +15,23 @@ page 5407860 "Branch Retail Actions"
             {
                 field("Campaign No."; "Campaign No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Campaign No.';
                 }
                 field("Campaign Description"; "Campaign Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Campaign Description.';
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
             }
         }
@@ -35,7 +43,9 @@ page 5407860 "Branch Retail Actions"
         {
             action(Card)
             {
+                ApplicationArea = All;
                 Caption = 'Card';
+                Tooltip = 'Card';
                 Image = Card;
                 Promoted = true;
                 PromotedCategory = Process;

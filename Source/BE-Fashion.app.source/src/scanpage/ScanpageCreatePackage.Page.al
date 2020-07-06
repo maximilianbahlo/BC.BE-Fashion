@@ -12,6 +12,8 @@ page 5407508 "Scanpage Create Package"
                 Caption = 'Ceate Package';
                 field(InputWS_N; WhsShipNo_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the InputWS_N.';
                     Caption = 'Input WS-No.';
 
                     trigger OnLookup(var Text: Text): Boolean

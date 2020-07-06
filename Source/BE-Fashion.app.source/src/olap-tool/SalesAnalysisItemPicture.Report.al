@@ -176,7 +176,7 @@ report 5407614 "Sales Analysis Item Picture"
                 var
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
                     //Artikelbild
@@ -229,6 +229,7 @@ report 5407614 "Sales Analysis Item Picture"
                     Caption = 'Evaluation Period';
                     field(From; StartDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
                         NotBlank = true;
 
@@ -240,6 +241,7 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field("To"; EndDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'To';
                         NotBlank = true;
 
@@ -255,6 +257,7 @@ report 5407614 "Sales Analysis Item Picture"
                     Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
                         Editable = true;
                         HideValue = false;
@@ -278,6 +281,7 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -299,6 +303,7 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -320,6 +325,7 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -341,6 +347,7 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -362,6 +369,7 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -383,6 +391,7 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -404,6 +413,7 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -429,6 +439,7 @@ report 5407614 "Sales Analysis Item Picture"
                     Caption = 'Options';
                     field(Top; Top_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Top';
 
                         trigger OnValidate()
@@ -439,11 +450,13 @@ report 5407614 "Sales Analysis Item Picture"
                     }
                     field("Sort Order"; SortOrder_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Sort Order';
                         OptionCaption = 'ascending,descending';
                     }
                     field("Sort Key"; SortKey_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Sort Key';
                         OptionCaption = 'Item No.,Description,Sales Quantity,Sales Value,Inventory Quantity,Inventory Value,Sales Quote,Margin,Inventory Turnover';
                     }

@@ -14,15 +14,23 @@ page 5138717 "Sample Type"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Sample Order Type"; "Sample Order Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sample Order Type.';
                 }
                 field("Order Type Code"; "Order Type Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type Code.';
                 }
             }
         }
@@ -30,10 +38,12 @@ page 5138717 "Sample Type"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

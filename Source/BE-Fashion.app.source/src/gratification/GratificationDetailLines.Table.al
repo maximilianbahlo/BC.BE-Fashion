@@ -11,55 +11,67 @@ table 5079249 "Gratification Detail Lines"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Gratification Header";
         }
         field(2; "Contact No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Contact No.';
         }
         field(3; "Item Ledger Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry No.';
         }
         field(4; "Sales (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Sales (LCY)';
         }
         field(5; "Item Ledger Entry Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry Posting Date';
         }
         field(6; "Company Name"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Company Name';
             TableRelation = Company;
         }
         field(7; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'current,historical';
             OptionMembers = current,historical;
         }
         field(24; "Value Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Value Entry No.';
         }
         field(25; "Gratification %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Gratification %';
         }
         field(26; "Gratification Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Gratification Amount (LCY)';
         }
         field(30; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(31; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released,Posted';
             OptionMembers = Open,Released,Posted;

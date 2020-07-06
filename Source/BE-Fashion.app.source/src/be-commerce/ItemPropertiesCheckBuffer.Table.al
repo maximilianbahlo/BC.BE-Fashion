@@ -8,16 +8,19 @@ table 5407574 "Item Properties Check Buffer"
     {
         field(1; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(3; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
 
             trigger OnLookup()
@@ -49,6 +52,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(50; "No. of Colours"; Integer)
         {
+
             CalcFormula = Count ("Webshop Item Selection" WHERE("Webshop Channel Code" = FIELD("Webshop Channel Code"),
                                                                 "Source Type" = CONST(5079216),
                                                                 "Source Code 1" = FIELD("Item No.")));
@@ -58,6 +62,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(51; "No. of Variants"; Integer)
         {
+
             CalcFormula = Count ("Webshop Item Selection" WHERE("Webshop Channel Code" = FIELD("Webshop Channel Code"),
                                                                 "Source Type" = CONST(5401),
                                                                 "Source Code 1" = FIELD("Item No.")));
@@ -67,6 +72,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(100; "No. of Meta Titles"; Integer)
         {
+
             CalcFormula = Count ("Table Translation" WHERE("Table ID" = CONST(27),
                                                            Code = FIELD("Webshop Channel Code"),
                                                            "Code 2" = FIELD("Item No."),
@@ -77,6 +83,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(101; "No. of Short Descriptions"; Integer)
         {
+
             CalcFormula = Count ("Table Translation" WHERE("Table ID" = CONST(27),
                                                            Code = FIELD("Webshop Channel Code"),
                                                            "Code 2" = FIELD("Item No."),
@@ -87,6 +94,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(102; "No. of Long Descriptions"; Integer)
         {
+
             CalcFormula = Count ("Table Translation" WHERE("Table ID" = CONST(27),
                                                            Code = FIELD("Webshop Channel Code"),
                                                            "Code 2" = FIELD("Item No."),
@@ -97,6 +105,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(103; "No. of Webshop Categories"; Integer)
         {
+
             CalcFormula = Count ("Webshop Category Assigned" WHERE("Item No." = FIELD("Item No."),
                                                                    "Webshop Channel Code" = FIELD("Webshop Channel Code")));
             Caption = 'No. of Webshop Categories';
@@ -105,6 +114,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(104; "No. of Free Text Attributes"; Integer)
         {
+
             CalcFormula = Count ("Free Text Attribute Assigned" WHERE("Item No." = FIELD("Item No."),
                                                                       "Webshop Channel Code" = FIELD("Webshop Channel Code")));
             Caption = 'No. of Free Text Attributes';
@@ -113,6 +123,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(105; "No. of Dynamic Attributes"; Integer)
         {
+
             CalcFormula = Count ("Dynamic Attribute Assigned" WHERE("Item No." = FIELD("Item No."),
                                                                     "Webshop Channel Code" = FIELD("Webshop Channel Code")));
             Caption = 'No. of Dynamic Attributes';
@@ -121,6 +132,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(106; "No. of Item Cross Sellings"; Integer)
         {
+
             CalcFormula = Count ("Cross Selling Item" WHERE("Item No." = FIELD("Item No."),
                                                             "Webshop Channel Code" = FIELD("Webshop Channel Code")));
             Caption = 'No. of Item Cross Sellings';
@@ -129,6 +141,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(107; "No. of Item Prices"; Integer)
         {
+
             CalcFormula = Count ("Webshop Daily Sales Price" WHERE("Webshop Channel Code" = FIELD("Webshop Channel Code"),
                                                                    "Item No." = FIELD("Item No.")));
             Caption = 'No. of Item Prices';
@@ -137,6 +150,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(108; "No. of Attachments"; Integer)
         {
+
             CalcFormula = Count ("Fashion Document" WHERE("Source Table" = CONST(5079216),
                                                           "Source Field 1" = FIELD("Item No.")));
             Caption = 'No. of Attachments';
@@ -145,6 +159,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(109; "No. of Released Item Variants"; Integer)
         {
+
             CalcFormula = Count ("Webshop Item Selection" WHERE("Webshop Channel Code" = FIELD("Webshop Channel Code"),
                                                                 "Source Type" = CONST(5401),
                                                                 "Source Code 1" = FIELD("Item No."),
@@ -155,6 +170,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(110; "No. of Webshop Variants"; Integer)
         {
+
             CalcFormula = Count ("Webshop Item Selection" WHERE("Webshop Channel Code" = FIELD("Webshop Channel Code"),
                                                                 "Source Type" = CONST(5401),
                                                                 "Source Code 1" = FIELD("Item No."),
@@ -165,6 +181,7 @@ table 5407574 "Item Properties Check Buffer"
         }
         field(111; "No. of Errors"; Integer)
         {
+
             CalcFormula = Count ("Item Event Journal" WHERE("Webshop Channel Code" = FIELD("Webshop Channel Code"),
                                                             "Item No." = FIELD("Item No."),
                                                             Checked = CONST(false),

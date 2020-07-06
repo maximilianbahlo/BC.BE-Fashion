@@ -11,6 +11,7 @@ table 5138708 "Collection Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -24,26 +25,31 @@ table 5138708 "Collection Header"
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season';
             TableRelation = Season;
         }
         field(4; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
         }
         field(5; Producer; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Producer';
             TableRelation = Vendor;
         }
         field(6; "Producer Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD(Producer)));
             Caption = 'Producer Name';
             Editable = false;
@@ -51,11 +57,13 @@ table 5138708 "Collection Header"
         }
         field(7; Theme; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Theme';
             TableRelation = "Collection Themes";
         }
         field(8; "Theme Description"; Text[250])
         {
+
             CalcFormula = Lookup ("Collection Themes".Description WHERE(Code = FIELD(Theme)));
             Caption = 'Theme Description';
             Editable = false;
@@ -63,6 +71,7 @@ table 5138708 "Collection Header"
         }
         field(9; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -70,17 +79,20 @@ table 5138708 "Collection Header"
         }
         field(10; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
             Editable = false;
         }
         field(12; "Program"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Program';
             Description = 'BEDAV USC 28.08.13 Code 10 => Code 20';
             TableRelation = Program;
         }
         field(13; "Brand Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             NotBlank = true;

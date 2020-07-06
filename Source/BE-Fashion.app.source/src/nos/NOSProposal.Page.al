@@ -16,6 +16,8 @@ page 5079374 "NOS Proposal"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -25,15 +27,23 @@ page 5079374 "NOS Proposal"
                     }
                     field("Start Date"; "Start Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Start Date.';
                     }
                     field("Ending Date"; "Ending Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ending Date.';
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                     }
                     field("Price Group"; "Price Group")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer Price Group.';
                     }
                 }
                 group(Control1117300008)
@@ -41,17 +51,24 @@ page 5079374 "NOS Proposal"
                     ShowCaption = false;
                     field("Nos. of Item/Colours"; "Nos. of Item/Colours")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Nos. of Item/Colours.';
                     }
                     field("Total Qantitiy"; "Total Qantitiy")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Qantitiy.';
                     }
                     field("Unit Cost Amount"; "Unit Cost Amount")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Unit Cost Amount.';
                     }
                 }
             }
             part(Zeilen; "NOS Proposal Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
         }
@@ -66,7 +83,9 @@ page 5079374 "NOS Proposal"
                 Caption = 'F&unctions';
                 action("&Get Items")
                 {
+                    ApplicationArea = All;
                     Caption = '&Get Items';
+                    Tooltip = '&Get Items';
                     Image = EditLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -83,7 +102,9 @@ page 5079374 "NOS Proposal"
                 }
                 action("Create NOS Proposal Lines")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create NOS Proposal Lines';
+                    Tooltip = 'Create NOS Proposal Lines';
                     Image = CalculateLines;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -108,7 +129,7 @@ page 5079374 "NOS Proposal"
     [Scope('OnPrem')]
     procedure Numbering(WithConfirm_P: Boolean)
     var
-    RenumberPriceListQst: Label 'Renumber the price list?';
+        RenumberPriceListQst: Label 'Renumber the price list?';
     begin
         if WithConfirm_P then
             if not Confirm(RenumberPriceListQst, false) then

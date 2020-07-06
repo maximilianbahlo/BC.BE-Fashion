@@ -8,11 +8,13 @@ table 5079238 Ring
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

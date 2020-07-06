@@ -6,20 +6,22 @@ table 5079401 "Print Matrix Container Entry"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
-        field(2; "Document Type"; Option)
+        field(2; "Document Type"; Enum "Print Matrix Cont. Doc. Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(3; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(4; "Document Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Line No.';
         }
     }

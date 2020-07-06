@@ -16,12 +16,18 @@ page 5407671 "Sanction Template List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Default Template"; "Default Template")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Default Template.';
                 }
             }
         }
@@ -29,10 +35,12 @@ page 5407671 "Sanction Template List"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

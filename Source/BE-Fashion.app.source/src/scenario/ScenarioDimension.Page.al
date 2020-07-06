@@ -13,22 +13,32 @@ page 5138655 "Scenario Dimension"
                 ShowCaption = false;
                 field("Scenario Code"; "Scenario Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Scenario Code.';
                     Visible = false;
                 }
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                     Editable = CodeEditable;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Table No."; "Table No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Table No.';
                     Editable = false;
                 }
                 field(Lines; Lines)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lines.';
                     DrillDown = false;
                     Editable = false;
                 }

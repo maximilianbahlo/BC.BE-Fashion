@@ -8,32 +8,39 @@ table 5407730 "Admeas. Prod. Recording Line"
     {
         field(1; "Admeas. Prod. Dev. Doc. No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Prod. Dev. Doc. No.';
         }
         field(2; "Recording No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Recording No.';
         }
         field(3; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(5; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(6; Description; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(7; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line';
             InitValue = Admeasurement;
             OptionCaption = 'Size,Admeasurement';
@@ -41,24 +48,29 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(8; "Admeasurement Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeasurement Code';
         }
         field(9; "Admeas. Scale No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Scale No.';
             TableRelation = "Admeasurement Scale";
         }
         field(10; "Admeas. Scale Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeas. Scale Line No.';
         }
         field(11; Tolerance; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Tolerance';
             Description = 'beterna FD 25.07.17';
         }
         field(101; "Size 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -69,6 +81,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(102; "Size 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -79,6 +92,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(103; "Size 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -89,6 +103,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(104; "Size 4"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -99,6 +114,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(105; "Size 5"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -109,6 +125,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(106; "Size 6"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -119,6 +136,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(107; "Size 7"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -129,6 +147,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(108; "Size 8"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -139,6 +158,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(109; "Size 9"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -149,6 +169,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(110; "Size 10"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -159,6 +180,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(111; "Size 11"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -169,6 +191,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(112; "Size 12"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Größe 12';
 
             trigger OnValidate()
@@ -179,6 +202,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(113; "Size 13"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -189,6 +213,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(114; "Size 14"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 14';
             Editable = true;
 
@@ -200,6 +225,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(115; "Size 15"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -210,6 +236,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(116; "Size 16"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -220,6 +247,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(117; "Size 17"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -230,6 +258,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(118; "Size 18"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -240,6 +269,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(119; "Size 19"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -250,6 +280,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(120; "Size 20"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size 20';
             Editable = true;
 
@@ -261,6 +292,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(201; "Difference 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -270,6 +302,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(202; "Difference 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -279,6 +312,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(203; "Difference 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -288,6 +322,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(204; "Difference 4"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -297,6 +332,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(205; "Difference 5"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -306,6 +342,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(206; "Difference 6"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -315,6 +352,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(207; "Difference 7"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -324,6 +362,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(208; "Difference 8"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -333,6 +372,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(209; "Difference 9"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -342,6 +382,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(210; "Difference 10"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -351,6 +392,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(211; "Difference 11"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -360,6 +402,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(212; "Difference 12"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -369,6 +412,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(213; "Difference 13"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -378,6 +422,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(214; "Difference 14"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
             Editable = true;
 
@@ -388,6 +433,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(215; "Difference 15"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -397,6 +443,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(216; "Difference 16"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -406,6 +453,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(217; "Difference 17"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -415,6 +463,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(218; "Difference 18"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -424,6 +473,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(219; "Difference 19"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -433,6 +483,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(220; "Difference 20"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Difference';
             Editable = true;
 
@@ -443,6 +494,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(301; "Reference 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 1';
 
             trigger OnValidate()
@@ -453,6 +505,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(302; "Reference 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 2';
 
             trigger OnValidate()
@@ -463,6 +516,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(303; "Reference 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 3';
 
             trigger OnValidate()
@@ -473,6 +527,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(304; "Reference 4"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Referenz 4';
 
             trigger OnValidate()
@@ -483,6 +538,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(305; "Reference 5"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 5';
 
             trigger OnValidate()
@@ -493,6 +549,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(306; "Reference 6"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 6';
 
             trigger OnValidate()
@@ -503,6 +560,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(307; "Reference 7"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 7';
 
             trigger OnValidate()
@@ -513,6 +571,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(308; "Reference 8"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 8';
 
             trigger OnValidate()
@@ -523,6 +582,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(309; "Reference 9"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 9';
 
             trigger OnValidate()
@@ -533,6 +593,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(310; "Reference 10"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 10';
 
             trigger OnValidate()
@@ -543,6 +604,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(311; "Reference 11"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 11';
 
             trigger OnValidate()
@@ -553,6 +615,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(312; "Reference 12"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 12';
 
             trigger OnValidate()
@@ -563,6 +626,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(313; "Reference 13"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 13';
 
             trigger OnValidate()
@@ -573,6 +637,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(314; "Reference 14"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 14';
             Editable = true;
 
@@ -584,6 +649,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(315; "Reference 15"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 15';
 
             trigger OnValidate()
@@ -594,6 +660,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(316; "Reference 16"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 16';
 
             trigger OnValidate()
@@ -604,6 +671,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(317; "Reference 17"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 17';
 
             trigger OnValidate()
@@ -614,6 +682,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(318; "Reference 18"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 18';
 
             trigger OnValidate()
@@ -624,6 +693,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(319; "Reference 19"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference 19';
 
             trigger OnValidate()
@@ -634,6 +704,7 @@ table 5407730 "Admeas. Prod. Recording Line"
         }
         field(320; "Reference 20"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Referenz 20';
             Editable = true;
 

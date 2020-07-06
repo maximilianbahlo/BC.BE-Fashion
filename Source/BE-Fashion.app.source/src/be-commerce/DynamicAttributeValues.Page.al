@@ -14,13 +14,19 @@ page 5407566 "Dynamic Attribute Values"
             {
                 field("Dynamic Attribute Code"; "Dynamic Attribute Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dynamic Attribute Code.';
                     Visible = false;
                 }
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -43,10 +49,12 @@ page 5407566 "Dynamic Attribute Values"
         {
             systempart(Control5079208; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079205; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -62,7 +70,9 @@ page 5407566 "Dynamic Attribute Values"
                 Image = DataEntry;
                 action("Übersetzungen")
                 {
+                    ApplicationArea = All;
                     Caption = 'Translations';
+                    Tooltip = 'Translations';
                     Image = Translations;
                     Promoted = true;
                     PromotedCategory = Process;

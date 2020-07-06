@@ -8,7 +8,7 @@ codeunit 5407906 "C_7171_SalesInfo-PaneMgt._EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7171, 'OnBeforeLookupItem', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Info-Pane Management", 'OnBeforeLookupItem', '', false, false)]
     local procedure OnBeforeLookupItem_FN(var SalesLine: Record "Sales Line"; Item: Record Item; var IsHandled: Boolean)
     var
         SalesInfoPaneFNMgt_LC: Codeunit "SalesInfo-Pane FN Mgt.";

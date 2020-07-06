@@ -16,6 +16,7 @@ table 5079291 "Distribution Header Sale"
     {
         field(1; "Allocation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             Editable = false;
             OptionCaption = 'Inventory,Receivable';
@@ -23,6 +24,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(2; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
 
@@ -37,10 +39,12 @@ table 5079291 "Distribution Header Sale"
         }
         field(3; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
@@ -67,6 +71,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(5; "Distribute %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribute %';
             InitValue = 100;
 
@@ -81,12 +86,14 @@ table 5079291 "Distribution Header Sale"
         }
         field(6; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "Size Runs Assigned" WHERE("Item No." = FIELD("Item No."));
         }
         field(7; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
@@ -94,16 +101,19 @@ table 5079291 "Distribution Header Sale"
         }
         field(8; "Distribute from Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribute from Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(9; "Inventory Filter"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Inventory Filter';
         }
         field(10; "Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
 
             trigger OnValidate()
@@ -115,11 +125,13 @@ table 5079291 "Distribution Header Sale"
         }
         field(21; "Qty. of Proposal Lines"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. Of Proposal Lines';
             InitValue = 2;
         }
         field(23; "Distribution Option"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Distribution Option';
             InitValue = Ranking;
             OptionCaption = 'Proposal,Packing Unit,Ranking';
@@ -145,6 +157,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(25; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -152,6 +165,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(26; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
@@ -161,6 +175,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(66; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -168,6 +183,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(100; "Document Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
             OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
@@ -175,6 +191,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(101; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
             TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
@@ -190,6 +207,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(102; "Sell-to Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
             Editable = false;
             TableRelation = Customer;
@@ -206,6 +224,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(103; "Item Allocation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Allocation Type';
             OptionCaption = 'Size,Lot';
             OptionMembers = Size,Lot,Branch;
@@ -230,11 +249,13 @@ table 5079291 "Distribution Header Sale"
         }
         field(104; "Contract Quantity"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Contract Quantity';
             InitValue = true;
         }
         field(106; "Item No. 2"; Code[20])
         {
+
             CalcFormula = Lookup (Item."No. 2" WHERE("No." = FIELD("Item No.")));
             Caption = 'Item No. 2';
             Editable = false;
@@ -242,6 +263,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(107; "Orders created"; Boolean)
         {
+
             CalcFormula = Exist ("Distribution Line Sale" WHERE("Allocation Type" = FIELD("Allocation Type"),
                                                                 "Distribution No." = FIELD("No."),
                                                                 "Order Created" = FILTER(true)));
@@ -251,6 +273,7 @@ table 5079291 "Distribution Header Sale"
         }
         field(108; "Sell-to Customer Name"; Text[100])
         {
+
             CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';
             Editable = false;

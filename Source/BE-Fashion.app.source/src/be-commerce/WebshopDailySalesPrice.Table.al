@@ -13,16 +13,19 @@ table 5407558 "Webshop Daily Sales Price"
     {
         field(1; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(3; "Item Variant"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Artikelvariante';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -43,12 +46,14 @@ table 5407558 "Webshop Daily Sales Price"
         }
         field(4; "Sales Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Type';
             OptionCaption = 'Customer,Customer Price Group,All Customers,Campaign';
             OptionMembers = Customer,"Customer Price Group","All Customers",Campaign;
         }
         field(5; "Sales Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Code';
             TableRelation = IF ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
             ELSE
@@ -58,6 +63,7 @@ table 5407558 "Webshop Daily Sales Price"
         }
         field(6; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = IF ("Item No." = FILTER(<> '')) "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
             ELSE
@@ -65,50 +71,59 @@ table 5407558 "Webshop Daily Sales Price"
         }
         field(7; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(8; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 20.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(9; "Calculate Date"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculate Date';
         }
         field(10; "Current Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Current Unit Price';
             DecimalPlaces = 0 : 2;
         }
         field(11; "Old Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Old Unit Price';
             DecimalPlaces = 0 : 2;
         }
         field(12; "Current Label Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Current Label Price';
             DecimalPlaces = 0 : 2;
         }
         field(13; "Old Label Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Old Label Price';
             DecimalPlaces = 0 : 2;
         }
         field(14; Currency; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency';
             TableRelation = Currency;
         }
         field(15; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
 
             trigger OnLookup()
@@ -140,6 +155,7 @@ table 5407558 "Webshop Daily Sales Price"
         }
         field(16; "Price Includes VAT"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Includes VAT';
             Description = 'BEDAV SF 16.02.16';
         }

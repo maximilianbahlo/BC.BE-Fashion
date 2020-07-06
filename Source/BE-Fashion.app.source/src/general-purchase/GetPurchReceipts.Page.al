@@ -18,96 +18,142 @@ page 5232564 "Get Purch. Receipts"
                 ShowCaption = false;
                 field("Pick To Invoice"; "Pick To Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if document is selected for the invoice.';
                     Editable = true;
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
                 field("Order No."; "Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order No.';
                     Editable = false;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     Editable = false;
                 }
                 field("Buy-from Vendor No."; "Buy-from Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Buy-from Vendor No.';
                     Editable = false;
                 }
                 field("Vendor Shipment No."; "Vendor Shipment No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Shipment No.';
                     Editable = false;
                 }
                 field("Vendor Order No."; "Vendor Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Order No.';
                     Editable = false;
                 }
                 field("Whse. Receipt No."; "Whse. Receipt No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Whse. Receipt No.';
                     Editable = false;
                 }
                 field("Currency Code"; "Currency Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "Currency CodeAttention";
                 }
                 field("Currency Factor"; "Currency Factor")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Factor.';
                     Editable = false;
                 }
                 field("Pay-to Vendor No."; "Pay-to Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Pay-to Vendor No.';
                     Editable = false;
                 }
                 field("Pay-to Name"; "Pay-to Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Pay-to Name.';
                     Editable = false;
                 }
                 field("Ship-to Code"; "Ship-to Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Code.';
                     Editable = false;
                 }
                 field("Order Date"; "Order Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Date.';
                     Editable = false;
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
                 field("Expected Receipt Date"; "Expected Receipt Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                 }
                 field("Posting Description"; "Posting Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Description.';
                     Editable = false;
                 }
                 field("Qty. Rcd. Not Invoiced"; "Qty. Rcd. Not Invoiced")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity that is received but not invoiced.';
                 }
                 field("Quantity in Invoice"; "Quantity in Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the quantity that is alreade contained in an invoice.';
                 }
                 field("Due Date"; "Due Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Due Date.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "Due DateAttention";
                 }
                 field("Payment Discount %"; "Payment Discount %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Payment Discount %.';
                     Editable = false;
                 }
                 field("Pmt. Discount Date"; "Pmt. Discount Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Pmt. Discount Date.';
                     Editable = false;
                 }
                 field("Purchaser Code"; "Purchaser Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Code.';
                     Editable = false;
                 }
             }
@@ -123,7 +169,9 @@ page 5232564 "Get Purch. Receipts"
                 Caption = '&Receipt';
                 action(Card)
                 {
+                    ApplicationArea = All;
                     Caption = 'Card';
+                    Tooltip = 'Card';
                     Image = EditLines;
                     RunObject = Page "Posted Purchase Receipt";
                     RunPageLink = "No." = FIELD("No.");
@@ -131,7 +179,9 @@ page 5232564 "Get Purch. Receipts"
                 }
                 action(Statistics)
                 {
+                    ApplicationArea = All;
                     Caption = 'Statistics';
+                    Tooltip = 'Statistics';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -141,7 +191,9 @@ page 5232564 "Get Purch. Receipts"
                 }
                 action("Co&mments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Co&mments';
+                    Tooltip = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Purch. Comment Sheet";
                     RunPageLink = "Document Type" = CONST(Receipt),
@@ -153,7 +205,9 @@ page 5232564 "Get Purch. Receipts"
         {
             action(Transfer)
             {
+                ApplicationArea = All;
                 Caption = 'Get Receipts';
+                Tooltip = 'Get Receipts';
                 Image = SelectLineToApply;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -172,7 +226,9 @@ page 5232564 "Get Purch. Receipts"
             }
             action("&Navigate")
             {
+                ApplicationArea = All;
                 Caption = '&Navigate';
+                Tooltip = '&Navigate';
                 Image = Navigate;
                 Promoted = true;
                 PromotedCategory = Process;

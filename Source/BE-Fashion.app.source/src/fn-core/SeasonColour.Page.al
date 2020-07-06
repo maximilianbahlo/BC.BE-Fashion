@@ -14,13 +14,19 @@ page 5232535 "Season Colour"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field("Season Code"; "Season Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Code.';
                 }
             }
         }
@@ -28,10 +34,12 @@ page 5232535 "Season Colour"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

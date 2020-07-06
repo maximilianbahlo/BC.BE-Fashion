@@ -447,10 +447,12 @@ report 5407805 "Transfer Receipt Barcode"
                     Caption = 'Options';
                     field("Number of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Print Out"; Layout_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Out';
                     }
                 }

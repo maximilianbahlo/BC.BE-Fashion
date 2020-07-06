@@ -15,25 +15,38 @@ page 5079207 "Size Run Card"
                 Caption = 'Options';
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Short Description"; "Short Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Short Description.';
                 }
                 field("Size Run Group"; "Size Run Group")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Group.';
                 }
                 field("Size Run Group Sequence"; "Size Run Group Sequence")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Group Sequence.';
                 }
                 field("No. of Sizes"; "No. of Sizes")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Sizes.';
                 }
             }
             part(Control11; "Sizes Assigned Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Size Run" = FIELD(Code);
                 SubPageView = SORTING("Size Run", Sequence, Size);
             }
@@ -42,10 +55,12 @@ page 5079207 "Size Run Card"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -57,7 +72,9 @@ page 5079207 "Size Run Card"
         {
             action("Country Size Translation")
             {
+                ApplicationArea = All;
                 Caption = 'Country Size Translation';
+                Tooltip = 'Country Size Translation';
                 Image = CountryRegion;
                 Promoted = true;
                 PromotedCategory = Process;

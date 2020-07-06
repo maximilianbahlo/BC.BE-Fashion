@@ -16,15 +16,23 @@ page 5407773 "EDI Partner ItemHirarchy Convs"
                 ShowCaption = false;
                 field("EDI Partner Code"; "EDI Partner Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
                 }
                 field("Allocation Type"; "Allocation Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocation Type.';
                 }
                 field("Allocation No."; "Allocation No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Allocation No.';
                 }
                 field("EDI Partner Waregroup"; "EDI Partner Waregroup")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Waregroup.';
                 }
             }
         }
@@ -32,10 +40,12 @@ page 5407773 "EDI Partner ItemHirarchy Convs"
         {
             systempart(Control5079207; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079206; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

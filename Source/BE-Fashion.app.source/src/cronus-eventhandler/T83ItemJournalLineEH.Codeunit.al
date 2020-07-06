@@ -5,7 +5,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterCopyItemJnlLineFromSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromSalesLine', '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromSalesLine(var ItemJnlLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
@@ -14,7 +14,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.CopyFromSalesLineToItemJrnlLine_FN(ItemJnlLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterCopyItemJnlLineFromPurchLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromPurchLine', '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromPurchLine(var ItemJnlLine: Record "Item Journal Line"; PurchLine: Record "Purchase Line")
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
@@ -23,7 +23,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.CopyFromPurchLineToItemJrnlLine_FN(ItemJnlLine, PurchLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterCopyItemJnlLineFromSalesHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromSalesHeader', '', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterCopyItemJnlLineFromSalesHeader_FN(var ItemJnlLine: Record "Item Journal Line"; SalesHeader: Record "Sales Header")
     var
@@ -34,7 +34,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.CopyItemJnlLineFromSalesHeader_FN(ItemJnlLine, SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterCopyItemJnlLineFromPurchHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromPurchHeader', '', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterCopyItemJnlLineFromPurchHeader_FN(var ItemJnlLine: Record "Item Journal Line"; PurchHeader: Record "Purchase Header")
     var
@@ -45,7 +45,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.CopyItemJnlLineFromPurchHeader_FN(ItemJnlLine, PurchHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnValidateItemNoOnAfterGetItem', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnValidateItemNoOnAfterGetItem', '', false, false)]
     [Scope('OnPrem')]
     procedure OnValidateItemNoOnAfterGetItem_FN(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item)
     var
@@ -57,7 +57,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     end;
 
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnBeforeValidateEvent', 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnBeforeValidateEvent', 'Item No.', false, false)]
     [Scope('OnPrem')]
     procedure OnBeforeValidateItemNo(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -68,7 +68,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.InitFields_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Item No.', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateItemNo(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -89,7 +89,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ConsignmentMgt_LC.SetConsignmentValuesOnItemJnlLine(Rec, Rec.FieldNo("Item No."));
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'Posting Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Posting Date', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidatePostingDate(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -99,7 +99,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForPostingDate(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Location Code', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateLocationCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -112,7 +112,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.CreateDimensionsForLocation(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'New Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'New Location Code', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateNewLocationCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -125,7 +125,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.CreateDimensionsForNewLocation(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateVariantCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -141,7 +141,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.FillFNFieldsForVariantCode(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'Quantity', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Quantity', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateQuantity(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -154,7 +154,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.GetSalesBonus_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'Salespers./Purch. Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Salespers./Purch. Code', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateSalespersPurchCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -164,7 +164,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.CreateDimensionsForSalespersPurchCode(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'Bin Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Bin Code', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateBinCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -174,7 +174,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.GetZoneCodeForBin(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterValidateEvent', 'New Bin Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'New Bin Code', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateNewBinCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -184,7 +184,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.GetNewZoneCodeForNewBin(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnBeforeGetUnitAmount', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnBeforeGetUnitAmount', '', false, false)]
     [Scope('OnPrem')]
     procedure OnBeforeGetUnitAmount_FN(var ItemJournalLine: Record "Item Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     var
@@ -194,7 +194,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ItemJournalLineFunctions_LC.GetUnitAmount_FN(ItemJournalLine, CalledByFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 83, 'OnAfterCreateDimTableIDs', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCreateDimTableIDs', '', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterCreateDimTableIDs_FN(var ItemJournalLine: Record "Item Journal Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var

@@ -345,6 +345,7 @@ report 5079310 "Distribution List"
                     Caption = 'Options';
                     field("List Type"; ListType_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Type of List';
                         OptionCaption = 'Distribution List,Pick Up List';
                     }

@@ -211,6 +211,7 @@ report 5407617 "Order Analysis"
                     Caption = 'Evaluation Period';
                     field("from Delivery Date"; DeliveryDateFrom_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'from Delivery Date';
 
                         trigger OnValidate()
@@ -221,6 +222,7 @@ report 5407617 "Order Analysis"
                     }
                     field("to Delivery Date"; DeliveryDateTo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'to Delivery Date';
 
                         trigger OnValidate()
@@ -231,6 +233,7 @@ report 5407617 "Order Analysis"
                     }
                     field("from Order Date"; OrderDateFrom_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'from Order Date';
 
                         trigger OnValidate()
@@ -241,6 +244,7 @@ report 5407617 "Order Analysis"
                     }
                     field("to Order Date"; OrderDateTo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'to Order Date';
 
                         trigger OnValidate()
@@ -255,6 +259,7 @@ report 5407617 "Order Analysis"
                     Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
                         Editable = true;
                         HideValue = false;
@@ -278,6 +283,7 @@ report 5407617 "Order Analysis"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -299,6 +305,7 @@ report 5407617 "Order Analysis"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -320,6 +327,7 @@ report 5407617 "Order Analysis"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -341,6 +349,7 @@ report 5407617 "Order Analysis"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -362,6 +371,7 @@ report 5407617 "Order Analysis"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -383,6 +393,7 @@ report 5407617 "Order Analysis"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -404,6 +415,7 @@ report 5407617 "Order Analysis"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -425,6 +437,7 @@ report 5407617 "Order Analysis"
                     }
                     field("Order Type"; OrderTypeFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Order Type';
 
                         trigger OnLookup(var Text: Text): Boolean

@@ -17,27 +17,41 @@ page 5079248 "Gratification Lines Subform"
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Contact No."; "Contact No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Contact No.';
                 }
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                 }
                 field(City; City)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the City.';
                     Visible = false;
                 }
                 field("No. of Detail Lines"; "No. of Detail Lines")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Detail Lines.';
                     BlankZero = true;
                 }
                 field("Sales (LCY)"; "Sales (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales (LCY).';
                 }
                 field("Gratification %"; "Gratification %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gratification %.';
                     BlankZero = true;
 
                     trigger OnValidate()
@@ -47,6 +61,8 @@ page 5079248 "Gratification Lines Subform"
                 }
                 field("Gratification Amount (LCY)"; "Gratification Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gratification Amount (LCY).';
                     BlankZero = true;
 
                     trigger OnValidate()
@@ -56,16 +72,24 @@ page 5079248 "Gratification Lines Subform"
                 }
                 field("Calculated Gratification %"; "Calculated Gratification %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculated Gratification %.';
                 }
                 field("Calculated Grat. Amount (LCY)"; "Calculated Grat. Amount (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
                 field("Given Gratification (Expected)"; "Given Gratification (Expected)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Given Gratification (Expected).';
                     Editable = false;
                 }
                 field("Given Gratification (Actual)"; "Given Gratification (Actual)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Given Gratification (Actual).';
                     Editable = false;
                 }
             }
@@ -78,7 +102,9 @@ page 5079248 "Gratification Lines Subform"
         {
             action("Detail Lines")
             {
+                ApplicationArea = All;
                 Caption = 'Detail Lines';
+                Tooltip = 'Detail Lines';
                 Image = EntriesList;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -88,7 +114,9 @@ page 5079248 "Gratification Lines Subform"
             }
             action("Recalc Gratification")
             {
+                ApplicationArea = All;
                 Caption = 'Recalc Gratification';
+                Tooltip = 'Recalc Gratification';
                 Image = Recalculate;
                 Promoted = true;
                 PromotedCategory = Process;

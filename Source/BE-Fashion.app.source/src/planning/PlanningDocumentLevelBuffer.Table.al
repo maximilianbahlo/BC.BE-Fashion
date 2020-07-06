@@ -8,31 +8,38 @@ table 5138645 "Planning Document Level Buffer"
     {
         field(1; "Planning Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Planning Document No.';
             TableRelation = "Planning Document";
         }
         field(2; "Planning Document Level"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Planning Document Level';
         }
         field(1000; "Index Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Index Code';
         }
         field(1001; "Index Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Index Description';
         }
         field(1003; Percentage; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Percentage';
         }
         field(1007; Active; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Active';
         }
         field(1008; Weight; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Weight';
 
             trigger OnValidate()

@@ -5,7 +5,7 @@ codeunit 5232636 "C5777_WhseValidSrcLine_EH"
     begin
     end;
 	
-	[EventSubscriber(ObjectType::Codeunit, 5777, 'OnBeforeVerifyFieldNotChanged', '', false, false)]
+	[EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Validate Source Line", 'OnBeforeVerifyFieldNotChanged', '', false, false)]
     local procedure OnBeforeVerifyFieldNotChanged_FN(NewRecRef: RecordRef; OldRecRef: RecordRef; FieldNumber: Integer; var IsHandled: Boolean)
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";

@@ -9,15 +9,18 @@ table 5079278 "Branch Ranking Lines"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(3; Ranking; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ranking';
 
             trigger OnValidate()
@@ -27,31 +30,37 @@ table 5079278 "Branch Ranking Lines"
         }
         field(4; "Share %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Share %';
             DecimalPlaces = 5 : 5;
             Editable = false;
         }
         field(5; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(6; Category; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Category';
             OptionCaption = ' ,F,A,B,L,E,D';
             OptionMembers = " ",F,A,B,L,E,D;
         }
         field(7; "Direct Shipment"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Direct Shipment';
             Description = 'Feld für die Verteilung';
         }
         field(8; "Last Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Document No.';
         }
         field(9; Name; Text[100])
         {
+
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Name';
             Editable = false;
@@ -59,10 +68,12 @@ table 5079278 "Branch Ranking Lines"
         }
         field(11; Sequence; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
         field(100; "Location Active"; Boolean)
         {
+
             CalcFormula = Lookup (Location.Active WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Activ';
             Description = 'MTH 29.06.15';

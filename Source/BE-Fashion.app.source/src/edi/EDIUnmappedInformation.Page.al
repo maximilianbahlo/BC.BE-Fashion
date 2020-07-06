@@ -13,6 +13,8 @@ page 5407763 "EDI Unmapped Information"
             {
                 field("Unmapped Item Category"; UnmappedItemCategory_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Unmapped Item Categories.';
                     Caption = 'Unmapped Item Categories';
                     LookupPageID = "EDI Item Category Conversion";
                     TableRelation = "EDI Item Category Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
@@ -20,6 +22,8 @@ page 5407763 "EDI Unmapped Information"
                 }
                 field("Unmapped Sizes"; UnmappedSizes_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Unmapped Sizes.';
                     Caption = 'Unmapped Sizes';
                     LookupPageID = "EDI Size Conversion";
                     TableRelation = "EDI Size Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
@@ -27,6 +31,8 @@ page 5407763 "EDI Unmapped Information"
                 }
                 field("Unmapped Seasons"; UnmappedSeasons_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Unmapped Seasons.';
                     Caption = 'Unmapped Seasons';
                     LookupPageID = "EDI Season Conversion";
                     TableRelation = "EDI Season Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
@@ -34,6 +40,8 @@ page 5407763 "EDI Unmapped Information"
                 }
                 field("Unmapped Brands"; UnmappedBrands_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Unmapped Brands.';
                     Caption = 'Unmapped Brands';
                     LookupPageID = "EDI Brand Conversion";
                     TableRelation = "EDI Brand Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
@@ -41,6 +49,8 @@ page 5407763 "EDI Unmapped Information"
                 }
                 field("Unmapped Colours"; UnmappedColours_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Unmapped Colours.';
                     Caption = 'Unmapped Colours';
                     LookupPageID = "EDI Colour Conversion";
                     TableRelation = "EDI Colour Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),

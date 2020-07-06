@@ -8,9 +8,11 @@ table 5407597 "Quality Check Rating"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

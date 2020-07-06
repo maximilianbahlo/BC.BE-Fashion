@@ -6,16 +6,19 @@ table 5232607 "IC Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(20; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             Editable = false;
             FieldClass = FlowFilter;
         }
         field(100; "No. of IC Sales Orders"; Integer)
         {
+
             CalcFormula = Count ("Sales Header" WHERE("IC Source Company" = FILTER(<> ''),
                                                       "Posting Date" = FIELD("Date Filter")));
             Caption = 'No. of IC Sales Orders';
@@ -24,6 +27,7 @@ table 5232607 "IC Cue"
         }
         field(101; "No. of IC Purch Orders"; Integer)
         {
+
             CalcFormula = Count ("Purchase Header" WHERE("IC Destination Company" = FILTER(<> ''),
                                                          "Posting Date" = FIELD("Date Filter")));
             Caption = 'No. of IC Purch Orders';
@@ -32,6 +36,7 @@ table 5232607 "IC Cue"
         }
         field(102; "No. of IC Inbound Transactions"; Integer)
         {
+
             CalcFormula = Count ("IC Inbox Transaction" WHERE("Posting Date" = FIELD("Date Filter")));
             Caption = 'No. of IC Inbound Transactions';
             Editable = false;
@@ -39,6 +44,7 @@ table 5232607 "IC Cue"
         }
         field(103; "No. of IC Outbound Transaction"; Integer)
         {
+
             CalcFormula = Count ("IC Outbox Transaction" WHERE("Posting Date" = FIELD("Date Filter")));
             Caption = 'No. of IC Outbound Transaction';
             Editable = false;
@@ -46,6 +52,7 @@ table 5232607 "IC Cue"
         }
         field(104; "No. of hand. IC Inb. Transac."; Integer)
         {
+
             CalcFormula = Count ("Handled IC Inbox Trans." WHERE("Posting Date" = FIELD("Date Filter")));
             Caption = 'No. of hand. IC Inb. Transac.';
             Editable = false;
@@ -53,6 +60,7 @@ table 5232607 "IC Cue"
         }
         field(105; "No. of hand. IC Outb. Transac."; Integer)
         {
+
             CalcFormula = Count ("Handled IC Outbox Trans." WHERE("Posting Date" = FIELD("Date Filter")));
             Caption = 'No. of hand. IC Outb. Transac.';
             Editable = false;

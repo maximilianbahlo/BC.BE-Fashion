@@ -17,18 +17,28 @@ page 5079370 "Order Types"
                 ShowCaption = false;
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Check Availability"; "Check Availability")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item availability will be for sales orders with this order type.';
                 }
                 field("Check Season Colours"; "Check Season Colours")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if Season Colours are checked.';
                 }
             }
         }

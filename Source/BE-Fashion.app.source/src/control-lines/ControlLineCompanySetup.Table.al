@@ -10,34 +10,41 @@ table 5232608 "Control Line Company Setup"
     {
         field(1; "Company Name"; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(10; "Show in EDI Control Center"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show in EDI Control Center';
             InitValue = true;
         }
         field(11; "Show in IC Control Center"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show in IC Control Center';
             InitValue = true;
         }
         field(12; "Show in Job Que Contol Center"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show in Job Que Contol Center';
             InitValue = true;
         }
         field(13; "Show in WWS Control Center"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show in WWS Control Center';
             InitValue = true;
         }
         field(14; "Show in POS Control Center"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show in POS Control Center';
             InitValue = true;
         }
         field(15; "Show in FICO Control Center"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show in FICO Control Center';
             Description = 'BE.Terna FL 20.03.17 - Ticket 807';
             InitValue = true;

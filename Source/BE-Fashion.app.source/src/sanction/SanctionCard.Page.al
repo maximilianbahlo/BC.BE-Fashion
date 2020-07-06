@@ -13,6 +13,8 @@ page 5407665 "Sanction Card"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Importance = Promoted;
 
                     trigger OnAssistEdit()
@@ -23,32 +25,47 @@ page 5407665 "Sanction Card"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Sanction Template No."; "Sanction Template No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sanction Template No.';
                     Caption = 'Vorlagennr.';
                 }
                 field(Comment; Comment)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Comment.';
                 }
                 field("Credit Memo created"; "Credit Memo created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a Purchase Credit Memo was created.';
                 }
                 field("Credit Memo posted"; "Credit Memo posted")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a Purchase Credit Memo was posted.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Total Amount"; "Total Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Amount.';
                 }
             }
             part(Lines; "Sanction Subform")
             {
+                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = FIELD("No.");
             }
@@ -57,22 +74,32 @@ page 5407665 "Sanction Card"
                 Caption = 'Information';
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                     Importance = Promoted;
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
                     Importance = Promoted;
                 }
                 field("Order No."; "Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Order No.';
                     Importance = Promoted;
                 }
                 field("Purchaser Code"; "Purchaser Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Code.';
                     Importance = Promoted;
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
             }
         }
@@ -80,10 +107,12 @@ page 5407665 "Sanction Card"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -98,7 +127,9 @@ page 5407665 "Sanction Card"
                 Caption = 'Functions';
                 action(Release)
                 {
+                    ApplicationArea = All;
                     Caption = 'Release';
+                    Tooltip = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -111,7 +142,9 @@ page 5407665 "Sanction Card"
                 }
                 action(Reopen)
                 {
+                    ApplicationArea = All;
                     Caption = 'Reopen';
+                    Tooltip = 'Reopen';
                     Image = ChangeStatus;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -123,7 +156,9 @@ page 5407665 "Sanction Card"
                 }
                 action(Close)
                 {
+                    ApplicationArea = All;
                     Caption = 'Close';
+                    Tooltip = 'Close';
                     Image = Close;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -135,7 +170,9 @@ page 5407665 "Sanction Card"
                 }
                 action("Create Credit Memo")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create Credit Memo';
+                    Tooltip = 'Create Credit Memo';
                     Image = CreateCreditMemo;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -152,7 +189,9 @@ page 5407665 "Sanction Card"
         {
             action("Credit Memos")
             {
+                ApplicationArea = All;
                 Caption = 'Credit Memos';
+                Tooltip = 'Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Purchase Credit Memos";
                 RunPageLink = "Document Type" = CONST("Credit Memo"),
@@ -161,7 +200,9 @@ page 5407665 "Sanction Card"
             }
             action("Posted Purch. Credit Memos")
             {
+                ApplicationArea = All;
                 Caption = 'Posted Purch. Credit Memos';
+                Tooltip = 'Posted Purch. Credit Memos';
                 Image = PostedMemo;
                 RunObject = Page "Posted Purchase Credit Memos";
                 RunPageLink = "Source Type" = CONST(5407665),

@@ -536,7 +536,7 @@ report 5079320 "Purchase - Order FN"
                         TotalAmount += "Purchase Line".Amount;
 
                         // FN TB 12.08.14 ...
-                        Clear (TempBlob_GC);
+                        Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
                         if "Purchase Line".Type = "Purchase Line".Type::Item then begin
@@ -2061,10 +2061,12 @@ report 5079320 "Purchase - Order FN"
                     Caption = 'Options';
                     field("No. of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field(ShowInternalInformation; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
 
                         trigger OnValidate()
@@ -2076,6 +2078,7 @@ report 5079320 "Purchase - Order FN"
                     }
                     field("Archive Document"; ArchiveDocument)
                     {
+                        ApplicationArea = All;
                         Caption = 'Archive Document';
 
                         trigger OnValidate()
@@ -2086,6 +2089,7 @@ report 5079320 "Purchase - Order FN"
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
 
@@ -2097,14 +2101,17 @@ report 5079320 "Purchase - Order FN"
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                     field(PrintCompanyLogo; PrintCompanyLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Company Logo';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
                         Enabled = NOT ShowInternalInfo;
 
@@ -2118,6 +2125,7 @@ report 5079320 "Purchase - Order FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -2130,6 +2138,7 @@ report 5079320 "Purchase - Order FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -2142,10 +2151,12 @@ report 5079320 "Purchase - Order FN"
                     }
                     field(PrintReferenceSize; PrintReferenceSize_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Reference Size';
                     }
                     field(PrintEpostLayout; UseEpostLayout_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
                     }
                 }

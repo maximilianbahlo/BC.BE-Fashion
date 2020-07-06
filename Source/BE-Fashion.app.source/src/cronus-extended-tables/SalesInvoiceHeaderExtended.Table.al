@@ -8,6 +8,7 @@ table 5232542 "Sales Invoice Header Extended"
     {
         field(3; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }

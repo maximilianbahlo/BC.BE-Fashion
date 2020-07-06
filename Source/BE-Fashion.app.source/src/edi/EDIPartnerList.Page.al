@@ -18,33 +18,53 @@ page 5407750 "EDI Partner List"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("No. of Vendors Assigned"; "No. of Vendors Assigned")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Vendors Assigned.';
                 }
                 field("No. of Customer Assigned"; "No. of Customer Assigned")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Customer Assigned.';
                 }
                 field("Process Type IN PRICAT"; "Process Type IN PRICAT")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the IN PRICAT Process Type.';
                 }
                 field("Process Type IN ORDRSP"; "Process Type IN ORDRSP")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the IN ORDRSP Process Type.';
                 }
                 field("Process Type IN DESADV"; "Process Type IN DESADV")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the IN DESADV Process Type.';
                 }
                 field("Process Type IN INVOIC"; "Process Type IN INVOIC")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the IN INVOIC Process Type.';
                 }
                 field("Message Sender Type"; "Message Sender Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Sender Type.';
                 }
                 field("Message Sender"; "Message Sender")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Sender.';
                 }
             }
         }
@@ -52,9 +72,11 @@ page 5407750 "EDI Partner List"
         {
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -68,7 +90,9 @@ page 5407750 "EDI Partner List"
                 Caption = 'Verarbeitungsarten (ausgehend)';
                 action("Order Types")
                 {
+                    ApplicationArea = All;
                     Caption = 'Order Types';
+                    Tooltip = 'Order Types';
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -82,7 +106,9 @@ page 5407750 "EDI Partner List"
                 Caption = 'Conversions';
                 action("Item Hierarchy Conversion")
                 {
+                    ApplicationArea = All;
                     Caption = 'Item Hierarchy Conversion';
+                    Tooltip = 'Item Hierarchy Conversion';
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Category6;
@@ -91,7 +117,9 @@ page 5407750 "EDI Partner List"
                 }
                 action("Product Group")
                 {
+                    ApplicationArea = All;
                     Caption = 'Product Group';
+                    Tooltip = 'Product Group';
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Category6;
@@ -100,7 +128,9 @@ page 5407750 "EDI Partner List"
                 }
                 action(Season)
                 {
+                    ApplicationArea = All;
                     Caption = 'Season';
+                    Tooltip = 'Season';
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Category6;
@@ -113,7 +143,9 @@ page 5407750 "EDI Partner List"
                 Caption = 'Process Types (in)';
                 action("Auftragsarten (IN ORDERS)")
                 {
+                    ApplicationArea = All;
                     Caption = 'Auftragsarten (IN ORDERS)';
+                    Tooltip = 'Process Types (IN ORDERS)';
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -123,7 +155,9 @@ page 5407750 "EDI Partner List"
                 }
                 action("Dokumentenarten (IN INVRPT)")
                 {
+                    ApplicationArea = All;
                     Caption = 'Dokumentenarten (IN INVRPT)';
+                    Tooltip = 'Document Types (IN INVRPT)';
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Category5;

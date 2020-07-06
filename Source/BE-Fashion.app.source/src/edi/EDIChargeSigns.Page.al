@@ -12,9 +12,13 @@ page 5407788 "EDI Charge Signs"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field("Charge Sign"; "Charge Sign")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Charge Sign.';
                 }
             }
         }
@@ -22,9 +26,11 @@ page 5407788 "EDI Charge Signs"
         {
             systempart(Control5079205; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079206; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

@@ -10,36 +10,50 @@ page 5407579 "Webshop Properties Selections"
         {
             field("Boolean_G[1]"; Boolean_G[1])
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Webshop Categories.';
                 Caption = 'Webshop Categories';
                 Enabled = EnabledWebshopCategory_G;
             }
             field("Boolean_G[2]"; Boolean_G[2])
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Dynamic Attributes.';
                 Caption = 'Dynamic Attributes';
                 Enabled = EnabledDynamicAttribute_G;
             }
             field("Boolean_G[3]"; Boolean_G[3])
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Free Text Attributes.';
                 Caption = 'Free Text Attributes';
                 Enabled = EnabledFreetext_G;
             }
             field("Boolean_G[4]"; Boolean_G[4])
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies if cross selling is enabled.';
                 Caption = 'Cross Selling';
                 Enabled = EnabledCrossSelling_G;
             }
             field("Boolean_G[5]"; Boolean_G[5])
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Meta Title.';
                 Caption = 'Meta Title';
                 Enabled = EnabledMetaTitle_G;
             }
             field("Boolean_G[6]"; Boolean_G[6])
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Short Description.';
                 Caption = 'Short Description';
                 Enabled = EnabledShortDescription_G;
             }
             field("Boolean_G[7]"; Boolean_G[7])
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Long Desciption.';
                 Caption = 'Long Desciption';
                 Enabled = EnabledLongDescription_G;
             }

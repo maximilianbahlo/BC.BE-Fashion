@@ -13,22 +13,32 @@ page 5232675 "Quality Check Type Criterias"
             {
                 field("Quality Check Type"; "Quality Check Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quality Check Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Quality Check Criteria"; "Quality Check Criteria")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quality Check Criteria.';
                 }
                 field("Quality Check Criteria Desc."; "Quality Check Criteria Desc.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quality Check Criteria Desc.';
                 }
                 field(Sequence; Sequence)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sequence.';
                 }
             }
         }
@@ -36,9 +46,11 @@ page 5232675 "Quality Check Type Criterias"
         {
             systempart(Control5079203; Links)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079202; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }

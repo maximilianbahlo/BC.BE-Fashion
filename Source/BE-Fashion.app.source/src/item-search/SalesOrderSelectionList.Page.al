@@ -39,12 +39,15 @@ page 5407704 "Sales Order Selection List"
                 }
                 field("Prices Including VAT"; "Prices Including VAT")
                 {
+                    ApplicationArea = All;
                 }
                 field("Substitute Order"; "Substitute Order")
                 {
+                    ApplicationArea = All;
                 }
                 field("Attached to Block Order No."; "Attached to Block Order No.")
                 {
+                    ApplicationArea = All;
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
@@ -58,12 +61,15 @@ page 5407704 "Sales Order Selection List"
                 }
                 field("Order Season"; "Order Season")
                 {
+                    ApplicationArea = All;
                 }
                 field("Order Type (variable)"; "Order Type (variable)")
                 {
+                    ApplicationArea = All;
                 }
                 field("Order Date"; "Order Date")
                 {
+                    ApplicationArea = All;
                 }
                 field("External Document No."; "External Document No.")
                 {
@@ -185,6 +191,7 @@ page 5407704 "Sales Order Selection List"
                 }
                 field("Agent No."; "Agent No.")
                 {
+                    ApplicationArea = All;
                 }
                 field("Assigned User ID"; "Assigned User ID")
                 {
@@ -221,16 +228,20 @@ page 5407704 "Sales Order Selection List"
                 }
                 field("Order Quantity"; "Order Quantity")
                 {
+                    ApplicationArea = All;
                 }
                 field("Outstanding Order Quantity"; "Outstanding Order Quantity")
                 {
+                    ApplicationArea = All;
                 }
                 field("Net Outstanding Order Amount"; "Net Outstanding Order Amount")
                 {
+                    ApplicationArea = All;
                     BlankZero = true;
                 }
                 field("Block Order"; "Block Order")
                 {
+                    ApplicationArea = All;
                 }
                 field("Payment Terms Code"; "Payment Terms Code")
                 {
@@ -246,6 +257,7 @@ page 5407704 "Sales Order Selection List"
                 }
                 field("Payment Method Code"; "Payment Method Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Payment Discount %"; "Payment Discount %")
                 {
@@ -267,6 +279,7 @@ page 5407704 "Sales Order Selection List"
                 }
                 field("Collective Delivery"; "Collective Delivery")
                 {
+                    ApplicationArea = All;
                 }
 
                 field("Shipping Agent Service Code"; "Shipping Agent Service Code")
@@ -459,6 +472,7 @@ page 5407704 "Sales Order Selection List"
                 Image = Documents;
                 action("S&hipments")
                 {
+
                     ApplicationArea = Basic, Suite;
                     Caption = 'S&hipments';
                     Image = Shipment;
@@ -508,6 +522,7 @@ page 5407704 "Sales Order Selection List"
                 }
                 action("Customer Structure List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Customer Structure List';
                     Image = Hierarchy;
                     RunObject = Page "Customer Structure List";
@@ -944,7 +959,7 @@ page 5407704 "Sales Order Selection List"
         {
             action("Sales Reservation Avail.")
             {
-                ApplicationArea = Reservation;
+                ApplicationArea = All;
                 Caption = 'Sales Reservation Avail.';
                 Image = "Report";
                 Promoted = true;

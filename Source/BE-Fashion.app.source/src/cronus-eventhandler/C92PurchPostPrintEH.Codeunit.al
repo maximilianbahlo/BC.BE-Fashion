@@ -12,7 +12,7 @@ codeunit 5407765 C_92_PurchPostPrint_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 92, 'OnBeforeConfirmPost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnBeforeConfirmPost', '', false, false)]
     local procedure OnBeforeConfirmPost(var PurchaseHeader: Record "Purchase Header"; var HideDialog: Boolean; var IsHandled: Boolean)
     var
         PurchPostPrintFunctions_LC: Codeunit "Purch-Post Print Functions";
@@ -21,7 +21,7 @@ codeunit 5407765 C_92_PurchPostPrint_EH
         PurchPostPrintFunctions_LC.PurchPostPrint_FN(PurchaseHeader, HideDialog, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 92, 'OnBeforeGetReport', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post + Print", 'OnBeforeGetReport', '', false, false)]
     local procedure OnBeforeGetReport(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         PurchPostPrintFunctions_LC: Codeunit "Purch-Post Print Functions";

@@ -10,9 +10,11 @@ table 5407571 "HTTP Request Command"
     {
         field(1; Request; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(2; "Request Command"; Text[250])
         {
+            DataClassification = CustomerContent;
         }
     }
 

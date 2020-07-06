@@ -21,253 +21,341 @@ page 5079369 "Create Variants View"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Create Variant Size 1"; "Create Variant Size 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 1.';
                     CaptionClass = GetCaptionClassValue(1);
                 }
                 field("Create Variant Size 2"; "Create Variant Size 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = FieldEditable2_G;
                     Visible = FieldVisible2_G;
                 }
                 field("Create Variant Size 3"; "Create Variant Size 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = FieldEditable3_G;
                     Visible = FieldVisible3_G;
                 }
                 field("Create Variant Size 4"; "Create Variant Size 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = FieldEditable4_G;
                     Visible = FieldVisible4_G;
                 }
                 field("Create Variant Size 5"; "Create Variant Size 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = FieldEditable5_G;
                     Visible = FieldVisible5_G;
                 }
                 field("Create Variant Size 6"; "Create Variant Size 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = FieldEditable6_G;
                     Visible = FieldVisible6_G;
                 }
                 field("Create Variant Size 7"; "Create Variant Size 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = FieldEditable7_G;
                     Visible = FieldVisible7_G;
                 }
                 field("Create Variant Size 8"; "Create Variant Size 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = FieldEditable8_G;
                     Visible = FieldVisible8_G;
                 }
                 field("Create Variant Size 9"; "Create Variant Size 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = FieldEditable9_G;
                     Visible = FieldVisible9_G;
                 }
                 field("Create Variant Size 10"; "Create Variant Size 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = FieldEditable10_G;
                     Visible = FieldVisible10_G;
                 }
                 field("Create Variant Size 11"; "Create Variant Size 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = FieldEditable11_G;
                     Visible = FieldVisible11_G;
                 }
                 field("Create Variant Size 12"; "Create Variant Size 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = FieldEditable12_G;
                     Visible = FieldVisible12_G;
                 }
                 field("Create Variant Size 13"; "Create Variant Size 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = FieldEditable13_G;
                     Visible = FieldVisible13_G;
                 }
                 field("Create Variant Size 14"; "Create Variant Size 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = FieldEditable14_G;
                     Visible = FieldVisible14_G;
                 }
                 field("Create Variant Size 15"; "Create Variant Size 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = FieldEditable15_G;
                     Visible = FieldVisible15_G;
                 }
                 field("Create Variant Size 16"; "Create Variant Size 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = FieldEditable16_G;
                     Visible = FieldVisible16_G;
                 }
                 field("Create Variant Size 17"; "Create Variant Size 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = FieldEditable17_G;
                     Visible = FieldVisible17_G;
                 }
                 field("Create Variant Size 18"; "Create Variant Size 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = FieldEditable18_G;
                     Visible = FieldVisible18_G;
                 }
                 field("Create Variant Size 19"; "Create Variant Size 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = FieldEditable19_G;
                     Visible = FieldVisible19_G;
                 }
                 field("Create Variant Size 20"; "Create Variant Size 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = FieldEditable20_G;
                     Visible = FieldVisible20_G;
                 }
                 field("Create Variant Size 21"; "Create Variant Size 21")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = FieldEditable21_G;
                     Visible = FieldVisible21_G;
                 }
                 field("Create Variant Size 22"; "Create Variant Size 22")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = FieldEditable22_G;
                     Visible = FieldVisible22_G;
                 }
                 field("Create Variant Size 23"; "Create Variant Size 23")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = FieldEditable23_G;
                     Visible = FieldVisible23_G;
                 }
                 field("Create Variant Size 24"; "Create Variant Size 24")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = FieldEditable24_G;
                     Visible = FieldVisible24_G;
                 }
                 field("Create Variant Size 25"; "Create Variant Size 25")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = FieldEditable25_G;
                     Visible = FieldVisible25_G;
                 }
                 field("Create Variant Size 26"; "Create Variant Size 26")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = FieldEditable26_G;
                     Visible = FieldVisible26_G;
                 }
                 field("Create Variant Size 27"; "Create Variant Size 27")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = FieldEditable27_G;
                     Visible = FieldVisible27_G;
                 }
                 field("Create Variant Size 28"; "Create Variant Size 28")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = FieldEditable28_G;
                     Visible = FieldVisible28_G;
                 }
                 field("Create Variant Size 29"; "Create Variant Size 29")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = FieldEditable29_G;
                     Visible = FieldVisible29_G;
                 }
                 field("Create Variant Size 30"; "Create Variant Size 30")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = FieldEditable30_G;
                     Visible = FieldVisible30_G;
                 }
                 field("Create Variant Size 31"; "Create Variant Size 31")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = FieldEditable31_G;
                     Visible = FieldVisible31_G;
                 }
                 field("Create Variant Size 32"; "Create Variant Size 32")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = FieldEditable32_G;
                     Visible = FieldVisible32_G;
                 }
                 field("Create Variant Size 33"; "Create Variant Size 33")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = FieldEditable33_G;
                     Visible = FieldVisible33_G;
                 }
                 field("Create Variant Size 34"; "Create Variant Size 34")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = FieldEditable34_G;
                     Visible = FieldVisible34_G;
                 }
                 field("Create Variant Size 35"; "Create Variant Size 35")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = FieldEditable35_G;
                     Visible = FieldVisible35_G;
                 }
                 field("Create Variant Size 36"; "Create Variant Size 36")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = FieldEditable36_G;
                     Visible = FieldVisible36_G;
                 }
                 field("Create Variant Size 37"; "Create Variant Size 37")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = FieldEditable37_G;
                     Visible = FieldVisible37_G;
                 }
                 field("Create Variant Size 38"; "Create Variant Size 38")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = FieldEditable38_G;
                     Visible = FieldVisible38_G;
                 }
                 field("Create Variant Size 39"; "Create Variant Size 39")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = FieldEditable39_G;
                     Visible = FieldVisible39_G;
                 }
                 field("Create Variant Size 40"; "Create Variant Size 40")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = FieldEditable40_G;
                     Visible = FieldVisible40_G;
@@ -285,7 +373,9 @@ page 5079369 "Create Variants View"
                 Caption = 'F&unctions';
                 action("Set size run as current colour")
                 {
+                    ApplicationArea = All;
                     Caption = 'Set size run as current colour';
+                    Tooltip = 'Set size run as current colour';
                     Image = ApplyTemplate;
 
                     trigger OnAction()
@@ -295,7 +385,9 @@ page 5079369 "Create Variants View"
                 }
                 action("Update Item Variants")
                 {
+                    ApplicationArea = All;
                     Caption = 'Update Item Variants';
+                    Tooltip = 'Update Item Variants';
                     Image = Start;
                     Promoted = true;
                     PromotedCategory = Process;

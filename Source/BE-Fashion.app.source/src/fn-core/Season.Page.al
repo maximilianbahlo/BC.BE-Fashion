@@ -18,24 +18,38 @@ page 5079230 Season
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Season To Compare"; "Season To Compare")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season To Compare.';
                 }
                 field("Season Type"; "Season Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season Type.';
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("End Date"; "End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
                 field("Reduction %"; "Reduction %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reduction %.';
                 }
             }
         }
@@ -43,10 +57,12 @@ page 5079230 Season
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

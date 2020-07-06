@@ -24,6 +24,8 @@ page 5138695 "Admeas. Prod. Development"
                     ShowCaption = false;
                     field("No."; "No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -35,20 +37,28 @@ page 5138695 "Admeas. Prod. Development"
                     }
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Size Run"; "Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field(Description; Description)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
                     field("Admeasurement Scale No."; "Admeasurement Scale No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Admeasurement Scale No.';
 
                         trigger OnValidate()
                         begin
@@ -57,10 +67,14 @@ page 5138695 "Admeas. Prod. Development"
                     }
                     field("Gradin Size Run"; "Gradin Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Gradin Size Run.';
                         Lookup = false;
                     }
                     field("Gradin Reference Size"; "Gradin Reference Size")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Gradin Reference Size.';
                     }
                 }
                 group(Control5079204)
@@ -68,32 +82,45 @@ page 5138695 "Admeas. Prod. Development"
                     ShowCaption = false;
                     field(Status; Status)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Status.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("No. of Recordings"; "No. of Recordings")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of Recordings.';
                     }
                     field("Creation Date/Time"; "Creation Date/Time")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
                     field("Created by User"; "Created by User")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creating user.';
                         Editable = false;
                     }
                     field("Last Date/Time Modified"; "Last Date/Time Modified")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
                     field("Last Modified by User"; "Last Modified by User")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the modifying user.';
                         Editable = false;
                     }
                 }
             }
             part(SubForm; "Admeas. Prod. Development Line")
             {
+                ApplicationArea = All;
                 Editable = false;
                 SubPageLink = "Document No." = FIELD("No."),
                               "Line Type" = CONST(Admeasurement);
@@ -103,6 +130,7 @@ page 5138695 "Admeas. Prod. Development"
         {
             part(Control5079200; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "Source Table" = CONST(5138689),
                               "Source Field 1" = FIELD("No."),
                               "Default Picture" = CONST(true);
@@ -110,10 +138,12 @@ page 5138695 "Admeas. Prod. Development"
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -127,7 +157,9 @@ page 5138695 "Admeas. Prod. Development"
                 Caption = 'Admeasurement Scale';
                 action("Admeasurement Scale (Model)")
                 {
+                    ApplicationArea = All;
                     Caption = 'Admeasurement Scale (Model)';
+                    Tooltip = 'Admeasurement Scale (Model)';
                     Image = ViewPage;
                     RunObject = Page "Admeasurement Scale List";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -136,14 +168,18 @@ page 5138695 "Admeas. Prod. Development"
                 }
                 action(Text)
                 {
+                    ApplicationArea = All;
                     Caption = 'Text';
+                    Tooltip = 'Text';
                     Image = Text;
                     RunObject = Page "Admeasurement Scale Text";
                     RunPageLink = "Document No." = FIELD("Admeasurement Scale No.");
                 }
                 action(Recordings)
                 {
+                    ApplicationArea = All;
                     Caption = 'Recordings';
+                    Tooltip = 'Recordings';
                     Image = Documents;
                     RunObject = Page "Admeas. Prod. Recording List";
                     RunPageLink = "Admeas. Prod. Dev. Doc. No." = FIELD("No.");
@@ -157,7 +193,9 @@ page 5138695 "Admeas. Prod. Development"
                 Caption = 'F&unctions';
                 action("&Update Overwatch")
                 {
+                    ApplicationArea = All;
                     Caption = '&Update Overwatch';
+                    Tooltip = '&Update Overwatch';
                     Image = RefreshRegister;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -170,7 +208,9 @@ page 5138695 "Admeas. Prod. Development"
                 }
                 action("New &Recording")
                 {
+                    ApplicationArea = All;
                     Caption = 'New &Recording';
+                    Tooltip = 'New &Recording';
                     Image = NewToDo;
                     Promoted = true;
                     PromotedIsBig = true;
@@ -182,7 +222,9 @@ page 5138695 "Admeas. Prod. Development"
                 }
                 action("Create New Document")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create New Document';
+                    Tooltip = 'Create New Document';
                     Image = NewDocument;
                     Promoted = true;
                     PromotedIsBig = true;
@@ -201,7 +243,9 @@ page 5138695 "Admeas. Prod. Development"
                 }
                 action(Release)
                 {
+                    ApplicationArea = All;
                     Caption = 'Release';
+                    Tooltip = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -215,7 +259,9 @@ page 5138695 "Admeas. Prod. Development"
                 }
                 action("Reset Status")
                 {
+                    ApplicationArea = All;
                     Caption = 'Reset Status';
+                    Tooltip = 'Reset Status';
                     Image = ReOpen;
                     Promoted = true;
                     PromotedCategory = Process;

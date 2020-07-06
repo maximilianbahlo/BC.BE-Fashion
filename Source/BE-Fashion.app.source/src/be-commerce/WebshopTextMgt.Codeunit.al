@@ -292,11 +292,12 @@ codeunit 5407544 "Webshop Text Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetWebshopDescription(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[20]; Code3_P: Code[20]; Language_P: Code[10]; FieldNo_P: Integer): Text[250]
+    procedure GetWebshopDescription(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[35]; Code3_P: Code[20]; Language_P: Code[10]; FieldNo_P: Integer): Text[250]
     var
         TableTranslation_LT: Record "Table Translation";
         TableIDNotDefinedErr: Label 'Tabellen ID %1 nicht definierrt.', Comment = '%1';
     begin
+        // beterna CLI 04.05.2020 #1393 Parameter Code2_P Länge geändert (Code20 => Code35)
         Clear(TableTranslation_LT);
         TableTranslation_LT.SetRange("Table ID", Database_P);
         TableTranslation_LT.SetRange("Field No.", FieldNo_P);
@@ -374,19 +375,20 @@ codeunit 5407544 "Webshop Text Mgt."
                 end;
 
             else
-                Error(StrSubstNo(TableIDNotDefinedErr, Database_P));
+                Error(TableIDNotDefinedErr, Database_P);
         end;
         if TableTranslation_LT.FindFirst() then
             exit(TableTranslation_LT.Text);
     end;
 
     [Scope('OnPrem')]
-    procedure LookUpWebshopDescription(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[20]; Code3_P: Code[20]; Language_P: Code[10]; LookUpdMode_P: Boolean; Editable_P: Boolean; FieldNo_P: Integer)
+    procedure LookUpWebshopDescription(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[35]; Code3_P: Code[20]; Language_P: Code[10]; LookUpdMode_P: Boolean; Editable_P: Boolean; FieldNo_P: Integer)
     var
         TableTranslation_LT: Record "Table Translation";
         TableTranslations_LP: Page "Table Translations";
         TableIdNotDefinedErr: Label 'Table ID %1 not defined.', Comment = '%1';
     begin
+        // beterna CLI 04.05.2020 #1393 Parameter Code2_P Länge geändert (Code20 => Code35)
         Clear(TableTranslation_LT);
         TableTranslation_LT.SetRange("Table ID", Database_P);
         TableTranslation_LT.SetRange("Field No.", FieldNo_P);
@@ -463,7 +465,7 @@ codeunit 5407544 "Webshop Text Mgt."
                     TableTranslation_LT.SetRange("Line Type", TableTranslation_LT."Line Type"::"Table ID");
                 end;
             else
-                Error(StrSubstNo(TableIdNotDefinedErr, Database_P));
+                Error(TableIdNotDefinedErr, Database_P);
 
         end;
 
@@ -475,11 +477,12 @@ codeunit 5407544 "Webshop Text Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure DeleteWebshopDescriptions(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[20]; Code3_P: Code[20]; Language_P: Code[10])
+    procedure DeleteWebshopDescriptions(Database_P: Integer; Code1_P: Code[20]; Code2_P: Code[35]; Code3_P: Code[20]; Language_P: Code[10])
     var
         TableTranslation_LT: Record "Table Translation";
         TableIdNotDefinedErr: Label 'Table ID %1 not defined.', Comment = '%1';
     begin
+        // beterna CLI 04.05.2020 #1393 Parameter Code2_P Länge geändert (Code20 => Code35)
         Clear(TableTranslation_LT);
         TableTranslation_LT.SetRange("Table ID", Database_P);
 
@@ -556,7 +559,7 @@ codeunit 5407544 "Webshop Text Mgt."
                 end;
 
             else
-                Error(StrSubstNo(TableIdNotDefinedErr, Database_P));
+                Error(TableIdNotDefinedErr, Database_P);
         end;
 
         if (TableTranslation_LT.GetFilters() <> '') and (not TableTranslation_LT.IsEmpty()) then
@@ -564,12 +567,13 @@ codeunit 5407544 "Webshop Text Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CopyWebshopDescriptions(SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[20]; SourceCode3_P: Code[20]; SourceLanguage_P: Code[10]; DestinationType_P: Integer; DestinationCode1_P: Code[20]; DestinationCode2_P: Code[20]; DestinationCode3_P: Code[20])
+    procedure CopyWebshopDescriptions(SourceType_P: Integer; SourceCode1_P: Code[20]; SourceCode2_P: Code[35]; SourceCode3_P: Code[20]; SourceLanguage_P: Code[10]; DestinationType_P: Integer; DestinationCode1_P: Code[20]; DestinationCode2_P: Code[35]; DestinationCode3_P: Code[20])
     var
         TableTranslation_LT: Record "Table Translation";
         TableTranslation2_LT: Record "Table Translation";
         TableIdNotDefinedErr: Label 'Table ID %1 not defined.', Comment = '%1';
     begin
+        // beterna CLI 04.05.2020 #1393 Parameter SourceCode2_P und DestinationCode2 Länge geändert (Code20 => Code35)
         Clear(TableTranslation_LT);
         TableTranslation_LT.SetRange("Table ID", SourceType_P);
 
@@ -646,7 +650,7 @@ codeunit 5407544 "Webshop Text Mgt."
                 end;
 
             else
-                Error(StrSubstNo(TableIdNotDefinedErr, SourceType_P));
+                Error(TableIdNotDefinedErr, SourceType_P);
         end;
 
         if not TableTranslation_LT.IsEmpty() then begin

@@ -5,7 +5,7 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7310, 'OnBeforeRelease', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnBeforeRelease', '', false, false)]
     local procedure OnBeforeRelease_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
@@ -25,7 +25,7 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
         WhseShipmentReleFunctions_LC.CheckPrepaymentNecessary(WarehouseShipmentHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7310, 'OnAfterRelease', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnAfterRelease', '', false, false)]
     local procedure OnAfterRelease_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         WhseShipmentReleFunctions_LC: Codeunit "Whse.-Shipment Rele. Functions";
@@ -38,7 +38,7 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
         WhseShipmentReleFunctions_LC.SendEdiOUTDocuments_FN(WarehouseShipmentHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7310, 'OnBeforeReopen', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnBeforeReopen', '', false, false)]
     local procedure OnBeforeReopen_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         WhseShipmentReleFunctions_LC: Codeunit "Whse.-Shipment Rele. Functions";
@@ -48,7 +48,7 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
         WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(WarehouseShipmentHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7310, 'OnAfterReopen', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnAfterReopen', '', false, false)]
     local procedure OnAfterReopen_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         WhseShipmentReleFunctions_LC: Codeunit "Whse.-Shipment Rele. Functions";

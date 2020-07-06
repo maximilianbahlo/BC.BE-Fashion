@@ -48,13 +48,13 @@ codeunit 5079448 "Document Print Functions"
         // beterna CLI 10.05.19 aus COD229 kopiert
         case PurchHeader_PT."Document Type" of
             PurchHeader_PT."Document Type"::Quote:
-                exit(ReportSelections_LT.Usage::"P.Quote");
+                exit(ReportSelections_LT.Usage::"P.Quote".AsInteger());
             PurchHeader_PT."Document Type"::"Blanket Order":
-                exit(ReportSelections_LT.Usage::"P.Blanket");
+                exit(ReportSelections_LT.Usage::"P.Blanket".AsInteger());
             PurchHeader_PT."Document Type"::Order:
-                exit(ReportSelections_LT.Usage::"P.Order");
+                exit(ReportSelections_LT.Usage::"P.Order".AsInteger());
             PurchHeader_PT."Document Type"::"Return Order":
-                exit(ReportSelections_LT.Usage::"P.Return");
+                exit(ReportSelections_LT.Usage::"P.Return".AsInteger());
             else
                 Error('');
         end;

@@ -24,12 +24,16 @@ page 5138653 "Planning View"
                 ShowCaption = false;
                 field("Level Text"; LevelText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Level Text.';
                     Caption = 'Level:';
                     Editable = false;
                     Width = 1200;
                 }
                 field("Filter Text"; FilterText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Filter Text.';
                     AssistEdit = false;
                     Caption = 'Filters:';
                     Editable = false;
@@ -37,6 +41,8 @@ page 5138653 "Planning View"
                 }
                 field("Fixed Block"; FixedBlock_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fixed Block.';
                     Caption = 'Calculate';
 
                     trigger OnValidate()
@@ -46,6 +52,8 @@ page 5138653 "Planning View"
                 }
                 field("Distribution Type"; DistributionType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Distribution Type.';
                     Caption = 'Verteilung nach';
                     OptionCaption = 'Reference Values,Planning Values,Equal,Percent';
 
@@ -63,6 +71,8 @@ page 5138653 "Planning View"
                 Visible = false;
                 field(LineInformation; LineInformation_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the LineInformation.';
                     Caption = 'Line information';
                     Editable = false;
                     Visible = false;
@@ -73,6 +83,8 @@ page 5138653 "Planning View"
                 ShowCaption = false;
                 field("Fixed"; Fixed)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fixed.';
 
                     trigger OnValidate()
                     begin
@@ -81,53 +93,71 @@ page 5138653 "Planning View"
                 }
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                     Editable = false;
                     Visible = ShowDate_G;
                 }
                 field("Date Description"; DateDescription_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date Description.';
                     Caption = 'Month';
                     Editable = false;
                     Visible = ShowDateDescription_G;
                 }
                 field(I1; DescrArray_G[1])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I1.';
                     CaptionClass = IndexCaption_G[1];
                     Editable = false;
                     Visible = I1Visible_G;
                 }
                 field(I2; DescrArray_G[2])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I2.';
                     CaptionClass = IndexCaption_G[2];
                     Editable = false;
                     Visible = I2Visible_G;
                 }
                 field(I3; DescrArray_G[3])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I3.';
                     CaptionClass = IndexCaption_G[3];
                     Editable = false;
                     Visible = I3Visible_G;
                 }
                 field(I4; DescrArray_G[4])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I4.';
                     CaptionClass = IndexCaption_G[4];
                     Editable = false;
                     Visible = I4Visible_G;
                 }
                 field(I5; DescrArray_G[5])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I5.';
                     CaptionClass = IndexCaption_G[5];
                     Editable = false;
                     Visible = I5Visible_G;
                 }
                 field(I6; DescrArray_G[6])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the I6.';
                     CaptionClass = IndexCaption_G[6];
                     Editable = false;
                     Visible = I6Visible_G;
                 }
                 field("Ref. Sales Amount"; "Ref. Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Amount.';
                     Caption = 'Sales Prev. Year';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -135,6 +165,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sales Percentage"; "Ref. Sales Percentage")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Percentage.';
                     Caption = 'Ref. Sales Percentage';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -142,6 +174,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Calc. Sales %"; "Ref. Calc. Sales %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Sales %.';
                     Caption = 'Calc. Prev. Year %';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -149,6 +183,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Cost of Sales"; "Ref. Cost of Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost of Sales.';
                     Caption = 'Purchase Previous Year';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -156,6 +192,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Amount"; "Plan Sales Amount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable027_G;
                     StyleExpr = LineChangedStyle_G;
@@ -169,6 +207,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Percentage"; "Plan Sales Percentage")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Percentage.';
                     Caption = 'Plan Sales Percentage';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable027_G;
@@ -183,6 +223,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Calc. Sales %"; "Plan Calc. Sales %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Sales %.';
                     Caption = 'Calc. Plan %';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable037_G;
@@ -191,6 +233,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Cost of Sales"; "Plan Cost of Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost of Sales.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable033_G;
                     StyleExpr = LineChangedStyle_G;
@@ -204,6 +248,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sal. Am. Difference %"; "Plan Sal. Am. Difference %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sal. Am. Difference %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable025_G;
                     StyleExpr = LineChangedStyle_G;
@@ -217,6 +263,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sal. Am. incl. Discount"; "Ref. Sal. Am. incl. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sal. Am. incl. Discount.';
                     CaptionClass = CaptionArray_G[3];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -224,6 +272,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sal. Am. incl. Discount"; "Plan Sal. Am. incl. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sal. Am. incl. Discount.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable026_G;
                     StyleExpr = LineChangedStyle_G;
@@ -231,6 +281,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sales Discount"; "Ref. Sales Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Discount.';
                     CaptionClass = CaptionArray_G[4];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -238,6 +290,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Discount"; "Plan Sales Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Discount.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable023_G;
                     StyleExpr = LineChangedStyle_G;
@@ -245,6 +299,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sales Discount %"; "Ref. Sales Discount %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Discount %.';
                     CaptionClass = CaptionArray_G[5];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -252,6 +308,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Discount %"; "Plan Sales Discount %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Discount %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable024_G;
                     StyleExpr = LineChangedStyle_G;
@@ -265,6 +323,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sales Init. Inv."; "Ref. Sales Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Init. Inv.';
                     CaptionClass = CaptionArray_G[6];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -272,6 +332,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Init. Inv."; "Plan Sales Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable020_G;
                     StyleExpr = LineChangedStyle_G;
@@ -285,6 +347,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sales Closing Inv."; "Ref. Sales Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Closing Inv.';
                     CaptionClass = CaptionArray_G[7];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -292,6 +356,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Closing Inv."; "Plan Sales Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable019_G;
                     StyleExpr = LineChangedStyle_G;
@@ -305,6 +371,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sales Inv. Change"; "Ref. Sales Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Inv. Change.';
                     CaptionClass = CaptionArray_G[8];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -312,6 +380,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Inv. Change"; "Plan Sales Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable018_G;
                     StyleExpr = LineChangedStyle_G;
@@ -319,6 +389,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Gross Sales Pr. Reduction"; "Ref. Gross Sales Pr. Reduction")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Gross Sales Pr. Reduction.';
                     CaptionClass = CaptionArray_G[9];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -326,6 +398,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Gross Sales Pr. Reduction"; "Plan Gross Sales Pr. Reduction")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Gross Sales Pr. Reduction.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable021_G;
                     StyleExpr = LineChangedStyle_G;
@@ -339,6 +413,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sales Am. Purchase"; "Ref. Sales Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Am. Purchase.';
                     CaptionClass = CaptionArray_G[11];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -346,6 +422,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Am. Purchase"; "Plan Sales Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable022_G;
                     StyleExpr = LineChangedStyle_G;
@@ -359,6 +437,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Sales Avg. Inv."; "Ref. Sales Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Sales Avg. Inv.';
                     CaptionClass = CaptionArray_G[12];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -366,6 +446,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Sales Avg. Inv."; "Plan Sales Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Sales Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable028_G;
                     StyleExpr = LineChangedStyle_G;
@@ -373,6 +455,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Qty. Sale"; "Ref. Qty. Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Sale.';
                     CaptionClass = CaptionArray_G[13];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -380,6 +464,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Qty. Sale"; "Plan Qty. Sale")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Sale.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable002_G;
                     StyleExpr = LineChangedStyle_G;
@@ -393,6 +479,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Qty. Sale Diff. %"; "Plan Qty. Sale Diff. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Sale Diff. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable001_G;
                     StyleExpr = LineChangedStyle_G;
@@ -406,6 +494,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Qty. Init. Inv."; "Ref. Qty. Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Init. Inv.';
                     CaptionClass = CaptionArray_G[15];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -413,6 +503,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Qty. Init. Inv."; "Plan Qty. Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable004_G;
                     StyleExpr = LineChangedStyle_G;
@@ -426,6 +518,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Qty. Closing Inv."; "Ref. Qty. Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Closing Inv.';
                     CaptionClass = CaptionArray_G[16];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -433,6 +527,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Qty. Closing Inv."; "Plan Qty. Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable005_G;
                     StyleExpr = LineChangedStyle_G;
@@ -446,6 +542,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Qty. Inv. Change"; "Ref. Qty. Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Inv. Change.';
                     CaptionClass = CaptionArray_G[17];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -453,6 +551,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Qty. Inv. Change"; "Plan Qty. Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable006_G;
                     StyleExpr = LineChangedStyle_G;
@@ -460,6 +560,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Qty. Closing Inv. %"; "Ref. Qty. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Closing Inv. %.';
                     CaptionClass = CaptionArray_G[18];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -467,6 +569,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Qty. Closing Inv. %"; "Plan Qty. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable007_G;
                     StyleExpr = LineChangedStyle_G;
@@ -480,6 +584,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Qty. Purchase"; "Ref. Qty. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Purchase.';
                     CaptionClass = CaptionArray_G[19];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -487,6 +593,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Qty. Purchase"; "Plan Qty. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable003_G;
                     StyleExpr = LineChangedStyle_G;
@@ -494,6 +602,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Qty. Avg. Inv."; "Ref. Qty. Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Qty. Avg. Inv.';
                     CaptionClass = CaptionArray_G[20];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -501,6 +611,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Qty. Avg. Inv."; "Plan Qty. Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Qty. Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable008_G;
                     StyleExpr = LineChangedStyle_G;
@@ -508,6 +620,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Cost of Sales %"; "Plan Cost of Sales %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost of Sales %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable034_G;
                     StyleExpr = LineChangedStyle_G;
@@ -515,6 +629,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Cost Init. Inv."; "Ref. Cost Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Init. Inv.';
                     CaptionClass = CaptionArray_G[23];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -522,6 +638,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Cost Init. Inv."; "Plan Cost Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable029_G;
                     StyleExpr = LineChangedStyle_G;
@@ -535,6 +653,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Cost Closing Inv."; "Ref. Cost Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Closing Inv.';
                     CaptionClass = CaptionArray_G[24];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -542,6 +662,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Cost Closing Inv."; "Plan Cost Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable030_G;
                     StyleExpr = LineChangedStyle_G;
@@ -555,6 +677,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Cost Inv. Change"; "Ref. Cost Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Inv. Change.';
                     CaptionClass = CaptionArray_G[25];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -562,6 +686,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Cost Inv. Change"; "Plan Cost Inv. Change")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable031_G;
                     StyleExpr = LineChangedStyle_G;
@@ -569,6 +695,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Cost Am. Purchase"; "Ref. Cost Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Am. Purchase.';
                     CaptionClass = CaptionArray_G[26];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -576,6 +704,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Cost Am. Purchase"; "Plan Cost Am. Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable032_G;
                     StyleExpr = LineChangedStyle_G;
@@ -589,6 +719,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Cost Avg. Inv."; "Ref. Cost Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Cost Avg. Inv.';
                     CaptionClass = CaptionArray_G[27];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -596,6 +728,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Cost Avg. Inv."; "Plan Cost Avg. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Cost Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable035_G;
                     StyleExpr = LineChangedStyle_G;
@@ -603,6 +737,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. S.Price Sales"; "Ref. S.Price Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price Sales.';
                     CaptionClass = CaptionArray_G[28];
                     DecimalPlaces = 2 : 2;
                     Editable = false;
@@ -610,118 +746,158 @@ page 5138653 "Planning View"
                 }
                 field("Plan S.Price Sales"; "Plan S.Price Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price Sales.';
                     Editable = Editable009_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible027_G;
                 }
                 field("Ref. S.Price incl. Discount"; "Ref. S.Price incl. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price incl. Discount.';
                     CaptionClass = CaptionArray_G[29];
                     Editable = false;
                     Visible = Visible066_G;
                 }
                 field("Plan S.Price incl. Discount"; "Plan S.Price incl. Discount")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price incl. Discount.';
                     Editable = Editable010_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible028_G;
                 }
                 field("Ref. S.Price Purchase"; "Ref. S.Price Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price Purchase.';
                     CaptionClass = CaptionArray_G[30];
                     Editable = false;
                     Visible = Visible067_G;
                 }
                 field("Plan S.Price Purchase"; "Plan S.Price Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price Purchase.';
                     Editable = Editable011_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible029_G;
                 }
                 field("Ref. S.Price Init. Inv."; "Ref. S.Price Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price Init. Inv.';
                     CaptionClass = CaptionArray_G[31];
                     Editable = false;
                     Visible = Visible068_G;
                 }
                 field("Plan S.Price Init. Inv."; "Plan S.Price Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price Init. Inv.';
                     Editable = Editable012_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible030_G;
                 }
                 field("Ref. S.Price Closing Inv."; "Ref. S.Price Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. S.Price Closing Inv.';
                     CaptionClass = CaptionArray_G[32];
                     Editable = false;
                     Visible = Visible069_G;
                 }
                 field("Plan S.Price Closing Inv."; "Plan S.Price Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan S.Price Closing Inv.';
                     Editable = Editable013_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible031_G;
                 }
                 field("Ref. P.Price Sales"; "Ref. P.Price Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. P.Price Sales.';
                     CaptionClass = CaptionArray_G[33];
                     Editable = false;
                     Visible = Visible070_G;
                 }
                 field("Plan P.Price Sales"; "Plan P.Price Sales")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan P.Price Sales.';
                     Editable = Editable017_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible032_G;
                 }
                 field("Ref. P.Price Purchase"; "Ref. P.Price Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. P.Price Purchase.';
                     CaptionClass = CaptionArray_G[34];
                     Editable = false;
                     Visible = Visible071_G;
                 }
                 field("Plan P.Price Purchase"; "Plan P.Price Purchase")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan P.Price Purchase.';
                     Editable = Editable016_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible033_G;
                 }
                 field("Ref. P.Price Init. Inv."; "Ref. P.Price Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. P.Price Init. Inv.';
                     CaptionClass = CaptionArray_G[35];
                     Editable = false;
                     Visible = Visible072_G;
                 }
                 field("Plan P.Price Init. Inv."; "Plan P.Price Init. Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan P.Price Init. Inv.';
                     Editable = Editable014_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible034_G;
                 }
                 field("Ref. P.Price Closing Inv."; "Ref. P.Price Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. P.Price Closing Inv.';
                     CaptionClass = CaptionArray_G[36];
                     Editable = false;
                     Visible = Visible073_G;
                 }
                 field("Plan P.Price Closing Inv."; "Plan P.Price Closing Inv.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan P.Price Closing Inv.';
                     Editable = Editable015_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible035_G;
                 }
                 field("Ref. Inv. Turnover"; "Ref. Inv. Turnover")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Inv. Turnover.';
                     CaptionClass = CaptionArray_G[37];
                     Editable = false;
                     Visible = Visible074_G;
                 }
                 field("Plan Inv. Turnover"; "Plan Inv. Turnover")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Inv. Turnover.';
                     Visible = Visible036_G;
                 }
                 field("Ref. Calc. Sales incl. Disc. %"; "Ref. Calc. Sales incl. Disc. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
                     CaptionClass = CaptionArray_G[39];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -729,6 +905,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Calc. Sales incl. Disc. %"; "Plan Calc. Sales incl. Disc. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Sales incl. Disc. %.';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable036_G;
                     StyleExpr = LineChangedStyle_G;
@@ -736,6 +914,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Calc. Purchase %"; "Ref. Calc. Purchase %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Purchase %.';
                     CaptionClass = CaptionArray_G[40];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -743,6 +923,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Calc. Purchase %"; "Plan Calc. Purchase %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Purchase %.';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable039_G;
                     StyleExpr = LineChangedStyle_G;
@@ -750,6 +932,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Calc. Init. Inv. %"; "Ref. Calc. Init. Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Init. Inv. %.';
                     CaptionClass = CaptionArray_G[41];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -757,6 +941,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Calc. Init. Inv. %"; "Plan Calc. Init. Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Init. Inv. %.';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable038_G;
                     StyleExpr = LineChangedStyle_G;
@@ -764,6 +950,8 @@ page 5138653 "Planning View"
                 }
                 field("Ref. Calc. Closing Inv. %"; "Ref. Calc. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ref. Calc. Closing Inv. %.';
                     CaptionClass = CaptionArray_G[42];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -771,6 +959,8 @@ page 5138653 "Planning View"
                 }
                 field("Plan Calc. Closing Inv. %"; "Plan Calc. Closing Inv. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Plan Calc. Closing Inv. %.';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable040_G;
                     StyleExpr = LineChangedStyle_G;
@@ -782,6 +972,7 @@ page 5138653 "Planning View"
                 Caption = 'Total';
                 part(TotalSubform; "Planning View Subpage")
                 {
+                    ApplicationArea = All;
                 }
             }
         }
@@ -789,10 +980,12 @@ page 5138653 "Planning View"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -807,7 +1000,9 @@ page 5138653 "Planning View"
                 Caption = 'Planning';
                 action(ShowCard)
                 {
+                    ApplicationArea = All;
                     Caption = 'Card';
+                    Tooltip = 'Card';
                     Image = EditLines;
                     ShortCutKey = 'Shift+F7';
 
@@ -822,6 +1017,7 @@ page 5138653 "Planning View"
         {
             action(LevelUp)
             {
+                ApplicationArea = All;
                 Caption = 'Level up';
                 Ellipsis = false;
                 Enabled = LevelUpEnable_G;
@@ -838,6 +1034,7 @@ page 5138653 "Planning View"
             }
             action(LevelDown)
             {
+                ApplicationArea = All;
                 Caption = 'Level down';
                 Enabled = LevelDownEnable_G;
                 Image = MoveDown;
@@ -853,7 +1050,9 @@ page 5138653 "Planning View"
             }
             action(ShowDateLevel)
             {
+                ApplicationArea = All;
                 Caption = 'Show Date Level';
+                Tooltip = 'Show Date Level';
                 Enabled = DocHasDateLevel_G;
                 Image = Calendar;
                 Promoted = true;
@@ -868,7 +1067,9 @@ page 5138653 "Planning View"
             }
             action(ChangeFilters)
             {
+                ApplicationArea = All;
                 Caption = 'Edit Filters';
+                Tooltip = 'Edit Filters';
                 Enabled = PrevNextEnabled_G;
                 Image = EditFilter;
                 Promoted = true;
@@ -883,7 +1084,9 @@ page 5138653 "Planning View"
             }
             action(Previous)
             {
+                ApplicationArea = All;
                 Caption = '&Previous';
+                Tooltip = '&Previous';
                 Enabled = PrevNextEnabled_G;
                 Image = PreviousRecord;
                 Promoted = true;
@@ -897,7 +1100,9 @@ page 5138653 "Planning View"
             }
             action(Next)
             {
+                ApplicationArea = All;
                 Caption = '&Next';
+                Tooltip = '&Next';
                 Enabled = PrevNextEnabled_G;
                 Image = NextRecord;
                 Promoted = true;
@@ -911,7 +1116,9 @@ page 5138653 "Planning View"
             }
             action(DefaultSorting)
             {
+                ApplicationArea = All;
                 Caption = 'Standardsortierung';
+                Tooltip = 'Standardsortierung';
                 Image = SetPriorities;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -927,7 +1134,9 @@ page 5138653 "Planning View"
                 Caption = 'F&unctions';
                 action(TopDown)
                 {
+                    ApplicationArea = All;
                     Caption = 'Top Down';
+                    Tooltip = 'Top Down';
                     Image = ExplodeBOM;
                     Promoted = true;
                     PromotedIsBig = true;
@@ -940,7 +1149,9 @@ page 5138653 "Planning View"
                 }
                 action("Layout")
                 {
+                    ApplicationArea = All;
                     Caption = 'Layout';
+                    Tooltip = 'Layout';
                     Image = SetupColumns;
 
                     trigger OnAction()
@@ -950,7 +1161,9 @@ page 5138653 "Planning View"
                 }
                 // action(Print)
                 // {
+                //    ApplicationArea = All;
                 //     Caption = 'Print Planning Data';
+                // Tooltip = 'Print Planning Data';
                 //     Enabled = false;
                 //     Image = PrintDocument;
 
@@ -963,7 +1176,9 @@ page 5138653 "Planning View"
                 // }
                 action(CalcReferenceValues)
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate Reference Values';
+                    Tooltip = 'Calculate Reference Values';
                     Image = Statistics;
                     ShortCutKey = 'Ctrl+G';
 
@@ -974,7 +1189,9 @@ page 5138653 "Planning View"
                 }
                 action(CopyValuesInDocument)
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy planning values';
+                    Tooltip = 'Copy planning values';
                     Image = CopyBudget;
 
                     trigger OnAction()
@@ -984,7 +1201,9 @@ page 5138653 "Planning View"
                 }
                 action(ImportPlanningValuesFromDoc)
                 {
+                    ApplicationArea = All;
                     Caption = 'Import Planning Values from Document ...';
+                    Tooltip = 'Import Planning Values from Document ...';
                     Enabled = false;
                     Image = Import;
                     ShortCutKey = 'Ctrl+B';

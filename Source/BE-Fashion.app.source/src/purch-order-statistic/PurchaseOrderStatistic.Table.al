@@ -16,208 +16,248 @@ table 5079410 "Purchase Order Statistic"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
-        field(10; "Document Type"; Option)
+        field(10; "Document Type"; Enum "Purchase Document Type")
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
-            OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';
-            OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order";
         }
         field(11; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = FIELD("Document Type"));
         }
         field(12; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = Item;
         }
         field(13; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
         }
         field(14; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
         }
         field(50; "Buy-from Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             Editable = false;
             TableRelation = Vendor;
         }
-        field(51; "Buy-from Vendor Name"; Text[50])
+        field(51; "Buy-from Vendor Name"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor Name';
         }
         field(52; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
         }
         field(53; Brand; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = Brand;
         }
-        field(55; "Item Description"; Text[50])
+        field(55; "Item Description"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Description';
             Description = 'USC 17.07.14 Text30 => Text50';
         }
         field(56; "Colour Description"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
         }
         field(57; "No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
         }
         field(63; "Expected Receipt Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Expected Receipt Date';
         }
         field(69; "Shipping Agent Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
         }
         field(70; "Shipping Agent Service Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
         }
         field(71; "Shipping Time"; DateFormula)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Time';
         }
         field(73; "Order Season"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Season';
             TableRelation = Season;
         }
         field(74; "Order Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Date';
         }
-        field(80; Status; Option)
+        field(80; Status; Enum "Purchase Document Status")
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
-            OptionCaption = 'Open,Released,Pending Approval,Pending Prepayment';
-            OptionMembers = Open,Released,"Pending Approval","Pending Prepayment";
         }
         field(100; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity';
         }
         field(101; "Quantity Canceled"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity Canceled';
         }
         field(102; "Quantity Shipped"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity Shipped';
         }
         field(103; "Quantity Invoiced"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity Invoiced';
         }
         field(104; "Quantity in Whs. Receipt"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity in Whs. Shipment';
         }
         field(105; "Quantity Outst. Order"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity Outst. Order';
         }
         field(106; "Quantity received"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity received';
         }
         field(107; "Original Quantity"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Original Quantity';
         }
         field(120; "Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY)';
         }
         field(121; "Amount (LCY) Canceled"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) Canceled';
         }
         field(122; "Amount (LCY) Shipped"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) Shipped';
         }
         field(123; "Amount (LCY) Invoiced"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) Invoiced';
         }
         field(124; "Amount (LCY) in Whs. Receipt"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) in Whs. Receipt';
         }
         field(125; "Amount (LCY) Outst. Order"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) Outst. Order';
         }
         field(126; "Amount (LCY) received"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) received';
         }
         field(1000; "Buy-from Vendor No. Filter"; Code[50])
         {
+
             Caption = 'Sell-to Customer No. Filter';
             FieldClass = FlowFilter;
         }
         field(1001; "Location Code Filter"; Code[50])
         {
+
             Caption = 'Location Code Filter';
             FieldClass = FlowFilter;
         }
         field(1002; "Order Type (var.) Filter"; Code[50])
         {
+
             Caption = 'Order Type (variable) Filter';
             FieldClass = FlowFilter;
         }
         field(1003; "Exp. Whs. Receipt Date Filter"; Date)
         {
+
             Caption = 'Exp. Whs. Receipt Date Filter';
             FieldClass = FlowFilter;
         }
         field(1005; "Order Season Filter"; Code[10])
         {
+
             Caption = 'Order Season Filter';
             FieldClass = FlowFilter;
             TableRelation = Season;
         }
         field(1006; "Document No. Filter"; Code[100])
         {
+
             Caption = 'Document No. Filter';
             FieldClass = FlowFilter;
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
         }
         field(1009; "Item No. Filter"; Code[50])
         {
+
             Caption = 'Item No. Filter';
             FieldClass = FlowFilter;
         }
         field(1010; "Brand Filter"; Code[50])
         {
+
             Caption = 'Brand Filter';
             FieldClass = FlowFilter;
         }
         field(1012; "Colour Filter"; Code[35])
         {
+
             Caption = 'Colour Filter';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
@@ -225,12 +265,14 @@ table 5079410 "Purchase Order Statistic"
         }
         field(1013; "Size Run Filter"; Code[10])
         {
+
             Caption = 'Size Run Filter';
             FieldClass = FlowFilter;
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No. Filter"));
         }
         field(1014; "Status Filter"; Option)
         {
+
             Caption = 'Status Filter';
             FieldClass = FlowFilter;
             OptionCaption = ' ,Open,Released';
@@ -396,7 +438,7 @@ table 5079410 "Purchase Order Statistic"
 
             // beterna USC 28.04.2017 PurchaseOrderStatisticFilter_PT durch PurchaseOrderStatisticTemp_PT ersetzt in Fkts.-aufruf CalcQtyInWhseReceipt (#903)
             PurchaseOrderStatisticTemp_PT."Quantity in Whs. Receipt" := CalcQtyInWhseReceipt(Database::"Purchase Line",
-                                                                                             PurchaseOrderStatisticTemp_PT."Document Type",
+                                                                                             PurchaseOrderStatisticTemp_PT."Document Type".AsInteger(),
                                                                                              PurchaseOrderStatisticTemp_PT."Document No.",
                                                                                              PurchaseOrderStatisticTemp_PT."No.",
                                                                                              PurchaseOrderStatisticTemp_PT.Colour,

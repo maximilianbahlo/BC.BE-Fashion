@@ -107,7 +107,7 @@ report 5407618 "Daily Sales Comparison"
                     ThursdayLbl: Label 'Thu';
                     FridayLbl: Label 'Fri';
                     SaturdayLbl: Label 'Sat';
-                    SundayLbl: Label 'Sun';           
+                    SundayLbl: Label 'Sun';
                 begin
                     //Datumstexte
                     DayNo_G := 0;
@@ -174,6 +174,7 @@ report 5407618 "Daily Sales Comparison"
                     Caption = 'Evaluation Period';
                     field("Key Date"; KeyDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
                         NotBlank = true;
 
@@ -186,9 +187,9 @@ report 5407618 "Daily Sales Comparison"
                 }
                 group("Filter")
                 {
-                    Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
                         Editable = true;
                         HideValue = false;
@@ -212,6 +213,7 @@ report 5407618 "Daily Sales Comparison"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -233,6 +235,7 @@ report 5407618 "Daily Sales Comparison"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -254,6 +257,7 @@ report 5407618 "Daily Sales Comparison"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -275,6 +279,7 @@ report 5407618 "Daily Sales Comparison"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -296,6 +301,7 @@ report 5407618 "Daily Sales Comparison"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -317,6 +323,7 @@ report 5407618 "Daily Sales Comparison"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -338,6 +345,7 @@ report 5407618 "Daily Sales Comparison"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -397,7 +405,7 @@ report 5407618 "Daily Sales Comparison"
 
     trigger OnPostReport()
     begin
-        ResultsDailySalesComparison_GT.SETRANGE("Request ID",ParamDailySalesComparison_GT."Request ID");
+        ResultsDailySalesComparison_GT.SETRANGE("Request ID", ParamDailySalesComparison_GT."Request ID");
         ResultsDailySalesComparison_GT.DELETEALL();
     end;
 

@@ -1533,6 +1533,8 @@ report 202 "Sales Document - Test"
                 OnBeforeCheckDimValuePostingHeader("Sales Header", TableID, No);
                 if not DimMgt.CheckDimValuePosting(TableID, No, "Dimension Set ID") then
                     AddError(DimMgt.GetDimValuePostingErr);
+
+                OnAfterCheckSalesDoc("Sales Header", ErrorText, ErrorCounter);
             end;
 
             trigger OnPreDataItem()
@@ -2278,12 +2280,17 @@ report 202 "Sales Document - Test"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckSalesDoc(SalesHeader: Record "Sales Header"; var ErrorText: array[99] of Text[250]; var ErrorCounter: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterSalesPostGetSalesLines(var SalesHeader: Record "Sales Header"; var TempSalesLine: Record "Sales Line" temporary)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateDimTableIDs(var SalesLine: Record "Sales Line"; TableID: array[10] of Integer; No: array[10] of Code[20])
+    local procedure OnAfterCreateDimTableIDs(var SalesLine: Record "Sales Line"; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     begin
     end;
 

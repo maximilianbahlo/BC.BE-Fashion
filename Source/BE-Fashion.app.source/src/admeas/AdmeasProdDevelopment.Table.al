@@ -19,6 +19,7 @@ table 5138692 "Admeas. Prod. Development"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -32,15 +33,18 @@ table 5138692 "Admeas. Prod. Development"
         }
         field(2; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
-        field(3; Description; Text[30])
+        field(3; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Template Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Name';
             Editable = false;
             TableRelation = "Admeasurement Template"."Template Name" WHERE("Gradin Size Run" = FIELD("Size Run"));
@@ -50,8 +54,9 @@ table 5138692 "Admeas. Prod. Development"
                 TransferTemplate(Rec);
             end;
         }
-        field(5; "Template Description"; Text[50])
+        field(5; "Template Description"; Text[100])
         {
+
             CalcFormula = Lookup ("Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Template Description';
             Editable = false;
@@ -59,6 +64,7 @@ table 5138692 "Admeas. Prod. Development"
         }
         field(6; "Gradin Size Run"; Code[10])
         {
+
             CalcFormula = Lookup ("Admeasurement Template"."Gradin Size Run" WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Gradin Size Run';
             Editable = false;
@@ -67,6 +73,7 @@ table 5138692 "Admeas. Prod. Development"
         }
         field(7; "Gradin Reference Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gradin Reference Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Gradin Size Run"));
 
@@ -80,6 +87,7 @@ table 5138692 "Admeas. Prod. Development"
         }
         field(8; "Template Column Header"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Template Column Header';
             Editable = false;
             TableRelation = "Admeas. Column Template".Code;
@@ -91,6 +99,7 @@ table 5138692 "Admeas. Prod. Development"
         }
         field(9; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released';
@@ -98,6 +107,7 @@ table 5138692 "Admeas. Prod. Development"
         }
         field(10; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Description = 'beterna FD 21.06.17';
 
@@ -113,12 +123,14 @@ table 5138692 "Admeas. Prod. Development"
         }
         field(11; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna FD 21.06.17, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(12; "Admeasurement Scale No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Admeasurement Scale No.';
             Description = 'beterna FD 21.06.17';
             TableRelation = "Admeasurement Scale"."No." WHERE("Item No." = FIELD("Item No."),
@@ -150,26 +162,31 @@ table 5138692 "Admeas. Prod. Development"
         }
         field(13; "Last Date/Time Modified"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Date/Time Modified';
             Description = 'beterna FD 21.06.17';
         }
         field(14; "Last Modified by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Modified by User';
             Description = 'beterna FD 21.06.17';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date/Time';
             Description = 'beterna FD 21.06.17';
         }
         field(16; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by User';
             Description = 'beterna FD 21.06.17';
         }
         field(17; "No. of Recordings"; Integer)
         {
+
             CalcFormula = Count ("Admeas. Prod. Recording Header" WHERE("Admeas. Prod. Dev. Doc. No." = FIELD("No.")));
             Caption = 'No. of Recordings';
             Description = 'beterna FD 22.06.17';

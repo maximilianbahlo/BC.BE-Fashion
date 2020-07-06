@@ -15,6 +15,8 @@ page 5407834 "Component Providing Card"
                 Editable = NOT "Providing Registered";
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -23,15 +25,23 @@ page 5407834 "Component Providing Card"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Component Location Code"; "Vendor Component Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Component Location Code.';
                     Editable = false;
                 }
                 group(Control5079206)
@@ -39,19 +49,26 @@ page 5407834 "Component Providing Card"
                     ShowCaption = false;
                     field("Shipment Date"; "Shipment Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shipment Date.';
                     }
                     field("Initial Shipment Date"; "Initial Shipment Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Initial Shipment Date.';
                         Editable = false;
                     }
                 }
                 field("Providing Registered"; "Providing Registered")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the providing is registered.';
                     Editable = false;
                 }
             }
             part(Control5079214; "Component Providing SubPage")
             {
+                ApplicationArea = All;
                 Editable = NOT "Providing Registered";
                 SubPageLink = "Document No." = FIELD("No.");
             }
@@ -67,7 +84,9 @@ page 5407834 "Component Providing Card"
                 Caption = 'F&unktion';
                 action(GetLines)
                 {
+                    ApplicationArea = All;
                     Caption = 'Get components';
+                    Tooltip = 'Get components';
                     Ellipsis = true;
                     Image = GetLines;
                     Promoted = true;
@@ -82,7 +101,9 @@ page 5407834 "Component Providing Card"
                 }
                 action(UpdateInventory)
                 {
+                    ApplicationArea = All;
                     Caption = 'Update Inventory';
+                    Tooltip = 'Update Inventory';
                     Image = Recalculate;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -96,7 +117,9 @@ page 5407834 "Component Providing Card"
                 }
                 action(CreateTransferShipment)
                 {
+                    ApplicationArea = All;
                     Caption = 'Register';
+                    Tooltip = 'Register';
                     Image = PostedShipment;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -110,7 +133,9 @@ page 5407834 "Component Providing Card"
                 }
                 action(CancelRegistration)
                 {
+                    ApplicationArea = All;
                     Caption = 'Cancel registration';
+                    Tooltip = 'Cancel registration';
                     Image = ReopenCancelled;
 
                     trigger OnAction()
@@ -127,7 +152,9 @@ page 5407834 "Component Providing Card"
         {
             action(PurchOrders)
             {
+                ApplicationArea = All;
                 Caption = 'Purchase Orders';
+                Tooltip = 'Purchase Orders';
                 Image = OrderList;
 
                 trigger OnAction()
@@ -138,7 +165,9 @@ page 5407834 "Component Providing Card"
             }
             action(TransferOrder)
             {
+                ApplicationArea = All;
                 Caption = 'Transfer Orders';
+                Tooltip = 'Transfer Orders';
                 Image = TransferOrder;
                 RunObject = Page "Transfer Orders";
                 RunPageLink = "Source Type" = CONST(5407832),
@@ -166,7 +195,9 @@ page 5407834 "Component Providing Card"
             }
             action(SalesInv)
             {
+                ApplicationArea = All;
                 Caption = 'Posted Sales Invoices';
+                Tooltip = 'Posted Sales Invoices';
                 Image = ItemInvoice;
                 RunObject = Page "Posted Sales Invoices";
                 RunPageLink = "Comp. Prov. Document No." = FIELD("No.");

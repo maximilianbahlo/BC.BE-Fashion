@@ -14,10 +14,14 @@ page 5079218 "Bundle Line"
                 Caption = 'General';
                 field("Quantity per Lot"; "Quantity per Lot")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity per Lot.';
                     Editable = false;
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Editable = false;
                 }
             }
@@ -26,14 +30,20 @@ page 5079218 "Bundle Line"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = "Item No.Editable";
                 }
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
 
                     trigger OnValidate()
                     begin
@@ -42,6 +52,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
 
                     trigger OnValidate()
                     begin
@@ -50,13 +62,19 @@ page 5079218 "Bundle Line"
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                 }
                 field("Qty. per Lot Colour"; "Qty. per Lot Colour")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity per Lot Colour.';
                     BlankZero = true;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaption[1];
                     Editable = "Field 1Editable";
                     Style = Strong;
@@ -69,6 +87,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaption[2];
                     Editable = "Field 2Editable";
                     Style = Strong;
@@ -81,6 +101,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaption[3];
                     Editable = "Field 3Editable";
                     Style = Strong;
@@ -93,6 +115,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaption[4];
                     Editable = "Field 4Editable";
                     Style = Strong;
@@ -105,6 +129,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaption[5];
                     Editable = "Field 5Editable";
                     Style = Strong;
@@ -117,6 +143,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaption[6];
                     Editable = "Field 6Editable";
                     Style = Strong;
@@ -129,6 +157,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaption[7];
                     Editable = "Field 7Editable";
                     Style = Strong;
@@ -141,6 +171,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaption[8];
                     Editable = "Field 8Editable";
                     Style = Strong;
@@ -153,6 +185,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaption[9];
                     Editable = "Field 9Editable";
                     Style = Strong;
@@ -165,6 +199,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaption[10];
                     Editable = "Field 10Editable";
                     Style = Strong;
@@ -177,24 +213,32 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaption[11];
                     Style = Strong;
                     StyleExpr = "Field 11Emphasize";
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaption[12];
                     Style = Strong;
                     StyleExpr = "Field 12Emphasize";
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaption[13];
                     Style = Strong;
                     StyleExpr = "Field 13Emphasize";
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaption[14];
                     Style = Strong;
                     StyleExpr = "Field 14Emphasize";
@@ -206,6 +250,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaption[15];
                     Style = Strong;
                     StyleExpr = "Field 15Emphasize";
@@ -217,6 +263,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaption[16];
                     Style = Strong;
                     StyleExpr = "Field 16Emphasize";
@@ -229,6 +277,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaption[17];
                     Style = Strong;
                     StyleExpr = "Field 17Emphasize";
@@ -241,6 +291,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaption[18];
                     Style = Strong;
                     StyleExpr = "Field 18Emphasize";
@@ -253,6 +305,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaption[19];
                     Style = Strong;
                     StyleExpr = "Field 19Emphasize";
@@ -265,6 +319,8 @@ page 5079218 "Bundle Line"
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaption[18];
                     Style = Strong;
                     StyleExpr = "Field 20Emphasize";
@@ -281,10 +337,12 @@ page 5079218 "Bundle Line"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -299,7 +357,9 @@ page 5079218 "Bundle Line"
                 Caption = 'F&unctions';
                 action("Re&lease")
                 {
+                    ApplicationArea = All;
                     Caption = 'Re&lease';
+                    Tooltip = 'Re&lease';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -316,7 +376,9 @@ page 5079218 "Bundle Line"
                 }
                 action("Re&set Status")
                 {
+                    ApplicationArea = All;
                     Caption = 'Re&set Status';
+                    Tooltip = 'Re&set Status';
                     Image = ReOpen;
                     Promoted = true;
                     PromotedCategory = Process;

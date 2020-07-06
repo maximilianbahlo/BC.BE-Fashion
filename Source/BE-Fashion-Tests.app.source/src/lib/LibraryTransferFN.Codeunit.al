@@ -41,8 +41,8 @@ codeunit 92010 "Library - Transfer FN"
         // beterna CLI 05.07.19
         // Fashion Transfer Line
         LibraryWarehouse_LC.CreateTransferLine(TransferHeader_PT, TransferLine_PT, ItemNo_P, Quantity_P);
-        TransferLine_PT.VALIDATE("Variant Code", VariantCode_P);
-        TransferLine_PT.MODIFY;
+        TransferLine_PT.Validate("Variant Code", VariantCode_P);
+        TransferLine_PT.Modify();
     end;
 
     procedure CreateAndPostItemJrnlWithLocationAndCost_FN(EntryType_P: Option; ItemNo_P: Code[20]; Qty_P: Decimal; Cost_P: Decimal; LocationCode_P: Code[10]; VariantCode_P: Code[10])

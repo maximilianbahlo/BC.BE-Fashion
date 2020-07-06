@@ -12,6 +12,8 @@ page 5407516 "Scanpage Whse. Ship. Posting"
                 Caption = 'Post Whse. Ship';
                 field(InputWS_N; WarehouseShipmentHeader_GT."No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the InputWS_N.';
                     Caption = 'Input WS-No.';
                     TableRelation = "Warehouse Shipment Header";
 

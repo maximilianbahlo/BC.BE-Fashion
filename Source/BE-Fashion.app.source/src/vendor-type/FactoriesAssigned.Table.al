@@ -10,12 +10,14 @@ table 5407728 "Factories Assigned"
     {
         field(1; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(2; "Factory No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Factory No.';
             NotBlank = true;
             TableRelation = Vendor WHERE("Vendor Type" = CONST(Factory));
@@ -31,6 +33,7 @@ table 5407728 "Factories Assigned"
         }
         field(3; "Factory Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Factory No.")));
             Caption = 'Factory Name';
             Editable = false;
@@ -38,10 +41,12 @@ table 5407728 "Factories Assigned"
         }
         field(4; Certified; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Certified';
         }
         field(5; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
@@ -49,6 +54,7 @@ table 5407728 "Factories Assigned"
         }
         field(6; Default; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Default';
         }
     }

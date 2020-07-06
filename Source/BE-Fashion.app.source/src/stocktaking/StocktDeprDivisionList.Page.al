@@ -16,18 +16,28 @@ page 5079356 "Stockt. Depr. Division List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Stocktaking Date"; "Stocktaking Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Stocktaking Date.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Division; Division)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Division.';
                 }
                 field("Comparison Stocktaking"; "Comparison Stocktaking")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Comparison Stocktaking.';
                 }
             }
         }

@@ -12,21 +12,25 @@ table 5079243 "Posted Gratification Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Posted Gratification Header";
         }
         field(2; "Contact No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Contact No.';
             TableRelation = Contact;
         }
         field(3; "Gratification Amount (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Gratification Amount (LCY)';
         }
         field(4; "Sales (LCY)"; Decimal)
         {
+
             AutoFormatType = 2;
             CalcFormula = Sum ("Gratification Entry"."Sales (LCY)" WHERE("Document No." = FIELD("Document No."),
                                                                          "Contact No." = FIELD("Contact No.")));
@@ -36,14 +40,17 @@ table 5079243 "Posted Gratification Line"
         }
         field(5; "Gratification %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Gratification %';
         }
         field(6; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(10; Name; Text[100])
         {
+
             CalcFormula = Lookup (Contact.Name WHERE("No." = FIELD("Contact No.")));
             Caption = 'Name';
             Editable = false;
@@ -51,6 +58,7 @@ table 5079243 "Posted Gratification Line"
         }
         field(11; City; Text[30])
         {
+
             CalcFormula = Lookup (Contact.City WHERE("No." = FIELD("Contact No.")));
             Caption = 'City';
             Editable = false;
@@ -58,6 +66,7 @@ table 5079243 "Posted Gratification Line"
         }
         field(16; "No. Entries"; Integer)
         {
+
             CalcFormula = Count ("Gratification Entry" WHERE("Document No." = FIELD("Document No."),
                                                              "Contact No." = FIELD("Contact No.")));
             Caption = 'No. Entries';
@@ -66,24 +75,29 @@ table 5079243 "Posted Gratification Line"
         }
         field(21; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
-        field(22; "Source Document No."; Code[10])
+        field(22; "Source Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(25; "Voucher No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Voucher No.';
         }
         field(26; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released,Posted';
             OptionMembers = Open,Released,Posted;
         }
         field(27; "Calculated Gratification %"; Decimal)
         {
+
             CalcFormula = Average ("Gratification Entry"."Gratification %" WHERE("Document No." = FIELD("Document No."),
                                                                                  "Contact No." = FIELD("Contact No.")));
             Caption = 'Calculated Gratification %';
@@ -92,6 +106,7 @@ table 5079243 "Posted Gratification Line"
         }
         field(28; "Calculated Grat. Amount (LCY)"; Decimal)
         {
+
             CalcFormula = Sum ("Gratification Entry"."Gratification Amount (Exp.)" WHERE("Document No." = FIELD("Document No."),
                                                                                          "Contact No." = FIELD("Contact No.")));
             Caption = 'Calculated Grat. Amount (LCY)';
@@ -99,10 +114,12 @@ table 5079243 "Posted Gratification Line"
         }
         field(29; "Given Gratification (Expected)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Given Gratification (Expected)';
         }
         field(30; "Given Gratification (Actual)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Given Gratification (Actual)';
         }
     }

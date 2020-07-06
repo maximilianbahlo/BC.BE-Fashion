@@ -6,7 +6,7 @@ codeunit 5407846 R_11511_ItemCopy_EH
     begin
     end;
 
-    // [EventSubscriber(ObjectType::Report, 11511, 'OnAfterCopyItem_FN', '', false, false)]
+    // [EventSubscriber(ObjectType::Report, Report::"Item Copy", 'OnAfterCopyItem_FN', '', false, false)]
     // local procedure OnAfterCopyItem_FN(var SourceItem: Record Item; var TargetItem: Record Item; CopyFashionDoc: Boolean; CopyOnlyColours: Boolean)
     // var
     //     ItemCopyFunctions_LC: Codeunit "Item Copy Functions";
@@ -16,7 +16,7 @@ codeunit 5407846 R_11511_ItemCopy_EH
     //     end;
     // end;
 
-    // [EventSubscriber(ObjectType::Report, 11511, 'OnBeforeSetTargetItemNo_FN', '', false, false)]
+    // [EventSubscriber(ObjectType::Report, Report::"Item Copy", 'OnBeforeSetTargetItemNo_FN', '', false, false)]
     // local procedure OnBeforeSetTargetItemNo_FN(var NewNoSeries: Code[20]; NewItemNo: Code[20]; SourceItem: Record Item)
     // var
     //     ItemCopyFunctions_LC: Codeunit "Item Copy Functions";
@@ -25,7 +25,7 @@ codeunit 5407846 R_11511_ItemCopy_EH
     //     ItemCopyFunctions_LC.OnBeforeSetTargetItemNo_FN(NewNoSeries, NewItemNo, SourceItem);
     // end;
 
-    // [EventSubscriber(ObjectType::Report, 11511, 'OnBeforeCopyVariants_FN', '', false, false)]
+    // [EventSubscriber(ObjectType::Report, Report::"Item Copy", 'OnBeforeCopyVariants_FN', '', false, false)]
     // local procedure OnBeforeCopyVariants_FN(FromItemNo: Code[20]; ToItemNo: Code[20]; CopyVariants: Boolean; CopySelectVariants: Boolean; CopyOnlyColours: Boolean; var IsHandled: Boolean)
     // var
     //     ItemCopyFunctions_LC: Codeunit "Item Copy Functions";
@@ -34,7 +34,7 @@ codeunit 5407846 R_11511_ItemCopy_EH
     //     ItemCopyFunctions_LC.OnBeforeCopyVariants_FN(FromItemNo, ToItemNo, CopyVariants, CopySelectVariants, CopyOnlyColours, IsHandled);
     // end;
 
-    // [EventSubscriber(ObjectType::Report, 11511, 'OnCopyItemSalesPrice_FN', '', false, false)]
+    // [EventSubscriber(ObjectType::Report, Report::"Item Copy", 'OnCopyItemSalesPrice_FN', '', false, false)]
     // local procedure OnCopyItemSalesPrice_FN(var SalesPrice: Record "Sales Price"; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
     // var
     //     ItemCopyFunctions_LC: Codeunit "Item Copy Functions";
@@ -43,7 +43,7 @@ codeunit 5407846 R_11511_ItemCopy_EH
     //     ItemCopyFunctions_LC.OnCopyItemSalesPrice_FN(SalesPrice, FromItemNo, ToItemNo, IsHandled);
     // end;
 
-    // [EventSubscriber(ObjectType::Report, 11511, 'OnCopySalesLineDiscounts_FN', '', false, false)]
+    // [EventSubscriber(ObjectType::Report, Report::"Item Copy", 'OnCopySalesLineDiscounts_FN', '', false, false)]
     // local procedure OnCopySalesLineDiscounts_FN(var SalesLineDiscount: Record "Sales Line Discount"; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
     // var
     //     ItemCopyFunctions_LC: Codeunit "Item Copy Functions";
@@ -52,7 +52,7 @@ codeunit 5407846 R_11511_ItemCopy_EH
     //     ItemCopyFunctions_LC.OnCopySalesLineDiscounts_FN(SalesLineDiscount, FromItemNo, ToItemNo, IsHandled);
     // end;
 
-    // [EventSubscriber(ObjectType::Report, 11511, 'OnCopyPurchasePrices_FN', '', false, false)]
+    // [EventSubscriber(ObjectType::Report, Report::"Item Copy", 'OnCopyPurchasePrices_FN', '', false, false)]
     // local procedure OnCopyPurchasePrices_FN(var PurchasePrice: Record "Purchase Price"; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
     // var
     //     ItemCopyFunctions_LC: Codeunit "Item Copy Functions";
@@ -62,7 +62,7 @@ codeunit 5407846 R_11511_ItemCopy_EH
     // end;
 
 
-    // [EventSubscriber(ObjectType::Report, 11511, 'OnCopyPurchaseLineDiscounts_FN', '', false, false)]
+    // [EventSubscriber(ObjectType::Report, Report::"Item Copy", 'OnCopyPurchaseLineDiscounts_FN', '', false, false)]
     // local procedure OnCopyPurchaseLineDiscounts_FN(var PurchLineDiscount: Record "Purchase Line Discount"; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
     // var
     //     ItemCopyFunctions_LC: Codeunit "Item Copy Functions";

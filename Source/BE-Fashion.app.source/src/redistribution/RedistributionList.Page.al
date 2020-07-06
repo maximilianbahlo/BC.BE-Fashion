@@ -17,12 +17,18 @@ page 5079276 "Redistribution List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Redistribution Date"; "Redistribution Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Redistribution Date.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
             }
         }
@@ -30,10 +36,12 @@ page 5079276 "Redistribution List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

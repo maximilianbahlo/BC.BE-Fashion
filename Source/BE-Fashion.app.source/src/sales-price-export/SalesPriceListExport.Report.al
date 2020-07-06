@@ -33,10 +33,12 @@ report 5079304 "Sales Price List Export"
                     Caption = 'Options';
                     field(Date; Date_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Date';
                     }
                     field(PriceGroup1; PriceGroup1_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Pricegroup 1';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -50,6 +52,7 @@ report 5079304 "Sales Price List Export"
                     }
                     field(PriceGroup2; PriceGroup2_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Pricegroup 2';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -63,16 +66,19 @@ report 5079304 "Sales Price List Export"
                     }
                     field(Currency1; Currency1_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Currency 1';
                         TableRelation = Currency;
                     }
                     field(Currency2; Currency2_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Currency 2';
                         TableRelation = Currency;
                     }
                     field(Level; Level_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Details';
                         OptionCaption = 'Item,Item Colour,Item Variant';
                     }

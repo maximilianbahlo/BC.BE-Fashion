@@ -24,11 +24,15 @@ page 5232544 "Colour Entry Buffer"
             {
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
 
                     trigger OnAssistEdit()
                     var
@@ -55,7 +59,7 @@ page 5232544 "Colour Entry Buffer"
                                 Validate("Colour Code", VendorColour_LT."Vendor Colour Code")
                             else
                                 exit;
-                        end else 
+                        end else
                             if Page.RunModal(Page::Colours, Colour_LT) = Action::LookupOK then begin
                                 Validate("Colour Code", Colour_LT.Code);
                                 RecRef_LTR.GetTable(Rec);
@@ -102,22 +106,32 @@ page 5232544 "Colour Entry Buffer"
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                     Editable = false;
                     Enabled = false;
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Vendor Colour Code"; "Vendor Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Colour Code.';
                     Editable = false;
                     Visible = VendorColourVisible_G;
                 }
                 field("Vendor Colour Description"; "Vendor Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Colour Description.';
                     Editable = false;
                     Visible = VendorColourVisible_G;
                 }

@@ -64,18 +64,15 @@ codeunit 5232587 "Return Receipt Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
-    procedure OnInsertInvLineFromRetRcptLineOnBeforeValidateSalesLineQuantity_FN(var ReturnReceiptLine_PT: Record "Return Receipt Line"; var SalesLine_PT: Record "Sales Line")
+    procedure OnBeforeInitSalesLine_FN(var ReturnReceiptLine_PT: Record "Return Receipt Line"; SalesLine_PT: Record "Sales Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         SalesCommentLineFunctions_LC: Codeunit "Sales Comment Line Functions";
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
-
         with ReturnReceiptLine_PT do
             SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine_PT."Document Type",
              "Return Order No.", SalesLine_PT."Document No.");
     end;
 }
-

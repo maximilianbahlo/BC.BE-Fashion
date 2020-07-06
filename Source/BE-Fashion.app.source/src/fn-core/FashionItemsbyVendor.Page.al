@@ -21,61 +21,93 @@ page 5079420 "Fashion Items by Vendor"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Purchase Type"; "Purchase Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Type.';
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field("Ident Numbers Type"; "Ident Numbers Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
                 field(FDim1; FDim1)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = DimCaption_G[1];
                 }
                 field(FDim2; FDim2)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = DimCaption_G[2];
                 }
                 field(Inventory; Inventory)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Inventory.';
                     Editable = false;
                 }
                 field("Qty. on Sales Order"; "Qty. on Sales Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity in Sales Orders.';
                     Editable = false;
                 }
                 field("Qty. on Purch. Order"; "Qty. on Purch. Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity in Purchase Orders.';
                     Editable = false;
                 }
                 field("Unit Cost"; "Unit Cost")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost.';
                 }
                 field("Unit Price"; "Unit Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Price.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = TRUE;
                 }
                 field("Sales (Qty.)"; "Sales (Qty.)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the quantity of sales.';
                     Editable = false;
                 }
             }
@@ -84,10 +116,12 @@ page 5079420 "Fashion Items by Vendor"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

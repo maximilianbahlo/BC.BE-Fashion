@@ -8,263 +8,316 @@ table 5407704 "EDI Error Codes Setup"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
         }
         field(10; "EAN not Valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EAN ungültig';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(11; "No Internal Participant"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Keine int. Teilnehmernr.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(12; "No EDI Partner"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'No EDI Partner';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(13; "No Process"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'No Process';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(14; "Error in Lines"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Error in Lines';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(15; "Default Error Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Error Code';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(16; "EAN Not Existing"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EAN Not Existing';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(17; "Order Quantity not Valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Quantity not Valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(18; "No Process EDI Partner"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'No Process EDI Partner';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(19; "Model Status"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Model Status';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(20; "Document Copy"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Copy';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = FILTER(" "));
         }
         field(100; "IN PRICAT No Colours"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Colours';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(101; "IN PRICAT No Vendor Item Descr"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Vendor Item Description';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(102; "IN PRICAT No Vendor Item No."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Vendor Item No.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(103; "IN PRICAT No Colour Conversion"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Colour Conversion';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(104; "IN PRICAT No Item C Conversion"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Item C Conversion';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(105; "IN PRICAT No Size Conversion"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Size Conversion';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(106; "IN PRICAT No Season Conversion"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Season Conversion';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(107; "IN PRICAT No Brand Conversion"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Season Conversion';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(108; "IN PRICAT EAN Diff. V. Item No"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT EAN Diff. Vendor Item No';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(109; "IN PRICAT No Purchase Price"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Purchase Price';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(110; "IN PRICAT No Gr. Sales Price"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Gr. Sales Price';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(111; "IN PRICAT No Tariff Number"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Tariff Number';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(112; "IN PRICAT Item Variant Exist."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT Item Variant Exist.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(113; "IN PRICAT No Corr. Price Der."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN PRICAT No Corr. Price Der.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN PRICAT"));
         }
         field(200; "IN ORDRSP Ship. Date not Valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDRSP Ship. Date not Valid';
         }
         field(201; "IN ORDRSP Currency Not Valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDRSP Currency Not Valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN ORDRSP"));
         }
         field(202; "IN ORDRSP Date not valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDRSP Date not valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN ORDRSP"));
         }
         field(203; "IN ORDRSP Net Price not valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDRSP Net Price not valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN ORDRSP"));
         }
         field(204; "IN ORDRSP Sug. Ret. Pri. nVali"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDRSP Suggested Retail Price not valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN ORDRSP"));
         }
         field(300; "IN DESADV Del. Rcpt. Date nVal"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN DESADV Delivery Receipt Date not Valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN DESADV"));
         }
         field(301; "IN DESADV Existing Whse. Rcpt."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN DESADV Existing Whse. Rcpt.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN DESADV"));
         }
         field(302; "IN DESADV Existing Po.Wh.Rcpt."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN DESADV Existing Post. Whse. Receipt';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN DESADV"));
         }
         field(303; "IN DESADV Order Date nVali"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN DESADV Order Date not valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN DESADV"));
         }
         field(400; "IN SLSRPT S. Pd. Start n. val."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN SLSRPT S. Pd. Start n. val.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN SLSRPT"));
         }
         field(401; "IN SLSRPT S. Pd. End n. val."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN SLSRPT S. Pd. End n. val.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN SLSRPT"));
         }
         field(402; "IN SLSRPT Curr. Code n. val."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN SLSRPT S. Pd. End n. val.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN SLSRPT"));
         }
         field(403; "IN SLSRPT Sales Quty n. val."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN SLSRPT S. Pd. End n. val.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN SLSRPT"));
         }
         field(404; "IN SLSRPT R. Gr. S. Pr n. val."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN SLSRPT S. Pd. End n. val.';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN SLSRPT"));
         }
         field(500; "IN INVRPT No Valid ID Receiver"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid ID Receiver';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(501; "IN INVRPT No Valid Doc. Type"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid Doc. Type';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(502; "IN INVRPT No Valid Ph. In. Dat"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid Ph. In. Dat';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(503; "IN INVRPT No Valid Ph. In. Loc"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid Ph. In. Loc';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(504; "IN INVRPT No Valid Tr. Se. Loc"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid Tr. Se. Loc';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(505; "IN INVRPT No Valid Tr. Re. Loc"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid Tr. Re. Loc';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(506; "IN INVRPT No Valid Tr. Date"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid Tr. Date';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(507; "IN INVRPT No Valid Ph. In. Qty"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid Ph. In. Qty';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(508; "IN INVRPT No Valid Tr. Qty"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN INVRPT No Valid Tr. Qty';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN INVRPT"));
         }
         field(600; "IN ORDERS Date Not Valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDERS Date not valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN ORDERS"));
         }
         field(601; "IN ORDERS ID Receiver NotValid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDERS ID Receiver NotValid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN ORDERS"));
         }
         field(602; "IN ORDERS ID Sender Not Valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDERS ID Sender Not Valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN ORDERS"));
         }
         field(603; "IN ORDERS GLN Not Valid"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'IN ORDERS GLN not valid';
             TableRelation = "EDI Error Codes" WHERE("Message Type" = CONST("IN ORDERS"));
         }

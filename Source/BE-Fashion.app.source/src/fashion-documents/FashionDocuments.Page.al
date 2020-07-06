@@ -21,6 +21,7 @@ page 5138707 "Fashion Documents"
                 ShowCaption = false;
                 field("Attachment Type"; "Attachment Type")
                 {
+                    ApplicationArea = All;
                     Visible = HasDocType_G;
                     ToolTip = 'Specifies the attachment type for the fashion document.';
 
@@ -31,105 +32,129 @@ page 5138707 "Fashion Documents"
                 }
                 field("Attachment Type Description"; "Attachment Type Description")
                 {
+                    ApplicationArea = All;
                     Visible = HasDocType_G;
                     ToolTip = 'Specifies the attachment type description for the fashion document.';
                 }
                 field("Default Picture"; "Default Picture")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies if this picture is used as default picture, e.g. on item card.';
                 }
                 field("Use for Factbox Scrolling"; "Use for Factbox Scrolling")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies is picture is used for scrolling from a factbox, e.g. on the item card.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the description of this fashion document.';
                 }
                 field("Colour Code"; "Colour Code")
                 {
+                    ApplicationArea = All;
                     Visible = ShowColour_G;
                     ToolTip = 'Specifies the colour code where the fashion document is assigned to, e.g. a picture in a specific colour.';
                 }
                 field("Show in Colours Assigned"; "Show in Colours Assigned")
                 {
+                    ApplicationArea = All;
                     Visible = ShowColour_G;
                     ToolTip = 'Specifies if picture is used on assigned colours as default picture.';
                 }
                 field("Output Sequence"; "Output Sequence")
                 {
+                    ApplicationArea = All;
                     Visible = ShowOutputSequence_G;
                     ToolTip = 'Specifies the output seqeuence of the picture, e.g. on reports.';
                 }
                 field("Storage Type"; "Storage Type")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the storage type of the file. Files can be stored embedded in the database or can be referenced by url.';
                 }
                 field("Storage Pointer"; "Storage Pointer")
                 {
+                    ApplicationArea = All;
                     Editable = IsExternal_G;
                     ToolTip = 'Specifies the url of an external stored file.';
                 }
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                     Visible = false;
                     ToolTip = 'Specifies the file name of the picture.';
                 }
                 field("Read Only"; "Read Only")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                     Visible = false;
                     ToolTip = 'Specifies if fashion document can be edited.';
                 }
                 field("Original File Name"; "Original File Name")
                 {
+                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the original file name of the picture.';
                 }
                 field("Entry No."; "Entry No.")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the entry no. of the fashion document.';
+                    Visible = false;
+                    Editable = false;
                 }
                 field("Source Table"; "Source Table")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the source table of the fashion document.';
+                    Visible = false;
                 }
                 field("Source Field 1"; "Source Field 1")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SourceArray_G[1] [2];
                     Visible = Source1Visible_G;
                     ToolTip = 'Specifies the primary key field 1 of the source table.';
                 }
                 field("Source Field 2"; "Source Field 2")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SourceArray_G[2] [2];
                     Visible = Source2Visible_G;
                     ToolTip = 'Specifies the primary key field 2 of the source table.';
                 }
                 field("Source Field 3"; "Source Field 3")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SourceArray_G[3] [2];
                     Visible = Source3Visible_G;
                     ToolTip = 'Specifies the primary key field 3 of the source table.';
                 }
                 field("Source Field 4"; "Source Field 4")
                 {
+                    ApplicationArea = All;
                     CaptionClass = SourceArray_G[4] [2];
                     Visible = Source4Visible_G;
                     ToolTip = 'Specifies the primary key field 4 of the source table.';
                 }
                 field("Last Date Modified"; "Last Date Modified")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the last modification date.';
                 }
                 field("Last Time Modified"; "Last Time Modified")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the last modification time.';
                 }
                 field("Last User Modified"; "Last User Modified")
                 {
+                    ApplicationArea = All;
                     ToolTip = 'Specifies the last modification user.';
                 }
             }
@@ -138,14 +163,17 @@ page 5138707 "Fashion Documents"
         {
             part(Control5079200; "Fashion Doc. Preview Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "Entry No." = FIELD("Entry No.");
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -159,6 +187,7 @@ page 5138707 "Fashion Documents"
             {
                 ApplicationArea = All;
                 Caption = 'Move Pictures';
+                Tooltip = 'Move Pictures';
                 trigger OnAction()
                 var
                     FashionDocumentMgt: Codeunit "Fashion Document Mgt.";
@@ -186,13 +215,13 @@ page 5138707 "Fashion Documents"
                     CameraInteraction_LP.RunModal();
 
                     if CameraInteraction_LP.GetPicture(InStream_L) then begin
-                        Attachment.CreateOutStream(OutStream_L);
-                        CopyStream(OutStream_L, InStream_L);
+                        Media.ImportStream(InStream_L, 'Camera')
                     end;
                 end;
             }
             action("Upload File")
             {
+                ApplicationArea = All;
                 Caption = 'Upload';
                 Ellipsis = true;
                 Image = Import;
@@ -208,6 +237,7 @@ page 5138707 "Fashion Documents"
             }
             action("Upload Camera Dir.")
             {
+                ApplicationArea = All;
                 Caption = 'Upload Camera Dir.';
                 Ellipsis = true;
                 Image = Import;
@@ -233,6 +263,7 @@ page 5138707 "Fashion Documents"
             }
             action("E&xport")
             {
+                ApplicationArea = All;
                 Caption = 'E&xport';
                 Ellipsis = true;
                 Image = Export;
@@ -248,6 +279,7 @@ page 5138707 "Fashion Documents"
             }
             action(Remove)
             {
+                ApplicationArea = All;
                 Caption = 'Remove';
                 Ellipsis = true;
                 Image = Delete;
@@ -262,6 +294,7 @@ page 5138707 "Fashion Documents"
             }
             action("New Ext. File Doc.")
             {
+                ApplicationArea = All;
                 Caption = 'New (External)';
                 Image = New;
                 ToolTip = 'Create new fashion document that is stored external (URL).';
@@ -348,16 +381,13 @@ page 5138707 "Fashion Documents"
     [Scope('OnPrem')]
     procedure EditFashionDocuments(RecRef_PRR: RecordRef)
     var
-        Object_GT: Record "NAV App Object Metadata";
         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
         i: Integer;
     begin
         FashionDocumentMgt_LC.FillFashionDocumentsArray(RecRef_PRR, SourceArray_G, OptionValueCaption_G);
 
         TableNo_G := RecRef_PRR.Number();
-        Object_GT.SetRange("Object Type", 1);
-        Object_GT.SetRange("Object ID", RecRef_PRR.Number());
-        TableCaption_G := Object_GT."Object Name";
+        TableCaption_G := RecRef_PRR.Name();
 
         SetRange("Source Table", TableNo_G);
         for i := 1 to ArrayLen(SourceArray_G) do

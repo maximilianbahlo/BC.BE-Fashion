@@ -345,7 +345,7 @@ report 5079231 "Sales - Return Receipt FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         if (not ShowCorrectionLines) and Correction then
@@ -989,23 +989,28 @@ report 5079231 "Sales - Return Receipt FN"
                     Caption = 'Options';
                     field("Number of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
                     }
                     field("Show Correction Lines"; ShowCorrectionLines)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Correction Lines';
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
                     }
                     field("Print Matrix"; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -1018,6 +1023,7 @@ report 5079231 "Sales - Return Receipt FN"
                     }
                     field("Print all Sizes"; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1031,6 +1037,7 @@ report 5079231 "Sales - Return Receipt FN"
                     }
                     field("Compress Sizes"; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1044,10 +1051,12 @@ report 5079231 "Sales - Return Receipt FN"
                     }
                     field("Print Item Picture"; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                     field("Print Company Logo"; PrintCompanyLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Company Logo';
                         Visible = ShowPrintCompanyLogo_G;
                     }

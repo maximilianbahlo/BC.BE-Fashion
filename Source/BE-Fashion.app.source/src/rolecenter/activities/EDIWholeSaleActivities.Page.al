@@ -17,14 +17,17 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'Open';
                 field("EDI IN ORDERS"; "EDI IN ORDERS")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "IN ORDERS List";
                 }
                 field("EDI IN SLSRPT"; "EDI IN SLSRPT")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "IN SLSRPT List";
                 }
                 field("EDI IN INVRPT"; "EDI IN INVRPT")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "IN INVRPT List";
                 }
             }
@@ -33,14 +36,17 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'Error';
                 field("EDI IN ORDERS Error"; "EDI IN ORDERS Error")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "IN ORDERS List";
                 }
                 field("EDI IN SLSRPT Error"; "EDI IN SLSRPT Error")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "IN SLSRPT List";
                 }
                 field("EDI IN INVRPT Error"; "EDI IN INVRPT Error")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "IN INVRPT List";
                 }
             }
@@ -49,10 +55,12 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'To Create';
                 field("EDI Export Cont. To Create"; "EDI Export Cont. To Create")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
                 field("EDI Export Con To Create Error"; "EDI Export Con To Create Error")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
             }
@@ -61,6 +69,7 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'To Export';
                 field("EDI Export Cont. To Export"; "EDI Export Cont. To Export")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
             }
@@ -69,6 +78,7 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'Fehler EDI Vorgangsposten';
                 field("EDI Event Journal Error"; "EDI Event Journal Error")
                 {
+                    ApplicationArea = All;
                     Caption = 'EDI Event Journal Entries';
                 }
             }

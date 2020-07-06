@@ -8,7 +8,7 @@ codeunit 5407819 T_124_PurchCrMemoHdr_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 124, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Cr. Memo Hdr.", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purch. Cr. Memo Hdr."; RunTrigger: Boolean)
     var
         PurchCrMemoHdrExtended_LT: Record "Purch. Cr. Memo Hdr. Extended";
@@ -18,7 +18,7 @@ codeunit 5407819 T_124_PurchCrMemoHdr_EH
             PurchCrMemoHdrExtended_LT.InsertPurchCrMemoHeaderExtFromPurchCrMemoHeader(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 124, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Cr. Memo Hdr.", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Purch. Cr. Memo Hdr."; RunTrigger: Boolean)
     var
         PurchCrMemoHdrExtended_LT: Record "Purch. Cr. Memo Hdr. Extended";

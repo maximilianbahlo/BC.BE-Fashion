@@ -25,17 +25,23 @@ page 5407525 "Document Search FN"
                     ShowCaption = false;
                     field("Search Area"; SearchArea_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Search Area.';
                         Caption = 'Search Area';
                         OptionCaption = 'Verkauf,Einkauf';
                     }
                     field(SearchLevel_Ctrl; SearchLevel_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Starting Level.';
                         Caption = 'Starting Level';
                         Editable = SearchArea_G = SearchArea_G::Sales;
                         OptionCaption = ' ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo';
                     }
                     field("Document No. Filter"; DocumentSearch_GTT."Document No. Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document No. Filter.';
                         Caption = 'Document No. Filter';
 
                         trigger OnValidate()
@@ -46,6 +52,8 @@ page 5407525 "Document Search FN"
                     }
                     field("Item No. Filter"; DocumentSearch_GTT."Item No. Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No. Filter.';
                         AssistEdit = true;
                         Caption = 'Item No. Filter';
                         Lookup = true;
@@ -71,6 +79,8 @@ page 5407525 "Document Search FN"
                     }
                     field("Document Date Filter"; DocumentSearch_GTT."Document Date Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Date Filter.';
                         Caption = 'Document Date Filter';
 
                         trigger OnValidate()
@@ -85,6 +95,8 @@ page 5407525 "Document Search FN"
                     }
                     field("Season Filter"; DocumentSearch_GTT."Season Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Season Filter.';
                         Caption = 'Season Filter';
                         Lookup = true;
                         LookupPageID = Season;
@@ -98,6 +110,8 @@ page 5407525 "Document Search FN"
                     }
                     field("Location Filter"; DocumentSearch_GTT."Location Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
                         Lookup = true;
                         LookupPageID = "Location List";
@@ -115,6 +129,8 @@ page 5407525 "Document Search FN"
                     ShowCaption = false;
                     field("Customer No. Filter"; DocumentSearch_GTT."Customer No. Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Customer No. Filter.';
                         Caption = 'Customer No. Filter';
                         Lookup = true;
                         LookupPageID = "Customer List";
@@ -138,6 +154,8 @@ page 5407525 "Document Search FN"
                     }
                     field("Vendor No. Filter"; DocumentSearch_GTT."Vendor No. Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor No. Filter.';
                         Caption = 'Vendor No. Filter';
                         Lookup = true;
                         LookupPageID = "Vendor List";
@@ -151,6 +169,8 @@ page 5407525 "Document Search FN"
                     }
                     field("Vendor Shipment No. Filter"; DocumentSearch_GTT."Vendor Shipment No. Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Shipment No. Filter.';
                         Caption = 'Vendor Shipment No. Filter';
                         Importance = Additional;
 
@@ -162,6 +182,8 @@ page 5407525 "Document Search FN"
                     }
                     field("Vendor Invoice No. Filter"; DocumentSearch_GTT."Vendor Invoice No. Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Invoice No. Filter.';
                         Caption = 'Vendor Invoice No. Filter';
                         Importance = Additional;
 
@@ -173,6 +195,8 @@ page 5407525 "Document Search FN"
                     }
                     field("External Document No. Filter"; DocumentSearch_GTT."External Document No. Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the External Document No. Filter.';
                         Caption = 'External Document No. Filter';
 
                         trigger OnValidate()
@@ -183,10 +207,14 @@ page 5407525 "Document Search FN"
                     }
                     field("Incl. Archiv"; InclArchiv_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies whether the search should also take document archives into account';
                         Caption = 'Incl. Archive';
                     }
                     field("Show Only Originally Root"; ShowOnlyOriginallyRoot_G)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if root search is enabled.';
                         Caption = 'Root search';
 
                         trigger OnValidate()
@@ -212,26 +240,36 @@ page 5407525 "Document Search FN"
                 ShowCaption = false;
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Source No."; "Source No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Destination No."; "Destination No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Destination No.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Destination Name"; "Destination Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Destination Name.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
@@ -241,20 +279,28 @@ page 5407525 "Document Search FN"
                 Caption = 'Search Criteria';
                 field("Search Option"; SearchOption_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Search Option.';
                     Caption = 'Find &What';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                 }
                 field("Direct Search"; DirectSearch_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if searching while input is active.';
                     Caption = 'Search While Input';
                 }
                 field("Max No. Of Entries"; MaxNoOfEntries_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the maximum number of search results.';
                     BlankZero = true;
                     Caption = 'Max. No of Entries';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a case-sensitive search should be performed.';
                     Caption = 'Match &Case';
 
                     trigger OnValidate()
@@ -278,7 +324,9 @@ page 5407525 "Document Search FN"
                 Caption = 'Document';
                 action("Open Document")
                 {
+                    ApplicationArea = All;
                     Caption = 'Open Document';
+                    Tooltip = 'Open Document';
                     Image = ViewOrder;
                     Promoted = true;
                     PromotedCategory = Category5;
@@ -298,7 +346,9 @@ page 5407525 "Document Search FN"
                 Caption = 'F&unctions';
                 action("&Search")
                 {
+                    ApplicationArea = All;
                     Caption = '&Search';
+                    Tooltip = '&Search';
                     Image = Find;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -312,7 +362,9 @@ page 5407525 "Document Search FN"
                 }
                 action("Clear Filter")
                 {
+                    ApplicationArea = All;
                     Caption = 'Clear Filter';
+                    Tooltip = 'Clear Filter';
                     Image = ClearFilter;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -724,11 +776,11 @@ page 5407525 "Document Search FN"
             Database::"Sales Header",
             Database::"Purchase Header":
                 case "Source Subtype" of
-                    "Source Subtype"::"1":
+                    1:
                         exit('Standard');        //schwarz Auftrag
-                    "Source Subtype"::"2":
+                    2:
                         exit('Attention');      //rot     ungeb. Rechnung
-                    "Source Subtype"::"3":
+                    3:
                         exit('Ambiguous');    //gelb    ungeb. Gutschrift
                 end;
             Database::"Sales Header Archive",

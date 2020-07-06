@@ -8,7 +8,7 @@ codeunit 5407842 C_408_DimensionManagement_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 408, 'OnAfterSetupObjectNoList', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::DimensionManagement, 'OnAfterSetupObjectNoList', '', false, false)]
     local procedure OnAfterSetupObjectNoList_FN(var TempAllObjWithCaption: Record AllObjWithCaption temporary)
     var
         DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";

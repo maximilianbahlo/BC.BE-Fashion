@@ -11,16 +11,19 @@ table 5079228 "Program"
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Description 2"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
     }

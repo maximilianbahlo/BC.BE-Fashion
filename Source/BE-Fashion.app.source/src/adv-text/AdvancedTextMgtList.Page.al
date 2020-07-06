@@ -18,86 +18,138 @@ page 5232637 "Advanced Text Mgt. List"
                 ShowCaption = false;
                 field(SourceTableCaption; SourceTableCaption_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Table Name.';
                     Caption = 'Source Table Name';
                 }
                 field("Source Field 1"; "Source Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                 }
                 field("Source Field 2"; "Source Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                 }
                 field("Source Field 3"; "Source Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                 }
                 field("Source Field 4"; "Source Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                 }
                 field("Language Code"; "Language Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Language Code.';
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
                 field("All Language Codes"; "All Language Codes")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the All Language Codes.';
                 }
                 field("Manually Text"; "Manually Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Manually Text.';
                 }
                 field("Sales Quote"; "Sales Quote")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Quote.';
                 }
                 field("Sales Invoice"; "Sales Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Invoice.';
                 }
                 field("Sales Order"; "Sales Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Order.';
                 }
                 field("Sales Credit Memo"; "Sales Credit Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Credit Memo.';
                 }
                 field("Sales Blanket Order"; "Sales Blanket Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Blanket Order.';
                 }
                 field("Sales Return Order"; "Sales Return Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Return Order.';
                 }
                 field("Prepmt. Sales Invoice"; "Prepmt. Sales Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepmt. Sales Invoice.';
                 }
                 field("Prepmt. Sales Credit Memo"; "Prepmt. Sales Credit Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepmt. Sales Credit Memo.';
                 }
                 field("Purchase Quote"; "Purchase Quote")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Quote.';
                 }
                 field("Purchase Invoice"; "Purchase Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Invoice.';
                 }
                 field("Purchase Order"; "Purchase Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Order.';
                 }
                 field("Purchase Credit Memo"; "Purchase Credit Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Credit Memo.';
                 }
                 field("Purchase Blanket Order"; "Purchase Blanket Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Blanket Order.';
                 }
                 field("Purchase Return Order"; "Purchase Return Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Return Order.';
                 }
                 field("Prepmt. Purchase Invoice"; "Prepmt. Purchase Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepmt. Purchase Invoice.';
                 }
                 field("Prepmt. Purchase Credit Memo"; "Prepmt. Purchase Credit Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepmt. Purchase Credit Memo.';
                 }
             }
         }
@@ -105,10 +157,12 @@ page 5232637 "Advanced Text Mgt. List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

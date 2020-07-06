@@ -17,15 +17,23 @@ page 5138679 "Colour Position"
                 ShowCaption = false;
                 field("Colour Position"; "Colour Position")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Position.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Material; Material)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Material.';
                 }
                 field("No. of Textlines"; "No. of Textlines")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Textlines.';
                 }
             }
         }
@@ -33,10 +41,12 @@ page 5138679 "Colour Position"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -51,7 +61,9 @@ page 5138679 "Colour Position"
                 Caption = '&Position';
                 action("&Text")
                 {
+                    ApplicationArea = All;
                     Caption = '&Text';
+                    Tooltip = '&Text';
                     Image = Text;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -69,7 +81,9 @@ page 5138679 "Colour Position"
                 Caption = 'F&unctions';
                 action("Copy colour positions from model")
                 {
+                    ApplicationArea = All;
                     Caption = 'Copy colour positions from model';
+                    Tooltip = 'Copy colour positions from model';
                     Image = CopyFromTask;
                     Promoted = true;
                     PromotedCategory = New;

@@ -8,7 +8,7 @@ codeunit 5407743 C_915_AssemblyInfoPaneMgt_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 915, 'OnBeforeLookupItem', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Assembly Info-Pane Management", 'OnBeforeLookupItem', '', false, false)]
     local procedure OnBeforeLookupItem_FN(AssemblyLine: Record "Assembly Line"; var IsHandled: Boolean)
     var
         AssemblyInfoPaneMgtFunctions_LC: Codeunit "AssemblyInfoPaneMgt. Functions";

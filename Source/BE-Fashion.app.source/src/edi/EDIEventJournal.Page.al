@@ -21,44 +21,70 @@ page 5079499 "EDI Event Journal"
                 ShowCaption = false;
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
                 field("Event Type"; "Event Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Type.';
                 }
                 field("Event Date"; "Event Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Date.';
                 }
                 field("Event Time"; "Event Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Time.';
                 }
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                 }
                 field("File Date"; "File Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Date.';
                 }
                 field("File Time"; "File Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Time.';
                 }
                 field("Start Time"; "Start Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Time.';
                     Visible = false;
                 }
                 field("End Time"; "End Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the End Time.';
                     Visible = false;
                 }
                 field("Error Text"; "Error Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                 }
                 field(Finished; Finished)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the process is finished.';
                 }
                 field("Finished By"; "Finished By")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the user that has finished the process.';
                 }
             }
         }
@@ -66,10 +92,12 @@ page 5079499 "EDI Event Journal"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -81,7 +109,9 @@ page 5079499 "EDI Event Journal"
         {
             action("Öffne zugeh. Belege")
             {
+                ApplicationArea = All;
                 Caption = 'Öffne zugeh. Belege';
+                Tooltip = 'Öffne zugeh. Belege';
                 Image = OpenJournal;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -95,7 +125,9 @@ page 5079499 "EDI Event Journal"
             }
             action("Öffne archivierte Belege")
             {
+                ApplicationArea = All;
                 Caption = 'Öffne archivierte Belege';
+                Tooltip = 'Öffne archivierte Belege';
                 Image = OpenWorksheet;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -109,7 +141,9 @@ page 5079499 "EDI Event Journal"
             }
             action("Set Error Entries Finished By")
             {
+                ApplicationArea = All;
                 Caption = 'Set Error Entries Finished By';
+                Tooltip = 'Set Error Entries Finished By';
                 Image = CompleteLine;
                 Promoted = true;
                 PromotedCategory = Process;

@@ -7,7 +7,7 @@ codeunit 5407744 C_700_PageManagement_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 700, 'OnAfterGetPageID', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Page Management", 'OnAfterGetPageID', '', false, false)]
     local procedure OnAfterGetPageID(RecordRef: RecordRef; var PageID: Integer)
     var
         PageManagementFunctions_LC: Codeunit "Page Management Functions";

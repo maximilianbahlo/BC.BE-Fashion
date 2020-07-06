@@ -14,18 +14,28 @@ page 5079346 "Stocktaking Age Group"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                 }
                 field("End Date"; "End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the End Date.';
                 }
                 field("Depreciation %"; "Depreciation %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Depreciation %.';
                 }
             }
         }

@@ -11,12 +11,14 @@ table 5138714 "Washing Labels assigned"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
         }
         field(2; "Washing Label Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Washing Label Code';
             NotBlank = true;
             TableRelation = "Washing Labels";
@@ -33,6 +35,7 @@ table 5138714 "Washing Labels assigned"
         }
         field(5; "Washing Label Type"; Option)
         {
+
             CalcFormula = Lookup ("Washing Labels"."Washing Type" WHERE(Code = FIELD("Washing Label Code")));
             Caption = 'Type';
             Editable = false;
@@ -42,6 +45,7 @@ table 5138714 "Washing Labels assigned"
         }
         field(6; "Washing Label Description"; Text[30])
         {
+
             CalcFormula = Lookup ("Washing Labels".Description WHERE(Code = FIELD("Washing Label Code")));
             Caption = 'Washing Label Description';
             Editable = false;
@@ -49,11 +53,13 @@ table 5138714 "Washing Labels assigned"
         }
         field(10; Picture; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
         }
         field(11; Sequence; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sequence';
             Description = 'beterna FD 09.03.17';
         }

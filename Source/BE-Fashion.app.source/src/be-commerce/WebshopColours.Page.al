@@ -15,9 +15,13 @@ page 5407574 "Webshop Colours"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -25,10 +29,12 @@ page 5407574 "Webshop Colours"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -43,7 +49,9 @@ page 5407574 "Webshop Colours"
                 Caption = 'Co&lours';
                 action(Translations)
                 {
+                    ApplicationArea = All;
                     Caption = 'Translations';
+                    Tooltip = 'Translations';
                     Image = Translations;
                     Promoted = true;
                     PromotedCategory = Process;

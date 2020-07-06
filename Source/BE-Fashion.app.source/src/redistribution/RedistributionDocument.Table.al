@@ -11,6 +11,7 @@ table 5079270 "Redistribution Document"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -24,10 +25,12 @@ table 5079270 "Redistribution Document"
         }
         field(2; "Redistribution Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Redistribution Date';
         }
         field(3; "No. of Items"; Integer)
         {
+
             CalcFormula = Count ("Redistribution Item" WHERE("Document No." = FIELD("No.")));
             Caption = 'Nos.of Items';
             Editable = false;
@@ -35,30 +38,36 @@ table 5079270 "Redistribution Document"
         }
         field(4; "Used Filters"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Used Filters';
         }
         field(5; "Warehouse redistributed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Warehouse redistributed';
             Editable = false;
         }
         field(6; "Surplus redistributed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Surplus redistributed';
             Editable = false;
         }
         field(7; "Branches redistributed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Branches redistributed';
             Editable = false;
         }
         field(8; "Surplus fetch back"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Surplus fetch back';
             Editable = false;
         }
         field(9; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -66,6 +75,7 @@ table 5079270 "Redistribution Document"
         }
         field(10; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released';
@@ -73,6 +83,7 @@ table 5079270 "Redistribution Document"
         }
         field(11; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

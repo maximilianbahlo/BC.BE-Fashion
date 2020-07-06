@@ -177,6 +177,7 @@ page 5407701 "Posted Sales Shipments Select."
                 }
                 field("Shipment Method Description"; "Shipment Method Description")
                 {
+                    ApplicationArea = All;
                 }
                 field("Shipping Agent Code"; "Shipping Agent Code")
                 {
@@ -204,27 +205,35 @@ page 5407701 "Posted Sales Shipments Select."
                 }
                 field("Payment Method Code"; "Payment Method Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Payment Method Description"; "Payment Method Description")
                 {
+                    ApplicationArea = All;
                 }
                 field("Payment Terms Code"; "Payment Terms Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Payment Terms Description"; "Payment Terms Description")
                 {
+                    ApplicationArea = All;
                 }
                 field("Shipped Not Invoiced"; "Shipped Not Invoiced")
                 {
+                    ApplicationArea = All;
                 }
                 field("Quantity in Invoice"; "Quantity in Invoice")
                 {
+                    ApplicationArea = All;
                 }
                 field("Amount (LCY)"; "Amount (LCY)")
                 {
+                    ApplicationArea = All;
                 }
                 field(Amount; Amount)
                 {
+                    ApplicationArea = All;
                 }
                 field("External Document No."; "External Document No.")
                 {

@@ -16,9 +16,13 @@ page 5232636 "Commission Setup"
                 Caption = 'Numbering';
                 field("Commission Nos."; "Commission Nos.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Commission No. Series.';
                 }
                 field("Account Document Nos."; "Account Document Nos.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Account Document No. Series.';
                 }
             }
         }

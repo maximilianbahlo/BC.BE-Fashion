@@ -18,27 +18,43 @@ page 5138724 "Collections List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Season.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field(Producer; Producer)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; "Producer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Producer Name.';
                 }
                 field(Theme; Theme)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Theme.';
                 }
                 field("Theme Description"; "Theme Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Theme Description.';
                 }
             }
         }
@@ -46,10 +62,12 @@ page 5138724 "Collections List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -64,14 +82,18 @@ page 5138724 "Collections List"
                 Caption = '&Collection';
                 action("Delivery Date")
                 {
+                    ApplicationArea = All;
                     Caption = 'Delivery Date';
+                    Tooltip = 'Delivery Date';
                     Image = Calendar;
                     RunObject = Page "Collection Delivery Terms";
                     RunPageLink = "Collection Code" = FIELD("No.");
                 }
                 action("Status Controlling")
                 {
+                    ApplicationArea = All;
                     Caption = 'Status Controlling';
+                    Tooltip = 'Status Controlling';
                     Image = Status;
                     Promoted = true;
                     PromotedCategory = Process;

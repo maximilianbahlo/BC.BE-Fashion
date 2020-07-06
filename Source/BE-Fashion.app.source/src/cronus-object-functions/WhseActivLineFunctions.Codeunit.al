@@ -221,28 +221,12 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         // beterna KWE 22.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" - OnInsert().
         // Fashion WHS
-        with WarehouseActivityLine_PT do
-            if WarehouseActivityHeader_LT.Get("Activity Type", "No.") then
-                "Process Type" := WarehouseActivityHeader_LT."Process Type";
-    end;
+        VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FIELDNO("Variant Code"));  // beterna THK 11.05.20
 
-    [Scope('OnPrem')]
-    procedure OnBeforeDelete_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; RunTrigger_P: Boolean)
-    var
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-    begin
-        // beterna KWE 22.08.2019
-        // Übernommen aus TAB5767 "Warehouse Activity Line" - OnDelete().
-
-        with WarehouseActivityLine_PT do begin
-            // Fashion WHS...
-            // beterna CLI 09.08.19...
-            // SetDontShowMessage_FN(TRUE);
-            WarehouseActivityHeader_LT.Get("Activity Type", "No.");
-            WarehouseActivityHeader_LT."Do not show Delete Message" := true;
-            // ...beterna CLI 09.08.19
-            // ...Fashion WHS
-        end;
+        if RunTrigger_P then  // beterna THK 11.05.20
+            with WarehouseActivityLine_PT do
+                if WarehouseActivityHeader_LT.Get("Activity Type", "No.") then
+                    "Process Type" := WarehouseActivityHeader_LT."Process Type";
     end;
 
     [Scope('OnPrem')]
@@ -284,67 +268,9 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
-    procedure OnBeforeConfirmWhseActivLinesDeletionRecreate_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var IsHandled_P: Boolean)
-    var
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
+    procedure HideMessage(var IsHandled_P: Boolean)
     begin
-        // beterna KWE 28.08.2019
-        // Übernommen aus TAB5767 "Warehouse Activity Line" DeleteRelatedWhseActivLines().
-
-        // Fashion WHS...
-        // beterna CLI 09.08.19...
-        //IF DontShowMessage_G THEN
-        WarehouseActivityHeader_LT.Get(WarehouseActivityLine_PT."Activity Type", WarehouseActivityLine_PT."No.");
-        if WarehouseActivityHeader_LT."Do not show Delete Message" then
-            // ...beterna CLI 09.08.19
-            // beterna KWE 28.08.2019 ...
-            //Confirmed := TRUE
-            IsHandled_P := true;
-        // ... beterna KWE 28.08.2019
-        // ...Fashion WHS
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnBeforeConfirmWhseActivLinesDeletionOutOfBalance_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var IsHandled_P: Boolean)
-    var
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-    begin
-        // beterna KWE 28.08.2019
-        // Übernommen aus TAB5767 "Warehouse Activity Line" DeleteRelatedWhseActivLines().
-
-        // Fashion WHS...
-        // beterna CLI 09.08.19...
-        // IF DontShowMessage_G THEN
-        WarehouseActivityHeader_LT.Get(WarehouseActivityLine_PT."Activity Type", WarehouseActivityLine_PT."No.");
-        if WarehouseActivityHeader_LT."Do not show Delete Message" then
-            // ...beterna CLI 09.08.19
-            // beterna KWE 28.08.2019 ...
-            //ConfirmDeleteLine := TRUE
-            //ELSE
-            IsHandled_P := true;
-        // ... beterna KWE 28.08.2019
-        // ...Fashion WHS
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnBeforeShowDeletedMessage_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var IsHandled_P: Boolean)
-    var
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-    begin
-        // beterna KWE 28.08.2019
-        // Übernommen aus TAB5767 "Warehouse Activity Line" DeleteRelatedWhseActivLines().
-
-        // Fashion WHS...
-        // beterna CLI 09.08.19...
-        // IF NOT DontShowMessage_G THEN
-        WarehouseActivityHeader_LT.Get(WarehouseActivityLine_PT."Activity Type", WarehouseActivityLine_PT."No.");
-        if WarehouseActivityHeader_LT."Do not show Delete Message" then
-            // beterna KWE 28.08.2019 ...
-            IsHandled_P := true;
-        // ... beterna KWE 28.08.2019
-        // ...beterna CLI 09.08.19
-        // ...Fashion WHS
+        IsHandled_P := true;
     end;
 }
 

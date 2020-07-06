@@ -19,6 +19,8 @@ page 5079338 Photos
                 Caption = 'Setup';
                 field(DeleteAfterImport; DeleteAfterImport_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the DeleteAfterImport.';
                     Caption = 'Delete file after import automatically';
                 }
             }
@@ -28,24 +30,31 @@ page 5079338 Photos
                 ShowCaption = false;
                 field(Path; Path)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Path.';
                     Visible = false;
                 }
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                 }
             }
         }
         area(factboxes)
         {
-            part(AttachPrev; "Item Picture")
+            part(AttachPrev; "Item Picture Part")
             {
+                ApplicationArea = All;
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -57,7 +66,9 @@ page 5079338 Photos
         {
             action(TakeOver)
             {
+                ApplicationArea = All;
                 Caption = 'Take &over';
+                Tooltip = 'Take &over';
                 Image = Copy;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -70,7 +81,9 @@ page 5079338 Photos
             }
             action("&Delete")
             {
+                ApplicationArea = All;
                 Caption = '&Delete';
+                Tooltip = '&Delete';
                 Image = Delete;
                 Promoted = true;
                 PromotedCategory = Process;

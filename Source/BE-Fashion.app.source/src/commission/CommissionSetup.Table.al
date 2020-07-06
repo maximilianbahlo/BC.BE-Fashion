@@ -8,25 +8,30 @@ table 5079339 "Commission Setup"
     {
         field(1; "Key"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Key';
         }
         field(2; "Commission Nos."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Commission Nos.';
             TableRelation = "No. Series";
         }
         field(3; "Sales Order Type (variable)"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comm. Sales Credit Memo Order Type (variable)';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(4; "Purch. Order Type (variable)"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comm. Purchase Invoice Order Type (variable)';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Purchase));
         }
         field(5; "Account Document Nos."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comm. Account Document Nos.';
             TableRelation = "No. Series";
         }

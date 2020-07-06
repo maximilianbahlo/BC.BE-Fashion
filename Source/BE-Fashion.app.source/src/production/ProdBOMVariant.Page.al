@@ -16,6 +16,7 @@ page 5079428 "Prod. BOM Variant"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
 
                     trigger OnAssistEdit()
                     begin
@@ -25,33 +26,43 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model No."; "Model No.")
                 {
+                    ApplicationArea = All;
                 }
                 field("Model No. 2"; "Model No. 2")
                 {
+                    ApplicationArea = All;
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
                 }
                 field(Season; Season)
                 {
+                    ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                 }
                 field("Unit of Measure Code"; "Unit of Measure Code")
                 {
+                    ApplicationArea = All;
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
                 }
                 field("Nos. of Production BOM"; "Nos. of Production BOM")
                 {
+                    ApplicationArea = All;
                 }
                 field("Search Name"; "Search Name")
                 {
+                    ApplicationArea = All;
                 }
                 field("Without Base Positions"; WithOutBasePositions_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Without Base Positions';
 
                     trigger OnValidate()
@@ -61,6 +72,7 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model Variant Filter"; ModelVariantFilter)
                 {
+                    ApplicationArea = All;
                     Caption = 'Model Variant Filter';
 
                     trigger OnValidate()
@@ -71,6 +83,7 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model Size Run Filter"; ModelSizeRunFilter)
                 {
+                    ApplicationArea = All;
                     Caption = 'Model Size Run Filter';
 
                     trigger OnValidate()
@@ -81,6 +94,7 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model Size Filter"; ModelSizeFilter)
                 {
+                    ApplicationArea = All;
                     Caption = 'Model Size Filter';
 
                     trigger OnValidate()
@@ -91,6 +105,7 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model Colour Filter"; ModelColourFilter)
                 {
+                    ApplicationArea = All;
                     Caption = 'Model Colour Filter';
 
                     trigger OnValidate()
@@ -102,6 +117,7 @@ page 5079428 "Prod. BOM Variant"
             }
             part(ProdBOMLine; "Prod. BOM Variant Sub.")
             {
+                ApplicationArea = All;
                 SubPageLink = "Production BOM No." = FIELD("No."),
                               "Model Variant" = FIELD(FILTER("Model Variant Filter")),
                               "Model Colour" = FIELD(FILTER("Model Colour Filter")),
@@ -111,17 +127,20 @@ page 5079428 "Prod. BOM Variant"
         }
         area(factboxes)
         {
-            part("<Item Picture Part>"; "Item Picture")
+            part("<Item Picture Part>"; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Model No.");
                 SubPageView = SORTING("No.");
             }
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -136,6 +155,7 @@ page 5079428 "Prod. BOM Variant"
                 Caption = '&Prod. BOM';
                 action("Co&mments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Manufacturing Comment Sheet";

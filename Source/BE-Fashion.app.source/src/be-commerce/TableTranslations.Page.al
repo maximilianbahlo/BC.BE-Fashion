@@ -14,9 +14,13 @@ page 5407560 "Table Translations"
             {
                 field("Language Code"; "Language Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Language Code.';
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                 }
             }
         }
@@ -24,10 +28,12 @@ page 5407560 "Table Translations"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

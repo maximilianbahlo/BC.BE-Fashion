@@ -9,12 +9,14 @@ table 5079246 Gratification
     {
         field(1; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Vendor,Customer,Contact';
             OptionMembers = Vendor,Customer,Contact;
         }
         field(2; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = IF (Type = CONST(Customer)) Customer."No."
             ELSE
@@ -24,14 +26,17 @@ table 5079246 Gratification
         }
         field(4; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(5; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(6; "Sales from (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales from (LCY)';
 
             trigger OnValidate()
@@ -42,6 +47,7 @@ table 5079246 Gratification
         }
         field(7; "Sales to (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales to (LCY)';
 
             trigger OnValidate()
@@ -52,10 +58,12 @@ table 5079246 Gratification
         }
         field(8; "Gratification %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Gratification %';
         }
         field(9; "From Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'From Date';
 
             trigger OnValidate()
@@ -66,6 +74,7 @@ table 5079246 Gratification
         }
         field(10; "To Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'To Date';
 
             trigger OnValidate()

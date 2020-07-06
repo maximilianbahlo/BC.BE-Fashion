@@ -21,85 +21,121 @@ page 5232648 "Process Chain Subpage"
             {
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = StyleActionDesc_G;
                 }
                 field("Task Code"; "Task Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Task Code.';
                     Editable = false;
                     StyleExpr = StyleActionDesc_G;
                     Visible = false;
                 }
                 field("Affects Ending Date"; "Affects Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the affected ending date.';
                     Editable = false;
                 }
                 field("Calculation Condition"; "Calculation Condition")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Condition.';
                     Editable = false;
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Dependency; Dependency)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dependency.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                     StyleExpr = StyleStartDate_G;
                 }
                 field(Duration; Duration)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Duration.';
                     Editable = false;
                 }
                 field("Confirmed Date"; "Confirmed Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Confirmed Date.';
                     StyleExpr = StyleConfirmedDate_G;
                 }
                 field("Due Date"; "Due Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Due Date.';
                     Editable = false;
                     StyleExpr = StyleDueDate_G;
                 }
                 field(Responsibility; Responsibility)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Responsibility.';
                     Editable = false;
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Editable = true;
                 }
                 field("Sample Type"; "Sample Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sample Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Kind of receiver"; "Kind of receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Kind of receiver.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Receiver; Receiver)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Receiver Name"; "Receiver Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver Name.';
                     Editable = false;
                     Visible = false;
                 }
@@ -113,14 +149,18 @@ page 5232648 "Process Chain Subpage"
         {
             action("Employee Card")
             {
+                ApplicationArea = All;
                 Caption = 'Employee Card';
+                Tooltip = 'Employee Card';
                 Image = Employee;
                 RunObject = Page "Salesperson/Purchaser Card";
                 RunPageLink = Code = FIELD(Responsibility);
             }
             action("Create Order")
             {
+                ApplicationArea = All;
                 Caption = 'Create Order';
+                Tooltip = 'Create Order';
                 Image = MakeOrder;
                 RunObject = Page "Model Procedure Card";
                 RunPageLink = "Item No." = FIELD("Item No."),

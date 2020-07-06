@@ -17,6 +17,8 @@ page 5232638 "Advanced Text Mgt."
                 ShowCaption = false;
                 field("OptionValueCaption_G[1]"; OptionValueCaption_G[1])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Option.';
                     CaptionClass = SourceArray_G[1] [2];
                     Caption = 'Source No. 1';
                     Editable = false;
@@ -24,6 +26,8 @@ page 5232638 "Advanced Text Mgt."
                 }
                 field("OptionValueCaption_G[2]"; OptionValueCaption_G[2])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Option.';
                     CaptionClass = SourceArray_G[2] [2];
                     Caption = 'Source No. 2';
                     Editable = false;
@@ -31,6 +35,8 @@ page 5232638 "Advanced Text Mgt."
                 }
                 field("OptionValueCaption_G[3]"; OptionValueCaption_G[3])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Option.';
                     CaptionClass = SourceArray_G[3] [2];
                     Caption = 'Source No. 3';
                     Editable = false;
@@ -38,6 +44,8 @@ page 5232638 "Advanced Text Mgt."
                 }
                 field("OptionValueCaption_G[4]"; OptionValueCaption_G[4])
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Option.';
                     CaptionClass = SourceArray_G[4] [2];
                     Caption = 'Source No. 4';
                     Editable = false;
@@ -50,18 +58,28 @@ page 5232638 "Advanced Text Mgt."
                 FreezeColumn = "Section Type";
                 field("Language Code"; "Language Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Language Code.';
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ending Date.';
                 }
                 field("All Language Codes"; "All Language Codes")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the All Language Codes.';
                 }
                 field("Text Category Code"; "Text Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text Category Code.';
 
                     trigger OnValidate()
                     begin
@@ -70,80 +88,119 @@ page 5232638 "Advanced Text Mgt."
                 }
                 field("Text Category Description"; "Text Category Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text Category Description.';
                 }
                 field("Opt. Description"; "Opt. Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Opt. Description.';
                 }
                 field("Section Type"; "Section Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Section Type.';
                 }
                 field("Sales Quote"; "Sales Quote")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Quote.';
                     Visible = Sale_G;
                 }
                 field("Sales Order"; "Sales Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Order.';
                     Visible = Sale_G;
                 }
                 field("Sales Invoice"; "Sales Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Invoice.';
                     Visible = Sale_G;
                 }
                 field("Sales Credit Memo"; "Sales Credit Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Credit Memo.';
                     Visible = Sale_G;
                 }
                 field("Sales Blanket Order"; "Sales Blanket Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Blanket Order.';
                     Visible = Sale_G;
                 }
                 field("Sales Return Order"; "Sales Return Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Return Order.';
                     Visible = Sale_G;
                 }
                 field("Prepmt. Sales Invoice"; "Prepmt. Sales Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepmt. Sales Invoice.';
                     Visible = Sale_G;
                 }
                 field("Prepmt. Sales Credit Memo"; "Prepmt. Sales Credit Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepmt. Sales Credit Memo.';
                     Visible = Sale_G;
                 }
                 field("Purchase Quote"; "Purchase Quote")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Quote.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Order"; "Purchase Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Order.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Invoice"; "Purchase Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Invoice.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Credit Memo"; "Purchase Credit Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Blanket Order"; "Purchase Blanket Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Blanket Order.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Return Order"; "Purchase Return Order")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Return Order.';
                     Visible = Purchase_G;
                 }
                 field("Prepmt. Purchase Invoice"; "Prepmt. Purchase Invoice")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepmt. Purchase Invoice.';
                     Visible = Purchase_G;
                 }
                 field("Prepmt. Purchase Credit Memo"; "Prepmt. Purchase Credit Memo")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepmt. Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
             }
             part(FashionExtendedTextLines; "Advanced Text Mgt. Lines")
             {
+                ApplicationArea = All;
                 SubPageLink = "Advanced Text Mgt. No." = FIELD("Entry No.");
             }
         }
@@ -151,10 +208,12 @@ page 5232638 "Advanced Text Mgt."
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -166,7 +225,9 @@ page 5232638 "Advanced Text Mgt."
         {
             action(EditText)
             {
+                ApplicationArea = All;
                 Caption = 'Edit Text';
+                Tooltip = 'Edit Text';
                 Image = EditLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -212,7 +273,7 @@ page 5232638 "Advanced Text Mgt."
 
     local procedure Caption(): Text
     var
-        // UntitledLbl: Label 'untitled';
+    // UntitledLbl: Label 'untitled';
     begin
         Clear(Caption_G);
 
@@ -253,7 +314,7 @@ page 5232638 "Advanced Text Mgt."
         TableCaption_G := RecRef_PRR.Name();
 
         SetRange("Source Table", TableNo_G);
-        for i := 1 to ArrayLen(SourceArray_G) do 
+        for i := 1 to ArrayLen(SourceArray_G) do
             case i of
                 1:
                     SetRange("Source Field 1", SourceArray_G[i] [3]);

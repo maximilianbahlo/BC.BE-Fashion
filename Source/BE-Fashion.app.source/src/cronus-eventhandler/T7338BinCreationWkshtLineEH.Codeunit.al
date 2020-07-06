@@ -8,7 +8,7 @@ codeunit 5407781 T_7338_BinCreationWkshtLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7338, 'OnBeforeCheckName', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Creation Worksheet Line", 'OnBeforeCheckName', '', false, false)]
     local procedure OnBeforeCheckName(var WkshName: Code[10]; var LocationCode: Code[10]; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";

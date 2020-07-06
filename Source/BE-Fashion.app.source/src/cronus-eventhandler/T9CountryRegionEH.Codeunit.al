@@ -7,7 +7,7 @@ codeunit 5407634 "T_9_Country/Region_EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 9, 'OnAfterValidateEvent', 'ISO Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Country/Region", 'OnAfterValidateEvent', 'ISO Code', false, false)]
     local procedure OnAfterValidate_ISOCode(var Rec: Record "Country/Region"; var xRec: Record "Country/Region"; CurrFieldNo: Integer)
     var
         CountryRegionFunctions_LC: Codeunit "Country/Region Functions";
@@ -18,7 +18,7 @@ codeunit 5407634 "T_9_Country/Region_EH"
         CountryRegionFunctions_LC.ValidateISOCode_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 9, 'OnAfterValidateEvent', 'Reference Size', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Country/Region", 'OnAfterValidateEvent', 'Reference Size', false, false)]
     local procedure OnAfterValidate_ReferenceSize(var Rec: Record "Country/Region"; var xRec: Record "Country/Region"; CurrFieldNo: Integer)
     var
         CountryRegionFunctions_LC: Codeunit "Country/Region Functions";

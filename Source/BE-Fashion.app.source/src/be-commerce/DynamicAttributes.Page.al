@@ -15,9 +15,13 @@ page 5407565 "Dynamic Attributes"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -36,9 +40,13 @@ page 5407565 "Dynamic Attributes"
                 }
                 field("Filter"; Filter)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Filter.';
                 }
                 field(Show; Show)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Show.';
                 }
             }
         }
@@ -46,10 +54,12 @@ page 5407565 "Dynamic Attributes"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -64,7 +74,9 @@ page 5407565 "Dynamic Attributes"
                 Caption = 'Master Data';
                 action(Werte)
                 {
+                    ApplicationArea = All;
                     Caption = 'Values';
+                    Tooltip = 'Values';
                     Image = Relationship;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -74,7 +86,9 @@ page 5407565 "Dynamic Attributes"
                 }
                 action(Translations)
                 {
+                    ApplicationArea = All;
                     Caption = 'Translations';
+                    Tooltip = 'Translations';
                     Image = Translations;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -104,7 +118,9 @@ page 5407565 "Dynamic Attributes"
                 Caption = 'Function';
                 action(Export)
                 {
+                    ApplicationArea = All;
                     Caption = 'Export';
+                    Tooltip = 'Export';
                     Image = XMLFile;
                     RunObject = XMLport "Dynamic Attribute Export";
                 }

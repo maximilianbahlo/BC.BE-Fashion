@@ -17,20 +17,28 @@ page 5138647 "Planning Doc. Lvl. Buffer Edit"
                 ShowCaption = false;
                 field("Planning Document No."; "Planning Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Planning Document Level"; "Planning Document Level")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Document Level.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Code"; "Index Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Code.';
                     Editable = false;
                 }
                 field(Active; Active)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Active.';
 
                     trigger OnValidate()
                     begin
@@ -39,6 +47,8 @@ page 5138647 "Planning Doc. Lvl. Buffer Edit"
                 }
                 field("Index Description"; "Index Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Index Description.';
                 }
             }
         }
@@ -50,7 +60,9 @@ page 5138647 "Planning Doc. Lvl. Buffer Edit"
         {
             action("Activate all")
             {
+                ApplicationArea = All;
                 Caption = 'Activate all';
+                Tooltip = 'Activate all';
                 Promoted = true;
                 PromotedCategory = Process;
 

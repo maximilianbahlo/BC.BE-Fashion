@@ -15,19 +15,29 @@ page 5407590 "Webshop Shipping Agent IDs"
             {
                 field("Webshop Channel Code"; "Webshop Channel Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Channel Code.';
                 }
                 field("Shipping Method ID"; "Shipping Method ID")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Method ID.';
                 }
                 field("Country/Region Code"; "Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Country/Region Code.';
                     Visible = false;
                 }
                 field("Shipping Agent Code"; "Shipping Agent Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent Code.';
                 }
                 field("Shipping Agent Service Code"; "Shipping Agent Service Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent Service Code.';
                 }
             }
         }
@@ -35,10 +45,12 @@ page 5407590 "Webshop Shipping Agent IDs"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

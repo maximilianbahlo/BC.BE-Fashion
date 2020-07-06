@@ -450,6 +450,7 @@ report 5079408 "Whs.Ship. Delivery Inf. FN"
                     Caption = 'Options';
                     field("Number of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                 }

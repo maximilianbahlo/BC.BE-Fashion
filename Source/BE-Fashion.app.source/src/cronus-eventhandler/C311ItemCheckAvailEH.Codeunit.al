@@ -8,7 +8,7 @@ codeunit 5407749 C_311_ItemCheckAvail_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 311, 'OnAfterItemJnlLineShowWarning', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", 'OnAfterItemJnlLineShowWarning', '', false, false)]
     local procedure OnAfterItemJnlLineShowWarning_FN(var ItemJournalLine: Record "Item Journal Line"; var ItemNetChange: Decimal; var IsHandled: Boolean)
     var
         ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
@@ -19,12 +19,12 @@ codeunit 5407749 C_311_ItemCheckAvail_EH
         // ...beterna CLI 13.08.19
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 311, 'OnSalesLineShowWarning_FN', '', false, false)]
-    local procedure OnSalesLineShowWarning_FN(var SalesLine: Record "Sales Line"; var OldSalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", 'OnBeforeSalesLineShowWarning', '', false, false)]
+    local procedure OnBeforeSalesLineShowWarning_FN(SalesLine: Record "Sales Line"; var IsWarning: Boolean; var IsHandled: Boolean)
     var
-        ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
+        ItemCheckAvailFN_LC: Codeunit "Item-Check Avail. FN";
     begin
-        ItemJnlLineFunctions_LC.CheckSalesLineAvailability_FN(SalesLine, OldSalesLine, IsHandled);
+        ItemCheckAvailFN_LC.SalesLineShowWarning(SalesLine, IsWarning, IsHandled);
     end;
 }
 

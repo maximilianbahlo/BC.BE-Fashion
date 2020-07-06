@@ -7,7 +7,7 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnBeforeReleaseSalesDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeReleaseSalesDoc', '', false, false)]
     local procedure OnBeforeReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
@@ -33,7 +33,7 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
         ReleaseSalesDocumentFcts_LC.CheckICDoc_FN(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnAfterReleaseSalesDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterReleaseSalesDoc', '', false, false)]
     local procedure OnAfterReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; LinesWereModified: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
@@ -54,7 +54,7 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
         ReleaseSalesDocumentFcts_LC.SetICSourceCompanyInSalesDoc(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnAfterReopenSalesDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterReopenSalesDoc', '', false, false)]
     local procedure OnAfterReopenSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
@@ -70,7 +70,7 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
         ReleaseSalesDocumentFcts_LC.ResetICSourceCompanyInSalesDoc(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnAfterManualReleaseSalesDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterManualReleaseSalesDoc', '', false, false)]
     local procedure OnAfterManualReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";
@@ -81,7 +81,7 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
             ReleaseSalesDocumentFcts_LC.SendICSalesOrder(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnBeforeManualReOpenSalesDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeManualReOpenSalesDoc', '', false, false)]
     local procedure OnBeforeManualReOpenSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
@@ -91,7 +91,7 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
         ICPostingMgt_LC.CheckBeforeSalesHeaderReopen(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 414, 'OnBeforeManualReleaseSalesDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeManualReleaseSalesDoc', '', false, false)]
     local procedure OnBeforeManualReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";

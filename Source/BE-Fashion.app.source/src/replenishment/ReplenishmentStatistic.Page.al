@@ -19,12 +19,16 @@ page 5232644 "Replenishment Statistic"
                 Caption = 'General';
                 field("Quantity to replace"; QtyToReplace_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity to replace.';
                     BlankZero = true;
                     Caption = 'Quantity to replace';
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity not to replace"; QtyNotToReplace_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity not to replace.';
                     BlankZero = true;
                     Caption = 'Quantity not possible to replace';
                     DecimalPlaces = 0 : 2;

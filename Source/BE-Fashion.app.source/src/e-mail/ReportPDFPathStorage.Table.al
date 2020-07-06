@@ -8,6 +8,7 @@ table 5079421 "Report PDF Path Storage"
     {
         field(1; "Report ID"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Report ID';
             NotBlank = true;
             TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report),
@@ -15,6 +16,7 @@ table 5079421 "Report PDF Path Storage"
         }
         field(2; "Report Name"; Text[250])
         {
+
             CalcFormula = Lookup (AllObj."Object Name" WHERE("Object Type" = CONST(Report),
                                                              "Object ID" = FIELD("Report ID")));
             Caption = 'Report Name';
@@ -23,6 +25,7 @@ table 5079421 "Report PDF Path Storage"
         }
         field(3; "Storage Mask"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Storage Mask';
 
             trigger OnValidate()
@@ -41,6 +44,7 @@ table 5079421 "Report PDF Path Storage"
         }
         field(5; "Filename Mask"; Text[150])
         {
+            DataClassification = CustomerContent;
             Caption = 'Filename Mask';
 
             trigger OnValidate()

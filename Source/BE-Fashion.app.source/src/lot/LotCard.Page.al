@@ -22,18 +22,26 @@ page 5079211 "Lot Card"
                     ShowCaption = false;
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Lot Code"; "Lot Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Lot Code.';
                         Editable = false;
                     }
                     field("Lot Description"; "Lot Description")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Lot Description.';
                         Editable = false;
                     }
                     field("Size Run Group"; "Size Run Group")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run Group.';
 
                         trigger OnValidate()
                         begin
@@ -45,6 +53,8 @@ page 5079211 "Lot Card"
                     }
                     field("Size Run"; "Size Run")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
 
                         trigger OnValidate()
                         begin
@@ -60,33 +70,48 @@ page 5079211 "Lot Card"
                     ShowCaption = false;
                     field("Lot Type"; "Lot Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Lot Type.';
                         Editable = false;
                     }
                     field("No. of Colours"; "No. of Colours")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of Colours.';
                     }
                     field("Total Quantity (Base)"; "Total Quantity (Base)")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Quantity (Base).';
                     }
                     field("Total Amount"; "Total Amount")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Total Amount.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("EAN-Code"; "EAN-Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the EAN-Code.';
                         Editable = false;
                     }
                     field("Shop Class Code"; "Shop Class Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Shop Class Code.';
                     }
                     field("No. of Lots"; "No. of Lots")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the number of Lots.';
                     }
                 }
             }
             part(SubForm; "Lot Line Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("Item No."),
                               "Lot Code" = FIELD("Lot Code");
                 SubPageView = SORTING("Item No.", "Lot Code");
@@ -96,10 +121,12 @@ page 5079211 "Lot Card"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -114,7 +141,9 @@ page 5079211 "Lot Card"
                 Caption = 'F&unctions';
                 action("Create &EAN")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &EAN';
+                    Tooltip = 'Create &EAN';
                     Image = BarCode;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -132,7 +161,9 @@ page 5079211 "Lot Card"
                 }
                 action("Create &Target Quantity")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &Target Quantity';
+                    Tooltip = 'Create &Target Quantity';
                     Image = CreateDocument;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -146,7 +177,9 @@ page 5079211 "Lot Card"
                 }
                 action("Add New Colours")
                 {
+                    ApplicationArea = All;
                     Caption = 'Add New Colours';
+                    Tooltip = 'Add New Colours';
                     Image = Add;
                     Promoted = true;
                     PromotedCategory = Process;

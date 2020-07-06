@@ -14,6 +14,7 @@ table 5079415 "Package Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -31,22 +32,26 @@ table 5079415 "Package Header"
         }
         field(2; "Created Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created Date';
             Editable = false;
         }
         field(3; "Created Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Created Time';
             Editable = false;
         }
         field(4; "Created by user"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by user';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             Editable = false;
         }
         field(10; "Shipment No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Whs. Shipment No.';
             TableRelation = "Warehouse Shipment Header";
 
@@ -65,12 +70,14 @@ table 5079415 "Package Header"
         }
         field(11; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released,Address Label printed,Posted';
             OptionMembers = Open,Released,"Address Label printed",Posted;
         }
         field(12; Weight; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Weight';
             MinValue = 0;
 
@@ -81,16 +88,19 @@ table 5079415 "Package Header"
         }
         field(15; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(30; "Tracking ID"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Tracking ID';
         }
         field(40; "Shipping Unit"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Unit';
             Description = 'BEDAV SF 29.02.16';
             TableRelation = "Shipping Unit";
@@ -112,6 +122,7 @@ table 5079415 "Package Header"
         }
         field(41; "Shipping Agent Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             AccessByPermission = TableData "Shipping Agent Services" = R;
             Caption = 'Shipping Agent Code';
             Description = 'FN';
@@ -127,12 +138,14 @@ table 5079415 "Package Header"
         }
         field(42; "Shipping Agent Service Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
             Description = 'FN';
             TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
         }
         field(50; Volume; Decimal)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Volume m³ ';
             DecimalPlaces = 5 : 5;
@@ -141,6 +154,7 @@ table 5079415 "Package Header"
         }
         field(51; "Shipping Unit Description"; Text[30])
         {
+
             CalcFormula = Lookup ("Shipping Unit".Description WHERE(Code = FIELD("Shipping Unit")));
             Caption = 'Shipping Unit Description';
             Description = 'BEDAV SF 29.02.16';
@@ -164,6 +178,7 @@ table 5079415 "Package Header"
         }
         field(100; "Shipping Agent Name"; Text[50])
         {
+
             CalcFormula = Lookup ("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Description = 'FN, beterna USC 28.02.18 Text30 => Text50';
@@ -172,6 +187,7 @@ table 5079415 "Package Header"
         }
         field(101; "Shipping Agent Service Descr."; Text[100])
         {
+
             CalcFormula = Lookup ("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
                                                                               Code = FIELD("Shipping Agent Service Code")));
             Caption = 'Shipping Agent Service Description';
@@ -180,54 +196,63 @@ table 5079415 "Package Header"
         }
         field(5407507; "Posted Ship. No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Pstd. Whs. Shipment No.';
             Description = 'FN';
             TableRelation = "Warehouse Shipment Header";
         }
         field(5407508; "Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
             Description = 'FN';
             Editable = false;
         }
         field(5407509; "Ship-to Name"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Name';
             Description = 'FN';
             Editable = false;
         }
         field(5407510; "Ship-to Name 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Name 2';
             Description = 'FN';
             Editable = false;
         }
         field(5407511; "Ship-to Address"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Address';
             Description = 'FN';
             Editable = false;
         }
         field(5407512; "Ship-to Address 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Address 2';
             Description = 'FN';
             Editable = false;
         }
         field(5407513; "Ship-to City"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to City';
             Description = 'FN';
             Editable = false;
         }
         field(5407514; "Ship-to Contact"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Contact';
             Description = 'FN';
             Editable = false;
         }
         field(5407515; "Ship-to Post Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Post Code';
             Description = 'FN';
             Editable = false;
@@ -236,12 +261,14 @@ table 5079415 "Package Header"
         }
         field(5407516; "Ship-to County"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to County';
             Description = 'FN';
             Editable = false;
         }
         field(5407517; "Ship-to Country/Region Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Country/Region Code';
             Description = 'FN';
             Editable = false;
@@ -249,12 +276,14 @@ table 5079415 "Package Header"
         }
         field(5407518; "Destination No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Destination No.';
             Description = 'FN';
             Editable = false;
         }
         field(5407550; Quantity; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Package Line".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Quantity';
@@ -265,16 +294,19 @@ table 5079415 "Package Header"
         }
         field(5407560; "Manual Package"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Manual Package';
             Description = 'FN';
         }
         field(5407561; "Package was weighted"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Package was weighted';
             Description = 'FN WHS';
         }
         field(5407562; "Label Printed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Printed';
             Description = 'FN WHS';
 
@@ -291,16 +323,19 @@ table 5079415 "Package Header"
         }
         field(5407563; "Label Printed at Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Printed at Date';
             Description = 'FN WHS';
         }
         field(5407564; "Label Printed from User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Printed from User';
             Description = 'FN WHS, beterna USC 06.04.18 Code20 => Code50';
         }
         field(5407565; "Ship. Consolidation No."; Code[10])
         {
+
             CalcFormula = Lookup ("Warehouse Shipment Header"."Ship. Consolidation No." WHERE("No." = FIELD("Shipment No.")));
             Caption = 'Ship. Consolidation No.';
             Description = 'FN WHS';
@@ -309,6 +344,7 @@ table 5079415 "Package Header"
         }
         field(5407566; "1 Step Multip. Colour assigned"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = '1 Step Multip. Colour assigned';
             Description = 'FN MDE Multipicking 1 Stufig';
             TableRelation = "Multipicking Colour".Code;
@@ -336,6 +372,7 @@ table 5079415 "Package Header"
         }
         field(5407567; "1 Step Multip. Colour Picture"; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = '1 Step Multip. Colour Picture';
             Description = 'FN MDE Multipicking 1 Stufig';
             SubType = Bitmap;

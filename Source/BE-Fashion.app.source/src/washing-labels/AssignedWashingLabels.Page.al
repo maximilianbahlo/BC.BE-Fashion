@@ -17,10 +17,14 @@ page 5079345 "Assigned Washing Labels"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Washing Label Code"; "Washing Label Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Washing Label Code.';
                     Caption = 'Code';
 
                     trigger OnValidate()
@@ -30,13 +34,19 @@ page 5079345 "Assigned Washing Labels"
                 }
                 field("Washing Label Type"; "Washing Label Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Washing Label Type.';
                 }
                 field("Washing Label Description"; "Washing Label Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Washing Label Description.';
                     Caption = 'Description';
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
             }
         }

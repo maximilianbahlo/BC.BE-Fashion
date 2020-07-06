@@ -566,7 +566,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         end;
     end;
 
-    local procedure GetReductionDates(ItemNo_P: Code[20]; ColourCode_P: Code[10]; var FirstRedDate_P: Date; var FirstRedPrice_P: Decimal; var SecRedDate_P: Date; var SecRedPrice_P: Decimal; var Reduced_P: Boolean; var OriginSalesPrice_P: Decimal; FromDate_P: Date; ToDate_P: Date; Summarized_P: Boolean; var ReducedOverall_P: Boolean)
+    local procedure GetReductionDates(ItemNo_P: Code[20]; ColourCode_P: Code[35]; var FirstRedDate_P: Date; var FirstRedPrice_P: Decimal; var SecRedDate_P: Date; var SecRedPrice_P: Decimal; var Reduced_P: Boolean; var OriginSalesPrice_P: Decimal; FromDate_P: Date; ToDate_P: Date; Summarized_P: Boolean; var ReducedOverall_P: Boolean)
     var
         GrossSalesPriceRedDate_LT: Record "Price Management Date";
     begin
@@ -611,7 +611,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         end;
     end;
 
-    local procedure GetRestackingDates(ItemNo_P: Code[20]; ColourCode_P: Code[10]; var LastRestackAt_P: Date)
+    local procedure GetRestackingDates(ItemNo_P: Code[20]; ColourCode_P: Code[35]; var LastRestackAt_P: Date)
     // var
     //     ToDo_L: Text;
     begin
@@ -629,7 +629,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetFirstSalesPriceLine(Item_PT: Record Item; ColourCode_P: Code[10]): Decimal
+    procedure GetFirstSalesPriceLine(Item_PT: Record Item; ColourCode_P: Code[35]): Decimal
     var
         FashionSetup_LT: Record "Fashion Setup";
         SalesPrice_LT: Record "Sales Price";
@@ -648,7 +648,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         end;
     end;
 
-    local procedure GetFirstItemCatReceiptDate(ItemCat_P: Code[10]): Date
+    local procedure GetFirstItemCatReceiptDate(ItemCat_P: Code[20]): Date
     // var
     //     PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
     begin
@@ -919,7 +919,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetPurchRefPrice(Item_PT: Record Item; ColourCode_P: Code[10]; var ControllingMatrix_PT: Record "In-Season Controlling Matrix"): Decimal
+    procedure GetPurchRefPrice(Item_PT: Record Item; ColourCode_P: Code[35]; var ControllingMatrix_PT: Record "In-Season Controlling Matrix"): Decimal
     var
         Item_LT: Record Item;
         FashionSetup_LT: Record "Fashion Setup";
@@ -1012,7 +1012,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CheckIfRestackExist(ItemNo_P: Code[20]; ColourCode_P: Code[10]): Boolean
+    procedure CheckIfRestackExist(ItemNo_P: Code[20]; ColourCode_P: Code[35]): Boolean
     begin
         //TODO
         // ItemRestackSelLine_LT.RESET;
@@ -1137,7 +1137,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CalcCurrInventory(ItemNo_P: Code[20]; Colour_P: Code[10]; LocationFilter_P: Text; CompanyFilter_P: Text): Decimal
+    procedure CalcCurrInventory(ItemNo_P: Code[20]; Colour_P: Code[35]; LocationFilter_P: Text; CompanyFilter_P: Text): Decimal
     var
         InSeasonItemTracking_LT: Record "In-Season Item Tracking";
     begin
@@ -2097,7 +2097,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         exit(DWY2Date(7, Week_P, Year_P));
     end;
 
-    local procedure GetFirstReceiptDate(Item_PT: Record Item; ColourCode_P: Code[10]): Date
+    local procedure GetFirstReceiptDate(Item_PT: Record Item; ColourCode_P: Code[35]): Date
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
     begin
@@ -2110,7 +2110,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
             exit(PostedWhseReceiptLine_LT."Posting Date");
     end;
 
-    local procedure GetOpenOrders(Item_PT: Record Item; ColourCode_P: Code[10]; FromDate_P: Date; ToDate_P: Date): Boolean
+    local procedure GetOpenOrders(Item_PT: Record Item; ColourCode_P: Code[35]; FromDate_P: Date; ToDate_P: Date): Boolean
     var
         PurchLine_LT: Record "Purchase Line";
     begin
@@ -2128,7 +2128,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetLastOrderNo(ItemNo_P: Code[20]; Colour_P: Code[10]): Code[20]
+    procedure GetLastOrderNo(ItemNo_P: Code[20]; Colour_P: Code[35]): Code[20]
     var
         PurchaseLine_LT: Record "Purchase Line";
         PurchaseLineArch_LT: Record "Purchase Line Archive";
@@ -2156,7 +2156,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         end;
     end;
 
-    local procedure GetRestacking(ItemNo_P: Code[20]; ColourCode_P: Code[10]; FromDate_P: Date; ToDate_P: Date): Boolean
+    local procedure GetRestacking(ItemNo_P: Code[20]; ColourCode_P: Code[35]; FromDate_P: Date; ToDate_P: Date): Boolean
     begin
         /*ToDo Umschichtung
         RegInvRestackingLine_LT.RESET;
@@ -2194,7 +2194,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetLastReceiptDate(ItemNo_P: Code[20]; ColourCode_P: Code[10]; LocationCode_P: Code[20]): Date
+    procedure GetLastReceiptDate(ItemNo_P: Code[20]; ColourCode_P: Code[35]; LocationCode_P: Code[20]): Date
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
     begin
@@ -2209,7 +2209,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetLastReceiptQuantity(ItemNo_P: Code[20]; ColourCode_P: Code[10]; LocationCode_P: Code[20]): Integer
+    procedure GetLastReceiptQuantity(ItemNo_P: Code[20]; ColourCode_P: Code[35]; LocationCode_P: Code[20]): Integer
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
     begin
@@ -2284,7 +2284,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
     end;
 
-    local procedure GetSalesPrice(Item_PT: Record Item; ColourCode_P: Code[10]; StartingDate_P: Date): Decimal
+    local procedure GetSalesPrice(Item_PT: Record Item; ColourCode_P: Code[35]; StartingDate_P: Date): Decimal
     var
         FashionSetup_LT: Record "Fashion Setup";
         ItemVariant_LT: Record "Item Variant";
@@ -2333,7 +2333,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure UpdateMeasureActive(var ControllingMatrix_PT: Record "In-Season Controlling Matrix"; ColourCode_P: Code[10])
+    procedure UpdateMeasureActive(var ControllingMatrix_PT: Record "In-Season Controlling Matrix"; ColourCode_P: Code[35])
     var
         PriceManagementLine_LT: Record "Price Management Line";
     begin
@@ -2360,7 +2360,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CheckIsPriceLinePrice(Item_PT: Record Item; ColourCode_P: Code[10]; UnitPrice_P: Decimal): Boolean
+    procedure CheckIsPriceLinePrice(Item_PT: Record Item; ColourCode_P: Code[35]; UnitPrice_P: Decimal): Boolean
     var
         FashionSetup_LT: Record "Fashion Setup";
         SalesPrice_LT: Record "Sales Price";
@@ -2757,7 +2757,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure GetFromDateByFirstMovement(ItemCat_P: Code[10]; ItemNo_P: Code[20]; Colour_P: Code[10]; CompanyFilter_P: Text; LocationFilter_P: Text): Date
+    procedure GetFromDateByFirstMovement(ItemCat_P: Code[20]; ItemNo_P: Code[20]; Colour_P: Code[35]; CompanyFilter_P: Text; LocationFilter_P: Text): Date
     var
         InSeasonItemTracking_LT: Record "In-Season Item Tracking";
     begin

@@ -12,45 +12,54 @@ table 5138677 "Model Procedure Tasks"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; "Description 2"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(11; Responsibility; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Responsibility';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(42; Duration; DateFormula)
         {
+            DataClassification = CustomerContent;
             Caption = 'Duration';
         }
         field(47; "Sample Type"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sample Type';
             TableRelation = "Sample Type";
         }
         field(65201; "Table ID"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Table ID';
             Description = 'Fashion PK';
             TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
         }
         field(65202; "Field ID"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Field ID';
             Description = 'Fashion PK';
             TableRelation = Field."No." WHERE(TableNo = FIELD("Table ID"));
         }
         field(65203; "Calculation Condition"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Condition';
             Description = 'Fashion PK';
             OptionCaption = '<>,>,<';
@@ -58,11 +67,13 @@ table 5138677 "Model Procedure Tasks"
         }
         field(65204; "Affects Ending Date"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Affects Ending Date';
             Description = 'Fashion PK';
         }
         field(65205; "Table Name"; Text[50])
         {
+
             CalcFormula = Lookup (AllObj."Object Name" WHERE("Object Type" = CONST(Table),
                                                              "Object ID" = FIELD("Table ID")));
             Caption = 'Table Name';
@@ -72,6 +83,7 @@ table 5138677 "Model Procedure Tasks"
         }
         field(65206; "Field Name"; Text[50])
         {
+
             CalcFormula = Lookup (Field.FieldName WHERE(TableNo = FIELD("Table ID"),
                                                         "No." = FIELD("Field ID")));
             Caption = 'Field Name';
@@ -81,22 +93,26 @@ table 5138677 "Model Procedure Tasks"
         }
         field(65209; "Linked To var. Order Status"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Linked To var. Order Status';
             Description = 'Fashion PK';
         }
         field(65210; "Linked To Order Status Text"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Linked To Order Status Text';
             Description = 'Fashion PK';
             Editable = false;
         }
         field(65211; "Variable Shipping Time"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Variable Shipping Time';
             Description = 'Fashion PK';
         }
         field(65212; "Inbound Update Only"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Inbound Update Only';
             Description = 'Fashion PK';
         }

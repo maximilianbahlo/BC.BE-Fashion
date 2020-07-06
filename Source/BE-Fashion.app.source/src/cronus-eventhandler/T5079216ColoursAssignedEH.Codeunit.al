@@ -1,29 +1,29 @@
-codeunit 5407828 T5079216_ColoursAssigned_EH
+codeunit 5407828 T_5079216_ColoursAssigned_EH
 {
     // beterna OST 12.01.18 Objekt angelegt
     trigger OnRun()
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079216, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Colours Assigned", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsertEvent_FN(var Rec: Record "Colours Assigned"; RunTrigger: Boolean)
     begin
         // beterna CLI 06.03.20
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079216, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Colours Assigned", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Colours Assigned"; RunTrigger: Boolean)
     begin
         // beterna CLI 06.03.20
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079216, 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Colours Assigned", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Colours Assigned"; var xRec: Record "Colours Assigned"; RunTrigger: Boolean)
     begin
         // beterna CLI 06.03.20
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079216, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Colours Assigned", 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record "Colours Assigned"; var xRec: Record "Colours Assigned"; RunTrigger: Boolean)
     var
         ColoursAssignedFunctions: Codeunit "Colours Assigned Functions";
@@ -38,13 +38,13 @@ codeunit 5407828 T5079216_ColoursAssigned_EH
         // ...beterna CLI 06.03.20
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079216, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Colours Assigned", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Colours Assigned"; RunTrigger: Boolean)
     begin
         // beterna CLI 06.03.20
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079216, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Colours Assigned", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Colours Assigned"; RunTrigger: Boolean)
     begin
         // beterna CLI 06.03.20

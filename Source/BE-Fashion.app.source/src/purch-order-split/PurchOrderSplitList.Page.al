@@ -21,17 +21,25 @@ page 5407538 "Purch. Order Split List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Source Document No."; "Source Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Document No.';
                     Editable = false;
                 }
                 field("Destination Document No."; "Destination Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Destination Document No.';
                     Editable = false;
                 }
                 field(Finished; Finished)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the process is finished.';
                 }
             }
         }

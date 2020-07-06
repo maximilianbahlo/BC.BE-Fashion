@@ -16,14 +16,17 @@ page 5232611 "Accountant Activities FN"
                 Caption = 'Receivables';
                 field("Overdue Sales Invoices"; "Overdue Sales Invoices")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Customer Ledger Entries";
                 }
                 field("SOs Shipped Not Invoiced"; "SOs Shipped Not Invoiced")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
                 field("Customers - Blocked"; "Customers - Blocked")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Customer List";
                 }
 
@@ -31,11 +34,13 @@ page 5232611 "Accountant Activities FN"
                 {
                     action("Edit Cash Receipt Journal")
                     {
+                        ApplicationArea = All;
                         Caption = 'Edit Cash Receipt Journal';
                         RunObject = Page "Cash Receipt Journal";
                     }
                     action(Navigate)
                     {
+                        ApplicationArea = All;
                         Caption = 'Navigate';
                         RunObject = Page Navigate;
                     }
@@ -46,10 +51,12 @@ page 5232611 "Accountant Activities FN"
                 Caption = 'Payables';
                 field("Purchase Invoices Due Today"; "Purchase Invoices Due Today")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Vendor Ledger Entries";
                 }
                 field("Vendors - Payment on Hold"; "Vendors - Payment on Hold")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Vendor List";
                 }
 
@@ -57,11 +64,13 @@ page 5232611 "Accountant Activities FN"
                 {
                     action("Edit Payment Journal")
                     {
+                        ApplicationArea = All;
                         Caption = 'Edit Payment Journal';
                         RunObject = Page "Payment Journal";
                     }
                     action("Edit Bank Acc. Reconciliation")
                     {
+                        ApplicationArea = All;
                         Caption = 'Edit Bank Acc. Reconciliation';
                         RunObject = Page "Bank Acc. Reconciliation";
                     }

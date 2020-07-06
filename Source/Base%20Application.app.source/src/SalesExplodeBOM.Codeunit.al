@@ -33,6 +33,7 @@ codeunit 63 "Sales-Explode BOM"
         SalesHeader.TestField(Status, SalesHeader.Status::Open);
 
         FromBOMComp.SetRange("Parent Item No.", "No.");
+        OnAfterFromBOMCompSetfilter_FN(FromBOMComp, Rec); // beterna SKe 08.08.2019 Fashion Event
         NoOfBOMComp := FromBOMComp.Count();
 
         OnBeforeConfirmExplosion(Rec, Selection, HideDialog);
@@ -141,6 +142,7 @@ codeunit 63 "Sales-Explode BOM"
 
             FromBOMComp.Reset();
             FromBOMComp.SetRange("Parent Item No.", "No.");
+            OnAfterFromBOMCompSetfilter_FN(FromBOMComp, SalesLine); // beterna SKe 08.08.2019 Fashion Event
             FromBOMComp.FindSet;
             repeat
                 ToSalesLine.Init();
@@ -267,6 +269,12 @@ codeunit 63 "Sales-Explode BOM"
     [IntegrationEvent(false, false)]
     local procedure OnInsertOfExplodedBOMLineToSalesLine(var ToSalesLine: Record "Sales Line"; SalesLine: Record "Sales Line"; BOMComponent: Record "BOM Component")
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFromBOMCompSetfilter_FN(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
+    begin
+        // beterna SKe 08.08.2019 Fashion Event
     end;
 }
 

@@ -20,69 +20,95 @@ table 5232722 "Fashion Document"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             NotBlank = true;
         }
         field(2; Attachment; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Attachment';
         }
         field(3; Description; Text[150])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Storage Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Storage Type';
             OptionCaption = 'Embedded,External';
             OptionMembers = Embedded,External;
         }
         field(5; "Storage Pointer"; Text[250])
-        {   // #todo rename url
+        {
+            DataClassification = CustomerContent;
             Caption = 'Storage Pointer';
+
+            trigger OnValidate()
+            var
+                FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+            begin
+                "Last Date Modified" := Today();
+                "Last Time Modified" := Time();
+                "Last User Modified" := UserId();
+
+                if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then begin
+                    //FashionDocumentMgt_LC.CheckURL("Storage Pointer");
+                end;
+            end;
         }
         field(6; "File Name"; Text[150])
         {
+            DataClassification = CustomerContent;
             Caption = 'File Name';
         }
         field(8; "Original File Name"; Text[150])
         {
+            DataClassification = CustomerContent;
             Caption = 'Original File Name';
         }
         field(9; "Read Only"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Read Only';
         }
         field(10; "Source Table"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Table';
             Editable = false;
             TableRelation = Object.ID WHERE(Type = CONST(Table));
         }
         field(11; "Source Field 1"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
-        field(12; "Source Field 2"; Text[30])
+        field(12; "Source Field 2"; Text[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No. 2';
             Editable = false;
         }
         field(13; "Source Field 3"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No. 3';
             Editable = false;
         }
         field(14; "Source Field 4"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No. 4';
             Editable = false;
         }
         field(15; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 21.10.15 Code10 => Code35';
 
             trigger OnLookup()
             var
@@ -124,14 +150,17 @@ table 5232722 "Fashion Document"
         }
         field(16; "Output Sequence"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Output Sequence';
         }
         field(17; "Delete Not Allowed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Delete Not Allowed';
         }
         field(18; "Default Picture"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Picture';
 
             trigger OnValidate()
@@ -158,6 +187,7 @@ table 5232722 "Fashion Document"
                     FashionDocument_LT.SetRange("Source Field 3", "Source Field 3");
                     FashionDocument_LT.SetRange("Source Field 4", "Source Field 4");
                     FashionDocument_LT.SetRange("Default Picture", true);
+                    FashionDocument_LT.LockTable();
                     if not FashionDocument_LT.IsEmpty() then
                         FashionDocument_LT.ModifyAll("Default Picture", false);
                 end;
@@ -168,6 +198,7 @@ table 5232722 "Fashion Document"
         }
         field(19; "Attachment Type"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Attachment Type';
             TableRelation = "Fashion Doc. Types Assigned"."Attachment Type" WHERE("Source Table" = FIELD("Source Table"));
 
@@ -184,6 +215,7 @@ table 5232722 "Fashion Document"
         }
         field(20; "Attachment Type Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Attachment Type".Description WHERE(Code = FIELD("Attachment Type")));
             Caption = 'Attachment Type Description';
             Description = 'BEDAV USC 29.12.16 Text30=>Text50';
@@ -192,35 +224,45 @@ table 5232722 "Fashion Document"
         }
         field(21; "Preview Picture"; BLOB)
         {
+            DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
         }
         field(22; "Last Date Modified"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Date Modified';
             Editable = false;
         }
         field(23; "Last Time Modified"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Time Modified';
             Editable = false;
         }
         field(24; "Last User Modified"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Last User Modified';
             Editable = false;
         }
         field(25; "Show in Colours Assigned"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show in Colours Assigned';
 
             trigger OnValidate()
             var
-                FashionDocument_LT: Record "Fashion Document";
                 FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                FashionDocument_LT: Record "Fashion Document";
+                FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
                 OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
                 ChooseColourCodeErr: Label 'Please choose Colour Code first.';
             begin
+                // Colours assigned must be used with media fields
+                FashionDocumentSourceTables_LT.Get("Source Table");
+                FashionDocumentSourceTables_LT.Testfield("Use Media on Source Table", true);
+
                 if "Show in Colours Assigned" then begin
                     if not FashionDocumentMgt_LC.IsPicture(Rec) then
                         Error(OptionNotAllowedErr, FieldCaption("Show in Colours Assigned"));
@@ -238,16 +280,21 @@ table 5232722 "Fashion Document"
                     FashionDocument_LT.SetRange("Source Field 4", "Source Field 4");
                     FashionDocument_LT.SetRange("Colour Code", "Colour Code");
                     FashionDocument_LT.SetRange("Show in Colours Assigned", true);
+                    FashionDocument_LT.LockTable();
                     if not FashionDocument_LT.IsEmpty() then
-                        FashionDocument_LT.ModifyAll("Default Picture", false);
-                end;
+                        FashionDocument_LT.ModifyAll("Show in Colours Assigned", false);
 
-                // Update media field on colours assigned table
-                FashionDocumentMgt_LC.UpdateMediaOnColoursAssigned(Rec);
+                    // Update media field on colours assigned table with picture from this fashion document
+                    FashionDocumentMgt_LC.UpdateMediaOnColoursAssignedFromItem(Rec);
+                end else begin
+                    // Delete media field on colours assigned table
+                    FashionDocumentMgt_LC.DeleteMediaOnColoursAssigned(Rec);
+                end;
             end;
         }
         field(26; "Use for Factbox Scrolling"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Use for Scrolling';
             InitValue = false;
 
@@ -261,22 +308,14 @@ table 5232722 "Fashion Document"
                         Error(OnlyAllowedForTypeErr, FieldCaption("Use for Factbox Scrolling"));
             end;
         }
-        field(27; Media; Media)
+        field(27; Media; MediaSet)
         {
+            DataClassification = CustomerContent;
             Caption = 'Media';
-        }
-        field(100; "Item Filter"; Code[20])
-        {
-            Caption = 'Artikelfilter';
-            FieldClass = FlowFilter;
-        }
-        field(101; "Colour Filter"; Code[10])
-        {
-            Caption = 'Farbfilter';
-            FieldClass = FlowFilter;
         }
         field(5032700; "Tracking-ID"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Tracking-ID';
             Description = 'SAL';
         }
@@ -298,6 +337,10 @@ table 5232722 "Fashion Document"
 
     fieldgroups
     {
+        fieldgroup(Brick; Media, "Attachment Type", Description, "Colour Code")
+        {
+
+        }
     }
 
     trigger OnDelete()
@@ -323,10 +366,16 @@ table 5232722 "Fashion Document"
     end;
 
     trigger OnModify()
+    var
+        FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
     begin
         "Last Date Modified" := Today();
         "Last Time Modified" := Time();
         "Last User Modified" := UserId();
+
+        if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then begin
+            FashionDocumentMgt_LC.GetImageFromURLForFashionDocument(Rec);
+        end;
     end;
 }
 

@@ -16,14 +16,17 @@ page 5079319 "Sales Orders by Date"
                 Caption = 'General';
                 label(Control2)
                 {
+                    ApplicationArea = All;
                     Caption = 'New Orders Booked';
                 }
                 field("Date Option"; DateOption_G)
                 {
+                    ApplicationArea = All;
                     OptionCaption = 'Outst. Orders Amount (by Shipment Date),New Orders booked (by Order Date)';
                 }
                 field("Only Moved"; OnlyMoved_G)
                 {
+                    ApplicationArea = All;
                     OptionCaption = 'All,Only with Values';
 
                     trigger OnValidate()
@@ -40,6 +43,7 @@ page 5079319 "Sales Orders by Date"
                 Caption = 'Matrix Options';
                 field("MATRIX Caption Range"; MATRIX_CaptionRange)
                 {
+                    ApplicationArea = All;
                     Caption = 'Column Set';
                     Editable = false;
                 }
@@ -53,6 +57,7 @@ page 5079319 "Sales Orders by Date"
         {
             action("Previous Set")
             {
+                ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
                 Promoted = true;
@@ -67,6 +72,7 @@ page 5079319 "Sales Orders by Date"
             }
             action("Next Set")
             {
+                ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
                 Promoted = true;

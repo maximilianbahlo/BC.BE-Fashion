@@ -17,55 +17,88 @@ page 5079496 "OUT DESADV"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Creation Date"; "Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
                 }
                 field("Creation Time"; "Creation Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Time.';
                 }
                 field("File created"; "File created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File created.';
                 }
                 field("File Creation Date"; "File Creation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Creation Date.';
                 }
                 field("File Creation Time"; "File Creation Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Creation Time.';
                 }
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                 }
                 field("Source Type"; "Source Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Type.';
                 }
                 field("Source Subtype"; "Source Subtype")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source Subtype.';
                 }
                 field("Source No."; "Source No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
                 }
                 field("Record Key"; "Record Key")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; "Message Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; "ID Receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; "ID Sender")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender ID.';
                 }
             }
             part(Control1000000042; "OUT DESADV Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
         }
@@ -73,10 +106,12 @@ page 5079496 "OUT DESADV"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -91,7 +126,9 @@ page 5079496 "OUT DESADV"
                 Caption = 'F&unctions';
                 action("&Export to file")
                 {
+                    ApplicationArea = All;
                     Caption = '&Export to file';
+                    Tooltip = '&Export to file';
                     Image = Export;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -113,7 +150,9 @@ page 5079496 "OUT DESADV"
         {
             action("OUT VERPAC")
             {
+                ApplicationArea = All;
                 Caption = 'OUT VERPAC';
+                Tooltip = 'OUT VERPAC';
                 Image = List;
                 Promoted = true;
                 PromotedCategory = Process;

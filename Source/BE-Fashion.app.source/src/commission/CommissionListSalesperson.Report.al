@@ -159,8 +159,8 @@ report 5079373 "Commission List Salesperson"
 
                 trigger OnAfterGetRecord()
                 var
-                    // Contact_LT: Record Contact;
-                    // Customer_LT: Record Customer;
+                // Contact_LT: Record Contact;
+                // Customer_LT: Record Customer;
                 begin
                     ItemCat_GT.Get("Item Category Code");
                     if not Item_GT.Get("Item No.") then
@@ -213,6 +213,7 @@ report 5079373 "Commission List Salesperson"
                     Caption = 'Options';
                     field("Only Sum"; OnlySum_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print only Totals?';
                     }
                 }

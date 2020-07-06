@@ -15,18 +15,26 @@ page 5138642 "Planning Doc. Date Ref."
                 ShowCaption = false;
                 field("Planning Document No."; "Planning Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Document No.';
                     Editable = false;
                 }
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                     Editable = false;
                 }
                 field("Reference Date"; "Reference Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reference Date.';
                     Editable = false;
                 }
                 field(Weight; Weight)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Weight.';
 
                     trigger OnValidate()
                     begin
@@ -35,6 +43,8 @@ page 5138642 "Planning Doc. Date Ref."
                 }
                 field(Percentage; Percentage)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Percentage.';
                     Editable = false;
 
                     trigger OnValidate()

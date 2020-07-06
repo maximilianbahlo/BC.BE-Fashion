@@ -284,7 +284,10 @@ codeunit 5079444 "Purch-Post Functions"
             EDIExportEntry_LT.LockTable();
             if EDIExportEntry_LT.Get(PurchInvLine_PT."Source Entry No.") then begin
                 EDIExportEntry_LT.Invoiced := true;
-                EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchInvLine_PT."Line Amount";
+                // beterna CLI 12.05.2020 #1254...
+                // EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchInvLine_PT."Line Amount";
+                EDIExportEntry_LT."Cost Amount (Actual)" := PurchInvLine_PT."Line Amount";
+                // ...beterna CLI 12.05.2020
                 ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
                 EDIExportEntry_LT.Modify();
             end;
@@ -303,7 +306,10 @@ codeunit 5079444 "Purch-Post Functions"
             EDIExportEntry_LT.LockTable();
             if EDIExportEntry_LT.Get(PurchCrMemoLine_PT."Source Entry No.") then begin
                 EDIExportEntry_LT.Invoiced := true;
-                EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchCrMemoLine_PT."Line Amount";
+                // beterna CLI 12.05.2020 #1254...
+                // statt: EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchCrMemoLine_PT."Line Amount";
+                EDIExportEntry_LT."Cost Amount (Actual)" := PurchCrMemoLine_PT."Line Amount";
+                // ...beterna CLI 12.05.2020
                 ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
                 EDIExportEntry_LT.Modify();
             end;

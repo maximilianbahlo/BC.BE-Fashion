@@ -10,17 +10,20 @@ table 5407703 "EDI Error Codes"
     {
         field(1; "Error Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Error Code';
             NotBlank = true;
         }
         field(2; "Message Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Message Type';
             OptionCaption = ' ,IN PRICAT,IN ORDRSP,IN DESADV,IN SLSRPT,IN INVRPT,IN ORDERS';
             OptionMembers = " ","IN PRICAT","IN ORDRSP","IN DESADV","IN SLSRPT","IN INVRPT","IN ORDERS";
         }
         field(3; "Error Description"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Error Description';
         }
     }

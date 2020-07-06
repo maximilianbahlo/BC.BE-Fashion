@@ -437,7 +437,7 @@ report 5079233 "Whse. - Posted Receipt FN"
                 var
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
                     if Number = 1 then
@@ -481,7 +481,7 @@ report 5079233 "Whse. - Posted Receipt FN"
             trigger OnAfterGetRecord()
             var
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
-                OutStream_L: OutStream; 
+                OutStream_L: OutStream;
                 InStream_L: InStream;
             begin
                 //FN ROP 15.06.18...
@@ -532,6 +532,7 @@ report 5079233 "Whse. - Posted Receipt FN"
                     Caption = 'Options';
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -546,6 +547,7 @@ report 5079233 "Whse. - Posted Receipt FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
 
@@ -559,6 +561,7 @@ report 5079233 "Whse. - Posted Receipt FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -572,6 +575,7 @@ report 5079233 "Whse. - Posted Receipt FN"
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                 }

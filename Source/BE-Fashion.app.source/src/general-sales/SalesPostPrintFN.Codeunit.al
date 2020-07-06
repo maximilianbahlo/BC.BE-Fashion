@@ -23,7 +23,6 @@ codeunit 5138680 "Sales-Post + Print FN"
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";
         SalesPostViaJobQueue_LC: Codeunit "Sales Post via Job Queue";
-        TransferCustomerPost_LC: Codeunit "TransferCustomer-Post";
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";
         SalesPost_LC: Codeunit "Sales-Post";
         JobQueuePostingNotAllowedErr: Label 'Posting via job queue is not allowed for transfer customers.';
@@ -44,12 +43,8 @@ codeunit 5138680 "Sales-Post + Print FN"
                 Error(JobQueuePostingNotAllowedErr);
             SalesPostViaJobQueue_LC.EnqueueSalesDoc(SalesHeader_PT);
         end else begin
-            if SalesHeader_PT."Transfer Customer" then
-                TransferCustomerPost_LC.Run(SalesHeader_PT)
-            else begin
-                SalesPost_LC.SetSuppressCommit(true);
-                SalesPost_LC.Run(SalesHeader_PT);
-            end;
+            SalesPost_LC.SetSuppressCommit(true);
+            SalesPost_LC.Run(SalesHeader_PT);
             GetReport(SalesHeader_PT);
         end;
 
@@ -100,14 +95,14 @@ codeunit 5138680 "Sales-Post + Print FN"
                     if "Transfer Customer" then
                         if not Confirm(PostTransferQst, false, "Location Code", "Transfer Cust. Location Code") then
                             exit
-                    else begin
-                        // ...beterna MTH 14.09.18
-                        Selection := StrMenu(ShipInvoiceQst, DefaultOption);
-                        if Selection = 0 then
-                            exit(false);
-                        Ship := Selection in [1, 3];
-                        Invoice := Selection in [2, 3];
-                    end;  // beterna MTH 14.09.18
+                        else begin
+                            // ...beterna MTH 14.09.18
+                            Selection := StrMenu(ShipInvoiceQst, DefaultOption);
+                            if Selection = 0 then
+                                exit(false);
+                            Ship := Selection in [1, 3];
+                            Invoice := Selection in [2, 3];
+                        end;  // beterna MTH 14.09.18
                 "Document Type"::"Return Order":
                     begin
                         // beterna MTH 14.09.18... #1206
@@ -115,14 +110,14 @@ codeunit 5138680 "Sales-Post + Print FN"
                         if "Transfer Customer" then
                             if not Confirm(PostTransferQst, false, "Transfer Cust. Location Code", "Location Code") then
                                 exit
-                        else begin
-                            // ...beterna MTH 14.09.18
-                            Selection := StrMenu(ReceiveInvoiceQst, DefaultOption);
-                            if Selection = 0 then
-                                exit(false);
-                            Receive := Selection in [1, 3];
-                            Invoice := Selection in [2, 3];
-                        end;    // beterna MTH 14.09.18
+                            else begin
+                                // ...beterna MTH 14.09.18
+                                Selection := StrMenu(ReceiveInvoiceQst, DefaultOption);
+                                if Selection = 0 then
+                                    exit(false);
+                                Receive := Selection in [1, 3];
+                                Invoice := Selection in [2, 3];
+                            end;    // beterna MTH 14.09.18
                     end
                 else
                     if not ConfirmManagement.GetResponse(

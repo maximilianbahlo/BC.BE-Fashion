@@ -7,13 +7,15 @@ table 5079326 Commission
 
     fields
     {
-        field(1; "Code"; Code[10])
+        field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             InitValue = "Net Turnover";
             OptionCaption = 'Gross Turnover,Net Turnover';
@@ -21,6 +23,7 @@ table 5079326 Commission
         }
         field(3; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

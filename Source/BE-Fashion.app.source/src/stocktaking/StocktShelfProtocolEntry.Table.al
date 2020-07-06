@@ -10,61 +10,74 @@ table 5079286 "Stockt. Shelf Protocol Entry"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Stockt. Shelf Protocol Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location.Code;
         }
         field(4; "Counting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Counting Date';
         }
         field(5; "Ident Numbers Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
         }
         field(7; "Serial No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Serial No.';
         }
         field(8; "Lot No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot No.';
         }
         field(9; Quantity; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
         }
         field(10; "Shelf/Bin No."; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shelf/Bin No.';
         }
         field(11; "User ID"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'User';
         }
         field(13; Exported; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Exported';
         }
         field(14; "EAN-Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'EAN-Code';
             TableRelation = EAN;
             ValidateTableRelation = false;
         }
         field(15; "Unknown Barcode"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Unknown Barcode';
         }
     }

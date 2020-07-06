@@ -11,17 +11,20 @@ table 5079209 "Item Category Size Run"
     {
         field(1; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'USC 28.02.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(2; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Total";
         }
         field(4; "Description Size Run"; Text[30])
         {
+
             CalcFormula = Lookup ("Size Runs Total".Description WHERE(Code = FIELD("Size Run")));
             Caption = 'Description Size Run';
             Description = 'nicht benutzt';

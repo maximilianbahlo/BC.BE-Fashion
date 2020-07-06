@@ -74,16 +74,7 @@ table 5740 "Transfer Header"
                                   "Transfer-from Code", "Transfer-to Code",
                                   "Shipping Agent Code", "Shipping Agent Service Code",
                                   "Shipping Time");
-                                TransferRoute.CalcReceiptDate(
-                                  "Shipment Date",
-                                  "Receipt Date",
-                                  "Shipping Time",
-                                  "Outbound Whse. Handling Time",
-                                  "Inbound Whse. Handling Time",
-                                  "Transfer-from Code",
-                                  "Transfer-to Code",
-                                  "Shipping Agent Code",
-                                  "Shipping Agent Service Code");
+                                CalcReceiptDate();
                             end;
                             TransLine.LockTable();
                             TransLine.SetRange("Document No.", "No.");
@@ -203,15 +194,7 @@ table 5740 "Transfer Header"
                         Confirmed := Confirm(Text002, false, FieldCaption("Transfer-to Code"));
                     if Confirmed then begin
                         if Location.Get("Transfer-to Code") then begin
-                            "Transfer-to Name" := Location.Name;
-                            "Transfer-to Name 2" := Location."Name 2";
-                            "Transfer-to Address" := Location.Address;
-                            "Transfer-to Address 2" := Location."Address 2";
-                            "Transfer-to Post Code" := Location."Post Code";
-                            "Transfer-to City" := Location.City;
-                            "Transfer-to County" := Location.County;
-                            "Trsf.-to Country/Region Code" := Location."Country/Region Code";
-                            "Transfer-to Contact" := Location.Contact;
+                            InitFromTransferToLocation(Location);
                             if not "Direct Transfer" then begin
                                 "Inbound Whse. Handling Time" := Location."Inbound Whse. Handling Time";
                                 TransferRoute.GetTransferRoute(
@@ -222,16 +205,7 @@ table 5740 "Transfer Header"
                                   "Transfer-from Code", "Transfer-to Code",
                                   "Shipping Agent Code", "Shipping Agent Service Code",
                                   "Shipping Time");
-                                TransferRoute.CalcReceiptDate(
-                                  "Shipment Date",
-                                  "Receipt Date",
-                                  "Shipping Time",
-                                  "Outbound Whse. Handling Time",
-                                  "Inbound Whse. Handling Time",
-                                  "Transfer-from Code",
-                                  "Transfer-to Code",
-                                  "Shipping Agent Code",
-                                  "Shipping Agent Service Code");
+                                CalcReceiptDate();
                             end;
                             TransLine.LockTable();
                             TransLine.SetRange("Document No.", "No.");
@@ -328,18 +302,16 @@ table 5740 "Transfer Header"
             Caption = 'Shipment Date';
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 TestStatusOpen;
-                TransferRoute.CalcReceiptDate(
-                  "Shipment Date",
-                  "Receipt Date",
-                  "Shipping Time",
-                  "Outbound Whse. Handling Time",
-                  "Inbound Whse. Handling Time",
-                  "Transfer-from Code",
-                  "Transfer-to Code",
-                  "Shipping Agent Code",
-                  "Shipping Agent Service Code");
+
+                IsHandled := false;
+                OnValidateShipmentDateOnBeforeCalcReceiptDate(IsHandled);
+                if not IsHandled then
+                    CalcReceiptDate();
+
                 UpdateTransLines(Rec, FieldNo("Shipment Date"));
             end;
         }
@@ -348,18 +320,16 @@ table 5740 "Transfer Header"
             Caption = 'Receipt Date';
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 TestStatusOpen;
-                TransferRoute.CalcShipmentDate(
-                  "Shipment Date",
-                  "Receipt Date",
-                  "Shipping Time",
-                  "Outbound Whse. Handling Time",
-                  "Inbound Whse. Handling Time",
-                  "Transfer-from Code",
-                  "Transfer-to Code",
-                  "Shipping Agent Code",
-                  "Shipping Agent Service Code");
+
+                IsHandled := false;
+                OnValidateReceiptDateOnBeforeCalcShipmentDate(IsHandled);
+                if not IsHandled then
+                    CalcShipmentDate();
+
                 UpdateTransLines(Rec, FieldNo("Receipt Date"));
             end;
         }
@@ -377,7 +347,7 @@ table 5740 "Transfer Header"
         }
         field(24; Comment; Boolean)
         {
-            CalcFormula = Exist ("Inventory Comment Line" WHERE("Document Type" = CONST("Transfer Order"),
+            CalcFormula = Exist("Inventory Comment Line" WHERE("Document Type" = CONST("Transfer Order"),
                                                                 "No." = FIELD("No.")));
             Caption = 'Comment';
             Editable = false;
@@ -479,16 +449,7 @@ table 5740 "Transfer Header"
                   "Transfer-from Code", "Transfer-to Code",
                   "Shipping Agent Code", "Shipping Agent Service Code",
                   "Shipping Time");
-                TransferRoute.CalcReceiptDate(
-                  "Shipment Date",
-                  "Receipt Date",
-                  "Shipping Time",
-                  "Outbound Whse. Handling Time",
-                  "Inbound Whse. Handling Time",
-                  "Transfer-from Code",
-                  "Transfer-to Code",
-                  "Shipping Agent Code",
-                  "Shipping Agent Service Code");
+                CalcReceiptDate();
 
                 UpdateTransLines(Rec, FieldNo("Shipping Agent Service Code"));
             end;
@@ -501,16 +462,7 @@ table 5740 "Transfer Header"
             trigger OnValidate()
             begin
                 TestStatusOpen;
-                TransferRoute.CalcReceiptDate(
-                  "Shipment Date",
-                  "Receipt Date",
-                  "Shipping Time",
-                  "Outbound Whse. Handling Time",
-                  "Inbound Whse. Handling Time",
-                  "Transfer-from Code",
-                  "Transfer-to Code",
-                  "Shipping Agent Code",
-                  "Shipping Agent Service Code");
+                CalcReceiptDate();
 
                 UpdateTransLines(Rec, FieldNo("Shipping Time"));
             end;
@@ -595,7 +547,7 @@ table 5740 "Transfer Header"
         }
         field(5752; "Completely Shipped"; Boolean)
         {
-            CalcFormula = Min ("Transfer Line"."Completely Shipped" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Min("Transfer Line"."Completely Shipped" WHERE("Document No." = FIELD("No."),
                                                                           "Shipment Date" = FIELD("Date Filter"),
                                                                           "Transfer-from Code" = FIELD("Location Filter"),
                                                                           "Derived From Line No." = CONST(0)));
@@ -605,7 +557,7 @@ table 5740 "Transfer Header"
         }
         field(5753; "Completely Received"; Boolean)
         {
-            CalcFormula = Min ("Transfer Line"."Completely Received" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Min("Transfer Line"."Completely Received" WHERE("Document No." = FIELD("No."),
                                                                            "Receipt Date" = FIELD("Date Filter"),
                                                                            "Transfer-to Code" = FIELD("Location Filter"),
                                                                            "Derived From Line No." = CONST(0)));
@@ -626,16 +578,7 @@ table 5740 "Transfer Header"
             trigger OnValidate()
             begin
                 TestStatusOpen;
-                TransferRoute.CalcReceiptDate(
-                  "Shipment Date",
-                  "Receipt Date",
-                  "Shipping Time",
-                  "Outbound Whse. Handling Time",
-                  "Inbound Whse. Handling Time",
-                  "Transfer-from Code",
-                  "Transfer-to Code",
-                  "Shipping Agent Code",
-                  "Shipping Agent Service Code");
+                CalcReceiptDate();
 
                 UpdateTransLines(Rec, FieldNo("Outbound Whse. Handling Time"));
             end;
@@ -647,16 +590,7 @@ table 5740 "Transfer Header"
             trigger OnValidate()
             begin
                 TestStatusOpen;
-                TransferRoute.CalcReceiptDate(
-                  "Shipment Date",
-                  "Receipt Date",
-                  "Shipping Time",
-                  "Outbound Whse. Handling Time",
-                  "Inbound Whse. Handling Time",
-                  "Transfer-from Code",
-                  "Transfer-to Code",
-                  "Shipping Agent Code",
-                  "Shipping Agent Service Code");
+                CalcReceiptDate();
 
                 UpdateTransLines(Rec, FieldNo("Inbound Whse. Handling Time"));
             end;
@@ -668,7 +602,7 @@ table 5740 "Transfer Header"
         }
         field(8000; "Has Shipped Lines"; Boolean)
         {
-            CalcFormula = Exist ("Transfer Line" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Exist("Transfer Line" WHERE("Document No." = FIELD("No."),
                                                        "Quantity Shipped" = FILTER(> 0)));
             Caption = 'Has Shipped Lines';
             FieldClass = FlowField;
@@ -698,7 +632,6 @@ table 5740 "Transfer Header"
 
     trigger OnDelete()
     var
-        TransLine: Record "Transfer Line";
         InvtCommentLine: Record "Inventory Comment Line";
         ReservMgt: Codeunit "Reservation Management";
     begin
@@ -711,8 +644,7 @@ table 5740 "Transfer Header"
 
         ReservMgt.DeleteDocumentReservation(DATABASE::"Transfer Line", 0, "No.", HideValidationDialog);
 
-        TransLine.SetRange("Document No.", "No.");
-        TransLine.DeleteAll(true);
+        DeleteTransferLines();
 
         InvtCommentLine.SetRange("Document Type", InvtCommentLine."Document Type"::"Transfer Order");
         InvtCommentLine.SetRange("No.", "No.");
@@ -762,6 +694,21 @@ table 5740 "Transfer Header"
         OnAfterInitRecord(Rec);
     end;
 
+    local procedure InitFromTransferToLocation(Location: Record Location)
+    begin
+        "Transfer-to Name" := Location.Name;
+        "Transfer-to Name 2" := Location."Name 2";
+        "Transfer-to Address" := Location.Address;
+        "Transfer-to Address 2" := Location."Address 2";
+        "Transfer-to Post Code" := Location."Post Code";
+        "Transfer-to City" := Location.City;
+        "Transfer-to County" := Location.County;
+        "Trsf.-to Country/Region Code" := Location."Country/Region Code";
+        "Transfer-to Contact" := Location.Contact;
+
+        OnAfterInitFromTransferToLocation(Rec, Location);
+    end;
+
     procedure AssistEdit(OldTransHeader: Record "Transfer Header"): Boolean
     begin
         with TransHeader do begin
@@ -774,6 +721,47 @@ table 5740 "Transfer Header"
                 exit(true);
             end;
         end;
+    end;
+
+    local procedure CalcReceiptDate()
+    begin
+        TransferRoute.CalcReceiptDate(
+            "Shipment Date",
+            "Receipt Date",
+            "Shipping Time",
+            "Outbound Whse. Handling Time",
+            "Inbound Whse. Handling Time",
+            "Transfer-from Code",
+            "Transfer-to Code",
+            "Shipping Agent Code",
+            "Shipping Agent Service Code");
+    end;
+
+    local procedure CalcShipmentDate()
+    begin
+        TransferRoute.CalcShipmentDate(
+            "Shipment Date",
+            "Receipt Date",
+            "Shipping Time",
+            "Outbound Whse. Handling Time",
+            "Inbound Whse. Handling Time",
+            "Transfer-from Code",
+            "Transfer-to Code",
+            "Shipping Agent Code",
+            "Shipping Agent Service Code");
+    end;
+
+    local procedure DeleteTransferLines()
+    var
+        TransLine: Record "Transfer Line";
+        IsHandled: Boolean;
+    begin
+        OnBeforeDeleteTransferLines(IsHandled);
+        if IsHandled then
+            exit;
+
+        TransLine.SetRange("Document No.", "No.");
+        TransLine.DeleteAll(true);
     end;
 
     local procedure TestNoSeries()
@@ -969,6 +957,7 @@ table 5740 "Transfer Header"
         if TransLine2.Find('-') then
             TransLine2.DeleteAll();
 
+        OnDeleteOneTransferOrderOnBeforeTransHeaderDelete(TransHeader2, HideValidationDialog);
         TransHeader2.Delete();
         if not HideValidationDialog then
             Message(TransferOrderPostedMsg1, No);
@@ -1067,11 +1056,7 @@ table 5740 "Transfer Header"
     begin
         TestField("Transfer-from Code");
         TestField("Transfer-to Code");
-        if "Transfer-from Code" = "Transfer-to Code" then
-            Error(
-              Text001,
-              FieldCaption("Transfer-from Code"), FieldCaption("Transfer-to Code"),
-              TableCaption, "No.");
+        CheckTransferFromAndToCodesNotTheSame();
 
         if not "Direct Transfer" then
             TestField("In-Transit Code")
@@ -1085,10 +1070,32 @@ table 5740 "Transfer Header"
         OnAfterCheckBeforePost(Rec);
     end;
 
+    local procedure CheckTransferFromAndToCodesNotTheSame()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckTransferFromAndToCodesNotTheSame(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
+        if "Transfer-from Code" = "Transfer-to Code" then
+            Error(
+              Text001,
+              FieldCaption("Transfer-from Code"), FieldCaption("Transfer-to Code"),
+              TableCaption, "No.");
+    end;
+
     procedure CheckInvtPostingSetup()
     var
         InventoryPostingSetup: Record "Inventory Posting Setup";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckInvtPostingSetup(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         InventoryPostingSetup.SetRange("Location Code", "Transfer-from Code");
         InventoryPostingSetup.FindFirst;
         InventoryPostingSetup.SetRange("Location Code", "Transfer-to Code");
@@ -1252,7 +1259,27 @@ table 5740 "Transfer Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterInitFromTransferToLocation(var TransferHeader: Record "Transfer Header"; Location: Record Location)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterValidateShortcutDimCode(var TransferHeader: Record "Transfer Header"; var xTransferHeader: Record "Transfer Header"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckInvtPostingSetup(TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckTransferFromAndToCodesNotTheSame(TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeDeleteTransferLines(var IsHandled: Boolean)
     begin
     end;
 
@@ -1283,6 +1310,21 @@ table 5740 "Transfer Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateTransferToCode(var TransferHeader: Record "Transfer Header"; var xTransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDeleteOneTransferOrderOnBeforeTransHeaderDelete(var TransferHeader: Record "Transfer Header"; var HideValidationDialog: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateReceiptDateOnBeforeCalcShipmentDate(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateShipmentDateOnBeforeCalcReceiptDate(var IsHandled: Boolean)
     begin
     end;
 }

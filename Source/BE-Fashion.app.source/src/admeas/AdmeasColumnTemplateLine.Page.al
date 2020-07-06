@@ -13,12 +13,18 @@ page 5138699 "Admeas. Column Template Line"
                 ShowCaption = false;
                 field(Caption; Caption)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Caption.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Sequence; Sequence)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sequence.';
                 }
             }
         }
@@ -26,10 +32,12 @@ page 5138699 "Admeas. Column Template Line"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

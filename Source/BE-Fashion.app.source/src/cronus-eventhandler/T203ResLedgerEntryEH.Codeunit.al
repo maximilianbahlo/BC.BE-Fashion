@@ -7,7 +7,7 @@ codeunit 5407840 T_203_ResLedgerEntry_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 203, 'OnAfterCopyFromResJnlLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Res. Ledger Entry", 'OnAfterCopyFromResJnlLine', '', false, false)]
     local procedure OnAfterCopyFromResJnlLine_FN(var ResLedgerEntry: Record "Res. Ledger Entry"; ResJournalLine: Record "Res. Journal Line")
     var
         ResJournalLineFunctions_LC: Codeunit "Res. Journal Line Functions";

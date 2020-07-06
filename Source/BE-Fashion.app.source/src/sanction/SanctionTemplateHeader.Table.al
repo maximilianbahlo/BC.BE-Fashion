@@ -8,6 +8,7 @@ table 5407667 "Sanction Template Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -21,15 +22,18 @@ table 5407667 "Sanction Template Header"
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(6; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             TableRelation = "No. Series";
         }
         field(7; "Default Template"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Default Template';
 
             trigger OnValidate()

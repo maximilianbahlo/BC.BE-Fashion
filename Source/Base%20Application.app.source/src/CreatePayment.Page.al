@@ -237,6 +237,7 @@ page 1190 "Create Payment"
 
                     TempPaymentBuffer.Reset();
                     TempPaymentBuffer.SetRange("Vendor No.", VendorLedgerEntry."Vendor No.");
+                    TempPaymentBuffer.SetRange("Vendor Ledg. Entry Doc. Type", TempPaymentBuffer."Vendor Ledg. Entry Doc. Type");
                     if TempPaymentBuffer.Find('-') then begin
                         TempPaymentBuffer.Amount += PaymentAmt;
                         SummarizePerVend := true;
@@ -288,7 +289,7 @@ page 1190 "Create Payment"
                     Validate("Journal Batch Name", JournalBatchName);
                     LastLineNo += 10000;
                     "Line No." := LastLineNo;
-                    if "Document Type" = "Document Type"::Invoice then
+                    if TempPaymentBuffer."Vendor Ledg. Entry Doc. Type" = TempPaymentBuffer."Vendor Ledg. Entry Doc. Type"::Invoice then
                         "Document Type" := "Document Type"::Payment
                     else
                         "Document Type" := "Document Type"::Refund;

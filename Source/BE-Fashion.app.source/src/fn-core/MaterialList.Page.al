@@ -16,19 +16,29 @@ page 5138712 "Material List"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Nos. Description Lines"; "Nos. Description Lines")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No of Description Lines.';
                     DrillDown = false;
                 }
                 field("Class of Material"; "Class of Material")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Class of Material.';
                 }
                 field("Ingredient Content"; "Ingredient Content")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ingredient Content.';
                 }
             }
         }
@@ -36,10 +46,12 @@ page 5138712 "Material List"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

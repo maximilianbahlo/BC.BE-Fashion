@@ -11,20 +11,24 @@ table 5079351 "Stockt. Depr.% Item C./Period"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
         }
         field(3; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(4; "Season Age Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Age Group';
 
             trigger OnLookup()
@@ -52,6 +56,7 @@ table 5079351 "Stockt. Depr.% Item C./Period"
         }
         field(5; "Depreciation %"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Depreciation %';
             DecimalPlaces = 1 : 1;
 
@@ -72,11 +77,13 @@ table 5079351 "Stockt. Depr.% Item C./Period"
         }
         field(6; Division; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = Division;
         }
         field(7; Quantity; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory".Quantity WHERE("No." = FIELD("No."),
                                                                         "Item Category Code" = FIELD("Item Category Code"),
                                                                         "Season Age Group" = FIELD("Season Age Group")));
@@ -87,6 +94,7 @@ table 5079351 "Stockt. Depr.% Item C./Period"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value before Depreciation" WHERE("No." = FIELD("No."),
                                                                                            "Item Category Code" = FIELD("Item Category Code"),
                                                                                            "Season Age Group" = FIELD("Season Age Group")));
@@ -96,6 +104,7 @@ table 5079351 "Stockt. Depr.% Item C./Period"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Value after Depreciation" WHERE("No." = FIELD("No."),
                                                                                           "Item Category Code" = FIELD("Item Category Code"),
                                                                                           "Season Age Group" = FIELD("Season Age Group")));
@@ -105,6 +114,7 @@ table 5079351 "Stockt. Depr.% Item C./Period"
         }
         field(10; "Depreciation Amount"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Depr. Inventory"."Depreciation Amount" WHERE("No." = FIELD("No."),
                                                                                      "Item Category Code" = FIELD("Item Category Code"),
                                                                                      "Season Age Group" = FIELD("Season Age Group")));
@@ -114,6 +124,7 @@ table 5079351 "Stockt. Depr.% Item C./Period"
         }
         field(11; Description; Text[100])
         {
+
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Description';
             Editable = false;
@@ -121,17 +132,20 @@ table 5079351 "Stockt. Depr.% Item C./Period"
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             Editable = false;
             TableRelation = "Stocktaking Depreciation";
         }
         field(15; "Season Description"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Description';
             Editable = false;
         }
         field(16; "Depreciation Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
             OptionCaption = 'Season,Age Group';
             OptionMembers = Season,"Age Group";

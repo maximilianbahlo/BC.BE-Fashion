@@ -212,32 +212,32 @@ codeunit 5407732 "Register Component Providing"
         TransferHeader_LT.Reset();
         TransferHeader_LT.SetRange("Source Type", Database::"Component Providing Header");
         TransferHeader_LT.SetRange("Source No.", ComponentProvidingHeader_PT."No.");
-        if TransferHeader_LT.FindSet(true, false) then begin
-            if TransferHeader_LT.Status <> TransferHeader_LT.Status::Open then begin
-                Clear(ReleaseTransferDocument_LC);
-                ReleaseTransferDocument_LC.Reopen(TransferHeader_LT);
-            end;
+        if TransferHeader_LT.FindSet(true, false) then
+            REPEAT // beterna CLI 21.02.19
+                if TransferHeader_LT.Status <> TransferHeader_LT.Status::Open then begin
+                    Clear(ReleaseTransferDocument_LC);
+                    ReleaseTransferDocument_LC.Reopen(TransferHeader_LT);
+                end;
 
-            //### WA löschen:
-            WarehouseShipmentHeader_LT.Reset();
-            WarehouseShipmentHeader_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
-            WarehouseShipmentHeader_LT.SetRange("Source Type", Database::"Transfer Line");
-            WarehouseShipmentHeader_LT.SetRange("Source Subtype", 0);
-            WarehouseShipmentHeader_LT.SetRange("Source Document", WarehouseShipmentHeader_LT."Source Document"::"Outbound Transfer");
-            WarehouseShipmentHeader_LT.SetRange("Source No.", TransferHeader_LT."No.");
-            if WarehouseShipmentHeader_LT.FindSet(true, false) then
-                repeat
-                    //### Status des WA zurücksetzen:
-                    if WarehouseShipmentHeader_LT.Status <> WarehouseShipmentHeader_LT.Status::Open then begin
-                        Clear(WhseShipmentRelease_LC);
-                        WhseShipmentRelease_LC.Reopen(WarehouseShipmentHeader_LT);
-                    end;
+                //### WA löschen:
+                WarehouseShipmentHeader_LT.Reset();
+                WarehouseShipmentHeader_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
+                WarehouseShipmentHeader_LT.SetRange("Source Type", Database::"Transfer Line");
+                WarehouseShipmentHeader_LT.SetRange("Source Subtype", 0);
+                WarehouseShipmentHeader_LT.SetRange("Source Document", WarehouseShipmentHeader_LT."Source Document"::"Outbound Transfer");
+                WarehouseShipmentHeader_LT.SetRange("Source No.", TransferHeader_LT."No.");
+                if WarehouseShipmentHeader_LT.FindSet(true, false) then
+                    repeat
+                        //### Status des WA zurücksetzen:
+                        if WarehouseShipmentHeader_LT.Status <> WarehouseShipmentHeader_LT.Status::Open then begin
+                            Clear(WhseShipmentRelease_LC);
+                            WhseShipmentRelease_LC.Reopen(WarehouseShipmentHeader_LT);
+                        end;
 
-                    WarehouseShipmentHeader_LT.Delete(true);
-                until WarehouseShipmentHeader_LT.Next() = 0;
-
-            TransferHeader_LT.Delete(true);
-        end;
+                        WarehouseShipmentHeader_LT.Delete(true);
+                    until WarehouseShipmentHeader_LT.Next() = 0;
+                TransferHeader_LT.Delete(true);
+            UNTIL TransferHeader_LT.Next() = 0;  // beterna CLI 21.02.19
 
         //### bereitgestellte Menge löschen:
         CompProvidingDetailLine_LT.Reset();

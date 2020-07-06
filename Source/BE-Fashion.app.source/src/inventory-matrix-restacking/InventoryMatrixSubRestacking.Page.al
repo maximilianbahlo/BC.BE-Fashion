@@ -12,6 +12,8 @@ page 5407803 "Inventory MatrixSub Restacking"
         {
             field("Status Text"; StatusText_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Status.';
                 Caption = 'Status';
                 Style = StrongAccent;
                 StyleExpr = StatusTextStyle_G;
@@ -20,22 +22,32 @@ page 5407803 "Inventory MatrixSub Restacking"
             {
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     StyleExpr = MasterDataStyle_G;
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                     StyleExpr = MasterDataStyle_G;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     StyleExpr = MasterDataStyle_G;
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                     StyleExpr = MasterDataStyle_G;
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     StyleExpr = TotalTextStyle_G;
@@ -47,6 +59,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaption_G[1];
                     Editable = false;
                     StyleExpr = FieldTextStyle_G;
@@ -59,6 +73,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText1; "Restack. Quantity Receive F1" - "Restack. Quantity Deliver F1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value1.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[1];
                     DecimalPlaces = 0 : 2;
@@ -72,6 +88,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaption_G[2];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field2Visible_G;
@@ -83,6 +101,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText2; "Restack. Quantity Receive F2" - "Restack. Quantity Deliver F2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value2.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[2];
                     DecimalPlaces = 0 : 2;
@@ -96,6 +116,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaption_G[3];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field3Visible_G;
@@ -107,6 +129,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText3; "Restack. Quantity Receive F3" - "Restack. Quantity Deliver F3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value3.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[3];
                     DecimalPlaces = 0 : 2;
@@ -120,6 +144,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaption_G[4];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field4Visible_G;
@@ -131,6 +157,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText4; "Restack. Quantity Receive F4" - "Restack. Quantity Deliver F4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value4.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[4];
                     DecimalPlaces = 0 : 2;
@@ -144,6 +172,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaption_G[5];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field5Visible_G;
@@ -155,6 +185,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText5; "Restack. Quantity Receive F5" - "Restack. Quantity Deliver F5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value5.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[5];
                     DecimalPlaces = 0 : 2;
@@ -168,6 +200,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaption_G[6];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field6Visible_G;
@@ -179,6 +213,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText6; "Restack. Quantity Receive F6" - "Restack. Quantity Deliver F6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value6.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[6];
                     DecimalPlaces = 0 : 2;
@@ -192,6 +228,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaption_G[7];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field7Visible_G;
@@ -203,6 +241,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText7; "Restack. Quantity Receive F7" - "Restack. Quantity Deliver F7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value7.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[7];
                     DecimalPlaces = 0 : 2;
@@ -216,6 +256,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaption_G[8];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field8Visible_G;
@@ -227,6 +269,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText8; "Restack. Quantity Receive F8" - "Restack. Quantity Deliver F8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value8.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[8];
                     DecimalPlaces = 0 : 2;
@@ -240,6 +284,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaption_G[9];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field9Visible_G;
@@ -251,6 +297,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText9; "Restack. Quantity Receive F9" - "Restack. Quantity Deliver F9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value9.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[9];
                     DecimalPlaces = 0 : 2;
@@ -264,6 +312,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaption_G[10];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field10Visible_G;
@@ -275,6 +325,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText10; "Restack. Quantity Receive F10" - "Restack. Quantity Deliver F10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value10.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[10];
                     DecimalPlaces = 0 : 2;
@@ -288,6 +340,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaption_G[11];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field11Visible_G;
@@ -299,6 +353,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText11; "Restack. Quantity Receive F11" - "Restack. Quantity Deliver F11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value11.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[11];
                     DecimalPlaces = 0 : 2;
@@ -312,6 +368,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaption_G[12];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field12Visible_G;
@@ -323,6 +381,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText12; "Restack. Quantity Receive F12" - "Restack. Quantity Deliver F12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value12.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[12];
                     DecimalPlaces = 0 : 2;
@@ -336,6 +396,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaption_G[13];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field13Visible_G;
@@ -347,6 +409,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText13; "Restack. Quantity Receive F13" - "Restack. Quantity Deliver F13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value13.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[13];
                     DecimalPlaces = 0 : 2;
@@ -360,6 +424,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaption_G[14];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field14Visible_G;
@@ -371,6 +437,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText14; "Restack. Quantity Receive F14" - "Restack. Quantity Deliver F14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value14.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[14];
                     DecimalPlaces = 0 : 2;
@@ -384,6 +452,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaption_G[15];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field15Visible_G;
@@ -395,6 +465,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText15; "Restack. Quantity Receive F15" - "Restack. Quantity Deliver F15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value15.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[15];
                     DecimalPlaces = 0 : 2;
@@ -408,6 +480,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaption_G[16];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field16Visible_G;
@@ -419,6 +493,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText16; "Restack. Quantity Receive F16" - "Restack. Quantity Deliver F16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value16.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[16];
                     DecimalPlaces = 0 : 2;
@@ -432,6 +508,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaption_G[17];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field17Visible_G;
@@ -443,6 +521,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText17; "Restack. Quantity Receive F17" - "Restack. Quantity Deliver F17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value17.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[17];
                     DecimalPlaces = 0 : 2;
@@ -456,6 +536,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaption_G[18];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field18Visible_G;
@@ -467,6 +549,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText18; "Restack. Quantity Receive F18" - "Restack. Quantity Deliver F18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value18.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[18];
                     DecimalPlaces = 0 : 2;
@@ -480,6 +564,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaption_G[19];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field19Visible_G;
@@ -491,6 +577,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText19; "Restack. Quantity Receive F19" - "Restack. Quantity Deliver F19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value19.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[19];
                     DecimalPlaces = 0 : 2;
@@ -504,6 +592,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaption_G[20];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field20Visible_G;
@@ -515,6 +605,8 @@ page 5407803 "Inventory MatrixSub Restacking"
                 }
                 field(RestackingText20; "Restack. Quantity Receive F20" - "Restack. Quantity Deliver F20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value20.';
                     BlankZero = true;
                     CaptionClass = RestackCaption_G[20];
                     DecimalPlaces = 0 : 2;
@@ -524,6 +616,568 @@ page 5407803 "Inventory MatrixSub Restacking"
                     trigger OnLookup(var Text: Text): Boolean
                     begin
                         LookupRestackingLines("Variant 20");
+                    end;
+                }
+                field("Field 21"; "Field 21")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 21.';
+                    CaptionClass = SizeCaption_G[21];
+                    Editable = false;
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field21Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 21", "Field 21");
+                    end;
+                }
+                field(RestackingText21; "Restack. Quantity Receive F21" - "Restack. Quantity Deliver F21")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value21.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[21];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle21_G;
+                    Visible = Field21Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 21");
+                    end;
+                }
+                field("Field 22"; "Field 22")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 22.';
+                    CaptionClass = SizeCaption_G[22];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field22Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 22", "Field 22");
+                    end;
+                }
+                field(RestackingText22; "Restack. Quantity Receive F22" - "Restack. Quantity Deliver F22")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value22.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[22];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle22_G;
+                    Visible = Field22Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 22");
+                    end;
+                }
+                field("Field 23"; "Field 23")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 23.';
+                    CaptionClass = SizeCaption_G[23];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field23Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 23", "Field 23");
+                    end;
+                }
+                field(RestackingText23; "Restack. Quantity Receive F23" - "Restack. Quantity Deliver F23")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value23.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[23];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle23_G;
+                    Visible = Field23Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 23");
+                    end;
+                }
+                field("Field 24"; "Field 24")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 24.';
+                    CaptionClass = SizeCaption_G[24];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field24Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 24", "Field 24");
+                    end;
+                }
+                field(RestackingText24; "Restack. Quantity Receive F24" - "Restack. Quantity Deliver F24")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value24.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[24];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle24_G;
+                    Visible = Field24Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 24");
+                    end;
+                }
+                field("Field 25"; "Field 25")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 25.';
+                    CaptionClass = SizeCaption_G[25];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field25Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 25", "Field 25");
+                    end;
+                }
+                field(RestackingText25; "Restack. Quantity Receive F25" - "Restack. Quantity Deliver F25")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value25.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[25];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle25_G;
+                    Visible = Field25Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 25");
+                    end;
+                }
+                field("Field 26"; "Field 26")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 26.';
+                    CaptionClass = SizeCaption_G[26];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field26Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 26", "Field 26");
+                    end;
+                }
+                field(RestackingText26; "Restack. Quantity Receive F26" - "Restack. Quantity Deliver F26")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value26.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[26];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle26_G;
+                    Visible = Field26Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 26");
+                    end;
+                }
+                field("Field 27"; "Field 27")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 27.';
+                    CaptionClass = SizeCaption_G[27];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field27Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 27", "Field 27");
+                    end;
+                }
+                field(RestackingText27; "Restack. Quantity Receive F27" - "Restack. Quantity Deliver F27")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value27.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[27];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle27_G;
+                    Visible = Field27Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 27");
+                    end;
+                }
+                field("Field 28"; "Field 28")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 28.';
+                    CaptionClass = SizeCaption_G[28];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field28Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 28", "Field 28");
+                    end;
+                }
+                field(RestackingText28; "Restack. Quantity Receive F28" - "Restack. Quantity Deliver F28")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value28.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[28];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle28_G;
+                    Visible = Field28Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 28");
+                    end;
+                }
+                field("Field 29"; "Field 29")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 29.';
+                    CaptionClass = SizeCaption_G[29];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field29Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 29", "Field 29");
+                    end;
+                }
+                field(RestackingText29; "Restack. Quantity Receive F29" - "Restack. Quantity Deliver F29")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value29.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[29];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle29_G;
+                    Visible = Field29Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 29");
+                    end;
+                }
+                field("Field 30"; "Field 30")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 30.';
+                    CaptionClass = SizeCaption_G[30];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field30Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 30", "Field 30");
+                    end;
+                }
+                field(RestackingText30; "Restack. Quantity Receive F30" - "Restack. Quantity Deliver F30")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value30.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[30];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle30_G;
+                    Visible = Field30Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 30");
+                    end;
+                }
+                field("Field 31"; "Field 31")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 31.';
+                    CaptionClass = SizeCaption_G[31];
+                    Editable = false;
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field31Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 31", "Field 31");
+                    end;
+                }
+                field(RestackingText31; "Restack. Quantity Receive F31" - "Restack. Quantity Deliver F31")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value31.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[31];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle31_G;
+                    Visible = Field31Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 31");
+                    end;
+                }
+                field("Field 32"; "Field 32")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 32.';
+                    CaptionClass = SizeCaption_G[32];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field32Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 32", "Field 32");
+                    end;
+                }
+                field(RestackingText32; "Restack. Quantity Receive F32" - "Restack. Quantity Deliver F32")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value32.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[32];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle32_G;
+                    Visible = Field32Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 32");
+                    end;
+                }
+                field("Field 33"; "Field 33")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 33.';
+                    CaptionClass = SizeCaption_G[33];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field33Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 33", "Field 33");
+                    end;
+                }
+                field(RestackingText33; "Restack. Quantity Receive F33" - "Restack. Quantity Deliver F33")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value33.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[33];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle33_G;
+                    Visible = Field33Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 33");
+                    end;
+                }
+                field("Field 34"; "Field 34")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 34.';
+                    CaptionClass = SizeCaption_G[34];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field34Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 34", "Field 34");
+                    end;
+                }
+                field(RestackingText34; "Restack. Quantity Receive F34" - "Restack. Quantity Deliver F34")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value34.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[34];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle34_G;
+                    Visible = Field34Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 34");
+                    end;
+                }
+                field("Field 35"; "Field 35")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 35.';
+                    CaptionClass = SizeCaption_G[35];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field35Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 35", "Field 35");
+                    end;
+                }
+                field(RestackingText35; "Restack. Quantity Receive F35" - "Restack. Quantity Deliver F35")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value35.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[35];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle35_G;
+                    Visible = Field35Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 35");
+                    end;
+                }
+                field("Field 36"; "Field 36")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 36.';
+                    CaptionClass = SizeCaption_G[36];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field36Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 36", "Field 36");
+                    end;
+                }
+                field(RestackingText36; "Restack. Quantity Receive F36" - "Restack. Quantity Deliver F36")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value36.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[36];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle36_G;
+                    Visible = Field36Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 36");
+                    end;
+                }
+                field("Field 37"; "Field 37")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 37.';
+                    CaptionClass = SizeCaption_G[37];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field37Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 37", "Field 37");
+                    end;
+                }
+                field(RestackingText37; "Restack. Quantity Receive F37" - "Restack. Quantity Deliver F37")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value37.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[37];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle37_G;
+                    Visible = Field37Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 37");
+                    end;
+                }
+                field("Field 38"; "Field 38")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 38.';
+                    CaptionClass = SizeCaption_G[38];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field38Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 38", "Field 38");
+                    end;
+                }
+                field(RestackingText38; "Restack. Quantity Receive F38" - "Restack. Quantity Deliver F38")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value38.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[38];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle38_G;
+                    Visible = Field38Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 38");
+                    end;
+                }
+                field("Field 39"; "Field 39")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 39.';
+                    CaptionClass = SizeCaption_G[39];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field39Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 39", "Field 39");
+                    end;
+                }
+                field(RestackingText39; "Restack. Quantity Receive F39" - "Restack. Quantity Deliver F39")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value39.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[39];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle39_G;
+                    Visible = Field39Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 39");
+                    end;
+                }
+                field("Field 40"; "Field 40")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 40.';
+                    CaptionClass = SizeCaption_G[40];
+                    StyleExpr = FieldTextStyle_G;
+                    Visible = Field40Visible_G;
+
+                    trigger OnAssistEdit()
+                    begin
+                        CallRestackFromField("Variant 40", "Field 40");
+                    end;
+                }
+                field(RestackingText40; "Restack. Quantity Receive F40" - "Restack. Quantity Deliver F40")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Restacking Value40.';
+                    BlankZero = true;
+                    CaptionClass = RestackCaption_G[40];
+                    DecimalPlaces = 0 : 2;
+                    StyleExpr = RestackingTextStyle40_G;
+                    Visible = Field40Visible_G;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookupRestackingLines("Variant 40");
                     end;
                 }
             }
@@ -536,7 +1190,9 @@ page 5407803 "Inventory MatrixSub Restacking"
         {
             action("Collect Shipments")
             {
+                ApplicationArea = All;
                 Caption = 'Collect Shipments';
+                Tooltip = 'Collect Shipments';
                 Image = Add;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -550,7 +1206,9 @@ page 5407803 "Inventory MatrixSub Restacking"
             }
             action("Split receipt")
             {
+                ApplicationArea = All;
                 Caption = 'Split receipt';
+                Tooltip = 'Split receipt';
                 Image = Delivery;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -564,7 +1222,9 @@ page 5407803 "Inventory MatrixSub Restacking"
             }
             action(Cancel)
             {
+                ApplicationArea = All;
                 Caption = 'Cancel';
+                Tooltip = 'Cancel';
                 Image = Cancel;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -620,6 +1280,28 @@ page 5407803 "Inventory MatrixSub Restacking"
         Field18Visible_G := true;
         Field19Visible_G := true;
         Field20Visible_G := true;
+        // beterna CLI 19.05.20 #1405...
+        Field21Visible_G := true;
+        Field22Visible_G := true;
+        Field23Visible_G := true;
+        Field24Visible_G := true;
+        Field25Visible_G := true;
+        Field26Visible_G := true;
+        Field27Visible_G := true;
+        Field28Visible_G := true;
+        Field29Visible_G := true;
+        Field30Visible_G := true;
+        Field31Visible_G := true;
+        Field32Visible_G := true;
+        Field33Visible_G := true;
+        Field34Visible_G := true;
+        Field35Visible_G := true;
+        Field36Visible_G := true;
+        Field37Visible_G := true;
+        Field38Visible_G := true;
+        Field39Visible_G := true;
+        Field40Visible_G := true;
+        // ...beterna CLI 19.05.20
     end;
 
     trigger OnOpenPage()
@@ -672,6 +1354,46 @@ page 5407803 "Inventory MatrixSub Restacking"
         Field19Visible_G: Boolean;
         [InDataSet]
         Field20Visible_G: Boolean;
+        [InDataSet]
+        Field21Visible_G: Boolean;
+        [InDataSet]
+        Field22Visible_G: Boolean;
+        [InDataSet]
+        Field23Visible_G: Boolean;
+        [InDataSet]
+        Field24Visible_G: Boolean;
+        [InDataSet]
+        Field25Visible_G: Boolean;
+        [InDataSet]
+        Field26Visible_G: Boolean;
+        [InDataSet]
+        Field27Visible_G: Boolean;
+        [InDataSet]
+        Field28Visible_G: Boolean;
+        [InDataSet]
+        Field29Visible_G: Boolean;
+        [InDataSet]
+        Field30Visible_G: Boolean;
+        [InDataSet]
+        Field31Visible_G: Boolean;
+        [InDataSet]
+        Field32Visible_G: Boolean;
+        [InDataSet]
+        Field33Visible_G: Boolean;
+        [InDataSet]
+        Field34Visible_G: Boolean;
+        [InDataSet]
+        Field35Visible_G: Boolean;
+        [InDataSet]
+        Field36Visible_G: Boolean;
+        [InDataSet]
+        Field37Visible_G: Boolean;
+        [InDataSet]
+        Field38Visible_G: Boolean;
+        [InDataSet]
+        Field39Visible_G: Boolean;
+        [InDataSet]
+        Field40Visible_G: Boolean;
         RestackingTextStyle1_G: Text;
         RestackingTextStyle2_G: Text;
         RestackingTextStyle3_G: Text;
@@ -692,6 +1414,26 @@ page 5407803 "Inventory MatrixSub Restacking"
         RestackingTextStyle18_G: Text;
         RestackingTextStyle19_G: Text;
         RestackingTextStyle20_G: Text;
+        RestackingTextStyle21_G: Text;
+        RestackingTextStyle22_G: Text;
+        RestackingTextStyle23_G: Text;
+        RestackingTextStyle24_G: Text;
+        RestackingTextStyle25_G: Text;
+        RestackingTextStyle26_G: Text;
+        RestackingTextStyle27_G: Text;
+        RestackingTextStyle28_G: Text;
+        RestackingTextStyle29_G: Text;
+        RestackingTextStyle30_G: Text;
+        RestackingTextStyle31_G: Text;
+        RestackingTextStyle32_G: Text;
+        RestackingTextStyle33_G: Text;
+        RestackingTextStyle34_G: Text;
+        RestackingTextStyle35_G: Text;
+        RestackingTextStyle36_G: Text;
+        RestackingTextStyle37_G: Text;
+        RestackingTextStyle38_G: Text;
+        RestackingTextStyle39_G: Text;
+        RestackingTextStyle40_G: Text;
         FieldTextStyle_G: Text;
         TotalTextStyle_G: Text;
         MasterDataStyle_G: Text;
@@ -748,8 +1490,33 @@ page 5407803 "Inventory MatrixSub Restacking"
         Size_L[18] := InvMatrix."Field 18";
         Size_L[19] := InvMatrix."Field 19";
         Size_L[20] := InvMatrix."Field 20";
+        // beterna CLI 19.05.20 #1405...
+        Size_L[21] := InvMatrix."Field 21";
+        Size_L[22] := InvMatrix."Field 22";
+        Size_L[23] := InvMatrix."Field 23";
+        Size_L[24] := InvMatrix."Field 24";
+        Size_L[25] := InvMatrix."Field 25";
+        Size_L[26] := InvMatrix."Field 26";
+        Size_L[27] := InvMatrix."Field 27";
+        Size_L[28] := InvMatrix."Field 28";
+        Size_L[29] := InvMatrix."Field 29";
+        Size_L[30] := InvMatrix."Field 30";
+        Size_L[31] := InvMatrix."Field 31";
+        Size_L[32] := InvMatrix."Field 32";
+        Size_L[33] := InvMatrix."Field 33";
+        Size_L[34] := InvMatrix."Field 34";
+        Size_L[35] := InvMatrix."Field 35";
+        Size_L[36] := InvMatrix."Field 36";
+        Size_L[37] := InvMatrix."Field 37";
+        Size_L[38] := InvMatrix."Field 38";
+        Size_L[39] := InvMatrix."Field 39";
+        Size_L[40] := InvMatrix."Field 40";
+        // ...beterna CLI 19.05.20
 
-        for i_L := 1 to 20 do begin
+        // beterna CLI 19.05.20 #1405...
+        // statt: for i_L := 1 to 20 do begin
+        for i_L := 1 to 40 do begin
+        // ...beterna CLI 19.05.20
             SizeCaption_G[i_L] := '11,' + InvMatrix."Size Run" + ',' + Format(i_L) + ',' + Size_L[i_L];
             RestackCaption_G[i_L] := StrSubstNo(RestackingLbl, Size_L[i_L]);
         end;
@@ -782,6 +1549,28 @@ page 5407803 "Inventory MatrixSub Restacking"
         Field18Visible_G := IntegerBuffer_L > 17;
         Field19Visible_G := IntegerBuffer_L > 18;
         Field20Visible_G := IntegerBuffer_L > 19;
+        // beterna CLI 19.05.20 #1405...
+        Field21Visible_G := IntegerBuffer_L > 20;
+        Field22Visible_G := IntegerBuffer_L > 21;
+        Field23Visible_G := IntegerBuffer_L > 22;
+        Field24Visible_G := IntegerBuffer_L > 23;
+        Field25Visible_G := IntegerBuffer_L > 24;
+        Field26Visible_G := IntegerBuffer_L > 25;
+        Field27Visible_G := IntegerBuffer_L > 26;
+        Field28Visible_G := IntegerBuffer_L > 27;
+        Field29Visible_G := IntegerBuffer_L > 28;
+        Field30Visible_G := IntegerBuffer_L > 29;
+        Field31Visible_G := IntegerBuffer_L > 30;
+        Field32Visible_G := IntegerBuffer_L > 31;
+        Field33Visible_G := IntegerBuffer_L > 32;
+        Field34Visible_G := IntegerBuffer_L > 33;
+        Field35Visible_G := IntegerBuffer_L > 34;
+        Field36Visible_G := IntegerBuffer_L > 35;
+        Field37Visible_G := IntegerBuffer_L > 36;
+        Field38Visible_G := IntegerBuffer_L > 37;
+        Field39Visible_G := IntegerBuffer_L > 38;
+        Field40Visible_G := IntegerBuffer_L > 39;
+        // ...beterna CLI 19.05.20
     end;
 
     local procedure SetLineFilter()
@@ -849,6 +1638,49 @@ page 5407803 "Inventory MatrixSub Restacking"
         CalcFields("Restack. Quantity Deliver F20");
         CalcFields("Restack. Quantity Receive F20");
 
+        // beterna CLI 19.05.20 #1405...
+        CalcFields("Restack. Quantity Deliver F21");
+        CalcFields("Restack. Quantity Receive F21");
+        CalcFields("Restack. Quantity Deliver F22");
+        CalcFields("Restack. Quantity Receive F22");
+        CalcFields("Restack. Quantity Deliver F23");
+        CalcFields("Restack. Quantity Receive F23");
+        CalcFields("Restack. Quantity Deliver F24");
+        CalcFields("Restack. Quantity Receive F24");
+        CalcFields("Restack. Quantity Deliver F25");
+        CalcFields("Restack. Quantity Receive F25");
+        CalcFields("Restack. Quantity Deliver F26");
+        CalcFields("Restack. Quantity Receive F26");
+        CalcFields("Restack. Quantity Deliver F27");
+        CalcFields("Restack. Quantity Receive F27");
+        CalcFields("Restack. Quantity Deliver F28");
+        CalcFields("Restack. Quantity Receive F28");
+        CalcFields("Restack. Quantity Deliver F29");
+        CalcFields("Restack. Quantity Receive F29");
+        CalcFields("Restack. Quantity Deliver F30");
+        CalcFields("Restack. Quantity Receive F30");
+        CalcFields("Restack. Quantity Deliver F31");
+        CalcFields("Restack. Quantity Receive F31");
+        CalcFields("Restack. Quantity Deliver F32");
+        CalcFields("Restack. Quantity Receive F32");
+        CalcFields("Restack. Quantity Deliver F33");
+        CalcFields("Restack. Quantity Receive F33");
+        CalcFields("Restack. Quantity Deliver F34");
+        CalcFields("Restack. Quantity Receive F34");
+        CalcFields("Restack. Quantity Deliver F35");
+        CalcFields("Restack. Quantity Receive F35");
+        CalcFields("Restack. Quantity Deliver F36");
+        CalcFields("Restack. Quantity Receive F36");
+        CalcFields("Restack. Quantity Deliver F37");
+        CalcFields("Restack. Quantity Receive F37");
+        CalcFields("Restack. Quantity Deliver F38");
+        CalcFields("Restack. Quantity Receive F38");
+        CalcFields("Restack. Quantity Deliver F39");
+        CalcFields("Restack. Quantity Receive F39");
+        CalcFields("Restack. Quantity Deliver F40");
+        CalcFields("Restack. Quantity Receive F40");
+        // ...beterna CLI 19.05.20
+
         RestackingTextStyle1_G := GetRestackingTextStyle("Variant 1");
         RestackingTextStyle2_G := GetRestackingTextStyle("Variant 2");
         RestackingTextStyle3_G := GetRestackingTextStyle("Variant 3");
@@ -869,6 +1701,28 @@ page 5407803 "Inventory MatrixSub Restacking"
         RestackingTextStyle18_G := GetRestackingTextStyle("Variant 18");
         RestackingTextStyle19_G := GetRestackingTextStyle("Variant 19");
         RestackingTextStyle20_G := GetRestackingTextStyle("Variant 20");
+        // beterna CLI 19.05.20 #1405...
+        RestackingTextStyle21_G := GetRestackingTextStyle("Variant 21");
+        RestackingTextStyle22_G := GetRestackingTextStyle("Variant 22");
+        RestackingTextStyle23_G := GetRestackingTextStyle("Variant 23");
+        RestackingTextStyle24_G := GetRestackingTextStyle("Variant 24");
+        RestackingTextStyle25_G := GetRestackingTextStyle("Variant 25");
+        RestackingTextStyle26_G := GetRestackingTextStyle("Variant 26");
+        RestackingTextStyle27_G := GetRestackingTextStyle("Variant 27");
+        RestackingTextStyle28_G := GetRestackingTextStyle("Variant 28");
+        RestackingTextStyle29_G := GetRestackingTextStyle("Variant 29");
+        RestackingTextStyle30_G := GetRestackingTextStyle("Variant 30");
+        RestackingTextStyle31_G := GetRestackingTextStyle("Variant 31");
+        RestackingTextStyle32_G := GetRestackingTextStyle("Variant 32");
+        RestackingTextStyle33_G := GetRestackingTextStyle("Variant 33");
+        RestackingTextStyle34_G := GetRestackingTextStyle("Variant 34");
+        RestackingTextStyle35_G := GetRestackingTextStyle("Variant 35");
+        RestackingTextStyle36_G := GetRestackingTextStyle("Variant 36");
+        RestackingTextStyle37_G := GetRestackingTextStyle("Variant 37");
+        RestackingTextStyle38_G := GetRestackingTextStyle("Variant 38");
+        RestackingTextStyle39_G := GetRestackingTextStyle("Variant 39");
+        RestackingTextStyle40_G := GetRestackingTextStyle("Variant 40");
+        // ...beterna CLI 19.05.20
     end;
 
     local procedure RestackWholeLine()
@@ -886,14 +1740,24 @@ page 5407803 "Inventory MatrixSub Restacking"
         RestackWholeLine_G := true;
         RestackingQuantity_G := 0;
 
-        for i_L := FieldNo("Field 1") to FieldNo("Field 20") do
+        // beterna CLI 19.05.20 #1405...
+        // statt: for i_L := FieldNo("Field 1") to FieldNo("Field 20") do
+        for i_L := FieldNo("Field 1") to FieldNo("Field 40") do
+        // ...beterna CLI 19.05.20
             if Format(MatrixLineRecRef.Field(300 + i_L)) <> '' then begin  //Variante
                 if (RestackingType_G = RestackingType_G::Deliver) then
                     if Format(MatrixLineRecRef.Field(i_L)) <> '' then
-                        ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
+                        // beterna CLI 19.05.20 #1405...
+                        // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
+                        ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 40"));
+                        // ...beterna CLI 19.05.20
 
                 if (RestackingType_G = RestackingType_G::Receive) then
-                    ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
+                    // beterna CLI 19.05.20 #1405...
+                    // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
+                    ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 40"));
+                    // ...beterna CLI 19.05.20
+                    
 
                 if ErrorText_L <> '' then
                     Error(ErrorText_L);

@@ -8,6 +8,7 @@ table 5232541 "Sales Shipment Header Extended"
     {
         field(3; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
     }

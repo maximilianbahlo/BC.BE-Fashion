@@ -115,6 +115,7 @@ report 5138634 "Planning Fin. Year 12 Months"
             {
                 field(CompanyDocNo; CompanyDocNo_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Company Plan';
                     TableRelation = "Planning Document";
                     Visible = false;
@@ -129,6 +130,7 @@ report 5138634 "Planning Fin. Year 12 Months"
                 }
                 field(FinancialYear; FinancialYear_G)
                 {
+                    ApplicationArea = All;
                     Caption = 'Financial Year';
                     TableRelation = "Financial Year";
                     Visible = false;

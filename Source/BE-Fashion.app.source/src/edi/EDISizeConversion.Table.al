@@ -10,19 +10,23 @@ table 5079444 "EDI Size Conversion"
     {
         field(1; "Vendor No. internal"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No. internal';
             TableRelation = Vendor;
         }
         field(31; "Vendor Size Run"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Size Run';
         }
         field(32; "Vendor Size"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Size';
         }
         field(33; "Size Run (internal)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run (internal)';
             TableRelation = "Item Category Size Run"."Size Run" WHERE("Item Category Code" = FIELD("Item Category Code"));
 
@@ -51,21 +55,25 @@ table 5079444 "EDI Size Conversion"
         }
         field(34; "Size (internal)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size (internal)';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run (internal)"));
         }
         field(40; "Vendor Item Category Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item Category Code';
         }
         field(41; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(42; "Item Category Description"; Text[100])
         {
+
             CalcFormula = Lookup ("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
@@ -73,20 +81,24 @@ table 5079444 "EDI Size Conversion"
         }
         field(43; "BTE Item Category Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'BTE Item Category Code';
         }
         field(44; "MODA Item Category Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'MODA Item Category Code';
             TableRelation = "Item Category";
         }
         field(45; "EDI Partner Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             TableRelation = "EDI Partner";
         }
         field(320; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
             Caption = 'Vendor Name';
             Editable = false;
@@ -94,6 +106,7 @@ table 5079444 "EDI Size Conversion"
         }
         field(321; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
     }

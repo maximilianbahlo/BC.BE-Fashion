@@ -15,12 +15,18 @@ page 5138706 "Property Text Header"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Textclass; Textclass)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Textclass.';
                 }
             }
         }
@@ -28,10 +34,12 @@ page 5138706 "Property Text Header"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -46,7 +54,9 @@ page 5138706 "Property Text Header"
                 Caption = '&Description';
                 action("&Lines")
                 {
+                    ApplicationArea = All;
                     Caption = '&Lines';
+                    Tooltip = '&Lines';
                     Image = GetLines;
                     Promoted = true;
                     PromotedCategory = Process;

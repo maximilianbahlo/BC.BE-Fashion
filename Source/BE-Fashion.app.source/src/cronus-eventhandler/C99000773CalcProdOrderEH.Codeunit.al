@@ -8,7 +8,7 @@ codeunit 5407905 C_99000773_CalcProdOrder_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 99000773, 'OnTransferBOMOnAfterSetFiltersProdBOMLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Calculate Prod. Order", 'OnTransferBOMOnAfterSetFiltersProdBOMLine', '', false, false)]
     local procedure OnTransferBOMOnAfterSetFiltersProdBOMLine_FN(var ProdBOMLine: Record "Production BOM Line"; ProdOrderLine: Record "Prod. Order Line")
     var
         CalculateProdOrderFunction_LC: Codeunit "Calculate Prod. Order Function";
@@ -17,7 +17,7 @@ codeunit 5407905 C_99000773_CalcProdOrder_EH
         CalculateProdOrderFunction_LC.OnTransferBOMOnAfterSetFiltersProdBOMLine_FN(ProdBOMLine, ProdOrderLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 99000773, 'OnTransferBOMProcessItemOnBeforeGetPlanningParameters', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Calculate Prod. Order", 'OnTransferBOMProcessItemOnBeforeGetPlanningParameters', '', false, false)]
     local procedure OnTransferBOMProcessItemOnBeforeGetPlanningParameters_FN(var ProdOrderComponent: Record "Prod. Order Component"; ProductionBOMLine: Record "Production BOM Line")
     var
         CalculateProdOrderFunction_LC: Codeunit "Calculate Prod. Order Function";

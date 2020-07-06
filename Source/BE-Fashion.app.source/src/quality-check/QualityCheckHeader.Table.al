@@ -12,6 +12,7 @@ table 5407590 "Quality Check Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -25,6 +26,7 @@ table 5407590 "Quality Check Header"
         }
         field(2; "Order No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order No.';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
 
@@ -43,6 +45,7 @@ table 5407590 "Quality Check Header"
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -56,67 +59,82 @@ table 5407590 "Quality Check Header"
         }
         field(4; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(5; "Creation Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Time';
         }
         field(6; "Created By User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created By User';
         }
         field(7; Finished; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finished';
         }
         field(8; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(9; "Finishing Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finishing Date';
         }
         field(10; "Finishing Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finishing Time';
         }
         field(11; "Finished by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Finished by User';
         }
         field(15; "First Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'First Shipment Date';
         }
         field(16; "Buy-from Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(18; "Posted Whse. Receipt No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Whse. Receipt No.';
         }
         field(19; "Whse. Receipt No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Whse. Receipt No.';
         }
         field(20; "Pre Measured"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Pre Measured';
         }
         field(21; "Pre Measured by Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Pre Measured by Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(22; "Pre Measured by Name"; Text[50])
         {
+
             CalcFormula = Lookup ("Salesperson/Purchaser".Name WHERE(Code = FIELD("Pre Measured by Code")));
             Caption = 'Pre Measured by Name';
             Editable = false;
@@ -124,25 +142,30 @@ table 5407590 "Quality Check Header"
         }
         field(25; "QM Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Location Code';
             TableRelation = Location;
         }
         field(26; "Target Location"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Target Location';
             TableRelation = Location;
         }
         field(28; "Qty. to QS Location"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Qty. to QS Location';
             InitValue = false;
         }
         field(29; "Transfer Order QM Qty. Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer Order QM Qty. Created';
         }
         field(30; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -150,12 +173,14 @@ table 5407590 "Quality Check Header"
         }
         field(31; "Vendor Name"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Name';
             Editable = false;
             TableRelation = Vendor;
         }
         field(32; "First Sales Shipment Date"; Date)
         {
+
             CalcFormula = Min ("Sales Line"."Shipment Date" WHERE("Document Type" = CONST(Order),
                                                                   Type = CONST(Item),
                                                                   "No." = FIELD("Item No."),
@@ -167,21 +192,25 @@ table 5407590 "Quality Check Header"
         }
         field(33; "First Customer Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'First Customer Item No.';
             Editable = false;
         }
         field(34; "QM Released Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Released Time';
         }
         field(35; "Factory No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Factory No.';
             Description = 'beterna FD 09.03.17 Code50 < Code20';
             TableRelation = "Factories Assigned"."Factory No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
         }
         field(36; "Factory Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Factory No.")));
             Caption = 'Factory Name';
             Editable = false;
@@ -189,15 +218,18 @@ table 5407590 "Quality Check Header"
         }
         field(37; "Tech. Status Comment"; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Tech. Status Comment';
         }
         field(38; "Quality Check Rating"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Quality Check Rating';
             TableRelation = "Quality Check Rating";
         }
         field(39; "Quality Check Rating Descr."; Text[50])
         {
+
             CalcFormula = Lookup ("Quality Check Rating".Description WHERE(Code = FIELD("Quality Check Rating")));
             Caption = 'Quality Check Rating Descr.';
             Editable = false;
@@ -205,36 +237,44 @@ table 5407590 "Quality Check Header"
         }
         field(40; "QM Blocked (Yes/No)"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Blocked (Yes/No)';
         }
         field(41; "QM Blocked Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Blocked Date';
         }
         field(42; "QM Blocked User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Blocked User';
         }
         field(43; "QM Released (Yes/No)"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Released (Yes/No)';
         }
         field(44; "QM Released Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Released Date';
         }
         field(45; "QM Released User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'QM Released User';
         }
         field(47; "Agency No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Agency No.';
             Description = 'beterna FD 09.03.17';
             TableRelation = "Agencies Assigned"."Agency No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
         }
         field(48; "Agency Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Agency No.")));
             Caption = 'Agency Name';
             Description = 'beterna FD 09.03.17';
@@ -243,10 +283,12 @@ table 5407590 "Quality Check Header"
         }
         field(50; "Manually Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Manually Created';
         }
         field(80; FDim1; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim1 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,1,1';
             Caption = 'FDim1';
@@ -256,6 +298,7 @@ table 5407590 "Quality Check Header"
         }
         field(81; FDim2; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim2 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,2,1';
             Caption = 'FDim2';
@@ -265,6 +308,7 @@ table 5407590 "Quality Check Header"
         }
         field(82; FDim3; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim3 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,3,1';
             Caption = 'FDim3';
@@ -274,6 +318,7 @@ table 5407590 "Quality Check Header"
         }
         field(83; FDim4; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim4 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,4,1';
             Caption = 'FDim4';
@@ -283,6 +328,7 @@ table 5407590 "Quality Check Header"
         }
         field(84; FDim5; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim5 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,5,1';
             Caption = 'FDim5';
@@ -292,6 +338,7 @@ table 5407590 "Quality Check Header"
         }
         field(85; FDim6; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim6 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,6,1';
             Caption = 'FDim6';
@@ -301,6 +348,7 @@ table 5407590 "Quality Check Header"
         }
         field(86; FDim7; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim7 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,7,1';
             Caption = 'FDim7';
@@ -310,6 +358,7 @@ table 5407590 "Quality Check Header"
         }
         field(87; FDim8; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim8 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,8,1';
             Caption = 'FDim8';
@@ -319,6 +368,7 @@ table 5407590 "Quality Check Header"
         }
         field(88; FDim9; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim9 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,9,1';
             Caption = 'FDim9';
@@ -328,6 +378,7 @@ table 5407590 "Quality Check Header"
         }
         field(89; FDim10; Code[20])
         {
+
             CalcFormula = Lookup (Item.FDim10 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,10,1';
             Caption = 'FDim10';
@@ -337,6 +388,7 @@ table 5407590 "Quality Check Header"
         }
         field(100; "At least one piece is blocked"; Boolean)
         {
+
             CalcFormula = Exist ("Quality Check Line" WHERE("Document No." = FIELD("No."),
                                                             Released = CONST(false)));
             Caption = 'At least one piece is blocked';
@@ -345,6 +397,7 @@ table 5407590 "Quality Check Header"
         }
         field(101; "Total Qty. Received"; Decimal)
         {
+
             CalcFormula = Sum ("Quality Check Line"."Qty. Received" WHERE("Document No." = FIELD("No.")));
             Caption = 'Total Qty. Received';
             DecimalPlaces = 0 : 5;
@@ -353,6 +406,7 @@ table 5407590 "Quality Check Header"
         }
         field(102; "Quality Check Qty."; Decimal)
         {
+
             CalcFormula = Sum ("Quality Check Line".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Quality Check Qty.';
             DecimalPlaces = 0 : 5;
@@ -361,6 +415,7 @@ table 5407590 "Quality Check Header"
         }
         field(103; "Short Comment"; Text[100])
         {
+
             CalcFormula = Lookup ("Quality Check Line"."Short Comment" WHERE("Document No." = FIELD("No."),
                                                                              "Short Comment" = FILTER(<> '')));
             Caption = 'Short Comment';
@@ -369,6 +424,7 @@ table 5407590 "Quality Check Header"
         }
         field(104; "Release Reason"; Code[10])
         {
+
             CalcFormula = Max ("Quality Check Line"."Release Reason" WHERE("Document No." = FIELD("No.")));
             Caption = 'Release Reason';
             Editable = false;
@@ -376,6 +432,7 @@ table 5407590 "Quality Check Header"
         }
         field(105; "Withdrawal exists"; Boolean)
         {
+
             CalcFormula = Exist ("Quality Check Line" WHERE("Document No." = FIELD("No.")));
             Caption = 'Withdrawal exists';
             Editable = false;
@@ -383,6 +440,7 @@ table 5407590 "Quality Check Header"
         }
         field(106; "Comments Exists"; Boolean)
         {
+
             CalcFormula = Exist ("Quality Check Comment Line" WHERE("No." = FIELD("No."),
                                                                     "Document Line No." = CONST(0)));
             Caption = 'Comments Exists';

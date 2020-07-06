@@ -8,7 +8,7 @@ codeunit 5407645 T_82_ItemJournalTemplate_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 82, 'OnAfterValidateType', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Template", 'OnAfterValidateType', '', false, false)]
     local procedure OnAfterValidateType(ItemJournalTemplate: Record "Item Journal Template"; SourceCodeSetup: Record "Source Code Setup")
     var
         ItemJournalTemplateFcts_LC: Codeunit "Item Journal Template Fcts.";

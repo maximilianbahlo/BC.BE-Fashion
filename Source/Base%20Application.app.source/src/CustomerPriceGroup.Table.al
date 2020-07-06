@@ -42,6 +42,15 @@ table 6 "Customer Price Group"
         field(7000; "Price Calculation Method"; Enum "Price Calculation Method")
         {
             Caption = 'Price Calculation Method';
+
+            trigger OnValidate()
+            var
+                PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+                PriceType: Enum "Price Type";
+            begin
+                if "Price Calculation Method" <> "Price Calculation Method"::" " then
+                    PriceCalculationMgt.VerifyMethodImplemented("Price Calculation Method", PriceType::Sale);
+            end;
         }
         field(7001; "Allow Line Disc."; Boolean)
         {
@@ -64,33 +73,5 @@ table 6 "Customer Price Group"
         {
         }
     }
-
-    trigger OnDelete()
-    begin
-        UpdateSalesPrices(false);
-    end;
-
-    trigger OnRename()
-    begin
-        UpdateSalesPrices(true);
-    end;
-
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '16.0')]
-    local procedure UpdateSalesPrices(CreateNewSalesPrice: Boolean)
-    var
-        SalesPrice: Record "Sales Price";
-        NewSalesPrice: Record "Sales Price";
-    begin
-        SalesPrice.SetRange("Sales Type", SalesPrice."Sales Type"::"Customer Price Group");
-        SalesPrice.SetRange("Sales Code", xRec.Code);
-        if CreateNewSalesPrice then
-            if SalesPrice.FindSet then
-                repeat
-                    NewSalesPrice := SalesPrice;
-                    NewSalesPrice."Sales Code" := Code;
-                    NewSalesPrice.Insert(true);
-                until SalesPrice.Next = 0;
-        SalesPrice.DeleteAll(true);
-    end;
 }
 

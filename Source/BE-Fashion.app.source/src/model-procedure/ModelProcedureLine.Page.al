@@ -16,49 +16,73 @@ page 5138686 "Model Procedure Line"
                 ShowCaption = false;
                 field("Task Code"; "Task Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Task Code.';
                     Style = Strong;
                     StyleExpr = "Task CodeEmphasize";
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                     Visible = false;
                 }
                 field(Dependency; Dependency)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dependency.';
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                     Style = Strong;
                     StyleExpr = "Start DateEmphasize";
                 }
                 field(Duration; Duration)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Duration.';
                 }
                 field("Due Date"; "Due Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Due Date.';
                     Style = Strong;
                     StyleExpr = "Due DateEmphasize";
                 }
                 field(Responsibility; Responsibility)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Responsibility.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Sample Type"; "Sample Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sample Type.';
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                     Visible = false;
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Visible = false;
 
                     trigger OnAssistEdit()
@@ -69,12 +93,18 @@ page 5138686 "Model Procedure Line"
                 }
                 field("Kind of receiver"; "Kind of receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Kind of receiver.';
                 }
                 field(Receiver; Receiver)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver.';
                 }
                 field("Receiver Name"; "Receiver Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver Name.';
                 }
             }
         }
@@ -82,10 +112,12 @@ page 5138686 "Model Procedure Line"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -101,7 +133,9 @@ page 5138686 "Model Procedure Line"
                 Visible = true;
                 action("Employee Card")
                 {
+                    ApplicationArea = All;
                     Caption = 'Employee Card';
+                    Tooltip = 'Employee Card';
                     Image = Employee;
                     RunObject = Page "Salesperson/Purchaser Card";
                     RunPageLink = Code = FIELD(Responsibility);
@@ -115,7 +149,9 @@ page 5138686 "Model Procedure Line"
                 Caption = 'F&unctions';
                 action("Use Template")
                 {
+                    ApplicationArea = All;
                     Caption = 'Use Template';
+                    Tooltip = 'Use Template';
                     Image = ApplyTemplate;
 
                     trigger OnAction()
@@ -137,7 +173,9 @@ page 5138686 "Model Procedure Line"
                     Image = CalculateCalendar;
                     action("&Delete Startdate and Due Date")
                     {
+                        ApplicationArea = All;
                         Caption = '&Delete Startdate and Due Date';
+                        Tooltip = '&Delete Startdate and Due Date';
                         Image = Delete;
 
                         trigger OnAction()
@@ -147,7 +185,9 @@ page 5138686 "Model Procedure Line"
                     }
                     action("Calc &forward from Start Date")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc &forward from Start Date';
+                        Tooltip = 'Calc &forward from Start Date';
                         Image = CalculateCalendar;
 
                         trigger OnAction()
@@ -160,7 +200,9 @@ page 5138686 "Model Procedure Line"
                     }
                     action("Calc backward from Due Date")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calc backward from Due Date';
+                        Tooltip = 'Calc backward from Due Date';
                         Image = CalculateCalendar;
 
                         trigger OnAction()
@@ -174,7 +216,9 @@ page 5138686 "Model Procedure Line"
                 }
                 action("Create &Order")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create &Order';
+                    Tooltip = 'Create &Order';
                     Image = CreateDocument;
                     RunObject = Page "Model Procedure Card";
                     RunPageLink = "Item No." = FIELD("Item No."),

@@ -18,10 +18,12 @@ page 5232613 "Business Manager Activities"
                 Caption = 'Purchase';
                 field("Open Purchase Orders"; "Open Purchase Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
                 field("Released Purchase Orders"; "Released Purchase Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
 
@@ -29,24 +31,28 @@ page 5232613 "Business Manager Activities"
                 {
                     action("New Vendor")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Vendor';
                         RunObject = Page "Vendor Card";
                         RunPageMode = Create;
                     }
                     action("New Purchase Order")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Purchase Order';
                         RunObject = Page "Purchase Order";
                         RunPageMode = Create;
                     }
                     action("Order Planning")
                     {
+                        ApplicationArea = All;
                         Caption = 'Order Planning';
                         RunObject = Page "Order Planning";
                         RunPageMode = Create;
                     }
                     action("Production Forecast")
                     {
+                        ApplicationArea = All;
                         Caption = 'Production Forecast';
                         RunObject = Page "Demand Forecast";
                         RunPageMode = Create;
@@ -58,10 +64,12 @@ page 5232613 "Business Manager Activities"
                 Caption = 'Warehouse';
                 field(Arrivals; Arrivals)
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Quotes";
                 }
                 field("Posted Receipts - Today"; "Posted Receipts - Today")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
 
@@ -69,6 +77,7 @@ page 5232613 "Business Manager Activities"
                 {
                     action("New Warehouse Receipt")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Warehouse Receipt';
                         RunObject = Page "Warehouse Receipt";
                         RunPageMode = Create;
@@ -80,14 +89,17 @@ page 5232613 "Business Manager Activities"
                 Caption = 'Receivables';
                 field("Overdue Sales Invoices"; "Overdue Sales Invoices")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Customer Ledger Entries";
                 }
                 field("SOs Shipped Not Invoiced"; "SOs Shipped Not Invoiced")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
                 field("Customers - Blocked"; "Customers - Blocked")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Customer List";
                 }
 
@@ -95,11 +107,13 @@ page 5232613 "Business Manager Activities"
                 {
                     action("Edit Cash Receipt Journal")
                     {
+                        ApplicationArea = All;
                         Caption = 'Edit Cash Receipt Journal';
                         RunObject = Page "Cash Receipt Journal";
                     }
                     action(Navigate)
                     {
+                        ApplicationArea = All;
                         Caption = 'Navigate';
                         RunObject = Page Navigate;
                     }
@@ -110,10 +124,12 @@ page 5232613 "Business Manager Activities"
                 Caption = 'Payables';
                 field("Purchase Invoices Due Today"; "Purchase Invoices Due Today")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Vendor Ledger Entries";
                 }
                 field("Vendors - Payment on Hold"; "Vendors - Payment on Hold")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Vendor List";
                 }
 
@@ -121,11 +137,13 @@ page 5232613 "Business Manager Activities"
                 {
                     action("Edit Payment Journal")
                     {
+                        ApplicationArea = All;
                         Caption = 'Edit Payment Journal';
                         RunObject = Page "Payment Journal";
                     }
                     action("Edit Bank Acc. Reconciliation")
                     {
+                        ApplicationArea = All;
                         Caption = 'Edit Bank Acc. Reconciliation';
                         RunObject = Page "Bank Acc. Reconciliation";
                     }

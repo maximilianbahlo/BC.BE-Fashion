@@ -36,12 +36,16 @@ codeunit 1259 "Certificate Management"
 
     [Scope('OnPrem')]
     procedure InitIsolatedCertificateFromBlob(var IsolatedCertificate: Record "Isolated Certificate"; NewTempBlob: Codeunit "Temp Blob"): Boolean
+    var
+        User: Record User;
     begin
         TempBlob := NewTempBlob;
         if not VerifyCert(IsolatedCertificate) then
             exit(false);
 
         DeleteCertAndPasswordFromIsolatedStorage(IsolatedCertificate);
+        if User.Get(UserSecurityId()) then
+            IsolatedCertificate.SetScope();
         SaveCertToIsolatedStorage(IsolatedCertificate);
         SavePasswordToIsolatedStorage(IsolatedCertificate);
         exit(true);
@@ -200,7 +204,7 @@ codeunit 1259 "Certificate Management"
     local procedure ValidateCertFields(var IsolatedCertificate: Record "Isolated Certificate")
     begin
         with IsolatedCertificate do begin
-            Validate("Expiry Date", DotNet_X509Certificate2.Expiration);
+            Validate("Expiry Date", DotNet_X509Certificate2.ExpirationLocalTime);
             Validate("Has Private Key", DotNet_X509Certificate2.HasPrivateKey);
             Validate(ThumbPrint, CopyStr(DotNet_X509Certificate2.Thumbprint, 1, MaxStrLen(ThumbPrint)));
             Validate("Issued By", GetIssuer(DotNet_X509Certificate2.Issuer));

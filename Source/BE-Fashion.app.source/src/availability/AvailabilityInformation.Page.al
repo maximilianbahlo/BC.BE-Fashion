@@ -25,268 +25,360 @@ page 5079314 "Availability Information"
                 ShowCaption = false;
                 field(Date; Date)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Date.';
                     Editable = false;
                 }
                 field("Start Date"; "Start Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("End Date"; "End Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the End Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field(CW; CWText_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the CW.';
                     Caption = 'Week';
                 }
                 field(Text; Text)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
                     Editable = false;
                     Width = 25;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Width = 5;
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Visible = FieldVisible2_G;
                     Width = 5;
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Visible = FieldVisible3_G;
                     Width = 5;
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Visible = FieldVisible4_G;
                     Width = 5;
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Visible = FieldVisible5_G;
                     Width = 5;
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Visible = FieldVisible6_G;
                     Width = 5;
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Visible = FieldVisible7_G;
                     Width = 5;
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Visible = FieldVisible8_G;
                     Width = 5;
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Visible = FieldVisible9_G;
                     Width = 5;
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Visible = FieldVisible10_G;
                     Width = 5;
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Visible = FieldVisible11_G;
                     Width = 5;
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Visible = FieldVisible12_G;
                     Width = 5;
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Visible = FieldVisible13_G;
                     Width = 5;
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Visible = FieldVisible14_G;
                     Width = 5;
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Visible = FieldVisible15_G;
                     Width = 5;
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Visible = FieldVisible16_G;
                     Width = 5;
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Visible = FieldVisible17_G;
                     Width = 5;
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Visible = FieldVisible18_G;
                     Width = 5;
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Visible = FieldVisible19_G;
                     Width = 5;
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Visible = FieldVisible20_G;
                     Width = 5;
                 }
                 field("Field 21"; "Field 21")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Visible = FieldVisible21_G;
                     Width = 5;
                 }
                 field("Field 22"; "Field 22")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Visible = FieldVisible22_G;
                     Width = 5;
                 }
                 field("Field 23"; "Field 23")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Visible = FieldVisible23_G;
                     Width = 5;
                 }
                 field("Field 24"; "Field 24")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Visible = FieldVisible24_G;
                     Width = 5;
                 }
                 field("Field 25"; "Field 25")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Visible = FieldVisible25_G;
                     Width = 5;
                 }
                 field("Field 26"; "Field 26")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Visible = FieldVisible26_G;
                     Width = 5;
                 }
                 field("Field 27"; "Field 27")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Visible = FieldVisible27_G;
                     Width = 5;
                 }
                 field("Field 28"; "Field 28")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Visible = FieldVisible28_G;
                     Width = 5;
                 }
                 field("Field 29"; "Field 29")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Visible = FieldVisible29_G;
                     Width = 5;
                 }
                 field("Field 30"; "Field 30")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Visible = FieldVisible30_G;
                     Width = 5;
                 }
                 field("Field 31"; "Field 31")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Visible = FieldVisible31_G;
                     Width = 5;
                 }
                 field("Field 32"; "Field 32")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Visible = FieldVisible32_G;
                     Width = 5;
                 }
                 field("Field 33"; "Field 33")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Visible = FieldVisible33_G;
                     Width = 5;
                 }
                 field("Field 34"; "Field 34")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Visible = FieldVisible34_G;
                     Width = 5;
                 }
                 field("Field 35"; "Field 35")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Visible = FieldVisible35_G;
                     Width = 5;
                 }
                 field("Field 36"; "Field 36")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     Visible = FieldVisible36_G;
                     Width = 5;
                 }
                 field("Field 37"; "Field 37")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     Visible = FieldVisible37_G;
                     Width = 5;
                 }
                 field("Field 38"; "Field 38")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Visible = FieldVisible38_G;
                     Width = 5;
                 }
                 field("Field 39"; "Field 39")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Visible = FieldVisible39_G;
                     Width = 5;
                 }
                 field("Field 40"; "Field 40")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Visible = FieldVisible40_G;
                     Width = 5;
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     Visible = TotalQuantityVisible_G;
                     Width = 10;

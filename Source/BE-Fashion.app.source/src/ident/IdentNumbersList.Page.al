@@ -19,40 +19,64 @@ page 5079202 "Ident Numbers List"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field("Main Ident No."; "Main Ident No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Main Ident No.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Posting Date"; "Posting Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Ident Numbers Type"; "Ident Numbers Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
             }
         }
@@ -60,10 +84,12 @@ page 5079202 "Ident Numbers List"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -78,7 +104,9 @@ page 5079202 "Ident Numbers List"
                 Caption = '&Ident Number';
                 action("&Statistics")
                 {
+                    ApplicationArea = All;
                     Caption = '&Statistics';
+                    Tooltip = '&Statistics';
                     Image = Statistics;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -93,7 +121,9 @@ page 5079202 "Ident Numbers List"
                     Image = Entries;
                     action("&Remaining Quantity")
                     {
+                        ApplicationArea = All;
                         Caption = '&Remaining Quantity';
+                        Tooltip = '&Remaining Quantity';
                         Image = ItemLedger;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -105,7 +135,9 @@ page 5079202 "Ident Numbers List"
                     }
                     action("&All Entries")
                     {
+                        ApplicationArea = All;
                         Caption = '&All Entries';
+                        Tooltip = '&All Entries';
                         Image = ItemLedger;
                         Promoted = true;
                         PromotedCategory = Process;

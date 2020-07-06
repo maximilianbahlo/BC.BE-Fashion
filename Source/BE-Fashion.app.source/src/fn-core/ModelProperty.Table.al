@@ -12,15 +12,18 @@ table 5138680 "Model Property"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Text,Number,Material,Accessoire';
             OptionMembers = Text,Number,Material,Accessoire;
@@ -33,6 +36,7 @@ table 5138680 "Model Property"
         }
         field(4; Property; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Property';
             TableRelation = "Property Definitions" WHERE(Type = FIELD(Type));
 
@@ -58,6 +62,7 @@ table 5138680 "Model Property"
         }
         field(5; Value; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Value';
             TableRelation = IF (Type = CONST(Material),
                                 "Property Class" = FILTER(<> '')) Material WHERE("Class of Material" = FIELD("Property Class"))
@@ -84,6 +89,7 @@ table 5138680 "Model Property"
         }
         field(6; Description; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
 
             trigger OnValidate()
@@ -106,15 +112,18 @@ table 5138680 "Model Property"
         }
         field(7; "Description 2"; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(9; "Colour Position"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Position';
             TableRelation = IF (Type = CONST(Material)) "Colour Position"."Colour Position" WHERE("Item No." = FIELD("Item No."));
         }
         field(10; "Description Property"; Text[30])
         {
+
             CalcFormula = Lookup ("Property Definitions".Description WHERE(Property = FIELD(Property)));
             Caption = 'Description Property';
             Editable = false;
@@ -122,6 +131,7 @@ table 5138680 "Model Property"
         }
         field(11; "Property Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Property Group';
             TableRelation = "Property Groups";
 
@@ -141,6 +151,7 @@ table 5138680 "Model Property"
         }
         field(12; "Controlling finished"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Controlling finished';
 
             trigger OnValidate()
@@ -153,10 +164,12 @@ table 5138680 "Model Property"
         }
         field(13; "Finishing Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Finishing Date';
         }
         field(14; "Property Class"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Property Class';
             TableRelation = IF (Type = CONST(Material)) "Material Class"
             ELSE
@@ -172,18 +185,22 @@ table 5138680 "Model Property"
         }
         field(15; Headline; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Headline';
         }
         field(16; "Headline Pos. No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Headline Pos. No.';
         }
         field(17; "Property Group Description"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Property Group Description';
         }
         field(18; "Property Group Description 2"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Property Group Description 2';
         }
     }

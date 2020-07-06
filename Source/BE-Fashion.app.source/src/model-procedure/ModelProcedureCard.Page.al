@@ -16,42 +16,66 @@ page 5138687 "Model Procedure Card"
                 Caption = 'General';
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("FashItem_GT.Description"; FashItem_GT.Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Caption = 'Description';
                 }
                 field("Desc. 2"; FashItem_GT."Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                     Caption = 'Description 2';
                 }
                 field("Task Code"; "Task Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Task Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                 }
                 field("Preparation Date"; "Preparation Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Preparation Date.';
                 }
                 field(Responsibility; Responsibility)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Responsibility.';
                 }
                 field("Due Date"; "Due Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Due Date.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Document Type"; "Document Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
                 }
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     AssistEdit = true;
 
                     trigger OnAssistEdit()
@@ -62,15 +86,23 @@ page 5138687 "Model Procedure Card"
                 }
                 field("Sample Type"; "Sample Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sample Type.';
                 }
                 field("Kind of receiver"; "Kind of receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Kind of receiver.';
                 }
                 field(Receiver; Receiver)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver.';
                 }
                 field("Receiver Name"; "Receiver Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver Name.';
                 }
             }
             group(Input)
@@ -78,6 +110,8 @@ page 5138687 "Model Procedure Card"
                 Caption = 'Input';
                 field(MengenTyp1; QtyType_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity Type1.';
                     Caption = 'Quantity Type';
                     OptionCaption = 'One Variant,Per Colour one Variant,All Variants';
 
@@ -93,28 +127,40 @@ page 5138687 "Model Procedure Card"
                 }
                 field(Var1; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Editable = Var1Editable;
                 }
                 field(Var2; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Editable = Var2Editable;
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     Caption = 'Qty. per Variant';
                     DecimalPlaces = 0 : 3;
                 }
                 field(Date1; SourceShipDate_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                     Caption = 'Shipment Date';
                     Visible = Date1Visible;
                 }
                 field(Var3; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = Var3Editable;
                 }
                 field(Var4; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                     Caption = 'Size';
                     Editable = Var4Editable;
                 }
@@ -122,20 +168,24 @@ page 5138687 "Model Procedure Card"
         }
         area(factboxes)
         {
-            part(Control1117300001; "Item Picture")
+            part(Control1117300001; "Item Picture Part")
             {
+                ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
             }
             part(Control1117300003; "Model Assigned Colours FactBox")
             {
+                ApplicationArea = All;
                 SubPageLink = "Item No." = FIELD("Item No.");
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -147,7 +197,9 @@ page 5138687 "Model Procedure Card"
         {
             action("&Create Document")
             {
+                ApplicationArea = All;
                 Caption = '&Create Document';
+                Tooltip = '&Create Document';
                 Image = NewDocument;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -179,7 +231,9 @@ page 5138687 "Model Procedure Card"
         {
             action("&Show Document")
             {
+                ApplicationArea = All;
                 Caption = '&Show Document';
+                Tooltip = '&Show Document';
                 Image = View;
                 Promoted = true;
                 PromotedCategory = Process;

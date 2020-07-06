@@ -22,6 +22,7 @@ table 5079220 EAN
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
 
@@ -43,6 +44,7 @@ table 5079220 EAN
         }
         field(2; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -75,6 +77,7 @@ table 5079220 EAN
         }
         field(3; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -102,6 +105,7 @@ table 5079220 EAN
         }
         field(4; "Unit of Measure Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -113,6 +117,7 @@ table 5079220 EAN
         }
         field(5; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -120,6 +125,7 @@ table 5079220 EAN
         }
         field(6; "EAN Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'EAN Type';
             Editable = false;
             OptionCaption = 'Item Variant,Lot';
@@ -127,17 +133,20 @@ table 5079220 EAN
         }
         field(7; "Lot Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             TableRelation = "Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(10; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(12; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = IF ("Item No." = FILTER(<> '')) "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
             ELSE
@@ -145,6 +154,7 @@ table 5079220 EAN
         }
         field(13; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = IF ("Size Run" = FILTER(<> '')) "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
             ELSE
@@ -152,38 +162,45 @@ table 5079220 EAN
         }
         field(15; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
-        field(16; Description; Text[50])
+        field(16; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'USC 11.06.14 Text30 => Text50';
         }
         field(17; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'USC 14.10.15';
             TableRelation = Colour;
         }
         field(18; "Statistic Colour Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Description = 'USC 14.10.15';
             TableRelation = "Statistic Colour";
         }
         field(20; "Vendor Item No."; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
         }
         field(21; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(22; "Vendor Colour"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Colour';
             Description = 'Fashion Code 10 -> Code 35';
             TableRelation = "Vendor Colour";
@@ -203,6 +220,7 @@ table 5079220 EAN
         }
         field(23; "Vendor Name"; Text[100])
         {
+
             CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
@@ -210,160 +228,192 @@ table 5079220 EAN
         }
         field(24; "Vendor Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Size Run';
         }
         field(25; "Vendor Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Size';
         }
         field(26; "Vendor Colour Desription"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Desription';
             Description = 'USC 14.10.15 Text30 => Text50';
         }
         field(30; "Unit Cost (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Unit Cost (LCY)';
         }
         field(31; "Gross Sales Price (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Gross Sales Amount (LCY)';
         }
         field(32; "Label Price (LCY)"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
         }
         field(40; "First Possible Order Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'First Possible Order Date';
         }
         field(41; "Last Possible Order Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Possible Order Date';
         }
         field(42; "Earliest Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Earliest Shipment Date';
         }
         field(43; "Latest Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Latest Shipment Date';
         }
         field(44; "Lead Time Calculation"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Lead Time Calculation';
         }
         field(50; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(51; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(52; "Transfer To Cash Reg."; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer To Cash Reg.';
             Editable = false;
         }
         field(53; "Currency Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
         }
         field(54; "Starting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Starting Date';
         }
         field(55; "Manual EAN-Code"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Manual EAN-Code';
             InitValue = true;
         }
         field(56; "Label Type"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Label Type';
             TableRelation = "Label Type";
         }
         field(60; Brand; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = Brand;
         }
         field(61; FDim1; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,1,1';
             Caption = 'Fashion Dimension 1 Code';
             TableRelation = "Fashion Dimension 1".Code;
         }
         field(62; FDim2; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,2,1';
             Caption = 'Fashion Dimension 2 Code';
             TableRelation = "Fashion Dimension 2".Code;
         }
         field(63; FDim3; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,3,1';
             Caption = 'Fashion Dimension 3 Code';
             TableRelation = "Fashion Dimension 3".Code;
         }
         field(64; FDim4; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,4,1';
             Caption = 'Fashion Dimension 4 Code';
             TableRelation = "Fashion Dimension 4".Code;
         }
         field(65; FDim5; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,5,1';
             Caption = 'Fashion Dimension 5 Code';
             TableRelation = "Fashion Dimension 5".Code;
         }
         field(66; FDim6; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,6,1';
             Caption = 'Fashion Dimension 6 Code';
             TableRelation = "Fashion Dimension 6".Code;
         }
         field(67; FDim7; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,7,1';
             Caption = 'Fashion Dimension 7 Code';
             TableRelation = "Fashion Dimension 7".Code;
         }
         field(68; FDim8; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,8,1';
             Caption = 'Fashion Dimension 8 Code';
             TableRelation = "Fashion Dimension 8".Code;
         }
         field(69; FDim9; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,9,1';
             Caption = 'Fashion Dimension 9 Code';
             TableRelation = "Fashion Dimension 9".Code;
         }
         field(70; FDim10; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '12,10,1';
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "Fashion Dimension 10".Code;
         }
         field(75; "Location Filter"; Code[10])
         {
+
             Caption = 'Location Filter';
             FieldClass = FlowFilter;
             TableRelation = Location;
         }
         field(76; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
         }
         field(80; Inventory; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -376,6 +426,7 @@ table 5079220 EAN
         }
         field(81; "Sales (Qty.)"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Sale),
                                                                                  "Item No." = FIELD("Item No."),
@@ -389,6 +440,7 @@ table 5079220 EAN
         }
         field(83; "Purchases (Qty.)"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Purchase),
                                                                                 "Item No." = FIELD("Item No."),
@@ -402,6 +454,7 @@ table 5079220 EAN
         }
         field(100; "Depository Item"; Boolean)
         {
+
             CalcFormula = Lookup (Item."Depository Item" WHERE("No." = FIELD("Item No.")));
             Caption = 'Depository Item';
             Editable = false;
@@ -409,15 +462,18 @@ table 5079220 EAN
         }
         field(64000; "From EDI Import"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'From EDI Import';
             Editable = false;
         }
         field(5079207; Tmp2; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Tmp2';
         }
         field(5079225; Tmp; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Tmp';
         }
     }

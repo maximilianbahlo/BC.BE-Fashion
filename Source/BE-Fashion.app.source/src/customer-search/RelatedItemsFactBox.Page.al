@@ -17,36 +17,56 @@ page 5407527 "Related Items FactBox"
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item Description"; "Item Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Description.';
                 }
                 field("No. of Orders (FF)"; "No. of Orders")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Orders.';
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                     Visible = false;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
                 field(Brand; Brand)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                 }
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                 }
                 field("Item Category Description"; "Item Category Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Description.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
             }
@@ -59,7 +79,9 @@ page 5407527 "Related Items FactBox"
         {
             action(OpenItemCard)
             {
+                ApplicationArea = All;
                 Caption = 'Card';
+                Tooltip = 'Card';
                 Image = Card;
 
                 trigger OnAction()

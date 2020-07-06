@@ -55,7 +55,7 @@ codeunit 5232724 "Fashion Document Mgt."
     /// <param name="DeleteSourceDocuments_P">Delete fashion documents of source table (cut and paste).</param>
     /// <param name="Overwrite_P">Overwrite record if target exists already.</param>
     [Scope('OnPrem')]
-    procedure CopyFashionDocuments(SourceTable_P: Integer; SourceField1_P: Text[30]; SourceField2_P: Text[30]; SourceField3_P: Text[30]; SourceField4_P: Text[30]; DestinationTable_P: Integer; DestinationField1_P: Text[30]; DestinationField2_P: Text[30]; DestinationField3_P: Text[30]; DestinationField4_P: Text[30]; DeleteSourceDocuments_P: Boolean; Overwrite_P: Boolean)
+    procedure CopyFashionDocuments(SourceTable_P: Integer; SourceField1_P: Text[30]; SourceField2_P: Text[35]; SourceField3_P: Text[30]; SourceField4_P: Text[30]; DestinationTable_P: Integer; DestinationField1_P: Text[30]; DestinationField2_P: Text[30]; DestinationField3_P: Text[30]; DestinationField4_P: Text[30]; DeleteSourceDocuments_P: Boolean; Overwrite_P: Boolean)
     var
         FashionDocument_LT: Record "Fashion Document";
         InsertFashionDocument_LT: Record "Fashion Document";
@@ -163,8 +163,9 @@ codeunit 5232724 "Fashion Document Mgt."
             end;
 
         FashionDocument_LT."Storage Type" := FashionDocument_LT."Storage Type"::External;
-        FashionDocument_LT."Storage Pointer" := URL_P;
         FashionDocument_LT.Insert(true);
+        FashionDocument_LT.validate("Storage Pointer", URL_P);
+        FashionDocument_LT.Modify();
     end;
 
     /// <summary>
@@ -182,21 +183,32 @@ codeunit 5232724 "Fashion Document Mgt."
                     begin
                         Item_LT.Get(FashionDocument_PT."Source Field 1");
                         if not IsNullGuid(Item_LT.Picture.MediaId()) then begin
-                            DeleteTenantMediaSet(Item_LT.Picture.MediaId());
+                            // DeleteTenantMediaSet(Item_LT.Picture.MediaId()); do not delete media set - image is still used in fashion document
                             Clear(Item_LT.Picture);
                             Item_LT.Modify();
                         end;
                     end;
                 Database::"Colours Assigned":
                     begin
-                        ColoursAssigned_LT.Get(FashionDocument_PT."Source Field 1", FashionDocument_PT."Source Field 2");
-                        if not IsNullGuid(ColoursAssigned_LT."Picture (Media)".MediaId()) then begin
-                            DeleteTenantMediaSet(ColoursAssigned_LT."Picture (Media)".MediaId());
-                            Clear(ColoursAssigned_LT."Picture (Media)");
-                            ColoursAssigned_LT.Modify();
-                        end;
+                        DeleteMediaOnColoursAssigned(FashionDocument_PT);
                     end;
             end;
+    end;
+
+    /// <summary>
+    /// Deletes media-field on source table "Colours Assigned"
+    /// </summary>
+    /// <param name="FashionDocument_PT">The fashion document which defines the source table.</param>
+    procedure DeleteMediaOnColoursAssigned(FashionDocument_PT: Record "Fashion Document")
+    var
+        ColoursAssigned_LT: Record "Colours Assigned";
+    begin
+        FashionDocument_PT.testfield("Source Table", Database::Item);
+        ColoursAssigned_LT.Get(FashionDocument_PT."Source Field 1", FashionDocument_PT."Colour Code");
+        if not IsNullGuid(ColoursAssigned_LT."Picture (Media)".MediaId()) then begin
+            Clear(ColoursAssigned_LT."Picture (Media)");
+            ColoursAssigned_LT.Modify();
+        end;
     end;
 
     /// <summary>
@@ -315,7 +327,7 @@ codeunit 5232724 "Fashion Document Mgt."
     /// <param name="ColourCode_P">The colour code to find a picture for.</param>
     /// <param name="FashionDocument_PT">The fashion document/picture that might be found.</param>
     /// <returns>True if a picture was found.</returns>
-    procedure GetColourPicture(ItemNo_P: Code[20]; ColourCode_P: Code[10]; var FashionDocument_PT: Record "Fashion Document"): Boolean
+    procedure GetColourPicture(ItemNo_P: Code[20]; ColourCode_P: Code[35]; var FashionDocument_PT: Record "Fashion Document"): Boolean
     var
         FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
     begin
@@ -326,10 +338,9 @@ codeunit 5232724 "Fashion Document Mgt."
         if ColourCode_P = '' then
             exit(GetDefaultItemPicture(ItemNo_P, FashionDocument_PT));
 
-        // Check if Assigned Colours has a default picture
+        // Check if Assigned Colour has a default picture
         if FashionDocumentSourceTables_LT.Get(Database::"Colours Assigned") then begin
             FashionDocument_PT.Reset();
-            FashionDocument_PT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
             FashionDocument_PT.SetRange("Source Table", Database::"Colours Assigned");
             FashionDocument_PT.SetRange("Source Field 1", ItemNo_P);
             FashionDocument_PT.SetRange("Source Field 2", ColourCode_P);
@@ -340,7 +351,6 @@ codeunit 5232724 "Fashion Document Mgt."
 
         // Check if item has a picture with an assigned colour code (that is not a default picture)
         FashionDocument_PT.Reset();
-        FashionDocument_PT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
         FashionDocument_PT.SetRange("Source Table", Database::Item);
         FashionDocument_PT.SetRange("Source Field 1", ItemNo_P);
         FashionDocument_PT.SetRange("Colour Code", ColourCode_P);
@@ -415,20 +425,37 @@ codeunit 5232724 "Fashion Document Mgt."
     /// Get image from external url and store in media-field of fashion document.
     /// </summary>
     /// <param name="FashionDocument_PTT">The fashion document in which the image will be embedded.</param>
-    procedure GetImageFromURLForFashionDocument(var FashionDocument_PTT: Record "Fashion Document" temporary)
+    procedure GetImageFromURLForFashionDocument(var FashionDocument_PT: Record "Fashion Document")
     var
+        FashionDocTypesAssigned_LT: Record "Fashion Doc. Types Assigned";
         Client_L: HttpClient;
         Response_L: HttpResponseMessage;
         InStream_L: InStream;
+        HttpRespErr: Label 'Http GET Error.', Comment = '%1';
+        HttpStatusErr: Label 'Http status: %1.', Comment = '%1';
+        IsHandled_L: Boolean;
     begin
+        IsHandled_L := false;
+        OnBeforeGetImageFromURLForFashionDocument(FashionDocument_PT, IsHandled_L);
+        if IsHandled_L then
+            exit;
+
+        FashionDocTypesAssigned_LT.get(FashionDocument_PT."Source Table", FashionDocument_PT."Attachment Type");
+        if not FashionDocTypesAssigned_LT."Create thumbnail" then
+            exit;
+
         Client_L.Clear();
-        Client_L.Timeout(1000);
-        if not Client_L.Get(FashionDocument_PTT."Storage Pointer", Response_L) then
-            exit;
+        Client_L.Timeout(5000);
+        if not Client_L.Get(FashionDocument_PT."Storage Pointer", Response_L) then
+            Error(HttpRespErr);
         if not Response_L.IsSuccessStatusCode() then
-            exit;
+            Error(HttpStatusErr, Response_L.HttpStatusCode);
         Response_L.Content().ReadAs(InStream_L);
-        FashionDocument_PTT.Media.ImportStream(InStream_L, FashionDocument_PTT.Description);
+        FashionDocument_PT.Media.ImportStream(InStream_L, FashionDocument_PT.Description);
+        if isPicture(FashionDocument_PT) then
+            ShrinkTenantMediaSet(FashionDocument_PT.Media.MediaId)
+        else
+            Clear(FashionDocument_PT.Media);
     end;
 
     /// <summary>
@@ -493,24 +520,15 @@ codeunit 5232724 "Fashion Document Mgt."
     /// <param name="TempBlob_PC">The target temp blob in which the media field will be streamed.</param>
     procedure GetPictureFromFDocInBlob(FashionDocument_PT: Record "Fashion Document"; var TempBlob_PC: Codeunit "Temp Blob")
     var
+        TenantMedia_LT: Record "Tenant Media";
+        InStream_L: InStream;
         OutStream_L: OutStream;
     begin
-        // Streams Media-field in blob
-        case FashionDocument_PT."Storage Type" of
-            FashionDocument_PT."Storage Type"::Embedded:
-                begin
-                    TempBlob_PC.CreateOutStream(OutStream_L);
-                    FashionDocument_PT.Media.ExportStream(OutStream_L);
-                end;
-            FashionDocument_PT."Storage Type"::External:
-                begin
-                    // gets http ressource in media field
-                    // #todo stream directly in blob
-                    GetImageFromURLForFashionDocument(FashionDocument_PT);
-                    TempBlob_PC.CreateOutStream(OutStream_L);
-                    FashionDocument_PT.Media.ExportStream(OutStream_L);
-                end;
-        end;
+        TempBlob_PC.CreateOutStream(OutStream_L);
+        TenantMedia_LT.get(FashionDocument_PT.Media.ITEM(1));
+        TenantMedia_LT.CalcFields(Content);
+        TenantMedia_LT.Content.CreateInStream(InStream_L);
+        CopyStream(OutStream_L, InStream_L);
     end;
 
     /// <summary>
@@ -585,29 +603,20 @@ codeunit 5232724 "Fashion Document Mgt."
     procedure IsPicture(FashionDocument_PT: Record "Fashion Document"): Boolean
     var
         TenantMedia_LT: Record "Tenant Media";
-        // FileManagement_LC: Codeunit "File Management";
+        TenantMediaSet_LT: Record "Tenant Media Set";
         MimeType_L: Text[100];
-        // MimeTypeMsg: Label 'MimeType %1 is not a picture.', Comment = '%1';
     begin
-        // Use mime type to check if embedded file is a picture
-        case FashionDocument_PT."Storage Type" of
-            FashionDocument_PT."Storage Type"::Embedded:
-                begin
-                    if IsNullGuid(FashionDocument_PT.Media.MediaId()) then
-                        exit(false);
-                    if not TenantMedia_LT.Get(FashionDocument_PT.Media.MediaId()) then
-                        exit(false);
-                    MimeType_L := TenantMedia_LT."Mime Type";
-                end;
-            // FashionDocument_PT."Storage Type"::External:
-                // begin
-                    // FileManagement_LC.GetFileNameMimeType()
-                    // # todo muss auch für externe files geprüft werden
-                // end;
-        end;
-
-        if not MimeTypeIsImage(MimeType_L) then
+        if IsNullGuid(FashionDocument_PT.Media.MediaId()) then
             exit(false);
+        TenantMediaSet_LT.Reset();
+        TenantMediaSet_LT.SetRange(ID, FashionDocument_PT.Media.MediaId());
+        if TenantMediaSet_LT.FindSet(true, false) then
+            repeat
+                TenantMedia_LT.get(TenantMediaSet_LT."Media ID".MediaId());
+                MimeType_L := TenantMedia_LT."Mime Type";
+                if not MimeTypeIsImage(MimeType_L) then
+                    exit(false);
+            until TenantMediaSet_LT.Next() = 0;
         exit(true);
     end;
 
@@ -723,30 +732,68 @@ codeunit 5232724 "Fashion Document Mgt."
     end;
 
     /// <summary>
-    /// Update media field on "Colours Assigned" table.
+    /// Update media field on "Colours Assigned" table using a fashion document for an item as source.
+    /// </summary>
+    /// <param name="FashionDocument_PT">The media of this fashion document will be transfered to the colours assigned media field.</param>
+    procedure UpdateMediaOnColoursAssignedFromItem(FashionDocument_PT: Record "Fashion Document")
+    var
+        ColoursAssigned_LT: Record "Colours Assigned";
+        FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
+    begin
+        if not (FashionDocument_PT."Source Table" = Database::Item) or (FashionDocument_PT."Colour Code" = '') then
+            exit;
+
+        FashionDocumentSourceTables_LT.Get(Database::"Colours Assigned");
+
+        ColoursAssigned_LT.Get(FashionDocument_PT."Source Field 1", FashionDocument_PT."Colour Code");
+        // if not IsNullGuid(ColoursAssigned_LT."Picture (Media)".MediaId()) then
+        //   DeleteTenantMediaSet(ColoursAssigned_LT."Picture (Media)".MediaId());
+        Clear(ColoursAssigned_LT."Picture (Media)");
+        ColoursAssigned_LT."Picture (Media)".Insert(FashionDocument_PT.Media.ITEM(1));
+        ColoursAssigned_LT.Modify();
+    end;
+
+    /// <summary>
+    /// Update media field on "Colours Assigned" table with media field from fashion document.
     /// </summary>
     /// <param name="FashionDocument_PT">The media of this fashion document will be transfered to the colours assigned media field.</param>
     procedure UpdateMediaOnColoursAssigned(FashionDocument_PT: Record "Fashion Document")
     var
         ColoursAssigned_LT: Record "Colours Assigned";
-        InStream_L: InStream;
+        FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
     begin
-        if not (FashionDocument_PT."Source Table" = Database::Item) or (FashionDocument_PT."Colour Code" = '') then
-            exit;
+        FashionDocumentSourceTables_LT.Get(FashionDocument_PT."Source Table");
 
-        ColoursAssigned_LT.Get(FashionDocument_PT."Source Field 1", FashionDocument_PT."Colour Code");
-
-        // delete existing
-        if not IsNullGuid(ColoursAssigned_LT."Picture (Media)".MediaId()) then
-            DeleteTenantMediaSet(ColoursAssigned_LT."Picture (Media)".MediaId());
+        ColoursAssigned_LT.Get(FashionDocument_PT."Source Field 1", FashionDocument_PT."Source Field 2");
+        // if not IsNullGuid(ColoursAssigned_LT."Picture (Media)".MediaId()) then
+        //     DeleteTenantMediaSet(ColoursAssigned_LT."Picture (Media)".MediaId());
         Clear(ColoursAssigned_LT."Picture (Media)");
-
-        ColoursAssigned_LT."Picture (Media)".ImportStream(InStream_L, FashionDocument_PT."Original File Name");
+        if FashionDocument_PT."Default Picture" then
+            ColoursAssigned_LT."Picture (Media)".Insert(FashionDocument_PT.Media.ITEM(1));
         ColoursAssigned_LT.Modify();
     end;
 
     /// <summary>
-    /// Update mediaset-field on source table with media field from fashion document
+    /// Update mediaset-field on item tables with media field from fashion document.
+    /// </summary>
+    /// <param name="FashionDocument_PT">The source table of this fashion document will be updated.</param>
+    procedure UpdateMediaOnItem(FashionDocument_PT: Record "Fashion Document")
+    var
+        Item_LT: Record Item;
+        ColoursAssigned_LT: Record "Colours Assigned";
+        FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
+    begin
+        Item_LT.Get(FashionDocument_PT."Source Field 1");
+        // if not IsNullGuid(Item_LT.Picture.MediaId()) then
+        //     DeleteTenantMediaSet(Item_LT.Picture.MediaId());
+        Clear(Item_LT.Picture);
+        if FashionDocument_PT."Default Picture" then
+            Item_LT.Picture.Insert(FashionDocument_PT.Media.ITEM(1));
+        Item_LT.Modify();
+    end;
+
+    /// <summary>
+    /// Update mediaset-field on source tables with media field from fashion document.
     /// </summary>
     /// <param name="FashionDocument_PT">The source table of this fashion document will be updated.</param>
     procedure UpdateMediaOnSourceTable(FashionDocument_PT: Record "Fashion Document")
@@ -768,32 +815,12 @@ codeunit 5232724 "Fashion Document Mgt."
             Database::Item:
                 begin
                     // Update media field on Item table
-                    Item_LT.Get(FashionDocument_PT."Source Field 1");
-                    if not IsNullGuid(Item_LT.Picture.MediaId()) then
-                        DeleteTenantMediaSet(Item_LT.Picture.MediaId());
-                    Clear(Item_LT.Picture);
-                    if FashionDocument_PT."Default Picture" then
-                        Item_LT.Picture.Insert(FashionDocument_PT.Media.MediaId());
-                    Item_LT.Modify();
-
-                    // Shrink media field on Item table
-                    if FashionDocumentSourceTables_LT."Shrink Media on Source Table" and FashionDocument_PT."Default Picture" then
-                        ShrinkTenantMediaSet(Item_LT.Picture.MediaId());
+                    UpdateMediaOnItem(FashionDocument_PT);
                 end;
             Database::"Colours Assigned":
                 begin
                     // Update media field on Colours Assigned table
-                    ColoursAssigned_LT.Get(FashionDocument_PT."Source Field 1", FashionDocument_PT."Source Field 2");
-                    if not IsNullGuid(ColoursAssigned_LT."Picture (Media)".MediaId()) then
-                        DeleteTenantMedia(ColoursAssigned_LT."Picture (Media)".MediaId());
-                    Clear(ColoursAssigned_LT."Picture (Media)");
-                    if FashionDocument_PT."Default Picture" then
-                        ColoursAssigned_LT."Picture (Media)" := FashionDocument_PT.Media;
-                    ColoursAssigned_LT.Modify();
-
-                    // Shrink media field on Colours Assigned table
-                    if FashionDocumentSourceTables_LT."Shrink Media on Source Table" and FashionDocument_PT."Default Picture" then
-                        ShrinkTenantMediaSet(ColoursAssigned_LT."Picture (Media)".MediaId());
+                    UpdateMediaOnColoursAssigned(FashionDocument_PT);
                 end;
         end;
     end;
@@ -915,17 +942,29 @@ codeunit 5232724 "Fashion Document Mgt."
     /// <param name="MimeType">The MimeType that will be checked.</param>
     /// <returns></returns>
     local procedure MimeTypeIsImage(MimeType: Text[100]): Boolean
-    var
-        MimeType_L: Text[100];
     begin
         // Check if mime type is an image mime type
-        if (MimeType_L = 'image/bmp')
-        or (MimeType_L = 'image/jpeg')
-        or (MimeType_L = 'image/gif')
-        or (MimeType_L = 'image/png') then
-            exit(false);
+        if (MimeType = 'image/bmp')
+        or (MimeType = 'image/jpeg')
+        or (MimeType = 'image/gif')
+        or (MimeType = 'image/png') then
+            exit(true);
 
-        exit(true);
+        exit(false);
+    end;
+
+    procedure CheckURL(URL_P: Text)
+    var
+        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
+    begin
+        if not HttpWebRequestMgt_LC.CheckUrl(URL_P) then
+            Error(GetLastErrorText);
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetImageFromURLForFashionDocument(var FashionDocument_PT: Record "Fashion Document"; var IsHandled_P: Boolean)
+    begin
     end;
 }
 

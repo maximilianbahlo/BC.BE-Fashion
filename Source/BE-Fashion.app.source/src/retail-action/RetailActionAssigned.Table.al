@@ -13,18 +13,21 @@ table 5079257 "Retail Action Assigned"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
         }
         field(2; "Action"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Action';
             NotBlank = true;
             TableRelation = Campaign;
         }
         field(3; Description; Text[100])
         {
+
             CalcFormula = Lookup (Campaign.Description WHERE("No." = FIELD(Action)));
             Caption = 'Description';
             Editable = false;
@@ -32,10 +35,12 @@ table 5079257 "Retail Action Assigned"
         }
         field(4; "Page"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Page';
         }
         field(5; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -43,6 +48,7 @@ table 5079257 "Retail Action Assigned"
         }
         field(17; "Current Inventory"; Decimal)
         {
+
             CalcFormula = Sum ("Item Ledger Entry".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                   "Posting Date" = FIELD(UPPERLIMIT("Date Filter"))));
             Caption = 'Current Inventory';
@@ -51,11 +57,13 @@ table 5079257 "Retail Action Assigned"
         }
         field(18; "Date Filter"; Date)
         {
+
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
         }
         field(19; "Quantity in Order"; Decimal)
         {
+
             CalcFormula = Sum ("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = CONST(Order),
                                                                             Type = CONST(Item),
                                                                             "No." = FIELD("Item No.")));
@@ -65,6 +73,7 @@ table 5079257 "Retail Action Assigned"
         }
         field(20; "Quantity Saled"; Decimal)
         {
+
             CalcFormula = - Sum ("Item Ledger Entry".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                    "Entry Type" = CONST(Sale),
                                                                    "Posting Date" = FIELD(UPPERLIMIT("Date Filter"))));
@@ -75,6 +84,7 @@ table 5079257 "Retail Action Assigned"
         }
         field(21; "Unit Price"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 2;
             Caption = 'Unit Price';
@@ -82,16 +92,19 @@ table 5079257 "Retail Action Assigned"
         }
         field(22; "Price Includes VAT"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Includes VAT';
             InitValue = true;
         }
         field(23; "Currency Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
         }
         field(24; "Default Price"; Decimal)
         {
+
             CalcFormula = Lookup (Item."Unit Price" WHERE("No." = FIELD("Item No.")));
             Caption = 'Default Price';
             Editable = false;
@@ -99,28 +112,32 @@ table 5079257 "Retail Action Assigned"
         }
         field(25; "Colour Code"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(26; "Campaign Starting Date"; Date)
         {
+
             Caption = 'Campaign Starting Date';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             Editable = false;
         }
         field(27; "Campaign Ending Date"; Date)
         {
+
             Caption = 'Campaign Ending Date';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             Editable = false;
         }
         field(28; Status; Option)
         {
+
             Caption = 'Status';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             Editable = false;
             OptionCaption = 'Open,Released,Finished';
@@ -128,71 +145,82 @@ table 5079257 "Retail Action Assigned"
         }
         field(29; Canceled; Boolean)
         {
+
             Caption = 'Canceled';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(30; "Action Profit %"; Decimal)
         {
+
             Caption = 'Action Profit %';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(31; "Gross Sales Profit %"; Decimal)
         {
+
             Caption = 'Gross Sales Profit %';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(32; "Action Reduction %"; Decimal)
         {
+
             Caption = 'Action Reduction %';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             MaxValue = 100;
             MinValue = 0;
         }
         field(33; "Rounded Prices"; Boolean)
         {
+
             Caption = 'Rounded Prices';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(34; "Vendor Item No."; Code[35])
         {
+
             Caption = 'Vendor Item No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(35; "Enter Sequence No."; Integer)
         {
+
             Caption = 'Enter Sequence No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(36; "Unit Cost"; Decimal)
         {
+
             Caption = 'Unit Cost';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(37; "Campaign Unit Price"; Decimal)
         {
+
             Caption = 'Campaign Unit Price';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(38; "Expected Receipt Date"; Date)
         {
+
             Caption = 'Expected Receipt Date';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             Editable = false;
         }
         field(39; "Order No."; Code[20])
         {
+
             Caption = 'Order No.';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
             //This property is currently not supported
@@ -201,8 +229,9 @@ table 5079257 "Retail Action Assigned"
         }
         field(40; Reduction; Decimal)
         {
+
             Caption = 'Reduction';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             DecimalPlaces = 1 : 1;
             Description = 'beterna FD 05.09.18';
         }

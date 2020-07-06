@@ -14,6 +14,8 @@ page 5407515 "Scanpage Pack. Statistic Det."
                 ShowCaption = false;
                 field(InputWS_N; PackageHeader_GT."No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the InputWS_N.';
                     Caption = 'Package No.';
                     Editable = false;
                     TableRelation = "Package Header";
@@ -24,27 +26,41 @@ page 5407515 "Scanpage Pack. Statistic Det."
                 ShowCaption = false;
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; "Item No. 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
                 }
                 field(Colour; Colour + '  ' + "Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                     Caption = 'Colour';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 2;
                 }

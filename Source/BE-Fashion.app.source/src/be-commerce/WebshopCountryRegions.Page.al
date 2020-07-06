@@ -17,18 +17,26 @@ page 5407597 "Webshop Country/Regions"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                     Editable = false;
                 }
                 field(Name; Name)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Name.';
                     Editable = false;
                 }
                 field("EU Country/Region Code"; "EU Country/Region Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EU Country/Region Code.';
                     Editable = false;
                 }
                 field("ISO Code"; "ISO Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the ISO Code.';
                 }
             }
         }
@@ -36,9 +44,11 @@ page 5407597 "Webshop Country/Regions"
         {
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

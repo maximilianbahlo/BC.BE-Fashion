@@ -9,6 +9,7 @@ table 5079285 "Stockt. Shelf Protocol Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -22,14 +23,17 @@ table 5079285 "Stockt. Shelf Protocol Header"
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(4; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location.Code;
 
@@ -45,15 +49,18 @@ table 5079285 "Stockt. Shelf Protocol Header"
         }
         field(5; "Journal Batch Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Journal Template Name"));
         }
         field(6; "Stocktaking with Corrections"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Stocktaking with Corrections';
         }
         field(7; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -61,6 +68,7 @@ table 5079285 "Stockt. Shelf Protocol Header"
         }
         field(11; "Calculated Quantity"; Decimal)
         {
+
             CalcFormula = Sum ("Stockt. Shelf Protocol Entry".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Calculated Quantity';
             DecimalPlaces = 0 : 0;
@@ -69,11 +77,13 @@ table 5079285 "Stockt. Shelf Protocol Header"
         }
         field(12; "Journal Template Name"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Template".Name WHERE(Type = CONST("Phys. Inventory"));
         }
         field(13; Transferred; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transferred';
         }
     }

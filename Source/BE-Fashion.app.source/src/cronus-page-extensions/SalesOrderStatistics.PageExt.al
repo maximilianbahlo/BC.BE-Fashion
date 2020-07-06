@@ -6,6 +6,8 @@
 //         {
 //             field("TotalSalesLine[1].Quantity+SumQtyCanceled_G"; TotalSalesLine[1].Quantity + SumQtyCanceled_G)
 //             {
+//                 ApplicationArea = All;
+// Tooltip = 'Specifies the TotalSalesLine[1].Quantity+SumQtyCanceled_G.';
 //                 BlankZero = true;
 //                 Caption = 'Total Quantity (Incl. Cancel)';
 //                 DecimalPlaces = 0 : 2;
@@ -13,6 +15,8 @@
 //             }
 //             field("TotalAmount1[1]+SumAmountCanceled_G"; TotalAmount1[1] + SumAmountCanceled_G)
 //             {
+//                 ApplicationArea = All;
+//  Tooltip = 'Specifies the TotalAmount1[1]+SumAmountCanceled_G.';
 //                 Caption = 'Total Amount (Incl. Cancel)';
 //                 Editable = false;
 //             }

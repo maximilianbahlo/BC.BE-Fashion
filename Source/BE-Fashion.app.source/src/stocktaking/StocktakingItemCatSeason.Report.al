@@ -184,6 +184,7 @@ report 5079353 "Stocktaking Item Cat/Season"
                     Caption = 'Options';
                     field("Only Item Cat."; OnlyItemCat_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Only Item Categories';
                     }
                 }

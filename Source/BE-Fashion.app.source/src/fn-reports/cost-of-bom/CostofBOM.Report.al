@@ -385,11 +385,11 @@ report 5138644 "Cost of BOM"
 
             trigger OnAfterGetRecord()
             begin
-                if FirstLineZeile_G then 
+                if FirstLineZeile_G then
                     if CostOfBOMTmp_GTT.Find('-') then
                         FirstLineZeile_G := false
-                else 
-                    CostOfBOMTmp_GTT.Next(1);
+                    else
+                        CostOfBOMTmp_GTT.Next(1);
 
                 Item_GT.Reset();
                 if not Item_GT.Get(CostOfBOMTmp_GTT."Ingredient No.") then
@@ -426,6 +426,7 @@ report 5138644 "Cost of BOM"
                     Caption = 'Options';
                     field("Item No."; ItemNo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -441,6 +442,7 @@ report 5138644 "Cost of BOM"
                     }
                     field("Model Variant"; ModelVariant_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Model Variant';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -456,6 +458,7 @@ report 5138644 "Cost of BOM"
                     }
                     field("Calc. Date"; "Calc.Date")
                     {
+                        ApplicationArea = All;
                         Caption = 'Calculation Date';
                         Visible = false;
                     }

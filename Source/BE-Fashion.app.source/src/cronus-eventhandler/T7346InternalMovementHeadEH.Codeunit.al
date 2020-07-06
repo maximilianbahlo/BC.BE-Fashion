@@ -8,7 +8,7 @@ codeunit 5407780 T_7346_InternalMovementHead_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7346, 'OnBeforeOpenInternalMovementHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Internal Movement Header", 'OnBeforeOpenInternalMovementHeader', '', false, false)]
     local procedure OnBeforeOpenInternalMovementHeader_FN(var InternalMovementHeader: Record "Internal Movement Header"; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";

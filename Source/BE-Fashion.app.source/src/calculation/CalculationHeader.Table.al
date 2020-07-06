@@ -12,6 +12,7 @@ table 5138666 "Calculation Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -25,16 +26,19 @@ table 5138666 "Calculation Header"
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item WHERE(Ingredient = CONST(false),
                                         "Item Type" = CONST(Production));
         }
         field(4; "Item Description"; Text[100])
         {
+
             CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
@@ -42,22 +46,26 @@ table 5138666 "Calculation Header"
         }
         field(5; "Create from User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Create from User';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
         }
         field(6; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(7; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season';
             TableRelation = Season;
         }
         field(8; "Season Description"; Text[30])
         {
+
             CalcFormula = Lookup (Season.Description WHERE(Code = FIELD(Season)));
             Caption = 'Season Description';
             Editable = false;
@@ -65,6 +73,7 @@ table 5138666 "Calculation Header"
         }
         field(9; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Preparation,Active,Finished';
             OptionMembers = Preparation,Active,Finished;
@@ -86,14 +95,17 @@ table 5138666 "Calculation Header"
         }
         field(10; "Create Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Date';
         }
         field(11; "Final Caculation"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Final Caculation';
         }
         field(15; "Compare Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Type';
             OptionCaption = ' ,Vendor,Material,Colour,Country,Shipping Method';
             OptionMembers = " ",Vendor,Material,Colour,Country,"Shipping Method";
@@ -113,6 +125,7 @@ table 5138666 "Calculation Header"
         }
         field(16; "Compare Code 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 1';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -166,6 +179,7 @@ table 5138666 "Calculation Header"
         }
         field(17; "Compare Code 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 2';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -219,6 +233,7 @@ table 5138666 "Calculation Header"
         }
         field(18; "Compare Code 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 3';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -272,6 +287,7 @@ table 5138666 "Calculation Header"
         }
         field(19; "Compare Code 4"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 4';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -325,6 +341,7 @@ table 5138666 "Calculation Header"
         }
         field(20; "Compare Code 5"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 5';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -378,32 +395,39 @@ table 5138666 "Calculation Header"
         }
         field(25; "Base Amount Source"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Base Amount Source';
             OptionCaption = 'Calculation BOM,Purchase Price';
             OptionMembers = "Calculation BOM","Purchase Price";
         }
-        field(100; "Description Calculation 1"; Text[50])
+        field(100; "Description Calculation 1"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 1';
         }
-        field(101; "Description Calculation 2"; Text[50])
+        field(101; "Description Calculation 2"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 2';
         }
-        field(102; "Description Calculation 3"; Text[50])
+        field(102; "Description Calculation 3"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 3';
         }
-        field(103; "Description Calculation 4"; Text[50])
+        field(103; "Description Calculation 4"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 4';
         }
-        field(104; "Description Calculation 5"; Text[50])
+        field(104; "Description Calculation 5"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 5';
         }
         field(200; "Total BOM Amount (LCY) 1"; Decimal)
         {
+
             CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 1" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 1';
             Editable = false;
@@ -411,6 +435,7 @@ table 5138666 "Calculation Header"
         }
         field(201; "Total BOM Amount (LCY) 2"; Decimal)
         {
+
             CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 2" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 2';
             Editable = false;
@@ -418,6 +443,7 @@ table 5138666 "Calculation Header"
         }
         field(202; "Total BOM Amount (LCY) 3"; Decimal)
         {
+
             CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 3" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 3';
             Editable = false;
@@ -425,6 +451,7 @@ table 5138666 "Calculation Header"
         }
         field(203; "Total BOM Amount (LCY) 4"; Decimal)
         {
+
             CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 4" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 4';
             Editable = false;
@@ -432,6 +459,7 @@ table 5138666 "Calculation Header"
         }
         field(204; "Total BOM Amount (LCY) 5"; Decimal)
         {
+
             CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 5" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 5';
             Editable = false;
@@ -439,6 +467,7 @@ table 5138666 "Calculation Header"
         }
         field(500; "No. of Calc. per Item Season"; Integer)
         {
+
             CalcFormula = Count ("Calculation Header" WHERE("Item No." = FIELD("Item No."),
                                                             Season = FIELD(Season)));
             Caption = 'No. of Calc. per Item Season';
@@ -447,6 +476,7 @@ table 5138666 "Calculation Header"
         }
         field(503; "Item Size Run"; Code[10])
         {
+
             CalcFormula = Lookup ("Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No.")));
             Caption = 'Item Size Run';
             Editable = false;
@@ -454,12 +484,14 @@ table 5138666 "Calculation Header"
         }
         field(504; "Calculation from Template"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation from Template';
             Editable = false;
             TableRelation = "Calculation Template Header";
         }
         field(505; "Vendor No."; Code[20])
         {
+
             CalcFormula = Lookup (Item."Vendor No." WHERE("No." = FIELD("Item No.")));
             Caption = 'Vendor No.';
             Editable = false;
@@ -467,41 +499,49 @@ table 5138666 "Calculation Header"
         }
         field(506; "Calculation Templ. Descr."; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Calculation Templ. Descr.';
             Editable = false;
         }
         field(600; "Start Date for Sales Price"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date for Sales Price';
             Description = 'BEDAV SF 18.07.16';
         }
         field(601; "Create Sales Price Calc 1"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Erstelle VK Preis 1';
             Description = 'BEDAV SF 18.07.16';
         }
         field(602; "Create Sales Price Calc 2"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Sales Price Calc 2';
             Description = 'BEDAV SF 18.07.16';
         }
         field(603; "Create Sales Price Calc 3"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Sales Price Calc 3';
             Description = 'BEDAV SF 18.07.16';
         }
         field(604; "Create Sales Price Calc 4"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Sales Price Calc 4';
             Description = 'BEDAV SF 18.07.16';
         }
         field(605; "Create Sales Price Calc 5"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Create Sales Price Calc 5';
             Description = 'BEDAV SF 18.07.16';
         }
         field(700; "Purchase Price"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Lookup ("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
                                                                            "For Calc.List is Purch Price" = FILTER(true)));
@@ -512,6 +552,7 @@ table 5138666 "Calculation Header"
         }
         field(701; "Sales Price"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Lookup ("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
                                                                            "For Calc.List is Sales Price" = FILTER(true)));
@@ -522,6 +563,7 @@ table 5138666 "Calculation Header"
         }
         field(702; "Gross Sales Price"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Lookup ("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
                                                                            "For Calc.List is GrSales Price" = FILTER(true)));
@@ -532,6 +574,7 @@ table 5138666 "Calculation Header"
         }
         field(703; Margin; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Lookup ("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
                                                                            "For Calc.List is Margin" = FILTER(true)));

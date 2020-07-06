@@ -12,12 +12,18 @@ page 5079325 "Commission List"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -25,10 +31,12 @@ page 5079325 "Commission List"
         {
             systempart(Control5079208; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079205; Notes)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -42,7 +50,9 @@ page 5079325 "Commission List"
                 Caption = 'Commission';
                 action(Lines)
                 {
+                    ApplicationArea = All;
                     Caption = 'Lines';
+                    Tooltip = 'Lines';
                     Image = ViewDocumentLine;
                     Promoted = true;
                     PromotedCategory = Process;

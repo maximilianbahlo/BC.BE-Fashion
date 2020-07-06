@@ -62,7 +62,7 @@ codeunit 5407528 "Delete Old Datas"
     procedure ClearPrintjobs()
     var
         FashionSetup_LT: Record "Fashion Setup";
-        Printjob_LT: Record Printjob;
+        LabelPrintJobHeader_LT: Record "Label Print Job Header";
         DeleteDate_L: Date;
     begin
         FashionSetup_LT.Get();
@@ -73,10 +73,12 @@ codeunit 5407528 "Delete Old Datas"
         if DeleteDate_L >= Today() then
             exit;
 
-        Printjob_LT.Reset();
-        Printjob_LT.SetRange("Fashion Date", 0D, DeleteDate_L);
-        if not Printjob_LT.IsEmpty() then
-            Printjob_LT.DeleteAll(true);
+        // beterna THK 28.04.20...
+        LabelPrintJobHeader_LT.Reset();
+        LabelPrintJobHeader_LT.SetRange("Document Date", 0D, DeleteDate_L);
+        if not LabelPrintJobHeader_LT.IsEmpty then
+            LabelPrintJobHeader_LT.DeleteAll(true);
+        // ...beterna THK 28.04.20
     end;
 
     [Scope('OnPrem')]

@@ -15,24 +15,38 @@ page 5079275 "Redistribution from to"
                 ShowCaption = false;
                 field("Redistribution-from Code"; "Redistribution-from Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Redistribution-from Code.';
                 }
                 field("Redistribution-to Code"; "Redistribution-to Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Redistribution-to Code.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("Redistribution (Quantity)"; "Redistribution (Quantity)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Redistribution (Quantity).';
                 }
             }
         }
@@ -40,10 +54,12 @@ page 5079275 "Redistribution from to"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

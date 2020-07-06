@@ -333,7 +333,7 @@ codeunit 5079406 "Transfer Line Functions"
                         // statt: TransferLine_PT."Variant Code" := Variant_LT.Code;
                         // statt: CalcGrossSalesPrices_FN(Rec);
                         TransferLine_PT.Validate("Variant Code", Variant_LT.Code)
-                        // ... BEDAV CLI 01.04.16
+                    // ... BEDAV CLI 01.04.16
 
                     else
                         Error(UnknownVariantErr);
@@ -487,10 +487,10 @@ codeunit 5079406 "Transfer Line Functions"
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
         with TransferLine_PT do begin
-            Validate("New Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2, "Item No.", "Variant Code", "Transfer-to Code", "Shipment Date"));
+            Validate("New Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Transfer-to Code", "Shipment Date"));
 
             if "In-Transit Code" <> '' then
-                Validate("Tran. Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2, "Item No.", "Variant Code", "In-Transit Code", "Shipment Date"));
+                Validate("Tran. Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "In-Transit Code", "Shipment Date"));
         end;
     end;
 

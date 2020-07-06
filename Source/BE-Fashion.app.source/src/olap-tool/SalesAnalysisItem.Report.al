@@ -191,6 +191,7 @@ report 5407610 "Sales Analysis Item"
                     Caption = 'Evaluation Period';
                     field(From; StartDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
                         NotBlank = true;
 
@@ -202,6 +203,7 @@ report 5407610 "Sales Analysis Item"
                     }
                     field("To"; EndDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'To';
                         NotBlank = true;
 
@@ -217,6 +219,7 @@ report 5407610 "Sales Analysis Item"
                     Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
                         Editable = true;
                         HideValue = false;
@@ -240,6 +243,7 @@ report 5407610 "Sales Analysis Item"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -261,6 +265,7 @@ report 5407610 "Sales Analysis Item"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -282,6 +287,7 @@ report 5407610 "Sales Analysis Item"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -303,6 +309,7 @@ report 5407610 "Sales Analysis Item"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -324,6 +331,7 @@ report 5407610 "Sales Analysis Item"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -345,6 +353,7 @@ report 5407610 "Sales Analysis Item"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -366,6 +375,7 @@ report 5407610 "Sales Analysis Item"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -391,6 +401,7 @@ report 5407610 "Sales Analysis Item"
                     Caption = 'Options';
                     field(Top; Top_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Top';
 
                         trigger OnValidate()
@@ -401,11 +412,13 @@ report 5407610 "Sales Analysis Item"
                     }
                     field("Sort Order"; SortOrder_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Sort Order';
                         OptionCaption = 'ascending,descending';
                     }
                     field("Sort Key"; SortKey_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Sort Key';
                         OptionCaption = 'Item No.,Description,Sales Quantity,Sales Value,Inventory Quantity,Inventory Value,Sales Quote,Margin,Inventory Turnover';
                     }

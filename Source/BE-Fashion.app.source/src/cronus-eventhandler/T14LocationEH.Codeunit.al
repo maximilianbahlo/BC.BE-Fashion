@@ -9,7 +9,7 @@ codeunit 5407827 T_14_Location_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 14, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Location, 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record Location; var xRec: Record Location; RunTrigger: Boolean)
     var
         LocationFunctions_LC: Codeunit "Location Functions";
@@ -20,7 +20,7 @@ codeunit 5407827 T_14_Location_EH
             LocationFunctions_LC.WebshopCallUpdateLocationFromLocation(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 14, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Location, 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete(var Rec: Record Location; RunTrigger: Boolean)
     var
         LocationFunctions_LC: Codeunit "Location Functions";

@@ -18,6 +18,7 @@ page 5232607 "Store Manager Activities"
                 Caption = 'Items';
                 field(Campaigns; Campaigns)
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Campaign List";
                 }
 
@@ -25,6 +26,7 @@ page 5232607 "Store Manager Activities"
                 {
                     action("New Campaign")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Campaign';
                         RunObject = Page "Campaign Card";
                         RunPageMode = Create;
@@ -36,6 +38,7 @@ page 5232607 "Store Manager Activities"
                 Caption = 'Salesperson';
                 field(Control5079202; Salesperson)
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Salespersons/Purchasers";
                 }
 
@@ -43,6 +46,7 @@ page 5232607 "Store Manager Activities"
                 {
                     action("New Salesperson")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Salesperson';
                         RunObject = Page "Salesperson/Purchaser Card";
                         RunPageMode = Create;

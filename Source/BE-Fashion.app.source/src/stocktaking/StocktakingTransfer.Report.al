@@ -19,11 +19,13 @@ report 5079354 "Stocktaking Transfer"
                     Caption = 'Options';
                     field(JournalTemplateName; JournalTemplateName_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Journal Template Name';
                         TableRelation = "Item Journal Template".Name WHERE(Type = CONST("Phys. Inventory"));
                     }
                     field(JournalBatchName; JournalBatchName_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Journal Batch Name';
 
                         trigger OnLookup(var Text: Text): Boolean

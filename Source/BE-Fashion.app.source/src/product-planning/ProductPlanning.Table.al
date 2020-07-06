@@ -16,6 +16,7 @@ table 5079305 "Product Planning"
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
 
             trigger OnValidate()
@@ -29,11 +30,13 @@ table 5079305 "Product Planning"
         }
         field(2; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
         field(3; "Plan Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Type';
             InitValue = Item;
             OptionCaption = 'Colour,Item,Vendor,Product Group,Item Category,Division';
@@ -46,56 +49,67 @@ table 5079305 "Product Planning"
         }
         field(21; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(22; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(23; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(24; Division; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = Division;
         }
         field(25; "Item Category Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(50; "Delivery Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Delivery Type';
             OptionCaption = 'Date,Periodicly';
             OptionMembers = Date,Periodicly;
         }
         field(51; "1. Delivery Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = '1. Delivery Date';
         }
         field(52; "Delivery Rhythm"; DateFormula)
         {
+            DataClassification = CustomerContent;
             Caption = 'Delivery Rhythm';
         }
         field(54; "Creating Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creating Date';
             Editable = false;
         }
         field(55; "End Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'End Date';
         }
         field(60; "Not activ"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Not activ';
             InitValue = true;
 
@@ -107,6 +121,7 @@ table 5079305 "Product Planning"
         }
         field(61; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";

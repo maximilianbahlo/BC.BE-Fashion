@@ -9,6 +9,7 @@ page 5079337 "Purchase Photo"
         {
             label(Control1117300000)
             {
+                ApplicationArea = All;
                 CaptionClass = Format(Comments_G);
                 Editable = false;
                 ShowCaption = false;
@@ -17,17 +18,20 @@ page 5079337 "Purchase Photo"
             }
             label(Control1117300003)
             {
+                ApplicationArea = All;
                 // CaptionClass = Format(StatusComments_G);
                 Editable = false;
                 ShowCaption = false;
             }
             field("Time Var"; TimeVar_G)
             {
+                ApplicationArea = All;
                 Editable = false;
                 ShowCaption = false;
             }
             field("Progress Var"; ProgressVar_G)
             {
+                ApplicationArea = All;
                 ExtendedDatatype = Ratio;
                 ShowCaption = false;
             }
@@ -36,10 +40,12 @@ page 5079337 "Purchase Photo"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

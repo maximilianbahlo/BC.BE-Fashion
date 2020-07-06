@@ -11,14 +11,17 @@ table 5407711 "EDI Export Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; Description; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -26,57 +29,69 @@ table 5407711 "EDI Export Header"
         }
         field(4; "EDI Partner Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
         }
         field(5; "Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(6; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(7; "Posting Date From"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date From';
         }
         field(8; "Posting Date To"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date To';
         }
         field(9; "Document Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Belegart';
             OptionCaption = ' ,OUT SLSRPT,OUT INVRPT';
             OptionMembers = " ","OUT SLSRPT","OUT INVRPT";
         }
         field(10; Brand; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Brand';
             TableRelation = IF ("Document Type" = FILTER("OUT INVRPT" | "OUT SLSRPT")) "Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Vendor No."));
         }
         field(100; "EDI Export Entry Created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Export Entry Created';
         }
         field(101; "EDI Export Handler Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Export Entry No.';
             TableRelation = "EDI Export Handler";
         }
         field(400; "OUT INVRPT Document Type"; Code[3])
         {
+            DataClassification = CustomerContent;
             Caption = 'OUT INVRPT Document Type';
         }
         field(401; "Inventory Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Inventory Location Code';
             TableRelation = Location;
         }
         field(402; "OUT INVRPT Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'OUT INVRPT Document No.';
             TableRelation = IF ("OUT INVRPT Type" = CONST(Transfer)) "Transfer Receipt Header"
             ELSE
@@ -84,16 +99,19 @@ table 5407711 "EDI Export Header"
         }
         field(403; "Transfer from Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer from Location Code';
             TableRelation = Location;
         }
         field(404; "Transfer To Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer To Location Code';
             TableRelation = Location;
         }
         field(406; "OUT INVRPT Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'OUT INVRPT Type';
             OptionCaption = ' ,Transfer,Inventory,Adjustment';
             OptionMembers = " ",Transfer,Inventory,Adjustment;

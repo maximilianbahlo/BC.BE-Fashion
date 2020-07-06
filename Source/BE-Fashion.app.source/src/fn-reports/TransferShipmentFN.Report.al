@@ -247,7 +247,7 @@ report 5079398 "Transfer Shipment FN"
                         CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
@@ -651,7 +651,7 @@ report 5079398 "Transfer Shipment FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         if Number = 1 then
@@ -753,14 +753,17 @@ report 5079398 "Transfer Shipment FN"
                     Caption = 'Options';
                     field("Number of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Information"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -773,19 +776,21 @@ report 5079398 "Transfer Shipment FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all Sizes';
                         Enabled = PrintMatrix_G;
 
                         trigger OnValidate()
                         begin
                             //FN ROP 19.06.18...
-                            if PrintAllSizes_G then 
+                            if PrintAllSizes_G then
                                 CompressSizes_G := false;
                             // ...FN ROP 19.06.18
                         end;
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -799,6 +804,7 @@ report 5079398 "Transfer Shipment FN"
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                 }

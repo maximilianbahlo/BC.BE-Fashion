@@ -19,12 +19,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Menge';
                         field("NAV Inventory Quantity"; "NAV Inventory Quantity")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Inventory Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtQuantity_G;
                         }
                         field("BI Inventory Quantity"; "BI Inventory Quantity")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Inventory Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtQuantity_G;
@@ -35,12 +37,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Wert EP';
                         field("NAV Inventory Cost Amount"; "NAV Inventory Cost Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Inventory Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtCostAmount_G;
                         }
                         field("BI Inventory Cost Amount"; "BI Inventory Cost Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Inventory Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtCostAmount_G;
@@ -51,12 +55,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Wert VK';
                         field("NAV Inventory Gross Amount"; "NAV Inventory Gross Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Inventory Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtGrossValue_G;
                         }
                         field("BI Inventory Gross Amount"; "BI Inventory Gross Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Inventory Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtGrossValue_G;
@@ -67,12 +73,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Spanne';
                         field("NAV Inventory Margin Sale"; "NAV Inventory Margin Sale")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Inventory Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtMargin_G;
                         }
                         field("BI Inventory Margin Sale"; "BI Inventory Margin Sale")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Inventory Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtMargin_G;
@@ -91,12 +99,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Menge';
                         field("NAV Order Quantity"; "NAV Order Quantity")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Order Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderQuantity_G;
                         }
                         field("BI Order Quantity"; "BI Order Quantity")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Order Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderQuantity_G;
@@ -107,12 +117,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Wert EP';
                         field("NAV Order Cost Amount"; "NAV Order Cost Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Order Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderCostAmount_G;
                         }
                         field("BI Order Cost Amount"; "BI Order Cost Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Order Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderCostAmount_G;
@@ -123,12 +135,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Wert VK';
                         field("NAV Order Gross Amount"; "NAV Order Gross Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Order Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderGrossValue_G;
                         }
                         field("BI Order Gross Amount"; "BI Order Gross Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Order Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderGrossValue_G;
@@ -139,12 +153,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Spanne';
                         field("NAV Order Margin Sale"; "NAV Order Margin Sale")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Order Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderMargin_G;
                         }
                         field("BI Order Margin Sale"; "BI Order Margin Sale")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Order Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderMargin_G;
@@ -163,12 +179,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Summe Rabatt und Abschriften';
                         field("NAV Disc Amt Gross Incl Deduce"; "NAV Disc Amt Gross Incl Deduce")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Disc Amt Gross Incl Deduce';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossInclDeduce_G;
                         }
                         field("BI Disc Amt Gross Incl Deduce"; "BI Disc Amt Gross Incl Deduce")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Disc Amt Gross Incl Deduce';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossInclDeduce_G;
@@ -179,12 +197,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Abschriften % zu Verkauf Wert VK';
                         field("NAV Deducer Amt Expected Rate"; "NAV Deducer Amt Expected Rate")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Deducer Amt Expected Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDeducerAmtExpectedRate_G;
                         }
                         field("BI Deducer Amt Expected Rate"; "BI Deducer Amt Expected Rate")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Deducer Amt Expected Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDeducerAmtExpectedRate_G;
@@ -195,12 +215,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Rabatt % zu Verkauf Wert VK';
                         field("NAV Disc Amt Gross Rate"; "NAV Disc Amt Gross Rate")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Disc Amt Gross Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossRate_G;
                         }
                         field("BI Disc Amt Gross Rate"; "BI Disc Amt Gross Rate")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Disc Amt Gross Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossRate_G;
@@ -211,12 +233,14 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'Rohertrag';
                         field("NAV Sale Gross Profit"; "NAV Sale Gross Profit")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Gross Profit';
                             Style = Unfavorable;
                             StyleExpr = ErrorGrossProfit_G;
                         }
                         field("BI Sale Gross Profit"; "BI Sale Gross Profit")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Gross Profit';
                             Style = Unfavorable;
                             StyleExpr = ErrorGrossProfit_G;
@@ -227,10 +251,12 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'AVQ';
                         field("NAV Sale Rate Cost Amount"; "NAV Sale Rate Cost Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Gross Profit Rate';
                         }
                         field("BI Sale Rate Cost Amount"; "BI Sale Rate Cost Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Gross Profit Rate';
                         }
                     }
@@ -239,10 +265,12 @@ page 5407616 "BI Test Tool Card Part 2"
                         Caption = 'LUG';
                         field("NAV LUG"; "NAV LUG")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV LUG';
                         }
                         field("BI LUG"; "BI LUG")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI LUG';
                         }
                     }

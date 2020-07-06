@@ -15,18 +15,28 @@ page 5407561 "Table Translations Table"
             {
                 field("Table ID"; "Table ID")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Table ID.';
                 }
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field("Code 2"; "Code 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code 2.';
                 }
                 field("Code 3"; "Code 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code 3.';
                 }
                 field("Language Code"; "Language Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Language Code.';
                 }
             }
         }
@@ -34,10 +44,12 @@ page 5407561 "Table Translations Table"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

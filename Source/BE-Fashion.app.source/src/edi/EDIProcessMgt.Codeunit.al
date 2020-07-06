@@ -43,7 +43,7 @@ codeunit 5407700 "EDI Process Mgt."
             Database::"EDI File Browser":
                 ProcessImportMessageType(SourceNo_G, SourceLineEntryNo_G);
             else
-                Error(StrSubstNo(InputParameterSourceTypeNotDefinedErr, SourceType_G));
+                Error(InputParameterSourceTypeNotDefinedErr, SourceType_G);
         end;
     end;
 

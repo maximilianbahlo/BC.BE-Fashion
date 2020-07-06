@@ -9,10 +9,14 @@ page 5407807 "Restacking Statistics"
         {
             field(USERID; UserId())
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the User.';
                 Caption = 'User';
             }
             field("No. Of Items In Restacking"; NoOfItemsInRestacking_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the number of Items.';
                 Caption = 'No. of Items';
 
                 trigger OnDrillDown()
@@ -22,6 +26,8 @@ page 5407807 "Restacking Statistics"
             }
             field("No. Of Transfers In Restacking"; NoOfTransfersInRestacking_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the number of Transfers.';
                 Caption = 'No. of Transfers';
 
                 trigger OnDrillDown()
@@ -31,6 +37,8 @@ page 5407807 "Restacking Statistics"
             }
             field("Qty. In Restacking"; QtyInRestacking_G)
             {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Quantity.';
                 Caption = 'Quantity';
 
                 trigger OnDrillDown()

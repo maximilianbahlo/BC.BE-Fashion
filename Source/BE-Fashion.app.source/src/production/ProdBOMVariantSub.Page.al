@@ -23,42 +23,52 @@ page 5079429 "Prod. BOM Variant Sub."
                 ShowCaption = false;
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Model No."; "Model No.")
                 {
+                    ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                     Visible = false;
                 }
                 field("Model No. 2"; "Model No. 2")
                 {
+                    ApplicationArea = All;
                 }
                 field("Model Variant"; "Model Variant")
                 {
+                    ApplicationArea = All;
                     Caption = 'Model Variant';
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Prod. BOM Line No. Base"; "Prod. BOM Line No. Base")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Model Size Run"; "Model Size Run")
                 {
+                    ApplicationArea = All;
                 }
                 field("Model Size"; "Model Size")
                 {
+                    ApplicationArea = All;
                 }
                 field("Model Colour"; "Model Colour")
                 {
+                    ApplicationArea = All;
                 }
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
                     Lookup = true;
                     LookupPageID = "Item List";
                     Style = Strong;
@@ -66,96 +76,120 @@ page 5079429 "Prod. BOM Variant Sub."
                 }
                 field("No. 2"; "No. 2")
                 {
+                    ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    ApplicationArea = All;
                     Caption = 'Component Variant Code';
                     Visible = false;
                 }
                 field("Ingredient Size Run"; "Ingredient Size Run")
                 {
+                    ApplicationArea = All;
                 }
                 field("Ingredient Size"; "Ingredient Size")
                 {
+                    ApplicationArea = All;
                 }
                 field("Ingredient Colour"; "Ingredient Colour")
                 {
+                    ApplicationArea = All;
                 }
                 field(Position; Position)
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field(Quantity; Quantity)
                 {
+                    ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Will Be Provided"; "Will Be Provided")
                 {
+                    ApplicationArea = All;
                 }
                 field("Ingredient Vendor No."; "Ingredient Vendor No.")
                 {
+                    ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Ingredient Vendor Item No."; "Ingredient Vendor Item No.")
                 {
+                    ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Calculation Formula"; "Calculation Formula")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field(Length; Length)
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field(Width; Width)
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field(Depth; Depth)
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field(Weight; Weight)
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Quantity per"; "Quantity per")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Unit of Measure Code"; "Unit of Measure Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Scrap %"; "Scrap %")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Routing Link Code"; "Routing Link Code")
                 {
+                    ApplicationArea = All;
                 }
                 field("Position 2"; "Position 2")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Position 3"; "Position 3")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    ApplicationArea = All;
                     Visible = false;
                 }
             }
@@ -171,6 +205,7 @@ page 5079429 "Prod. BOM Variant Sub."
                 Caption = '&Component';
                 action("Co&mments")
                 {
+                    ApplicationArea = All;
                     Caption = 'Co&mments';
                     Image = ViewComments;
 
@@ -181,6 +216,7 @@ page 5079429 "Prod. BOM Variant Sub."
                 }
                 action("Where-Used")
                 {
+                    ApplicationArea = All;
                     Caption = 'Where-Used';
                     Image = ApplicationWorksheet;
 

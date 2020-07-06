@@ -8,7 +8,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterGetTransHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterGetTransHeader', '', false, false)]
     local procedure OnAfterGetTransHeader(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -17,7 +17,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnAfterGetTransHeader_FN(TransferLine, TransferHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnValidateItemNoOnAfterInitLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnValidateItemNoOnAfterInitLine', '', false, false)]
     local procedure OnValidateItemNoOnAfterInitLine(var TransferLine: Record "Transfer Line"; TempTransferLine: Record "Transfer Line" temporary)
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -26,7 +26,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnValidateItemNoOnAfterInitLine_FN(TransferLine, TempTransferLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterValidateEvent', 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterValidateEvent', 'Item No.', false, false)]
     local procedure OnAfterValidateItemNo(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line"; CurrFieldNo: Integer)
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -35,7 +35,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnAfterValidateItemNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterValidateEvent', 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -44,7 +44,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterValidateEvent', 'In-Transit Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterValidateEvent', 'In-Transit Code', false, false)]
     local procedure OnAfterValidateInTransitCode(var Rec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -53,7 +53,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnAfterValidateInTransitCode_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterValidateEvent', 'Transfer-from Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterValidateEvent', 'Transfer-from Code', false, false)]
     local procedure OnAfterValidateTransferFromCode(var Rec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -62,7 +62,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnAfterValidateTransferFromCode_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterValidateEvent', 'Transfer-to Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterValidateEvent', 'Transfer-to Code', false, false)]
     local procedure OnAfterValidateTransferToCode(var Rec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -71,7 +71,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnAfterValidateTransferToCode_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterValidateEvent', 'Transfer-from Bin Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterValidateEvent', 'Transfer-from Bin Code', false, false)]
     local procedure OnAfterValidateTransferFromBinCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -80,7 +80,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnAfterValidateTransferFromBinCode_FN(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterValidateEvent', 'Transfer-to Bin Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterValidateEvent', 'Transfer-to Bin Code', false, false)]
     local procedure OnAfterValidateTransferToBinCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
@@ -89,7 +89,7 @@ codeunit 5407872 T_5741_TransferLine_EH
         TransferLineFunctions_LC.OnAfterValidateTransferToBinCode_FN(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5741, 'OnAfterCreateDimTableIDs', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterCreateDimTableIDs', '', false, false)]
     local procedure OnAfterCreateDimTableIDs_FN(var TransferLine: Record "Transfer Line"; FieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var
         DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";

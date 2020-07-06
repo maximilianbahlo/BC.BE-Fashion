@@ -10,26 +10,32 @@ table 5407598 "Quality Check Comment Line"
     {
         field(2; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(3; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; Date; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(6; Comment; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
         field(7; "Document Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Line No.';
         }
         field(8; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }

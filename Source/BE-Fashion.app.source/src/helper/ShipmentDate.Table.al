@@ -8,14 +8,17 @@ table 5079406 "Shipment Date"
     {
         field(1; "Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(2; "Latest Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Latest Shipment Date';
         }
         field(3; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
     }

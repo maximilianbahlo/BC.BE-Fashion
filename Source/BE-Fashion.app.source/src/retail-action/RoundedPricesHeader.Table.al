@@ -9,6 +9,7 @@ table 5079235 "Rounded Prices Header"
     {
         field(1; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
 
             trigger OnValidate()
@@ -22,14 +23,17 @@ table 5079235 "Rounded Prices Header"
         }
         field(2; Description; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Date; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(4; "Currency Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
         }

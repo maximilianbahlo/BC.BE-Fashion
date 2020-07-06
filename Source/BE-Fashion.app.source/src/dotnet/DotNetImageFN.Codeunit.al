@@ -15,7 +15,7 @@ codeunit 5407560 DotNet_Image_FN
         DotNetImage := DotNetImage.FromStream(InStream);
     end;
 
-    procedure RawFormat(var DotNet_ImageFormat: Codeunit DotNet_ImageFormat_FN)
+    procedure RawFormat(var DotNet_ImageFormat: Codeunit DotNet_ImageFormat)
     begin
         DotNet_ImageFormat.SetImageFormat(DotNetImage.RawFormat());
     end;
@@ -40,7 +40,7 @@ codeunit 5407560 DotNet_Image_FN
         DotNetImage := DotNetBitmap;
     end;
 
-    procedure Save(var OutStream: OutStream; DotNet_ImageFormat: Codeunit DotNet_ImageFormat_FN)
+    procedure Save(var OutStream: OutStream; DotNet_ImageFormat: Codeunit DotNet_ImageFormat)
     var
         DotNetImageFormat: DotNet ImageFormat;
     begin

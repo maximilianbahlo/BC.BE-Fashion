@@ -149,6 +149,7 @@ codeunit 5705 "TransferOrder-Post Receipt"
                 ReserveTransLine.UpdateItemTrackingAfterPosting(TransHeader, 1);
             end;
 
+            OnRunOnBeforeCommit(TransHeader, TransRcptHeader, PostedWhseRcptHeader);
             if not (InvtPickPutaway or SuppressCommit) then begin
                 Commit();
                 UpdateAnalysisView.UpdateAll(0, true);
@@ -454,9 +455,13 @@ codeunit 5705 "TransferOrder-Post Receipt"
         TransRcptHeader.Init();
         TransRcptHeader.CopyFromTransferHeader(TransHeader);
         TransRcptHeader."No. Series" := NoSeries;
-        TransRcptHeader."No." := NoSeriesMgt.GetNextNo(NoSeries, TransHeader."Posting Date", true);
+        OnInsertTransRcptHeaderOnBeforeGetNextNo(TransRcptHeader, TransHeader);
+        if TransRcptHeader."No." = '' then
+            TransRcptHeader."No." := NoSeriesMgt.GetNextNo(TransRcptHeader."No. Series", TransHeader."Posting Date", true);
         OnBeforeTransRcptHeaderInsert(TransRcptHeader, TransHeader);
         TransRcptHeader.Insert();
+
+        OnAfterInsertTransRcptHeader(TransRcptHeader, TransHeader);
     end;
 
     local procedure InsertTransRcptLine(ReceiptNo: Code[20]; var TransRcptLine: Record "Transfer Receipt Line"; TransLine: Record "Transfer Line")
@@ -718,6 +723,21 @@ codeunit 5705 "TransferOrder-Post Receipt"
 
     [IntegrationEvent(false, false)]
     local procedure OnWriteDownDerivedLinesOnBeforeTransLineModify(var TransferLine: Record "Transfer Line"; SourceTransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertTransRcptHeader(var TransRcptHeader: Record "Transfer Receipt Header"; TransHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertTransRcptHeaderOnBeforeGetNextNo(var TransRcptHeader: Record "Transfer Receipt Header"; TransHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRunOnBeforeCommit(var TransHeader: Record "Transfer Header"; TransRcptHeader: Record "Transfer Receipt Header"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header")
     begin
     end;
 }

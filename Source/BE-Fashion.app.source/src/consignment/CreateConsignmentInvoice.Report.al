@@ -76,7 +76,7 @@ report 5079335 "Create Consignment Invoice"
                                                 TempSalesLedgEntry_GT."Consign. Invoice Qty." := TempSalesLedgEntry_GT."Consign. Invoice Qty." + ReadyToInvoice_G;
                                                 ReadyToInvoice_G := 0;
                                             end else begin
-                                                TempSalesLedgEntry_GT."Invoiced Quantity" := 
+                                                TempSalesLedgEntry_GT."Invoiced Quantity" :=
                                                   // nur merken letzte Teilmenge
                                                   -(TempSalesLedgEntry_GT."Consign. Invoice Qty." + TempSalesLedgEntry_GT.Quantity);
                                                 SalesLineSum_G := SalesLineSum_G - (TempSalesLedgEntry_GT."Consign. Invoice Qty." + TempSalesLedgEntry_GT.Quantity);
@@ -234,6 +234,7 @@ report 5079335 "Create Consignment Invoice"
                     Caption = 'Options';
                     field("Rest Back To Vendor"; RestBackToVendor_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Remaining Quantities back to Vendor';
                     }
                 }
@@ -332,7 +333,7 @@ report 5079335 "Create Consignment Invoice"
                 TempReservEntry_GT."Lot No." := TrackingSpecification_LT."Lot No.";
                 TempReservEntry_GT."Serial No." := TrackingSpecification_LT."Serial No.";
                 TempReservEntry_GT."Source Type" := Database::"Purchase Line";
-                TempReservEntry_GT."Source Subtype" := ToPurchInvLine_GT_PT."Document Type";
+                TempReservEntry_GT."Source Subtype" := ToPurchInvLine_GT_PT."Document Type".AsInteger();
                 TempReservEntry_GT."Source ID" := ToPurchInvLine_GT_PT."Document No.";
                 TempReservEntry_GT."Source Ref. No." := ToPurchInvLine_GT_PT."Line No.";
                 TempReservEntry_GT."Reservation Status" := TempReservEntry_GT."Reservation Status"::Prospect;
@@ -452,7 +453,7 @@ report 5079335 "Create Consignment Invoice"
                         ReservEntry_GT_LT.Positive := not InventEntry_LT.Positive;
                         ReservEntry_GT_LT."Reservation Status" := ReservEntry_GT_LT."Reservation Status"::Prospect;
                         ReservEntry_GT_LT."Source Type" := Database::"Purchase Line";
-                        ReservEntry_GT_LT."Source Subtype" := RetOrdLine_GT."Document Type";
+                        ReservEntry_GT_LT."Source Subtype" := RetOrdLine_GT."Document Type".AsInteger();
                         ReservEntry_GT_LT."Source ID" := RetOrdLine_GT."Document No.";
                         ReservEntry_GT_LT."Source Batch Name" := '';
                         ReservEntry_GT_LT."Source Prod. Order Line" := 0;

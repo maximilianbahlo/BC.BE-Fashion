@@ -5,282 +5,343 @@ table 5138650 "Planning Value Cube"
     {
         field(1; "Index 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             NotBlank = false;
         }
         field(2; "Index 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             NotBlank = false;
         }
         field(3; "Index 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             NotBlank = false;
         }
         field(4; "Index 4"; Code[20])
         {
+            DataClassification = CustomerContent;
         }
         field(5; "Index 5"; Code[20])
         {
+            DataClassification = CustomerContent;
         }
         field(6; "Index 6"; Code[20])
         {
+            DataClassification = CustomerContent;
         }
         field(11; Date; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(12; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             AutoIncrement = true;
             Caption = 'Cube Entry No.';
             Description = 'PK';
         }
         field(101; "Planning Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Planning Document No.';
             NotBlank = true;
             TableRelation = "Planning Document";
         }
         field(206; "Line Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Plan,Actual';
             OptionMembers = Plan,Actual;
         }
         field(302; "Fixed"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Fixed';
         }
         field(310; "First Month"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'First Month';
         }
         field(311; "Last Month"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Last Month';
         }
         field(321; "Time-Stamp"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Time-Stamp';
             Editable = false;
         }
         field(2010; "Plan Sales Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Sales Amount';
             DecimalPlaces = 0 : 5;
         }
         field(2011; "Plan Sales Amount Net"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Sales Amount Net';
         }
         field(2020; "Plan Sal. Am. Discount"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Sal. Am. Discount';
             DecimalPlaces = 0 : 5;
         }
         field(2021; "Plan Discount Net"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Discount Net';
         }
         field(2030; "Plan Sales Init. Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Sales Init. Inv.';
         }
         field(2035; "Plan Sales Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Sales Closing Inv.';
         }
         field(2040; "Plan Gross Sales Pr. Reduction"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Gross Sales Pr. Reduction';
         }
         field(2050; "Plan Sales Am. Purchase"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Sales Am. Purchase';
         }
         field(2110; "Plan Qty. Sale"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Sale';
         }
         field(2130; "Plan Qty. Init. Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Init. Inv.';
         }
         field(2135; "Plan Qty. Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Closing Inv.';
         }
         field(2150; "Plan Qty. Purchase"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Purchase';
         }
         field(2210; "Plan Cost of Sales"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Cost of Sales';
         }
         field(2230; "Plan Cost Init. Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Cost Init. Inv.';
         }
         field(2235; "Plan Cost Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Cost Closing Inv.';
         }
         field(2250; "Plan Cost Am. Purchase"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Cost Val. Purchase';
         }
         field(2514; "Plan Purch. Limit 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Purch. Limit 1';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2515; "Plan Purch. Limit 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Purch. Limit 2';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2516; "Plan Purch. Limit 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Purch. Limit 3';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2517; "Plan Purch. Limit 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Purch. Limit 4';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(2518; "Plan Purch. Limit 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Purch. Limit 5';
             Description = 'BEDAV ASH 130123: für Aufteilung EK-Limit';
         }
         field(5000; "Free Purchase Limit"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Open To Buy';
             Description = 'Kontrollbeleg';
         }
         field(6000; "Plan Target Sales Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Amount';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6001; "Plan Target Sales Am. Net"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Am. Net';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6002; "Plan Target Discount"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Discount';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6003; "Plan Target Discount Net"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Discount Net';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6004; "Plan Target Sales Init. Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Init. Inv.';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6005; "Plan Target Sales Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Closing Inv.';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6006; "Plan Target G.S.P. Reduction"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target G.S.P. Reduction';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6007; "Plan Target Sal. Am. Purch."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Sal. Am. Purch.';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6010; "Plan Target Qty. Sale"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Turnover';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6011; "Plan Target Qty. Init. Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Init. Inv.';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6012; "Plan Target Qty. Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Closing Inv.';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6013; "Plan Target Qty. Purchase"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Purchase';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6020; "Plan Target Cost of Sales"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Cost of Sales';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6021; "Plan Target Cost Init. Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Init. Inv.';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6022; "Plan Target Cost Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Closing Inv.';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6023; "Plan Target Cost Am. Purch."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Val. Purch.';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6024; "Plan Target Purch. Limit 1"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Purch. Limit 1';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6025; "Plan Target Purch. Limit 2"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Purch. Limit 2';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6026; "Plan Target Purch. Limit 3"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Purch. Limit 3';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6027; "Plan Target Purch. Limit 4"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Purch. Limit 4';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(6028; "Plan Target Purch. Limit 5"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Plan Target Purch. Limit 5';
             Description = 'Kontrollbeleg: Planvorgabe aus Ursprungsplanung (anderer Beleg)';
         }
         field(10000; "Proj. Sales Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Proj. Sales Closing Inv.';
             Description = 'Kontrollbeleg: Hochrechnung';
         }
         field(10001; "Proj. Cost Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Proj. Cost Closing Inv.';
             Description = 'Kontrollbeleg: Hochrechnung';
         }
         field(10002; "Proj. Qty. Closing Inv."; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Proj. Qty. Closing Inv.';
             Description = 'Kontrollbeleg: Hochrechnung';
         }
         field(10003; "Proj. Sales Amount"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Proj. Sales Amount';
             Description = 'Kontrollbeleg: Hochrechnung';
         }

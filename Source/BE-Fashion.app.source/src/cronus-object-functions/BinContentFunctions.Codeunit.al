@@ -73,12 +73,17 @@ codeunit 5138717 "Bin Content Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInsert_FN(var BinContent_PT: Record "Bin Content")
+    procedure OnBeforeInsert_FN(var BinContent_PT: Record "Bin Content"; RunTrigger_P: Boolean)
+    var
+        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" OnInsert().
-        with BinContent_PT do
-            "Registering Date" := WorkDate();
+        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(BinContent_PT,BinContent_PT.FIELDNO("Variant Code"));  // beterna THK 11.05.20
+
+        IF RunTrigger_P THEN
+            with BinContent_PT do
+                "Registering Date" := WorkDate();
     end;
 
     [Scope('OnPrem')]

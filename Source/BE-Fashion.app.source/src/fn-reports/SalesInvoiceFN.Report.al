@@ -1113,12 +1113,12 @@ report 5079401 "Sales - Invoice FN"
                             end;
                         end else
                             "Payment Terms"."Discount %" := 0;
-                            // beterna CLI 02.10.19...
-                            //  "Payment Terms"."OPP Discount % 2" := 0;
-                            //  "Payment Terms"."OPP Discount % 3" := 0;
-                            //  "Payment Terms"."OPP Discount % 4" := 0;
-                            //  "Payment Terms"."OPP Discount % 5" := 0;
-                            // ...beterna CLI 02.10.19
+                        // beterna CLI 02.10.19...
+                        //  "Payment Terms"."OPP Discount % 2" := 0;
+                        //  "Payment Terms"."OPP Discount % 3" := 0;
+                        //  "Payment Terms"."OPP Discount % 4" := 0;
+                        //  "Payment Terms"."OPP Discount % 5" := 0;
+                        // ...beterna CLI 02.10.19
                         //...beterna LS 07.06.2018
                     end;
                 }
@@ -1834,8 +1834,8 @@ report 5079401 "Sales - Invoice FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        InStream_L:InStream;
-                        OutStream_L:OutStream;
+                        InStream_L: InStream;
+                        OutStream_L: OutStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
                         // FN TB 10.06.14 ...
@@ -2350,10 +2350,12 @@ report 5079401 "Sales - Invoice FN"
                     Caption = 'Options';
                     field("No. Of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Info"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
 
                         trigger OnValidate()
@@ -2365,15 +2367,18 @@ report 5079401 "Sales - Invoice FN"
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
                     }
                     field("Display Assembly Information"; DisplayAssemblyInformation)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Assembly Components';
                     }
                     field("Print Matrix"; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
                         Enabled = NOT ShowInternalInfo;
 
@@ -2387,6 +2392,7 @@ report 5079401 "Sales - Invoice FN"
                     }
                     field("Print all Sizes"; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print All Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -2400,6 +2406,7 @@ report 5079401 "Sales - Invoice FN"
                     }
                     field("Compress Sizes"; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -2413,23 +2420,28 @@ report 5079401 "Sales - Invoice FN"
                     }
                     field("Print Reference Size"; PrintReferenceSize_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Reference Size';
                     }
                     field("Print Item Picture"; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                     field("Print Company Logo"; PrintCompanyLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Company Logo';
                         Visible = ShowPrintCompanyLogo_G;
                     }
                     field("Print Tariff Information"; PrintTarifInfo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Tarif Information';
                     }
                     field("Use Epost Layout"; UseEpostLayout_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Use E-Post Layout';
                     }
                 }

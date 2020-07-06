@@ -282,8 +282,13 @@ codeunit 5079405 "Transfer Header Functions"
             if not Confirm(PasteCompleteInventoryToTransferOrderQst, true, TransferHeader_PT."Transfer-from Code") then
                 Error(CancelledByUserErr);
         Clear(InventoryPerLocation_LQ);
-        InventoryPerLocation_LQ.SetRange(Location_Filter, TransferHeader_PT."Transfer-from Code");
-        InventoryPerLocation_LQ.SetRange(Type_Filter, Item_LT.Type::Inventory);  // beterna CLI 12.11.2018 #1238
+        // beterna CLI 20.05.20 #1238...
+        // statt:
+        // InventoryPerLocation_LQ.SETRANGE(Location_Filter,TransferHeader_PT."Transfer-from Code");
+        // InventoryPerLocation_LQ.SETRANGE(Type_Filter,Item_LT.Type::Inventory);  // beterna CLI 12.11.2018 #1238
+        InventoryPerLocation_LQ.SETFILTER(LocationCode,TransferHeader_PT."Transfer-from Code");
+        InventoryPerLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+        // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         NextLineNo_L := 10000;
 

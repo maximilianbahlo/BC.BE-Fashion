@@ -1,0 +1,19 @@
+pageextension 5407704 "G/L Account Card Ext" extends "G/L Account Card"
+{
+    layout
+    {
+        addlast("Cost Accounting")
+        {
+            group(Fashion)
+            {
+                Caption = 'Fashion';
+                Description = 'FN';
+                field("Create Cr. Memo"; "Create Cr. Memo")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a Credit Memo is created.';
+                }
+            }
+        }
+    }
+}

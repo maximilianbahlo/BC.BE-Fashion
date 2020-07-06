@@ -8,7 +8,7 @@ codeunit 5407834 T_5745_TransferShipmLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5745, 'OnAfterCopyFromTransferLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Shipment Line", 'OnAfterCopyFromTransferLine', '', false, false)]
     local procedure OnAfterCopyFromTransferLine_FN(var TransferShipmentLine: Record "Transfer Shipment Line"; TransferLine: Record "Transfer Line")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";

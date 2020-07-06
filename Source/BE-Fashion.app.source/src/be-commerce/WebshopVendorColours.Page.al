@@ -16,18 +16,28 @@ page 5407576 "Webshop Vendor Colours"
                 ShowCaption = false;
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Colour Code"; "Vendor Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Colour Code.';
                 }
                 field("Vendor Colour Description"; "Vendor Colour Description")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Colour Description.';
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Webshop Description"; WebshopDescription_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Description.';
                     Caption = 'Webshop Description';
                     Editable = false;
 
@@ -42,10 +52,12 @@ page 5407576 "Webshop Vendor Colours"
         {
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -60,7 +72,9 @@ page 5407576 "Webshop Vendor Colours"
                 Caption = 'Vendor Colours';
                 action(Translations)
                 {
+                    ApplicationArea = All;
                     Caption = 'Translations';
+                    Tooltip = 'Translations';
                     Image = Translations;
                     Promoted = true;
                     PromotedCategory = Process;

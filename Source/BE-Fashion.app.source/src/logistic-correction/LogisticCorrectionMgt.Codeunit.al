@@ -104,6 +104,7 @@ codeunit 5407653 "Logistic Correction Mgt."
     procedure GetCompletlyInventory(LogisticCorrectionHeader_PT: Record "Logistic Correction Header"; Confirm_P: Boolean)
     var
         LogisticCorrectionLine_LT: Record "Logistic Correction Line";
+        Item_LT: Record Item;
         InventoryPerLocation_LQ: Query "Inventory per Location";
         NextLineNo_L: Integer;
         Window_L: Dialog;
@@ -128,8 +129,12 @@ codeunit 5407653 "Logistic Correction Mgt."
         if Confirm_P then
             if not Confirm(PasteToTransferOrderQst, true, LogisticCorrectionHeader_PT."Location Code") then
                 Error(CancelledByUserErr);
-        Clear(InventoryPerLocation_LQ);
-        InventoryPerLocation_LQ.SetRange(Location_Filter, LogisticCorrectionHeader_PT."Location Code");
+        // beterna CLI 20.05.20 #1238...
+        // statt:
+        // InventoryPerLocation_LQ.SETRANGE(Location_Filter,LogisticCorrectionHeader_PT."Location Code");
+        InventoryPerLocation_LQ.SETRANGE(LocationCode,LogisticCorrectionHeader_PT."Location Code");
+        InventoryPerLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+        // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         NextLineNo_L := 10000;
 

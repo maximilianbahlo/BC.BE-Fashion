@@ -19,60 +19,91 @@ page 5079450 "IN PRICAT"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("Import Date"; "Import Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; "Import Time")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("File Name"; "File Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Event No."; "Event No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
                     Editable = false;
                 }
                 field("Has Error"; "Has Error")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document has an error.';
                     Editable = false;
                 }
                 field("Error Text"; "Error Text")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
                     Editable = false;
                 }
                 field("Record Key"; "Record Key")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key.';
                     Editable = false;
                 }
                 field("Message Name"; "Message Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Name.';
                     Editable = false;
                 }
                 field("ID Receiver"; "ID Receiver")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; "Receiver Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; "ID Sender")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender ID.';
                 }
                 field("GLN Participant Name"; "GLN Participant Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Participant Name.';
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
                 }
             }
             part(Control7; "IN PRICAT Subform")
             {
+                ApplicationArea = All;
                 SubPageLink = "Document No." = FIELD("No.");
             }
         }
@@ -80,6 +111,7 @@ page 5079450 "IN PRICAT"
         {
             part("EDI Sender Information"; "EDI Participant FactBox")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 Provider = Control7;
                 SubPageLink = GLN = FIELD("GLN Vendor"),
@@ -88,6 +120,7 @@ page 5079450 "IN PRICAT"
             }
             part("EDI ungemappte Informationen"; "EDI Unmapped Information")
             {
+                ApplicationArea = All;
                 Caption = 'EDI ungemappte Informationen';
                 Provider = Control7;
                 SubPageLink = GLN = FIELD("GLN Vendor"),
@@ -95,6 +128,7 @@ page 5079450 "IN PRICAT"
             }
             part("EDI Pricat FactBox"; "EDI Pricat FactBox")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Pricat FactBox';
                 Provider = Control7;
                 SubPageLink = "Document No." = FIELD("Document No."),
@@ -102,6 +136,7 @@ page 5079450 "IN PRICAT"
             }
             part("EDI Error Code FactBox"; "EDI Error Codes Assgined")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Error Code FactBox';
                 Provider = Control7;
                 SubPageLink = "Source Type" = CONST(5079451),
@@ -110,16 +145,19 @@ page 5079450 "IN PRICAT"
             }
             part("EDI Item Information"; "EDI Item Information")
             {
+                ApplicationArea = All;
                 Caption = 'EDI Item Information';
                 Provider = Control7;
                 SubPageLink = Code = FIELD("EAN (internal)");
             }
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -134,7 +172,9 @@ page 5079450 "IN PRICAT"
                 Caption = 'F&unctions';
                 action("Check &PRICAT")
                 {
+                    ApplicationArea = All;
                     Caption = 'Check &PRICAT';
+                    Tooltip = 'Check &PRICAT';
                     Image = Approve;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -151,7 +191,9 @@ page 5079450 "IN PRICAT"
                 }
                 action("&Verarbeite IN PRICAT")
                 {
+                    ApplicationArea = All;
                     Caption = '&Verarbeite IN PRICAT';
+                    Tooltip = '&Verarbeite IN PRICAT';
                     Image = New;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -166,7 +208,9 @@ page 5079450 "IN PRICAT"
                 }
                 action("&Process without Errors")
                 {
+                    ApplicationArea = All;
                     Caption = '&Process without Errors';
+                    Tooltip = '&Process without Errors';
                     Image = New;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -180,7 +224,9 @@ page 5079450 "IN PRICAT"
                 }
                 action("&Beleg manuell archivieren")
                 {
+                    ApplicationArea = All;
                     Caption = '&Beleg manuell archivieren';
+                    Tooltip = '&Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
 
                     trigger OnAction()
@@ -200,7 +246,9 @@ page 5079450 "IN PRICAT"
                 Caption = 'Mapping';
                 action("&Item Categories")
                 {
+                    ApplicationArea = All;
                     Caption = '&Item Categories';
+                    Tooltip = '&Item Categories';
                     Image = ItemGroup;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -211,7 +259,9 @@ page 5079450 "IN PRICAT"
                 }
                 action("&Sizes")
                 {
+                    ApplicationArea = All;
                     Caption = '&Sizes';
+                    Tooltip = '&Sizes';
                     Image = Segment;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -223,7 +273,9 @@ page 5079450 "IN PRICAT"
                 }
                 action("&Brands")
                 {
+                    ApplicationArea = All;
                     Caption = '&Brands';
+                    Tooltip = '&Brands';
                     Image = Relationship;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -235,7 +287,9 @@ page 5079450 "IN PRICAT"
                 }
                 action("Seas&ons")
                 {
+                    ApplicationArea = All;
                     Caption = 'Seas&ons';
+                    Tooltip = 'Seas&ons';
                     Image = Calendar;
                     Promoted = true;
                     PromotedCategory = Category4;
@@ -247,7 +301,9 @@ page 5079450 "IN PRICAT"
                 }
                 action("&Colours")
                 {
+                    ApplicationArea = All;
                     Caption = '&Colours';
+                    Tooltip = '&Colours';
                     Image = Category;
                     Promoted = true;
                     PromotedCategory = Category4;

@@ -11,11 +11,13 @@ table 5232714 "Picking Proposal Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }
         field(2; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -23,16 +25,19 @@ table 5232714 "Picking Proposal Header"
         }
         field(3; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
             Editable = false;
         }
         field(4; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Created by User';
             Editable = false;
         }
         field(6; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Preselection created,Allocated,Finished';
@@ -40,6 +45,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(7; "Whse. Shipments"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Warehouse Shipment Header" WHERE("Allocation Document No." = FIELD("No.")));
             Caption = 'Whse. Shipments';
@@ -49,6 +55,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(8; Quantity; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Picking Proposal Line".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Quantity';
@@ -60,6 +67,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(9; "Source Quantity"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Picking Proposal Line"."Source Quantity" WHERE("Document No." = FIELD("No.")));
             Caption = 'Source Quantity';
@@ -71,6 +79,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(10; "Outst. Qty. in Whse. Shipment"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Picking Proposal Line"."Outst. Qty. in Whse. Shipment" WHERE("Document No." = FIELD("No.")));
             Caption = 'Outst. Qty. in Whse. Shipment';
@@ -81,6 +90,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(11; "Qty. not allocated"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Picking Proposal Line"."Qty. not allocated" WHERE("Document No." = FIELD("No.")));
             Caption = 'Qty. not allocated';
@@ -91,24 +101,28 @@ table 5232714 "Picking Proposal Header"
         }
         field(12; "Show all"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show all';
             InitValue = true;
         }
         field(15; "Pick. Prop. Template Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Pick. Prop. Template Code';
             Description = 'beterna MTH 26.09.18';
             TableRelation = "Picking Proposal Batch Setup";
         }
         field(16; "Created From Batch"; Boolean)
         {
+
             Caption = 'Created From Batch';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'beterna MTH 26.09.18';
             Editable = false;
         }
         field(21; "Item Filter"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Filter';
             TableRelation = Item;
             //This property is currently not supported
@@ -117,17 +131,20 @@ table 5232714 "Picking Proposal Header"
         }
         field(23; Description; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(40; "Selected Filter"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Selected Filter';
         }
         field(50; "Allocation sequence"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Allocation sequence';
-            OptionCaption = 'Customer+Order     Sort: Max. Shipment Amount,Order     Sort:Priority/Order Date';
-            OptionMembers = "Customer+Order     Sort: Max. Shipment Amount","Order     Sort:Priority/Order Date";
+            OptionCaption = 'Customer and Order sorted by Max Shipment Amount,Order sorted by Priority and Order Date';
+            OptionMembers = "Customer and Order sorted by Max Shipment Amount","Order sorted by Priority and Order Date";
 
             trigger OnValidate()
             var
@@ -155,16 +172,23 @@ table 5232714 "Picking Proposal Header"
                     PickingProposalPreselection_LT.SetRange("Whs. Shipment created");
                     PickingProposalPreselection_LT.DeleteAll();
                     case "Allocation sequence" of
-                        "Allocation sequence"::"Customer+Order     Sort: Max. Shipment Amount":
+                        // beterna CLI 07.05.2020 #1363...
+                        // "Allocation sequence"::"Customer+Order     Sort: Max. Shipment Amount" :
+                        //   PickingProposalMgt_LC.CreatePreselectionCustOrder(Rec);
+                        // "Allocation sequence"::"Order     Sort:Priority/Order Date" :
+                        //   PickingProposalMgt_LC.CreatePreselectionOrder(Rec);
+                        "Allocation sequence"::"Customer and Order sorted by Max Shipment Amount" :
                             PickingProposalMgt_LC.CreatePreselectionCustOrder(Rec);
-                        "Allocation sequence"::"Order     Sort:Priority/Order Date":
+                        "Allocation sequence"::"Order sorted by Priority and Order Date" :
                             PickingProposalMgt_LC.CreatePreselectionOrder(Rec);
+                        // ...beterna CLI 07.05.2020
                     end;
                 end;
             end;
         }
         field(60; "No. fixed shipment date"; Integer)
         {
+
             CalcFormula = Count ("Picking Proposal Preselection" WHERE("Document No." = FIELD("No."),
                                                                        "Line Type" = CONST("Sales Order"),
                                                                        "Fixed Shipment Date" = CONST(true)));
@@ -174,11 +198,13 @@ table 5232714 "Picking Proposal Header"
         }
         field(70; "Whs. Shipments for User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Whs. Shipments for User';
             TableRelation = User;
         }
         field(80; "Allocable Amount (LCY)"; Decimal)
         {
+
             CalcFormula = Sum ("Picking Proposal Line"."Amount (LCY)" WHERE("Document No." = FIELD("No.")));
             Caption = 'Allocable Amount (LCY)';
             Editable = false;
@@ -186,6 +212,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(90; "Allocable Quantity"; Decimal)
         {
+
             CalcFormula = Sum ("Picking Proposal Line".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Allocable Quantity';
             Editable = false;
@@ -193,6 +220,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(100; "Not Allocable Amount (LCY)"; Decimal)
         {
+
             CalcFormula = Sum ("Picking Proposal Line"."Amount (LCY) not allocated" WHERE("Document No." = FIELD("No.")));
             Caption = 'Not Allocable Amount (LCY)';
             Editable = false;
@@ -200,6 +228,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(110; "Not Allocable Quantity"; Decimal)
         {
+
             CalcFormula = Sum ("Picking Proposal Line"."Qty. not allocated" WHERE("Document No." = FIELD("No.")));
             Caption = 'Not Allocable Quantity';
             Editable = false;
@@ -207,10 +236,12 @@ table 5232714 "Picking Proposal Header"
         }
         field(120; "Max. Outst. Amount Filter"; Decimal)
         {
+            DataClassification = CustomerContent;
             Caption = 'Max. Ship. Amount Filter';
         }
         field(130; "Whs.Ship.Created Amount (LCY)"; Decimal)
         {
+
             CalcFormula = Sum ("Picking Proposal Line"."Amount (LCY)" WHERE("Document No." = FIELD("No."),
                                                                             "To Delete" = CONST(true)));
             Caption = 'Whs. Ship. Created Amount (LCY)';
@@ -219,6 +250,7 @@ table 5232714 "Picking Proposal Header"
         }
         field(140; "Whs.Ship.Created Quantity"; Decimal)
         {
+
             CalcFormula = Sum ("Picking Proposal Line".Quantity WHERE("Document No." = FIELD("No."),
                                                                       "To Delete" = CONST(true)));
             Caption = 'Whs. Ship. Created Quantity';
@@ -227,40 +259,48 @@ table 5232714 "Picking Proposal Header"
         }
         field(150; "Shipment Method Filter"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Shipment Method Filter';
             TableRelation = "Shipment Method";
         }
         field(160; "Item Category Filter"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Filter';
             TableRelation = "Item Category";
         }
         field(170; "Only Pick Selected Items"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Only Pick Selected Items';
         }
         field(180; "Customer No. Filter"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Customer No. Filter';
             TableRelation = Customer;
         }
         field(190; "Ship-to Code Filter"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
             TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Customer No. Filter"));
         }
         field(200; "Country Filter"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Country Filter';
             TableRelation = "Country/Region";
         }
         field(210; "Currency Filter"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency Filter';
             TableRelation = Currency;
         }
         field(220; "Sales Order No. Filter"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sales Order No. Filter';
             TableRelation = "Sales Header";
         }

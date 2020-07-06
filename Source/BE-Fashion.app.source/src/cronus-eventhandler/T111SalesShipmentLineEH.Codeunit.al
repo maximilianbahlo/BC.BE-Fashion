@@ -10,20 +10,20 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 111, 'OnBeforeInsertInvLineFromShptLine', '', false, false)]
-    local procedure OnBeforeInsertInvLineFromShptLine_FN(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnBeforeInsertInvLineFromShptLine', '', false, false)]
+    local procedure OnBeforeInsertInvLineFromShptLine_FN(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line" ;var IsHandled: Boolean)
     var
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
     begin
         // beterna USC 01.02.2018
         if not SalesShptLine.IsTemporary() then
-            SalesShipmentLineFunctions_LC.BeforeInsertInvLineFromShptLine_FN(SalesShptLine, SalesLine);
+            SalesShipmentLineFunctions_LC.BeforeInsertInvLineFromShptLine_FN(SalesShptLine, SalesLine, SalesOrderLine);
 
         // Only add sales line if rem. quantity to invoice is enough  
         SalesShipmentLineFunctions_LC.CheckIfInsertSalesLine(SalesShptLine, SalesLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 111, 'OnAfterInitFromSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnAfterInitFromSalesLine', '', false, false)]
     local procedure OnAfterInitFromSalesLine(SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; var SalesShptLine: Record "Sales Shipment Line")
     var
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
@@ -32,7 +32,7 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
         SalesShipmentLineFunctions_LC.OnAfterInitFromSalesLine(SalesShptLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 111, 'OnAfterInsertInvLineFromShptLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnAfterInsertInvLineFromShptLine', '', false, false)]
     local procedure OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; NextLineNo: Integer; SalesShipmentLine: Record "Sales Shipment Line")
     var
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
@@ -41,7 +41,7 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
         SalesShipmentLineFunctions_LC.OnAfterInsertInvLineFromShptLine_FN(SalesLine, SalesOrderLine, NextLineNo, SalesShipmentLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 111, 'OnBeforeInitSalesLine_FN', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnBeforeInitSalesLine_FN', '', false, false)]
     local procedure OnBeforeInitSalesLine_FN(var SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -63,7 +63,7 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
         SalesShipmentLineFunctions_LC.InsertDescriptionLineWithShipToAddr(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 111, 'OnInsertInvLineFromShptLineOnBeforeValidateQuantity', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnInsertInvLineFromShptLineOnBeforeValidateQuantity', '', false, false)]
     local procedure OnInsertInvLineFromShptLineOnBeforeValidateQuantity_FN(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";

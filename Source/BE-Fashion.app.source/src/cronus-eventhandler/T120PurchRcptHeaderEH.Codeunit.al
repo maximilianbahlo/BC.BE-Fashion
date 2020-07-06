@@ -8,7 +8,7 @@ codeunit 5407817 T_120_PurchRcptHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 120, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purch. Rcpt. Header"; RunTrigger: Boolean)
     var
         PurchRcptHeaderExtended_LT: Record "Purch. Rcpt. Header Extended";
@@ -18,7 +18,7 @@ codeunit 5407817 T_120_PurchRcptHeader_EH
             PurchRcptHeaderExtended_LT.InsertPurchRcptHeaderExtFromPurchRcptHeader(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 120, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Purch. Rcpt. Header"; RunTrigger: Boolean)
     var
         PurchRcptHeaderExtended_LT: Record "Purch. Rcpt. Header Extended";

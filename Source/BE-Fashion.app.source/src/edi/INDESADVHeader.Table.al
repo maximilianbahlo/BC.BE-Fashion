@@ -10,15 +10,18 @@ table 5079481 "IN DESADV Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }
         field(2; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -26,10 +29,12 @@ table 5079481 "IN DESADV Header"
         }
         field(4; "Has Error"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Has Error';
         }
         field(5; "Error Text"; Text[250])
         {
+
             CalcFormula = Lookup ("EDI Error Codes Assigned"."Error Description" WHERE("Source Type" = CONST(5079481),
                                                                                        "Source No." = FIELD("No."),
                                                                                        "Source Line No." = CONST(0)));
@@ -40,91 +45,111 @@ table 5079481 "IN DESADV Header"
         }
         field(6; "Document created"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document created';
         }
         field(8; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Warehouse Receipt Header"."No.";
         }
         field(9; "Document Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Creation Date';
         }
         field(10; "Import Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Import Date';
         }
         field(13; "File Name"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'File Name';
         }
         field(14; "Document Creation Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Creation Time';
         }
         field(15; "Import Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Import Time';
         }
         field(16; "Event No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Event No.';
             TableRelation = "EDI Event Journal"."Event No.";
         }
         field(17; "Posted Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Posted Document No.';
             TableRelation = "Posted Whse. Receipt Header"."No.";
         }
         field(101; "GLN Vendor (internal)"; Code[13])
         {
+            DataClassification = CustomerContent;
             Caption = 'GLN Vendor (internal)';
         }
         field(102; "Delivery Receipt No. (int.)"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Delivery Receipt No. (int.)';
         }
         field(103; "Buy-from Vendor No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(104; "Delivery Receipt Date (int.)"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Delivery Receipt Date (int.)';
         }
         field(1001; "Record Key"; Text[6])
         {
+            DataClassification = CustomerContent;
             Caption = 'Record Key';
             Description = '#BTEDES';
         }
         field(1002; "Message Name"; Text[6])
         {
+            DataClassification = CustomerContent;
             Caption = 'Message Name';
             Description = 'DESADV';
         }
         field(1003; "ID Receiver"; Text[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'ID Receiver';
         }
         field(1004; "ID Sender"; Text[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'ID Sender';
         }
         field(5407700; "Manual Archived"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Manual Archived';
             Description = 'BEDAV CZ 12.02.16';
         }
         field(5407701; "EDI Partner Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             Description = 'BEDAV CZ 12.02.16';
             TableRelation = "EDI Partner";
         }
         field(5407702; "EDI Partner Description"; Text[80])
         {
+
             CalcFormula = Lookup ("EDI Partner".Description WHERE(Code = FIELD("EDI Partner Code")));
             Caption = 'EDI Partner Description';
             Description = 'BEDAV CZ 12.02.16';
@@ -133,6 +158,7 @@ table 5079481 "IN DESADV Header"
         }
         field(5407703; "Receiver Name"; Text[80])
         {
+
             CalcFormula = Lookup ("GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Receiver")));
             Caption = 'Receiver Name';
             Description = 'BEDAV CZ 12.02.16';
@@ -141,6 +167,7 @@ table 5079481 "IN DESADV Header"
         }
         field(5407704; "GLN Participant Name"; Text[80])
         {
+
             CalcFormula = Lookup ("GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Sender"),
                                                                          "Source Type" = CONST(Vendor)));
             Caption = 'GLN Participant Name';

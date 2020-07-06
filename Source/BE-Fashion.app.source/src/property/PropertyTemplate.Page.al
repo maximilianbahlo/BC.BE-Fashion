@@ -14,9 +14,13 @@ page 5138709 "Property Template"
                 ShowCaption = false;
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
             }
         }
@@ -24,10 +28,12 @@ page 5138709 "Property Template"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -42,7 +48,9 @@ page 5138709 "Property Template"
                 Caption = '&Template';
                 action("&Properties")
                 {
+                    ApplicationArea = All;
                     Caption = '&Properties';
+                    Tooltip = '&Properties';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;

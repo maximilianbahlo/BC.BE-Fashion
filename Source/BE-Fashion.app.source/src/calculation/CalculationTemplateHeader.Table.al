@@ -8,14 +8,17 @@ table 5138668 "Calculation Template Header"
     {
         field(1; "Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(15; "Compare Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Type';
             OptionCaption = ' ,Vendor,Material,Colour,Country,Shipping Method';
             OptionMembers = " ",Vendor,Material,Colour,Country,"Shipping Method";
@@ -33,6 +36,7 @@ table 5138668 "Calculation Template Header"
         }
         field(16; "Compare Code 1"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 1';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -86,6 +90,7 @@ table 5138668 "Calculation Template Header"
         }
         field(17; "Compare Code 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 2';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -139,6 +144,7 @@ table 5138668 "Calculation Template Header"
         }
         field(18; "Compare Code 3"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 3';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -192,6 +198,7 @@ table 5138668 "Calculation Template Header"
         }
         field(19; "Compare Code 4"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 4';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -245,6 +252,7 @@ table 5138668 "Calculation Template Header"
         }
         field(20; "Compare Code 5"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Compare Code 5';
             TableRelation = IF ("Compare Type" = CONST(Vendor)) Vendor
             ELSE
@@ -296,24 +304,29 @@ table 5138668 "Calculation Template Header"
                     end;
             end;
         }
-        field(100; "Description Calculation 1"; Text[50])
+        field(100; "Description Calculation 1"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 1';
         }
-        field(101; "Description Calculation 2"; Text[50])
+        field(101; "Description Calculation 2"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 2';
         }
-        field(102; "Description Calculation 3"; Text[50])
+        field(102; "Description Calculation 3"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 3';
         }
-        field(103; "Description Calculation 4"; Text[50])
+        field(103; "Description Calculation 4"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 4';
         }
-        field(104; "Description Calculation 5"; Text[50])
+        field(104; "Description Calculation 5"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description Calculation 5';
         }
     }

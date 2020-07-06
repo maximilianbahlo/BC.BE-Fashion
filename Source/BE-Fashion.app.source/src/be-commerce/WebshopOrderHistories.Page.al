@@ -18,30 +18,48 @@ page 5407592 "Webshop Order Histories"
                 Editable = false;
                 field("Entry No."; "Entry No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry No.';
                 }
                 field("Webshop Channel Code"; "Webshop Channel Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Channel Code.';
                 }
                 field("Webshop Order No."; "Webshop Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Order No.';
                 }
                 field("Sales Order No."; "Sales Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Order No.';
                 }
                 field("Created at"; "Created at")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creation date.';
                 }
                 field(Type; Type)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
                 }
                 field("Posted Document No."; "Posted Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posted Document No.';
                 }
                 field("Tracking No."; "Tracking No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Tracking ID.';
                 }
                 field("Package No."; "Package No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Package No.';
                 }
             }
         }
@@ -53,7 +71,9 @@ page 5407592 "Webshop Order Histories"
         {
             action("Export XML")
             {
+                ApplicationArea = All;
                 Caption = 'Export XML';
+                Tooltip = 'Export XML';
                 Image = XMLFile;
 
                 trigger OnAction()

@@ -655,7 +655,7 @@ codeunit 5079467 "IN DESADV Mgt."
 
         //Prüfen, ob WE-Köpfe noch nicht erstellt wurden
         if INDESADVHeader_PT."Document created" then
-            Error(StrSubstNo(WHSReceiptDocumentHasBeenCreatedErr, INDESADVHeader_PT."No."));
+            Error(WHSReceiptDocumentHasBeenCreatedErr, INDESADVHeader_PT."No.");
 
         //Kompremieren der IN DESADV Zeilen
         CompressInDESADVLine(INDESADVHeader_PT, INDESADVLine_LTT);
@@ -759,7 +759,6 @@ codeunit 5079467 "IN DESADV Mgt."
         INDESADVLine_PT.SetRange("Check Purchase Order", true);
         INDESADVLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
         if not INDESADVLine_PT.IsEmpty() then
-
             if not EDIPartner_LT."IN DESADV Cr. Purch. Order" and
                FromProcessInDESADV_P
             then begin
@@ -1128,7 +1127,7 @@ codeunit 5079467 "IN DESADV Mgt."
                     // beterna SKe 11.02.2020 ... #todo not supported in BC/AL
                     // GetSourceDocuments_LR.SetWhseRequest_FN(WhseRqst_LT);
                     // GetSourceDocuments_LR.CreateReceiptHeader;
-                    
+
                     // beterna KWE 10.03.20 ... Dummy
                     WhseRqst_LT."Completely Handled" := WhseRqst_LT."Completely Handled";
                     Error('not supported in BC/AL');

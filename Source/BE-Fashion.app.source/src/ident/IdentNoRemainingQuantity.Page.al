@@ -17,32 +17,50 @@ page 5079234 "Ident No. Remaining Quantity"
                 ShowCaption = false;
                 field("Lot No."; "Lot No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ident No.';
                     Caption = 'Ident No.';
                 }
                 field("Location Code"; "Location Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
                 }
                 field("Loc. Name"; LocName_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Name.';
                     Caption = 'Name';
                 }
                 field(Colour; Colour)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("Cost Amount (Actual)"; "Cost Amount (Actual)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cost Amount (Actual).';
                 }
                 field("Remaining Quantity"; "Remaining Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Remaining Quantity.';
                 }
                 field("Gross Sales Price (LCY)"; "Gross Sales Price (LCY)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Sales Price (LCY).';
                 }
             }
         }
@@ -50,10 +68,12 @@ page 5079234 "Ident No. Remaining Quantity"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

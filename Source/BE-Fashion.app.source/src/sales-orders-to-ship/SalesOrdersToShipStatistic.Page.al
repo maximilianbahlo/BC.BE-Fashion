@@ -14,6 +14,8 @@ page 5232547 "Sales Orders To Ship Statistic"
                 Caption = 'General';
                 field("Document No. Filter"; DocumentNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No. Filter.';
                     Caption = 'Document No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -38,6 +40,8 @@ page 5232547 "Sales Orders To Ship Statistic"
                 }
                 field("Sell to Customer No. Filter"; SelltoCustomerNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell to Customer No. Filter.';
                     Caption = 'Sell-to Customer No.';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -59,6 +63,8 @@ page 5232547 "Sales Orders To Ship Statistic"
                 }
                 field("Bill to Customer No. Filter"; BilltoCustomerNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill to Customer No. Filter.';
                     Caption = 'Bill-to Customer No.';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -80,6 +86,8 @@ page 5232547 "Sales Orders To Ship Statistic"
                 }
                 field("Shipment Date Filter"; ShipmentDateFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date Filter.';
                     Caption = 'Shipment Date';
 
                     trigger OnValidate()
@@ -89,6 +97,8 @@ page 5232547 "Sales Orders To Ship Statistic"
                 }
                 field("Order Season Filter"; OrderSeasonFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Season Filter.';
                     Caption = 'Order Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -112,6 +122,8 @@ page 5232547 "Sales Orders To Ship Statistic"
                 }
                 field("Agent No. Filter"; AgentNoFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent No. Filter.';
                     Caption = 'Agent No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -135,6 +147,8 @@ page 5232547 "Sales Orders To Ship Statistic"
                 }
                 field("Order Type Filter"; OrderTypeFilter_G)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type Filter.';
                     Caption = 'Order Type Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -170,7 +184,9 @@ page 5232547 "Sales Orders To Ship Statistic"
                 Caption = 'F&unctions';
                 action("Show Orders")
                 {
+                    ApplicationArea = All;
                     Caption = 'Show Orders';
+                    Tooltip = 'Show Orders';
                     Image = ViewPage;
                     Promoted = true;
                     PromotedCategory = Process;

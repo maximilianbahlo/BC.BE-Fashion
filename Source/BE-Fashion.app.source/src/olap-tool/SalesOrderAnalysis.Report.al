@@ -186,6 +186,7 @@ report 5407615 "Sales Order Analysis"
                     Caption = 'Evaluation Period';
                     field(From; StartDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'From';
                         NotBlank = true;
 
@@ -197,6 +198,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field("To"; EndDate_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'To';
                         NotBlank = true;
 
@@ -212,6 +214,7 @@ report 5407615 "Sales Order Analysis"
                     Caption = 'Filter';
                     field(Item; ItemFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item';
                         Editable = true;
                         HideValue = false;
@@ -235,6 +238,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field(Brand; BrandFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Brand';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -256,6 +260,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field(Division; DivisionFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Division';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -277,6 +282,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field("Item Category"; ItemCategoryFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Item Category';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -298,6 +304,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field(Location; LocationFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Location';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -319,6 +326,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field("Main Waregroup"; MainWaregroupFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Main Waregroup';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -340,6 +348,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field(Season; SeasonFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Season';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -361,6 +370,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field(Vendor; VendorFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Vendor';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -382,6 +392,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field(Agent; AgentFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Agent';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -403,6 +414,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field(Customer; CustomerFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Customer';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -424,6 +436,7 @@ report 5407615 "Sales Order Analysis"
                     }
                     field("Order Type"; OrderTypeFilterText_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Order Type';
 
                         trigger OnLookup(var Text: Text): Boolean

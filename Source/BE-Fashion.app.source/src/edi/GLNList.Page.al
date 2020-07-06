@@ -13,12 +13,18 @@ page 5407752 "GLN List"
             {
                 field(GLN; GLN)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN.';
                 }
                 field("No. of GLN Participants"; "No. of GLN Participants")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of GLN Participants.';
                 }
                 field("Alternative Export Path"; "Alternative Export Path")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Alternative Export Path.';
                     Visible = false;
                 }
             }
@@ -27,9 +33,11 @@ page 5407752 "GLN List"
         {
             systempart(Control5079201; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -40,7 +48,9 @@ page 5407752 "GLN List"
         {
             action("GLN Participants")
             {
+                ApplicationArea = All;
                 Caption = 'GLN Participants';
+                Tooltip = 'GLN Participants';
                 Image = Allocate;
                 Promoted = true;
                 PromotedCategory = "Report";

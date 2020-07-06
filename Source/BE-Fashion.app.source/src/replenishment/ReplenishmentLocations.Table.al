@@ -10,11 +10,13 @@ table 5079373 "Replenishment Locations"
     {
         field(1; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(2; "Starting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Starting Date';
 
             trigger OnValidate()
@@ -26,6 +28,7 @@ table 5079373 "Replenishment Locations"
         }
         field(3; "Ending Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ending Date';
 
             trigger OnValidate()
@@ -37,6 +40,7 @@ table 5079373 "Replenishment Locations"
         }
         field(4; "Location Name"; Text[100])
         {
+
             CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Editable = false;

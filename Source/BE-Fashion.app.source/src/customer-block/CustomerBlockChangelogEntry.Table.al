@@ -8,48 +8,56 @@ table 5138722 "Customer Block Changelog Entry"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             NotBlank = false;
         }
         field(2; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
         }
-        field(3; "Source Subtype"; Option)
+        field(3; "Source Subtype"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(4; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
         field(6; "Old Value"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Old Value';
             TableRelation = "Customer Block Reason";
         }
         field(7; "New Value"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'New Value';
             TableRelation = "Customer Block Reason";
         }
         field(8; "Changed By User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Changed By User';
         }
         field(9; "Changed At Datetime"; DateTime)
         {
+            DataClassification = CustomerContent;
             Caption = 'Changed At Datetime';
         }
         field(10; "Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sell-To Customer No.';
             TableRelation = Customer;
         }
         field(11; "Bill-To Customer No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Bill-To Customer No.';
             TableRelation = Customer;
         }

@@ -17,94 +17,132 @@ page 5232548 "Sales Orders To Ship StatLines"
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document No.';
                     Editable = false;
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                 }
                 field("Sell-to Customer No."; "Sell-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                 }
                 field("Sell-to Customer Name"; "Sell-to Customer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sell-to Customer Name.';
                     Editable = false;
                 }
                 field("Bill-to Customer No."; "Bill-to Customer No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Bill-to Customer Name"; "Bill-to Customer Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill-to Customer Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Agent No."; "Agent No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent No.';
                     Editable = false;
                 }
                 field("Agent Name"; "Agent Name")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent Name.';
                     Editable = false;
                 }
                 field("Shipment Date"; "Shipment Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipment Date.';
                     Editable = false;
                 }
                 field("Currency Code"; "Currency Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
                     Editable = false;
                 }
                 field("Order Amount Total"; "Order Amount Total")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Order Amount.';
                     BlankZero = true;
                     Editable = false;
                 }
                 field("Order Quantity Total"; "Order Quantity Total")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Order Quantity Outstanding"; "Order Quantity Outstanding")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Order Quantity shipped"; "Order Quantity shipped")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the shipped Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Order Quantity invoiced"; "Order Quantity invoiced")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the invoiced Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Order Quantity not allocated"; "Order Quantity not allocated")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the not allocated Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Quantity in Whs.Shipm."; "Quantity in Whs.Shipm.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity in Warehouse Shipments.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Quantity in Whs.Shipm. Packed"; "Quantity in Whs.Shipm. Packed")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Packed Quantity in Warehouse Shipments.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Quantity in Whs.Shipm. To Pack"; "Quantity in Whs.Shipm. To Pack")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity in Warehouse Shipments To Pack.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
@@ -121,6 +159,8 @@ page 5232548 "Sales Orders To Ship StatLines"
                         Caption = 'Total';
                         field(Quantity; Qty_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Quantity.';
                             Caption = 'Quantity';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -131,6 +171,8 @@ page 5232548 "Sales Orders To Ship StatLines"
                         Caption = 'Outst. Qty.';
                         field("Outst. Qty."; OutstQty_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Outstanding Quantity.';
                             Caption = 'Outst. Qty.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -141,6 +183,8 @@ page 5232548 "Sales Orders To Ship StatLines"
                         Caption = 'Allocated Qty.';
                         field("Qty. Ass."; QtyAss_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Allocated Quantity.';
                             Caption = 'Allocation';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -151,6 +195,8 @@ page 5232548 "Sales Orders To Ship StatLines"
                         Caption = 'Not packed Qty.';
                         field("Not Packed Qty. Col"; NotPackedQty_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Not packed Quantity.';
                             Caption = 'Not packed';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -161,6 +207,8 @@ page 5232548 "Sales Orders To Ship StatLines"
                         Caption = 'Packed Qty.';
                         field("Packed Qty. Col"; PackedQty_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Packed Quantity.';
                             Caption = 'Packed';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -171,6 +219,8 @@ page 5232548 "Sales Orders To Ship StatLines"
                         Caption = 'Invoiced Qty.';
                         field("Qty. Invoiced"; QtyInv_G)
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Invoiced Quantity.';
                             Caption = 'Invoiced';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -181,6 +231,8 @@ page 5232548 "Sales Orders To Ship StatLines"
                         Caption = 'Selected Documents';
                         field("SOToShipStat_GTT.COUNT"; SOToShipStat_GTT.Count())
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the SOToShipStat_GTT.COUNT.';
                             Editable = false;
                         }
                     }
@@ -198,7 +250,9 @@ page 5232548 "Sales Orders To Ship StatLines"
                 Caption = 'Sales Order';
                 action("Show Order")
                 {
+                    ApplicationArea = All;
                     Caption = 'Show Order';
+                    Tooltip = 'Show Order';
                     Image = View;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -216,7 +270,9 @@ page 5232548 "Sales Orders To Ship StatLines"
                 }
                 action(Details)
                 {
+                    ApplicationArea = All;
                     Caption = 'Details';
+                    Tooltip = 'Details';
                     Image = ViewPage;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -237,7 +293,9 @@ page 5232548 "Sales Orders To Ship StatLines"
                 Caption = 'F&unctions';
                 action(Print)
                 {
+                    ApplicationArea = All;
                     Caption = 'Print';
+                    Tooltip = 'Print';
                     Image = Print;
                     Promoted = true;
                     PromotedCategory = Process;

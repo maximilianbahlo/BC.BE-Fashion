@@ -8,6 +8,7 @@ table 5407550 "Dynamic Attribute Assigned"
     {
         field(1; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -24,16 +25,19 @@ table 5407550 "Dynamic Attribute Assigned"
         }
         field(2; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
         field(3; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(4; "Dynamic Attribute Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dynamic Attribute Code';
             NotBlank = true;
             TableRelation = "Dynamic Attribute";
@@ -68,12 +72,14 @@ table 5407550 "Dynamic Attribute Assigned"
         }
         field(5; "Dynamic Attribute Value Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Dynamic Attribute Value Code';
             NotBlank = true;
             TableRelation = "Dynamic Attribute Value".Code WHERE("Dynamic Attribute Code" = FIELD("Dynamic Attribute Code"));
         }
         field(6; Description; Text[50])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407549),
                                                                  Code = FIELD("Dynamic Attribute Code"),
                                                                  "Code 2" = FIELD("Dynamic Attribute Value Code"),
@@ -86,6 +92,7 @@ table 5407550 "Dynamic Attribute Assigned"
         }
         field(7; "Dyn. Attribute Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407548),
                                                                  Code = FIELD("Dynamic Attribute Code"),
                                                                  "Line Type" = CONST("Table ID"),
@@ -96,6 +103,7 @@ table 5407550 "Dynamic Attribute Assigned"
         }
         field(8; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. 2';
 
             trigger OnLookup()

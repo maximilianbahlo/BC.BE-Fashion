@@ -14,19 +14,23 @@ table 5079262 "Order Correction Line"
     {
         field(1; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Order Correction Header";
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(10; Type; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Substitute,Cancel,New Shipment Date,,,,,Order Text';
             OptionMembers = Substitute,Cancel,"New Shipment Date",,,,,"Order Text";
@@ -45,6 +49,7 @@ table 5079262 "Order Correction Line"
         }
         field(11; "Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -78,6 +83,7 @@ table 5079262 "Order Correction Line"
         }
         field(12; Colour; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
@@ -90,6 +96,7 @@ table 5079262 "Order Correction Line"
         }
         field(13; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -101,6 +108,7 @@ table 5079262 "Order Correction Line"
         }
         field(14; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
 
@@ -112,6 +120,7 @@ table 5079262 "Order Correction Line"
         }
         field(15; "Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
 
@@ -132,6 +141,7 @@ table 5079262 "Order Correction Line"
         }
         field(16; "Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
@@ -141,6 +151,7 @@ table 5079262 "Order Correction Line"
         }
         field(20; "Substitute Item No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Item No.';
             TableRelation = Item;
 
@@ -169,6 +180,7 @@ table 5079262 "Order Correction Line"
         }
         field(21; "Substitute Colour"; Code[35])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Colour';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Substitute Item No."));
@@ -180,6 +192,7 @@ table 5079262 "Order Correction Line"
         }
         field(22; "Substitute Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Substitute Item No."));
 
@@ -190,6 +203,7 @@ table 5079262 "Order Correction Line"
         }
         field(23; "Substitute Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Substitute Size Run"));
 
@@ -200,6 +214,7 @@ table 5079262 "Order Correction Line"
         }
         field(25; "Substitute Variant Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Substitute Item No."));
 
@@ -220,6 +235,7 @@ table 5079262 "Order Correction Line"
         }
         field(26; "Substitute Colour Description"; Text[50])
         {
+
             CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Substitute Item No."),
                                                                                 "Colour Code" = FIELD("Substitute Colour")));
             Caption = 'Substitute Colour Description';
@@ -229,6 +245,7 @@ table 5079262 "Order Correction Line"
         }
         field(27; "New Shipment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'New Shipment Date';
 
             trigger OnValidate()
@@ -239,16 +256,19 @@ table 5079262 "Order Correction Line"
                 CorrectionDocument_LT.TestField(Type, CorrectionDocument_LT.Type::"New Shipment Date");
             end;
         }
-        field(30; Description; Text[50])
+        field(30; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(31; "Description 2"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(40; "Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
 
             trigger OnLookup()
@@ -281,6 +301,7 @@ table 5079262 "Order Correction Line"
         }
         field(41; "Substitute Item No. 2"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Item No. 2';
 
             trigger OnLookup()
@@ -311,8 +332,9 @@ table 5079262 "Order Correction Line"
                     Validate("Substitute Item No.", '');
             end;
         }
-        field(42; "Substitute Item Description"; Text[50])
+        field(42; "Substitute Item Description"; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Substitute Item Description';
         }
     }

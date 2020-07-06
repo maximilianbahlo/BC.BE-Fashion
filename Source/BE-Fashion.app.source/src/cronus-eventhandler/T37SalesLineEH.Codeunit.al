@@ -10,7 +10,7 @@ codeunit 5407826 T_37_SalesLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; RunTrigger: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -22,7 +22,7 @@ codeunit 5407826 T_37_SalesLine_EH
                 SalesLineFunctions_LC.SetModificationFieldsOnSalesLine_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
@@ -38,7 +38,7 @@ codeunit 5407826 T_37_SalesLine_EH
             end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -60,7 +60,7 @@ codeunit 5407826 T_37_SalesLine_EH
             end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
@@ -89,7 +89,7 @@ codeunit 5407826 T_37_SalesLine_EH
             end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterValidateEvent', 'Quantity', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Quantity', false, false)]
     local procedure OnAfterValidateQuantityEvent_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -112,7 +112,7 @@ codeunit 5407826 T_37_SalesLine_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnValidateNoOnBeforeUpdateDates', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnValidateNoOnBeforeUpdateDates', '', false, false)]
     local procedure OnValidateNoOnBeforeUpdateDates_FN(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -122,7 +122,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.CalcShipmentDate(SalesHeader, SalesLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterAssignHeaderValues', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterAssignHeaderValues', '', false, false)]
     local procedure OnAfterAssignHeaderValues_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -132,7 +132,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.AssignHeaderValues_FN(SalesLine, SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterValidateEvent', 'Shipment Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Shipment Date', false, false)]
     [Scope('OnPrem')]
     procedure OnAfterValidateShipmentDate_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
@@ -146,7 +146,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.CalcGrossSalesPriceForShipmentDate(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterValidateEvent', 'Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Type', false, false)]
     local procedure OnAfterValidateType_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
@@ -161,7 +161,7 @@ codeunit 5407826 T_37_SalesLine_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterValidateEvent', 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'No.', false, false)]
     local procedure OnAfterValidateNo_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
@@ -183,7 +183,7 @@ codeunit 5407826 T_37_SalesLine_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterValidateEvent', 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
@@ -201,7 +201,7 @@ codeunit 5407826 T_37_SalesLine_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterValidateEvent', 'Quantity', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Quantity', false, false)]
     local procedure OnAfterValidateQuantity_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
@@ -219,7 +219,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.ResetAmountLCY(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterValidateEvent', 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
     local procedure OnAfterValidateVariant_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
@@ -239,7 +239,7 @@ codeunit 5407826 T_37_SalesLine_EH
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterValidateEvent', 'Unit of Measure', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Unit of Measure', false, false)]
     local procedure OnAfterValidateUnitOfMeasureCode_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
@@ -249,7 +249,7 @@ codeunit 5407826 T_37_SalesLine_EH
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterUpdateAmounts', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterUpdateAmounts', '', false, false)]
     local procedure OnAfterUpdateAmounts_FN(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -264,7 +264,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.CalcRealizedGrossSalesPrice_FN(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterUpdateBaseAmounts', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterUpdateBaseAmounts', '', false, false)]
     local procedure OnAfterUpdateBaseAmounts_FN(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -273,7 +273,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.CalcAmountLCY(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterAssignItemUOM', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterAssignItemUOM', '', false, false)]
     local procedure OnAfterAssignItemUOM_FN(var SalesLine: Record "Sales Line"; Item: Record Item; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -283,7 +283,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.GetWeights_FN(SalesLine, Item);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterInitOutstandingAmount', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterInitOutstandingAmount', '', false, false)]
     local procedure OnAfterInitOutstandingAmount_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; Currency: Record Currency)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -293,7 +293,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.InitOutstandingAmount_FN(SalesLine, Currency);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterCopyFromItem', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterCopyFromItem', '', false, false)]
     local procedure OnAfterCopyFromItem_FN(var SalesLine: Record "Sales Line"; Item: Record Item; CurrentFieldNo: Integer)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -310,7 +310,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.CallSetIsInnerCompanyPosting(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnUpdateUnitPriceOnBeforeFindPrice', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnUpdateUnitPriceOnBeforeFindPrice', '', false, false)]
     local procedure OnUpdateUnitPriceOnBeforeFindPrice_FN(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -320,7 +320,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.GetUnitPriceForReturnOrder(SalesLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnBeforeGetUnitCost', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeGetUnitCost', '', false, false)]
     local procedure OnBeforeGetUnitCost_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -330,7 +330,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.GetUnitCost_FN(SalesLine, 0, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnBeforeUpdateDates', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeUpdateDates', '', false, false)]
     local procedure OnBeforeUpdateDates_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
@@ -340,7 +340,7 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC.SkipUpdateDates(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 37, 'OnAfterCreateDimTableIDs', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterCreateDimTableIDs', '', false, false)]
     local procedure OnAfterCreateDimTableIDs_FN(var SalesLine: Record "Sales Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";

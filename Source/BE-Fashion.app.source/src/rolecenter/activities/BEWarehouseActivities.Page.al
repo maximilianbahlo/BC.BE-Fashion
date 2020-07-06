@@ -16,16 +16,19 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Orders & Advices';
                 field("Purchase Orders"; "Purchase Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
                 field(Advices; Advices)
                 {
+                    ApplicationArea = All;
                 }
 
                 actions
                 {
                     action("New Advic")
                     {
+                        ApplicationArea = All;
                         Caption = 'New Advic';
                         RunObject = Page Advice;
                         RunPageMode = Create;
@@ -37,6 +40,7 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Warehouse Receipt';
                 field("Whse. Receipt Documents"; "Whse. Receipt Documents")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Warehouse Receipts";
                 }
             }
@@ -45,6 +49,7 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Warehouse Shipment';
                 field("Whse. Shipments Documents"; "Whse. Shipments Documents")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                 }
             }
@@ -53,14 +58,17 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Transfers';
                 field("From Transfer Orders"; "From Transfer Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
                 field("To Transfer Orders"; "To Transfer Orders")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
                 field("Whse. Activities"; "Whse. Activities")
                 {
+                    ApplicationArea = All;
                     DrillDownPageID = "Warehouse Movements";
                 }
 
@@ -68,12 +76,14 @@ page 5232653 "BE.Warehouse Activities"
                 {
                     action(NewTransfer)
                     {
+                        ApplicationArea = All;
                         Caption = 'New Transfer Document';
                         RunObject = Page "Transfer Order";
                         RunPageMode = Create;
                     }
                     action(NewAcitivity)
                     {
+                        ApplicationArea = All;
                         Caption = 'New Activity Document';
                         RunObject = Page "Warehouse Movement";
                         RunPageMode = Create;

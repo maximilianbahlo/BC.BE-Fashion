@@ -7,6 +7,7 @@ table 5079236 "Rounded Prices Line"
     {
         field(1; "Rounded Price Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Rounded Price Code';
             TableRelation = "Rounded Prices Header".Code;
             //This property is currently not supported
@@ -15,16 +16,19 @@ table 5079236 "Rounded Prices Line"
         }
         field(2; "Line No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; "Price To"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Price To';
         }
         field(5; "Price On Label"; Decimal)
         {
+            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Price On Label';
         }

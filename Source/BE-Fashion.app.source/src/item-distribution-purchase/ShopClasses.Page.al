@@ -14,21 +14,31 @@ page 5079266 "Shop Classes"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Sequence; Sequence)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sequence.';
                 }
                 field("Default Turnover Distrib. %"; "Default Turnover Distrib. %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Default Turnover Distrib. %.';
                     Editable = (NOT ShareVisible_G);
                     Enabled = (NOT ShareVisible_G);
                     Visible = (NOT ShareVisible_G);
                 }
                 field("Share of Branches %"; "Share of Branches %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Share of Branches %.';
                     Editable = ShareVisible_G;
                     Enabled = ShareVisible_G;
                     Visible = ShareVisible_G;
@@ -40,6 +50,8 @@ page 5079266 "Shop Classes"
                 }
                 field("Share Total %"; "Share Total %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Share Total %.';
                     DrillDown = false;
                     Lookup = false;
                     Visible = ShareVisible_G;

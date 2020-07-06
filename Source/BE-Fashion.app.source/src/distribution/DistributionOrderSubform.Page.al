@@ -19,46 +19,66 @@ page 5079294 "Distribution Order Subform"
                 ShowCaption = false;
                 field("Line Type"; "Line Type")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Attached to"; "Attached to")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No. where this line is attached to.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Description 2"; "Description 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description 2.';
                 }
                 field("Item No."; "Item No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Order Created"; "Order Created")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Created.';
                     Editable = false;
                 }
                 field("Order No."; "Order No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order No.';
                     Editable = OrderNoEditable_G;
                 }
                 field(Lot; Lot)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot.';
                     Editable = LotEditable_G;
                     Visible = LotVisible_G;
                 }
                 field("Lot Quantity"; "Lot Quantity")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Lot Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = LotEditable_G;
@@ -71,10 +91,14 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Field1Editable_G;
                     Style = Strong;
@@ -84,6 +108,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 2"; "Field 2")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Field2Editable_G;
                     Style = Strong;
@@ -93,6 +119,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 3"; "Field 3")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Field3Editable_G;
                     Style = Strong;
@@ -102,6 +130,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 4"; "Field 4")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Field4Editable_G;
                     Style = Strong;
@@ -111,6 +141,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 5"; "Field 5")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Field5Editable_G;
                     Style = Strong;
@@ -120,6 +152,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 6"; "Field 6")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Field6Editable_G;
                     Style = Strong;
@@ -129,6 +163,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 7"; "Field 7")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Field7Editable_G;
                     Style = Strong;
@@ -138,6 +174,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 8"; "Field 8")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Field8Editable_G;
                     Style = Strong;
@@ -147,6 +185,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 9"; "Field 9")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Field9Editable_G;
                     Style = Strong;
@@ -156,6 +196,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 10"; "Field 10")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Field10Editable_G;
                     Style = Strong;
@@ -165,6 +207,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 11"; "Field 11")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Field11Editable_G;
                     Style = Strong;
@@ -174,6 +218,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 12"; "Field 12")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Field12Editable_G;
                     Style = Strong;
@@ -183,6 +229,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 13"; "Field 13")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Field13Editable_G;
                     Style = Strong;
@@ -192,6 +240,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 14"; "Field 14")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Field14Editable_G;
                     Style = Strong;
@@ -201,6 +251,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 15"; "Field 15")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Field15Editable_G;
                     Style = Strong;
@@ -210,6 +262,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 16"; "Field 16")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Field16Editable_G;
                     Style = Strong;
@@ -219,6 +273,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 17"; "Field 17")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Field17Editable_G;
                     Style = Strong;
@@ -228,6 +284,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 18"; "Field 18")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Field18Editable_G;
                     Style = Strong;
@@ -237,6 +295,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 19"; "Field 19")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Field19Editable_G;
                     Style = Strong;
@@ -246,6 +306,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 20"; "Field 20")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Field20Editable_G;
                     Style = Strong;
@@ -255,6 +317,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 21"; "Field 21")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Field21Editable_G;
                     Style = Strong;
@@ -264,6 +328,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 22"; "Field 22")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Field22Editable_G;
                     Style = Strong;
@@ -273,6 +339,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 23"; "Field 23")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Field23Editable_G;
                     Style = Strong;
@@ -282,6 +350,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 24"; "Field 24")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Field24Editable_G;
                     Style = Strong;
@@ -291,6 +361,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 25"; "Field 25")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Field25Editable_G;
                     Style = Strong;
@@ -300,6 +372,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 26"; "Field 26")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Field26Editable_G;
                     Style = Strong;
@@ -309,6 +383,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 27"; "Field 27")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Field27Editable_G;
                     Style = Strong;
@@ -318,6 +394,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 28"; "Field 28")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Field28Editable_G;
                     Style = Strong;
@@ -327,6 +405,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 29"; "Field 29")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Field29Editable_G;
                     Style = Strong;
@@ -336,6 +416,8 @@ page 5079294 "Distribution Order Subform"
                 }
                 field("Field 30"; "Field 30")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Field30Editable_G;
                     Style = Strong;

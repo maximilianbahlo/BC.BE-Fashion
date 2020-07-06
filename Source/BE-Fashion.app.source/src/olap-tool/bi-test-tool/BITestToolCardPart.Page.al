@@ -23,12 +23,14 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Menge';
                         field("NAV Sale Quantity"; "NAV Sale Quantity")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Sale Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleQuantity_G;
                         }
                         field("BI Sale Quantity"; "BI Sale Quantity")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Sale Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleQuantity_G;
@@ -39,12 +41,14 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Wert EP';
                         field("NAV Sale Cost Amount"; "NAV Sale Cost Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Sale Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleCostAmount_G;
                         }
                         field("BI Sale Cost Amount"; "BI Sale Cost Amount")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleCostAmount_G;
                         }
@@ -54,12 +58,14 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Wert VK';
                         field("NAV Sale Gross Amount"; "NAV Sale Gross Amount")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Sale Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleGrossValue_G;
                         }
                         field("BI Sale Gross Amount"; "BI Sale Gross Amount")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleGrossValue_G;
                         }
@@ -69,12 +75,14 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Spanne';
                         field("NAV Sale Margin"; "NAV Sale Margin")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Sale Margin';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleMargin_G;
                         }
                         field("BI Sale Margin"; "BI Sale Margin")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleMargin_G;
                         }
@@ -84,12 +92,14 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'DVK';
                         field("NAV Sale Average Gross Price"; "NAV Sale Average Gross Price")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Sale Average Gross Price';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleAvgGrossPrice_G;
                         }
                         field("BI Sale Average Gross Price"; "BI Sale Average Gross Price")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleAvgGrossPrice_G;
                         }
@@ -99,12 +109,14 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Rabatt';
                         field("NAV Sale Disc Amount Gross"; "NAV Sale Disc Amount Gross")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Sale Disc Amount Gross';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleDiscAmountGross_G;
                         }
                         field("BI Sale Disc Amount Gross"; "BI Sale Disc Amount Gross")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleDiscAmountGross_G;
                         }
@@ -122,12 +134,14 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Menge (inkl. Rückgabe)';
                         field("NAV Purch Quantity Incl CrMemo"; "NAV Purch Quantity Incl CrMemo")
                         {
+                            ApplicationArea = All;
                             Caption = 'NAV Purch Quantity Incl CrMemo';
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchQuantityInclCrMemo_G;
                         }
                         field("BI Purch Quantity Incl CrMemo"; "BI Purch Quantity Incl CrMemo")
                         {
+                            ApplicationArea = All;
                             Caption = 'BI Purch Quantity Incl CrMemo';
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchQuantityInclCrMemo_G;
@@ -138,11 +152,13 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Wert EP (inkl. Rückgabe)';
                         field("NAV Purch Cost Amt Incl CrMemo"; "NAV Purch Cost Amt Incl CrMemo")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchCostAmtInclCrMemo_G;
                         }
                         field("BI Purch Cost Amt Incl CrMemo"; "BI Purch Cost Amt Incl CrMemo")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchCostAmtInclCrMemo_G;
                         }
@@ -152,11 +168,13 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Wert VK (inkl. Rückgabe)';
                         field("NAV Purch Gross Value Incl CrM"; "NAV Purch Gross Value Incl CrM")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchGrossValueInclCrMemo_G;
                         }
                         field("BI Purch Gross Value Incl CrM"; "BI Purch Gross Value Incl CrM")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchGrossValueInclCrMemo_G;
                         }
@@ -166,11 +184,13 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Spanne (inkl. Rückgabe)';
                         field("NAV Purch Margin Sale Incl CrM"; "NAV Purch Margin Sale Incl CrM")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchMarginInclCrMemo_G;
                         }
                         field("BI Purch Margin Sale Incl CrM"; "BI Purch Margin Sale Incl CrM")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchMarginInclCrMemo_G;
                         }
@@ -180,11 +200,13 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Menge (inkl. Umlagerung)';
                         field("NAV Purch Quantity Incl Trans"; "NAV Purch Quantity Incl Trans")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchQuantityInclTrans_G;
                         }
                         field("BI Purch Quantity Incl Trans"; "BI Purch Quantity Incl Trans")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchQuantityInclTrans_G;
                         }
@@ -194,11 +216,13 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Wert EP (inkl. Umlagerung)';
                         field("NAV Purch Cost Amt Incl Trans"; "NAV Purch Cost Amt Incl Trans")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchCostAmtInclTrans_G;
                         }
                         field("BI Purch Cost Amt Incl Trans"; "BI Purch Cost Amt Incl Trans")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchCostAmtInclTrans_G;
                         }
@@ -208,11 +232,13 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Wert VK (inkl. Umlagerung)';
                         field("NAV Purch Gross Value Incl Tra"; "NAV Purch Gross Value Incl Tra")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchGrossValueInclTrans_G;
                         }
                         field("BI Purch Gross Value Incl Tra"; "BI Purch Gross Value Incl Tra")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchGrossValueInclTrans_G;
                         }
@@ -222,11 +248,13 @@ page 5407617 "BI Test Tool CardPart"
                         Caption = 'Spanne (inkl. Umlagerung)';
                         field("NAV Purch Margin Sale Incl Tra"; "NAV Purch Margin Sale Incl Tra")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchMarginInclTrans_G;
                         }
                         field("BI Purch Margin Sale Incl Tra"; "BI Purch Margin Sale Incl Tra")
                         {
+                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchMarginInclTrans_G;
                         }

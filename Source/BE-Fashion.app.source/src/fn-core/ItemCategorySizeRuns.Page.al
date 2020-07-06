@@ -14,13 +14,19 @@ page 5079210 "Item Category Size Runs"
                 ShowCaption = false;
                 field("Item Category Code"; "Item Category Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field("Description Size Run"; "Description Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Description.';
                     Caption = 'Description Size Run';
                 }
             }
@@ -29,10 +35,12 @@ page 5079210 "Item Category Size Runs"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1117300000; Notes)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
         }

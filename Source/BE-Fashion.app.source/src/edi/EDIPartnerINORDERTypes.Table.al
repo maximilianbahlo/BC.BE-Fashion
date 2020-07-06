@@ -7,35 +7,42 @@ table 5407721 "EDI Partner IN ORDER Types"
     {
         field(1; "EDI Partner Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             NotBlank = true;
             TableRelation = "EDI Partner".Code;
         }
         field(2; "Order Type IN ORDERS"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Type IN ORDERS';
             NotBlank = true;
         }
         field(3; "Order Type (variable)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(4; "Transfer Customer"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Transfer Customer';
         }
         field(5; "Preorder Order Type (variable)"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Preorder Order Type (variable)';
             TableRelation = "Order Type".Code WHERE(Type = CONST(Sale));
         }
         field(6; "Preorder Date Calculation"; DateFormula)
         {
+            DataClassification = CustomerContent;
             Caption = 'Preorder Date Calculation';
         }
         field(11; "No Sales Order Relase"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'No Sales Order Relase';
         }
     }

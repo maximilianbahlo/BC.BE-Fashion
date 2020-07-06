@@ -16,15 +16,21 @@ page 5138656 "Scenario Dimension Line"
                 ShowCaption = false;
                 field("Dimension Code"; "Dimension Code")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dimension Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                     Editable = false;
                 }
                 field(Active; Active)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Active.';
 
                     trigger OnValidate()
                     begin
@@ -33,10 +39,14 @@ page 5138656 "Scenario Dimension Line"
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field(Weight; Weight)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Weight.';
                     Editable = WeightEditable;
 
                     trigger OnValidate()
@@ -46,6 +56,8 @@ page 5138656 "Scenario Dimension Line"
                 }
                 field(Percentage; Percentage)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Percentage.';
                     Editable = PercentageEditable;
 
                     trigger OnValidate()
@@ -55,6 +67,8 @@ page 5138656 "Scenario Dimension Line"
                 }
                 field("Avg. Price"; "Avg. Price")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Avg. Price.';
                     Editable = "Avg. PriceEditable";
                     Visible = "Avg. PriceVisible";
                 }
@@ -68,7 +82,9 @@ page 5138656 "Scenario Dimension Line"
         {
             action(SelectAllLines)
             {
+                ApplicationArea = All;
                 Caption = 'Alles auswählen';
+                Tooltip = 'Alles auswählen';
                 Image = AllLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -81,7 +97,9 @@ page 5138656 "Scenario Dimension Line"
             }
             action(SelectMarkedLines)
             {
-                Caption = 'Markierte auswählen';
+                ApplicationArea = All;
+                Caption = 'Select marked lines';
+                Tooltip = 'Melect marked lines';
                 Image = Allocations;
                 Promoted = true;
                 PromotedCategory = Process;

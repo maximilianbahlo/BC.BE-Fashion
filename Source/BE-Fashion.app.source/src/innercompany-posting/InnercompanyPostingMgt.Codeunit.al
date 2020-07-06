@@ -45,7 +45,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
 
         //es dürfen nicht beide Lagerorte "Transfer with Invoice" haben
         //möglich über Umlagerung, kein Sales
-        if (SourceLocation_PT."Transfer with Invoice/Cr. Memo" and TargetLocation_PT."Transfer with Invoice/Cr. Memo") and  
+        if (SourceLocation_PT."Transfer with Invoice/Cr. Memo" and TargetLocation_PT."Transfer with Invoice/Cr. Memo") and
           (SourceLocation_PT."Country/Region Code" = TargetLocation_PT."Country/Region Code") then
             exit(false);
 
@@ -310,7 +310,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
             PostAsInvoiceSalesHeader_PT."Ship-to County" := SalesHeader_PT."Ship-to County";
             PostAsInvoiceSalesHeader_PT."Ship-to Country/Region Code" := SalesHeader_PT."Ship-to Country/Region Code";
             PostAsInvoiceSalesHeader_PT."Source Type" := Database::"Sales Header";
-            PostAsInvoiceSalesHeader_PT."Source Subtype" := SalesHeader_PT."Document Type";
+            PostAsInvoiceSalesHeader_PT."Source Subtype" := SalesHeader_PT."Document Type".AsInteger();
             PostAsInvoiceSalesHeader_PT."Source No." := SalesHeader_PT."No.";
             PostAsInvoiceSalesHeader_PT.Modify();
 
@@ -337,7 +337,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
             PostAsInvoicePurchHeader_PT.Validate("Location Code", SalesHeader_PT."Transfer Cust. Location Code");
 
             PostAsInvoicePurchHeader_PT."Source Type" := Database::"Sales Header";
-            PostAsInvoicePurchHeader_PT."Source Subtype" := SalesHeader_PT."Document Type";
+            PostAsInvoicePurchHeader_PT."Source Subtype" := SalesHeader_PT."Document Type".AsInteger();
             PostAsInvoicePurchHeader_PT."Source No." := SalesHeader_PT."No.";
             PostAsInvoicePurchHeader_PT.Modify();
             HeaderCreated_P := true;
@@ -385,7 +385,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
         PostAsInvoiceSalesLine_PT.Validate("Line Discount %", SalesLine_PT."Line Discount %");
         PostAsInvoiceSalesLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
         PostAsInvoiceSalesLine_PT."Source Type" := Database::"Sales Line";
-        PostAsInvoiceSalesLine_PT."Source Subtype" := SalesLine_PT."Document Type";
+        PostAsInvoiceSalesLine_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
         PostAsInvoiceSalesLine_PT."Source No." := SalesLine_PT."Document No.";
         PostAsInvoiceSalesLine_PT."Source Line No." := SalesLine_PT."Line No.";
         PostAsInvoiceSalesLine_PT.Modify();
@@ -430,7 +430,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
         PostAsInvoicePurchLine_PT.Validate("Line Discount %", SalesLine_PT."Line Discount %");
         PostAsInvoicePurchLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
         PostAsInvoicePurchLine_PT."Source Type" := Database::"Sales Line";
-        PostAsInvoicePurchLine_PT."Source Subtype" := SalesLine_PT."Document Type";
+        PostAsInvoicePurchLine_PT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
         PostAsInvoicePurchLine_PT."Source No." := SalesLine_PT."Document No.";
         PostAsInvoicePurchLine_PT."Source Line No." := SalesLine_PT."Line No.";
         PostAsInvoicePurchLine_PT.Modify();

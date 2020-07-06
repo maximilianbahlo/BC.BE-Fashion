@@ -8,7 +8,7 @@ codeunit 5232614 T_5878_PhysInvtRecordLine_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5878, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert_FN(var Rec: Record "Phys. Invt. Record Line"; RunTrigger: Boolean)
     var
         PhysInvtRecordLineFunc_LC: Codeunit "Phys. Invt. Record Line Func.";
@@ -18,7 +18,7 @@ codeunit 5232614 T_5878_PhysInvtRecordLine_EH
             PhysInvtRecordLineFunc_LC.OnBeforeInsert_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5878, 'OnValidateItemNoOnAfterInitFromTempRecord', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", 'OnValidateItemNoOnAfterInitFromTempRecord', '', false, false)]
     local procedure OnValidateItemNoOnAfterInitFromTempRecord(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"; TempPhysInvtRecordLine: Record "Phys. Invt. Record Line" temporary)
     var
         PhysInvtRecordLineFunc_LC: Codeunit "Phys. Invt. Record Line Func.";
@@ -27,7 +27,7 @@ codeunit 5232614 T_5878_PhysInvtRecordLine_EH
         PhysInvtRecordLineFunc_LC.OnValidateItemNoOnAfterInitFromTempRecord_FN(PhysInvtRecordLine, TempPhysInvtRecordLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5878, 'OnAfterValidateEvent', 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", 'OnAfterValidateEvent', 'Item No.', false, false)]
     local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Record Line"; var xRec: Record "Phys. Invt. Record Line"; CurrFieldNo: Integer)
     var
         PhysInvtRecordLineFunc_LC: Codeunit "Phys. Invt. Record Line Func.";
@@ -36,7 +36,7 @@ codeunit 5232614 T_5878_PhysInvtRecordLine_EH
         PhysInvtRecordLineFunc_LC.OnAfterValidateItemNo_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5878, 'OnAfterValidateEvent', 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
     local procedure OnAfterValidateVariantCode_FN(var Rec: Record "Phys. Invt. Record Line"; var xRec: Record "Phys. Invt. Record Line"; CurrFieldNo: Integer)
     var
         PhysInvtRecordLineFunc_LC: Codeunit "Phys. Invt. Record Line Func.";

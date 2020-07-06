@@ -8,7 +8,7 @@ codeunit 5407754 C_7307_WhseActivityRegister_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnBeforeWhseJnlRegisterLine', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Register", 'OnBeforeWhseJnlRegisterLine', '', false, false)]
     local procedure OnBeforeWhseJnlRegisterLine_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
     var
         WhseJnlLineFunctions_LC: Codeunit "Whse.-Jnl.-Line Functions";
@@ -16,7 +16,7 @@ codeunit 5407754 C_7307_WhseActivityRegister_EH
         WhseJnlLineFunctions_LC.OnBeforeWhseJnlRegisterLine_FN(WarehouseJournalLine, WarehouseActivityLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnAfterCreateRegActivHeader', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Register", 'OnAfterCreateRegActivHeader', '', false, false)]
     local procedure OnAfterCreateRegActivHeader_FN(var WarehouseActivityHeader: Record "Warehouse Activity Header")
     var
         RegWhseActReqFunctions_LC: Codeunit "Reg. Whse. Act. Req. Functions";

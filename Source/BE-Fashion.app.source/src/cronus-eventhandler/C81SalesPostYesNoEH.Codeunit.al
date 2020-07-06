@@ -11,7 +11,7 @@ codeunit 5407838 C_81_SalesPostYesNo_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 81, 'OnBeforeConfirmSalesPost', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", 'OnBeforeConfirmSalesPost', '', false, false)]
     local procedure OnBeforeConfirmSalesPost_FN(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean)
     var
         SalesPostYesNoFunctions_LC: Codeunit "Sales-PostYesNo Functions";

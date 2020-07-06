@@ -12,6 +12,8 @@ page 5138704 "Copy Values"
                 Caption = 'General';
                 field("From Column"; FromColumn)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the From Column.';
                     Caption = 'Copy from Column:';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -30,6 +32,8 @@ page 5138704 "Copy Values"
                 }
                 field("To Column"; ToColumn)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the To Column.';
                     Caption = 'Copy to Column:';
 
                     trigger OnLookup(var Text: Text): Boolean

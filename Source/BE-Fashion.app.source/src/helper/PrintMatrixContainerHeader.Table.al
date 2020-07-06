@@ -6,341 +6,450 @@ table 5079412 "Print Matrix Container Header"
     {
         field(1; "Entry No."; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; "Document Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Type';
             OptionCaption = 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Shipment';
             OptionMembers = Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order",Shipment;
         }
         field(3; "Document No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(4; DocInfoPageCaption; Text[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Page';
         }
         field(5; DocInfoDocument_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Caption of Document';
         }
         field(6; DocInfoNo_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Caption of Document No.';
         }
         field(9; DocInfoCurrency; Text[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Currency';
         }
         field(10; DocInfoPaymentTerms_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(11; DocInfoPaymentTerms; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(12; DocInfoShipmentMethod_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(13; DocInfoShipmentMethod; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(14; DocInfoDocumentDate; Text[20])
         {
+            DataClassification = CustomerContent;
         }
         field(15; DocInfoVAT_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Caption for UST ID No. Receiver';
         }
         field(16; DocInfoVAT; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'UST ID No. Receiver';
         }
         field(17; DocInfoShipAgentName_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
         }
-        field(18; DocInfoShipAgentName; Text[30])
+        field(18; DocInfoShipAgentName; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(19; DocInfoDocumentDate_Caption; Text[20])
         {
+            DataClassification = CustomerContent;
         }
         field(20; DocInfoSalesAgentName_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
         }
-        field(21; DocInfoSalesAgentName; Text[30])
+        field(21; DocInfoSalesAgentName; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(22; DocInfoYourReference_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
         }
-        field(23; DocInfoYourReference; Text[30])
+        field(23; DocInfoYourReference; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(101; BuyFromSellToAdr_1; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(102; BuyFromSellToAdr_2; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(103; BuyFromSellToAdr_3; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(104; BuyFromSellToAdr_4; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(105; BuyFromSellToAdr_5; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(106; BuyFromSellToAdr_6; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(107; BuyFromSellToAdr_7; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(108; BuyFromSellToAdr_8; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(109; BuyFromSellToNo; Code[20])
         {
+            DataClassification = CustomerContent;
         }
         field(110; BuyFromSellToNo_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(111; PayToBillToAdr_1; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(112; PayToBillToAdr_2; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(113; PayToBillToAdr_3; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(114; PayToBillToAdr_4; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(115; PayToBillToAdr_5; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(116; PayToBillToAdr_6; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(117; PayToBillToAdr_7; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(118; PayToBillToAdr_8; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(119; PayToBillToNo; Code[20])
         {
+            DataClassification = CustomerContent;
         }
         field(120; PayToBillToNo_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(121; ShipToAdr_1; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(122; ShipToAdr_2; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(123; ShipToAdr_3; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(124; ShipToAdr_4; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(125; ShipToAdr_5; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(126; ShipToAdr_6; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(127; ShipToAdr_7; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(128; ShipToAdr_8; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(129; ShipToNo; Code[20])
         {
+            DataClassification = CustomerContent;
         }
         field(130; ShipToNo_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(201; CompanyAdr_1; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(202; CompanyAdr_2; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(203; CompanyAdr_3; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(204; CompanyAdr_4; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(205; CompanyAdr_5; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(206; CompanyAdr_6; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(207; CompanyAdr_7; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(208; CompanyAdr_8; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(209; CompanyPhone; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(210; CompanyPhone_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(211; CompanyFax; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(212; CompanyFax_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(213; CompanyVAT; Text[20])
         {
+            DataClassification = CustomerContent;
         }
         field(214; CompanyVAT_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
         }
-        field(215; CompanyBankName; Text[50])
+        field(215; CompanyBankName; Text[100])
         {
+            DataClassification = CustomerContent;
         }
         field(216; CompanyBankName_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(217; CompanyBankAccNo; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(218; CompanyBankAccNo_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(219; CompanyBankBranchNo; Text[20])
         {
+            DataClassification = CustomerContent;
         }
         field(220; CompanyBankBranchNo_Caption; Text[50])
         {
+            DataClassification = CustomerContent;
         }
         field(221; CompanyCEO_1; Text[1])
         {
+            DataClassification = CustomerContent;
         }
         field(222; CompanyCEO_2; Text[1])
         {
+            DataClassification = CustomerContent;
         }
         field(223; CompanyCEO_3; Text[1])
         {
+            DataClassification = CustomerContent;
         }
         field(224; CompanyCEO_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(225; CompanyPicture; BLOB)
         {
+            DataClassification = CustomerContent;
         }
-        field(226; CompanyHomePage; Text[30])
+        field(226; CompanyHomePage; Text[80])
         {
+            DataClassification = CustomerContent;
         }
         field(227; CompanyHomePage_Caption; Text[30])
         {
+            DataClassification = CustomerContent;
         }
-        field(228; "CompanyE-Mail"; Text[30])
+        field(228; "CompanyE-Mail"; Text[80])
         {
+            DataClassification = CustomerContent;
         }
         field(229; "CompanyE-Mail_Caption"; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(301; AdditionalInformation_1; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(302; AdditionalInformation_2; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(303; AdditionalInformation_3; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(304; AdditionalInformation_4; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(305; AdditionalInformation_5; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(306; AdditionalInformation_6; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(307; AdditionalInformation_7; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(308; AdditionalInformation_8; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(309; AdditionalInformation_9; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(310; AdditionalInformation_10; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(311; AdditionalInformation_11; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(312; AdditionalInformation_12; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(313; AdditionalInformation_13; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(314; AdditionalInformation_14; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(315; AdditionalInformation_15; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(316; AdditionalInformation_16; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(317; AdditionalInformation_17; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(318; AdditionalInformation_18; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(319; AdditionalInformation_19; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(320; AdditionalInformation_20; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(321; AdditionalInformation_21; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(322; AdditionalInformation_22; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(323; AdditionalInformation_23; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(324; AdditionalInformation_24; Text[30])
         {
+            DataClassification = CustomerContent;
         }
         field(351; AdditionalInformation_Date_1; Date)
         {
+            DataClassification = CustomerContent;
         }
         field(352; AdditionalInformation_Date_2; Date)
         {
+            DataClassification = CustomerContent;
         }
         field(353; AdditionalInformation_Date_3; Date)
         {
+            DataClassification = CustomerContent;
         }
         field(354; AdditionalInformation_Date_4; Date)
         {
+            DataClassification = CustomerContent;
         }
         field(355; AdditionalInformation_Date_5; Date)
         {
+            DataClassification = CustomerContent;
         }
     }
 

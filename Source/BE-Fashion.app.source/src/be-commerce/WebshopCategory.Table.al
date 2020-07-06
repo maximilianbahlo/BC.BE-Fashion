@@ -10,11 +10,13 @@ table 5407546 "Webshop Category"
     {
         field(1; "Webshop Channel Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
             TableRelation = "Webshop Channel".Code;
         }
         field(2; "Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
 
@@ -25,6 +27,7 @@ table 5407546 "Webshop Category"
         }
         field(3; "Parent Category Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Parent Category Code';
             TableRelation = "Webshop Category".Code WHERE("Webshop Channel Code" = FIELD("Webshop Channel Code"));
 
@@ -44,31 +47,38 @@ table 5407546 "Webshop Category"
         }
         field(6; Active; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Active';
         }
         field(7; Path; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Path';
             Editable = false;
         }
         field(8; Level; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Level';
         }
         field(9; "Lowest Level"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Lowest Level';
         }
         field(10; Hidden; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Hidden';
         }
         field(14; "Show Code"; Text[30])
         {
+            DataClassification = CustomerContent;
             Caption = 'Show Code';
         }
         field(18; "Assignment Count"; Integer)
         {
+
             BlankZero = true;
             CalcFormula = Count ("Webshop Category Assigned" WHERE("Webshop Category Code" = FIELD(Code),
                                                                    "Webshop Channel Code" = FIELD("Webshop Channel Code")));
@@ -79,6 +89,7 @@ table 5407546 "Webshop Category"
         }
         field(19; Description; Text[50])
         {
+
             CalcFormula = Lookup ("Table Translation".Text WHERE("Table ID" = CONST(5407546),
                                                                  Code = FIELD("Webshop Channel Code"),
                                                                  "Code 2" = FIELD(Code),
@@ -91,18 +102,22 @@ table 5407546 "Webshop Category"
         }
         field(20; "Meta Title"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Meta Title';
         }
         field(21; "Meta Description"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Meta Description';
         }
         field(22; "Meta Tags"; Text[250])
         {
+            DataClassification = CustomerContent;
             Caption = 'Meta Tags';
         }
         field(23; "Sorting Key"; Code[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Sorting Key';
             Editable = false;
         }

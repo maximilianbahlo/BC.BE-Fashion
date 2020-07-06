@@ -31,7 +31,7 @@ codeunit 5079407 "Item Journal Line Functions"
             BEWarehouseSetup_LT.Get();
             if BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then begin
                 "Whse. Source Type" := Database::"Sales Line";
-                "Whse. Source Subtype" := SalesLine_PT."Document Type";
+                "Whse. Source Subtype" := SalesLine_PT."Document Type".AsInteger();
                 "Whse. Source No." := SalesLine_PT."Document No.";
                 "Whse. Source Line No." := SalesLine_PT."Line No.";
                 "Whse. Source Subline No." := 0;
@@ -101,7 +101,7 @@ codeunit 5079407 "Item Journal Line Functions"
             BEWarehouseSetup_LT.Get();
             if BEWarehouseSetup_LT."Fashion Whse. Entry Posting" then begin
                 "Whse. Source Type" := Database::"Purchase Line";
-                "Whse. Source Subtype" := PurchLine_PT."Document Type";
+                "Whse. Source Subtype" := PurchLine_PT."Document Type".AsInteger();
                 "Whse. Source No." := PurchLine_PT."Document No.";
                 "Whse. Source Line No." := PurchLine_PT."Line No.";
                 "Whse. Source Subline No." := 0;
@@ -623,10 +623,10 @@ codeunit 5079407 "Item Journal Line Functions"
                 exit;
             // ... beterna BL 30.07.2018
 
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2, "Item No.", "Variant Code", "Location Code", "Posting Date"));
+            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Location Code", "Posting Date"));
 
             if "Entry Type" = "Entry Type"::Transfer then
-                Validate("New Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2, "Item No.", "Variant Code", "New Location Code", "Posting Date"));
+                Validate("New Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "New Location Code", "Posting Date"));
         end;
     end;
 
@@ -665,11 +665,10 @@ codeunit 5079407 "Item Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure ValidateVariantCode_FN(var ItemJnlLine_PT: Record "Item Journal Line"; VariantCode2_P: Code[10]; IsHandled_P: Boolean);
+    procedure ValidateVariantCode(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
-        // beterna CLI 30.10.19 aus Report 5899 Calculate Inventory Values Fkt. InsertItemJnlLine
-        ItemJnlLine_PT.Validate("Variant Code", VariantCode2_P);
-        IsHandled_P := true;
+        // beterna CLI 30.10.19
+        ItemJnlLine_PT.Validate("Variant Code");
     end;
 
     [Scope('OnPrem')]

@@ -14,12 +14,18 @@ page 5079222 "Vendor Oversizes"
                 ShowCaption = false;
                 field("Size Run"; "Size Run")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
                 }
                 field(Size; Size)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
                 }
                 field("Oversize Charge %"; "Oversize Charge %")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Oversize Charge Percentage.';
                 }
             }
         }
@@ -27,10 +33,12 @@ page 5079222 "Vendor Oversizes"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

@@ -91,7 +91,13 @@ codeunit 5981 "Service-Post (Yes/No)"
         TempServLine: Record "Service Line" temporary;
         GenJnlPostPreview: Codeunit "Gen. Jnl.-Post Preview";
         ServicePostYesNo: Codeunit "Service-Post (Yes/No)";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePreviewDocument(ServHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         BindSubscription(ServicePostYesNo);
         ServicePostYesNo.SetPreviewContext(ServHeader);
         GenJnlPostPreview.Preview(ServicePostYesNo, TempServLine);
@@ -113,7 +119,7 @@ codeunit 5981 "Service-Post (Yes/No)"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterConfirmPost(ServiceHeader: Record "Service Header"; Ship: Boolean; Consume: Boolean; Invoice: Boolean)
+    local procedure OnAfterConfirmPost(var ServiceHeader: Record "Service Header"; Ship: Boolean; Consume: Boolean; Invoice: Boolean)
     begin
     end;
 
@@ -144,6 +150,11 @@ codeunit 5981 "Service-Post (Yes/No)"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostDocumentWithLines(var ServiceHeader: Record "Service Header"; var ServiceLine: Record "Service Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePreviewDocument(var ServHeader: Record "Service Header"; var IsHandled: Boolean)
     begin
     end;
 }

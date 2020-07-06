@@ -17,12 +17,18 @@ page 5232706 "Control Lines WWS"
             {
                 field(Company; Company)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Company.';
                 }
                 field("S. Shpt. Shipped Not Invoiced"; "S. Shpt. Shipped Not Invoiced")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Shipments that are shipped and not invoiced.';
                 }
                 field("P. Rcpt. Received Not Invoiced"; "P. Rcpt. Received Not Invoiced")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Receipts that are received and not invoiced.';
                 }
             }
         }
@@ -30,9 +36,11 @@ page 5232706 "Control Lines WWS"
         {
             systempart(Control5079200; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079201; Links)
             {
+                ApplicationArea = All;
             }
         }
     }
@@ -43,7 +51,9 @@ page 5232706 "Control Lines WWS"
         {
             action("Update View")
             {
+                ApplicationArea = All;
                 Caption = 'Update View';
+                Tooltip = 'Update View';
                 Image = Recalculate;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -59,7 +69,9 @@ page 5232706 "Control Lines WWS"
         {
             action("Controll Line Company Setup")
             {
+                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
+                Tooltip = 'Controll Line Company Setup';
                 Image = SetupLines;
                 //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedIsBig = true;

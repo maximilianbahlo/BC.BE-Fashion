@@ -422,7 +422,6 @@ codeunit 5138662 "Whse.-Post Shipment FN"
         TransferPostShipment: Codeunit "TransferOrder-Post Shipment";
         ServicePost: Codeunit "Service-Post";
         TransfePostWithoutTransfer_LC: Codeunit "TransferOrder-Without Transfer";
-        TransferCustomerPost_LC: Codeunit "TransferCustomer-Post";
     begin
         WhseSetup.Get();
         with WhseShptLine do begin
@@ -447,13 +446,8 @@ codeunit 5138662 "Whse.-Post Shipment FN"
                                 end;
                             WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
                                 begin
-                                    if SalesHeader."Transfer Customer" then begin
-                                        TransferCustomerPost_LC.SetWhseShptHeader(WhseShptHeader);
-                                        TransferCustomerPost_LC.Run(SalesHeader);
-                                    end else begin
-                                        SalesPost.SetSuppressCommit(true);
-                                        SalesPost.Run(SalesHeader);
-                                    end;
+                                    SalesPost.SetSuppressCommit(true);
+                                    SalesPost.Run(SalesHeader);
                                     CounterSourceDocOK := CounterSourceDocOK + 1;
                                 end;
                         end;
@@ -602,77 +596,6 @@ codeunit 5138662 "Whse.-Post Shipment FN"
         Print := Print2;
     end;
 
-    procedure PostUpdateWhseDocuments(var WhseShptHeaderParam: Record "Warehouse Shipment Header")
-    var
-        WhseShptLine2: Record "Warehouse Shipment Line";
-        FashionSetup_LT: Record "Fashion Setup";
-        WhsShpLineDelete_LT: Record "Warehouse Shipment Line";
-        SalesLine_LT: Record "Sales Line";
-        WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
-        DeleteWhseShptLine: Boolean;
-    begin
-        OnBeforePostUpdateWhseDocuments(WhseShptHeaderParam);
-        with WhseShptLineBuf do
-            if Find('-') then begin
-                repeat
-                    WhseShptLine2.Get("No.", "Line No.");
-                    // statt (CRONUS): DeleteWhseShptLine := "Qty. Outstanding" = "Qty. to Ship";
-                    FashionSetup_LT.Get();
-                    DeleteWhseShptLine := ("Qty. Outstanding" = "Qty. to Ship") or (FashionSetup_LT."Complete Whse. Shipment");
-                    OnBeforeDeleteUpdateWhseShptLine(WhseShptLine2, DeleteWhseShptLine);
-                    if DeleteWhseShptLine then begin
-                        ItemTrackingMgt.SetDeleteReservationEntries(true);
-                        ItemTrackingMgt.DeleteWhseItemTrkgLines(
-                          Database::"Warehouse Shipment Line", 0, "No.", '', 0, "Line No.", "Location Code", true);
-                        WhseShptLine2.Delete();
-                    end else begin
-                        OnBeforePostUpdateWhseShptLine(WhseShptLine2);
-                        WhseShptLine2."Qty. Shipped" := "Qty. Shipped" + "Qty. to Ship";
-                        WhseShptLine2.Validate("Qty. Outstanding", "Qty. Outstanding" - "Qty. to Ship");
-                        WhseShptLine2."Qty. Shipped (Base)" := "Qty. Shipped (Base)" + "Qty. to Ship (Base)";
-                        WhseShptLine2."Qty. Outstanding (Base)" := "Qty. Outstanding (Base)" - "Qty. to Ship (Base)";
-                        WhseShptLine2.Status := WhseShptLine2.CalcStatusShptLine();
-                        if (WhseShptHeaderParam."Destination Type" = WhseShptHeaderParam."Destination Type"::Customer) then begin
-                            SalesLine_LT.Get(WhseShptLine2."Source Subtype", WhseShptLine2."Source No.", WhseShptLine2."Source Line No.");
-                            // beterna CLI 30.07.19...
-                            // WhseShptLine2.FillWhseShpmtLineFields_FN(WhseShptLine2,SalesLine_LT);
-                            WhseShptLineFunctions_LC.FillWhseShpmtLineFields_FN(WhseShptLine2, SalesLine_LT);
-                            // ...beterna CLI 30.07.19
-                        end;
-                        WhseShptLine2.Modify();
-                        OnAfterPostUpdateWhseShptLine(WhseShptLine2);
-                    end;
-                until Next() = 0;
-                DeleteAll();
-            end;
-
-        // WA Teillieferung
-        WhsShpLineDelete_LT.Reset();
-        WhsShpLineDelete_LT.SetRange("No.", WhseShptHeaderParam."No.");
-        WhsShpLineDelete_LT.SetRange("Source No.", '');
-        if not WhsShpLineDelete_LT.IsEmpty() then
-            WhsShpLineDelete_LT.DeleteAll();
-        if FashionSetup_LT."Complete Whse. Shipment" then begin
-            WhsShpLineDelete_LT.SetRange("Source No.");
-            WhsShpLineDelete_LT.SetRange("Qty. to Ship", 0);
-            if not WhsShpLineDelete_LT.IsEmpty() then
-                WhsShpLineDelete_LT.DeleteAll();
-        end;
-        WhseShptLine2.SetRange("No.", WhseShptHeaderParam."No.");
-        if WhseShptLine2.IsEmpty() then begin
-            WhseShptHeaderParam.DeleteRelatedLines();
-            WhseShptHeaderParam.Delete();
-        end else begin
-            WhseShptHeaderParam."Document Status" := WhseShptHeaderParam.GetDocumentStatus(0);
-            if WhseShptHeaderParam."Create Posted Header" then begin
-                WhseShptHeaderParam."Last Shipping No." := WhseShptHeaderParam."Shipping No.";
-                WhseShptHeaderParam."Shipping No." := '';
-                WhseShptHeaderParam."Create Posted Header" := false;
-            end;
-            WhseShptHeaderParam.Modify();
-        end;
-    end;
-
     procedure GetResultMessage()
     var
         MessageText: Text[250];
@@ -689,197 +612,6 @@ codeunit 5138662 "Whse.-Post Shipment FN"
     begin
         Invoice := PostInvoice;
         InvoiceService := PostInvoice;
-    end;
-
-    procedure CreatePostedShptHeader(var PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var WhseShptHeader: Record "Warehouse Shipment Header"; LastShptNo2: Code[20]; PostingDate2: Date)
-    var
-        WhseComment: Record "Warehouse Comment Line";
-        WhseComment2: Record "Warehouse Comment Line";
-    begin
-        LastShptNo := LastShptNo2;
-        PostingDate := PostingDate2;
-
-        if not WhseShptHeader."Create Posted Header" then begin
-            PostedWhseShptHeader.Get(WhseShptHeader."Last Shipping No.");
-            exit;
-        end;
-
-        PostedWhseShptHeader.Init();
-        PostedWhseShptHeader."No." := WhseShptHeader."Shipping No.";
-        PostedWhseShptHeader."Location Code" := WhseShptHeader."Location Code";
-        PostedWhseShptHeader."Assigned User ID" := WhseShptHeader."Assigned User ID";
-        PostedWhseShptHeader."Assignment Date" := WhseShptHeader."Assignment Date";
-        PostedWhseShptHeader."Assignment Time" := WhseShptHeader."Assignment Time";
-        PostedWhseShptHeader."No. Series" := WhseShptHeader."Shipping No. Series";
-        PostedWhseShptHeader."Bin Code" := WhseShptHeader."Bin Code";
-        PostedWhseShptHeader."Zone Code" := WhseShptHeader."Zone Code";
-        PostedWhseShptHeader."Posting Date" := WhseShptHeader."Posting Date";
-        PostedWhseShptHeader."Shipment Date" := WhseShptHeader."Shipment Date";
-        PostedWhseShptHeader."Shipping Agent Code" := WhseShptHeader."Shipping Agent Code";
-        PostedWhseShptHeader."Shipping Agent Service Code" := WhseShptHeader."Shipping Agent Service Code";
-        PostedWhseShptHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
-        PostedWhseShptHeader.Comment := WhseShptHeader.Comment;
-        PostedWhseShptHeader."Whse. Shipment No." := WhseShptHeader."No.";
-        PostedWhseShptHeader."External Document No." := WhseShptHeader."External Document No.";
-        OnBeforePostedWhseShptHeaderInsert(PostedWhseShptHeader, WhseShptHeader);
-        PostedWhseShptHeader.Insert();
-
-        WhseComment.SetRange("Table Name", WhseComment."Table Name"::"Whse. Shipment");
-        WhseComment.SetRange(Type, WhseComment.Type::" ");
-        WhseComment.SetRange("No.", WhseShptHeader."No.");
-        if WhseComment.Find('-') then
-            repeat
-                WhseComment2.Init();
-                WhseComment2 := WhseComment;
-                WhseComment2."Table Name" := WhseComment2."Table Name"::"Posted Whse. Shipment";
-                WhseComment2."No." := PostedWhseShptHeader."No.";
-                WhseComment2.Insert();
-            until WhseComment.Next() = 0;
-    end;
-
-    procedure CreatePostedShptLine(var WhseShptLine: Record "Warehouse Shipment Line"; var PostedWhseShptHeader: Record "Posted Whse. Shipment Header"; var PostedWhseShptLine: Record "Posted Whse. Shipment Line"; var TempHandlingSpecification: Record "Tracking Specification")
-    begin
-        UpdateWhseShptLineBuf(WhseShptLine);
-        with PostedWhseShptLine do begin
-            Init();
-            TransferFields(WhseShptLine);
-            "No." := PostedWhseShptHeader."No.";
-            Quantity := WhseShptLine."Qty. to Ship";
-            "Qty. (Base)" := WhseShptLine."Qty. to Ship (Base)";
-            if WhseShptHeader."Shipment Date" <> 0D then
-                "Shipment Date" := PostedWhseShptHeader."Shipment Date";
-            "Source Type" := WhseShptLine."Source Type";
-            "Source Subtype" := WhseShptLine."Source Subtype";
-            "Source No." := WhseShptLine."Source No.";
-            "Source Line No." := WhseShptLine."Source Line No.";
-            "Source Document" := WhseShptLine."Source Document";
-            case "Source Document" of
-                "Source Document"::"Purchase Order":
-                    "Posted Source Document" := "Posted Source Document"::"Posted Receipt";
-                "Source Document"::"Service Order",
-              "Source Document"::"Sales Order":
-                    "Posted Source Document" := "Posted Source Document"::"Posted Shipment";
-                "Source Document"::"Purchase Return Order":
-                    "Posted Source Document" := "Posted Source Document"::"Posted Return Shipment";
-                "Source Document"::"Sales Return Order":
-                    "Posted Source Document" := "Posted Source Document"::"Posted Return Receipt";
-                "Source Document"::"Outbound Transfer":
-                    "Posted Source Document" := "Posted Source Document"::"Posted Transfer Shipment";
-            end;
-            "Posted Source No." := LastShptNo;
-            "Posting Date" := PostingDate;
-            "Whse. Shipment No." := WhseShptLine."No.";
-            "Whse Shipment Line No." := WhseShptLine."Line No.";
-
-            "Unit Price" := WhseShptLine."Unit Price";
-            "Line Discount %" := WhseShptLine."Line Discount %";
-            Amount := WhseShptLine."Amount Qty. to Ship";
-            "Amount (LCY)" := WhseShptLine."Amount (LCY) Qty. to Ship";
-
-            Insert();
-        end;
-
-        PostWhseJnlLine(PostedWhseShptLine, TempHandlingSpecification);
-        OnAfterPostWhseJnlLine(WhseShptLine);
-    end;
-
-    local procedure UpdateWhseShptLineBuf(WhseShptLine2: Record "Warehouse Shipment Line")
-    begin
-        with WhseShptLine2 do begin
-            WhseShptLineBuf."No." := "No.";
-            WhseShptLineBuf."Line No." := "Line No.";
-            if not WhseShptLineBuf.Find() then begin
-                WhseShptLineBuf.Init();
-                WhseShptLineBuf := WhseShptLine2;
-                WhseShptLineBuf.Insert();
-            end;
-        end;
-    end;
-
-    local procedure PostWhseJnlLine(var PostedWhseShptLine: Record "Posted Whse. Shipment Line"; var TempHandlingSpecification: Record "Tracking Specification")
-    var
-        TempWhseJnlLine: Record "Warehouse Journal Line" temporary;
-        TempWhseJnlLine2: Record "Warehouse Journal Line" temporary;
-    begin
-        GetLocation(PostedWhseShptLine."Location Code");
-        if Location."Bin Mandatory" then begin
-            CreateWhseJnlLine(TempWhseJnlLine, PostedWhseShptLine);
-            WMSMgt.CheckWhseJnlLine(TempWhseJnlLine, 0, 0, false);
-
-            ItemTrackingMgt.SplitWhseJnlLine(TempWhseJnlLine, TempWhseJnlLine2, TempHandlingSpecification, false);
-            if TempWhseJnlLine2.Find('-') then
-                repeat
-                    WhseJnlRegisterLine.Run(TempWhseJnlLine2);
-                until TempWhseJnlLine2.Next() = 0;
-        end;
-    end;
-
-    local procedure CreateWhseJnlLine(var WhseJnlLine: Record "Warehouse Journal Line"; PostedWhseShptLine: Record "Posted Whse. Shipment Line")
-    var
-        SourceCodeSetup: Record "Source Code Setup";
-    begin
-        with PostedWhseShptLine do begin
-            WhseJnlLine.Init();
-            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
-            WhseJnlLine."Location Code" := "Location Code";
-            WhseJnlLine."From Zone Code" := "Zone Code";
-            WhseJnlLine."From Bin Code" := "Bin Code";
-            WhseJnlLine."Item No." := "Item No.";
-            WhseJnlLine.Description := Description;
-            WhseJnlLine."Qty. (Absolute)" := Quantity;
-            WhseJnlLine."Qty. (Absolute, Base)" := "Qty. (Base)";
-            WhseJnlLine."User ID" := UserId();
-            WhseJnlLine."Variant Code" := "Variant Code";
-
-            FillFNFieldsInCreateWhseJnlLine(WhseJnlLine, PostedWhseShptLine); // Fashion WHS
-
-            WhseJnlLine."Unit of Measure Code" := "Unit of Measure Code";
-            WhseJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-            WhseJnlLine.SetSource("Source Type", "Source Subtype", "Source No.", "Source Line No.", 0);
-            WhseJnlLine."Source Document" := "Source Document";
-            WhseJnlLine.SetWhseDoc(WhseJnlLine."Whse. Document Type"::Shipment, "No.", "Line No.");
-            GetItemUnitOfMeasure2("Item No.", "Unit of Measure Code");
-            WhseJnlLine.Cubage := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure.Cubage;
-            WhseJnlLine.Weight := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure.Weight;
-            WhseJnlLine."Reference No." := LastShptNo;
-            WhseJnlLine."Registering Date" := PostingDate;
-            WhseJnlLine."Registering No. Series" := WhseShptHeader."Shipping No. Series";
-            SourceCodeSetup.Get();
-            case "Source Document" of
-                "Source Document"::"Purchase Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Purchases;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rcpt.";
-                    end;
-                "Source Document"::"Sales Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Sales;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Shipment";
-                    end;
-                "Source Document"::"Service Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup."Service Management";
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Shipment";
-                    end;
-                "Source Document"::"Purchase Return Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Purchases;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rtrn. Shipment";
-                    end;
-                "Source Document"::"Sales Return Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Sales;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rtrn. Rcpt.";
-                    end;
-                "Source Document"::"Outbound Transfer":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Transfer;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted T. Shipment";
-                    end;
-            end;
-        end;
-
-        OnAfterCreateWhseJnlLine(WhseJnlLine, PostedWhseShptLine);
     end;
 
     local procedure GetItemUnitOfMeasure2(ItemNo: Code[20]; UOMCode: Code[10])
@@ -1221,11 +953,6 @@ codeunit 5138662 "Whse.-Post Shipment FN"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateWhseJnlLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
     local procedure OnAfterFindWhseShptLineForSalesLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var SalesLine: Record "Sales Line")
     begin
     end;
@@ -1247,21 +974,6 @@ codeunit 5138662 "Whse.-Post Shipment FN"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforePostUpdateWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterPostUpdateWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterPostWhseJnlLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     begin
     end;
 
@@ -1291,17 +1003,7 @@ codeunit 5138662 "Whse.-Post Shipment FN"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeDeleteUpdateWhseShptLine(WhseShptLine: Record "Warehouse Shipment Line"; var DeleteWhseShptLine: Boolean)
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
     local procedure OnBeforeInitSourceDocumentHeader(var WhseShipmentLine: Record "Warehouse Shipment Line")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforePostedWhseShptHeaderInsert(var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
 
@@ -1312,11 +1014,6 @@ codeunit 5138662 "Whse.-Post Shipment FN"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostSourceDocument(var WhseShptLine: Record "Warehouse Shipment Line"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; TransferHeader: Record "Transfer Header")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforePostUpdateWhseDocuments(var WhseShptHeader: Record "Warehouse Shipment Header")
     begin
     end;
 
@@ -1525,12 +1222,12 @@ codeunit 5138662 "Whse.-Post Shipment FN"
                         Format(WarehouseSetup_LT."Shipment Posting Policy"::"Stop and show the first posting error"));
     end;
 
-    local procedure FillFNFieldsInCreateWhseJnlLine(var WhseJnlLine: Record "Warehouse Journal Line"; PostedWhseShptLine: Record "Posted Whse. Shipment Line")
+    procedure FillFNFieldsOnWarehouseJournalLine(var WhseJnlLine: Record "Warehouse Journal Line"; PostedWhseShptLine: Record "Posted Whse. Shipment Line")
     var
         Item_LT: Record Item;
     begin
         // beterna SKe 14.06.2019
-        // FN Felder füllen in CreateWhseJnlLine()
+        // Fill FN fields on warehouse journal line
         with PostedWhseShptLine do begin
             WhseJnlLine.EAN := "EAN-Code";
             WhseJnlLine."Size Run" := "Size Run";
@@ -1541,6 +1238,58 @@ codeunit 5138662 "Whse.-Post Shipment FN"
             WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
             WhseJnlLine."Item No. 2" := Item_LT."No. 2";
         end;
+    end;
+
+    procedure SetDeleteWhseShptLine(WhseShptLine_PT: Record "Warehouse Shipment Line"; var DeleteWhseShptLine_P: Boolean)
+    var
+        FashionSetup_LT: Record "Fashion Setup";
+    begin
+        // beterna SKe 22.04.2020
+        // Set DeleteWhseShptLine
+        FashionSetup_LT.Get();
+        DeleteWhseShptLine_P := (WhseShptLine_PT."Qty. Outstanding" = WhseShptLine_PT."Qty. to Ship") or (FashionSetup_LT."Complete Whse. Shipment");
+    end;
+
+    procedure FillWhseShpmtLineFields(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
+    var
+        SalesLine_LT: Record "Sales Line";
+        WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
+    begin
+        // beterna SKe 11.05.2020
+        if (WarehouseShipmentLine_PT."Destination Type" = WarehouseShipmentLine_PT."Destination Type"::Customer) then begin
+            SalesLine_LT.Get(WarehouseShipmentLine_PT."Source Subtype", WarehouseShipmentLine_PT."Source No.", WarehouseShipmentLine_PT."Source Line No.");
+            WhseShptLineFunctions_LC.FillWhseShpmtLineFields_FN(WarehouseShipmentLine_PT, SalesLine_LT);
+        end;
+    end;
+
+    procedure DeleteWhseShptLines(var WhseShptHeaderParam_PT: Record "Warehouse Shipment Header")
+    var
+        WhsShpLineDelete_LT: Record "Warehouse Shipment Line";
+        FashionSetup_LT: Record "Fashion Setup";
+    begin
+        // beterna SKe 11.05.2020
+        // Delete warehouse shipment lines (optional keine WA Teillieferung)
+        FashionSetup_LT.Get();
+        WhsShpLineDelete_LT.Reset();
+        WhsShpLineDelete_LT.SetRange("No.", WhseShptHeaderParam_PT."No.");
+        WhsShpLineDelete_LT.SetRange("Source No.", '');
+        if not WhsShpLineDelete_LT.IsEmpty() then
+            WhsShpLineDelete_LT.DeleteAll();
+        if FashionSetup_LT."Complete Whse. Shipment" then begin
+            WhsShpLineDelete_LT.SetRange("Source No.");
+            WhsShpLineDelete_LT.SetRange("Qty. to Ship", 0);
+            if not WhsShpLineDelete_LT.IsEmpty() then
+                WhsShpLineDelete_LT.DeleteAll();
+        end;
+    end;
+
+    procedure FillFNFieldsInPostedWhseShptLine(var PostedWhseShptLine_PT: Record "Posted Whse. Shipment Line"; WhseShptLine_PT: Record "Warehouse Shipment Line")
+    begin
+        // beterna SKe 12.05.2020
+        PostedWhseShptLine_PT."Unit Price" := WhseShptLine_PT."Unit Price";
+        PostedWhseShptLine_PT."Line Discount %" := WhseShptLine_PT."Line Discount %";
+        PostedWhseShptLine_PT.Amount := WhseShptLine_PT."Amount Qty. to Ship";
+        PostedWhseShptLine_PT."Amount (LCY)" := WhseShptLine_PT."Amount (LCY) Qty. to Ship";
     end;
 }
 

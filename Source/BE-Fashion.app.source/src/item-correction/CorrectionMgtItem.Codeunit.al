@@ -154,8 +154,6 @@ codeunit 5079311 "Correction Mgt. Item"
         StocktakingDeprInv_LT: Record "Stockt. Depr. Inventory";
         PostedWhsRecLine_LT: Record "Posted Whse. Receipt Line";
         StockkeepingUnit_LT: Record "Stockkeeping Unit";
-        PrintJobEntries_LT: Record "Printjob Entry";
-        PrintJobItem_LT: Record "Printjob Item";
     begin
         // FN FL 18.04.16...
         Item_LT.Reset();
@@ -1000,20 +998,6 @@ codeunit 5079311 "Correction Mgt. Item"
             StockkeepingUnit_LT.ModifyAll("Vendor No.", Item_LT."Vendor No.");
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
             StockkeepingUnit_LT.ModifyAll("Vendor Item No.", Item_LT."Vendor Item No.");
-
-        PrintJobEntries_LT.Reset();
-        PrintJobEntries_LT.SetCurrentKey("Document No.", "Item No.");
-        PrintJobEntries_LT.SetRange("Item No.", Item_LT."No.");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
-            PrintJobEntries_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Season) then
-            PrintJobEntries_LT.ModifyAll(Season, Item_LT.Season);
-
-        PrintJobItem_LT.Reset();
-        PrintJobItem_LT.SetCurrentKey("Document No.", "Item No.");
-        PrintJobItem_LT.SetRange("Item No.", Item_LT."No.");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-            PrintJobItem_LT.ModifyAll("Vendor Item No.", Item_LT."Vendor Item No.");
 
         // FN FL 18.04.16...
         exit(true);

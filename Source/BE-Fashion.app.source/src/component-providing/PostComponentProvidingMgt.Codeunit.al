@@ -92,7 +92,7 @@ codeunit 5407733 "Post Component Providing Mgt."
             "Order No." := PurchRcptLine_PT."Order No.";
             "Order Line No." := PurchRcptLine_PT."Order Line No.";
             "Whse. Source Type" := Database::"Purchase Line";
-            "Whse. Source Subtype" := PurchaseHeader_PT."Document Type";
+            "Whse. Source Subtype" := PurchaseHeader_PT."Document Type".AsInteger();
             "Whse. Source No." := PurchaseHeader_PT."No.";
             "Whse. Source Line No." := PurchRcptLine_PT."Order Line No.";
             "Whse. Source Subline No." := 0;

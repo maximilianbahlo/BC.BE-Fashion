@@ -65,6 +65,7 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
     local procedure CreateWhseJnlLineForWhseShipment_FN(var WhseJnlLine: Record "Warehouse Journal Line"; PostedWhseShptLine: Record "Posted Whse. Shipment Line")
     var
         SourceCodeSetup: Record "Source Code Setup";
+        WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
     begin
         // beterna SKe 13.06.2019
         // Analog" Whse.-Post Shipment" CreateWhseJnlLine()
@@ -125,6 +126,9 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
                     end;
             end;
         end;
+
+        // analog COD5763 CreateWhseJnlLine():
+        WhsePostShipmentFN_LC.FillFNFieldsOnWarehouseJournalLine(WhseJnlLine, PostedWhseShptLine);
     end;
 
     local procedure GetItemUnitOfMeasure_FN(ItemNo: Code[20]; UOMCode: Code[10])
@@ -223,6 +227,7 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
 
     local procedure InsertTempWhseJnlLine_FN(PostedWhseRcptLine_PT: Record "Posted Whse. Receipt Line")
     var
+        WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
         SourceCodeSetup_LT: Record "Source Code Setup";
         Location: Record Location;
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
@@ -294,6 +299,9 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
                     end;
             end;
 
+            // analog COD5760 CreateWhseJnlLine
+            WhsePostReceiptFN_LC.FillFNFieldsOnWarehouseJournalLine(TempWhseJnlLine_GT, PostedWhseRcptLine_PT);
+
             ItemTrackingMgt_LC.CheckWhseItemTrkgSetup("Item No.", SNRequired, LNRequired, false);
             if SNRequired then
                 TestField("Qty. per Unit of Measure", 1);
@@ -333,7 +341,10 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
     procedure GetWhseJnlLinesFromBuffer_FN(var WarehouseJournalLine_PTT: Record "Warehouse Journal Line" temporary)
     begin
         // beterna SKe 06.06.2019
-        // Globalen Buffer zurückgeben
+        // Globalen Buffer zurückgeben        
+        if not BEWarehouseSetup_GT."Fashion Whse. Entry Posting" then
+            exit;
+
         WhseJournalLine_GTT.Reset();
         if WhseJournalLine_GTT.FindSet() then
             repeat
@@ -367,6 +378,9 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
     begin
         // beterna SKe 07.06.2019
         // Clear global buffer
+        if not BEWarehouseSetup_GT."Fashion Whse. Entry Posting" then
+            exit;
+
         WhseJournalLine_GTT.Reset();
         WhseJournalLine_GTT.DeleteAll();
 

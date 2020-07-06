@@ -8,6 +8,7 @@ table 5079374 "NOS Proposal Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -21,19 +22,23 @@ table 5079374 "NOS Proposal Header"
         }
         field(2; "Start Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(3; Description; Text[80])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; Season; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = Season;
         }
         field(5; "Season Name"; Text[30])
         {
+
             CalcFormula = Lookup (Season.Description WHERE(Code = FIELD(Season)));
             Caption = 'Season Name';
             Editable = false;
@@ -41,6 +46,7 @@ table 5079374 "NOS Proposal Header"
         }
         field(6; "Price Group"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Price Group';
             TableRelation = "Customer Price Group";
 
@@ -58,14 +64,17 @@ table 5079374 "NOS Proposal Header"
         }
         field(7; "No. Series"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
         }
         field(8; "Ending Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Ending Date';
         }
         field(50; "Nos. of Item/Colours"; Integer)
         {
+
             CalcFormula = Count ("NOS Proposal Line" WHERE("Document No." = FIELD("No."),
                                                            "Line Type" = CONST(Quantity)));
             Caption = 'Nos. of Item/Colours';
@@ -74,6 +83,7 @@ table 5079374 "NOS Proposal Header"
         }
         field(51; "Total Qantitiy"; Decimal)
         {
+
             CalcFormula = Sum ("NOS Proposal Line"."Total Quantity" WHERE("Document No." = FIELD("No."),
                                                                           "Line Type" = CONST(Quantity)));
             Caption = 'Total Qantitiy';
@@ -83,6 +93,7 @@ table 5079374 "NOS Proposal Header"
         }
         field(56; "Unit Cost Amount"; Decimal)
         {
+
             CalcFormula = Sum ("NOS Proposal Line"."Unit Cost Amount" WHERE("Document No." = FIELD("No."),
                                                                             "Line Type" = CONST(Quantity)));
             Caption = 'Unit Cost Amount';
@@ -91,6 +102,7 @@ table 5079374 "NOS Proposal Header"
         }
         field(57; "Whole Sales Amount"; Decimal)
         {
+
             CalcFormula = Sum ("NOS Proposal Line"."Whole Sales Amount" WHERE("Document No." = FIELD("No."),
                                                                               "Line Type" = CONST(Quantity)));
             Caption = 'Whole Sales Amount';
@@ -102,6 +114,7 @@ table 5079374 "NOS Proposal Header"
         }
         field(58; "Gross Sales Amount"; Decimal)
         {
+
             CalcFormula = Sum ("NOS Proposal Line"."Gross Sales Amount" WHERE("Document No." = FIELD("No."),
                                                                               "Line Type" = CONST(Quantity)));
             Caption = 'Gross Sales Amount';
@@ -110,17 +123,20 @@ table 5079374 "NOS Proposal Header"
         }
         field(301; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Confirmed';
             OptionMembers = Open,Confirmed;
         }
         field(302; "Processing Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Processing Date';
             Editable = false;
         }
         field(303; "Processed by User ID"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Processed by User ID';
             Editable = false;
         }

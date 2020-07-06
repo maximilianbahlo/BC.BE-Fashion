@@ -276,7 +276,7 @@ codeunit 5079326 "Commission Mgt."
         CommissionHeader_LT.SetRange(Status, CommissionHeader_LT.Status::"in Invoice/Credit Memo");
         // beterna KWE 20.08.2019 ...
         //IF NOT CommissionHeader_LT.ISEMPTY THEN BEGIN
-        //  CommissionHeader_LT.FINDFIRST;
+        //  CommissionHeader_LT.FindFirst();
         CommissionHeader_LT.LockTable();
         if CommissionHeader_LT.Find('-') then begin
             // ... beterna KWE 20.08.2019

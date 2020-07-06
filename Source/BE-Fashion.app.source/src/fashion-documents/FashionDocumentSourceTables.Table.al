@@ -9,6 +9,7 @@ table 5232724 "Fashion Document Source Tables"
     {
         field(1; "Source Table No."; Integer)
         {
+            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Table No.';
             NotBlank = true;
@@ -16,25 +17,25 @@ table 5232724 "Fashion Document Source Tables"
         }
         field(3; "Document Storage Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Attachment Storage Type';
             OptionCaption = 'Embedded,Disk File,,Hyperlink';
             OptionMembers = Embedded,"Disk File",,Hyperlink;
         }
         field(6; "Show Colour Code"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show Colour Code';
         }
         field(7; "Show Output Sequence"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Show Output Sequence';
         }
         field(10; "Use Media on Source Table"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Use Media on Source Table';
-        }
-        field(11; "Shrink Media on Source Table"; Boolean)
-        {
-            Caption = 'Shrink Media on Source Table';
         }
     }
 

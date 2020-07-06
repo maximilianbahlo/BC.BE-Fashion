@@ -17,6 +17,8 @@ page 5407840 "Collective Invoice List Card"
                 Editable = Status = Status::Open;
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -26,12 +28,18 @@ page 5407840 "Collective Invoice List Card"
                 }
                 field("Document Date"; "Document Date")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Status; Status)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Status.';
                     Editable = false;
                 }
                 group("Filter")
@@ -39,15 +47,21 @@ page 5407840 "Collective Invoice List Card"
                     Caption = 'Filter';
                     field("Date Filter"; "Date Filter")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter.';
                     }
                     group(Control5079212)
                     {
                         ShowCaption = false;
                         field("Association No."; "Association No.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Association No.';
                         }
                         field("Bill-to Customer No."; "Bill-to Customer No.")
                         {
+                            ApplicationArea = All;
+                            Tooltip = 'Specifies the Bill-to Customer No.';
                             Importance = Promoted;
                         }
                     }
@@ -55,6 +69,7 @@ page 5407840 "Collective Invoice List Card"
             }
             part(Zeilen; "Collective Inv. List Subform")
             {
+                ApplicationArea = All;
                 Editable = Status = Status::Open;
                 SubPageLink = "Document No." = FIELD("No.");
             }
@@ -64,12 +79,18 @@ page 5407840 "Collective Invoice List Card"
                 Editable = false;
                 field(Canceled; Canceled)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if document is canceled.';
                 }
                 field("Cancel DateTime"; "Cancel DateTime")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cancel DateTime.';
                 }
                 field("Cancel User ID"; "Cancel User ID")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Cancel User ID.';
                 }
             }
         }
@@ -77,10 +98,12 @@ page 5407840 "Collective Invoice List Card"
         {
             systempart(Control5079206; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079202; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -94,7 +117,9 @@ page 5407840 "Collective Invoice List Card"
             {
                 action(Calculate)
                 {
+                    ApplicationArea = All;
                     Caption = 'Calculate';
+                    Tooltip = 'Calculate';
                     Image = Calculate;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -110,7 +135,9 @@ page 5407840 "Collective Invoice List Card"
                 }
                 action("Cancel Invoice List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Cancel Invoice List';
+                    Tooltip = 'Cancel Invoice List';
                     Image = Cancel;
 
                     trigger OnAction()
@@ -121,7 +148,9 @@ page 5407840 "Collective Invoice List Card"
                 }
                 action("Reset Cancel Invoice List")
                 {
+                    ApplicationArea = All;
                     Caption = 'Reset Cancel Invoice List';
+                    Tooltip = 'Reset Cancel Invoice List';
                     Image = ReopenCancelled;
 
                     trigger OnAction()
@@ -132,7 +161,9 @@ page 5407840 "Collective Invoice List Card"
                 }
                 action("Create EDI Data")
                 {
+                    ApplicationArea = All;
                     Caption = 'Create EDI Data';
+                    Tooltip = 'Create EDI Data';
                     Image = CreateDocument;
 
                     trigger OnAction()
@@ -147,7 +178,9 @@ page 5407840 "Collective Invoice List Card"
                 Image = ReleaseDoc;
                 action(Release)
                 {
+                    ApplicationArea = All;
                     Caption = 'Re&lease';
+                    Tooltip = 'Re&lease';
                     Image = ReleaseDoc;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -161,7 +194,9 @@ page 5407840 "Collective Invoice List Card"
                 }
                 action("Re&open")
                 {
+                    ApplicationArea = All;
                     Caption = 'Re&open';
+                    Tooltip = 'Re&open';
                     Image = ReOpen;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -181,7 +216,9 @@ page 5407840 "Collective Invoice List Card"
                 Caption = 'Print';
                 action(PrintInvoiceList)
                 {
+                    ApplicationArea = All;
                     Caption = 'Print Invoice List';
+                    Tooltip = 'Print Invoice List';
                     Image = Print;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -196,7 +233,9 @@ page 5407840 "Collective Invoice List Card"
                 }
                 action(SendEmailPDF)
                 {
+                    ApplicationArea = All;
                     Caption = 'Send Invoice List E-Mail';
+                    Tooltip = 'Send Invoice List E-Mail';
                     Image = SendEmailPDF;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
@@ -211,7 +250,9 @@ page 5407840 "Collective Invoice List Card"
                 }
                 action(PrintAllDocumentsInList)
                 {
+                    ApplicationArea = All;
                     Caption = 'Print all Documents in Invoice List';
+                    Tooltip = 'Print all Documents in Invoice List';
                     Image = Print;
 
                     trigger OnAction()
@@ -223,7 +264,9 @@ page 5407840 "Collective Invoice List Card"
                 }
                 action(PrintAllDocumentsInListAsPDF)
                 {
+                    ApplicationArea = All;
                     Caption = 'Print all Documents in Invoice List as PDF';
+                    Tooltip = 'Print all Documents in Invoice List as PDF';
                     Image = PrintDocument;
 
                     trigger OnAction()

@@ -16,24 +16,38 @@ page 5079219 "Statistic Colours"
             {
                 field("Code"; Code)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Picture; Picture)
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; "RGB Value")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; "RGB Value (Red)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; "RGB Value (Green)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; "RGB Value (Blue)")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }
@@ -41,9 +55,11 @@ page 5079219 "Statistic Colours"
         {
             systempart(Control5079205; Notes)
             {
+                ApplicationArea = All;
             }
             systempart(Control5079206; Links)
             {
+                ApplicationArea = All;
             }
         }
     }

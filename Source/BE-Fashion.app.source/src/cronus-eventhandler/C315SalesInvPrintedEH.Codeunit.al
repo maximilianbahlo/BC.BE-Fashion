@@ -7,7 +7,7 @@ codeunit 5407857 C_315_SalesInvPrinted_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 315, 'OnBeforeModify', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Inv.-Printed", 'OnBeforeModify', '', false, false)]
     local procedure OnBeforeModify(var SalesInvoiceHeader: Record "Sales Invoice Header")
     var
         SalesInvoiceHeaderFunctions_LC: Codeunit "Sales Invoice Header Functions";

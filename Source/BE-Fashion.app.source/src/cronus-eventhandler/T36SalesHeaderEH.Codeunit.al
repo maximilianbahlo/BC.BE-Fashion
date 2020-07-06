@@ -16,7 +16,7 @@ codeunit 5407803 T_36_SalesHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
         SalesHeaderExtended_LT: Record "Sales Header Extended";
@@ -26,7 +26,7 @@ codeunit 5407803 T_36_SalesHeader_EH
             SalesHeaderExtended_LT.InsertSalesHeaderExtFromSalesHeader(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -36,7 +36,7 @@ codeunit 5407803 T_36_SalesHeader_EH
             SalesHeaderFunctions_LC.SetDeletedManually(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
         SalesHeaderExtended_LT: Record "Sales Header Extended";
@@ -59,7 +59,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]
     local procedure OnAfterValidateBlockReason_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
@@ -68,7 +68,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         CustomerBlockReasonMgt_LC.OnAfterValidateSalesHeaderBlockReason_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterInitRecord', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInitRecord', '', false, false)]
     local procedure OnAfterInitRecord_FN(var SalesHeader: Record "Sales Header")
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -77,7 +77,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.InitSalesHeader_FN(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnUpdateSalesLineByChangedFieldName', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnUpdateSalesLineByChangedFieldName', '', false, false)]
     local procedure OnUpdateSalesLineByChangedFieldName_FN(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; ChangedFieldName: Text[100])
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -86,7 +86,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.UpdateSalesLineByChangedFieldName_FN(SalesHeader, SalesLine, ChangedFieldName);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; RunTrigger: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -96,7 +96,7 @@ codeunit 5407803 T_36_SalesHeader_EH
             SalesHeaderFunctions_LC.SetModificationFieldsOnSalesHeader_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Promised Delivery Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Promised Delivery Date', false, false)]
     local procedure OnAfterValidatePromisedDeliveryDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -106,7 +106,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnAfterValidatePromisedDeliveryDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Ship-to Country/Region Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Ship-to Country/Region Code', false, false)]
     local procedure OnAfterValidateShiptoCountryRegionCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -116,7 +116,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnAfterValidateShiptoCountryRegionCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Document Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Document Date', false, false)]
     local procedure OnAfterValidateDocumentDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -126,7 +126,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnAfterValidateDocumentDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Shipment Method Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Shipment Method Code', false, false)]
     local procedure OnAfterValidateShipmentMethodCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -136,7 +136,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnAfterValidateShipmentMethodCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Order Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Order Date', false, false)]
     local procedure OnAfterValidateOrderDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -146,7 +146,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnAfterValidateOrderDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Ship-to Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Ship-to Code', false, false)]
     local procedure OnAfterValidateShiptoCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -156,7 +156,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnAfterValidateShiptoCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Due Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Due Date', false, false)]
     local procedure OnAfterValidateDueDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -166,7 +166,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnAfterValidateDueDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterValidateEvent', 'Shipment Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Shipment Date', false, false)]
     local procedure OnAfterValidateShipmentDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -176,7 +176,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnAfterValidateShipmentDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnValidatePaymentTermsCodeOnBeforeCalcDueDate', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeCalcDueDate', '', false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeCalcDueDate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -186,7 +186,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnValidatePaymentTermsCodeOnBeforeCalcDueDate_FN(SalesHeader, xSalesHeader, CalledByFieldNo, CallingFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate', '', false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -196,7 +196,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate_FN(SalesHeader, xSalesHeader, CalledByFieldNo, CallingFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnValidatePaymentTermsCodeOnBeforeValidateDueDate', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeValidateDueDate', '', false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDate(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -206,7 +206,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank', '', false, false)]
     local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -216,7 +216,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterCheckSellToCust', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterCheckSellToCust', '', false, false)]
     local procedure OnAfterCheckSellToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -265,7 +265,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.ClearSupplierCondition(SalesHeader, xSalesHeader, Customer);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterCheckBillToCust', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterCheckBillToCust', '', false, false)]
     local procedure OnAfterCheckBillToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -274,7 +274,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.SetBlockReasonFromCustomer(SalesHeader, Customer);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnBeforeUpdateSalesLineAmounts', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeUpdateSalesLineAmounts', '', false, false)]
     local procedure OnBeforeUpdateSalesLineAmounts(SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -284,7 +284,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         SalesHeaderFunctions_LC.SkipUpdateAmounts(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnBeforeCheckCreditLimitIfLineNotInsertedYet', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeCheckCreditLimitIfLineNotInsertedYet', '', false, false)]
     local procedure OnBeforeCheckCreditLimitIfLineNotInsertedYet_FN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -295,7 +295,7 @@ codeunit 5407803 T_36_SalesHeader_EH
             SalesHeaderFunctions_LC.SkipCheckCreditLimit(SalesHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterInsertTempSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInsertTempSalesLine', '', false, false)]
     local procedure OnAfterInsertTempSalesLine_FN(SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
@@ -305,7 +305,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         CommissionMgt_LC.SaveSalesLineCommissionLinesInBuffer(SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnAfterRecreateSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterRecreateSalesLine', '', false, false)]
     local procedure OnAfterRecreateSalesLine_FN(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
@@ -315,7 +315,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         CommissionMgt_LC.RewriteSalesLineCommissionLinesFromBuffer(TempSalesLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnBeforeRecreateSalesLinesHandler', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeRecreateSalesLinesHandler', '', false, false)]
     local procedure OnBeforeRecreateSalesLinesHandler_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; ChangedFieldName: Text[100]; var IsHandled: Boolean)
     var
         DocCommissionLineBuffer_LC: Codeunit "Doc. Commission Line Buffer";

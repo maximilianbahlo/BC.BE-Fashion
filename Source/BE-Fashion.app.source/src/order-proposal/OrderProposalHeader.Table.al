@@ -11,6 +11,7 @@ table 5232710 "Order Proposal Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -22,12 +23,14 @@ table 5232710 "Order Proposal Header"
                 end;
             end;
         }
-        field(2; Description; Text[30])
+        field(2; Description; Text[100])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(8; Status; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'New,Open,Ordered';
@@ -35,30 +38,35 @@ table 5232710 "Order Proposal Header"
         }
         field(12; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(13; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
             Editable = false;
         }
         field(14; "Creation Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Time';
             Editable = false;
         }
         field(15; "User ID"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'User ID';
             Editable = false;
             TableRelation = User;
         }
         field(20; "Type of Calculation"; Option)
         {
+
             Caption = 'Type of Calculation';
-            DataClassification = ToBeClassified;
+            DataClassification = CustomerContent;
             Description = 'KBS beterna MTH 17.08.18';
             OptionCaption = 'Model,Component,Model and Component';
             OptionMembers = Model,Component,"Model and Component";
@@ -70,6 +78,7 @@ table 5232710 "Order Proposal Header"
         }
         field(100; "Sales Orders until Ship.-Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Orders until Shipment Date';
 
             trigger OnValidate()
@@ -79,6 +88,7 @@ table 5232710 "Order Proposal Header"
         }
         field(101; "Purch.-Orders until Rcpt.-Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Purch. Orders until Whse. Rec. Date';
 
             trigger OnValidate()
@@ -89,6 +99,7 @@ table 5232710 "Order Proposal Header"
         }
         field(102; "Purch.-Comp. until Provi.-Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Purch. Component until Providing Date';
             Description = 'KBS beterna MTH 25.07.18';
 
@@ -99,6 +110,7 @@ table 5232710 "Order Proposal Header"
         }
         field(110; "Order Season Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Order Season Filter';
             TableRelation = Season.Code;
             ValidateTableRelation = false;
@@ -116,6 +128,7 @@ table 5232710 "Order Proposal Header"
         }
         field(111; "Item No. 2 Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. 2 Filter';
             //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
             //ValidateTableRelation = false;
@@ -142,6 +155,7 @@ table 5232710 "Order Proposal Header"
         }
         field(112; "Item No. Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item No. Filter';
             TableRelation = Item."No.";
             ValidateTableRelation = false;
@@ -159,6 +173,7 @@ table 5232710 "Order Proposal Header"
         }
         field(113; "Item Category Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Item Category Filter';
             TableRelation = "Item Category";
             ValidateTableRelation = false;
@@ -170,6 +185,7 @@ table 5232710 "Order Proposal Header"
         }
         field(114; "Location Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Filter';
             TableRelation = Location;
             ValidateTableRelation = false;
@@ -188,6 +204,7 @@ table 5232710 "Order Proposal Header"
         }
         field(115; "Location Group Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Group Filter';
             TableRelation = "Location Group";
             ValidateTableRelation = false;
@@ -213,6 +230,7 @@ table 5232710 "Order Proposal Header"
         }
         field(116; "Vendor Filter"; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Vendor Filter';
             TableRelation = Vendor;
             ValidateTableRelation = false;
@@ -224,6 +242,7 @@ table 5232710 "Order Proposal Header"
         }
         field(118; "Replenishment Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Replenishment Date';
 
             trigger OnValidate()
@@ -236,6 +255,7 @@ table 5232710 "Order Proposal Header"
         }
         field(200; "Replenishment Qty."; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Order Proposal Line"."Replenishment Qty." WHERE("Order Proposal No." = FIELD("No."),
                                                                                 Sum = CONST(false)));
@@ -246,6 +266,7 @@ table 5232710 "Order Proposal Header"
         }
         field(300; "Build Sum Lines"; Boolean)
         {
+            DataClassification = CustomerContent;
             Caption = 'Build Sum Lines';
             InitValue = true;
 

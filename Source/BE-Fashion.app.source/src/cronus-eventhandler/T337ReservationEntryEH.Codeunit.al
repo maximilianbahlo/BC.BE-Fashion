@@ -7,7 +7,7 @@ codeunit 5407823 "T_337_ReservationEntry EH"
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 337, 'OnAfterInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Reservation Entry", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertReservationEntry(var Rec: Record "Reservation Entry"; RunTrigger: Boolean)
     var
         IdentNoMgmt_LC: Codeunit "Ident No. Mgmt.";

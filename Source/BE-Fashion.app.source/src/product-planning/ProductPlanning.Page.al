@@ -18,6 +18,8 @@ page 5079305 "Product Planning"
                     ShowCaption = false;
                     field("Code"; Code)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Code.';
 
                         trigger OnAssistEdit()
                         begin
@@ -27,6 +29,8 @@ page 5079305 "Product Planning"
                     }
                     field("Plan Type"; "Plan Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Plan Type.';
 
                         trigger OnValidate()
                         begin
@@ -35,6 +39,8 @@ page 5079305 "Product Planning"
                     }
                     field(Season; Season)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Season.';
 
                         trigger OnValidate()
                         begin
@@ -43,26 +49,38 @@ page 5079305 "Product Planning"
                     }
                     field("Item No."; "Item No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
                         Editable = "Item No.Editable";
                     }
                     field(Colour; Colour)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour.';
                         Editable = ColourEditable;
                     }
                     field("Vendor No."; "Vendor No.")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor No.';
                         Editable = "Vendor No.Editable";
                     }
                     field(Division; Division)
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Division.';
                         Editable = DivisionEditable;
                     }
                     field("Item Category Code"; "Item Category Code")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Category Code.';
                         Editable = "Item Category CodeEditable";
                     }
                     field("Delivery Type"; "Delivery Type")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Delivery Type.';
 
                         trigger OnValidate()
                         begin
@@ -71,10 +89,14 @@ page 5079305 "Product Planning"
                     }
                     field("1. Delivery Date"; "1. Delivery Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the first Delivery Date.';
                         Editable = "1. Delivery DateEditable";
                     }
                     field("Delivery Rhythm"; "Delivery Rhythm")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Delivery Rhythm.';
                         Editable = "Delivery RhythmEditable";
                     }
                 }
@@ -83,12 +105,18 @@ page 5079305 "Product Planning"
                     ShowCaption = false;
                     field("Creating Date"; "Creating Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creating Date.';
                     }
                     field("End Date"; "End Date")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the End Date.';
                     }
                     field("Not activ"; "Not activ")
                     {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if product planning is inactive.';
                     }
                 }
             }
@@ -97,10 +125,12 @@ page 5079305 "Product Planning"
         {
             systempart(Control1900383207; Links)
             {
+                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
+                ApplicationArea = All;
                 Visible = true;
             }
         }

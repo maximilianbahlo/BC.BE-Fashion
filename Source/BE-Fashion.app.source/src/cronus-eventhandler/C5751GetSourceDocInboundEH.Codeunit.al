@@ -8,7 +8,7 @@ codeunit 5407902 C_5751_GetSourceDocInbound_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5751, 'OnBeforeGetSingleInboundDoc', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Get Source Doc. Inbound", 'OnBeforeGetSingleInboundDoc', '', false, false)]
     local procedure OnBeforeGetSingleInboundDoc_FN(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var IsHandled: Boolean)
     var
         GetSourceDocInboundFunc_LC: Codeunit "Get Source Doc. Inbound Func.";

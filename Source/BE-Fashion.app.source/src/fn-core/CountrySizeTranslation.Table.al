@@ -6,28 +6,33 @@ table 5079499 "Country Size Translation"
     {
         field(1; "Size Run"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size Run';
             NotBlank = true;
             TableRelation = "Size Runs Total";
         }
         field(2; Size; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Size';
             NotBlank = true;
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
         }
         field(3; "Country Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Country Code';
             NotBlank = true;
             TableRelation = "Country/Region".Code WHERE("Reference Size" = CONST(true));
         }
         field(4; "Reference Size"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reference Size';
         }
         field(5; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

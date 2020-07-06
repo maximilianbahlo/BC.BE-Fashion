@@ -468,6 +468,12 @@ table 311 "Sales & Receivables Setup"
                 PriceCalculationMgt.VerifyMethodImplemented("Price Calculation Method", PriceType::Sale);
             end;
         }
+        field(7001; "Price List Nos."; Code[20])
+        {
+            Caption = 'Price List Nos.';
+            TableRelation = "No. Series";
+            DataClassification = CustomerContent;
+        }
         field(7101; "Customer Group Dimension Code"; Code[20])
         {
             Caption = 'Customer Group Dimension Code';
@@ -480,7 +486,7 @@ table 311 "Sales & Receivables Setup"
         }
         field(7103; "Freight G/L Acc. No."; Code[20])
         {
-            Caption = 'Freight G/L Acc. No.';
+            Caption = 'Freight G/L Account No.';
             TableRelation = "G/L Account";
 
             trigger OnValidate()

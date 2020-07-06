@@ -12,6 +12,7 @@ table 5407653 "Logistic Correction Header"
     {
         field(1; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -28,6 +29,7 @@ table 5407653 "Logistic Correction Header"
         }
         field(2; "No. Series"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -35,10 +37,12 @@ table 5407653 "Logistic Correction Header"
         }
         field(3; Description; Text[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Location Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
 
@@ -59,6 +63,7 @@ table 5407653 "Logistic Correction Header"
         }
         field(5; "Posting Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Posting Date';
 
             trigger OnValidate()
@@ -68,28 +73,34 @@ table 5407653 "Logistic Correction Header"
         }
         field(6; "Entry Type"; Option)
         {
+            DataClassification = CustomerContent;
             Caption = 'Entry Type';
             OptionCaption = 'Positive Adjmt.,Negative Adjmt.';
             OptionMembers = "Positive Adjmt.","Negative Adjmt.";
         }
         field(7; "Document Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Document Date';
         }
         field(8; "Creation Date"; Date)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(9; "Creation Time"; Time)
         {
+            DataClassification = CustomerContent;
             Caption = 'Creation Time';
         }
         field(10; "Created by User"; Code[50])
         {
+            DataClassification = CustomerContent;
             Caption = 'Errichtet von';
         }
         field(11; "Reason Code"; Code[10])
         {
+            DataClassification = CustomerContent;
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
 
@@ -100,12 +111,14 @@ table 5407653 "Logistic Correction Header"
         }
         field(12; "Gen. Bus. Posting Group"; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
         }
         field(13; "Dimension Set ID"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Dimension Set ID';
             Editable = false;
             TableRelation = "Dimension Set Entry";
@@ -117,6 +130,7 @@ table 5407653 "Logistic Correction Header"
         }
         field(14; "Shortcut Dimension 1 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
@@ -128,6 +142,7 @@ table 5407653 "Logistic Correction Header"
         }
         field(15; "Shortcut Dimension 2 Code"; Code[20])
         {
+            DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
@@ -139,6 +154,7 @@ table 5407653 "Logistic Correction Header"
         }
         field(50; "Qty. Positive Adjustment"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Logistic Correction Line".Quantity WHERE("Document No." = FIELD("No."),
                                                                          "Entry Type" = CONST("Positive Adjmt.")));
@@ -149,6 +165,7 @@ table 5407653 "Logistic Correction Header"
         }
         field(51; "Qty. Negative Adjustment"; Decimal)
         {
+
             BlankZero = true;
             CalcFormula = Sum ("Logistic Correction Line".Quantity WHERE("Document No." = FIELD("No."),
                                                                          "Entry Type" = CONST("Negative Adjmt.")));
@@ -159,18 +176,19 @@ table 5407653 "Logistic Correction Header"
         }
         field(100; "Source Type"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
-        field(101; "Source Subtype"; Option)
+        field(101; "Source Subtype"; Integer)
         {
+            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
-            OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
-            OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
         field(102; "Source No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }

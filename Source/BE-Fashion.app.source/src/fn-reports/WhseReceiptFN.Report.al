@@ -107,7 +107,7 @@ report 5079232 "Whse. - Receipt FN"
                     CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream; 
+                    OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
                     if "EAN-Code" <> '' then
@@ -477,21 +477,21 @@ report 5079232 "Whse. - Receipt FN"
             trigger OnAfterGetRecord()
             var
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
-                OutStream_L: OutStream; 
+                OutStream_L: OutStream;
                 InStream_L: InStream;
             begin
                 //FN ROP 19.06.18...
                 Clear(TempBlob_GC);
                 Clear(BarcodeScanMgt_LC);
                 TempBarcodeTenantMedia_GTT.Reset();
-                TempBarcodeTenantMedia_GTT.DeleteAll();                                                    
+                TempBarcodeTenantMedia_GTT.DeleteAll();
                 BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
                                                                     "No.",
                                                                     false,
                                                                     1200, //Width
                                                                     300 //Height
                                                                     );
-                
+
                 if BarcodeTempBlob_GC.HasValue() then begin
                     BarcodeTempBlob_GC.CreateInStream(InStream_L);
                     TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
@@ -529,6 +529,7 @@ report 5079232 "Whse. - Receipt FN"
                     Caption = 'Options';
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -541,6 +542,7 @@ report 5079232 "Whse. - Receipt FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
 
@@ -554,6 +556,7 @@ report 5079232 "Whse. - Receipt FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -567,6 +570,7 @@ report 5079232 "Whse. - Receipt FN"
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                 }

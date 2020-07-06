@@ -8,7 +8,7 @@ codeunit 5407893 "C_272_Res.Jnl.-Post+Print_EH"
     begin
     end;
 
-    // [EventSubscriber(ObjectType::Codeunit, 272, 'OnAfterPostJournalBatch', '', false, false)]
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Res. Jnl.-Post+Print", 'OnAfterPostJournalBatch', '', false, false)]
     // local procedure OnAfterPostJournalBatch_FN(var ResJournalLine: Record "Res. Journal Line")
     // var
     //     ResJournalLineFunctions_LC: Codeunit "Res. Journal Line Functions";

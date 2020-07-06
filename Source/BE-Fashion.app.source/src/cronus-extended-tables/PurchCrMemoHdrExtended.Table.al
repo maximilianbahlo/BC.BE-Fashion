@@ -8,6 +8,7 @@ table 5232548 "Purch. Cr. Memo Hdr. Extended"
     {
         field(3; "No."; Code[20])
         {
+            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }

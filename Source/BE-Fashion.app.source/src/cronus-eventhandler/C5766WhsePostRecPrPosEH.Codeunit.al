@@ -7,7 +7,7 @@ codeunit 5407867 C_5766_WhsePostRecPrPos_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 5766, 'OnBeforeCode', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt + Pr. Pos.", 'OnBeforeCode', '', false, false)]
     local procedure OnBeforeCode(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
     var
         WhsePostRecPPFunctions_LC: Codeunit "Whse.-Post Rec. PP Functions";

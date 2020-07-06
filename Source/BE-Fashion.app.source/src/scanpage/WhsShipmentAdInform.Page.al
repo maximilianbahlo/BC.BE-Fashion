@@ -14,6 +14,8 @@ page 5407519 "Whs. Shipment Ad Inform."
             {
                 field("No."; "No.")
                 {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
                     Editable = false;
                 }
             }

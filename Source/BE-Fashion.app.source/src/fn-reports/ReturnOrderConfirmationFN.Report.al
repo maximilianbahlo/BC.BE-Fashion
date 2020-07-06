@@ -491,7 +491,7 @@ report 5079404 "Return Order Confirmation FN"
                         SizesAssigned_LT: Record "Sizes Assigned";
                         FashionDocumentMgt_LT: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                     begin
                         if Number = 1 then
@@ -505,7 +505,7 @@ report 5079404 "Return Order Confirmation FN"
                             "Sales Line"."No." := '';
                         end;
 
-                        TypeInt := "Sales Line".Type;
+                        TypeInt := "Sales Line".Type.AsInteger();
                         SalesLineLineNo := "Sales Line"."Line No.";
 
                         // FN TB 12.08.14 ...
@@ -515,7 +515,7 @@ report 5079404 "Return Order Confirmation FN"
                         if "Sales Line".Type = "Sales Line".Type::Item then begin
                             Item_GT.Get("Sales Line"."No.");
                             if PrintItemPicture_G then begin
-                                RecRef_LTR.GetTable(Item_GT);                                
+                                RecRef_LTR.GetTable(Item_GT);
                                 if FashionDocumentMgt_LT.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
                                     TempBlob_GC.CreateInStream(InStream_L);
                                     TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
@@ -1063,7 +1063,7 @@ report 5079404 "Return Order Confirmation FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream; 
+                        OutStream_L: OutStream;
                         InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
                     begin
@@ -1471,19 +1471,23 @@ report 5079404 "Return Order Confirmation FN"
                     Caption = 'Options';
                     field("No. Of Copies"; NoOfCopies)
                     {
+                        ApplicationArea = All;
                         Caption = 'No. of Copies';
                     }
                     field("Show Internal Info"; ShowInternalInfo)
                     {
+                        ApplicationArea = All;
                         Caption = 'Show Internal Information';
                     }
                     field("Log Interaction"; LogInteraction)
                     {
+                        ApplicationArea = All;
                         Caption = 'Log Interaction';
                         Enabled = LogInteractionEnable;
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Matrix';
 
                         trigger OnValidate()
@@ -1496,6 +1500,7 @@ report 5079404 "Return Order Confirmation FN"
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print all sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1509,6 +1514,7 @@ report 5079404 "Return Order Confirmation FN"
                     }
                     field(CompressSizes; CompressSizes_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
@@ -1522,11 +1528,13 @@ report 5079404 "Return Order Confirmation FN"
                     }
                     field(PrintLogo; PrintLogo_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Logo';
                         Visible = ShowPrintLogo_G;
                     }
                     field(PrintItemPicture; PrintItemPicture_G)
                     {
+                        ApplicationArea = All;
                         Caption = 'Print Item Picture';
                     }
                 }

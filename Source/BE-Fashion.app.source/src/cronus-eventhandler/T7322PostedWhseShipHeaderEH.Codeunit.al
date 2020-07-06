@@ -8,7 +8,7 @@ codeunit 5407783 T_7322_PostedWhseShipHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 7322, 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Posted Whse. Shipment Header", 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
