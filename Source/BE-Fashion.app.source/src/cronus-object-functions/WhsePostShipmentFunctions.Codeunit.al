@@ -39,8 +39,8 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
     procedure CheckQty_FN(WhsShipHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageLine_LT: Record "Package Line";
-        QuantityWhseShipmentQst: Label 'Quantity Warehouse Shipment %1 Quantity Package %2', Comment = '%1 %2';
-        CancelledByUserErr: Label 'Cancel from User.';
+        QuantityWhseShipmentQst: Label 'Attention: Quantity in Warehouse Shipment %1, Quantity in Package %2. Post anyway?', Comment = '%1 %2';
+        CancelledByUserErr: Label 'Cancelled by User.';
     begin
         // beterna SKe 10.05.2019 aus CU 5763
         // Prüfen, ob Menge im Paket kleiner als Restmenge ist

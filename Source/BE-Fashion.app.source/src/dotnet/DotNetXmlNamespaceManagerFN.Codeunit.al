@@ -1,6 +1,7 @@
 codeunit 5407578 DotNet_XmlNamespaceManager_FN
 {
     // beterna KWE 07.05.19 - angelegt
+    // beterna KWE 14.07.20 - AddNamespace() angelegt
 
 
     trigger OnRun()
@@ -29,6 +30,12 @@ codeunit 5407578 DotNet_XmlNamespaceManager_FN
     begin
         DotNet_XmlNameTable.GetXmlNameTable(DotNetXmlNameTable);
         DotNetXmlNamespaceManager := DotNetXmlNamespaceManager.XmlNamespaceManager(DotNetXmlNameTable);
+    end;
+
+    [Scope('OnPrem')]
+    procedure AddNamespace(Prefix: Text; Uri: Text)
+    begin
+        DotNetXmlNamespaceManager.AddNamespace(Prefix, Uri);
     end;
 }
 

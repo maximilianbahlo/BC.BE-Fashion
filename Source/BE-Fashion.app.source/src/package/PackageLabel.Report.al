@@ -21,13 +21,7 @@ report 5407507 "Package Label"
             column(WhseShipmentHeader_GT__Shipment_Date_; WhseShipmentHeader_GT."Shipment Date")
             {
             }
-            column(BarcodePackageNo_G; BarcodePackageNo_G)
-            {
-            }
             column(Package_Header__Package_Header___No__; "Package Header"."No.")
-            {
-            }
-            column(WhsNo_G; WhsNo_G)
             {
             }
             column(Package_Header__Package_Header___Shipment_No__; "Package Header"."Shipment No.")
@@ -108,6 +102,12 @@ report 5407507 "Package Label"
             column(PackageNoBarcode; TempPackageNoTenantMedia_GTT.Content)
             {
             }
+            column(WarehouseShipmentBarcodeTempBlob_PackageHeader; TempWhseShptNoTenantMedia_GTT.Content)
+            {
+            }
+            column(PackageNoBarcodeTempBlob_PackageHeader; TempPackageNoTenantMedia_GTT.Content)
+            {
+            }
 
             trigger OnAfterGetRecord()
             var
@@ -116,45 +116,13 @@ report 5407507 "Package Label"
                 Location_LT: Record Location;
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                 FormatAddress_LC: Codeunit "Format Address Functions";
-                WhseShptNoOutStream_L: OutStream; 
+                WhseShptNoOutStream_L: OutStream;
                 WhseShptNoInStream_L: InStream;
-                PackageNoOutStream_L: OutStream; 
+                PackageNoOutStream_L: OutStream;
                 PackageNoInStream_L: InStream;
                 VatIdNoLbl: Label 'VAT-ID No.: ';
                 PackageFromLbl: Label 'Package %1 from %2', Comment = '%1';
             begin
-                BarcodePackageNo_G := CreateVariants_GC.Code39("No.");
-                WhsNo_G := CreateVariants_GC.Code39("Shipment No.");
-                Clear(BarcodeScanMgt_LC);
-                TempWhseShptNoTenantMedia_GTT.Reset();
-                TempWhseShptNoTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(WhseShptNoTempBlob_GC,
-                                                              "Shipment No.",
-                                                              false,
-                                                              300, //Width
-                                                              70 //Height
-                                                              );
-                if WhseShptNoTempBlob_GC.HasValue() then begin
-                    WhseShptNoTempBlob_GC.CreateInStream(WhseShptNoInStream_L);
-                    TempWhseShptNoTenantMedia_GTT.Content.CreateOutStream(WhseShptNoOutStream_L);
-                    CopyStream(WhseShptNoOutStream_L, WhseShptNoInStream_L);
-                end;
-
-                Clear(BarcodeScanMgt_LC);
-                TempPackageNoTenantMedia_GTT.Reset();
-                TempPackageNoTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(PackageNoTempBlob_GC,
-                                                              "No.",
-                                                              false,
-                                                              300, //Width
-                                                              70 //Height
-                                                              );
-                if PackageNoTempBlob_GC.HasValue() then begin
-                    PackageNoTempBlob_GC.CreateInStream(PackageNoInStream_L);
-                    TempPackageNoTenantMedia_GTT.Content.CreateOutStream(PackageNoOutStream_L);
-                    CopyStream(PackageNoOutStream_L, PackageNoInStream_L);
-                end;                                              
-
                 WhseShipmentHeader_GT.Get("Shipment No.");
 
                 Clear(ShippingAgentText_G);
@@ -195,6 +163,36 @@ report 5407507 "Package Label"
                     PackageNoText_G := StrSubstNo(PackageFromLbl, CurrentPackageNo_G, PackageCount_G)
                 else
                     PackageNoText_G := '';
+
+                Clear(BarcodeScanMgt_LC);
+                TempWhseShptNoTenantMedia_GTT.Reset();
+                TempWhseShptNoTenantMedia_GTT.DeleteAll();
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(WhseShptNoTempBlob_GC,
+                                                              "Shipment No.",
+                                                              false,
+                                                              300, //Width
+                                                              70 //Height
+                                                              );
+                if WhseShptNoTempBlob_GC.HasValue() then begin
+                    WhseShptNoTempBlob_GC.CreateInStream(WhseShptNoInStream_L);
+                    TempWhseShptNoTenantMedia_GTT.Content.CreateOutStream(WhseShptNoOutStream_L);
+                    CopyStream(WhseShptNoOutStream_L, WhseShptNoInStream_L);
+                end;
+
+                Clear(BarcodeScanMgt_LC);
+                TempPackageNoTenantMedia_GTT.Reset();
+                TempPackageNoTenantMedia_GTT.DeleteAll();
+                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(PackageNoTempBlob_GC,
+                                                              "No.",
+                                                              false,
+                                                              300, //Width
+                                                              70 //Height
+                                                              );
+                if PackageNoTempBlob_GC.HasValue() then begin
+                    PackageNoTempBlob_GC.CreateInStream(PackageNoInStream_L);
+                    TempPackageNoTenantMedia_GTT.Content.CreateOutStream(PackageNoOutStream_L);
+                    CopyStream(PackageNoOutStream_L, PackageNoInStream_L);
+                end;
             end;
         }
     }

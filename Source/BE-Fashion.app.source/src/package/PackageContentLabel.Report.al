@@ -96,7 +96,7 @@ report 5079415 "Package Content Label"
                 column(kgCaption; kgCaptionLbl)
                 {
                 }
-                column(DocNoBarcode; DocNoBarcode_G)
+                column(DocNoAsBarcodeNew_G; TempBarcodeTenantMedia_GTT.Content)
                 {
                 }
                 column(ShipNo_PackageLine; TempPackageLine_GTT."Shipment No.")
@@ -191,6 +191,9 @@ report 5079415 "Package Content Label"
                 FormatAddr_LC: Codeunit "Format Address Functions";
                 CreateVariants_LC: Codeunit "Create Variants and more";
                 Language_LC: Codeunit Language;
+                BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
+                OutStream_L: OutStream;
+                InStream_L: InStream;
             begin
                 WhsShipHeader_GT.Get("Shipment No.");
 
@@ -205,11 +208,26 @@ report 5079415 "Package Content Label"
                 FormatAddr_LC.Location_FN(CompanyAddr_G, Location_LT);
                 TotalQty_G := 0;
 
-                DocNoBarcode_G := CreateVariants_LC.Code39("No.");
-
                 TempPackageLine_GTT.Reset();
                 TempPackageLine_GTT.DeleteAll();
                 FillTempPackageLines(TempPackageLine_GTT, "No.");
+
+                // beterna OW 01.07.20 ...
+                TempBarcodeTenantMedia_GTT.RESET;
+                TempBarcodeTenantMedia_GTT.DELETEALL;
+                CLEAR(BarcodeScanMgt_LC);
+                BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(BarcodeTempBlob_GC,
+                                                                         "No.",
+                                                                         FALSE,
+                                                                         1200, //Width
+                                                                         300 //Height
+                                                                        );
+                if BarcodeTempBlob_GC.HasValue() then begin
+                    BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                    TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                    CopyStream(OutStream_L, InStream_L);
+                end;
+                // ... beterna OW 01.07.20
             end;
         }
     }
@@ -240,29 +258,31 @@ report 5079415 "Package Content Label"
 
     var
         CompanyInf_GT: Record "Company Information";
-        SalesSetup_GT: Record "Sales & Receivables Setup";
         Customer_GT: Record Customer;
-        TempPackageLine_GTT: Record "Package Line" temporary;
-        WhsShipHeader_GT: Record "Warehouse Shipment Header";
         Item_GT: Record Item;
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr_G: array[8] of Text[50];
-        DocNoBarcode_G: Text[30];
+        TempPackageLine_GTT: Record "Package Line" temporary;
+        SalesSetup_GT: Record "Sales & Receivables Setup";
+        TempBarcodeTenantMedia_GTT: Record "Tenant Media" temporary;
+        WhsShipHeader_GT: Record "Warehouse Shipment Header";
+        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         TotalQty_G: Decimal;
-        PageTxt: Label 'Page';
-        Recipient_CaptionLbl: Label 'Recipient:';
-        Sender_CaptionLbl: Label 'Sender:';
-        Package_ContentCaptionLbl: Label 'Package Content';
-        Quant_CaptionLbl: Label 'Quant.';
-        SizeCaptionLbl: Label 'Size';
+        BoxCaptionLbl: Label 'Box';
         ColourCaptionLbl: Label 'Colour';
         DescriptionCaptionLbl: Label 'Description';
         article_numberCaptionLbl: Label 'Item No.';
-        BoxCaptionLbl: Label 'Box';
-        WeightCaptionLbl: Label 'Weight';
         kgCaptionLbl: Label 'kg';
-        Total_CaptionLbl: Label 'Total:';
+        Package_ContentCaptionLbl: Label 'Package Content';
+        PageTxt: Label 'Page';
+        Quant_CaptionLbl: Label 'Quant.';
+        Recipient_CaptionLbl: Label 'Recipient:';
+        Sender_CaptionLbl: Label 'Sender:';
+        SizeCaptionLbl: Label 'Size';
         SRLbl: Label 'SR';
+        Total_CaptionLbl: Label 'Total:';
+        WeightCaptionLbl: Label 'Weight';
+        DocNoBarcode_G: Text[30];
+        CompanyAddr_G: array[8] of Text[50];
+        ShipToAddr: array[8] of Text[50];
 
     [Scope('OnPrem')]
     procedure FillTempPackageLines(var PackageLine_PT: Record "Package Line"; PackageHeaderNo_P: Code[10])

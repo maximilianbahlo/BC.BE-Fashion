@@ -7,6 +7,7 @@ report 5079414 "Package Contentlist"
     // BEDAV   HW  12.09.16 Pictureaufruf angepasst
     // beterna ROP 14.06.18 #1141, Anp. Package Header - OnAfterGetRecord()
     // beterna CLI 05.03.19 Code-Isolierung: Anpassung Variable in Trigger "Package Header - OnAfterGetRecord" (COD365 -> COD5079419)
+    // beterna OW 01.07.20 #993 Barcodes: Font durch Bild ersetzt, Package Header - OnAfterGetRecord() angepasst
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageContentlist.rdlc';
 
@@ -177,12 +178,18 @@ report 5079414 "Package Contentlist"
                 column(Picture_Item; TempTenantMedia_GTT.Content)
                 {
                 }
+                column(EANAsBarcodeNew_G_PackageLine; TempBarcodeTenantMedia_GTT.Content)
+                {
+                }
 
                 trigger OnAfterGetRecord()
                 var
                     SizesAssigned_LT: Record "Sizes Assigned";
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    PictureMgt_LC: Codeunit "Picture Mgt.";
+                    Media_LT: Record Media;
+                    BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                     OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
@@ -207,7 +214,23 @@ report 5079414 "Package Contentlist"
                         end;
                     // ... FN TB 12.08.14
 
-                    EANBarcode_G := CreateVariants_GC.CodeEAN(TempPackageLine_GTT."EAN-Code");
+                    // beterna OW 01.07.20 ...
+                    TempBarcodeTenantMedia_GTT.RESET;
+                    TempBarcodeTenantMedia_GTT.DELETEALL;
+                    Clear(BarcodeScanMgt_LC);
+                    BarcodeScanMgt_LC.GenerateEANBarcodeFromString(BarcodeTempBlob_GC,
+                                                                   TempPackageLine_GTT."EAN-Code",
+                                                                   false,
+                                                                   1200, //Width
+                                                                   300 //Height
+                                                                  );
+
+                    if BarcodeTempBlob_GC.HasValue() then begin
+                        BarcodeTempBlob_GC.CreateInStream(InStream_L);
+                        TempBarcodeTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
+                        CopyStream(OutStream_L, InStream_L);
+                    end;
+                    // ... beterna OW 01.07.20
 
                     TotalQty_G += TempPackageLine_GTT.Quantity;
 
@@ -534,6 +557,8 @@ report 5079414 "Package Contentlist"
                 var
                     FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                     RecRef_LTR: RecordRef;
+                    PictureMgt_LC: Codeunit "Picture Mgt.";
+                    Media_LT: Record Media;
                     OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
@@ -610,7 +635,7 @@ report 5079414 "Package Contentlist"
                 Clear(BarcodeScanMgt_LC);
                 TempBarcodeTenantMedia_GTT.Reset();
                 TempBarcodeTenantMedia_GTT.DeleteAll();
-                BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(BarcodeTempBlob_GC,
+                BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(BarcodeTempBlob_GC,
                                                                     "No.",
                                                                     false,
                                                                     1200, //Width

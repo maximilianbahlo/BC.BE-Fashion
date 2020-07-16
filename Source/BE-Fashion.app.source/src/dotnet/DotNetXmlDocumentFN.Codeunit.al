@@ -1,6 +1,7 @@
 codeunit 5407577 DotNet_XmlDocument_FN
 {
     // beterna KWE 07.05.19 - angelegt
+    // beterna KWE 14.07.20 - NameTable() angelegt
 
 
     trigger OnRun()
@@ -68,6 +69,12 @@ codeunit 5407577 DotNet_XmlDocument_FN
         DotNet_XmlNamespaceManager.GetXmlNamespaceManager(DotNetXmlNamespaceManager);
         DotNetXmlNodeList := DotNetXmlDocument.SelectNodes(XPath, DotNetXmlNamespaceManager);
         DotNet_XmlNodeList.SetXmlNodeList(DotNetXmlNodeList);
+    end;
+
+    [Scope('OnPrem')]
+    procedure NameTable(var DotNet_XmlNameTable: Codeunit DotNet_XmlNameTable_FN)
+    begin
+        DotNet_XmlNameTable.SetXmlNameTable(DotNetXmlDocument.NameTable);
     end;
 }
 

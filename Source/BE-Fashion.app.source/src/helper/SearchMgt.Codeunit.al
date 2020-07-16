@@ -2090,6 +2090,12 @@ codeunit 5407520 "Search Mgt."
         ReturnReceiptLine_LT: Record "Return Receipt Line";
         PurchaseLine_LT: Record "Purchase Line";
         PurchaseHeader_LTT: Record "Purchase Header" temporary;
+        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
+        WarehouseReceiptHeaderTemp_LTT: Record "Warehouse Receipt Header" temporary;
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
+        PostedWhseReceiptHeader_LTT: Record "Posted Whse. Receipt Header" temporary;
+        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         NextEntryNo_L: Integer;
         LastAttachedToEntryNo_L: Integer;
         xLastAttachedToEntryNo_L: Integer;
@@ -2106,6 +2112,8 @@ codeunit 5407520 "Search Mgt."
         PackageArchiveLbl: Label 'Package Archive %1', Comment = '%1';
         PostedReturnOrderLbl: Label 'Geb. Reklamation %1', Comment = '%1';
         PurchaseSpecialLbl: Label 'Purchase (Special) %1', Comment = '%1';
+        WarehouseReceiptLineLbl: Label 'Warehouse Receipt %1', Comment = '%1';
+        PostedWhseReceiptHeaderLbl: Label 'Posted Warehouse Receipt %1', Comment = '%1';
     begin
         NextEntryNo_L := LastEntry_P;
 
@@ -2470,6 +2478,86 @@ codeunit 5407520 "Search Mgt."
                                          );
 
                     Found_L := true;
+
+                    // Wareneingänge & // Geb. Wareneingänge
+                    WarehouseReceiptLine_LT.Reset();
+                    WarehouseReceiptLine_LT.SetCurrentKey("No.", "Source Document", "Source No.");
+                    WarehouseReceiptLine_LT.SetRange("Source Document", WarehouseReceiptLine_LT."Source Document"::"Sales Return Order");
+                    WarehouseReceiptLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
+                    if WarehouseReceiptLine_LT.FindSet() then begin
+                        repeat
+                            // Wareneingänge
+                            if not WarehouseReceiptHeaderTemp_LTT.Get(WarehouseReceiptLine_LT."No.") and WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_LT."No.") then begin
+                                WarehouseReceiptHeaderTemp_LTT.Init();
+                                WarehouseReceiptHeaderTemp_LTT."No." := WarehouseReceiptLine_LT."No.";
+                                WarehouseReceiptHeaderTemp_LTT.Insert();
+
+                                NextEntryNo_L += 1;
+                                OriginalSearched_L := BelongsToRoot_L or
+                                                      (RootDocNo_P = DocumentSearch_PT."Source No.");
+
+
+                                InsertDocumentSearch(RootDocNo_P,
+                                                     DocumentSearch_PT."Document Type"::"Whse. Receipt",
+                                                     NextEntryNo_L,
+                                                     Indentation_P + 2,
+                                                     DATABASE::"Warehouse Receipt Header",
+                                                     0,
+                                                     WarehouseReceiptLine_LT."No.",
+                                                     CopyStr(StrSubstNo(WarehouseReceiptLineLbl, WarehouseReceiptLine_LT."No."), 1, 80),
+                                                     WarehouseReceiptLine_LT."Order No.",
+                                                     DocumentSearch_PT."Destination Type"::Customer,
+                                                     WarehouseReceiptHeader_LT."Destination No.",
+                                                     WarehouseReceiptHeader_LT."Destination Name",
+                                                     OriginalSearched_L,
+                                                     LastAttachedToEntryNo_L,
+                                                     WarehouseReceiptHeader_LT."Posting Date",
+                                                     DocumentSearch_PT
+                                                    );
+
+                                Found_L := true;
+                            end;
+                        until WarehouseReceiptLine_LT.Next() = 0;
+                    end;
+
+                    // Geb. Wareneingänge
+                    PostedWhseReceiptLine_LT.Reset();
+                    PostedWhseReceiptLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.", "Posted Source Document", "Posted Source No.");
+                    PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Sales Return Order");
+                    PostedWhseReceiptLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
+                    if PostedWhseReceiptLine_LT.FindSet() then begin
+                        repeat
+                            if not PostedWhseReceiptHeader_LTT.Get(PostedWhseReceiptLine_LT."No.") and PostedWhseReceiptHeader_LT.Get(PostedWhseReceiptLine_LT."No.") then begin
+                                PostedWhseReceiptHeader_LTT.Init;
+                                PostedWhseReceiptHeader_LTT."No." := PostedWhseReceiptLine_LT."No.";
+                                PostedWhseReceiptHeader_LTT.Insert;
+
+                                NextEntryNo_L += 1;
+                                OriginalSearched_L := BelongsToRoot_L or
+                                                      (RootDocNo_P = DocumentSearch_PT."Source No.");
+
+                                InsertDocumentSearch(RootDocNo_P,
+                                                     DocumentSearch_PT."Document Type"::"Posted Whse. Receipt",
+                                                     NextEntryNo_L,
+                                                     Indentation_P + 2,
+                                                     DATABASE::"Posted Whse. Receipt Header",
+                                                     0,
+                                                     PostedWhseReceiptHeader_LT."No.",
+                                                     CopyStr(StrSubstNo(PostedWhseReceiptHeaderLbl, PostedWhseReceiptHeader_LT."No."), 1, 80),
+                                                     SalesLine_LT."Returned Sales Order No.",
+                                                     DocumentSearch_PT."Destination Type"::Customer,
+                                                     PostedWhseReceiptHeader_LT."Destination No.",
+                                                     PostedWhseReceiptHeader_LT."Destination Name",
+                                                     OriginalSearched_L,
+                                                     LastAttachedToEntryNo_L,
+                                                     PostedWhseReceiptHeader_LT."Posting Date",
+                                                     DocumentSearch_PT
+                                                    );
+
+                                Found_L := true;
+                            end;
+                        until PostedWhseReceiptLine_LT.Next = 0;
+                    end;
                 end;
             until SalesLine_LT.Next() = 0;
 
