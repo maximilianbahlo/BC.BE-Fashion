@@ -9,6 +9,9 @@ report 5079405 "Purchase - Invoice FN"
     // </changelog>
     // FN SF 17.04.15 Artikelnr2. schaltbar
     // FN DP 17.12.15 Layoutanpassungen
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseInvoiceFN.rdlc';
 

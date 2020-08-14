@@ -3,6 +3,8 @@ page 5232582 "Purchase Order Lines"
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
     // BEDAV FD 29.04.16  PrevColour_G Code20 -> Code35
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Purchase Order Lines';
     Editable = false;
     PageType = List;

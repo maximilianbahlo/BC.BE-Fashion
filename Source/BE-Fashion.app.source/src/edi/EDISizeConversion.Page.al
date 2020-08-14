@@ -1,5 +1,6 @@
 page 5079444 "EDI Size Conversion"
 {
+    ApplicationArea = All;
     Caption = 'EDI Size Conversion';
     InsertAllowed = false;
     PageType = List;

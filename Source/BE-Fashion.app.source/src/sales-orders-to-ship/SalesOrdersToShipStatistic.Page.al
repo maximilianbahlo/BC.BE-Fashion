@@ -1,5 +1,6 @@
 page 5232547 "Sales Orders To Ship Statistic"
 {
+    ApplicationArea = All;
     Caption = 'Sales Orders To Ship Statistic';
     PageType = Worksheet;
     SourceTable = "Sales Orders To Ship Statisti";

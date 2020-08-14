@@ -1,5 +1,7 @@
 page 5138656 "Scenario Dimension Line"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Scenario Dimension Line';
     DeleteAllowed = false;
     InsertAllowed = false;

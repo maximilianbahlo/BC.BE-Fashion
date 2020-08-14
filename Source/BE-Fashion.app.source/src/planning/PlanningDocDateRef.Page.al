@@ -1,5 +1,7 @@
 page 5138642 "Planning Doc. Date Ref."
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Doc. Date Ref.';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -3,6 +3,7 @@ page 5079433 "IN DESADV Archive List"
     // BEDAV BL 27.05.2016 : Aktion "öffne geb. Belege" angepasst
     // BEDAV BL 02.02.2017 : Layout
 
+    ApplicationArea = All;
     Caption = 'IN DESADV Archive List';
     CardPageID = "IN DESADV Archive";
     DeleteAllowed = false;

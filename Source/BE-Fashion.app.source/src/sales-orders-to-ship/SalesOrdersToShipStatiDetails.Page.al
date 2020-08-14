@@ -2,6 +2,8 @@ page 5232549 SalesOrdersToShipStatiDetails
 {
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'SalesOrdersToShipStatiDetail';
     DeleteAllowed = false;
     InsertAllowed = false;

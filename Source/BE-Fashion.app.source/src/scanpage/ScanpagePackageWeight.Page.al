@@ -1,5 +1,7 @@
 page 5407511 "Scanpage Package Weight"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Scanpage Package Weight';
     DeleteAllowed = false;
     InsertAllowed = false;

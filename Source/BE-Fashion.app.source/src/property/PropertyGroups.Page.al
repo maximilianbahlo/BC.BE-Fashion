@@ -1,5 +1,6 @@
 page 5138711 "Property Groups"
 {
+    ApplicationArea = All;
     Caption = 'Property Groups';
     PageType = List;
     SourceTable = "Property Groups";

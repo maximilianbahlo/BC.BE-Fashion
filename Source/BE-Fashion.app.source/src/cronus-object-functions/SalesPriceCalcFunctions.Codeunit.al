@@ -125,13 +125,12 @@ codeunit 5138715 "Sales Price Calc. Functions"
     begin
         // beterna SKe 05.08.2019
         // "Suggested Retail Price" auf Sales Line füllen
-        with SalesLine do
-            if SalesLine.Type = SalesLine.Type::Item then
-                if ("Suggested Retail Price" <> 0) or
-                not ((CalledByFieldNo = FieldNo(Quantity)) or
-                    (CalledByFieldNo = FieldNo("Variant Code")))
-                then
-                    "Suggested Retail Price" := SalesPrice."Suggested Retail Price";
+        if SalesLine.Type = SalesLine.Type::Item then
+            if (SalesLine."Suggested Retail Price" <> 0) or
+            not ((CalledByFieldNo = SalesLine.FieldNo(SalesLine.Quantity)) or
+                (CalledByFieldNo = SalesLine.FieldNo(SalesLine."Variant Code")))
+            then
+                SalesLine."Suggested Retail Price" := SalesPrice."Suggested Retail Price";
     end;
 
     [Scope('OnPrem')]
@@ -144,11 +143,10 @@ codeunit 5138715 "Sales Price Calc. Functions"
         // Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
         FashionSetup_LT.Get();
         if FashionSetup_LT."Sales Price per Shipment Date" then begin
-            with SalesLine_PT do
-                SalesPriceCalcMgt_LC.FindSalesPrice(
+            SalesPriceCalcMgt_LC.FindSalesPrice(
                     TempSalesPrice_PT, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Bill-to Contact No.",
-                    "Customer Price Group", '', "No.", "Variant Code", "Unit of Measure Code",
-                    SalesHeader_PT."Currency Code", "Shipment Date", ShowAll_P);
+                    SalesLine_PT."Customer Price Group", '', SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code",
+                    SalesHeader_PT."Currency Code", SalesLine_PT."Shipment Date", ShowAll_P);
             InHandled_P := true;
         end;
     end;
@@ -164,13 +162,12 @@ codeunit 5138715 "Sales Price Calc. Functions"
         // Zeilenrabattfindung im Verkaufsauftrag anhand des Warenausgangsdatums
         FashionSetup_LT.Get();
         if FashionSetup_LT."Sales Price per Shipment Date" then begin
-            with SalesLine_PT do begin
-                Item_LT.Get("No.");
-                SalesPriceCalcMgt_LC.FindSalesLineDisc(
-                  TempSalesLineDisc_PT, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Bill-to Contact No.",
-                  "Customer Disc. Group", '', "No.", Item_LT."Item Disc. Group", "Variant Code", "Unit of Measure Code",
-                  SalesHeader_PT."Currency Code", "Shipment Date", ShowAll_P);
-            end;
+            Item_LT.Get(SalesLine_PT."No.");
+            SalesPriceCalcMgt_LC.FindSalesLineDisc(
+              TempSalesLineDisc_PT, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Bill-to Contact No.",
+              SalesLine_PT."Customer Disc. Group", '', SalesLine_PT."No.", Item_LT."Item Disc. Group", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code",
+              SalesHeader_PT."Currency Code", SalesLine_PT."Shipment Date", ShowAll_P);
+
             IsHandled_P := true;
         end;
     end;
@@ -220,37 +217,37 @@ codeunit 5138715 "Sales Price Calc. Functions"
         FoundSalesPrice: Boolean;
     begin
         IsHandled := true;
-        with ItemJournalLine do begin
-            SalesPriceCalcMgt.SetCurrency('', 0, 0D);
-            SalesPriceCalcMgt.SetVAT(false, 0, 0, '');
-            SalesPriceCalcMgt.SetUoM(Abs(Quantity), "Qty. per Unit of Measure");
-            TestField("Qty. per Unit of Measure");
-            Item.Get("Item No.");
-            SalesPriceCalcMgt.SetItem(Item."No.");
+        SalesPriceCalcMgt.SetCurrency('', 0, 0D);
+        SalesPriceCalcMgt.SetVAT(false, 0, 0, '');
+        SalesPriceCalcMgt.SetUoM(Abs(ItemJournalLine.Quantity), ItemJournalLine."Qty. per Unit of Measure");
+        ItemJournalLine.TestField(ItemJournalLine."Qty. per Unit of Measure");
+        Item.Get(ItemJournalLine."Item No.");
+        SalesPriceCalcMgt.SetItem(Item."No.");
 
-            FashionSetup_LT.Get();
-            if FashionSetup_LT."Retail Price Group" <> '' then
-                SalesPriceCalcMgt.FindSalesPrice(TempSalesPrice, '', '', FashionSetup_LT."Retail Price Group", '',
-                               "Item No.", "Variant Code", "Unit of Measure Code", '', "Posting Date", false)
-            else
-                SalesPriceCalcMgt.FindSalesPrice(TempSalesPrice, '', '', '', '',
-                               "Item No.", "Variant Code", "Unit of Measure Code", '', "Posting Date", false);
+        FashionSetup_LT.Get();
+        if FashionSetup_LT."Retail Price Group" <> '' then
+            SalesPriceCalcMgt.FindSalesPrice(TempSalesPrice, '', '', FashionSetup_LT."Retail Price Group", '',
+                           ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code", '', ItemJournalLine."Posting Date", false)
+        else
+            SalesPriceCalcMgt.FindSalesPrice(TempSalesPrice, '', '', '', '',
+                           ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Unit of Measure Code", '', ItemJournalLine."Posting Date", false);
 
-            SalesPriceCalcMgt.CalcBestUnitPrice(TempSalesPrice);
-            if FoundSalesPrice or
-               not ((CalledByFieldNo = FieldNo(Quantity)) or
-                    (CalledByFieldNo = FieldNo("Variant Code")))
-            then begin
-                if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Sale then // Fashion Preis bei Verkauf übergeben
-                    Validate("Unit Amount", TempSalesPrice."Unit Price");
+        SalesPriceCalcMgt.CalcBestUnitPrice(TempSalesPrice);
+        if FoundSalesPrice or
+           not ((CalledByFieldNo = ItemJournalLine.FieldNo(ItemJournalLine.Quantity)) or
+                (CalledByFieldNo = ItemJournalLine.FieldNo(ItemJournalLine."Variant Code")))
+        then begin
+            if ItemJournalLine."Entry Type" = ItemJournalLine."Entry Type"::Sale then
+                // Fashion Preis bei Verkauf übergeben
+                ItemJournalLine.Validate(ItemJournalLine."Unit Amount", TempSalesPrice."Unit Price");
 
-                if TempSalesPrice."Price Includes VAT" and
-                   (TempSalesPrice."Currency Code" = '') then begin
-                    Validate("Gross Sales Price (LCY)", TempSalesPrice."Origin Price incl. VAT");
-                    Validate("Realized Gross Sales Price (L.", TempSalesPrice."Origin Price incl. VAT");
-                end;
+            if TempSalesPrice."Price Includes VAT" and
+               (TempSalesPrice."Currency Code" = '') then begin
+                ItemJournalLine.Validate(ItemJournalLine."Gross Sales Price (LCY)", TempSalesPrice."Origin Price incl. VAT");
+                ItemJournalLine.Validate(ItemJournalLine."Realized Gross Sales Price (L.", TempSalesPrice."Origin Price incl. VAT");
             end;
         end;
+
     end;
 }
 

@@ -3,6 +3,8 @@ page 5232730 "Sales per Loc. and Period"
     // #347 BEDAV FL 01.12.16 Objekt NEU
     // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sales per Location an Period';
     DataCaptionExpression = SalesPerLocAndPeriodLbl;
     DeleteAllowed = false;

@@ -1,5 +1,8 @@
 page 5407663 "BI Test Tool List"
 {
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'BI Test Tool List';
     CardPageID = "BI Test Tool";
     PageType = List;

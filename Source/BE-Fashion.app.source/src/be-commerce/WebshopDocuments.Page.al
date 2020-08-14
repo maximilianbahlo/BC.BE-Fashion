@@ -2,6 +2,7 @@ page 5407582 "Webshop Documents"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Documents';
     CardPageID = "Webshop Document";
     PageType = List;

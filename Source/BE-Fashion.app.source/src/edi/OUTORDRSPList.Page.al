@@ -1,5 +1,6 @@
 page 5079488 "OUT ORDRSP List"
 {
+    ApplicationArea = All;
     Caption = 'OUT ORDRSP List';
     CardPageID = "OUT ORDRSP";
     DeleteAllowed = false;

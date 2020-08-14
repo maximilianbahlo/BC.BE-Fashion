@@ -2,6 +2,8 @@ page 5079213 "Lot List"
 {
     // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Lot List';
     CardPageID = "Lot Card";
     DataCaptionFields = "Item No.", "Lot Code";

@@ -1,5 +1,7 @@
 page 5079223 "Item Oversizes"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Item Oversizes';
     DataCaptionFields = "Item No.", "Size Run";
     PageType = List;

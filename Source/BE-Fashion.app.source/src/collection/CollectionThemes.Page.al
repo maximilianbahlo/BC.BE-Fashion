@@ -1,5 +1,6 @@
 page 5138723 "Collection Themes"
 {
+    ApplicationArea = All;
     Caption = 'Theme';
     PageType = List;
     SourceTable = "Collection Themes";

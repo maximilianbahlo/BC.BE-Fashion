@@ -1,5 +1,6 @@
 page 5079289 "Retail Action List"
 {
+    ApplicationArea = All;
     Caption = 'Retail Action List';
     CardPageID = "Retail Action";
     Editable = false;

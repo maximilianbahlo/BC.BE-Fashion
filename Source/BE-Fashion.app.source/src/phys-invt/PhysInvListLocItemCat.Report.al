@@ -1,5 +1,7 @@
 report 5079377 "Phys. Inv. List Loc./Item Cat."
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PhysInvListLocItemCat.rdlc';
     Caption = 'Phys. Inv. List Loc./Item Cat.';

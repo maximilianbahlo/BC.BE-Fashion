@@ -21,7 +21,7 @@ codeunit 5079400 "Sales Header Functions"
     trigger OnRun()
     begin
     end;
-    
+
     [Scope('OnPrem')]
     procedure InitSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     var
@@ -37,11 +37,10 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna USC 01.02.2018
         // set modification fields
-        with SalesHeader_PT do begin
-            "Last Modification User ID" := UserId();
-            "Last Modification Date" := WorkDate();
-            "Last Modification Time" := Time();
-        end;
+        SalesHeader_PT."Last Modification User ID" := UserId();
+        SalesHeader_PT."Last Modification Date" := WorkDate();
+        SalesHeader_PT."Last Modification Time" := Time();
+
     end;
 
     [Scope('OnPrem')]
@@ -49,36 +48,35 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna USC 01.02.2018
         // update sales line fields with values from sales header
-        with SalesHeader_PT do
-            case ChangedFieldName_P of
-                FieldName("Location Code"):
-                    SalesLine_PT.Validate(SalesLine_PT."Location Code", "Location Code");
-                FieldName("Agent No."):
-                    if (SalesLine_PT."Shipment No." = '') and (SalesLine_PT."Shipment Line No." = 0) and
-                        (SalesLine_PT."Return Receipt No." = '') and (SalesLine_PT."Return Receipt Line No." = 0)
-                    then
-                        SalesLine_PT.Validate("Agent No.", "Agent No.");
-                FieldName("Order Type (fix)"):
-                    SalesLine_PT.Validate("Order Type (fix)", "Order Type (fix)");
-                FieldName("Option Order"):
-                    SalesLine_PT.Validate("Option Order", "Option Order");
-                FieldName("Option Order End Date"):
-                    SalesLine_PT.Validate("Option Order End Date", "Option Order End Date");
-                FieldName("Customer Type"):
-                    SalesLine_PT.Validate("Customer Type", "Customer Type");
-                FieldName("Business Type"):
-                    SalesLine_PT.Validate("Business Type", "Business Type");
-                FieldName("Order Date"):
-                    SalesLine_PT.Validate("Order Date", "Order Date");
-                FieldName("Due Date"):
-                    SalesLine_PT.Validate("Due Date", "Due Date");
-                FieldName("Whole Discount %"):
-                    SalesLine_PT.Validate("Line Discount %", "Whole Discount %");
-                FieldName("Order Season"):
-                    SalesLine_PT.Validate("Order Season", "Order Season");
-                FieldName("Order Type (variable)"):
-                    SalesLine_PT.Validate("Order Type (variable)", "Order Type (variable)");
-            end;
+        case ChangedFieldName_P of
+            SalesHeader_PT.FieldName(SalesHeader_PT."Location Code"):
+                SalesLine_PT.Validate(SalesLine_PT."Location Code", SalesHeader_PT."Location Code");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Agent No."):
+                if (SalesLine_PT."Shipment No." = '') and (SalesLine_PT."Shipment Line No." = 0) and
+                    (SalesLine_PT."Return Receipt No." = '') and (SalesLine_PT."Return Receipt Line No." = 0)
+                then
+                    SalesLine_PT.Validate("Agent No.", SalesHeader_PT."Agent No.");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Order Type (fix)"):
+                SalesLine_PT.Validate("Order Type (fix)", SalesHeader_PT."Order Type (fix)");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Option Order"):
+                SalesLine_PT.Validate("Option Order", SalesHeader_PT."Option Order");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Option Order End Date"):
+                SalesLine_PT.Validate("Option Order End Date", SalesHeader_PT."Option Order End Date");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Customer Type"):
+                SalesLine_PT.Validate("Customer Type", SalesHeader_PT."Customer Type");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Business Type"):
+                SalesLine_PT.Validate("Business Type", SalesHeader_PT."Business Type");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Order Date"):
+                SalesLine_PT.Validate("Order Date", SalesHeader_PT."Order Date");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Due Date"):
+                SalesLine_PT.Validate("Due Date", SalesHeader_PT."Due Date");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Whole Discount %"):
+                SalesLine_PT.Validate("Line Discount %", SalesHeader_PT."Whole Discount %");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Order Season"):
+                SalesLine_PT.Validate("Order Season", SalesHeader_PT."Order Season");
+            SalesHeader_PT.FieldName(SalesHeader_PT."Order Type (variable)"):
+                SalesLine_PT.Validate("Order Type (variable)", SalesHeader_PT."Order Type (variable)");
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -90,38 +88,36 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna KWE 26.07.2019
         // Übernommen aus TAB36
+        case SalesHeader_PT."Discount Type" of
+            SalesHeader_PT."Discount Type"::Addition:
+                SalesHeader_PT."Whole Discount %" := SalesHeader_PT."1. Discount %" +
+                                    SalesHeader_PT."2. Discount %" +
+                                    SalesHeader_PT."3. Discount %" +
+                                    SalesHeader_PT."4. Discount %" +
+                                    SalesHeader_PT."5. Discount %";
 
-        with SalesHeader_PT do begin
-            case "Discount Type" of
-                "Discount Type"::Addition:
-                    "Whole Discount %" := "1. Discount %" +
-                                        "2. Discount %" +
-                                        "3. Discount %" +
-                                        "4. Discount %" +
-                                        "5. Discount %";
-
-                "Discount Type"::"Chain Discount":
-                    "Whole Discount %" := (1 - (1 - "1. Discount %" / 100) *
-                                             (1 - "2. Discount %" / 100) *
-                                             (1 - "3. Discount %" / 100) *
-                                             (1 - "4. Discount %" / 100) *
-                                             (1 - "5. Discount %" / 100)
-                                              ) * 100;
-            end;
-
-            SalesLine_LT.Reset();
-            SalesLine_LT.SetRange("Document Type", "Document Type");
-            SalesLine_LT.SetRange("Document No.", "No.");
-            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-            if SalesLine_LT.Find('-') then
-                if Confirm(UpdatePurchaseLinesQst, true) then
-                    repeat
-                        SalesLine_LT.Validate("Line Discount %", "Whole Discount %");
-                        SalesLine_LT.Modify();
-                    until SalesLine_LT.Next() = 0
-                else
-                    Error(DiscardChangesErr);
+            SalesHeader_PT."Discount Type"::"Chain Discount":
+                SalesHeader_PT."Whole Discount %" := (1 - (1 - SalesHeader_PT."1. Discount %" / 100) *
+                                         (1 - SalesHeader_PT."2. Discount %" / 100) *
+                                         (1 - SalesHeader_PT."3. Discount %" / 100) *
+                                         (1 - SalesHeader_PT."4. Discount %" / 100) *
+                                         (1 - SalesHeader_PT."5. Discount %" / 100)
+                                          ) * 100;
         end;
+
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        if SalesLine_LT.Find('-') then
+            if Confirm(UpdatePurchaseLinesQst, true) then
+                repeat
+                    SalesLine_LT.Validate("Line Discount %", SalesHeader_PT."Whole Discount %");
+                    SalesLine_LT.Modify();
+                until SalesLine_LT.Next() = 0
+            else
+                Error(DiscardChangesErr);
+
     end;
 
     [Scope('OnPrem')]
@@ -236,8 +232,8 @@ codeunit 5079400 "Sales Header Functions"
         if Item_LT.IsEmpty() then
             if not Item_LT.Get(ItemNo_P) then
                 exit
-        else
-            Item_LT.FindFirst();
+            else
+                Item_LT.FindFirst();
 
         ItemNo_P := '';
 
@@ -293,9 +289,9 @@ codeunit 5079400 "Sales Header Functions"
             if Print_P then
                 if not Confirm(StrSubstNo(PostAndPrintMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type"))) then
                     exit
-            else
-                if not Confirm(StrSubstNo(PostMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type"))) then
-                    exit;
+                else
+                    if not Confirm(StrSubstNo(PostMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type"))) then
+                        exit;
 
         SalesHeader_PT.FindSet(true, false);
         repeat
@@ -416,8 +412,7 @@ codeunit 5079400 "Sales Header Functions"
         // beterna KWE 20.08.2019
         // validate "Shipmend Date" with "Promised Delivery Date"
         // Übernommen aus TAB36 "Sales Header" Promised Delivery Date - OnValidate().
-        with SalesHeader_PT do
-            Validate("Shipment Date", "Promised Delivery Date");
+        SalesHeader_PT.Validate(SalesHeader_PT."Shipment Date", SalesHeader_PT."Promised Delivery Date");
     end;
 
     [Scope('OnPrem')]
@@ -429,14 +424,13 @@ codeunit 5079400 "Sales Header Functions"
         // update "Ship-to Country/Region Code" on sales line
         // Übernommen aus TAB36 "Sales Header" Ship-to Country/Region Code - OnValidate().
         // ToDo Refactoring notwendig über UpdateSalesLine
-        with SalesHeader_PT do begin
-            SalesLine_LT.Reset();
-            SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            SalesLine_LT.SetRange("Document Type", "Document Type");
-            SalesLine_LT.SetRange("Document No.", "No.");
-            if not SalesLine_LT.IsEmpty() then
-                SalesLine_LT.ModifyAll("Ship-to Country/Region Code", "Ship-to Country/Region Code");
-        end;
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        if not SalesLine_LT.IsEmpty() then
+            SalesLine_LT.ModifyAll("Ship-to Country/Region Code", SalesHeader_PT."Ship-to Country/Region Code");
+
     end;
 
     [Scope('OnPrem')]
@@ -445,9 +439,8 @@ codeunit 5079400 "Sales Header Functions"
         // beterna KWE 20.08.2019
         // validate "Valuta Days"
         // Übernommen aus TAB36 "Sales Header" Document Date - OnValidate().
-        with SalesHeader_PT do
-            if "Document Type" <> "Document Type"::Order then
-                Validate("Valuta Days");
+        if SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order then
+            SalesHeader_PT.Validate(SalesHeader_PT."Valuta Days");
     end;
 
     [Scope('OnPrem')]
@@ -456,8 +449,7 @@ codeunit 5079400 "Sales Header Functions"
         // beterna KWE 20.08.2019
         // validate "Valuta Days"
         // Übernommen aus TAB36 "Sales Header" Shipment Method Code - OnValidate().
-        with SalesHeader_PT do
-            Validate("Valuta Days");
+        SalesHeader_PT.Validate(SalesHeader_PT."Valuta Days");
     end;
 
     [Scope('OnPrem')]
@@ -466,8 +458,7 @@ codeunit 5079400 "Sales Header Functions"
         // beterna KWE 20.08.2019
         // update "Order Date" on sales line
         // Übernommen aus TAB36 "Sales Header" Order Date - OnValidate().
-        with SalesHeader_PT do
-            UpdateSalesLines(FieldCaption("Order Date"), false);
+        SalesHeader_PT.UpdateSalesLines(SalesHeader_PT.FieldCaption(SalesHeader_PT."Order Date"), false);
     end;
 
     [Scope('OnPrem')]
@@ -479,14 +470,13 @@ codeunit 5079400 "Sales Header Functions"
         // update "Ship-to Code" on sales line
         // Übernommen aus TAB36 "Sales Header" Ship-to Code - OnValidate().
         // ToDo Refactoring notwendig über UpdateSalesLine
-        with SalesHeader_PT do begin
-            SalesLine_LT.Reset();
-            SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            SalesLine_LT.SetRange("Document Type", "Document Type");
-            SalesLine_LT.SetRange("Document No.", "No.");
-            if not SalesLine_LT.IsEmpty() then
-                SalesLine_LT.ModifyAll("Ship-to Code", "Ship-to Code");
-        end;
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        if not SalesLine_LT.IsEmpty() then
+            SalesLine_LT.ModifyAll("Ship-to Code", SalesHeader_PT."Ship-to Code");
+
     end;
 
     [Scope('OnPrem')]
@@ -496,8 +486,7 @@ codeunit 5079400 "Sales Header Functions"
         // update "Due Date"" on sales line
         // Übernommen aus TAB36 "Sales Header" Due Date - OnValidate().
 
-        with SalesHeader_PT do
-            UpdateSalesLines(FieldCaption("Due Date"), false);
+        SalesHeader_PT.UpdateSalesLines(SalesHeader_PT.FieldCaption(SalesHeader_PT."Due Date"), false);
     end;
 
     [Scope('OnPrem')]
@@ -506,9 +495,8 @@ codeunit 5079400 "Sales Header Functions"
         // beterna KWE 20.08.2019
         // validate "Valuta Days"
         // Übernommen aus TAB36 "Sales Header" Shipment Date - OnValidate().
-        with SalesHeader_PT do
-            if "Document Type" = "Document Type"::Order then
-                Validate("Valuta Days");
+        if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
+            SalesHeader_PT.Validate(SalesHeader_PT."Valuta Days");
     end;
 
     [Scope('OnPrem')]
@@ -522,11 +510,10 @@ codeunit 5079400 "Sales Header Functions"
         // Übernommen aus TAB36 "Sales Header" Payment Terms Code - OnValidate().
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(SalesHeader_PT);
 
-        with SalesHeader_PT do begin
-            PaymentTerms_LT.Get("Payment Terms Code");
-            if DueDateCalcStartingDate_L <> 0D then
-                "Due Date" := CalcDate(PaymentTerms_LT."Due Date Calculation", DueDateCalcStartingDate_L);
-        end;
+        PaymentTerms_LT.Get(SalesHeader_PT."Payment Terms Code");
+        if DueDateCalcStartingDate_L <> 0D then
+            SalesHeader_PT."Due Date" := CalcDate(PaymentTerms_LT."Due Date Calculation", DueDateCalcStartingDate_L);
+
 
         IsHandled_P := true;
     end;
@@ -543,12 +530,11 @@ codeunit 5079400 "Sales Header Functions"
 
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(SalesHeader_PT);
 
-        with SalesHeader_PT do begin
-            PaymentTerms_LT.Get("Payment Terms Code");
+        PaymentTerms_LT.Get(SalesHeader_PT."Payment Terms Code");
 
-            if DueDateCalcStartingDate_L <> 0D then
-                "Pmt. Discount Date" := CalcDate(PaymentTerms_LT."Discount Date Calculation", DueDateCalcStartingDate_L);
-        end;
+        if DueDateCalcStartingDate_L <> 0D then
+            SalesHeader_PT."Pmt. Discount Date" := CalcDate(PaymentTerms_LT."Discount Date Calculation", DueDateCalcStartingDate_L);
+
 
         IsHandled_P := true;
     end;
@@ -564,8 +550,7 @@ codeunit 5079400 "Sales Header Functions"
 
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(SalesHeader_PT);
 
-        with SalesHeader_PT do
-            Validate("Due Date", DueDateCalcStartingDate_L);
+        SalesHeader_PT.Validate(SalesHeader_PT."Due Date", DueDateCalcStartingDate_L);
 
         IsHandled_P := true;
     end;
@@ -575,9 +560,8 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Deleted manually"
-        with SalesHeader_PT do
-            if "Document Type" = "Document Type"::Order then
-                "Deleted manually" := true;
+        if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
+            SalesHeader_PT."Deleted manually" := true;
     end;
 
     [Scope('OnPrem')]
@@ -585,19 +569,18 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set transfer customer fields
-        with SalesHeader_PT do
-            case "Document Type" of
-                "Document Type"::Order,
-                "Document Type"::"Return Order":
-                    begin
-                        "Transfer Customer" := Customer_PT."Transfer Customer";
-                        "Transfer Cust. Location Code" := Customer_PT."Transfer Cust. Location Code";
-                    end;
-                "Document Type"::Invoice,
-                "Document Type"::"Credit Memo":
-                    if Customer_PT."Transfer Customer" and (Customer_PT."Transfer Cust. Location Code" <> '') then
-                        Validate("Location Code", Customer_PT."Transfer Cust. Location Code");
-            end;
+        case SalesHeader_PT."Document Type" of
+            SalesHeader_PT."Document Type"::Order,
+            SalesHeader_PT."Document Type"::"Return Order":
+                begin
+                    SalesHeader_PT."Transfer Customer" := Customer_PT."Transfer Customer";
+                    SalesHeader_PT."Transfer Cust. Location Code" := Customer_PT."Transfer Cust. Location Code";
+                end;
+            SalesHeader_PT."Document Type"::Invoice,
+                SalesHeader_PT."Document Type"::"Credit Memo":
+                if Customer_PT."Transfer Customer" and (Customer_PT."Transfer Cust. Location Code" <> '') then
+                    SalesHeader_PT.Validate(SalesHeader_PT."Location Code", Customer_PT."Transfer Cust. Location Code");
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -605,8 +588,7 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Customer Block Reason Code"
-        with SalesHeader_PT do
-            "Customer Block Reason Code" := Customer_PT."Customer Block Reason Code"; // BEDAV FD 26.01.17
+        SalesHeader_PT."Customer Block Reason Code" := Customer_PT."Customer Block Reason Code"; // BEDAV FD 26.01.17
     end;
 
     [Scope('OnPrem')]
@@ -614,8 +596,7 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Block Order"
-        with SalesHeader_PT do
-            Validate("Block Order", Customer_PT."Block Order");
+        SalesHeader_PT.Validate(SalesHeader_PT."Block Order", Customer_PT."Block Order");
     end;
 
     [Scope('OnPrem')]
@@ -633,8 +614,7 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Priority"
-        with SalesHeader_PT do
-            Priority := Customer_PT.Priority;
+        SalesHeader_PT.Priority := Customer_PT.Priority;
     end;
 
     [Scope('OnPrem')]
@@ -642,8 +622,7 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Customer Type"
-        with SalesHeader_PT do
-            "Customer Type" := Customer_PT."Customer Type";
+        SalesHeader_PT."Customer Type" := Customer_PT."Customer Type";
     end;
 
     [Scope('OnPrem')]
@@ -651,8 +630,7 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Business Type"
-        with SalesHeader_PT do
-            "Business Type" := Customer_PT."Business Type";
+        SalesHeader_PT."Business Type" := Customer_PT."Business Type";
     end;
 
     [Scope('OnPrem')]
@@ -660,8 +638,7 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Invoice Copies" #deprecated
-        with SalesHeader_PT do
-            "Invoice Copies" := Customer_PT."Invoice Copies";
+        SalesHeader_PT."Invoice Copies" := Customer_PT."Invoice Copies";
     end;
 
     [Scope('OnPrem')]
@@ -669,8 +646,7 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Agent No."
-        with SalesHeader_PT do
-            Validate("Agent No.", Customer_PT."Agent No.");
+        SalesHeader_PT.Validate(SalesHeader_PT."Agent No.", Customer_PT."Agent No.");
     end;
 
     [Scope('OnPrem')]
@@ -678,9 +654,8 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Supplier Condition"
-        with SalesHeader_PT do
-            if Customer_PT."Def. Condition" <> '' then
-                Validate("Supplier Condition", Customer_PT."Def. Condition");
+        if Customer_PT."Def. Condition" <> '' then
+            SalesHeader_PT.Validate(SalesHeader_PT."Supplier Condition", Customer_PT."Def. Condition");
     end;
 
     [Scope('OnPrem')]
@@ -688,9 +663,8 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Def. Ship-To-Address"
-        with SalesHeader_PT do
-            if Customer_PT."Def. Ship-To-Address" <> '' then
-                Validate("Ship-to Code", Customer_PT."Def. Ship-To-Address");
+        if Customer_PT."Def. Ship-To-Address" <> '' then
+            SalesHeader_PT.Validate(SalesHeader_PT."Ship-to Code", Customer_PT."Def. Ship-To-Address");
     end;
 
     [Scope('OnPrem')]
@@ -698,10 +672,10 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set whse ship settings.
-        with SalesHeader_PT do begin
-            "Per Order one Whs.Shipment" := Customer_PT."Per Order one Whs.Shipment";  //BEDAV LT 27.04.15
-            "Only One Shipment allowed" := Customer_PT."Only One Shipment allowed";
-        end;
+        SalesHeader_PT."Per Order one Whs.Shipment" := Customer_PT."Per Order one Whs.Shipment";
+        //BEDAV LT 27.04.15
+        SalesHeader_PT."Only One Shipment allowed" := Customer_PT."Only One Shipment allowed";
+
     end;
 
     [Scope('OnPrem')]
@@ -727,12 +701,11 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 03.09.2019
         // Clear "Supplier Condition" - bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
-        with SalesHeader_PT do
-            if ("Sell-to Customer No." <> xSalesHeader_PT."Sell-to Customer No.") and
+        if (SalesHeader_PT."Sell-to Customer No." <> xSalesHeader_PT."Sell-to Customer No.") and
                (xSalesHeader_PT."Sell-to Customer No." <> '')
             then
-                if "Supplier Condition" <> '' then
-                    Validate("Supplier Condition", '');
+            if SalesHeader_PT."Supplier Condition" <> '' then
+                SalesHeader_PT.Validate(SalesHeader_PT."Supplier Condition", '');
     end;
 
     [Scope('OnPrem')]
@@ -772,14 +745,13 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna KWE 20.08.2019
         // Übernommen aus TAB36 "Sales Header" Payment Terms Code - OnValidate().
-        with SalesHeader_PT do
-            if "Valuta Date" <> 0D then
-                DueDateCalcStartingDate_L := "Valuta Date"
+        if SalesHeader_PT."Valuta Date" <> 0D then
+            DueDateCalcStartingDate_L := SalesHeader_PT."Valuta Date"
+        else
+            if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
+                DueDateCalcStartingDate_L := SalesHeader_PT."Shipment Date"
             else
-                if "Document Type" = "Document Type"::Order then
-                    DueDateCalcStartingDate_L := "Shipment Date"
-                else
-                    DueDateCalcStartingDate_L := "Document Date";
+                DueDateCalcStartingDate_L := SalesHeader_PT."Document Date";
     end;
 }
 

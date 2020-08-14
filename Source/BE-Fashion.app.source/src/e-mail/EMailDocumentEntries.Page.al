@@ -1,5 +1,7 @@
 page 5232566 "E - Mail Document Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'E - Mail Document Entries';
     PageType = List;
     SourceTable = "E - Mail Document Entry";

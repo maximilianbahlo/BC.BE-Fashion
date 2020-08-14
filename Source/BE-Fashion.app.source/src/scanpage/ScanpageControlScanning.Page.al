@@ -3,6 +3,8 @@ page 5407509 "Scanpage Control Scanning"
     // beterna MTH 07.03.17 Anp. Caption + AddIn
     // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Main Scanpage';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -704,30 +706,29 @@ page 5407509 "Scanpage Control Scanning"
     procedure CheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"): Boolean
     begin
         // Adressprüfung
-        with WhseShipHeader_PT do begin
-            if "Ship-to Name" = '' then begin
-                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to Name"), TableCaption(), "No."));
-                exit(false);
-            end;
-            if "Ship-to Address" = '' then begin
-                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to Address"), TableCaption(), "No."));
-                exit(false);
-            end;
-            if "Ship-to City" = '' then begin
-                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to City"), TableCaption(), "No."));
-                exit(false);
-            end;
-            if "Ship-to Post Code" = '' then begin
-                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to Post Code"), TableCaption(), "No."));
-                exit(false);
-            end;
-            if "Ship-to Country/Region Code" = '' then begin
-                SetError(StrSubstNo(FieldNotEnteredTxt, FieldCaption("Ship-to Country/Region Code"), TableCaption(), "No."));
-                exit(false);
-            end;
-
-            exit(true);
+        if WhseShipHeader_PT."Ship-to Name" = '' then begin
+            SetError(StrSubstNo(FieldNotEnteredTxt, WhseShipHeader_PT.FieldCaption(WhseShipHeader_PT."Ship-to Name"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
+            exit(false);
         end;
+        if WhseShipHeader_PT."Ship-to Address" = '' then begin
+            SetError(StrSubstNo(FieldNotEnteredTxt, WhseShipHeader_PT.FieldCaption(WhseShipHeader_PT."Ship-to Address"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
+            exit(false);
+        end;
+        if WhseShipHeader_PT."Ship-to City" = '' then begin
+            SetError(StrSubstNo(FieldNotEnteredTxt, WhseShipHeader_PT.FieldCaption(WhseShipHeader_PT."Ship-to City"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
+            exit(false);
+        end;
+        if WhseShipHeader_PT."Ship-to Post Code" = '' then begin
+            SetError(StrSubstNo(FieldNotEnteredTxt, WhseShipHeader_PT.FieldCaption(WhseShipHeader_PT."Ship-to Post Code"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
+            exit(false);
+        end;
+        if WhseShipHeader_PT."Ship-to Country/Region Code" = '' then begin
+            SetError(StrSubstNo(FieldNotEnteredTxt, WhseShipHeader_PT.FieldCaption(WhseShipHeader_PT."Ship-to Country/Region Code"), WhseShipHeader_PT.TableCaption(), WhseShipHeader_PT."No."));
+            exit(false);
+        end;
+
+        exit(true);
+
     end;
 
     local procedure CheckEanQty(EAN_PT: Record EAN; AddQty_P: Integer): Boolean

@@ -2,12 +2,13 @@ page 5407557 "Webshop Item List"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Item List';
     CardPageID = "Webshop Item Card";
     Editable = false;
     PageType = List;
     SourceTable = Item;
-    UsageCategory = Lists;
 
     layout
     {

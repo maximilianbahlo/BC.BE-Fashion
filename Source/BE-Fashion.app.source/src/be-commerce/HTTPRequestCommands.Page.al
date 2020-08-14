@@ -2,6 +2,8 @@ page 5407601 "HTTP Request Commands"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'HTTP Request Commands';
     PageType = List;
     SourceTable = "HTTP Request Command";

@@ -19,6 +19,7 @@ page 5079307 "Whole Sale Availability"
     // beterna CLI 11.07.2019 #1325 Anpassung Wertezuweisung Matrix
     // beterna CLI 12.07.2019 #1325 Anpassung Fkt. CalculateAvailability
 
+    ApplicationArea = All;
     Caption = 'Whole Sale Availability';
     DeleteAllowed = false;
     InsertAllowed = false;

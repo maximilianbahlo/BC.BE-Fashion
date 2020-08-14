@@ -339,30 +339,29 @@ codeunit 5232605 "IC Posting Mgt."
         GLSetup_LT.Modify();
         Vendor_LT.Get(PurchHeader_PT."Buy-from Vendor No.");
         Vendor_LT.CheckBlockedVendOnDocs(Vendor_LT, false);
-        with PurchHeader_PT do begin
-            ICOutboxTransaction_PT.Init();
-            ICOutboxTransaction_PT."Transaction No." := TransactionNo_L;
-            ICOutboxTransaction_PT."IC Partner Code" := Vendor_LT."IC Partner Code";
-            ICOutboxTransaction_PT."Source Type" := ICOutboxTransaction_PT."Source Type"::"Purchase Document";
-            case "Document Type" of
-                "Document Type"::Order:
-                    ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Order;
-                "Document Type"::Invoice:
-                    ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Invoice;
-                "Document Type"::"Credit Memo":
-                    ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Credit Memo";
-                "Document Type"::"Return Order":
-                    ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Return Order";
-            end;
-            ICOutboxTransaction_PT."Document No." := "No.";
-            ICOutboxTransaction_PT."Posting Date" := "Posting Date";
-            ICOutboxTransaction_PT."Document Date" := "Document Date";
-            if Rejection_P then
-                ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Rejected by Current Company"
-            else
-                ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Created by Current Company";
-            ICOutboxTransaction_PT.Insert();
+        ICOutboxTransaction_PT.Init();
+        ICOutboxTransaction_PT."Transaction No." := TransactionNo_L;
+        ICOutboxTransaction_PT."IC Partner Code" := Vendor_LT."IC Partner Code";
+        ICOutboxTransaction_PT."Source Type" := ICOutboxTransaction_PT."Source Type"::"Purchase Document";
+        case PurchHeader_PT."Document Type" of
+            PurchHeader_PT."Document Type"::Order:
+                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Order;
+            PurchHeader_PT."Document Type"::Invoice:
+                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Invoice;
+            PurchHeader_PT."Document Type"::"Credit Memo":
+                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Credit Memo";
+            PurchHeader_PT."Document Type"::"Return Order":
+                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Return Order";
         end;
+        ICOutboxTransaction_PT."Document No." := PurchHeader_PT."No.";
+        ICOutboxTransaction_PT."Posting Date" := PurchHeader_PT."Posting Date";
+        ICOutboxTransaction_PT."Document Date" := PurchHeader_PT."Document Date";
+        if Rejection_P then
+            ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Rejected by Current Company"
+        else
+            ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Created by Current Company";
+        ICOutboxTransaction_PT.Insert();
+
 
         if not Post_P and not IsDelete_P then begin
             PurchHeader_PT."IC Status" := PurchHeader_PT."IC Status"::Pending;
@@ -1809,30 +1808,29 @@ codeunit 5232605 "IC Posting Mgt."
         GLSetup_LT."Last IC Transaction No." := TransactionNo_L;
         GLSetup_LT.Modify();
         Customer_LT.Get(SalesHeader_PT."Sell-to Customer No.");
-        with SalesHeader_PT do begin
-            ICOutboxTransaction_PT.Init();
-            ICOutboxTransaction_PT."Transaction No." := TransactionNo_L;
-            ICOutboxTransaction_PT."IC Partner Code" := Customer_LT."IC Partner Code";
-            ICOutboxTransaction_PT."Source Type" := ICOutboxTransaction_PT."Source Type"::"Sales Document";
-            case "Document Type" of
-                "Document Type"::Order:
-                    ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Order;
-                "Document Type"::Invoice:
-                    ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Invoice;
-                "Document Type"::"Credit Memo":
-                    ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Credit Memo";
-                "Document Type"::"Return Order":
-                    ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Return Order";
-            end;
-            ICOutboxTransaction_PT."Document No." := "No.";
-            ICOutboxTransaction_PT."Posting Date" := "Posting Date";
-            ICOutboxTransaction_PT."Document Date" := "Document Date";
-            if Rejection_P then
-                ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Rejected by Current Company"
-            else
-                ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Created by Current Company";
-            ICOutboxTransaction_PT.Insert();
+        ICOutboxTransaction_PT.Init();
+        ICOutboxTransaction_PT."Transaction No." := TransactionNo_L;
+        ICOutboxTransaction_PT."IC Partner Code" := Customer_LT."IC Partner Code";
+        ICOutboxTransaction_PT."Source Type" := ICOutboxTransaction_PT."Source Type"::"Sales Document";
+        case SalesHeader_PT."Document Type" of
+            SalesHeader_PT."Document Type"::Order:
+                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Order;
+            SalesHeader_PT."Document Type"::Invoice:
+                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Invoice;
+            SalesHeader_PT."Document Type"::"Credit Memo":
+                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Credit Memo";
+            SalesHeader_PT."Document Type"::"Return Order":
+                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Return Order";
         end;
+        ICOutboxTransaction_PT."Document No." := SalesHeader_PT."No.";
+        ICOutboxTransaction_PT."Posting Date" := SalesHeader_PT."Posting Date";
+        ICOutboxTransaction_PT."Document Date" := SalesHeader_PT."Document Date";
+        if Rejection_P then
+            ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Rejected by Current Company"
+        else
+            ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Created by Current Company";
+        ICOutboxTransaction_PT.Insert();
+
 
         if not Post_P and not IsDelete_P then begin
             SalesHeader_PT."IC Status" := SalesHeader_PT."IC Status"::Pending;
@@ -2673,21 +2671,20 @@ codeunit 5232605 "IC Posting Mgt."
     begin
         // beterna SKe 12.08.2019
         // Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird
-        with SalesHeader_PT do begin
-            if ("Document Type" <> "Document Type"::Order) or
-               ("Sell-to IC Partner Code" = '')
-            then
-                exit;
+        if (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order) or
+            (SalesHeader_PT."Sell-to IC Partner Code" = '')
+        then
+            exit;
 
-            if ("IC Source Company" <> '') then begin
-                // Wenn Löschvorgang aus IC Update stammt, dann darf die Sales Order nicht erneut gesendet werden.
-                ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::Order);
-                ICInboxTransaction_LT.SetRange("Delete Sales Order No.", SalesHeader_PT."No.");
-                ICInboxTransaction_LT.LockTable();
-                if ICInboxTransaction_LT.IsEmpty() then
-                    SendICSalesOrder(SalesHeader_PT, true);
-            end;
+        if (SalesHeader_PT."IC Source Company" <> '') then begin
+            // Wenn Löschvorgang aus IC Update stammt, dann darf die Sales Order nicht erneut gesendet werden.
+            ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::Order);
+            ICInboxTransaction_LT.SetRange("Delete Sales Order No.", SalesHeader_PT."No.");
+            ICInboxTransaction_LT.LockTable();
+            if ICInboxTransaction_LT.IsEmpty() then
+                SendICSalesOrder(SalesHeader_PT, true);
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -2697,21 +2694,20 @@ codeunit 5232605 "IC Posting Mgt."
     begin
         // beterna SKe 12.08.2019
         // Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird
-        with PurchaseHeader_PT do begin
-            if ("Document Type" <> "Document Type"::Order) or
-             ("Buy-from IC Partner Code" = '')
-          then
-                exit;
+        if (PurchaseHeader_PT."Document Type" <> PurchaseHeader_PT."Document Type"::Order) or
+            (PurchaseHeader_PT."Buy-from IC Partner Code" = '')
+        then
+            exit;
 
-            if ("IC Destination Company" <> '') then begin
-                // Wenn Löschvorgang aus IC Update stammt, dann darf die Purchase Order nicht erneut gesendet werden.
-                ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::Order);
-                ICInboxTransaction_LT.SetRange("Delete Purch. Order No.", PurchaseHeader_PT."No.");
-                ICInboxTransaction_LT.LockTable();
-                if ICInboxTransaction_LT.IsEmpty() then
-                    SendICPurchOrder(PurchaseHeader_PT, true);
-            end;
+        if (PurchaseHeader_PT."IC Destination Company" <> '') then begin
+            // Wenn Löschvorgang aus IC Update stammt, dann darf die Purchase Order nicht erneut gesendet werden.
+            ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::Order);
+            ICInboxTransaction_LT.SetRange("Delete Purch. Order No.", PurchaseHeader_PT."No.");
+            ICInboxTransaction_LT.LockTable();
+            if ICInboxTransaction_LT.IsEmpty() then
+                SendICPurchOrder(PurchaseHeader_PT, true);
         end;
+
     end;
 
     procedure SetICInboxDocumentTypeFN(var ICInboxTransaction_PT: Record "IC Inbox Transaction")

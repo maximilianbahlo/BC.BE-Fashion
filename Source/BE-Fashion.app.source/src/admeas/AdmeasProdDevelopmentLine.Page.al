@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 page 5138696 "Admeas. Prod. Development Line"
 {
     // beterna FD 22.06.17  - #859 Primärschlüssel
@@ -17,30 +18,30 @@ page 5138696 "Admeas. Prod. Development Line"
             {
                 FreezeColumn = Tolerance;
                 ShowCaption = false;
-                field("Admeasurement Code"; "Admeasurement Code")
+                field("Admeasurement Code"; Rec."Admeasurement Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Admeasurement Code.';
                     Width = 5;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Hinweis; Hinweis)
+                field(Hinweis; Rec.Hinweis)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Hinweis.';
                     Width = 10;
                 }
-                field("Default Value"; "Default Value")
+                field("Default Value"; Rec."Default Value")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Value.';
                     Width = 6;
                 }
-                field(Tolerance; Tolerance)
+                field(Tolerance; Rec.Tolerance)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tolerance.';
@@ -48,7 +49,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     DecimalPlaces = 0 : 2;
                     Width = 4;
                 }
-                field("1"; "1")
+                field("1"; Rec."1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 1.';
@@ -59,7 +60,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 1"; "Difference 1")
+                field("Difference 1"; Rec."Difference 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 1.';
@@ -67,7 +68,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize01Style_G;
                     Width = 4;
                 }
-                field("2"; "2")
+                field("2"; Rec."2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 2.';
@@ -76,7 +77,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 2"; "Difference 2")
+                field("Difference 2"; Rec."Difference 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 2.';
@@ -84,7 +85,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize02Style_G;
                     Width = 4;
                 }
-                field("3"; "3")
+                field("3"; Rec."3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 3.';
@@ -93,7 +94,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 3"; "Difference 3")
+                field("Difference 3"; Rec."Difference 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 3.';
@@ -101,7 +102,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize03Style_G;
                     Width = 4;
                 }
-                field("4"; "4")
+                field("4"; Rec."4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 4.';
@@ -110,7 +111,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 4"; "Difference 4")
+                field("Difference 4"; Rec."Difference 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 4.';
@@ -118,7 +119,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize04Style_G;
                     Width = 4;
                 }
-                field("5"; "5")
+                field("5"; Rec."5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 5.';
@@ -127,7 +128,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 5"; "Difference 5")
+                field("Difference 5"; Rec."Difference 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 5.';
@@ -135,7 +136,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize05Style_G;
                     Width = 4;
                 }
-                field("6"; "6")
+                field("6"; Rec."6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 6.';
@@ -144,7 +145,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 6"; "Difference 6")
+                field("Difference 6"; Rec."Difference 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 6.';
@@ -152,7 +153,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize06Style_G;
                     Width = 4;
                 }
-                field("7"; "7")
+                field("7"; Rec."7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 7.';
@@ -161,7 +162,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 7"; "Difference 7")
+                field("Difference 7"; Rec."Difference 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 7.';
@@ -169,7 +170,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize07Style_G;
                     Width = 4;
                 }
-                field("8"; "8")
+                field("8"; Rec."8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 8.';
@@ -178,7 +179,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 8"; "Difference 8")
+                field("Difference 8"; Rec."Difference 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 8.';
@@ -186,7 +187,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize08Style_G;
                     Width = 4;
                 }
-                field("9"; "9")
+                field("9"; Rec."9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 9.';
@@ -195,7 +196,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 9"; "Difference 9")
+                field("Difference 9"; Rec."Difference 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 9.';
@@ -203,7 +204,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     StyleExpr = DiffSize09Style_G;
                     Width = 4;
                 }
-                field("10"; "10")
+                field("10"; Rec."10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 10.';
@@ -212,7 +213,7 @@ page 5138696 "Admeas. Prod. Development Line"
                     //DecimalPlaces = 1:2;
                     Width = 6;
                 }
-                field("Difference 10"; "Difference 10")
+                field("Difference 10"; Rec."Difference 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 10.';
@@ -232,9 +233,9 @@ page 5138696 "Admeas. Prod. Development Line"
     begin
         // beterna FD 22.06.17...
         AdmeasScaleProdDevLine_LT.Reset();
-        AdmeasScaleProdDevLine_LT.SetRange("Document No.", "Document No.");
-        AdmeasScaleProdDevLine_LT.SetRange("Item No.", "Item No.");
-        AdmeasScaleProdDevLine_LT.SetRange("Size Run", "Size Run");
+        AdmeasScaleProdDevLine_LT.SetRange("Document No.", Rec."Document No.");
+        AdmeasScaleProdDevLine_LT.SetRange("Item No.", Rec."Item No.");
+        AdmeasScaleProdDevLine_LT.SetRange("Size Run", Rec."Size Run");
         AdmeasScaleProdDevLine_LT.SetRange("Line Type", AdmeasScaleProdDevLine_LT."Line Type"::Size);
         if AdmeasScaleProdDevLine_LT.Find('-') then
             ShowSize(AdmeasScaleProdDevLine_LT);
@@ -375,32 +376,33 @@ page 5138696 "Admeas. Prod. Development Line"
                     //Differenz
                     DiffValue_L := Format(RecRefRecValue_LRR.Field(ColumnNo_L + 100));
 
-                    with AdmeasProdRecordingLine_LT do
-                        case i of
-                            1:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize01Style_G);
-                            2:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize02Style_G);
-                            3:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize03Style_G);
-                            4:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize04Style_G);
-                            5:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize05Style_G);
-                            6:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize06Style_G);
-                            7:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize07Style_G);
-                            8:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize08Style_G);
-                            9:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize09Style_G);
-                            10:
-                                CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize10Style_G);
-                        end;
+                    case i of
+                        1:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize01Style_G);
+                        2:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize02Style_G);
+                        3:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize03Style_G);
+                        4:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize04Style_G);
+                        5:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize05Style_G);
+                        6:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize06Style_G);
+                        7:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize07Style_G);
+                        8:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize08Style_G);
+                        9:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize09Style_G);
+                        10:
+                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize10Style_G);
+                    end;
                 end;
             end;
         end;
     end;
 }
+
+//#pragma implicitwith restore
 

@@ -1,5 +1,7 @@
 page 5232548 "Sales Orders To Ship StatLines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sales Orders To Ship';
     DeleteAllowed = false;
     InsertAllowed = false;

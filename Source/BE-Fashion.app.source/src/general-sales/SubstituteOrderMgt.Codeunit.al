@@ -145,13 +145,12 @@ codeunit 5079393 "Substitute Order Mgt."
     begin
         // beterna SKe 09.09.2019
         // clear links on linked sales line
-        with SalesLine_PT do
-            if ("Document Type" = "Document Type"::Order) and ("From Return Order No." <> '') then begin
-                SalesLine_LT.Get(SalesLine_LT."Document Type"::"Return Order", "From Return Order No.", "From Return Order Line No.");
-                SalesLine_LT."Substitute Order No." := '';
-                SalesLine_LT."Substitute Order Line No." := 0;
-                SalesLine_LT.Modify();
-            end;
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Order) and (SalesLine_PT."From Return Order No." <> '') then begin
+            SalesLine_LT.Get(SalesLine_LT."Document Type"::"Return Order", SalesLine_PT."From Return Order No.", SalesLine_PT."From Return Order Line No.");
+            SalesLine_LT."Substitute Order No." := '';
+            SalesLine_LT."Substitute Order Line No." := 0;
+            SalesLine_LT.Modify();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -161,13 +160,12 @@ codeunit 5079393 "Substitute Order Mgt."
     begin
         // beterna SKe 09.09.2019
         // clear links on linked sales line
-        with SalesLine_PT do
-            if ("Document Type" = "Document Type"::"Return Order") and ("Substitute Order No." <> '') then begin
-                SalesLine_LT.Get(SalesLine_LT."Document Type"::Order, "Substitute Order No.", "Substitute Order Line No.");
-                SalesLine_LT."From Return Order No." := '';
-                SalesLine_LT."From Return Order Line No." := 0;
-                SalesLine_LT.Modify();
-            end;
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Return Order") and (SalesLine_PT."Substitute Order No." <> '') then begin
+            SalesLine_LT.Get(SalesLine_LT."Document Type"::Order, SalesLine_PT."Substitute Order No.", SalesLine_PT."Substitute Order Line No.");
+            SalesLine_LT."From Return Order No." := '';
+            SalesLine_LT."From Return Order Line No." := 0;
+            SalesLine_LT.Modify();
+        end;
     end;
 }
 

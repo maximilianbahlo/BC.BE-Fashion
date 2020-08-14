@@ -1,5 +1,6 @@
 page 5079268 "Shipping Costs"
 {
+    ApplicationArea = All;
     Caption = 'Shipping Costs';
     DelayedInsert = true;
     PageType = List;

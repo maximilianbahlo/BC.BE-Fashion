@@ -1,5 +1,7 @@
 page 5232634 "Commission Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Commission Entries';
     DeleteAllowed = false;
     Editable = false;

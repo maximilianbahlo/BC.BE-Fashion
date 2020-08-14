@@ -12,6 +12,9 @@ report 5079320 "Purchase - Order FN"
     // beterna LS  22.06.2018 : Code-Kapselung, Footer, Layoutanpassungen
     // beterna ROP 29.06.2018 #1139, Ländergrößen
     // beterna CLI 05.11.2018 #1087 PrintSize
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseOrderFN.rdlc';
 
@@ -2174,7 +2177,7 @@ report 5079320 "Purchase - Order FN"
 
         trigger OnOpenPage()
         begin
-            ArchiveDocument := PurchSetup."Arch. Orders and Ret. Orders";
+            ArchiveDocument := PurchSetup."Archive Orders";
             LogInteraction := SegManagement.FindInteractTmplCode(13) <> '';
 
             LogInteractionEnable := LogInteraction;
@@ -2390,19 +2393,18 @@ report 5079320 "Purchase - Order FN"
 
     local procedure FormatDocumentFields(PurchaseHeader: Record "Purchase Header")
     begin
-        with PurchaseHeader do begin
-            FashionLayoutMgt_GC.SetTotalLabels("Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-            FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, "Purchaser Code", PurchaserText);
-            FashionLayoutMgt_GC.GetFooterFromPurchHeader(Report::"Purchase - Order FN", PurchaseHeader, FooterArray_G);
+        FashionLayoutMgt_GC.SetTotalLabels(PurchaseHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
+        FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchaseHeader."Purchaser Code", PurchaserText);
+        FashionLayoutMgt_GC.GetFooterFromPurchHeader(Report::"Purchase - Order FN", PurchaseHeader, FooterArray_G);
 
-            FormatDocument.SetPaymentTerms(PaymentTerms, "Payment Terms Code", "Language Code");
-            FormatDocument.SetPaymentTerms(PrepmtPaymentTerms, "Prepmt. Payment Terms Code", "Language Code");
-            FormatDocument.SetShipmentMethod(ShipmentMethod, "Shipment Method Code", "Language Code");
+        FormatDocument.SetPaymentTerms(PaymentTerms, PurchaseHeader."Payment Terms Code", PurchaseHeader."Language Code");
+        FormatDocument.SetPaymentTerms(PrepmtPaymentTerms, PurchaseHeader."Prepmt. Payment Terms Code", PurchaseHeader."Language Code");
+        FormatDocument.SetShipmentMethod(ShipmentMethod, PurchaseHeader."Shipment Method Code", PurchaseHeader."Language Code");
 
-            ReferenceText := FormatDocument.SetText("Your Reference" <> '', YourReferenceLbl);
-            VATNoText := FormatDocument.SetText("VAT Registration No." <> '', FieldCaption("VAT Registration No."));
-            CopyText := FormatDocument.SetText("No. Printed" > 0, CopyLbl);
-        end;
+        ReferenceText := FormatDocument.SetText(PurchaseHeader."Your Reference" <> '', YourReferenceLbl);
+        VATNoText := FormatDocument.SetText(PurchaseHeader."VAT Registration No." <> '', PurchaseHeader.FieldCaption(PurchaseHeader."VAT Registration No."));
+        CopyText := FormatDocument.SetText(PurchaseHeader."No. Printed" > 0, CopyLbl);
+
     end;
 }
 

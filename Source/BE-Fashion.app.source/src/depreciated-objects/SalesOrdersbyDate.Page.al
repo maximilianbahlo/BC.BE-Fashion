@@ -1,5 +1,6 @@
 page 5079319 "Sales Orders by Date"
 {
+    ApplicationArea = All;
     Caption = 'Sales Orders by Date';
     PageType = Card;
     SaveValues = true;

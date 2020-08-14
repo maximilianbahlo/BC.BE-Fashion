@@ -2,6 +2,8 @@ page 5079257 "Retail Action"
 {
     // beterna FD 05.09.18  - Erweiterungen aus ML/JF
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Retail Action';
     PageType = Document;
     SourceTable = Campaign;

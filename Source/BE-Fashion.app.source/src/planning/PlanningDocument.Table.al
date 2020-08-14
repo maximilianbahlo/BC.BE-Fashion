@@ -40,7 +40,7 @@ table 5138642 "Planning Document"
         field(4; "Purchaser Name"; Text[50])
         {
 
-            CalcFormula = Lookup ("Salesperson/Purchaser".Name WHERE(Code = FIELD("Purchaser Code")));
+            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Purchaser Code")));
             Caption = 'Purchaser Name';
             Editable = false;
             FieldClass = FlowField;
@@ -1475,23 +1475,22 @@ table 5138642 "Planning Document"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         NoSeriesDoesNotExistErr: Label 'No. series %1 does not exist.', Comment = '%1';
     begin
-        with PlanDoc_LT do begin
-            PlanDoc_LT := Rec;
+        PlanDoc_LT := Rec;
+        PlanSetup_LT.Get();
+        PlanSetup_LT.TestField("No. Series");
+
+        if not NoSeries_LT.Get(PlanSetup_LT."No. Series") then
+            Error(NoSeriesDoesNotExistErr, PlanSetup_LT."No. Series");
+
+        if NoSeriesMgt_LC.SelectSeries(PlanSetup_LT."No. Series", OldDoc_PT."No.", PlanDoc_LT."No.")
+        then begin
             PlanSetup_LT.Get();
             PlanSetup_LT.TestField("No. Series");
-
-            if not NoSeries_LT.Get(PlanSetup_LT."No. Series") then
-                Error(NoSeriesDoesNotExistErr, PlanSetup_LT."No. Series");
-
-            if NoSeriesMgt_LC.SelectSeries(PlanSetup_LT."No. Series", OldDoc_PT."No.", "No.")
-            then begin
-                PlanSetup_LT.Get();
-                PlanSetup_LT.TestField("No. Series");
-                NoSeriesMgt_LC.SetSeries("No.");
-                Rec := PlanDoc_LT;
-                exit(true);
-            end;
+            NoSeriesMgt_LC.SetSeries(PlanDoc_LT."No.");
+            Rec := PlanDoc_LT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

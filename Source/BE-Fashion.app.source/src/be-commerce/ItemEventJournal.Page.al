@@ -4,6 +4,7 @@ page 5407562 "Item Event Journal"
     // 
     // beterna USC 03.07.17 Control <Item No. 2> auf Editable FALSE gesetzt (#948)
 
+    ApplicationArea = All;
     Caption = 'Item Event Journal';
     DeleteAllowed = false;
     InsertAllowed = false;

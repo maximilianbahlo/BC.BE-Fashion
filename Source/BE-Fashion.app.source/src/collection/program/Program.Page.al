@@ -1,5 +1,6 @@
 page 5079228 "Program"
 {
+    ApplicationArea = All;
     Caption = 'Program';
     DataCaptionFields = "Code";
     PageType = List;

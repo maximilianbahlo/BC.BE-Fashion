@@ -12,35 +12,30 @@ codeunit 5138667 "Warehouse Entry Functions"
     procedure OnInitWhseEntryCopyFromWhseJnlLine(var WarehouseEntry_PT: Record "Warehouse Entry"; WarehouseJournalLine_PT: Record "Warehouse Journal Line")
     begin
         // beterna CLI 07.05.19
-        with WarehouseJournalLine_PT do begin
-            if "Phys. Inventory" then begin
-                WarehouseEntry_PT."Registering Date" := "Registering Date";
-                WarehouseEntry_PT."Registering Time" := 0T;
-            end else begin
-                WarehouseEntry_PT."Registering Date" := WorkDate();
-                WarehouseEntry_PT."Registering Time" := Time();
-            end;
-
-            // Fashion WHS...
-            WarehouseEntry_PT."Item Ledger Entry No." := "Item Ledger Entry No.";
-            WarehouseEntry_PT."Item No. 2" := "Item No. 2";
-            WarehouseEntry_PT.Description := Description;
-            WarehouseEntry_PT."Vendor Item No." := "Vendor Item No.";
-            WarehouseEntry_PT."Size Run" := "Size Run";
-            WarehouseEntry_PT.Size := Size;
-            WarehouseEntry_PT.Colour := Colour;
-            WarehouseEntry_PT."Item Category Code" := "Item Category Code";
-
-            // beterna MTH 13.03.18 ...
-            //statt: WarehouseEntry_PT.Open := TRUE;
-            WarehouseEntry_PT.Open := (WarehouseEntry_PT.Quantity <> 0);
-            // ... beterna MTH 13.03.18
-
-            WarehouseEntry_PT.Positive := (WarehouseEntry_PT.Quantity > 0);
-            WarehouseEntry_PT."Remaining Quantity" := WarehouseEntry_PT.Quantity;
-            WarehouseEntry_PT."Remaining Quantity (Base)" := WarehouseEntry_PT."Qty. (Base)";
-            // ...Fashion WHS
+        if WarehouseJournalLine_PT."Phys. Inventory" then begin
+            WarehouseEntry_PT."Registering Date" := WarehouseJournalLine_PT."Registering Date";
+            WarehouseEntry_PT."Registering Time" := 0T;
+        end else begin
+            WarehouseEntry_PT."Registering Date" := WorkDate();
+            WarehouseEntry_PT."Registering Time" := Time();
         end;
+        // Fashion WHS...
+        WarehouseEntry_PT."Item Ledger Entry No." := WarehouseJournalLine_PT."Item Ledger Entry No.";
+        WarehouseEntry_PT."Item No. 2" := WarehouseJournalLine_PT."Item No. 2";
+        WarehouseEntry_PT.Description := WarehouseJournalLine_PT.Description;
+        WarehouseEntry_PT."Vendor Item No." := WarehouseJournalLine_PT."Vendor Item No.";
+        WarehouseEntry_PT."Size Run" := WarehouseJournalLine_PT."Size Run";
+        WarehouseEntry_PT.Size := WarehouseJournalLine_PT.Size;
+        WarehouseEntry_PT.Colour := WarehouseJournalLine_PT.Colour;
+        WarehouseEntry_PT."Item Category Code" := WarehouseJournalLine_PT."Item Category Code";
+        // beterna MTH 13.03.18 ...
+        //statt: WarehouseEntry_PT.Open := TRUE;
+        WarehouseEntry_PT.Open := (WarehouseEntry_PT.Quantity <> 0);
+        // ... beterna MTH 13.03.18
+        WarehouseEntry_PT.Positive := (WarehouseEntry_PT.Quantity > 0);
+        WarehouseEntry_PT."Remaining Quantity" := WarehouseEntry_PT.Quantity;
+        WarehouseEntry_PT."Remaining Quantity (Base)" := WarehouseEntry_PT."Qty. (Base)";
+
     end;
 
     [Scope('OnPrem')]
@@ -112,16 +107,14 @@ codeunit 5138667 "Warehouse Entry Functions"
     begin
         // beterna SKe 24.07.2019
         // FN Felder füllen in COD 7301 "Whse. Jnl.-Register Line" InsertToBinContent()
-        with WarehouseEntry do begin
-            BinContent."Size Run" := "Size Run";
-            BinContent.Size := Size;
-            BinContent.Colour := Colour;
-            BinContent."Item Category Code" := "Item Category Code";
-            Item_LT.Get(BinContent."Item No.");
-            BinContent."Item Description" := Item_LT.Description;
-            BinContent."Item No. 2" := "Item No. 2";
-            BinContent."Registering Date" := "Registering Date";  // beterna CLI 12.08.19
-        end;
+        BinContent."Size Run" := WarehouseEntry."Size Run";
+        BinContent.Size := WarehouseEntry.Size;
+        BinContent.Colour := WarehouseEntry.Colour;
+        BinContent."Item Category Code" := WarehouseEntry."Item Category Code";
+        Item_LT.Get(BinContent."Item No.");
+        BinContent."Item Description" := Item_LT.Description;
+        BinContent."Item No. 2" := WarehouseEntry."Item No. 2";
+        BinContent."Registering Date" := WarehouseEntry."Registering Date";  // beterna CLI 12.08.19
 
         // Wenn keine gesteuerte Einlagerung, dann soll der BinContent nicht pauschal auf fixed gesetzt werden
         // NUR wenn auf die Zone das Kennzeichen Fixed hat, wird dieses auf den Bin Content übernommen, da weiter oben Fixed auch auf True aus der Produktion gesetzt werden kann, obwohl die Zone evtl. nicht das Kennzeichen fixied hat
@@ -138,28 +131,28 @@ codeunit 5138667 "Warehouse Entry Functions"
     begin
         // beterna SKe 30.07.2019
         // FN Bin Update per FN Postenausgleich
-        with WhseEntry_PT do
-            if Quantity > 0 then begin
+        if WhseEntry_PT.Quantity > 0 then begin
+            if Bin_PT.Empty then begin
+                Bin_PT.Empty := false;
+                Bin_PT.Modify();
+            end;
+        end else begin
+            WhseEntry2_LT.SetCurrentKey("Location Code", "Bin Code", "Item No.", "Variant Code", Open);
+            // Fashion YB 25.11.16
+            WhseEntry2_LT.SetRange("Bin Code", WhseEntry_PT."Bin Code");
+            WhseEntry2_LT.SetRange("Location Code", WhseEntry_PT."Location Code");
+            WhseEntry2_LT.SetRange(Open, true);
+            if WhseEntry2_LT.IsEmpty() then begin
+                if not Bin_PT.Empty then begin
+                    Bin_PT.Empty := true;
+                    Bin_PT.Modify();
+                end;
+            end else
                 if Bin_PT.Empty then begin
                     Bin_PT.Empty := false;
                     Bin_PT.Modify();
                 end;
-            end else begin
-                WhseEntry2_LT.SetCurrentKey("Location Code", "Bin Code", "Item No.", "Variant Code", Open);  // Fashion YB 25.11.16
-                WhseEntry2_LT.SetRange("Bin Code", "Bin Code");
-                WhseEntry2_LT.SetRange("Location Code", "Location Code");
-                WhseEntry2_LT.SetRange(Open, true);
-                if WhseEntry2_LT.IsEmpty() then begin
-                    if not Bin_PT.Empty then begin
-                        Bin_PT.Empty := true;
-                        Bin_PT.Modify();
-                    end;
-                end else
-                    if Bin_PT.Empty then begin
-                        Bin_PT.Empty := false;
-                        Bin_PT.Modify();
-                    end;
-            end;
+        end;
 
         IsHandled_P := true;
     end;

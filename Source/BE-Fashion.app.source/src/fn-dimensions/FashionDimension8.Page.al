@@ -1,5 +1,7 @@
 page 5079384 "Fashion Dimension 8"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Fashion Dimension 8';
     PageType = List;
     SourceTable = "Fashion Dimension 8";

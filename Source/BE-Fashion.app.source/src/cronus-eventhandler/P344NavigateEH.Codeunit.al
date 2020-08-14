@@ -81,15 +81,14 @@ codeunit 5407799 P_344_Navigate_EH
     begin
         if DocNoOfRecords = 0 then
             exit;
-        with DocumentEntry_PT do begin
-            Init();
-            "Entry No." := "Entry No." + 1;
-            "Table ID" := DocTableID;
-            "Document Type" := DocType;
-            "Table Name" := CopyStr(DocTableName, 1, MaxStrLen("Table Name"));
-            "No. of Records" := DocNoOfRecords;
-            Insert();
-        end;
+        DocumentEntry_PT.Init();
+        DocumentEntry_PT."Entry No." := DocumentEntry_PT."Entry No." + 1;
+        DocumentEntry_PT."Table ID" := DocTableID;
+        DocumentEntry_PT."Document Type" := DocType;
+        DocumentEntry_PT."Table Name" := CopyStr(DocTableName, 1, MaxStrLen(DocumentEntry_PT."Table Name"));
+        DocumentEntry_PT."No. of Records" := DocNoOfRecords;
+        DocumentEntry_PT.Insert();
+
     end;
 }
 

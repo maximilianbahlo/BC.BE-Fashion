@@ -1,5 +1,7 @@
 page 5138632 "Fashion Statistic Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Fashion Statistic Entries';
     DeleteAllowed = false;
     Editable = false;

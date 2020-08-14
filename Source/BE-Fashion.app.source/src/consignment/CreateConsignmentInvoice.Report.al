@@ -1,5 +1,7 @@
 report 5079335 "Create Consignment Invoice"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Create Consignment Invoice';
     ProcessingOnly = true;
 

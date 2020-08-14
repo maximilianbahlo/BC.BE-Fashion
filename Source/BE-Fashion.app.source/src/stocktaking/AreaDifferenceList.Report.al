@@ -1,5 +1,7 @@
 report 5079285 "Area Difference List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/AreaDifferenceList.rdlc';
     Caption = 'Area Difference List';

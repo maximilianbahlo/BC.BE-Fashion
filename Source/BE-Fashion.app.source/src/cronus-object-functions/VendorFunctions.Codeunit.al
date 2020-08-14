@@ -15,11 +15,9 @@ codeunit 5232550 "Vendor Functions"
     begin
         // beterna KWE 15.08.2019
         // Übernommen aus TAB23 OnDelete().
+        RecRefToCheck_LTR.GetTable(Vendor_PT);
+        FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
 
-        with Vendor_PT do begin
-            RecRefToCheck_LTR.GetTable(Vendor_PT);
-            FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -35,33 +33,32 @@ codeunit 5232550 "Vendor Functions"
         // beterna KWE 15.08.2019
         // Übernommen aus TAB23 OnDelete().
         // Delete assigned data
-        with Vendor_PT do begin
-            OverSize_LT.Reset();
-            OverSize_LT.SetRange("Vendor No.", "No.");
-            OverSize_LT.DeleteAll();
+        OverSize_LT.Reset();
+        OverSize_LT.SetRange("Vendor No.", Vendor_PT."No.");
+        OverSize_LT.DeleteAll();
 
-            Condition_LT.Reset();
-            Condition_LT.SetRange(Type, Condition_LT.Type::Vendor);
-            Condition_LT.SetRange("Source No.", "No.");
-            Condition_LT.DeleteAll();
+        Condition_LT.Reset();
+        Condition_LT.SetRange(Type, Condition_LT.Type::Vendor);
+        Condition_LT.SetRange("Source No.", Vendor_PT."No.");
+        Condition_LT.DeleteAll();
 
-            BrandsAssig_LT.Reset();
-            BrandsAssig_LT.SetRange("Vendor No.", "No.");
-            BrandsAssig_LT.DeleteAll(true);
+        BrandsAssig_LT.Reset();
+        BrandsAssig_LT.SetRange("Vendor No.", Vendor_PT."No.");
+        BrandsAssig_LT.DeleteAll(true);
 
-            VendorColours_LT.Reset();
-            VendorColours_LT.SetRange("Vendor No.", "No.");
-            VendorColours_LT.DeleteAll();
+        VendorColours_LT.Reset();
+        VendorColours_LT.SetRange("Vendor No.", Vendor_PT."No.");
+        VendorColours_LT.DeleteAll();
 
-            Gratific_LT.Reset();
-            Gratific_LT.SetRange(Type, Gratific_LT.Type::Vendor);
-            Gratific_LT.SetRange("No.", "No.");
-            Gratific_LT.DeleteAll(true);
+        Gratific_LT.Reset();
+        Gratific_LT.SetRange(Type, Gratific_LT.Type::Vendor);
+        Gratific_LT.SetRange("No.", Vendor_PT."No.");
+        Gratific_LT.DeleteAll(true);
 
-            ItemCatVendor_LT.Reset();
-            ItemCatVendor_LT.SetRange("Vendor No.", "No.");
-            ItemCatVendor_LT.DeleteAll();
-        end;
+        ItemCatVendor_LT.Reset();
+        ItemCatVendor_LT.SetRange("Vendor No.", Vendor_PT."No.");
+        ItemCatVendor_LT.DeleteAll();
+
     end;
 }
 

@@ -141,8 +141,7 @@ codeunit 5138710 "BOM Component Functions"
         // beterna KWE 30.08.2019
         // Übernommen aus TAB90 "BOM Component" Variant Code - OnValidate().
         // Fashion BEDAV USC 27.07.15
-        with BOMComponent_PT do
-            VerifyFashionAttributes_FN(BOMComponent_PT, FieldNo("Variant Code"));
+        VerifyFashionAttributes_FN(BOMComponent_PT, BOMComponent_PT.FieldNo(BOMComponent_PT."Variant Code"));
     end;
 }
 

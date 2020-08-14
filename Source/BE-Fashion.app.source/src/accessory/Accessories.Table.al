@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138701 Accessories
 {
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
@@ -112,4 +113,6 @@ table 5138701 Accessories
         Error(RenameNotAllowedErr);
     end;
 }
+
+//#pragma implicitwith restore
 

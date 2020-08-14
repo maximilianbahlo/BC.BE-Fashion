@@ -2,6 +2,8 @@ page 5079283 "Ident No. Reservation Entries"
 {
     // BEDAV USC 12.04.12 BOM Journal Line entfernt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Reservation Entries';
     DataCaptionExpression = TextCaption();
     InsertAllowed = false;
@@ -212,89 +214,88 @@ page 5079283 "Ident No. Reservation Entries"
     [Scope('OnPrem')]
     procedure LookupReserved(ReservEntry_PT: Record "Reservation Entry")
     begin
-        with ReservEntry_PT do
-            case "Source Type" of
-                Database::"Sales Line":
-                    begin
-                        SalesLine_GT.Reset();
-                        SalesLine_GT.SetRange("Document Type", "Source Subtype");
-                        SalesLine_GT.SetRange("Document No.", "Source ID");
-                        SalesLine_GT.SetRange("Line No.", "Source Ref. No.");
-                        Page.RunModal(Page::"Sales Lines", SalesLine_GT);
-                    end;
-                Database::"Requisition Line":
-                    begin
-                        ReqLine_GT.Reset();
-                        ReqLine_GT.SetRange("Worksheet Template Name", "Source ID");
-                        ReqLine_GT.SetRange("Journal Batch Name", "Source Batch Name");
-                        ReqLine_GT.SetRange("Line No.", "Source Ref. No.");
-                        Page.RunModal(Page::"Requisition Lines", ReqLine_GT);
-                    end;
-                Database::"Purchase Line":
-                    begin
-                        PurchLine_GT.Reset();
-                        PurchLine_GT.SetRange("Document Type", "Source Subtype");
-                        PurchLine_GT.SetRange("Document No.", "Source ID");
-                        PurchLine_GT.SetRange("Line No.", "Source Ref. No.");
-                        Page.RunModal(Page::"Purchase Lines", PurchLine_GT);
-                    end;
-                Database::"Item Journal Line":
-                    begin
-                        ItemJnlLine_GT.Reset();
-                        ItemJnlLine_GT.SetRange("Journal Template Name", "Source ID");
-                        ItemJnlLine_GT.SetRange("Journal Batch Name", "Source Batch Name");
-                        ItemJnlLine_GT.SetRange("Line No.", "Source Ref. No.");
-                        ItemJnlLine_GT.SetRange("Entry Type", "Source Subtype");
-                        Page.RunModal(Page::"Item Journal Lines", ItemJnlLine_GT);
-                    end;
-                Database::"Item Ledger Entry":
-                    begin
-                        ItemLedgEntry_GT.Reset();
-                        ItemLedgEntry_GT.SetRange("Entry No.", "Source Ref. No.");
-                        Page.RunModal(0, ItemLedgEntry_GT);
-                    end;
-                Database::"Prod. Order Line":
-                    begin
-                        ProdOrderLine_GT.Reset();
-                        ProdOrderLine_GT.SetRange(Status, "Source Subtype");
-                        ProdOrderLine_GT.SetRange("Prod. Order No.", "Source ID");
-                        ProdOrderLine_GT.SetRange("Line No.", "Source Prod. Order Line");
-                        Page.RunModal(0, ProdOrderLine_GT);
-                    end;
-                Database::"Prod. Order Component":
-                    begin
-                        ProdOrderComp_GT.Reset();
-                        ProdOrderComp_GT.SetRange(Status, "Source Subtype");
-                        ProdOrderComp_GT.SetRange("Prod. Order No.", "Source ID");
-                        ProdOrderComp_GT.SetRange("Prod. Order Line No.", "Source Prod. Order Line");
-                        ProdOrderComp_GT.SetRange("Line No.", "Source Ref. No.");
-                        Page.RunModal(0, ProdOrderComp_GT);
-                    end;
-                Database::"Planning Component":
-                    begin
-                        PlanningComponent_GT.Reset();
-                        PlanningComponent_GT.SetRange("Worksheet Template Name", "Source ID");
-                        PlanningComponent_GT.SetRange("Worksheet Batch Name", "Source Batch Name");
-                        PlanningComponent_GT.SetRange("Worksheet Line No.", "Source Prod. Order Line");
-                        PlanningComponent_GT.SetRange("Line No.", "Source Ref. No.");
-                        Page.RunModal(0, PlanningComponent_GT);
-                    end;
-                Database::"Transfer Line":
-                    begin
-                        TransLine_GT.Reset();
-                        TransLine_GT.SetRange("Document No.", "Source ID");
-                        TransLine_GT.SetRange("Line No.", "Source Ref. No.");
-                        TransLine_GT.SetRange("Derived From Line No.", "Source Prod. Order Line");
-                        Page.RunModal(0, TransLine_GT);
-                    end;
-                Database::"Service Line":
-                    begin
-                        ServiceInvLine_GT.SetRange("Document Type", "Source Subtype");
-                        ServiceInvLine_GT.SetRange("Document No.", "Source ID");
-                        ServiceInvLine_GT.SetRange("Line No.", "Source Ref. No.");
-                        Page.RunModal(0, ServiceInvLine_GT);
-                    end;
-            end;
+        case ReservEntry_PT."Source Type" of
+            Database::"Sales Line":
+                begin
+                    SalesLine_GT.Reset();
+                    SalesLine_GT.SetRange("Document Type", ReservEntry_PT."Source Subtype");
+                    SalesLine_GT.SetRange("Document No.", ReservEntry_PT."Source ID");
+                    SalesLine_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
+                    Page.RunModal(Page::"Sales Lines", SalesLine_GT);
+                end;
+            Database::"Requisition Line":
+                begin
+                    ReqLine_GT.Reset();
+                    ReqLine_GT.SetRange("Worksheet Template Name", ReservEntry_PT."Source ID");
+                    ReqLine_GT.SetRange("Journal Batch Name", ReservEntry_PT."Source Batch Name");
+                    ReqLine_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
+                    Page.RunModal(Page::"Requisition Lines", ReqLine_GT);
+                end;
+            Database::"Purchase Line":
+                begin
+                    PurchLine_GT.Reset();
+                    PurchLine_GT.SetRange("Document Type", ReservEntry_PT."Source Subtype");
+                    PurchLine_GT.SetRange("Document No.", ReservEntry_PT."Source ID");
+                    PurchLine_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
+                    Page.RunModal(Page::"Purchase Lines", PurchLine_GT);
+                end;
+            Database::"Item Journal Line":
+                begin
+                    ItemJnlLine_GT.Reset();
+                    ItemJnlLine_GT.SetRange("Journal Template Name", ReservEntry_PT."Source ID");
+                    ItemJnlLine_GT.SetRange("Journal Batch Name", ReservEntry_PT."Source Batch Name");
+                    ItemJnlLine_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
+                    ItemJnlLine_GT.SetRange("Entry Type", ReservEntry_PT."Source Subtype");
+                    Page.RunModal(Page::"Item Journal Lines", ItemJnlLine_GT);
+                end;
+            Database::"Item Ledger Entry":
+                begin
+                    ItemLedgEntry_GT.Reset();
+                    ItemLedgEntry_GT.SetRange("Entry No.", ReservEntry_PT."Source Ref. No.");
+                    Page.RunModal(0, ItemLedgEntry_GT);
+                end;
+            Database::"Prod. Order Line":
+                begin
+                    ProdOrderLine_GT.Reset();
+                    ProdOrderLine_GT.SetRange(Status, ReservEntry_PT."Source Subtype");
+                    ProdOrderLine_GT.SetRange("Prod. Order No.", ReservEntry_PT."Source ID");
+                    ProdOrderLine_GT.SetRange("Line No.", ReservEntry_PT."Source Prod. Order Line");
+                    Page.RunModal(0, ProdOrderLine_GT);
+                end;
+            Database::"Prod. Order Component":
+                begin
+                    ProdOrderComp_GT.Reset();
+                    ProdOrderComp_GT.SetRange(Status, ReservEntry_PT."Source Subtype");
+                    ProdOrderComp_GT.SetRange("Prod. Order No.", ReservEntry_PT."Source ID");
+                    ProdOrderComp_GT.SetRange("Prod. Order Line No.", ReservEntry_PT."Source Prod. Order Line");
+                    ProdOrderComp_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
+                    Page.RunModal(0, ProdOrderComp_GT);
+                end;
+            Database::"Planning Component":
+                begin
+                    PlanningComponent_GT.Reset();
+                    PlanningComponent_GT.SetRange("Worksheet Template Name", ReservEntry_PT."Source ID");
+                    PlanningComponent_GT.SetRange("Worksheet Batch Name", ReservEntry_PT."Source Batch Name");
+                    PlanningComponent_GT.SetRange("Worksheet Line No.", ReservEntry_PT."Source Prod. Order Line");
+                    PlanningComponent_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
+                    Page.RunModal(0, PlanningComponent_GT);
+                end;
+            Database::"Transfer Line":
+                begin
+                    TransLine_GT.Reset();
+                    TransLine_GT.SetRange("Document No.", ReservEntry_PT."Source ID");
+                    TransLine_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
+                    TransLine_GT.SetRange("Derived From Line No.", ReservEntry_PT."Source Prod. Order Line");
+                    Page.RunModal(0, TransLine_GT);
+                end;
+            Database::"Service Line":
+                begin
+                    ServiceInvLine_GT.SetRange("Document Type", ReservEntry_PT."Source Subtype");
+                    ServiceInvLine_GT.SetRange("Document No.", ReservEntry_PT."Source ID");
+                    ServiceInvLine_GT.SetRange("Line No.", ReservEntry_PT."Source Ref. No.");
+                    Page.RunModal(0, ServiceInvLine_GT);
+                end;
+        end;
     end;
 
     local procedure QuantityBaseOnAfterValidate()

@@ -3,6 +3,8 @@ page 5232578 "Model Assigned Colours"
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
     // beterna KWE 26.04.19 - Code-Isolierung: RGB Value OnAssistEdit() entfernt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Model assigned Colours';
     CardPageID = "Model Assigned Colours";
     DataCaptionFields = "Item No.", "Colour Code";

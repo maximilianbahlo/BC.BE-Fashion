@@ -2,6 +2,7 @@ page 5407830 "Providing Setup"
 {
     // beterna MTH 25.07.18 Erstellt für Materialbeistellung (KBS)
 
+    ApplicationArea = All;
     Caption = 'Providing Setup';
     PageType = Card;
     SourceTable = "Providing Setup";

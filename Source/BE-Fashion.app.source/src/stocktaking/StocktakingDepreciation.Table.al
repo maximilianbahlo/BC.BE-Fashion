@@ -224,20 +224,19 @@ table 5079350 "Stocktaking Depreciation"
     [Scope('OnPrem')]
     procedure AssistEdit(OldStockTaking_PT: Record "Stocktaking Depreciation"): Boolean
     begin
-        with StocktakingAmortise_GT do begin
-            StocktakingAmortise_GT := Rec;
+        StocktakingAmortise_GT := Rec;
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField(Stocktakings);
+        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Stocktakings, OldStockTaking_PT."No. Series",
+           StocktakingAmortise_GT."No. Series")
+        then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Stocktakings);
-            if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Stocktakings, OldStockTaking_PT."No. Series",
-               "No. Series")
-            then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField(Stocktakings);
-                NoSeriesMgmt_GC.SetSeries("No.");
-                Rec := StocktakingAmortise_GT;
-                exit(true);
-            end;
+            NoSeriesMgmt_GC.SetSeries(StocktakingAmortise_GT."No.");
+            Rec := StocktakingAmortise_GT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

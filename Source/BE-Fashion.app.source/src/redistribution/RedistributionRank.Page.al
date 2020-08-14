@@ -1,5 +1,7 @@
 page 5079271 "Redistribution Rank"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Redistribution Rank';
     DataCaptionFields = "Document No.", "Item No.";
     Editable = false;

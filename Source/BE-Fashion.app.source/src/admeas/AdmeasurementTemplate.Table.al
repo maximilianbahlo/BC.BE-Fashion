@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138697 "Admeasurement Template"
 {
     // BEDAV USC 30.08.13 Feld 50000 Picture angelegt, wird nur für Bildanzeige aus Attachements genutzt
@@ -170,4 +171,6 @@ table 5138697 "Admeasurement Template"
         AdmeasurementTemplateLine_LT.Modify();
     end;
 }
+
+//#pragma implicitwith restore
 

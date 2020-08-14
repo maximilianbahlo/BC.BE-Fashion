@@ -2,6 +2,7 @@ page 5079469 "IN SLSRPT List"
 {
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
     Caption = 'IN SLSRPT List';
     CardPageID = "IN SLSRPT";
     DeleteAllowed = false;

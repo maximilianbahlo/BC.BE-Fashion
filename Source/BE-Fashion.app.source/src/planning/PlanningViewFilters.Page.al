@@ -1,5 +1,7 @@
 page 5138650 "Planning View Filters"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning View Filters';
     DataCaptionExpression = '';
     DeleteAllowed = false;

@@ -5,6 +5,8 @@ report 5079468 "Item Proposal PRICAT"
     // Hintergrund: Artikel im Depot des Kunden sollen neue Preise idR. Reduzierung erhalten
     // hier werden die Angebotszeilen erstellt - die Preise zu definieren ist individuell anzupassen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Item Proposal PRICAT';
     ProcessingOnly = true;
 

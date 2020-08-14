@@ -1,5 +1,7 @@
 page 5232657 "Zone Assigned"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Zone Assigned';
     PageType = List;
     PopulateAllFields = true;

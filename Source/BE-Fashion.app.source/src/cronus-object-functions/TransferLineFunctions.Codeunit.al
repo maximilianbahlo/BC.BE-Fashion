@@ -40,12 +40,11 @@ codeunit 5079406 "Transfer Line Functions"
     begin
         // beterna KWE 22.08.2019
         // Übernommen aus TAB5741 "Transfer Line" GetTransHeader().
+        TransferLine_PT."Gen. Bus. Posting Group" := TransferHeader_PT."Gen. Bus. Posting Group";
+        // BEDAV CZ 22.04.15                                                                                       
+        InnercompanyPostigMgt_LC.SetIsInnerCompanyPostingOnTransferLine(TransferLine_PT, TransferLine_PT."Transfer-from Code");
+        InnercompanyPostigMgt_LC.SetIsInnerCompanyPostingOnTransferLine(TransferLine_PT, TransferLine_PT."Transfer-to Code");
 
-        with TransferLine_PT do begin
-            "Gen. Bus. Posting Group" := TransferHeader_PT."Gen. Bus. Posting Group";   // BEDAV CZ 22.04.15                                                                                       
-            InnercompanyPostigMgt_LC.SetIsInnerCompanyPostingOnTransferLine(TransferLine_PT, "Transfer-from Code");
-            InnercompanyPostigMgt_LC.SetIsInnerCompanyPostingOnTransferLine(TransferLine_PT, "Transfer-to Code");
-        end;
     end;
 
     procedure OnValidateItemNoOnAfterInitLine_FN(var TransferLine: Record "Transfer Line"; TempTransferLine: Record "Transfer Line" temporary)
@@ -72,62 +71,35 @@ codeunit 5079406 "Transfer Line Functions"
     begin
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Item No. - OnValidate().
+        Item_LT.Get(Rec."Item No.");
+        TransferHeader_LT.Get(Rec."Document No.");
 
-        with Rec do begin
-            Item_LT.Get("Item No.");
-            TransferHeader_LT.Get("Document No.");
-
-            Validate("Ident Numbers Type", Item_LT."Ident Numbers Type");
-
-            // beterna USC 29.12.17 #1067...
-            if Item_LT."VAT Bus. Posting Gr. (Price)" <> '' then
-                "VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)"
-            else begin
-                SalesReceivablesSetup_LT.Get();
-                "VAT Bus. Posting Gr. (Price)" := SalesReceivablesSetup_LT."VAT Bus. Posting Gr. (Price)";
-            end;
-            // ...beterna USC 29.12.17
-            "VAT Prod. Posting Group" := Item_LT."VAT Prod. Posting Group";
-
-            if CurrFieldNo = FieldNo(Rec."Item No.") then
-                GetSingleFashionAttributes_FN(Rec);
-
-            CreateNewDim_FN(Rec, TransferHeader_LT, Database::Item, "Item No.", Database::Location, "Transfer-to Code");
-            DimMgt_LC.UpdateGlobalDimFromDimSetID("New Dimension Set ID", "New Shortcut Dimension 1 Code", "New Shortcut Dimension 2 Code"); // BEDAV AxS 29.10.15 Ticket 534
-            CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Item, "Item No.", Database::Location, "In-Transit Code");
-            DimMgt_LC.UpdateGlobalDimFromDimSetID("Transit Dimension Set ID", "Transit Shortcut Dim. 1 Code", "Transit Shortcut Dim. 2 Code"); // BEDAV AxS 29.10.15 Ticket 534
-            GetEAN_FN(Rec);
-            CalcGrossSalesPrices_FN(Rec);
-
-            // Fashion KONSI BEDAV CZ 14.03.16...
-            // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
-            ConsignmentMgt_LC.SetConsignmentValuesOnTransferLine(Rec, FieldNo("Item No."));
-            // ...Fashion KONSI BEDAV CZ 14.03.16
+        Rec.Validate(Rec."Ident Numbers Type", Item_LT."Ident Numbers Type");
+        // beterna USC 29.12.17 #1067...
+        if Item_LT."VAT Bus. Posting Gr. (Price)" <> '' then
+            Rec."VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)"
+        else begin
+            SalesReceivablesSetup_LT.Get();
+            Rec."VAT Bus. Posting Gr. (Price)" := SalesReceivablesSetup_LT."VAT Bus. Posting Gr. (Price)";
         end;
-    end;
+        // ...beterna USC 29.12.17
+        Rec."VAT Prod. Posting Group" := Item_LT."VAT Prod. Posting Group";
 
-    procedure OnAfterValidateQuantity_FN(var Rec: Record "Transfer Line")
-    var
-        TransferHeader_LT: Record "Transfer Header";
-        Location_LT: Record Location;
-        Bin_LT: Record Bin;
-    begin
-        // beterna KWE 02.01.2020
-        // Übernommen aus TAB5741 "Transfer Line" - Quantity - OnValidate().
+        if CurrFieldNo = Rec.FieldNo(Rec."Item No.") then
+            GetSingleFashionAttributes_FN(Rec);
 
-        with Rec do begin
-            TransferHeader_LT.Get("Document No.");
-            if TransferHeader_LT."Transfer-to Zone Code" <> '' then begin
-                Location_LT.Get(TransferHeader_LT."Transfer-to Code");
-                Location_LT.TestField("Bin Mandatory", true);
-                Location_LT.TestField("Shipment Bin Code");
-                Bin_LT.Get(Location_LT.Code, Location_LT."Shipment Bin Code");
-                if Bin_LT."Zone Code" = TransferHeader_LT."Transfer-to Zone Code" then
-                    Validate("Transfer-To Bin Code", Location_LT."Shipment Bin Code");
-            end;
+        CreateNewDim_FN(Rec, TransferHeader_LT, Database::Item, Rec."Item No.", Database::Location, Rec."Transfer-to Code");
+        DimMgt_LC.UpdateGlobalDimFromDimSetID(Rec."New Dimension Set ID", Rec."New Shortcut Dimension 1 Code", Rec."New Shortcut Dimension 2 Code");
+        // BEDAV AxS 29.10.15 Ticket 534
+        CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Item, Rec."Item No.", Database::Location, Rec."In-Transit Code");
+        DimMgt_LC.UpdateGlobalDimFromDimSetID(Rec."Transit Dimension Set ID", Rec."Transit Shortcut Dim. 1 Code", Rec."Transit Shortcut Dim. 2 Code");
+        // BEDAV AxS 29.10.15 Ticket 534
+        GetEAN_FN(Rec);
+        CalcGrossSalesPrices_FN(Rec);
+        // Fashion KONSI BEDAV CZ 14.03.16...
+        // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
+        ConsignmentMgt_LC.SetConsignmentValuesOnTransferLine(Rec, Rec.FieldNo(Rec."Item No."));
 
-            Validate("Qty. to Ship", Quantity - "Quantity Shipped");
-        end;
     end;
 
     procedure OnAfterValidateVariantCode_FN(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
@@ -157,15 +129,13 @@ codeunit 5079406 "Transfer Line Functions"
     begin
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - In-Transit Code - OnValidate().
+        TransferHeader_LT.Get(Rec."Document No.");
 
-        with Rec do begin
-            TransferHeader_LT.Get("Document No.");
+        Rec.CreateDim(Database::Item, Rec."Item No.");
+        CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."Transfer-to Code", Database::Item, Rec."Item No.");
+        CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."In-Transit Code", Database::Item, Rec."Item No.");
+        CalcGrossSalesPrices_FN(Rec);
 
-            CreateDim(Database::Item, "Item No.");
-            CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, "Transfer-to Code", Database::Item, "Item No.");
-            CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, "In-Transit Code", Database::Item, "Item No.");
-            CalcGrossSalesPrices_FN(Rec);
-        end;
     end;
 
     procedure OnAfterValidateTransferFromCode_FN(var Rec: Record "Transfer Line")
@@ -174,14 +144,12 @@ codeunit 5079406 "Transfer Line Functions"
     begin
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Transfer-from Code - OnValidate().
+        TransferHeader_LT.Get(Rec."Document No.");
 
-        with Rec do begin
-            TransferHeader_LT.Get("Document No.");
+        Rec.CreateDim(Database::Item, Rec."Item No.");
+        CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."Transfer-to Code", Database::Item, Rec."Item No.");
+        CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."In-Transit Code", Database::Item, Rec."Item No.");
 
-            CreateDim(Database::Item, "Item No.");
-            CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, "Transfer-to Code", Database::Item, "Item No.");
-            CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, "In-Transit Code", Database::Item, "Item No.");
-        end;
     end;
 
     procedure OnAfterValidateTransferToCode_FN(var Rec: Record "Transfer Line")
@@ -190,15 +158,13 @@ codeunit 5079406 "Transfer Line Functions"
     begin
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Transfer-to Code - OnValidate().
+        TransferHeader_LT.Get(Rec."Document No.");
 
-        with Rec do begin
-            TransferHeader_LT.Get("Document No.");
+        Rec.CreateDim(Database::Item, Rec."Item No.");
+        CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."Transfer-to Code", Database::Item, Rec."Item No.");
+        CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."In-Transit Code", Database::Item, Rec."Item No.");
+        CalcGrossSalesPrices_FN(Rec);
 
-            CreateDim(Database::Item, "Item No.");
-            CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, "Transfer-to Code", Database::Item, "Item No.");
-            CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, "In-Transit Code", Database::Item, "Item No.");
-            CalcGrossSalesPrices_FN(Rec);
-        end;
     end;
 
     procedure OnAfterValidateTransferFromBinCode_FN(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
@@ -207,16 +173,14 @@ codeunit 5079406 "Transfer Line Functions"
     begin
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Transfer-from Bin Code - OnValidate().
+        Bin_LT.Get(Rec."Transfer-from Code", Rec."Transfer-from Bin Code");
 
-        with Rec do begin
-            Bin_LT.Get("Transfer-from Code", "Transfer-from Bin Code");
+        if Rec."Transfer-from Bin Code" <> xRec."Transfer-from Bin Code" then
+            if Rec."Transfer-from Bin Code" <> '' then
+                Rec."Transfer-from Zone Code" := Bin_LT."Zone Code"
+            else
+                Rec."Transfer-from Zone Code" := '';
 
-            if "Transfer-from Bin Code" <> xRec."Transfer-from Bin Code" then
-                if "Transfer-from Bin Code" <> '' then
-                    "Transfer-from Zone Code" := Bin_LT."Zone Code"
-                else
-                    "Transfer-from Zone Code" := '';
-        end;
     end;
 
     procedure OnAfterValidateTransferToBinCode_FN(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
@@ -225,83 +189,82 @@ codeunit 5079406 "Transfer Line Functions"
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Transfer-to Bin Code - OnValidate().
+        Bin_LT.Get(Rec."Transfer-to Code", Rec."Transfer-to Bin Code");
 
-        with Rec do begin
-            Bin_LT.Get("Transfer-to Code", "Transfer-to Bin Code");
+        if Rec."Transfer-To Bin Code" <> xRec."Transfer-To Bin Code" then
+            if Rec."Transfer-To Bin Code" <> '' then
+                Rec."Transfer-to Zone Code" := Bin_LT."Zone Code"
+            else
+                Rec."Transfer-to Zone Code" := '';
 
-            if "Transfer-To Bin Code" <> xRec."Transfer-To Bin Code" then
-                if "Transfer-To Bin Code" <> '' then
-                    "Transfer-to Zone Code" := Bin_LT."Zone Code"
-                else
-                    "Transfer-to Zone Code" := '';
-        end;
     end;
 
     [Scope('OnPrem')]
     procedure CopyFromTransLineToTransShipLine(var TransferShipmentLine_PT: Record "Transfer Shipment Line"; TransferLine_PT: Record "Transfer Line")
     begin
         // beterna USC 01.02.2018 aus T5745 ausgelagert
-        with TransferShipmentLine_PT do begin
-            // BEDAV FL DIM 29.09.14...
-            "New Shortcut Dimension 1 Code" := TransferLine_PT."New Shortcut Dimension 1 Code";
-            "New Shortcut Dimension 2 Code" := TransferLine_PT."New Shortcut Dimension 2 Code";
-            "Transit Shortcut Dim. 1 Code" := TransferLine_PT."Transit Shortcut Dim. 1 Code";
-            "Transit Shortcut Dim. 2 Code" := TransferLine_PT."Transit Shortcut Dim. 2 Code";
-            "New Dimension Set ID" := TransferLine_PT."New Dimension Set ID";
-            "Transit Dimension Set ID" := TransferLine_PT."Transit Dimension Set ID";
-            // ...BEDAV FL DIM 29.09.14
-            "Ident Numbers Type" := TransferLine_PT."Ident Numbers Type";
-            "Size Run" := TransferLine_PT."Size Run";
-            Size := TransferLine_PT.Size;
-            Colour := TransferLine_PT.Colour;
-            "EAN-Code" := TransferLine_PT."EAN-Code";
-            "VAT Bus. Posting Gr. (Price)" := TransferLine_PT."VAT Bus. Posting Gr. (Price)";
-            "VAT Prod. Posting Group" := TransferLine_PT."VAT Prod. Posting Group";
-            "Gen. Bus. Posting Group" := TransferLine_PT."Gen. Bus. Posting Group";  // BEDAV CZ 22.04.15
-                                                                                     // BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen...
-            "Source Type" := TransferLine_PT."Source Type";
-            "Source Subtype" := TransferLine_PT."Source Subtype";
-            "Source No." := TransferLine_PT."Source No.";
-            "Source Line No." := TransferLine_PT."Source Line No.";
-            "Source Subline No." := TransferLine_PT."Source Subline No.";
-            // ...BEDAV TK 30.06.2015 Ticket 459
-            "Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";   // BEDAV CZ 12.02.16
-        end;
+        // BEDAV FL DIM 29.09.14...
+        TransferShipmentLine_PT."New Shortcut Dimension 1 Code" := TransferLine_PT."New Shortcut Dimension 1 Code";
+        TransferShipmentLine_PT."New Shortcut Dimension 2 Code" := TransferLine_PT."New Shortcut Dimension 2 Code";
+        TransferShipmentLine_PT."Transit Shortcut Dim. 1 Code" := TransferLine_PT."Transit Shortcut Dim. 1 Code";
+        TransferShipmentLine_PT."Transit Shortcut Dim. 2 Code" := TransferLine_PT."Transit Shortcut Dim. 2 Code";
+        TransferShipmentLine_PT."New Dimension Set ID" := TransferLine_PT."New Dimension Set ID";
+        TransferShipmentLine_PT."Transit Dimension Set ID" := TransferLine_PT."Transit Dimension Set ID";
+        // ...BEDAV FL DIM 29.09.14
+        TransferShipmentLine_PT."Ident Numbers Type" := TransferLine_PT."Ident Numbers Type";
+        TransferShipmentLine_PT."Size Run" := TransferLine_PT."Size Run";
+        TransferShipmentLine_PT.Size := TransferLine_PT.Size;
+        TransferShipmentLine_PT.Colour := TransferLine_PT.Colour;
+        TransferShipmentLine_PT."EAN-Code" := TransferLine_PT."EAN-Code";
+        TransferShipmentLine_PT."VAT Bus. Posting Gr. (Price)" := TransferLine_PT."VAT Bus. Posting Gr. (Price)";
+        TransferShipmentLine_PT."VAT Prod. Posting Group" := TransferLine_PT."VAT Prod. Posting Group";
+        TransferShipmentLine_PT."Gen. Bus. Posting Group" := TransferLine_PT."Gen. Bus. Posting Group";
+        // BEDAV CZ 22.04.15
+        // BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen...
+        TransferShipmentLine_PT."Source Type" := TransferLine_PT."Source Type";
+        TransferShipmentLine_PT."Source Subtype" := TransferLine_PT."Source Subtype";
+        TransferShipmentLine_PT."Source No." := TransferLine_PT."Source No.";
+        TransferShipmentLine_PT."Source Line No." := TransferLine_PT."Source Line No.";
+        TransferShipmentLine_PT."Source Subline No." := TransferLine_PT."Source Subline No.";
+        // ...BEDAV TK 30.06.2015 Ticket 459
+        TransferShipmentLine_PT."Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";   // BEDAV CZ 12.02.16
     end;
 
     [Scope('OnPrem')]
     procedure CopyFromTransLineToTransReceiptLine(var TransferReceiptLine_PT: Record "Transfer Receipt Line"; TransferLine_PT: Record "Transfer Line")
     begin
         // beterna USC 01.02.2018 aus T5745 ausgelagert
-        with TransferReceiptLine_PT do begin
-            // DIM BEDAV FL 29.09.14...
-            "New Shortcut Dimension 1 Code" := TransferLine_PT."New Shortcut Dimension 1 Code";
-            "New Shortcut Dimension 2 Code" := TransferLine_PT."New Shortcut Dimension 2 Code";
-            "Transit Shortcut Dim. 1 Code" := TransferLine_PT."Transit Shortcut Dim. 1 Code";
-            "Transit Shortcut Dim. 2 Code" := TransferLine_PT."Transit Shortcut Dim. 2 Code";
-            "New Dimension Set ID" := TransferLine_PT."New Dimension Set ID";
-            "Transit Dimension Set ID" := TransferLine_PT."Transit Dimension Set ID";
-            // ...DIM BEDAV FL 29.09.14
-            "Ident Numbers Type" := TransferLine_PT."Ident Numbers Type";
-            "Size Run" := TransferLine_PT."Size Run";
-            Size := TransferLine_PT.Size;
-            Colour := TransferLine_PT.Colour;
-            "EAN-Code" := TransferLine_PT."EAN-Code";
-            "VAT Bus. Posting Gr. (Price)" := TransferLine_PT."VAT Bus. Posting Gr. (Price)";
-            "VAT Prod. Posting Group" := TransferLine_PT."VAT Prod. Posting Group";
-            "Item No. 2" := TransferLine_PT."Item No. 2";  // BEDAV USC 28.01.15
-            "Transfer-from Zone Code" := TransferLine_PT."Transfer-from Zone Code";  // BEDAV USC 28.01.15
-            "Transfer-to Zone Code" := TransferLine_PT."Transfer-to Zone Code";  // BEDAV USC 28.01.15
-            "Gen. Bus. Posting Group" := TransferLine_PT."Gen. Bus. Posting Group";  // BEDAV CZ 22.04.15
-                                                                                     // BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen
-            "Source Type" := TransferLine_PT."Source Type";
-            "Source Subtype" := TransferLine_PT."Source Subtype";
-            "Source No." := TransferLine_PT."Source No.";
-            "Source Line No." := TransferLine_PT."Source Line No.";
-            "Source Subline No." := TransferLine_PT."Source Subline No.";
-            // ENDE 459
-            "Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";  // BEDAV CZ 12.02.16
-        end;
+        // DIM BEDAV FL 29.09.14...
+        TransferReceiptLine_PT."New Shortcut Dimension 1 Code" := TransferLine_PT."New Shortcut Dimension 1 Code";
+        TransferReceiptLine_PT."New Shortcut Dimension 2 Code" := TransferLine_PT."New Shortcut Dimension 2 Code";
+        TransferReceiptLine_PT."Transit Shortcut Dim. 1 Code" := TransferLine_PT."Transit Shortcut Dim. 1 Code";
+        TransferReceiptLine_PT."Transit Shortcut Dim. 2 Code" := TransferLine_PT."Transit Shortcut Dim. 2 Code";
+        TransferReceiptLine_PT."New Dimension Set ID" := TransferLine_PT."New Dimension Set ID";
+        TransferReceiptLine_PT."Transit Dimension Set ID" := TransferLine_PT."Transit Dimension Set ID";
+        // ...DIM BEDAV FL 29.09.14
+        TransferReceiptLine_PT."Ident Numbers Type" := TransferLine_PT."Ident Numbers Type";
+        TransferReceiptLine_PT."Size Run" := TransferLine_PT."Size Run";
+        TransferReceiptLine_PT.Size := TransferLine_PT.Size;
+        TransferReceiptLine_PT.Colour := TransferLine_PT.Colour;
+        TransferReceiptLine_PT."EAN-Code" := TransferLine_PT."EAN-Code";
+        TransferReceiptLine_PT."VAT Bus. Posting Gr. (Price)" := TransferLine_PT."VAT Bus. Posting Gr. (Price)";
+        TransferReceiptLine_PT."VAT Prod. Posting Group" := TransferLine_PT."VAT Prod. Posting Group";
+        TransferReceiptLine_PT."Item No. 2" := TransferLine_PT."Item No. 2";
+        // BEDAV USC 28.01.15
+        TransferReceiptLine_PT."Transfer-from Zone Code" := TransferLine_PT."Transfer-from Zone Code";
+        // BEDAV USC 28.01.15
+        TransferReceiptLine_PT."Transfer-to Zone Code" := TransferLine_PT."Transfer-to Zone Code";
+        // BEDAV USC 28.01.15
+        TransferReceiptLine_PT."Gen. Bus. Posting Group" := TransferLine_PT."Gen. Bus. Posting Group";
+        // BEDAV CZ 22.04.15
+        // BEDAV TK 30.06.2015 Ticket 459 Sourcefelder durchbuchen
+        TransferReceiptLine_PT."Source Type" := TransferLine_PT."Source Type";
+        TransferReceiptLine_PT."Source Subtype" := TransferLine_PT."Source Subtype";
+        TransferReceiptLine_PT."Source No." := TransferLine_PT."Source No.";
+        TransferReceiptLine_PT."Source Line No." := TransferLine_PT."Source Line No.";
+        TransferReceiptLine_PT."Source Subline No." := TransferLine_PT."Source Subline No.";
+        // ENDE 459
+        TransferReceiptLine_PT."Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";  // BEDAV CZ 12.02.16
     end;
 
     [Scope('OnPrem')]
@@ -348,24 +311,12 @@ codeunit 5079406 "Transfer Line Functions"
         EAN_LT: Record EAN;
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
-        with TransferLine_PT do begin
-            if ("Ident Numbers Type" <> "Ident Numbers Type"::Default) and ("Variant Code" = '') then
-                exit;
+        if (TransferLine_PT."Ident Numbers Type" <> TransferLine_PT."Ident Numbers Type"::Default) and (TransferLine_PT."Variant Code" = '') then
+            exit;
+        // BEDAV SF 22.02.16...
+        if EAN_LT.GetEAN_FN(TransferLine_PT."Item No.", TransferLine_PT."Variant Code", EAN_LT) then
+            TransferLine_PT."EAN-Code" := EAN_LT.Code
 
-            // BEDAV SF 22.02.16...
-            if EAN_LT.GetEAN_FN(TransferLine_PT."Item No.", TransferLine_PT."Variant Code", EAN_LT) then
-                "EAN-Code" := EAN_LT.Code
-            // ...BEDAV SF 22.02.16
-            // STATT:
-            /*
-            EAN_LT.RESET;
-            EAN_LT.SETCURRENTKEY("Item No.","Variant Code");
-            EAN_LT.SETRANGE("Item No.","Item No.");
-            EAN_LT.SETRANGE("Variant Code","Variant Code");
-            IF EAN_LT.FIND('-') AND (EAN_LT.Next() = 0) THEN
-              "EAN-Code" := EAN_LT.Code
-            */
-        end;
 
     end;
 
@@ -486,12 +437,11 @@ codeunit 5079406 "Transfer Line Functions"
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
-        with TransferLine_PT do begin
-            Validate("New Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Transfer-to Code", "Shipment Date"));
+        TransferLine_PT.Validate(TransferLine_PT."New Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."Transfer-to Code", TransferLine_PT."Shipment Date"));
 
-            if "In-Transit Code" <> '' then
-                Validate("Tran. Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "In-Transit Code", "Shipment Date"));
-        end;
+        if TransferLine_PT."In-Transit Code" <> '' then
+            TransferLine_PT.Validate(TransferLine_PT."Tran. Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."In-Transit Code", TransferLine_PT."Shipment Date"));
+
     end;
 
     [Scope('OnPrem')]

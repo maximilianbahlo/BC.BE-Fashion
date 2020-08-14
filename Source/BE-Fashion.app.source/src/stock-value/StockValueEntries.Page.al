@@ -5,6 +5,8 @@ page 5232589 "Stock Value Entries"
     // BEADV TK 21.06.13 Feld Reduction Qty.
     // BEDAV SF 22.04.15 Felder ein/ausblenden
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stock Value Entries';
     DataCaptionExpression = GetCaption();
     Editable = false;

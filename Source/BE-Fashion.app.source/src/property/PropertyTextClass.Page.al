@@ -1,5 +1,6 @@
 page 5138713 "Property Text Class"
 {
+    ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Property Text Class';
     PageType = List;

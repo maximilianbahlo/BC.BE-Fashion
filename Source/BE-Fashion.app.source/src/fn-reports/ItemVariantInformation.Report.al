@@ -1,5 +1,7 @@
 report 5079362 "Item Variant Information"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemVariantInformation.rdlc';
     Caption = 'Item Variant Information';

@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138689 "Admeasurement Scale"
 {
     // BEDAV DAN 15.04.2014 Anpassung für FDOC
@@ -467,4 +468,6 @@ table 5138689 "Admeasurement Scale"
         AdmeasurementScale_PT.Validate(Status, Status_P);
     end;
 }
+
+//#pragma implicitwith restore
 

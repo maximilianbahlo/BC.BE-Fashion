@@ -2,6 +2,8 @@ page 5407798 "File Transfers"
 {
     // beterna StK 13.10.17 - Erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'File Transfers';
     CardPageID = "File Transfer";
     PageType = List;

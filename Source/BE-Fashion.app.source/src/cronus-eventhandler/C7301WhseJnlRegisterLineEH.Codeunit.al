@@ -20,13 +20,6 @@ codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
         WarehouseEntryFunctions_LC: Codeunit "Warehouse Entry Functions";
     begin
         WarehouseEntryFunctions_LC.OnInitWhseEntryCopyFromWhseJnlLine(WarehouseEntry, WarehouseJournalLine);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", 'OnAfterInitWhseEntryCopyFromWhseJnlLine_FN', '', false, false)]
-    local procedure OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(var WarehouseEntry: Record "Warehouse Entry")
-    var
-        WarehouseEntryFunctions_LC: Codeunit "Warehouse Entry Functions";
-    begin
         WarehouseEntryFunctions_LC.CloseEntry(WarehouseEntry);
     end;
 

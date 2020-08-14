@@ -2,6 +2,8 @@ page 5079393 "Receipt Book Card"
 {
     // BEDAV FD 17.12.15 Mängelliste + Feldeinblendung Herkunftsbeleg + WE errichten (SM)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Receipt Book Card';
     PageType = Card;
     SourceTable = "Receipt Book";

@@ -1,5 +1,7 @@
 report 5079383 "Negative Adjmt"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/NegativeAdjmt.rdlc';
     Caption = 'Neg. Adjmt. List';

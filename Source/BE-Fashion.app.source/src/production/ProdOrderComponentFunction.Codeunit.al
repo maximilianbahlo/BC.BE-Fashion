@@ -46,16 +46,16 @@ codeunit 5138726 "Prod. Order Component Function"
     begin
         // beterna CLI 02.08.19 aus TAB5704 Prod. Order Component
         if EAN_LT.Get(EANNo_P) then begin
-            with ProdLine_PT do begin
-                "Item No." := EAN_LT."Item No.";
-                Validate("Item No.");
-                "EAN-Code" := EANNo_P;
-                Colour := EAN_LT."Colour Code";  // BEDAV USC 15.10.15
-                "Size Run" := EAN_LT."Size Run";
-                Size := EAN_LT.Size;
-                "Unit Cost" := EAN_LT."Unit Cost (LCY)";
-                "Ident Numbers Type" := "Ident Numbers Type"::EAN;
-            end;
+            ProdLine_PT."Item No." := EAN_LT."Item No.";
+            ProdLine_PT.Validate(ProdLine_PT."Item No.");
+            ProdLine_PT."EAN-Code" := EANNo_P;
+            ProdLine_PT.Colour := EAN_LT."Colour Code";
+            // BEDAV USC 15.10.15
+            ProdLine_PT."Size Run" := EAN_LT."Size Run";
+            ProdLine_PT.Size := EAN_LT.Size;
+            ProdLine_PT."Unit Cost" := EAN_LT."Unit Cost (LCY)";
+            ProdLine_PT."Ident Numbers Type" := ProdLine_PT."Ident Numbers Type"::EAN;
+
             ProdLine_PT.Validate(Size);
         end;
     end;

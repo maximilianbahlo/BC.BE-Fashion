@@ -3,6 +3,7 @@ page 5079370 "Order Types"
     // BEDAV CLI 23.02.16 Fkt. GetSelectionFilter_FN eingefügt
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter_FN" geändert (COD46 -> COD5079425)
 
+    ApplicationArea = All;
     Caption = 'Order Types';
     PageType = List;
     SourceTable = "Order Type";

@@ -12,8 +12,7 @@ codeunit 5138686 "Req. Wksh.-Make Order Fcts."
     begin
         // beterna KWE 15.07.2019
         // FN-Felder füllen in COD333 Req. Wksh.-Make Order InitPurchOrderLine().
-        with RequisitionLine_PT do
-            PurchOrderLine_PT.Validate("Variant Code", "Variant Code");
+        PurchOrderLine_PT.Validate("Variant Code", RequisitionLine_PT."Variant Code");
     end;
 }
 

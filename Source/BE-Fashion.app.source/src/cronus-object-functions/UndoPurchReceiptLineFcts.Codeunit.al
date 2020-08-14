@@ -14,45 +14,45 @@ codeunit 5138681 "Undo Purch. Receipt Line Fcts."
     begin
         // beterna SKe 12.07.2019
         // FN-Felder füllen in COD5813 Undo Purchase Receipt Line PostItemJournalLine()
-        with PurchRcptLine_PT do begin
-            ItemJournalLine_PT."Item Category Code" := "Item Category Code";
-            //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
-            ItemJournalLine_PT.Colour := Colour;
-            ItemJournalLine_PT."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
-            ItemJournalLine_PT."Size Run" := "Size Run";
-            ItemJournalLine_PT.Size := Size;
-            ItemJournalLine_PT."Ident Numbers Type" := "Ident Numbers Type";
-            ItemJournalLine_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-            ItemJournalLine_PT."Label Price (LCY)" := "Label Price (LCY)";
-            ItemJournalLine_PT."EAN-Code" := "EAN-Code";
-            ItemJournalLine_PT.Season := Season;
-            ItemJournalLine_PT."Order Season" := "Order Season";
-            ItemJournalLine_PT.Brand := Brand;
-            ItemJournalLine_PT.Division := Division;
-            ItemJournalLine_PT."Main Waregroup" := "Main Waregroup";
-            ItemJournalLine_PT."Campaign No." := "Campaign No.";
-            ItemJournalLine_PT."Label Type" := "Label Type";
-            ItemJournalLine_PT."Vendor Item No." := "Vendor Item No.";
-            ItemJournalLine_PT."Vendor No." := "Buy-from Vendor No.";
-            ItemJournalLine_PT."Source Document No." := "Document No.";
-            ItemJournalLine_PT."Source Purchaser Code" := "Purchaser Code";
-            ItemJournalLine_PT."Order Type (fix)" := "Order Type (fix)";
-            ItemJournalLine_PT."Order Type (variable)" := "Order Type (variable)";
-            ItemJournalLine_PT."Purchase Type" := "Purchase Type";
-            ItemJournalLine_PT."Sales Zone" := "Sales Zone";
-            ItemJournalLine_PT.FDim1 := FDim1;
-            ItemJournalLine_PT.FDim2 := FDim2;
-            ItemJournalLine_PT.FDim3 := FDim3;
-            ItemJournalLine_PT.FDim4 := FDim4;
-            ItemJournalLine_PT.FDim5 := FDim5;
-            ItemJournalLine_PT.FDim6 := FDim6;
-            ItemJournalLine_PT.FDim7 := FDim7;
-            ItemJournalLine_PT.FDim8 := FDim8;
-            ItemJournalLine_PT.FDim9 := FDim9;
-            ItemJournalLine_PT.FDim10 := FDim10;
-            Item_LT.Get("No.");
-            ItemJournalLine_PT."VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)";
-        end;
+        ItemJournalLine_PT."Item Category Code" := PurchRcptLine_PT."Item Category Code";
+        //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        ItemJournalLine_PT.Colour := PurchRcptLine_PT.Colour;
+        ItemJournalLine_PT."Statistic Colour Code" := PurchRcptLine_PT."Statistic Colour Code";
+        // BEDAV USC 16.10.15
+        ItemJournalLine_PT."Size Run" := PurchRcptLine_PT."Size Run";
+        ItemJournalLine_PT.Size := PurchRcptLine_PT.Size;
+        ItemJournalLine_PT."Ident Numbers Type" := PurchRcptLine_PT."Ident Numbers Type";
+        ItemJournalLine_PT."Gross Sales Price (LCY)" := PurchRcptLine_PT."Gross Sales Price (LCY)";
+        ItemJournalLine_PT."Label Price (LCY)" := PurchRcptLine_PT."Label Price (LCY)";
+        ItemJournalLine_PT."EAN-Code" := PurchRcptLine_PT."EAN-Code";
+        ItemJournalLine_PT.Season := PurchRcptLine_PT.Season;
+        ItemJournalLine_PT."Order Season" := PurchRcptLine_PT."Order Season";
+        ItemJournalLine_PT.Brand := PurchRcptLine_PT.Brand;
+        ItemJournalLine_PT.Division := PurchRcptLine_PT.Division;
+        ItemJournalLine_PT."Main Waregroup" := PurchRcptLine_PT."Main Waregroup";
+        ItemJournalLine_PT."Campaign No." := PurchRcptLine_PT."Campaign No.";
+        ItemJournalLine_PT."Label Type" := PurchRcptLine_PT."Label Type";
+        ItemJournalLine_PT."Vendor Item No." := PurchRcptLine_PT."Vendor Item No.";
+        ItemJournalLine_PT."Vendor No." := PurchRcptLine_PT."Buy-from Vendor No.";
+        ItemJournalLine_PT."Source Document No." := PurchRcptLine_PT."Document No.";
+        ItemJournalLine_PT."Source Purchaser Code" := PurchRcptLine_PT."Purchaser Code";
+        ItemJournalLine_PT."Order Type (fix)" := PurchRcptLine_PT."Order Type (fix)";
+        ItemJournalLine_PT."Order Type (variable)" := PurchRcptLine_PT."Order Type (variable)";
+        ItemJournalLine_PT."Purchase Type" := PurchRcptLine_PT."Purchase Type";
+        ItemJournalLine_PT."Sales Zone" := PurchRcptLine_PT."Sales Zone";
+        ItemJournalLine_PT.FDim1 := PurchRcptLine_PT.FDim1;
+        ItemJournalLine_PT.FDim2 := PurchRcptLine_PT.FDim2;
+        ItemJournalLine_PT.FDim3 := PurchRcptLine_PT.FDim3;
+        ItemJournalLine_PT.FDim4 := PurchRcptLine_PT.FDim4;
+        ItemJournalLine_PT.FDim5 := PurchRcptLine_PT.FDim5;
+        ItemJournalLine_PT.FDim6 := PurchRcptLine_PT.FDim6;
+        ItemJournalLine_PT.FDim7 := PurchRcptLine_PT.FDim7;
+        ItemJournalLine_PT.FDim8 := PurchRcptLine_PT.FDim8;
+        ItemJournalLine_PT.FDim9 := PurchRcptLine_PT.FDim9;
+        ItemJournalLine_PT.FDim10 := PurchRcptLine_PT.FDim10;
+        Item_LT.Get(PurchRcptLine_PT."No.");
+        ItemJournalLine_PT."VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)";
+
     end;
 
     [Scope('OnPrem')]
@@ -60,10 +60,9 @@ codeunit 5138681 "Undo Purch. Receipt Line Fcts."
     begin
         // beterna SKe 12.07.2019
         // FN-Felder füllen in COD5813 Undo Purchase Receipt Line InsertNewReceiptLine()
-        with OldPurchRcptLine_PT do begin
-            NewPurchRcptLine_PT.Amount := -Amount;
-            NewPurchRcptLine_PT."Amount (LCY)" := -"Amount (LCY)";
-        end;
+        NewPurchRcptLine_PT.Amount := -OldPurchRcptLine_PT.Amount;
+        NewPurchRcptLine_PT."Amount (LCY)" := -OldPurchRcptLine_PT."Amount (LCY)";
+
     end;
 
     [Scope('OnPrem')]

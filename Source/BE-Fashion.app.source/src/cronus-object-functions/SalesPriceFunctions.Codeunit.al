@@ -15,10 +15,9 @@ codeunit 5232571 "Sales Price Functions"
         // beterna KWE 30.08.2019
         // Übernommen aus TAB7002 "Sales Price" Currency Code - OnValidate().
 
-        with SalesPrice_PT do
-            if "Sales Type" = "Sales Type"::"Customer Price Group" then
-                if CustomerPriceGroup_LT.Get("Sales Code") then
-                    TestField("Currency Code", CustomerPriceGroup_LT."Currency Code");
+        if SalesPrice_PT."Sales Type" = SalesPrice_PT."Sales Type"::"Customer Price Group" then
+            if CustomerPriceGroup_LT.Get(SalesPrice_PT."Sales Code") then
+                SalesPrice_PT.TestField(SalesPrice_PT."Currency Code", CustomerPriceGroup_LT."Currency Code");
     end;
 
     [Scope('OnPrem')]
@@ -27,8 +26,7 @@ codeunit 5232571 "Sales Price Functions"
         // beterna KWE 30.08.2019
         // Übernommen aus TAB7002 "Sales Price" Sales Code - OnValidate().
 
-        with SalesPrice_PT do
-            Validate("Currency Code", CustomerPriceGroup_PT."Currency Code");
+        SalesPrice_PT.Validate(SalesPrice_PT."Currency Code", CustomerPriceGroup_PT."Currency Code");
     end;
 }
 

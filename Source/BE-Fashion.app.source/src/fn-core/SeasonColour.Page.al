@@ -1,5 +1,7 @@
 page 5232535 "Season Colour"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Season Colour';
     DelayedInsert = true;
     PageType = List;

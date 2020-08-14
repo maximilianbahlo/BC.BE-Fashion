@@ -1,5 +1,7 @@
 page 5079420 "Fashion Items by Vendor"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Fashion Items by Vendor';
     CardPageID = "Item Card";
     DataCaptionFields = "Vendor No.", "No.";

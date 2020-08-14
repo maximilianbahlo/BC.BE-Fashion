@@ -5,6 +5,9 @@ report 5079399 "Transfer Receipt FN"
     // FN      SF  17.04.15 Artikelnr2. schaltbar MAtrix (Zeilen fehlt noch)
     // BEDAV   HW  12.09.16 Picture als MediaSet
     // beterna ROP 14.06.18 #1141, Anp. Transfer Receipt Header - OnAfterGetRecord()
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferReceiptFN.rdlc';
 

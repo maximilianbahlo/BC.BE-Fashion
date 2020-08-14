@@ -1,5 +1,6 @@
 page 5232670 "Quality Checks"
 {
+    ApplicationArea = All;
     Caption = 'Quality Checks';
     CardPageID = "Quality Check";
     Editable = false;

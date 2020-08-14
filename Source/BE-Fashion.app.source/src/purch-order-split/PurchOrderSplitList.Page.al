@@ -2,6 +2,8 @@ page 5407538 "Purch. Order Split List"
 {
     // HB HW 26.06.14 Übernahme aus ML
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Order Split List';
     CardPageID = "Purch. Order Split Card";
     DataCaptionFields = "No.", Description;

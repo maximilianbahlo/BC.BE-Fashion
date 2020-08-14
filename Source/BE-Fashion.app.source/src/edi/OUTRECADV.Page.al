@@ -2,6 +2,8 @@ page 5232661 "OUT RECADV"
 {
     // BEDAV USC 20.03.15 aus Pohland übernommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT RECADV';
     DeleteAllowed = false;
     Editable = false;

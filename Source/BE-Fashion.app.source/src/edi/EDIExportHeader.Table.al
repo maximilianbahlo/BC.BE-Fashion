@@ -174,16 +174,15 @@ table 5407711 "EDI Export Header"
         EDISetup_LT: Record "EDI Setup";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
     begin
-        with EDIExportHeader_LT do begin
-            EDIExportHeader_LT := Rec;
-            EDISetup_LT.Get();
-            EDISetup_LT.TestField("EDI Export Nos.");
-            if NoSeriesManagement_LC.SelectSeries(EDISetup_LT."EDI Export Nos.", OldEDIExportHeader_PT."No. Series", "No. Series") then begin
-                NoSeriesManagement_LC.SetSeries("No.");
-                Rec := EDIExportHeader_LT;
-                exit(true);
-            end;
+        EDIExportHeader_LT := Rec;
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField("EDI Export Nos.");
+        if NoSeriesManagement_LC.SelectSeries(EDISetup_LT."EDI Export Nos.", OldEDIExportHeader_PT."No. Series", EDIExportHeader_LT."No. Series") then begin
+            NoSeriesManagement_LC.SetSeries(EDIExportHeader_LT."No.");
+            Rec := EDIExportHeader_LT;
+            exit(true);
         end;
+
     end;
 }
 

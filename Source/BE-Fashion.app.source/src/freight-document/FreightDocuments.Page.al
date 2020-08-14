@@ -1,5 +1,6 @@
 page 5079334 "Freight Documents"
 {
+    ApplicationArea = All;
     Caption = 'Freight Documents';
     CardPageID = "Freight Document";
     Editable = false;

@@ -254,20 +254,19 @@ table 5079390 "Receipt Book"
     [Scope('OnPrem')]
     procedure AssistEdit(OldReceiptBook_PT: Record "Receipt Book"): Boolean
     begin
-        with ReceiptBook_GT do begin
-            ReceiptBook_GT := Rec;
+        ReceiptBook_GT := Rec;
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField("Receipt Book");
+        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Receipt Book", OldReceiptBook_PT."No. Series",
+           ReceiptBook_GT."No. Series")
+        then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Receipt Book");
-            if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Receipt Book", OldReceiptBook_PT."No. Series",
-               "No. Series")
-            then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField("Receipt Book");
-                NoSeriesMgmt_GC.SetSeries("No.");
-                Rec := ReceiptBook_GT;
-                exit(true);
-            end;
+            NoSeriesMgmt_GC.SetSeries(ReceiptBook_GT."No.");
+            Rec := ReceiptBook_GT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -278,6 +277,7 @@ table 5079390 "Receipt Book"
         AdviceHeader_LT: Record "Advice Header";
         GetSourceDocInbound_LC: Codeunit "Get Source Doc. Inbound";
         GetSourceDocInboundFunc_LC: Codeunit "Get Source Doc. Inbound Func.";
+        AdviceMgt_LC: Codeunit "Advice Mgt.";
     begin
         // BEDAV FD 17.12.15
         ReceiptBook_PT.TestField("Source Document No.");
@@ -286,10 +286,7 @@ table 5079390 "Receipt Book"
             ReceiptBook_PT."Source Document"::Advice:
                 begin
                     AdviceHeader_LT.Get(ReceiptBook_PT."Source Document No.");
-                    // beterna CLI 25.07.19...
-                    // GetSourceDocInbound_LC.CreateFromAdvice_FN(AdviceHeader_LT);
-                    GetSourceDocInboundFunc_LC.CreateFromAdvice_FN(AdviceHeader_LT);
-                    // ...beterna CLI 25.07.19
+                    AdviceMgt_LC.CreateWhsReceiptFromAdviceOrder(AdviceHeader_LT, true);
                 end;
             ReceiptBook_PT."Source Document"::"Purchase Order":
                 begin

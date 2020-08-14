@@ -262,20 +262,19 @@ table 5079396 "Replenishment Header"
         FashionSetup_LT: Record "Fashion Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
-        with ReplenishmentHeader_GT do begin
-            ReplenishmentHeader_GT := Rec;
+        ReplenishmentHeader_GT := Rec;
+        FashionSetup_LT.Get();
+        FashionSetup_LT.TestField(FashionSetup_LT.Replenishments);
+        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Replenishments, ReplenishmentHeader_PT."No. Series",
+           ReplenishmentHeader_GT."No. Series")
+        then begin
             FashionSetup_LT.Get();
             FashionSetup_LT.TestField(FashionSetup_LT.Replenishments);
-            if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Replenishments, ReplenishmentHeader_PT."No. Series",
-               "No. Series")
-            then begin
-                FashionSetup_LT.Get();
-                FashionSetup_LT.TestField(FashionSetup_LT.Replenishments);
-                NoSeriesMgt_LC.SetSeries("No.");
-                Rec := ReplenishmentHeader_GT;
-                exit(true);
-            end;
+            NoSeriesMgt_LC.SetSeries(ReplenishmentHeader_GT."No.");
+            Rec := ReplenishmentHeader_GT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

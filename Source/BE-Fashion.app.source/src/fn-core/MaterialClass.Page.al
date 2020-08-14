@@ -1,5 +1,6 @@
 page 5079340 "Material Class"
 {
+    ApplicationArea = All;
     Caption = 'Material Class';
     PageType = List;
     SourceTable = "Material Class";

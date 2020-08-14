@@ -1,5 +1,6 @@
 page 5079445 "EDI Colour Conversion"
 {
+    ApplicationArea = All;
     Caption = 'EDI Colour Conversion';
     InsertAllowed = false;
     PageType = List;

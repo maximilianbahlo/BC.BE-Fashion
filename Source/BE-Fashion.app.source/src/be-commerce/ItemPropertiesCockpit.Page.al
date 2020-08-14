@@ -2,6 +2,8 @@ page 5407598 "Item Properties Cockpit"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Item Properties Cockpit';
     DelayedInsert = false;
     DeleteAllowed = false;

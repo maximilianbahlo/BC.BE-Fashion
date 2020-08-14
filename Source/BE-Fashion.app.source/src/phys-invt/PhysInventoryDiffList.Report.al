@@ -2,6 +2,9 @@ report 5079375 "Phys. Inventory Diff. List"
 {
     // BEDAV DAN 07.10.16 Anpassung für Identnummern - PostingDate_G statt IdentCard."Posting Date"
     // beterna CLI 09.12.2018 Feld "Product Group Code" aus ReqFilterFields im DataItem "Item Journal Line" im Zuge Upgrade BC 130 CU1 gelöscht
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PhysInventoryDiffList.rdlc';
 

@@ -1,5 +1,7 @@
 page 5232649 "Process Chain List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Process Chains';
     CardPageID = "Process Chain";
     Editable = false;

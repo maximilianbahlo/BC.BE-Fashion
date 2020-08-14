@@ -2,6 +2,8 @@ page 5079345 "Assigned Washing Labels"
 {
     // beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Model assigned Washing Labels';
     DataCaptionFields = "Item No.", "Washing Label Code";
     PageType = List;

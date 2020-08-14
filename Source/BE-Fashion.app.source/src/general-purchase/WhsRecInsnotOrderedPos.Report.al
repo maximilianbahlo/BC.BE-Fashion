@@ -4,6 +4,8 @@ report 5079411 "Whs.Rec. Ins. not Ordered Pos."
     // BEDAV FD 29.04.16  Colour_G Code10 -> Code35
     // beterna CLI 09.08.19 Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. InsertNewOrderLine)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Whs.Rec. Ins. not Ordered Pos.';
     ProcessingOnly = true;
 

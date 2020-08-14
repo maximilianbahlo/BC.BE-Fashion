@@ -1,5 +1,7 @@
 page 5138718 "Material Producer"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Material Producer';
     PageType = List;
     SourceTable = "Material Producer";

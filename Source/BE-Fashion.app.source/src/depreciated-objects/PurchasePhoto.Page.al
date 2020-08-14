@@ -1,5 +1,7 @@
 page 5079337 "Purchase Photo"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Purchase Photo';
     PageType = Card;
 

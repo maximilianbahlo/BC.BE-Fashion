@@ -129,7 +129,10 @@ dotnet
         {
         }
         // Be-Fashion ..
-        type(System.Drawing.Drawing2D.InterpolationMode; InterpolationMode) 
+        type(System.Drawing.Drawing2D.InterpolationMode; InterpolationMode)
+        {
+        }
+        type(System.Drawing.Drawing2D.SmoothingMode; SmoothingMode)
         {
         }
         // .. Be-Fashion   
@@ -230,7 +233,7 @@ dotnet
         type("System.Xml.XmlNodeList"; "XmlNodeList")
         {
         }
-        type(System.Xml.XmlNameTable; XmlNameTable) 
+        type(System.Xml.XmlNameTable; XmlNameTable)
         {
         }
     }

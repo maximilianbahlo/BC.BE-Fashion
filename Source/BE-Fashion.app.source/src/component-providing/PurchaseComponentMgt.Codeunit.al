@@ -241,37 +241,34 @@ codeunit 5407730 "Purchase Component Mgt."
         KeyDataCalcMgt_LC: Codeunit "Key Data Calc. Mgt.";
         DecimalBuffer_L: Decimal;
     begin
-        with PurchOrderComponent_PT do begin
-            ItemJournalLine_LT.Init();
-            ItemJournalLine_LT."Entry Type" := ItemJournalLine_LT."Entry Type"::"Positive Adjmt.";
-            ItemJournalLine_LT."Item No." := "Item No.";
-            ItemJournalLine_LT."Variant Code" := "Variant Code";
-            ItemJournalLine_LT."Location Code" := "Component Location Code";
+        ItemJournalLine_LT.Init();
+        ItemJournalLine_LT."Entry Type" := ItemJournalLine_LT."Entry Type"::"Positive Adjmt.";
+        ItemJournalLine_LT."Item No." := PurchOrderComponent_PT."Item No.";
+        ItemJournalLine_LT."Variant Code" := PurchOrderComponent_PT."Variant Code";
+        ItemJournalLine_LT."Location Code" := PurchOrderComponent_PT."Component Location Code";
 
-            Clear(KeyDataCalcMgt_LC);
-            Clear(DecimalBuffer_L);
-            KeyDataCalcMgt_LC.GetAverageUnitCostForItemJnlLine(ItemJournalLine_LT, 0, DecimalBuffer_L);
+        Clear(KeyDataCalcMgt_LC);
+        Clear(DecimalBuffer_L);
+        KeyDataCalcMgt_LC.GetAverageUnitCostForItemJnlLine(ItemJournalLine_LT, 0, DecimalBuffer_L);
+        /*
+        ItemVariant_LT.GET("Item No.","Variant Code");
 
-            /*
-            ItemVariant_LT.GET("Item No.","Variant Code");
+        PurchaseLine2_LT.GET(PurchOrderComponent_PT."Document Type",PurchOrderComponent_PT."Document No.",PurchOrderComponent_PT."Document Line No.");
+        Vendor_LT.GET("Component Buy-from Vendor No.");
+        PurchPriceCalcMgt_LC.GetPurchPrice_FN(PurchaseLine_LT,
+                                               "Component Buy-from Vendor No.",
+                                               "Item No.",
+                                               ItemVariant_LT,
+                                               Vendor_LT."Currency Code",
+                                               "Providing Date",
+                                               "Unit of Measure Code",
+                                               PurchaseLine2_LT.Season);
+        DecimalBuffer_L := PurchaseLine_LT."Direct Unit Cost";
+        */
+        PurchOrderComponent_PT.Validate(PurchOrderComponent_PT."Unit Cost (LCY)", DecimalBuffer_L);
 
-            PurchaseLine2_LT.GET(PurchOrderComponent_PT."Document Type",PurchOrderComponent_PT."Document No.",PurchOrderComponent_PT."Document Line No.");
-            Vendor_LT.GET("Component Buy-from Vendor No.");
-            PurchPriceCalcMgt_LC.GetPurchPrice_FN(PurchaseLine_LT,
-                                                   "Component Buy-from Vendor No.",
-                                                   "Item No.",
-                                                   ItemVariant_LT,
-                                                   Vendor_LT."Currency Code",
-                                                   "Providing Date",
-                                                   "Unit of Measure Code",
-                                                   PurchaseLine2_LT.Season);
-            DecimalBuffer_L := PurchaseLine_LT."Direct Unit Cost";
-            */
+        exit(PurchOrderComponent_PT."Unit Cost (LCY)");
 
-            Validate("Unit Cost (LCY)", DecimalBuffer_L);
-
-            exit("Unit Cost (LCY)");
-        end;
 
     end;
 

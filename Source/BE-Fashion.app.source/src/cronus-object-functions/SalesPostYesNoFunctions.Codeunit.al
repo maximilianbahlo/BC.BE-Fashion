@@ -54,30 +54,29 @@ codeunit 5079430 "Sales-PostYesNo Functions"
     begin
         // beterna SKe 24.04.2019
         // analog CU 81 ConfirmPost().
-        with SalesHeader do begin
-            case "Document Type" of
-                "Document Type"::Order:
-                    begin
-                        Selection := StrMenu(ShipInvoiceQst, 3);
-                        Ship := Selection in [1, 3];
-                        Invoice := Selection in [2, 3];
-                        if Selection = 0 then
-                            exit(false);
-                    end;
-                "Document Type"::"Return Order":
-                    begin
-                        Selection := StrMenu(ReceiveInvoiceQst, 3);
-                        if Selection = 0 then
-                            exit(false);
-                        Receive := Selection in [1, 3];
-                        Invoice := Selection in [2, 3];
-                    end
-                else
-                    if not Confirm(PostConfirmQst, false, Format("Document Type")) then
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                begin
+                    Selection := StrMenu(ShipInvoiceQst, 3);
+                    SalesHeader.Ship := Selection in [1, 3];
+                    SalesHeader.Invoice := Selection in [2, 3];
+                    if Selection = 0 then
                         exit(false);
-            end;
-            "Print Posted Documents" := false;
+                end;
+            SalesHeader."Document Type"::"Return Order":
+                begin
+                    Selection := StrMenu(ReceiveInvoiceQst, 3);
+                    if Selection = 0 then
+                        exit(false);
+                    SalesHeader.Receive := Selection in [1, 3];
+                    SalesHeader.Invoice := Selection in [2, 3];
+                end
+            else
+                if not Confirm(PostConfirmQst, false, Format(SalesHeader."Document Type")) then
+                    exit(false);
         end;
+        SalesHeader."Print Posted Documents" := false;
+
         exit(true);
     end;
 
@@ -88,21 +87,20 @@ codeunit 5079430 "Sales-PostYesNo Functions"
         // beterna SKe 17.04.2019
         // Confirm vor Buchung aus CU 81.
         if not HideDialog_P then
-            with SalesHeader_PT do
-                case "Document Type" of
-                    "Document Type"::Order:
-                        if "Transfer Customer" then
-                            if not Confirm(PostTransferQst, false, "Location Code", "Transfer Cust. Location Code") then
+            case SalesHeader_PT."Document Type" of
+                SalesHeader_PT."Document Type"::Order:
+                    if SalesHeader_PT."Transfer Customer" then
+                        if not Confirm(PostTransferQst, false, SalesHeader_PT."Location Code", SalesHeader_PT."Transfer Cust. Location Code") then
+                            exit(false);
+                SalesHeader_PT."Document Type"::"Return Order":
+                    begin
+                        SalesHeader_PT.TestField(SalesHeader_PT."IC Source Company", '');
+                        // IC
+                        if SalesHeader_PT."Transfer Customer" then
+                            if not Confirm(PostTransferQst, false, SalesHeader_PT."Transfer Cust. Location Code", SalesHeader_PT."Location Code") then
                                 exit(false);
-                    "Document Type"::"Return Order":
-                        begin
-                            TestField("IC Source Company", '');  // IC
-
-                            if "Transfer Customer" then
-                                if not Confirm(PostTransferQst, false, "Transfer Cust. Location Code", "Location Code") then
-                                    exit(false);
-                        end
-                end;
+                    end
+            end;
         exit(true);
     end;
 }

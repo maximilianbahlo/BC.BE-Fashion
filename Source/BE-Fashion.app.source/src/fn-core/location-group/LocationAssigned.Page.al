@@ -1,5 +1,7 @@
 page 5232554 "Location Assigned"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Location Assigned';
     PageType = List;
     SourceTable = "Location assigned";

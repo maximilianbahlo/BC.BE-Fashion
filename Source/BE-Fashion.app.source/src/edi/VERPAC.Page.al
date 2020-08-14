@@ -1,5 +1,7 @@
 page 5407787 VERPAC
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'VERPAC';
     Editable = false;
     PageType = List;

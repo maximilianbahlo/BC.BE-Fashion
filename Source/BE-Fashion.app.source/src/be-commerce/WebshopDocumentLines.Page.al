@@ -2,6 +2,8 @@ page 5407585 "Webshop Document Lines"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Document Lines';
     PageType = List;
     SourceTable = "Webshop Document Line";

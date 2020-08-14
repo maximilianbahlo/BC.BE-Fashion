@@ -3,6 +3,8 @@ page 5138702 "Admeasurement Template"
     // BEDAV DAN 15.04.2014 Anpassung für FDOC
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Admeasurement Template';
     PageType = ListPlus;
     SourceTable = "Admeasurement Template";
@@ -77,7 +79,7 @@ page 5138702 "Admeasurement Template"
             {
                 ApplicationArea = All;
                 Caption = '&External Procedures';
-                Tooltip ='&External Procedures';
+                Tooltip = '&External Procedures';
                 Image = ExternalDocument;
                 Promoted = true;
                 PromotedCategory = Process;

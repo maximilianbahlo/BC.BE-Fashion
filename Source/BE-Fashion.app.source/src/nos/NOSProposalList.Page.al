@@ -1,5 +1,6 @@
 page 5079376 "NOS Proposal List"
 {
+    ApplicationArea = All;
     Caption = 'NOS Proposal List';
     CardPageID = "NOS Proposal";
     Editable = false;

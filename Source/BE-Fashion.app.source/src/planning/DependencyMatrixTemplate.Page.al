@@ -1,5 +1,7 @@
 page 5138660 "Dependency Matrix Template"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Dependency Matrix Template';
     PageType = Card;
     SourceTable = "Dependency Matrix Template";

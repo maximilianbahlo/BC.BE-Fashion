@@ -1,5 +1,7 @@
 page 5232563 "Advice Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Advice Lines';
     Editable = false;
     PageType = List;

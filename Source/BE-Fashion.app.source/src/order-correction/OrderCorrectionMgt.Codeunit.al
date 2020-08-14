@@ -23,37 +23,35 @@ codeunit 5079261 "Order Correction Mgt."
         OrderCorrectionLine_LT: Record "Order Correction Line";
         NothingToReleaseErr: Label 'Nothing to release.';
     begin
-        with OrderCorrectionHeader_PT do begin
-            if Status = Status::Released then
-                exit;
+        if OrderCorrectionHeader_PT.Status = OrderCorrectionHeader_PT.Status::Released then
+            exit;
 
-            case Type of
-                Type::Substitute:
-                    TestField("Cancel Reason Code");
-            end;
-
-            OrderCorrectionLine_LT.Reset();
-            OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
-            if OrderCorrectionLine_LT.IsEmpty() then
-                Error(NothingToReleaseErr);
-
-            CheckLines(OrderCorrectionHeader_PT);
-
-            Status := Status::Released;
-            Modify();
+        case OrderCorrectionHeader_PT.Type of
+            OrderCorrectionHeader_PT.Type::Substitute:
+                OrderCorrectionHeader_PT.TestField(OrderCorrectionHeader_PT."Cancel Reason Code");
         end;
+
+        OrderCorrectionLine_LT.Reset();
+        OrderCorrectionLine_LT.SetRange("Document No.", OrderCorrectionHeader_PT."No.");
+        if OrderCorrectionLine_LT.IsEmpty() then
+            Error(NothingToReleaseErr);
+
+        CheckLines(OrderCorrectionHeader_PT);
+
+        OrderCorrectionHeader_PT.Status := OrderCorrectionHeader_PT.Status::Released;
+        OrderCorrectionHeader_PT.Modify();
+
     end;
 
     [Scope('OnPrem')]
     procedure ReopenDocument(var OrderCorrectionHeader_PT: Record "Order Correction Header")
     begin
-        with OrderCorrectionHeader_PT do begin
-            if Status = Status::Open then
-                exit;
+        if OrderCorrectionHeader_PT.Status = OrderCorrectionHeader_PT.Status::Open then
+            exit;
 
-            Status := Status::Open;
-            Modify();
-        end;
+        OrderCorrectionHeader_PT.Status := OrderCorrectionHeader_PT.Status::Open;
+        OrderCorrectionHeader_PT.Modify();
+
     end;
 
     [Scope('OnPrem')]
@@ -788,8 +786,7 @@ codeunit 5079261 "Order Correction Mgt."
     var
         FormatAddress_LC: Codeunit "Format Address";
     begin
-        with Location_PT do
-            FormatAddress_LC.FormatAddr(AddrArray, Name, "Name 2", Contact, Address, "Address 2", City, "Post Code", County, "Country/Region Code");
+        FormatAddress_LC.FormatAddr(AddrArray, Location_PT.Name, Location_PT."Name 2", Location_PT.Contact, Location_PT.Address, Location_PT."Address 2", Location_PT.City, Location_PT."Post Code", Location_PT.County, Location_PT."Country/Region Code");
     end;
 
     [Scope('OnPrem')]

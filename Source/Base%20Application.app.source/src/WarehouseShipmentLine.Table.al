@@ -770,7 +770,6 @@ table 7321 "Warehouse Shipment Line"
             WhseShipmentCreatePick.SetWhseShipmentLine(WhseShptLine, WhseShptHeader);
             WhseShipmentCreatePick.SetHideValidationDialog(HideValidationDialog);
             WhseShipmentCreatePick.UseRequestPage(not HideValidationDialog);
-            Commit;  // Fashion BEDAV CLI 18.12.15
             WhseShipmentCreatePick.RunModal;
             WhseShipmentCreatePick.GetResultMessage;
             Clear(WhseShipmentCreatePick);

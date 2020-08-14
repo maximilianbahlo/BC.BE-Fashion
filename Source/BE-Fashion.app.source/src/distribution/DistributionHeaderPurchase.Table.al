@@ -347,19 +347,18 @@ table 5079311 "Distribution Header Purchase"
     [Scope('OnPrem')]
     procedure AssistEdit(OldDistributionHeader_PT: Record "Distribution Header Purchase"): Boolean
     begin
-        with DistributionHeader_GT do begin
-            DistributionHeader_GT := Rec;
+        DistributionHeader_GT := Rec;
 
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField(Distributions);
+        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series", DistributionHeader_GT."No. Series") then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Distributions);
-            if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series", "No. Series") then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField(Distributions);
-                NoSeriesMgmt_GC.SetSeries("No.");
-                Rec := DistributionHeader_GT;
-                exit(true);
-            end;
+            NoSeriesMgmt_GC.SetSeries(DistributionHeader_GT."No.");
+            Rec := DistributionHeader_GT;
+            exit(true);
         end;
+
     end;
 }
 

@@ -1,5 +1,6 @@
 page 5079498 "OUT DESADV List"
 {
+    ApplicationArea = All;
     Caption = 'OUT DESADV List';
     CardPageID = "OUT DESADV";
     DeleteAllowed = false;

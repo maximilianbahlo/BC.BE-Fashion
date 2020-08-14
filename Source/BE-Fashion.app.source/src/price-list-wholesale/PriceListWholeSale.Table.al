@@ -39,7 +39,7 @@ table 5079392 "Price List Whole Sale"
         field(5; "Season Text"; Text[30])
         {
 
-            CalcFormula = Lookup (Season.Description WHERE(Code = FIELD(Season)));
+            CalcFormula = Lookup(Season.Description WHERE(Code = FIELD(Season)));
             Caption = 'Season Text';
             Editable = false;
             FieldClass = FlowField;
@@ -183,23 +183,22 @@ table 5079392 "Price List Whole Sale"
         PrListLine_GT: Record "Price List Line Whole Sale";
         SalesPrice_GT: Record "Sales Price";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
-        
+
     [Scope('OnPrem')]
     procedure AssistEdit(OldPriceList_PT: Record "Price List Whole Sale"): Boolean
     begin
-        with PrListHeader_GT do begin
-            PrListHeader_GT := Rec;
+        PrListHeader_GT := Rec;
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField("Whole Sale Price List");
+        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."Whole Sale Price List", OldPriceList_PT."No. Series", PrListHeader_GT."No. Series")
+        then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Whole Sale Price List");
-            if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."Whole Sale Price List", OldPriceList_PT."No. Series", "No. Series")
-            then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField("Whole Sale Price List");
-                NoSeriesMgt_GC.SetSeries("Price List Code");
-                Rec := PrListHeader_GT;
-                exit(true);
-            end;
+            NoSeriesMgt_GC.SetSeries(PrListHeader_GT."Price List Code");
+            Rec := PrListHeader_GT;
+            exit(true);
         end;
+
     end;
 }
 

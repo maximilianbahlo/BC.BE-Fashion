@@ -3,6 +3,8 @@ page 5079310 "Item Distribution"
     // BEDAV YB 29.11.2016 Sollmengen erstellen (Ticket 750)
     // BEDAV DAN #786 23.12.16 Aufruf Verteilerposten
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Item Distribution';
     DataCaptionFields = "Allocation Type", "No.";
     PageType = Document;

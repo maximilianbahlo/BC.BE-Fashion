@@ -1,5 +1,7 @@
 report 5079454 "Orders for sending"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/Ordersforsending.rdlc';
     Caption = 'Orders to send';

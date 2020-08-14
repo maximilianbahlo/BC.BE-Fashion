@@ -1,5 +1,6 @@
 page 5138676 "Calculation Templates"
 {
+    ApplicationArea = All;
     Caption = 'Calculation Templates';
     CardPageID = "Calculation Template";
     Editable = false;

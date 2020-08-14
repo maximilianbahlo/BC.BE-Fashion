@@ -2,6 +2,8 @@ page 5407596 "Webshop Country Setup"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Country Setup';
     DataCaptionFields = "Source Type Description", "Source Code 1";
     PageType = List;

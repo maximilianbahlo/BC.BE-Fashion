@@ -2,6 +2,7 @@ page 5138701 "Admeasurement Template List"
 {
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
 
+    ApplicationArea = All;
     Caption = 'Admeasurement Template View';
     CardPageID = "Admeasurement Template";
     Editable = false;

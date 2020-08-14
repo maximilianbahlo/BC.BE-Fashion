@@ -1,5 +1,6 @@
 page 5232676 "Quality Check Criterias"
 {
+    ApplicationArea = All;
     Caption = 'Quality Check Criterias';
     PageType = List;
     SourceTable = "Quality Check Criteria";

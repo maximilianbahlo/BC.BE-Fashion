@@ -1,5 +1,8 @@
+//#pragma implicitwith disable
 page 5407794 "Admeas. Prod. Recording List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Admeas. Prod. Recording List';
     CardPageID = "Admeas. Prod. Recording";
     Editable = false;
@@ -12,37 +15,37 @@ page 5407794 "Admeas. Prod. Recording List"
         {
             repeater(Group)
             {
-                field("Admeas. Prod. Dev. Doc. No."; "Admeas. Prod. Dev. Doc. No.")
+                field("Admeas. Prod. Dev. Doc. No."; Rec."Admeas. Prod. Dev. Doc. No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Admeas. Prod. Dev. Doc. No.';
                 }
-                field("Recording No."; "Recording No.")
+                field("Recording No."; Rec."Recording No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Recording No.';
                 }
-                field("Item No."; "Item No.")
+                field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.';
                 }
-                field("Size Run"; "Size Run")
+                field("Size Run"; Rec."Size Run")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size Run.';
                 }
-                field("Sample Type"; "Sample Type")
+                field("Sample Type"; Rec."Sample Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sample Type.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Status; Status)
+                field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Status.';
@@ -66,4 +69,6 @@ page 5407794 "Admeas. Prod. Recording List"
     {
     }
 }
+
+//#pragma implicitwith restore
 

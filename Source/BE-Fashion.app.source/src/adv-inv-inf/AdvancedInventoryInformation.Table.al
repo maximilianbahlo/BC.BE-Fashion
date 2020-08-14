@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5079282 "Advanced Inventory Information"
 {
     // beterna ROP 13.06.18 Field 121..140,221..240
@@ -591,4 +592,6 @@ table 5079282 "Advanced Inventory Information"
     {
     }
 }
+
+//#pragma implicitwith restore
 

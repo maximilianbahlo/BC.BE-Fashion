@@ -1,5 +1,6 @@
 page 5079449 "EDI Brand Conversion"
 {
+    ApplicationArea = All;
     Caption = 'EDI Brand Conversion';
     PageType = List;
     SourceTable = "EDI Brand Conversion";

@@ -79,11 +79,10 @@ codeunit 5138717 "Bin Content Functions"
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" OnInsert().
-        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(BinContent_PT,BinContent_PT.FIELDNO("Variant Code"));  // beterna THK 11.05.20
+        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(BinContent_PT, BinContent_PT.FIELDNO("Variant Code"));  // beterna THK 11.05.20
 
         IF RunTrigger_P THEN
-            with BinContent_PT do
-                "Registering Date" := WorkDate();
+            BinContent_PT."Registering Date" := WorkDate();
     end;
 
     [Scope('OnPrem')]
@@ -113,8 +112,7 @@ codeunit 5138717 "Bin Content Functions"
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Variant Code - OnValidate().
-        with BinContent_PT do
-            WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(BinContent_PT, FieldNo("Variant Code"));
+        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(BinContent_PT, BinContent_PT.FieldNo(BinContent_PT."Variant Code"));
     end;
 
     [Scope('OnPrem')]
@@ -124,9 +122,8 @@ codeunit 5138717 "Bin Content Functions"
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Zone Code - OnValidate().
-        with BinContent_PT do
-            if Zone_LT.Get("Location Code", "Zone Code") then
-                Fixed := Zone_LT.Fixed;
+        if Zone_LT.Get(BinContent_PT."Location Code", BinContent_PT."Zone Code") then
+            BinContent_PT.Fixed := Zone_LT.Fixed;
     end;
 
     [Scope('OnPrem')]
@@ -143,11 +140,10 @@ codeunit 5138717 "Bin Content Functions"
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Item No. - OnValidate().
-        with BinContent_PT do begin
-            "Item Description" := Item_PT.Description;
-            "Item No. 2" := Item_PT."No. 2";
-            Validate("Item Category Code", Item_PT."Item Category Code");
-        end;
+        BinContent_PT."Item Description" := Item_PT.Description;
+        BinContent_PT."Item No. 2" := Item_PT."No. 2";
+        BinContent_PT.Validate(BinContent_PT."Item Category Code", Item_PT."Item Category Code");
+
     end;
 
     [Scope('OnPrem')]
@@ -155,8 +151,7 @@ codeunit 5138717 "Bin Content Functions"
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Item No. - OnValidate().
-        with BinContent_PT do
-            Validate("Variant Code", '');
+        BinContent_PT.Validate(BinContent_PT."Variant Code", '');
         IsHandled_P := true;
     end;
 }

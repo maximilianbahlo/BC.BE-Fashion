@@ -1,5 +1,7 @@
 page 5407795 "Admeas. Prod. Recording"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Admeas. Prod. Recording';
     InsertAllowed = false;
     PageType = Document;

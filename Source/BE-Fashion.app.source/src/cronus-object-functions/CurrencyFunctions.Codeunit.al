@@ -30,14 +30,13 @@ codeunit 5138711 "Currency Functions"
     begin
         // beterna KWE 07.08.2019
         // Übernommen aus TAB4 ISO Code - OnValidate()
-        with Currency_PT do
-            if "ISO Code" <> '' then begin
-                Currency_LT.Reset();
-                Currency_LT.SetFilter(Code, '<>%1', Code);
-                Currency_LT.SetRange("ISO Code", "ISO Code");
-                if Currency_LT.FindFirst() then
-                    Error(AlreadyInUseForErr, FieldCaption("ISO Code"), "ISO Code", TableCaption(), Currency_LT.Code);
-            end;
+        if Currency_PT."ISO Code" <> '' then begin
+            Currency_LT.Reset();
+            Currency_LT.SetFilter(Code, '<>%1', Currency_PT.Code);
+            Currency_LT.SetRange("ISO Code", Currency_PT."ISO Code");
+            if Currency_LT.FindFirst() then
+                Error(AlreadyInUseForErr, Currency_PT.FieldCaption(Currency_PT."ISO Code"), Currency_PT."ISO Code", Currency_PT.TableCaption(), Currency_LT.Code);
+        end;
     end;
 }
 

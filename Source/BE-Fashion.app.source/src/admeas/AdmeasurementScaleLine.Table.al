@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138690 "Admeasurement Scale Line"
 {
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
@@ -428,4 +429,6 @@ table 5138690 "Admeasurement Scale Line"
         LP_AdmeasureLine.Get(LP_AdmeasureLine."Document No.", LP_AdmeasureLine."Line Type", LP_AdmeasureLine."Line No.");
     end;
 }
+
+//#pragma implicitwith restore
 

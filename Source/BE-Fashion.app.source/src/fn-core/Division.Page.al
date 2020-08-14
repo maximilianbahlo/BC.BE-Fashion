@@ -4,6 +4,7 @@ page 5079243 Division
     // BEDAV DAN 01.03.17 #885 - Funktion zum Aufruf der Baumansicht
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
+    ApplicationArea = All;
     Caption = 'Division';
     PageType = List;
     SourceTable = Division;

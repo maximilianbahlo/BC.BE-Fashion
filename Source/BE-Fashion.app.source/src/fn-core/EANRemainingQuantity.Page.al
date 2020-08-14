@@ -1,5 +1,7 @@
 page 5079224 "EAN Remaining Quantity"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EAN Remaining Quantity';
     DataCaptionFields = "EAN-Code";
     Editable = false;

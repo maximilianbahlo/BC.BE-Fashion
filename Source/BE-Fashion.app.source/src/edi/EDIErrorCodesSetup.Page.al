@@ -1,5 +1,7 @@
 page 5407755 "EDI Error Codes Setup"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Error Codes Setup';
     PageType = Card;
     SourceTable = "EDI Error Codes Setup";

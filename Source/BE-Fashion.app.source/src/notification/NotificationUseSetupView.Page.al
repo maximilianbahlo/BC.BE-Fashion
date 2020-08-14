@@ -1,5 +1,6 @@
 page 5407547 "Notification Use Setup View"
 {
+    ApplicationArea = All;
     Caption = 'Notification Use Setup';
     PageType = List;
     SourceTable = "Notification Use Setup";

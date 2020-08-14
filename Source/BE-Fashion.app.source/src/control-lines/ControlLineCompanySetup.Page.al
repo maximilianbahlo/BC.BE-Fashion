@@ -3,6 +3,7 @@ page 5232704 "Control Line Company Setup"
     // #347 BEDAV FL 01.12.16 - Objekt NEU
     // #807 BE.Terna FL 20.03.17 Feld 15
 
+    ApplicationArea = All;
     Caption = 'Controll Line Company Setup';
     PageType = List;
     SourceTable = "Control Line Company Setup";

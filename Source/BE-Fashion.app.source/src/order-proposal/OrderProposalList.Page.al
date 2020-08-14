@@ -2,6 +2,7 @@ page 5232710 "Order Proposal List"
 {
     // beterna MTH 17.08.18 KBS
 
+    ApplicationArea = All;
     Caption = 'Order Proposal List';
     CardPageID = "Order Proposal";
     Editable = false;

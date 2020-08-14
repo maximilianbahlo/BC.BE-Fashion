@@ -1,5 +1,6 @@
 page 5079439 "Employees To Do List"
 {
+    ApplicationArea = All;
     Caption = 'Employees To Do List';
     PageType = Worksheet;
     SaveValues = true;

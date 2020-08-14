@@ -1,5 +1,6 @@
 page 5138641 "Planning Export Fieldreference"
 {
+    ApplicationArea = All;
     Caption = 'Planning Export Fieldreference';
     DelayedInsert = true;
     PageType = List;

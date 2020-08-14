@@ -64,14 +64,12 @@ codeunit 5079433 "WMS Management Functions"
     begin
         // beterna KWE 20.08.2019
         // Übernommen aus TAB5766 "Warehouse Activity Header" DeleteWhseActivHeader().
-        with WarehouseActivityHeader_PT do begin
-            // Fashion BEDAV FL 18.03.16...
-            WarehouseActivityRequest_LT.Reset();
-            WarehouseActivityRequest_LT.SetRange("Activity Type", Type);
-            WarehouseActivityRequest_LT.SetRange("No.", "No.");
-            WarehouseActivityRequest_LT.DeleteAll();
-            // ...Fashion BEDAV FL 18.03.16
-        end;
+        // Fashion BEDAV FL 18.03.16...
+        WarehouseActivityRequest_LT.Reset();
+        WarehouseActivityRequest_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
+        WarehouseActivityRequest_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
+        WarehouseActivityRequest_LT.DeleteAll();
+
     end;
 
     [Scope('OnPrem')]
@@ -79,11 +77,10 @@ codeunit 5079433 "WMS Management Functions"
     begin
         // beterna KWE 20.08.2019
         // Übernommen aus TAB5766 "Warehouse Activity Header" OnInsert().
-        with WarehouseActivityHeader_PT do begin
-            "Created Date" := WorkDate();
-            "Created Time" := Time();
-            "Created by user" := UserId();
-        end;
+        WarehouseActivityHeader_PT."Created Date" := WorkDate();
+        WarehouseActivityHeader_PT."Created Time" := Time();
+        WarehouseActivityHeader_PT."Created by user" := UserId();
+
     end;
 }
 

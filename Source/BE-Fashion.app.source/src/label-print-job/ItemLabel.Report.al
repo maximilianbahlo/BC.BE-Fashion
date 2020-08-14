@@ -1,5 +1,7 @@
 report 5079340 "Item Label"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemLabel.rdlc';
     Caption = 'Item Label';

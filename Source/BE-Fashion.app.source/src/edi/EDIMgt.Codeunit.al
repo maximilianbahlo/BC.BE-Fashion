@@ -966,97 +966,97 @@ codeunit 5079459 "EDI Mgt."
 
         case TableNo_P of
             Database::"IN PRICAT Header":
-                with INPRICATHeader_LT do begin
-                    Reset();
-                    SetRange("Event No.", EventNo_P);
-                    if Find('-') then begin
+                begin
+                    INPRICATHeader_LT.Reset();
+                    INPRICATHeader_LT.SetRange(INPRICATHeader_LT."Event No.", EventNo_P);
+                    if INPRICATHeader_LT.Find('-') then begin
                         repeat
                             INPRICALine_LT.Reset();
-                            INPRICALine_LT.SetRange("Document No.", "No.");
+                            INPRICALine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
                             INPRICALine_LT.DeleteAll();
-                        until Next() = 0;
-                        DeleteAll();
+                        until INPRICATHeader_LT.Next() = 0;
+                        INPRICATHeader_LT.DeleteAll();
                     end;
                 end;
             Database::"IN ORDERS Header":
-                with INORDERSHeader_LT do begin
-                    Reset();
-                    SetRange("Event No.", EventNo_P);
-                    if Find('-') then begin
+                begin
+                    INORDERSHeader_LT.Reset();
+                    INORDERSHeader_LT.SetRange(INORDERSHeader_LT."Event No.", EventNo_P);
+                    if INORDERSHeader_LT.Find('-') then begin
                         repeat
                             INORDERSLine_LT.Reset();
-                            INORDERSLine_LT.SetRange("Document No.", "No.");
+                            INORDERSLine_LT.SetRange("Document No.", INORDERSHeader_LT."No.");
                             INORDERSLine_LT.DeleteAll();
-                        until Next() = 0;
-                        DeleteAll();
+                        until INORDERSHeader_LT.Next() = 0;
+                        INORDERSHeader_LT.DeleteAll();
                     end;
                 end;
             Database::"IN SLSRPT Header":
-                with INSLSRPTHeader_LT do begin
-                    Reset();
-                    SetRange("Event No.", EventNo_P);
-                    if Find('-') then begin
+                begin
+                    INSLSRPTHeader_LT.Reset();
+                    INSLSRPTHeader_LT.SetRange(INSLSRPTHeader_LT."Event No.", EventNo_P);
+                    if INSLSRPTHeader_LT.Find('-') then begin
                         repeat
                             INSLSRPTLine_LT.Reset();
-                            INSLSRPTLine_LT.SetRange("Document No.", "No.");
+                            INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_LT."No.");
                             INSLSRPTLine_LT.DeleteAll();
-                        until Next() = 0;
-                        DeleteAll();
+                        until INSLSRPTHeader_LT.Next() = 0;
+                        INSLSRPTHeader_LT.DeleteAll();
                     end;
                 end;
             Database::"IN INVRPT Header":
-                with ININVRPTHeader_LT do begin
-                    Reset();
-                    SetRange("Event No.", EventNo_P);
-                    if Find('-') then begin
+                begin
+                    ININVRPTHeader_LT.Reset();
+                    ININVRPTHeader_LT.SetRange(ININVRPTHeader_LT."Event No.", EventNo_P);
+                    if ININVRPTHeader_LT.Find('-') then begin
                         repeat
                             ININVRPTLine_LT.Reset();
-                            ININVRPTLine_LT.SetRange("Document No.", "No.");
+                            ININVRPTLine_LT.SetRange("Document No.", ININVRPTHeader_LT."No.");
                             ININVRPTLine_LT.DeleteAll();
-                        until Next() = 0;
-                        DeleteAll();
+                        until ININVRPTHeader_LT.Next() = 0;
+                        ININVRPTHeader_LT.DeleteAll();
                     end;
                 end;
             Database::"IN ORDRSP Header":
-                with INORDRSPHeader_LT do begin
-                    Reset();
-                    SetRange("Event No.", EventNo_P);
-                    if Find('-') then begin
+                begin
+                    INORDRSPHeader_LT.Reset();
+                    INORDRSPHeader_LT.SetRange(INORDRSPHeader_LT."Event No.", EventNo_P);
+                    if INORDRSPHeader_LT.Find('-') then begin
                         repeat
                             INORDRSPLine_LT.Reset();
-                            INORDRSPLine_LT.SetRange("Document No.", "No.");
+                            INORDRSPLine_LT.SetRange("Document No.", INORDRSPHeader_LT."No.");
                             INORDRSPLine_LT.DeleteAll();
-                        until Next() = 0;
-                        DeleteAll();
+                        until INORDRSPHeader_LT.Next() = 0;
+                        INORDRSPHeader_LT.DeleteAll();
                     end;
                 end;
             Database::"IN INVOIC Header":
-                with ININVOICHeader_LT do begin
-                    Reset();
-                    SetRange("Event No.", EventNo_P);
-                    if Find('-') then begin
+                begin
+                    ININVOICHeader_LT.Reset();
+                    ININVOICHeader_LT.SetRange(ININVOICHeader_LT."Event No.", EventNo_P);
+                    if ININVOICHeader_LT.Find('-') then begin
                         repeat
                             ININVOICLine_LT.Reset();
-                            ININVOICLine_LT.SetRange("Document No.", "No.");
+                            ININVOICLine_LT.SetRange("Document No.", ININVOICHeader_LT."No.");
                             ININVOICLine_LT.DeleteAll();
 
-                            if ININVOICHeaderExtension_LT.Get("No.") then
+                            if ININVOICHeaderExtension_LT.Get(ININVOICHeader_LT."No.") then
                                 ININVOICHeaderExtension_LT.Delete();
-                        until Next() = 0;
-                        DeleteAll();
+                        until ININVOICHeader_LT.Next() = 0;
+                        ININVOICHeader_LT.DeleteAll();
                     end;
                 end;
             Database::"IN DESADV Header":
-                with INDESADVHeader_LT do begin
-                    Reset();
-                    SetRange("Event No.", EventNo_P);
-                    if Find('-') then begin
+                begin
+                    INDESADVHeader_LT.Reset();
+                    INDESADVHeader_LT.SetRange(INDESADVHeader_LT."Event No.", EventNo_P);
+                    if INDESADVHeader_LT.Find('-') then begin
                         repeat
                             INDESADVLine_LT.Reset();
-                            INDESADVLine_LT.SetRange("Document No.", "No.");
+                            INDESADVLine_LT.SetRange("Document No.", INDESADVHeader_LT."No.");
                             INDESADVLine_LT.DeleteAll();
-                        until Next() = 0;
-                        DeleteAll();
+                        until INDESADVHeader_LT.Next() = 0;
+                        INDESADVHeader_LT.DeleteAll();
                     end;
                 end;
         end;

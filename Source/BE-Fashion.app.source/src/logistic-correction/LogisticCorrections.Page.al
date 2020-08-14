@@ -1,5 +1,6 @@
 page 5407657 "Logistic Corrections"
 {
+    ApplicationArea = All;
     Caption = 'Logistic Corrections';
     CardPageID = "Logistic Correction";
     Editable = false;

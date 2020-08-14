@@ -57,26 +57,27 @@ codeunit 5079444 "Purch-Post Functions"
         ArchiveManagement_LC: Codeunit ArchiveManagement;
     begin
         // beterna SKe 06.05.2019
-        with PurchaseHeader_PT do begin
-            PurchSetup_LT.Get();
-            if (PurchSetup_LT."Archive Orders") or (PurchSetup_LT."Archive Return Orders") and
-              ("Document Type" in ["Document Type"::Order, "Document Type"::"Return Order"])  // BEDAV THK 26.03.14
-            then
-                ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_PT, false);
+        PurchSetup_LT.Get();
+        if (PurchSetup_LT."Archive Orders") or (PurchSetup_LT."Archive Return Orders") and
+          (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Order, PurchaseHeader_PT."Document Type"::"Return Order"])
+        // BEDAV THK 26.03.14
+        then
+            ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_PT, false);
 
-            if ("Document Type" in ["Document Type"::Invoice, "Document Type"::"Credit Memo"]) and
-              ("Source Type" in [Database::"IN INVOIC Header"]) and
-              ("Source No." <> '')
-            then begin
-                ININVOICHeader_LT.LockTable();
-                if ININVOICHeader_LT.Get("Source No.") then begin
-                    ININVOICHeader_LT."Posted Document No." := "Last Posting No.";
-                    ININVOICHeader_LT.Modify();
+        if (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) and
+          (PurchaseHeader_PT."Source Type" in [Database::"IN INVOIC Header"]) and
+          (PurchaseHeader_PT."Source No." <> '')
+        then begin
+            ININVOICHeader_LT.LockTable();
+            if ININVOICHeader_LT.Get(PurchaseHeader_PT."Source No.") then begin
+                ININVOICHeader_LT."Posted Document No." := PurchaseHeader_PT."Last Posting No.";
+                ININVOICHeader_LT.Modify();
 
-                    ININVOICHeader_LT.Delete(true);   // BEDAV CZ 09.03.16
-                end;
+                ININVOICHeader_LT.Delete(true);
+                // BEDAV CZ 09.03.16
             end;
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -139,7 +140,7 @@ codeunit 5079444 "Purch-Post Functions"
                     PurchaseLine_LT.Insert(true);
                 end;
             until PurchInvLine_LT.Next() = 0;
-        
+
         // PurchPost_LC.SetSuppressCommit(TRUE);
         // PurchPostPrint_LC.RUN(PurchaseHeader_LT);
     end;
@@ -231,21 +232,20 @@ codeunit 5079444 "Purch-Post Functions"
     begin
         // beterna SKe 08.05.2019
         // FN Felder füllen in Purchase Inv Line
-        with PurchaseLine_PT do
-            if "Document Type" = "Document Type"::Order then begin
-                PurchRcptLine_LT.Reset();
-                PurchRcptLine_LT.SetCurrentKey("Order No.", "Order Line No.", "Posting Date");
-                PurchRcptLine_LT.SetRange("Order No.", "Document No.");
-                PurchRcptLine_LT.SetRange("Order Line No.", "Line No.");
-                if PurchRcptLine_LT.FindLast() then begin
-                    PurchInvLine_PT."Receipt No. (FN)" := PurchRcptLine_LT."Document No.";
-                    PurchInvLine_PT."Receipt Line No. (FN)" := PurchRcptLine_LT."Line No.";
-                end;
-            end else
-                if PurchRcptLine_LT.Get("Receipt No.", "Receipt Line No.") then begin
-                    PurchInvLine_PT."Receipt No. (FN)" := PurchRcptLine_LT."Document No.";
-                    PurchInvLine_PT."Receipt Line No. (FN)" := PurchRcptLine_LT."Line No.";
-                end;
+        if PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Order then begin
+            PurchRcptLine_LT.Reset();
+            PurchRcptLine_LT.SetCurrentKey("Order No.", "Order Line No.", "Posting Date");
+            PurchRcptLine_LT.SetRange("Order No.", PurchaseLine_PT."Document No.");
+            PurchRcptLine_LT.SetRange("Order Line No.", PurchaseLine_PT."Line No.");
+            if PurchRcptLine_LT.FindLast() then begin
+                PurchInvLine_PT."Receipt No. (FN)" := PurchRcptLine_LT."Document No.";
+                PurchInvLine_PT."Receipt Line No. (FN)" := PurchRcptLine_LT."Line No.";
+            end;
+        end else
+            if PurchRcptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.") then begin
+                PurchInvLine_PT."Receipt No. (FN)" := PurchRcptLine_LT."Document No.";
+                PurchInvLine_PT."Receipt Line No. (FN)" := PurchRcptLine_LT."Line No.";
+            end;
     end;
 
     [Scope('OnPrem')]
@@ -255,21 +255,20 @@ codeunit 5079444 "Purch-Post Functions"
     begin
         // beterna SKe 08.05.2019
         // FN Felder füllen in Purchase Cr. Memo Line
-        with PurchaseLine_PT do
-            if "Document Type" = "Document Type"::"Return Order" then begin
-                ReturnShptLine_LT.Reset();
-                ReturnShptLine_LT.SetCurrentKey("Return Order No.", "Return Order Line No.");
-                ReturnShptLine_LT.SetRange("Return Order No.", PurchaseLine_PT."Document No.");
-                ReturnShptLine_LT.SetRange("Return Order Line No.", PurchaseLine_PT."Line No.");
-                if ReturnShptLine_LT.FindLast() then begin
-                    PurchCrMemoLine_PT."Return Shipment No. (FN)" := ReturnShptLine_LT."Document No.";
-                    PurchCrMemoLine_PT."Return Shipment Line No. (FN)" := ReturnShptLine_LT."Line No.";
-                end;
-            end else
-                if ReturnShptLine_LT.Get("Return Shipment No.", "Return Shipment Line No.") then begin
-                    PurchCrMemoLine_PT."Return Shipment No. (FN)" := ReturnShptLine_LT."Document No.";
-                    PurchCrMemoLine_PT."Return Shipment Line No. (FN)" := ReturnShptLine_LT."Line No.";
-                end;
+        if PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Return Order" then begin
+            ReturnShptLine_LT.Reset();
+            ReturnShptLine_LT.SetCurrentKey("Return Order No.", "Return Order Line No.");
+            ReturnShptLine_LT.SetRange("Return Order No.", PurchaseLine_PT."Document No.");
+            ReturnShptLine_LT.SetRange("Return Order Line No.", PurchaseLine_PT."Line No.");
+            if ReturnShptLine_LT.FindLast() then begin
+                PurchCrMemoLine_PT."Return Shipment No. (FN)" := ReturnShptLine_LT."Document No.";
+                PurchCrMemoLine_PT."Return Shipment Line No. (FN)" := ReturnShptLine_LT."Line No.";
+            end;
+        end else
+            if ReturnShptLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.") then begin
+                PurchCrMemoLine_PT."Return Shipment No. (FN)" := ReturnShptLine_LT."Document No.";
+                PurchCrMemoLine_PT."Return Shipment Line No. (FN)" := ReturnShptLine_LT."Line No.";
+            end;
     end;
 
     [Scope('OnPrem')]
@@ -322,27 +321,27 @@ codeunit 5079444 "Purch-Post Functions"
         // beterna SKe 08.05.2019
         // FN Felder füllen in Assoc. Item Jnl Line (Direktlieferung/Drop Shipment)
         //"Product Group Code" := SalesOrderLine."Product Group Code";  // beterna CLI 09.12.2018
-        with ItemJournalLine_PT do begin
-            "Salespers./Purch. Code" := SalesHeader_PT."Salesperson Code";
-            "Item No. 2" := SalesLine_PT."No. 2";  // WHS PSB
-                                                   // BEDAV USC 03.02.14: Direktlieferung Umlagerungsauftrag...
-            if SalesHeader_PT."Transfer Customer" then begin
-                SalesHeader_PT.TestField("Transfer Cust. Location Code");
-                "Order Type" := ItemJournalLine_PT."Order Type"::Transfer;
-                "Order No." := SalesHeader_PT."No.";
-                "Entry Type" := ItemJournalLine_PT."Entry Type"::Transfer;
-                "New Location Code" := SalesHeader_PT."Transfer Cust. Location Code";
-                "Invoiced Quantity" := ItemJournalLine_PT.Quantity;
-                "Invoiced Qty. (Base)" := ItemJournalLine_PT."Quantity (Base)";
-                "Unit Cost" := 0;
-                "Unit Amount" := 0;
-                Amount := 0;
-                "Discount Amount" := 0;
-                "New Shortcut Dimension 1 Code" := ItemJournalLine_PT."Shortcut Dimension 1 Code";
-                "New Shortcut Dimension 2 Code" := ItemJournalLine_PT."Shortcut Dimension 2 Code";
-                "New Dimension Set ID" := ItemJournalLine_PT."Dimension Set ID";
-            end;
+        ItemJournalLine_PT."Salespers./Purch. Code" := SalesHeader_PT."Salesperson Code";
+        ItemJournalLine_PT."Item No. 2" := SalesLine_PT."No. 2";
+        // WHS PSB
+        // BEDAV USC 03.02.14: Direktlieferung Umlagerungsauftrag...
+        if SalesHeader_PT."Transfer Customer" then begin
+            SalesHeader_PT.TestField("Transfer Cust. Location Code");
+            ItemJournalLine_PT."Order Type" := ItemJournalLine_PT."Order Type"::Transfer;
+            ItemJournalLine_PT."Order No." := SalesHeader_PT."No.";
+            ItemJournalLine_PT."Entry Type" := ItemJournalLine_PT."Entry Type"::Transfer;
+            ItemJournalLine_PT."New Location Code" := SalesHeader_PT."Transfer Cust. Location Code";
+            ItemJournalLine_PT."Invoiced Quantity" := ItemJournalLine_PT.Quantity;
+            ItemJournalLine_PT."Invoiced Qty. (Base)" := ItemJournalLine_PT."Quantity (Base)";
+            ItemJournalLine_PT."Unit Cost" := 0;
+            ItemJournalLine_PT."Unit Amount" := 0;
+            ItemJournalLine_PT.Amount := 0;
+            ItemJournalLine_PT."Discount Amount" := 0;
+            ItemJournalLine_PT."New Shortcut Dimension 1 Code" := ItemJournalLine_PT."Shortcut Dimension 1 Code";
+            ItemJournalLine_PT."New Shortcut Dimension 2 Code" := ItemJournalLine_PT."Shortcut Dimension 2 Code";
+            ItemJournalLine_PT."New Dimension Set ID" := ItemJournalLine_PT."Dimension Set ID";
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -451,11 +450,10 @@ codeunit 5079444 "Purch-Post Functions"
     begin
         // beterna SKe 09.05.2019
         // FN Felder füllen in Sales Shipment Header InsertSalesShptHeader()
-        with SalesShptHeader_PT do begin
-            "Invoice Discount Calculation" := SalesOrderHeader_PT."Invoice Discount Calculation";
-            "Invoice Discount Value" := SalesOrderHeader_PT."Invoice Discount Value";
-            "Shipped Not Invoiced" := true;
-        end;
+        SalesShptHeader_PT."Invoice Discount Calculation" := SalesOrderHeader_PT."Invoice Discount Calculation";
+        SalesShptHeader_PT."Invoice Discount Value" := SalesOrderHeader_PT."Invoice Discount Value";
+        SalesShptHeader_PT."Shipped Not Invoiced" := true;
+
     end;
 
     [Scope('OnPrem')]
@@ -465,13 +463,12 @@ codeunit 5079444 "Purch-Post Functions"
     begin
         // beterna SKe 09.05.2019
         // FN Felder füllen in Sales Shipment Line InsertSalesShptLine()
-        with SalesShptLine_PT do begin
-            if Quantity <> 0 then
-                "Item Charge Base Amount" := Round(SalesLine_PT."Line Amount" / SalesLine_PT.Quantity * Quantity);
-            "Currency Code Normal" := SalesShptHeader_PT."Currency Code";
-            Clear(SalesPostFunctions_LC);
-            "Amount (LCY)" := SalesPostFunctions_LC.CalcAmountLCYSalesShptLine_FN(SalesLine_PT, SalesShptLine_PT);
-        end;
+        if SalesShptLine_PT.Quantity <> 0 then
+            SalesShptLine_PT."Item Charge Base Amount" := Round(SalesLine_PT."Line Amount" / SalesLine_PT.Quantity * SalesShptLine_PT.Quantity);
+        SalesShptLine_PT."Currency Code Normal" := SalesShptHeader_PT."Currency Code";
+        Clear(SalesPostFunctions_LC);
+        SalesShptLine_PT."Amount (LCY)" := SalesPostFunctions_LC.CalcAmountLCYSalesShptLine_FN(SalesLine_PT, SalesShptLine_PT);
+
     end;
 
     [Scope('OnPrem')]
@@ -479,11 +476,10 @@ codeunit 5079444 "Purch-Post Functions"
     begin
         // betera SKe 09.05.2019
         // FN Felder füllen in Purchase Line Update bei Buchung
-        with TempPurchaseLine_PTT do
-            if PurchHeader_PT.Receive then begin
-                "Qty. overshipped" += "Qty. to overship";
-                "Qty. to overship" := 0;
-            end;
+        if PurchHeader_PT.Receive then begin
+            TempPurchaseLine_PTT."Qty. overshipped" += TempPurchaseLine_PTT."Qty. to overship";
+            TempPurchaseLine_PTT."Qty. to overship" := 0;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -693,12 +689,11 @@ codeunit 5079444 "Purch-Post Functions"
     begin
         // beterna SKe 01.07.2019
         // IC Prüfungen vor Buchung
-        with PurchaseHeader_PT do
-            if ("Buy-from IC Partner Code" <> '') and ("Document Type" = "Document Type"::Order) then
-                if WarehouseReceiptHeader_PT.IsEmpty() then
-                    TestField("Buy-from IC Partner Code", '')
-                else
-                    WarehouseReceiptHeader_PT.TestField("Created from IC Inbox Trans.");
+        if (PurchaseHeader_PT."Buy-from IC Partner Code" <> '') and (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) then
+            if WarehouseReceiptHeader_PT.IsEmpty() then
+                PurchaseHeader_PT.TestField(PurchaseHeader_PT."Buy-from IC Partner Code", '')
+            else
+                WarehouseReceiptHeader_PT.TestField("Created from IC Inbox Trans.");
     end;
 }
 

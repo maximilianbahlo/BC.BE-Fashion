@@ -1,5 +1,6 @@
 page 5138664 "Planning Statistic Card"
 {
+    ApplicationArea = All;
     Caption = 'Planning Statistic Card';
     DataCaptionExpression = '';
     DeleteAllowed = false;

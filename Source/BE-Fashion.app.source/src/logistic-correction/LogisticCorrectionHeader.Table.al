@@ -156,7 +156,7 @@ table 5407653 "Logistic Correction Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Logistic Correction Line".Quantity WHERE("Document No." = FIELD("No."),
+            CalcFormula = Sum("Logistic Correction Line".Quantity WHERE("Document No." = FIELD("No."),
                                                                          "Entry Type" = CONST("Positive Adjmt.")));
             Caption = 'Qty. Positive Adjustment';
             DecimalPlaces = 0 : 2;
@@ -167,7 +167,7 @@ table 5407653 "Logistic Correction Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Logistic Correction Line".Quantity WHERE("Document No." = FIELD("No."),
+            CalcFormula = Sum("Logistic Correction Line".Quantity WHERE("Document No." = FIELD("No."),
                                                                          "Entry Type" = CONST("Negative Adjmt.")));
             Caption = 'Qty. Negative Adjustment';
             DecimalPlaces = 0 : 2;
@@ -264,17 +264,16 @@ table 5407653 "Logistic Correction Header"
     var
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
-        with LogisticCorrectionHeader_GT do begin
-            LogisticCorrectionHeader_GT := Rec;
-            TestNoSeries();
-            if NoSeriesMgt_LC.SelectSeries(
-                 GetNoSeriesCode(), OldLogisticCorrectionHeader_PT."No. Series", "No. Series")
-            then begin
-                NoSeriesMgt_LC.SetSeries("No.");
-                Rec := LogisticCorrectionHeader_GT;
-                exit(true);
-            end;
+        LogisticCorrectionHeader_GT := Rec;
+        TestNoSeries();
+        if NoSeriesMgt_LC.SelectSeries(
+             GetNoSeriesCode(), OldLogisticCorrectionHeader_PT."No. Series", LogisticCorrectionHeader_GT."No. Series")
+        then begin
+            NoSeriesMgt_LC.SetSeries(LogisticCorrectionHeader_GT."No.");
+            Rec := LogisticCorrectionHeader_GT;
+            exit(true);
         end;
+
     end;
 
     local procedure UpdateLines(ChangedFieldName_P: Text[100]; AskQuestion_P: Boolean)

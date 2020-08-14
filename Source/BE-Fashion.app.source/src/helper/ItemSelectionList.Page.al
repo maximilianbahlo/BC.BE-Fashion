@@ -2406,8 +2406,7 @@ page 5407703 "Item Selection List"
         ClientTypeMgt: Codeunit "Client Type Management";
     begin
         CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled();
-        with SocialListeningSetup do
-            SocialListeningSetupVisible := Get() and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
+        SocialListeningSetupVisible := SocialListeningSetup.Get() and SocialListeningSetup."Show on Customers" and SocialListeningSetup."Accept License Agreement" and (SocialListeningSetup."Solution ID" <> '');
         IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled();
         SetWorkflowManagementEnabledState();
         IsOnPhone := ClientTypeMgt.GetCurrentClientType() = ClientType::Phone;

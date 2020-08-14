@@ -2,6 +2,8 @@ page 5407602 "HTTP Request Event Journal"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     PageType = List;
     SourceTable = "HTTP Request Event Journal";
 

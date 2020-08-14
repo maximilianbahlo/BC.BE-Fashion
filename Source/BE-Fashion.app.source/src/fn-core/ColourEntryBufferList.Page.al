@@ -2,6 +2,8 @@ page 5232599 "Colour Entry Buffer List"
 {
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Colour Entry Buffer';
     DeleteAllowed = false;
     InsertAllowed = false;

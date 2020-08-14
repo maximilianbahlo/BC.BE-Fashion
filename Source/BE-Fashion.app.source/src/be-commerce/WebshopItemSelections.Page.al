@@ -4,6 +4,8 @@ page 5407572 "Webshop Item Selections"
     // 
     // beterna CLI 09.07.2019 #1316 Variable ItemNoFilter_L erweitert (Code 10 > Code20)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Item Selections';
     PageType = List;
     SourceTable = "Webshop Item Selection";

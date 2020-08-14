@@ -43,13 +43,12 @@ codeunit 5232558 "Ship-to Address Functions"
         // beterna KWE 22.08.2019
         // Übernommen aus TAB222 "Ship-to Address" - OnModify().
         // Fashion BEDAV SF 14.03.16
-        with ShiptoAddress_PT do begin
-            if "Source Ship-to-Addr. Cust. No." <> '' then
-                Error(CannotModifyAddressErr, "Source Ship-to-Addr. Cust. No.");
+        if ShiptoAddress_PT."Source Ship-to-Addr. Cust. No." <> '' then
+            Error(CannotModifyAddressErr, ShiptoAddress_PT."Source Ship-to-Addr. Cust. No.");
 
-            if "Distribution Center" then
-                CustomerStructureMgt_LC.UpdateDCAddress(ShiptoAddress_PT);
-        end;
+        if ShiptoAddress_PT."Distribution Center" then
+            CustomerStructureMgt_LC.UpdateDCAddress(ShiptoAddress_PT);
+
     end;
 
     [Scope('OnPrem')]

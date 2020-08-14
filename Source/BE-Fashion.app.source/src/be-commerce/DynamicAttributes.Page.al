@@ -2,6 +2,7 @@ page 5407565 "Dynamic Attributes"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Dynamic Attributes';
     PageType = List;
     SourceTable = "Dynamic Attribute";

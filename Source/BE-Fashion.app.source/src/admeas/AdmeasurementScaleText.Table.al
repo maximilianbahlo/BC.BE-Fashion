@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138691 "Admeasurement Scale Text"
 {
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
@@ -105,4 +106,6 @@ table 5138691 "Admeasurement Scale Text"
         end;
     end;
 }
+
+//#pragma implicitwith restore
 

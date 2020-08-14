@@ -2,6 +2,7 @@ page 5232645 "IC Setup FN"
 {
     // BEDAV THK 28.02.17 - "Post Purchase Credit Memo" hinzugefügt
 
+    ApplicationArea = All;
     Caption = 'IC Setup Fashion';
     DeleteAllowed = false;
     InsertAllowed = false;

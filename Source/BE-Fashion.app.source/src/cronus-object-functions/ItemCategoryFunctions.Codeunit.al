@@ -38,10 +38,9 @@ codeunit 5079411 "Item Category Functions"
     begin
         // beterna KWE 19.08.2019
         // Übernommen aus TAB5722 OnDelete().
-        with ItemCategory_PT do begin
-            RecRefToCheck_LTR.GetTable(ItemCategory_PT);
-            FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
-        end;
+        RecRefToCheck_LTR.GetTable(ItemCategory_PT);
+        FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+
     end;
 
     [Scope('OnPrem')]
@@ -54,26 +53,23 @@ codeunit 5079411 "Item Category Functions"
     begin
         // beterna KWE 19.08.2019
         // Übernommen aus TAB5722 OnDelete().
-        with ItemCategory_PT do begin
-            ItemCatSizeRun_LT.Reset();
-            ItemCatSizeRun_LT.SetRange("Item Category Code", Code);
-            ItemCatSizeRun_LT.DeleteAll();
+        ItemCatSizeRun_LT.Reset();
+        ItemCatSizeRun_LT.SetRange("Item Category Code", ItemCategory_PT.Code);
+        ItemCatSizeRun_LT.DeleteAll();
 
-            ItemCatVendor_LT.Reset();
-            ItemCatVendor_LT.SetRange("Item Category Code", Code);
-            ItemCatVendor_LT.DeleteAll();
+        ItemCatVendor_LT.Reset();
+        ItemCatVendor_LT.SetRange("Item Category Code", ItemCategory_PT.Code);
+        ItemCatVendor_LT.DeleteAll();
 
-            ItemCatDim_LT.Reset();
-            ItemCatDim_LT.SetRange("Table ID", 5722);
-            ItemCatDim_LT.SetRange("No.", Code);
-            ItemCatDim_LT.DeleteAll();
+        ItemCatDim_LT.Reset();
+        ItemCatDim_LT.SetRange("Table ID", 5722);
+        ItemCatDim_LT.SetRange("No.", ItemCategory_PT.Code);
+        ItemCatDim_LT.DeleteAll();
+        // Fashion NOS...
+        NOSCorrectionFactor_LT.Reset();
+        NOSCorrectionFactor_LT.SetRange("Item Category Code", ItemCategory_PT.Code);
+        NOSCorrectionFactor_LT.DeleteAll();
 
-            // Fashion NOS...
-            NOSCorrectionFactor_LT.Reset();
-            NOSCorrectionFactor_LT.SetRange("Item Category Code", Code);
-            NOSCorrectionFactor_LT.DeleteAll();
-            // ...Fashion NOS
-        end;
     end;
 }
 

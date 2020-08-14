@@ -1,5 +1,7 @@
 page 5138715 "Property Template Line"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Property Template Line';
     PageType = List;

@@ -1,5 +1,7 @@
+//#pragma implicitwith disable
 page 5138717 "Sample Type"
 {
+    ApplicationArea = All;
     Caption = 'Sample Type';
     PageType = List;
     SourceTable = "Sample Type";
@@ -12,22 +14,22 @@ page 5138717 "Sample Type"
             repeater(Control1119402000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field("Sample Order Type"; "Sample Order Type")
+                field("Sample Order Type"; Rec."Sample Order Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sample Order Type.';
                 }
-                field("Order Type Code"; "Order Type Code")
+                field("Order Type Code"; Rec."Order Type Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type Code.';
@@ -53,4 +55,6 @@ page 5138717 "Sample Type"
     {
     }
 }
+
+//#pragma implicitwith restore
 

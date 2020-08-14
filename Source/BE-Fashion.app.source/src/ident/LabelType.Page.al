@@ -1,5 +1,6 @@
 page 5079245 "Label Type"
 {
+    ApplicationArea = All;
     Caption = 'Label Type';
     DataCaptionFields = "Code";
     PageType = List;

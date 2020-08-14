@@ -1,5 +1,7 @@
 report 5079327 "Commission Calculation Agent"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CommissionCalculationAgent.rdlc';
     Caption = 'Commission Calculation Agent';

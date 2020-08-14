@@ -1,5 +1,6 @@
 page 5079284 "Prod. BOM Colour Variants"
 {
+    ApplicationArea = All;
     Caption = 'Prod.BOM Colour Variants';
     PageType = Document;
     RefreshOnActivate = true;

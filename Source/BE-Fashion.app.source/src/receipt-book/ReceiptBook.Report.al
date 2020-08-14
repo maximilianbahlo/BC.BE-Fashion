@@ -1,5 +1,7 @@
 report 5079390 "Receipt Book"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ReceiptBook.rdlc';
     Caption = 'Receipt Book';

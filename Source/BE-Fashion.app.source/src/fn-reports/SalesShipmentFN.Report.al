@@ -13,6 +13,9 @@ report 5079402 "Sales - Shipment FN"
     // FN ROP 14.06.18 Ticket #1141: Anp.Sales Shipment Header - OnAfterGetRecord()
     // beterna LS 21.06.2018 : Code-Kapselung, Footer, Layout Anpassung
     // beterna LS 25.06.2018 : Matrixdruck bei "ShowInternalInfo" deaktivieren
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesShipmentFN.rdlc';
 
@@ -1716,13 +1719,12 @@ report 5079402 "Sales - Shipment FN"
 
     local procedure FormatDocumentFields(SalesShipmentHeader_PT: Record "Sales Shipment Header")
     begin
-        with SalesShipmentHeader_PT do begin
-            FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, "Salesperson Code", SalesPersonText);
-            FashionLayoutMgt_GC.GetFooterFromSalesShipment(Report::"Sales - Shipment FN", SalesShipmentHeader_PT, FooterArray_G);
+        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesShipmentHeader_PT."Salesperson Code", SalesPersonText);
+        FashionLayoutMgt_GC.GetFooterFromSalesShipment(Report::"Sales - Shipment FN", SalesShipmentHeader_PT, FooterArray_G);
 
-            ReferenceText := FormatDocument.SetText("Your Reference" <> '', YourReferenceLbl);
-            CopyText := FormatDocument.SetText("No. Printed" <> 0, CopyLbl);
-        end;
+        ReferenceText := FormatDocument.SetText(SalesShipmentHeader_PT."Your Reference" <> '', YourReferenceLbl);
+        CopyText := FormatDocument.SetText(SalesShipmentHeader_PT."No. Printed" <> 0, CopyLbl);
+
     end;
 
     [Scope('OnPrem')]

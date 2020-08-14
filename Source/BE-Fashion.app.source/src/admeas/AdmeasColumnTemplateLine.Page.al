@@ -1,5 +1,8 @@
+//#pragma implicitwith disable
 page 5138699 "Admeas. Column Template Line"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Admeas. Column Template Line';
     PageType = List;
     SourceTable = "Admeas. Column Template Line";
@@ -11,17 +14,17 @@ page 5138699 "Admeas. Column Template Line"
             repeater(Control1119402000)
             {
                 ShowCaption = false;
-                field(Caption; Caption)
+                field(Caption; Rec.Caption)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Caption.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Sequence; Sequence)
+                field(Sequence; Rec.Sequence)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sequence.';
@@ -47,4 +50,6 @@ page 5138699 "Admeas. Column Template Line"
     {
     }
 }
+
+//#pragma implicitwith restore
 

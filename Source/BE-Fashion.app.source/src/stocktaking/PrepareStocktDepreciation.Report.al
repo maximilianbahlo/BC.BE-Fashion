@@ -1,5 +1,7 @@
 report 5079350 "Prepare Stockt. Depreciation"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Prepare Stockt. Depreciation';
     ProcessingOnly = true;
 

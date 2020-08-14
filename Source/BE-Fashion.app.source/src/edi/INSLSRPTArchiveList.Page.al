@@ -3,6 +3,7 @@ page 5407779 "IN SLSRPT Archive List"
     // BEDAV BL 27.05.2016 : Anpassung an gelöschte Felder in SlsCrMemo & SlsInvoice
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
     Caption = 'IN SLSRPT Archive List';
     CardPageID = "IN SLSRPT Archive";
     DeleteAllowed = false;

@@ -2,6 +2,7 @@ page 5079452 "IN PRICAT List"
 {
     // beterna BL 10.05.2017 : Page nicht editierbar
 
+    ApplicationArea = All;
     Caption = 'IN PRICAT List';
     CardPageID = "IN PRICAT";
     Editable = false;

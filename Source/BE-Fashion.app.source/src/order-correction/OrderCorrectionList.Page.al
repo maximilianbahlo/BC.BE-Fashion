@@ -1,5 +1,6 @@
 page 5079263 "Order Correction List"
 {
+    ApplicationArea = All;
     Caption = 'Correction Document List';
     CardPageID = "Order Correction";
     Editable = false;

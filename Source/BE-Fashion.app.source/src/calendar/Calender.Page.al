@@ -2,6 +2,7 @@ page 5079447 Calender
 {
     // BEDAV HW 08.09.16 Aktion Monatskalender auskommentiert, da Funktion SetCalendarCode nicht mehr vorhanden
 
+    ApplicationArea = All;
     Caption = 'Calender';
     DeleteAllowed = false;
     InsertAllowed = false;

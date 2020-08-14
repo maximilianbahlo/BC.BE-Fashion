@@ -1,5 +1,7 @@
 page 5079288 "Stockt. Shelf Protocol Entry"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stockt. Shelf Protocol Entry';
     Editable = false;
     PageType = List;

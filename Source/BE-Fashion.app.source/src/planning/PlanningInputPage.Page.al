@@ -1,5 +1,7 @@
 page 5138661 "Planning Input Page"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Input Page';
 
     layout

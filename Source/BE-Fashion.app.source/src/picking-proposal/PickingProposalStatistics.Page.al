@@ -1,5 +1,7 @@
 page 5232716 "Picking Proposal Statistics"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Picking Proposal Statistics';
     Editable = false;
     PageType = Card;

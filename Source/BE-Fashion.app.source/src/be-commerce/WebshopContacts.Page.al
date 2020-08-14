@@ -2,6 +2,7 @@ page 5407595 "Webshop Contacts"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Contacts';
     CardPageID = "Webshop Contact";
     PageType = List;

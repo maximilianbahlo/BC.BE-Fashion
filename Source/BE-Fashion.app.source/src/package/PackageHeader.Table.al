@@ -155,7 +155,7 @@ table 5079415 "Package Header"
         field(51; "Shipping Unit Description"; Text[30])
         {
 
-            CalcFormula = Lookup ("Shipping Unit".Description WHERE(Code = FIELD("Shipping Unit")));
+            CalcFormula = Lookup("Shipping Unit".Description WHERE(Code = FIELD("Shipping Unit")));
             Caption = 'Shipping Unit Description';
             Description = 'BEDAV SF 29.02.16';
             Editable = false;
@@ -179,7 +179,7 @@ table 5079415 "Package Header"
         field(100; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup ("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Description = 'FN, beterna USC 28.02.18 Text30 => Text50';
             Editable = false;
@@ -188,7 +188,7 @@ table 5079415 "Package Header"
         field(101; "Shipping Agent Service Descr."; Text[100])
         {
 
-            CalcFormula = Lookup ("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
+            CalcFormula = Lookup("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
                                                                               Code = FIELD("Shipping Agent Service Code")));
             Caption = 'Shipping Agent Service Description';
             Editable = false;
@@ -285,7 +285,7 @@ table 5079415 "Package Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Package Line".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Sum("Package Line".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
             Description = 'FN';
@@ -336,7 +336,7 @@ table 5079415 "Package Header"
         field(5407565; "Ship. Consolidation No."; Code[10])
         {
 
-            CalcFormula = Lookup ("Warehouse Shipment Header"."Ship. Consolidation No." WHERE("No." = FIELD("Shipment No.")));
+            CalcFormula = Lookup("Warehouse Shipment Header"."Ship. Consolidation No." WHERE("No." = FIELD("Shipment No.")));
             Caption = 'Ship. Consolidation No.';
             Description = 'FN WHS';
             Editable = false;
@@ -443,17 +443,16 @@ table 5079415 "Package Header"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
         FashionSetup_LT.Get();
-        with PackageHeader_LT do begin
-            PackageHeader_LT := Rec;
-            FashionSetup_LT.Get();
-            FashionSetup_LT.TestField(Packages);
-            if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Packages, OldPackageHeader_PT."No. Series", "No. Series")
-            then begin
-                NoSeriesMgt_LC.SetSeries("No.");
-                Rec := PackageHeader_LT;
-                exit(true);
-            end;
+        PackageHeader_LT := Rec;
+        FashionSetup_LT.Get();
+        FashionSetup_LT.TestField(Packages);
+        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Packages, OldPackageHeader_PT."No. Series", PackageHeader_LT."No. Series")
+        then begin
+            NoSeriesMgt_LC.SetSeries(PackageHeader_LT."No.");
+            Rec := PackageHeader_LT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -495,31 +494,30 @@ table 5079415 "Package Header"
         CheckMDEModuleErr: Label 'Module MDE must be checked';
     begin
         // Fashion FL 29.03.16
-        with PackageHeader_PT do begin
-            if not Confirm(ChangesForSelectionQst, false) then
-                exit;
+        if not Confirm(ChangesForSelectionQst, false) then
+            exit;
 
-            case true of
-                (FieldNo_P = FieldNo(Weight)) and (not ResetValues_P):
-                    // PackageHeader_PT.FilterGroup(2);
-                    // Page.RunModal(Page::Page5407719, PackageHeader_PT);
-                    Error(CheckMDEModuleErr);
-                else
-                    if FindSet(true, false) then
-                        repeat
-                            case FieldNo_P of
-                                FieldNo("Package was weighted"):
-                                    Validate("Package was weighted", not ResetValues_P);
-                                FieldNo("Label Printed"):
-                                    Validate("Label Printed", not ResetValues_P);
-                                FieldNo(Weight):
-                                    if ResetValues_P then
-                                        Validate(Weight, 0);
-                            end;
-                            Modify();
-                        until Next() = 0;
-            end;
+        case true of
+            (FieldNo_P = PackageHeader_PT.FieldNo(PackageHeader_PT.Weight)) and (not ResetValues_P):
+                // PackageHeader_PT.FilterGroup(2);
+                // Page.RunModal(Page::Page5407719, PackageHeader_PT);
+                Error(CheckMDEModuleErr);
+            else
+                if PackageHeader_PT.FindSet(true, false) then
+                    repeat
+                        case FieldNo_P of
+                            PackageHeader_PT.FieldNo(PackageHeader_PT."Package was weighted"):
+                                PackageHeader_PT.Validate(PackageHeader_PT."Package was weighted", not ResetValues_P);
+                            PackageHeader_PT.FieldNo(PackageHeader_PT."Label Printed"):
+                                PackageHeader_PT.Validate(PackageHeader_PT."Label Printed", not ResetValues_P);
+                            PackageHeader_PT.FieldNo(PackageHeader_PT.Weight):
+                                if ResetValues_P then
+                                    PackageHeader_PT.Validate(PackageHeader_PT.Weight, 0);
+                        end;
+                        PackageHeader_PT.Modify();
+                    until PackageHeader_PT.Next() = 0;
         end;
+
     end;
 
     [Scope('OnPrem')]

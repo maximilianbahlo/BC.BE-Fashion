@@ -1,6 +1,8 @@
 page 5232723 "Fashion Doc. Types Assigned"
 {
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Fashion Document Assigned Attachment Types';
     PageType = List;
     SourceTable = "Fashion Doc. Types Assigned";

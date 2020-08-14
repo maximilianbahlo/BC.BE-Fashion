@@ -2,6 +2,9 @@ report 5407803 "Print Reg. Inv. Rest. Line"
 {
     // beterna CLI 03.11.17 Objekt aus Schortmann-DB übernommen und angepasst
     // beterna CLI 27.03.18 benutzerdefinierter Code im RDLC angepasst
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintRegInvRestLine.rdlc';
 
@@ -129,9 +132,9 @@ report 5407803 "Print Reg. Inv. Rest. Line"
                     else
                         if Item_LT.Get("Item No.") then
                             UnitPrice_G := Item_LT."Unit Price"
-                else
-                    if Item_LT.Get("Item No.") then
-                        UnitPrice_G := Item_LT."Unit Price";
+                        else
+                            if Item_LT.Get("Item No.") then
+                                UnitPrice_G := Item_LT."Unit Price";
 
                 if Item_GT.Get("Item No.") then;
                 if Cloursass_GT.Get("Item No.", Colour) then;
@@ -192,17 +195,17 @@ report 5407803 "Print Reg. Inv. Rest. Line"
     [Scope('OnPrem')]
     procedure SendAsMail(FromLocation_PT: Code[20]; ToLocation: Code[20])
     // var
-        // Mail_LC: Codeunit Mail;
-        // File_Name_L: Text[1024];
-        // SingelFileName_L: Text[1024];
-        // MaxTrials_L: Integer;
-        // Time1_L: Time;
-        // Time2_L: Time;
-        // LF: Char;
-        // CR: Char;
-        // CompanyInfoLoc: Record "Company Information";
-        // CountryLoc: Record "Country/Region";
-        // SingelFileNameArch_L: Text[1024];
+    // Mail_LC: Codeunit Mail;
+    // File_Name_L: Text[1024];
+    // SingelFileName_L: Text[1024];
+    // MaxTrials_L: Integer;
+    // Time1_L: Time;
+    // Time2_L: Time;
+    // LF: Char;
+    // CR: Char;
+    // CompanyInfoLoc: Record "Company Information";
+    // CountryLoc: Record "Country/Region";
+    // SingelFileNameArch_L: Text[1024];
     begin
         /*
         IF SendAsMail_G THEN BEGIN

@@ -4,6 +4,8 @@ page 5079472 "IN INVRPT"
     // BEDAV BL 01.02.2017 : Layout angleichen
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN INVRPT';
     DelayedInsert = true;
     DeleteAllowed = false;

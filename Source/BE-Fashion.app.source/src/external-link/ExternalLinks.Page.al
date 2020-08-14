@@ -2,6 +2,8 @@ page 5407861 "External Links"
 {
     // beterna GVO 09.11.2018 - Anlage Objekt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'External Links';
     PageType = List;
     PopulateAllFields = true;

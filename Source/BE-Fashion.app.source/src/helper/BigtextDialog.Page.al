@@ -5,6 +5,8 @@ page 5232592 "Bigtext Dialog"
     // beterna KWE 06.06.19 - Code-Isolierung: WsTextTranslation entfernt
     // beterna KWE 11.07.19 - .NET Funktionalitäten entfernt (geringerer Funktionsumfang bis AL-Konvertierung)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     LinksAllowed = false;
     PromotedActionCategories = 'New,Process,Report,Insert,Find Text';
     ShowFilter = false;

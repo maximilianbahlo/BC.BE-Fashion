@@ -2,6 +2,8 @@ page 5407658 "Logistic Correction"
 {
     // BEDAV FD 29.04.16  LastScanColour_G Code10 -> Code35
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Logistic Correction';
     PageType = Card;
     SourceTable = "Logistic Correction Header";

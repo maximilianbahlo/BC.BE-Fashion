@@ -1,5 +1,7 @@
 page 5232726 "Ship. Agent own Authentication"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Ship. Agent own Authentication';
     PageType = List;
     SourceTable = "Ship. Agent own Authentication";

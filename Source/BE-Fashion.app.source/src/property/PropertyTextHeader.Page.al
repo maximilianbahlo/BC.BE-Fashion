@@ -1,5 +1,6 @@
 page 5138706 "Property Text Header"
 {
+    ApplicationArea = All;
     Caption = 'Property Text';
     PageType = List;
     PopulateAllFields = true;

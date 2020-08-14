@@ -1,5 +1,6 @@
 page 5232532 "Cancel Reason"
 {
+    ApplicationArea = All;
     Caption = 'Cancel Reason';
     PageType = List;
     SourceTable = "Cancel Reason";

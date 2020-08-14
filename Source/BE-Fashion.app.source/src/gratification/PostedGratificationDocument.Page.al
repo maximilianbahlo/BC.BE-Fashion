@@ -3,6 +3,8 @@ page 5232700 "Posted Gratification Document"
     // BEDAV THK 23.04.14 - komplett überarbeitet
     // BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Posted Gratification Document';
     DataCaptionFields = "No.", Description;
     DeleteAllowed = false;

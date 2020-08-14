@@ -1,5 +1,7 @@
 page 5079405 "Price Lists Line as Card"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price Lists Line as Card';
     DeleteAllowed = false;
     InsertAllowed = false;

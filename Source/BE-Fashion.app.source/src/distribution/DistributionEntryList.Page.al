@@ -2,6 +2,8 @@ page 5079435 "Distribution Entry List"
 {
     // BEDAV DAN #786 23.12.16 erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Distribution Entries';
     DeleteAllowed = false;
     Editable = false;

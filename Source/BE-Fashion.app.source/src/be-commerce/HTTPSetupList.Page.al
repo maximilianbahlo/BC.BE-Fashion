@@ -2,6 +2,7 @@ page 5407604 "HTTP Setup List"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'HTTP Setup List';
     CardPageID = "HTTP Setup";
     DeleteAllowed = true;

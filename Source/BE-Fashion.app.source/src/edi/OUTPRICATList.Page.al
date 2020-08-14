@@ -1,5 +1,6 @@
 page 5079455 "OUT PRICAT List"
 {
+    ApplicationArea = All;
     Caption = 'OUT PRICAT List';
     CardPageID = "OUT PRICAT";
     DeleteAllowed = false;

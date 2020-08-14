@@ -1,5 +1,7 @@
+//#pragma implicitwith disable
 page 5138697 "Admeas. Column Template"
 {
+    ApplicationArea = All;
     Caption = 'Admeas. Column Template';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -14,12 +16,12 @@ page 5138697 "Admeas. Column Template"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -72,4 +74,6 @@ page 5138697 "Admeas. Column Template"
         CurrPage.Editable(not CurrPage.LookupMode());
     end;
 }
+
+//#pragma implicitwith restore
 

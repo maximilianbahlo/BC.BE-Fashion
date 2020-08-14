@@ -1,5 +1,7 @@
 page 5079349 "Sales Bonus Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sales Bonus Entries';
     Editable = false;
     PageType = List;

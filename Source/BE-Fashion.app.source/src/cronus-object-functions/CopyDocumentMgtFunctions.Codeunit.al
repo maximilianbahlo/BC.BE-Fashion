@@ -126,14 +126,14 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
         // Fashion PROV 
-        with FromSalesLineBuf_PT do
-            if (Type = Type::Item) and (Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then begin
-                if not RecalculateLines_P then begin
-                    Clear(CommissionMgt_LC);
-                    CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", ToSalesLine_PT);
-                end;
-                CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
+        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then begin
+            if not RecalculateLines_P then begin
+                Clear(CommissionMgt_LC);
+                CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", ToSalesLine_PT);
             end;
+            CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
+            // Fashion BEDAV SF 18.02.16
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -143,14 +143,14 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesCrMemoLinesToDoc
         // Fashion PROV
-        with FromSalesLineBuf_PT do
-            if (Type = Type::Item) and (Quantity <> 0) then begin
-                if not RecalculateLines_P then begin
-                    Clear(CommissionMgt_LC);
-                    CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", ToSalesLine_PT);
-                end;
-                CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
+        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then begin
+            if not RecalculateLines_P then begin
+                Clear(CommissionMgt_LC);
+                CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", ToSalesLine_PT);
             end;
+            CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
+            // Fashion BEDAV SF 18.02.16
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -190,14 +190,13 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchInvLinesToDoc
         // Fashion PROV
-        with FromPurchLineBuf do
-            if (Type = Type::Item) and (Quantity <> 0) and ("Prod. Order No." = '') and
+        if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') and
               PurchaseDocCanReceiveTracking_FN(ToPurchHeader)
             then
-                if not RecalculateLines then begin
-                    Clear(CommissionMgt_LC);
-                    CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.", FromPurchInvLine."Line No.", ToPurchLine);
-                end;
+            if not RecalculateLines then begin
+                Clear(CommissionMgt_LC);
+                CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchInvLine."Document No.", FromPurchInvLine."Line No.", ToPurchLine);
+            end;
     end;
 
     [Scope('OnPrem')]
@@ -207,12 +206,11 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchCrMemoLinesToDoc
         // Fashion PROV
-        with FromPurchLineBuf do
-            if (Type = Type::Item) and (Quantity <> 0) and ("Prod. Order No." = '') then
-                if not RecalculateLines then begin
-                    Clear(CommissionMgt_LC);
-                    CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
-                end;
+        if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then
+            if not RecalculateLines then begin
+                Clear(CommissionMgt_LC);
+                CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
+            end;
     end;
 
     [Scope('OnPrem')]
@@ -289,13 +287,12 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     procedure ClearPurchHeadFashionFields_FN(var PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna CLI 18.07.19 aus COD6620
-        with PurchHeader_PT do begin
-            "Whse. Receipt No." := '';
-            "Attached to Order" := '';
-            "Replenishment No." := '';
-            "No. of Order" := 0;
-            "Deleted manually" := false;
-        end;
+        PurchHeader_PT."Whse. Receipt No." := '';
+        PurchHeader_PT."Attached to Order" := '';
+        PurchHeader_PT."Replenishment No." := '';
+        PurchHeader_PT."No. of Order" := 0;
+        PurchHeader_PT."Deleted manually" := false;
+
 
         // Fashion IC...
         PurchHeader_PT."IC Destination Company" := '';
@@ -313,16 +310,15 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     procedure ClearSalesHeadFashionFields_FN(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna CLI 18.07.19 aus COD6620
-        with SalesHeader_PT do begin
-            "Allocation Document No." := '';
-            "Block Order" := false;
-            "Attached to Block Order No." := '';
-            "From Return Order No." := '';
-            "Last Modification User ID" := '';
-            "Last Modification Date" := 0D;
-            "Last Modification Time" := 0T;
-            "Deleted manually" := false;
-        end;
+        SalesHeader_PT."Allocation Document No." := '';
+        SalesHeader_PT."Block Order" := false;
+        SalesHeader_PT."Attached to Block Order No." := '';
+        SalesHeader_PT."From Return Order No." := '';
+        SalesHeader_PT."Last Modification User ID" := '';
+        SalesHeader_PT."Last Modification Date" := 0D;
+        SalesHeader_PT."Last Modification Time" := 0T;
+        SalesHeader_PT."Deleted manually" := false;
+
 
         // Fashion IC...
         SalesHeader_PT."IC Source Company" := '';
@@ -339,43 +335,42 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     procedure ClearSalesLineFashionFields_FN(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 18.07.19 aus COD6620
-        with SalesLine_PT do begin
-            "Amount (LCY)" := 0;
-            //"Order Season" := ''; // beterna BL 16.05.2017
-            //"Order Type (variable)" := ''; // beterna BL 16.05.2017
-            "Attached to Item Line" := 0;
-            //"Agent No." := '';     // Fashion PROV
-            "Option Order" := false;
-            "Option Order End Date" := 0D;
-            //"Customer Type" := 0; // beterna BL 16.05.2017
-            //"Commission Code" := '';     // Fashion PROV // beterna BL 16.05.2017
-            //"Order Date" := 0D; // beterna BL 16.05.2017
-            Canceled := false;
-            "Cancel Date" := 0D;
-            "Canceled Quantity" := 0;
-            //"Due Date" := 0D; // beterna BL 16.05.2017
-            "Qty. to Pack" := 0;
-            "Qty. to Pack (Base)" := 0;
-            "Block Order Quantity" := 0;
-            "Attached to Block Order No." := '';
-            "Attached to Block Order Line" := 0;
-            "Cancel Reason Code" := '';
-            "Canceled Amount (LCY)" := 0;
-            "Substitute Order No." := '';
-            "Substitute Order Line No." := 0;
-            "From Return Order No." := '';
-            "From Return Order Line No." := 0;
-            "Last Modification User ID" := '';
-            "Last Modification Date" := 0D;
-            "Last Modification Time" := 0T;
-            "Price from Sls. Inv. No." := '';
-            "Price from Sls. Inv. Line No." := 0;
-            "Net Outstanding Amount" := 0;
-            "Net Outstanding Amount (LCY)" := 0;
-            "Latest Shipment Date" := 0D;
-            //"Block Order" := FALSE; // beterna BL 16.05.2017
-            "Inv. Discount Amount (LCY)" := 0;
-        end;
+        SalesLine_PT."Amount (LCY)" := 0;
+        //"Order Season" := ''; // beterna BL 16.05.2017
+        //"Order Type (variable)" := ''; // beterna BL 16.05.2017
+        SalesLine_PT."Attached to Item Line" := 0;
+        //"Agent No." := '';     // Fashion PROV
+        SalesLine_PT."Option Order" := false;
+        SalesLine_PT."Option Order End Date" := 0D;
+        //"Customer Type" := 0; // beterna BL 16.05.2017
+        //"Commission Code" := '';     // Fashion PROV // beterna BL 16.05.2017
+        //"Order Date" := 0D; // beterna BL 16.05.2017
+        SalesLine_PT.Canceled := false;
+        SalesLine_PT."Cancel Date" := 0D;
+        SalesLine_PT."Canceled Quantity" := 0;
+        //"Due Date" := 0D; // beterna BL 16.05.2017
+        SalesLine_PT."Qty. to Pack" := 0;
+        SalesLine_PT."Qty. to Pack (Base)" := 0;
+        SalesLine_PT."Block Order Quantity" := 0;
+        SalesLine_PT."Attached to Block Order No." := '';
+        SalesLine_PT."Attached to Block Order Line" := 0;
+        SalesLine_PT."Cancel Reason Code" := '';
+        SalesLine_PT."Canceled Amount (LCY)" := 0;
+        SalesLine_PT."Substitute Order No." := '';
+        SalesLine_PT."Substitute Order Line No." := 0;
+        SalesLine_PT."From Return Order No." := '';
+        SalesLine_PT."From Return Order Line No." := 0;
+        SalesLine_PT."Last Modification User ID" := '';
+        SalesLine_PT."Last Modification Date" := 0D;
+        SalesLine_PT."Last Modification Time" := 0T;
+        SalesLine_PT."Price from Sls. Inv. No." := '';
+        SalesLine_PT."Price from Sls. Inv. Line No." := 0;
+        SalesLine_PT."Net Outstanding Amount" := 0;
+        SalesLine_PT."Net Outstanding Amount (LCY)" := 0;
+        SalesLine_PT."Latest Shipment Date" := 0D;
+        //"Block Order" := FALSE; // beterna BL 16.05.2017
+        SalesLine_PT."Inv. Discount Amount (LCY)" := 0;
+
 
         // beterna MTH 25.07.18...
         SalesLine_PT."Comp. Prov. Document No." := '';
@@ -401,79 +396,77 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         NextLineNo: Integer;
     begin
         // beterna CLI 18.07.19 aus COD6620
-        with ToTransferHeader_PT do begin
-            if not CreateToHeader then begin
-                TestField(Status, Status::Open);
-                if FromDocNo = '' then
-                    Error(EnterDocNoTxt);
-                Find();
-            end;
-            TransferOldExtLines.ClearLineNumbers();
-            // FromTransferHeader_LT.GET(FromDocNo);
-
-            ToTransferLine_LT.LockTable();
-            ToTransferLine_LT.SetRange("Document No.", "No.");
-            if IncludeHeader then
-                if ToTransferLine_LT.Find('-') then begin
-                    Commit();
-                    if not
-                       Confirm(SelectPostedShipmentQst, true, "No.")
-                    then
-                        exit;
-                    ToTransferLine_LT.DeleteAll(true);
-                end;
-
-            if ToTransferLine_LT.Find('+') then
-                NextLineNo := ToTransferLine_LT."Line No."
-            else
-                NextLineNo := 0;
-
-            if not RecordLevelLocking() then
-                LockTable(true, true);
-
-            if IncludeHeader then begin
-
-                case DocType_P of
-
-                    DocType_P::"Transfer Order":
-                        begin
-                            FromTransferHeader_LT.Get(FromDocNo);
-                            ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferHeader_LT."Transfer-from Code");
-                            ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferHeader_LT."Transfer-to Code");
-                            ToTransferHeader_PT.Validate("In-Transit Code", FromTransferHeader_LT."In-Transit Code");
-                        end;
-                    DocType_P::"Transfer Shpt":
-                        begin
-                            FromTransferShptHeader_LT.Get(FromDocNo);
-                            ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferShptHeader_LT."Transfer-from Code");
-                            ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferShptHeader_LT."Transfer-to Code");
-                            ToTransferHeader_PT.Validate("In-Transit Code", FromTransferShptHeader_LT."In-Transit Code");
-                        end;
-                    DocType_P::"Transfer Rcpt.":
-                        begin
-                            FromTransferRcptHeader_LT.Get(FromDocNo);
-                            ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferRcptHeader_LT."Transfer-from Code");
-                            ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferRcptHeader_LT."Transfer-to Code");
-                            ToTransferHeader_PT.Validate("In-Transit Code", FromTransferRcptHeader_LT."In-Transit Code");
-                        end;
-                end;
-
-                "Shipment Date" := WorkDate();
-                "Receipt Date" := WorkDate();
-                "Assigned User ID" := '';
-                "Creation Date" := 0D;
-                "Creation Time" := 0T;
-
-                ToTransferHeader_PT.Modify();
-
-                if Status = Status::Released then begin
-                    Status := Status::Open;
-                    ReleaseDocument := true;
-                end;
-            end;
-
-            InsertTransferLines_FN(FromDocNo, DocType_P, ToTransferHeader_PT, LinesWithoutQuantity_P);
+        if not CreateToHeader then begin
+            ToTransferHeader_PT.TestField(ToTransferHeader_PT.Status, ToTransferHeader_PT.Status::Open);
+            if FromDocNo = '' then
+                Error(EnterDocNoTxt);
+            ToTransferHeader_PT.Find();
         end;
+        TransferOldExtLines.ClearLineNumbers();
+        // FromTransferHeader_LT.GET(FromDocNo);
+        ToTransferLine_LT.LockTable();
+        ToTransferLine_LT.SetRange("Document No.", ToTransferHeader_PT."No.");
+        if IncludeHeader then
+            if ToTransferLine_LT.Find('-') then begin
+                Commit();
+                if not
+                   Confirm(SelectPostedShipmentQst, true, ToTransferHeader_PT."No.")
+                then
+                    exit;
+                ToTransferLine_LT.DeleteAll(true);
+            end;
+
+        if ToTransferLine_LT.Find('+') then
+            NextLineNo := ToTransferLine_LT."Line No."
+        else
+            NextLineNo := 0;
+
+        if not ToTransferHeader_PT.RecordLevelLocking() then
+            ToTransferHeader_PT.LockTable(true, true);
+
+        if IncludeHeader then begin
+
+            case DocType_P of
+
+                DocType_P::"Transfer Order":
+                    begin
+                        FromTransferHeader_LT.Get(FromDocNo);
+                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferHeader_LT."Transfer-from Code");
+                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferHeader_LT."Transfer-to Code");
+                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferHeader_LT."In-Transit Code");
+                    end;
+                DocType_P::"Transfer Shpt":
+                    begin
+                        FromTransferShptHeader_LT.Get(FromDocNo);
+                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferShptHeader_LT."Transfer-from Code");
+                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferShptHeader_LT."Transfer-to Code");
+                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferShptHeader_LT."In-Transit Code");
+                    end;
+                DocType_P::"Transfer Rcpt.":
+                    begin
+                        FromTransferRcptHeader_LT.Get(FromDocNo);
+                        ToTransferHeader_PT.Validate("Transfer-from Code", FromTransferRcptHeader_LT."Transfer-from Code");
+                        ToTransferHeader_PT.Validate("Transfer-to Code", FromTransferRcptHeader_LT."Transfer-to Code");
+                        ToTransferHeader_PT.Validate("In-Transit Code", FromTransferRcptHeader_LT."In-Transit Code");
+                    end;
+            end;
+
+            ToTransferHeader_PT."Shipment Date" := WorkDate();
+            ToTransferHeader_PT."Receipt Date" := WorkDate();
+            ToTransferHeader_PT."Assigned User ID" := '';
+            ToTransferHeader_PT."Creation Date" := 0D;
+            ToTransferHeader_PT."Creation Time" := 0T;
+
+            ToTransferHeader_PT.Modify();
+
+            if ToTransferHeader_PT.Status = ToTransferHeader_PT.Status::Released then begin
+                ToTransferHeader_PT.Status := ToTransferHeader_PT.Status::Open;
+                ReleaseDocument := true;
+            end;
+        end;
+
+        InsertTransferLines_FN(FromDocNo, DocType_P, ToTransferHeader_PT, LinesWithoutQuantity_P);
+
     end;
 
     [Scope('OnPrem')]

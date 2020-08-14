@@ -5,6 +5,8 @@ page 5232622 "Posted Price Management"
     // BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
     // BETERNA PhK 16.03.18 Action Errichte Druckauftrag
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Posted Price Management';
     DeleteAllowed = false;
     Editable = false;

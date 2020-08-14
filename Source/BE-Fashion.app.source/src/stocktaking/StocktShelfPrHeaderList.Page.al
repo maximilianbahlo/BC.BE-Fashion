@@ -1,5 +1,6 @@
 page 5079287 "Stockt. Shelf Pr. Header List"
 {
+    ApplicationArea = All;
     Caption = 'Stockt. Shelf Pr. Header List';
     CardPageID = "Stockt. Shelf Protocol";
     Editable = false;

@@ -25,14 +25,13 @@ codeunit 5079455 "AssemblyInfoPaneMgt. Functions"
     local procedure GetItem_FN(AsmLine_PT: Record "Assembly Line"; var Item_PT: Record Item): Boolean
     begin
         // beterna CLI 17.05.19 analog COD915
-        with Item_PT do begin
-            if (AsmLine_PT.Type <> AsmLine_PT.Type::Item) or (AsmLine_PT."No." = '') then
-                exit(false);
+        if (AsmLine_PT.Type <> AsmLine_PT.Type::Item) or (AsmLine_PT."No." = '') then
+            exit(false);
 
-            if AsmLine_PT."No." <> "No." then
-                Get(AsmLine_PT."No.");
-            exit(true);
-        end;
+        if AsmLine_PT."No." <> Item_PT."No." then
+            Item_PT.Get(AsmLine_PT."No.");
+        exit(true);
+
     end;
 }
 

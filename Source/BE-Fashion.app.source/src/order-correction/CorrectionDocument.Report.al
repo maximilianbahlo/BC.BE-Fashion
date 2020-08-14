@@ -1,5 +1,7 @@
 report 5079261 "Correction Document"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CorrectionDocument.rdlc';
     Caption = 'Correction Document';

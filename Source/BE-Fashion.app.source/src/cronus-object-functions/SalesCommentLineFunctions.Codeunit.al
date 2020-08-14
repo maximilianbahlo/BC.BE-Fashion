@@ -81,22 +81,21 @@ codeunit 5138708 "Sales Comment Line Functions"
     begin
         // beterna KWE 08.08.2019
         // Set FN categorization fields on Sales Comment Line
-        with SalesCommentLine_PT do
-            case "Document Type" of
-                "Document Type"::Order:
-                    begin
-                        "Order Confirmation" := true;
-                        "Delivery Note" := true;
-                        Invoice := true;
-                        "Picking Document" := true;
-                    end;
-                "Document Type"::Invoice:
-                    Invoice := true;
-                "Document Type"::"Credit Memo":
-                    "Credit Memo" := true;
-                "Document Type"::"Return Order":
-                    "Credit Memo" := true;
-            end;
+        case SalesCommentLine_PT."Document Type" of
+            SalesCommentLine_PT."Document Type"::Order:
+                begin
+                    SalesCommentLine_PT."Order Confirmation" := true;
+                    SalesCommentLine_PT."Delivery Note" := true;
+                    SalesCommentLine_PT.Invoice := true;
+                    SalesCommentLine_PT."Picking Document" := true;
+                end;
+            SalesCommentLine_PT."Document Type"::Invoice:
+                SalesCommentLine_PT.Invoice := true;
+            SalesCommentLine_PT."Document Type"::"Credit Memo":
+                SalesCommentLine_PT."Credit Memo" := true;
+            SalesCommentLine_PT."Document Type"::"Return Order":
+                SalesCommentLine_PT."Credit Memo" := true;
+        end;
     end;
 }
 

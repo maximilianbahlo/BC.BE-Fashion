@@ -2,6 +2,7 @@ page 5407531 "Phys. Inventory Management"
 {
     // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
+    ApplicationArea = All;
     Caption = 'Phys. Inventory Management';
     DelayedInsert = true;
     PageType = List;

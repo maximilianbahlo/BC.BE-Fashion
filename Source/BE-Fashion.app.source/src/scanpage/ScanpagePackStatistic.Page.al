@@ -2,6 +2,8 @@ page 5407514 "Scanpage Pack. Statistic"
 {
     // FN Action erst nach Eingabe eines Paketes auf Enable True stellen, sonst ist beim Start der Page der Cursor auf der Action und nicht im Scanfeld
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Scanpage Pack. Statistic';
     DeleteAllowed = false;
     InsertAllowed = false;

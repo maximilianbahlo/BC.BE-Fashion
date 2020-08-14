@@ -1,5 +1,6 @@
 page 5079267 "Customer Group List"
 {
+    ApplicationArea = All;
     Caption = 'Customer Group List';
     PageType = List;
     SourceTable = "Customer Group";

@@ -2,6 +2,8 @@ page 5079296 "Distrib. Assigned Sales Orders"
 {
     // beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Distrib. Assigned Sales Orders';
     DataCaptionFields = "No.", "Sell-to Customer No.";
     Editable = false;

@@ -2,6 +2,8 @@ page 5407530 "Get Purch. Return Shipments"
 {
     // Fashion BEDAV USC 28.01.2015 aus Olymp übernommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Get Purch. Return Shipments';
     PageType = List;
     SourceTable = "Return Shipment Header";

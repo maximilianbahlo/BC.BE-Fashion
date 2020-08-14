@@ -107,179 +107,176 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         TransHeader_GT := Rec_PT;
         TransHeader_GT.SetHideValidationDialog(HideValidationDialog_G);
 
-        with TransHeader_GT do begin
-            TestField("Transfer-from Code");
-            TestField("Transfer-to Code");
-            TestField("In-Transit Code", '');
-            TestField(Status, Status::Released);
+        TransHeader_GT.TestField(TransHeader_GT."Transfer-from Code");
+        TransHeader_GT.TestField(TransHeader_GT."Transfer-to Code");
+        TransHeader_GT.TestField(TransHeader_GT."In-Transit Code", '');
+        TransHeader_GT.TestField(TransHeader_GT.Status, TransHeader_GT.Status::Released);
 
-            WHSPostWhseJnlLineBatch_LC.TransOrderPostWithoutTransPreparePosting(TransHeader_GT);
+        WHSPostWhseJnlLineBatch_LC.TransOrderPostWithoutTransPreparePosting(TransHeader_GT);
 
-            TestField("Posting Date");
+        TransHeader_GT.TestField(TransHeader_GT."Posting Date");
 
-            WhseReference_G := "Posting from Whse. Ref.";
-            "Posting from Whse. Ref." := 0;
+        WhseReference_G := TransHeader_GT."Posting from Whse. Ref.";
+        TransHeader_GT."Posting from Whse. Ref." := 0;
 
-            if ("Shipping Advice" = "Shipping Advice"::Complete) then
-                if not GetShippingAdvice() then
-                    Error(OrderMustBeCompleteShipmentErr);
+        if (TransHeader_GT."Shipping Advice" = TransHeader_GT."Shipping Advice"::Complete) then
+            if not GetShippingAdvice() then
+                Error(OrderMustBeCompleteShipmentErr);
 
-            TransferLine_PT.Reset();
-            TransferLine_PT.SetRange("Document No.", "No.");
-            TransferLine_PT.SetRange("Derived From Line No.", 0);
-            TransferLine_PT.SetFilter(Quantity, '<>0');
-            TransferLine_PT.SetFilter("Qty. to Ship", '<>0');
-            if not TransferLine_PT.Find('-') then
-                Error(NothingToPostErr);
+        TransferLine_PT.Reset();
+        TransferLine_PT.SetRange("Document No.", TransHeader_GT."No.");
+        TransferLine_PT.SetRange("Derived From Line No.", 0);
+        TransferLine_PT.SetFilter(Quantity, '<>0');
+        TransferLine_PT.SetFilter("Qty. to Ship", '<>0');
+        if not TransferLine_PT.Find('-') then
+            Error(NothingToPostErr);
 
-            WhseShip_G := TempWhseShptHeader_GT.Find('-');
-            InvtPickPutaway_G := WhseReference_G <> 0;
+        WhseShip_G := TempWhseShptHeader_GT.Find('-');
+        InvtPickPutaway_G := WhseReference_G <> 0;
 
-            GetLocation("Transfer-from Code");
-            if Location_GT."Bin Mandatory" and not (WhseShip_G or InvtPickPutaway_G) then
-                WhsePosting_G := true;
+        GetLocation(TransHeader_GT."Transfer-from Code");
+        if Location_GT."Bin Mandatory" and not (WhseShip_G or InvtPickPutaway_G) then
+            WhsePosting_G := true;
 
-            if GuiAllowed then begin
-                Window_G.Open(
-                  '#1#################################\\' +
-                  PostingTransferLinesLbl);
-                Window_G.Update(1, StrSubstNo(TransferOrderLbl, "No."));
-            end;
-
-            SourceCodeSetup_LT.Get();
-            SourceCode_G := SourceCodeSetup_LT.Transfer;
-            InvtSetup_GT.Get();
-            InvtSetup_GT.TestField("Posted Transfer Shpt. Nos.");
-            InventoryPostingSetup_GT.SetRange("Location Code", "Transfer-from Code");
-            InventoryPostingSetup_GT.Find('-');
-            InventoryPostingSetup_GT.SetRange("Location Code", "Transfer-to Code");
-            InventoryPostingSetup_GT.Find('-');
-
-            if RecordLevelLocking() then begin
-                NoSeriesLine_GT.LockTable();
-                if NoSeriesLine_GT.Find('+') then;
-                if InvtSetup_GT."Automatic Cost Posting" then begin
-                    GLEntry_GT.LockTable();
-                    if GLEntry_GT.Find('+') then;
-                end;
-            end;
-
-            InsertTransShptHeader(TransHeader_GT);
-
-            if InvtSetup_GT."Copy Comments Order to Shpt." then
-                CopyCommentLines(1, 2, "No.", TransShptHeader_GT."No.");
-
-            if WhseShip_G then begin
-                WhseShptHeader_GT.Get(TempWhseShptHeader_GT."No.");
-                WhsePostShpt_GC.CreatePostedShptHeader(PostedWhseShptHeader_GT, WhseShptHeader_GT, TransShptHeader_GT."No.", "Posting Date");
-            end;
-
-            // Insert shipment lines
-            LineCount_L := 0;
-
-            if WhseShip_G then
-                PostedWhseShptLine_GT.LockTable();
-            if InvtPickPutaway_G then
-                WhseRqst_GT.LockTable();
-
-            TransferLine_PT.SetRange(Quantity);
-            TransferLine_PT.SetRange("Qty. to Ship");
-            if TransferLine_PT.Find('-') then
-                repeat
-                    LineCount_L := LineCount_L + 1;
-                    Window_G.Update(2, LineCount_L);
-
-                    if TransferLine_PT."Item No." <> '' then begin
-                        Item_LT.Get(TransferLine_PT."Item No.");
-                        Item_LT.TestField(Blocked, false);
-                    end;
-
-                    InsertTransShptLine(TransShptHeader_GT, TransferLine_PT);
-
-                until TransferLine_PT.Next() = 0;
-
-            InvtSetup_GT.Get();
-            if InvtSetup_GT."Automatic Cost Adjustment" <>
-               InvtSetup_GT."Automatic Cost Adjustment"::Never
-            then begin
-                InvtAdjmt_GC.SetProperties(true, InvtSetup_GT."Automatic Cost Posting");
-                InvtAdjmt_GC.MakeMultiLevelAdjmt();
-            end;
-
-
-            if WhseShip_G then
-                WhseShptLine_GT.LockTable();
-
-            TransferLine_PT.LockTable();
-            TransferLine_PT.SetFilter(Quantity, '<>0');
-            TransferLine_PT.SetFilter("Qty. to Ship", '<>0');
-            if TransferLine_PT.Find('-') then begin
-                NextLineNo_L := AssignLineNo(TransferLine_PT."Document No.");
-                repeat
-                    if TransferLine_PT."In-Transit Code" <> '' then begin
-                        TransLine2_GT.Init();
-                        TransLine2_GT := TransferLine_PT;
-                        TransLine2_GT."Transfer-from Code" := TransferLine_PT."In-Transit Code";
-                        TransLine2_GT."In-Transit Code" := '';
-                        TransLine2_GT."Derived From Line No." := TransferLine_PT."Line No.";
-                        TransLine2_GT."Line No." := NextLineNo_L;
-                        NextLineNo_L := NextLineNo_L + 10000;
-                        TransLine2_GT.Quantity := TransferLine_PT."Qty. to Ship";
-                        TransLine2_GT."Quantity (Base)" := TransferLine_PT."Qty. to Ship (Base)";
-                        TransLine2_GT."Qty. to Ship" := TransLine2_GT.Quantity;
-                        TransLine2_GT."Qty. to Ship (Base)" := TransLine2_GT."Quantity (Base)";
-                        TransLine2_GT."Qty. to Receive" := TransLine2_GT.Quantity;
-                        TransLine2_GT."Qty. to Receive (Base)" := TransLine2_GT."Quantity (Base)";
-                        TransLine2_GT."Quantity Shipped" := 0;
-                        TransLine2_GT."Qty. Shipped (Base)" := 0;
-                        TransLine2_GT."Quantity Received" := 0;
-                        TransLine2_GT."Qty. Received (Base)" := 0;
-                        TransLine2_GT."Qty. in Transit" := 0;
-                        TransLine2_GT."Qty. in Transit (Base)" := 0;
-                        TransLine2_GT."Outstanding Quantity" := TransLine2_GT.Quantity;
-                        TransLine2_GT."Outstanding Qty. (Base)" := TransLine2_GT."Quantity (Base)";
-                        TransLine2_GT.Insert();
-
-                        TransferTracking(TransferLine_PT, TransLine2_GT, TransferLine_PT."Qty. to Ship (Base)");
-                    end;
-
-                    TransferLine_PT.Validate("Quantity Shipped", TransferLine_PT."Quantity Shipped" + TransferLine_PT."Qty. to Ship");
-
-                    TransferLine_PT.Modify();
-                until TransferLine_PT.Next() = 0;
-            end;
-
-            if WhseShip_G then
-                WhseShptLine_GT.LockTable();
-
-            LockTable();
-            if WhseShip_G then begin
-                WhsePostShpt_GC.PostUpdateWhseDocuments(WhseShptHeader_GT);
-                TempWhseShptHeader_GT.Delete();
-            end;
-            "Last Shipment No." := TransShptHeader_GT."No.";
-
-            // Post receipt
-            FashionPostReceipt(TransHeader_GT);
-
-            Modify();
-
-            TransferLine_PT.SetRange(Quantity);
-            TransferLine_PT.SetRange("Qty. to Ship");
-
-            if ShouldDeleteOneTransferOrder(TransferLine_PT) then begin
-                DeleteOneTransferOrder(TransHeader_GT, TransferLine_PT);
-                ProcessReceiptReservationEntry(TransHeader_GT);
-            end else begin
-                WhseTransferRelease_GC.Release(TransHeader_GT);
-                ReserveTransLine_GC.UpdateItemTrackingAfterPosting(TransHeader_GT, Enum::"Transfer Direction"::Outbound);
-            end;
-
-            Clear(WhsePostShpt_GC);
-            Clear(InvtAdjmt_GC);
-
-            Window_G.Close();
+        if GuiAllowed then begin
+            Window_G.Open(
+              '#1#################################\\' +
+              PostingTransferLinesLbl);
+            Window_G.Update(1, StrSubstNo(TransferOrderLbl, TransHeader_GT."No."));
         end;
+
+        SourceCodeSetup_LT.Get();
+        SourceCode_G := SourceCodeSetup_LT.Transfer;
+        InvtSetup_GT.Get();
+        InvtSetup_GT.TestField("Posted Transfer Shpt. Nos.");
+        InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-from Code");
+        InventoryPostingSetup_GT.Find('-');
+        InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-to Code");
+        InventoryPostingSetup_GT.Find('-');
+
+        if TransHeader_GT.RecordLevelLocking() then begin
+            NoSeriesLine_GT.LockTable();
+            if NoSeriesLine_GT.Find('+') then;
+            if InvtSetup_GT."Automatic Cost Posting" then begin
+                GLEntry_GT.LockTable();
+                if GLEntry_GT.Find('+') then;
+            end;
+        end;
+
+        InsertTransShptHeader(TransHeader_GT);
+
+        if InvtSetup_GT."Copy Comments Order to Shpt." then
+            CopyCommentLines(1, 2, TransHeader_GT."No.", TransShptHeader_GT."No.");
+
+        if WhseShip_G then begin
+            WhseShptHeader_GT.Get(TempWhseShptHeader_GT."No.");
+            WhsePostShpt_GC.CreatePostedShptHeader(PostedWhseShptHeader_GT, WhseShptHeader_GT, TransShptHeader_GT."No.", TransHeader_GT."Posting Date");
+        end;
+        // Insert shipment lines
+        LineCount_L := 0;
+
+        if WhseShip_G then
+            PostedWhseShptLine_GT.LockTable();
+        if InvtPickPutaway_G then
+            WhseRqst_GT.LockTable();
+
+        TransferLine_PT.SetRange(Quantity);
+        TransferLine_PT.SetRange("Qty. to Ship");
+        if TransferLine_PT.Find('-') then
+            repeat
+                LineCount_L := LineCount_L + 1;
+                Window_G.Update(2, LineCount_L);
+
+                if TransferLine_PT."Item No." <> '' then begin
+                    Item_LT.Get(TransferLine_PT."Item No.");
+                    Item_LT.TestField(Blocked, false);
+                end;
+
+                InsertTransShptLine(TransShptHeader_GT, TransferLine_PT);
+
+            until TransferLine_PT.Next() = 0;
+
+        InvtSetup_GT.Get();
+        if InvtSetup_GT."Automatic Cost Adjustment" <>
+           InvtSetup_GT."Automatic Cost Adjustment"::Never
+        then begin
+            InvtAdjmt_GC.SetProperties(true, InvtSetup_GT."Automatic Cost Posting");
+            InvtAdjmt_GC.MakeMultiLevelAdjmt();
+        end;
+
+
+        if WhseShip_G then
+            WhseShptLine_GT.LockTable();
+
+        TransferLine_PT.LockTable();
+        TransferLine_PT.SetFilter(Quantity, '<>0');
+        TransferLine_PT.SetFilter("Qty. to Ship", '<>0');
+        if TransferLine_PT.Find('-') then begin
+            NextLineNo_L := AssignLineNo(TransferLine_PT."Document No.");
+            repeat
+                if TransferLine_PT."In-Transit Code" <> '' then begin
+                    TransLine2_GT.Init();
+                    TransLine2_GT := TransferLine_PT;
+                    TransLine2_GT."Transfer-from Code" := TransferLine_PT."In-Transit Code";
+                    TransLine2_GT."In-Transit Code" := '';
+                    TransLine2_GT."Derived From Line No." := TransferLine_PT."Line No.";
+                    TransLine2_GT."Line No." := NextLineNo_L;
+                    NextLineNo_L := NextLineNo_L + 10000;
+                    TransLine2_GT.Quantity := TransferLine_PT."Qty. to Ship";
+                    TransLine2_GT."Quantity (Base)" := TransferLine_PT."Qty. to Ship (Base)";
+                    TransLine2_GT."Qty. to Ship" := TransLine2_GT.Quantity;
+                    TransLine2_GT."Qty. to Ship (Base)" := TransLine2_GT."Quantity (Base)";
+                    TransLine2_GT."Qty. to Receive" := TransLine2_GT.Quantity;
+                    TransLine2_GT."Qty. to Receive (Base)" := TransLine2_GT."Quantity (Base)";
+                    TransLine2_GT."Quantity Shipped" := 0;
+                    TransLine2_GT."Qty. Shipped (Base)" := 0;
+                    TransLine2_GT."Quantity Received" := 0;
+                    TransLine2_GT."Qty. Received (Base)" := 0;
+                    TransLine2_GT."Qty. in Transit" := 0;
+                    TransLine2_GT."Qty. in Transit (Base)" := 0;
+                    TransLine2_GT."Outstanding Quantity" := TransLine2_GT.Quantity;
+                    TransLine2_GT."Outstanding Qty. (Base)" := TransLine2_GT."Quantity (Base)";
+                    TransLine2_GT.Insert();
+
+                    TransferTracking(TransferLine_PT, TransLine2_GT, TransferLine_PT."Qty. to Ship (Base)");
+                end;
+
+                TransferLine_PT.Validate("Quantity Shipped", TransferLine_PT."Quantity Shipped" + TransferLine_PT."Qty. to Ship");
+
+                TransferLine_PT.Modify();
+            until TransferLine_PT.Next() = 0;
+        end;
+
+        if WhseShip_G then
+            WhseShptLine_GT.LockTable();
+
+        TransHeader_GT.LockTable();
+        if WhseShip_G then begin
+            WhsePostShpt_GC.PostUpdateWhseDocuments(WhseShptHeader_GT);
+            TempWhseShptHeader_GT.Delete();
+        end;
+        TransHeader_GT."Last Shipment No." := TransShptHeader_GT."No.";
+        // Post receipt
+        FashionPostReceipt(TransHeader_GT);
+
+        TransHeader_GT.Modify();
+
+        TransferLine_PT.SetRange(Quantity);
+        TransferLine_PT.SetRange("Qty. to Ship");
+
+        if TransHeader_GT.ShouldDeleteOneTransferOrder(TransferLine_PT) then begin
+            TransHeader_GT.DeleteOneTransferOrder(TransHeader_GT, TransferLine_PT);
+            ProcessReceiptReservationEntry(TransHeader_GT);
+        end else begin
+            WhseTransferRelease_GC.Release(TransHeader_GT);
+            ReserveTransLine_GC.UpdateItemTrackingAfterPosting(TransHeader_GT, Enum::"Transfer Direction"::Outbound);
+        end;
+
+        Clear(WhsePostShpt_GC);
+        Clear(InvtAdjmt_GC);
+
+        Window_G.Close();
+
         UpdateAnalysisView_LC.UpdateAll(0, true);
         UpdateItemAnalysisView_LC.UpdateAll(0, true);
         Rec_PT := TransHeader_GT;
@@ -292,51 +289,49 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         LineCount_L: Integer;
     begin
-        with TransHeader_PT do begin
-            TransferLine_PT.Reset();
-            TransferLine_PT.SetRange("Document No.", "No.");
-            TransferLine_PT.SetRange("Derived From Line No.", 0);
-            TransferLine_PT.SetFilter(Quantity, '<>0');
-            TransferLine_PT.SetFilter("Qty. to Receive", '<>0');
-            if not TransferLine_PT.Find('-') then
-                Error(NothingToPostErr);
+        TransferLine_PT.Reset();
+        TransferLine_PT.SetRange("Document No.", TransHeader_PT."No.");
+        TransferLine_PT.SetRange("Derived From Line No.", 0);
+        TransferLine_PT.SetFilter(Quantity, '<>0');
+        TransferLine_PT.SetFilter("Qty. to Receive", '<>0');
+        if not TransferLine_PT.Find('-') then
+            Error(NothingToPostErr);
 
-            GetLocation("Transfer-to Code");
-            WhseReceive_G := TempWhseRcptHeader_GTT.FindFirst();
-            WhsePostingReceipt_G := IsWarehousePostingReceipt(Location_GT.Code);
+        GetLocation(TransHeader_PT."Transfer-to Code");
+        WhseReceive_G := TempWhseRcptHeader_GTT.FindFirst();
+        WhsePostingReceipt_G := IsWarehousePostingReceipt(Location_GT.Code);
 
-            InsertTransRcptHeader(TransHeader_PT);
+        InsertTransRcptHeader(TransHeader_PT);
 
-            if InvtSetup_GT."Copy Comments Order to Rcpt." then
-                RCopyCommentLines(1, 3, "No.", TransRcptHeader_GT."No.");
+        if InvtSetup_GT."Copy Comments Order to Rcpt." then
+            RCopyCommentLines(1, 3, TransHeader_PT."No.", TransRcptHeader_GT."No.");
+        // Insert receipt lines
+        LineCount_L := 0;
+        TransRcptLine_GT.LockTable();
+        TransferLine_PT.SetRange(Quantity);
+        TransferLine_PT.SetRange("Qty. to Receive");
+        if TransferLine_PT.Find('-') then
+            repeat
+                LineCount_L := LineCount_L + 1;
+                Window_G.Update(2, LineCount_L);
 
-            // Insert receipt lines
-            LineCount_L := 0;
-            TransRcptLine_GT.LockTable();
-            TransferLine_PT.SetRange(Quantity);
-            TransferLine_PT.SetRange("Qty. to Receive");
-            if TransferLine_PT.Find('-') then
-                repeat
-                    LineCount_L := LineCount_L + 1;
-                    Window_G.Update(2, LineCount_L);
+                if TransferLine_PT."Qty. to Receive" > 0 then begin
+                    OriginalQuantity_G := TransferLine_PT."Qty. to Receive";
+                    OriginalQuantityBase_G := TransferLine_PT."Qty. to Receive (Base)";
+                end;
 
-                    if TransferLine_PT."Qty. to Receive" > 0 then begin
-                        OriginalQuantity_G := TransferLine_PT."Qty. to Receive";
-                        OriginalQuantityBase_G := TransferLine_PT."Qty. to Receive (Base)";
-                    end;
+                if TransferLine_PT."Item No." <> '' then begin
+                    Item_LT.Get(TransferLine_PT."Item No.");
+                    Item_LT.TestField(Blocked, false);
+                end;
 
-                    if TransferLine_PT."Item No." <> '' then begin
-                        Item_LT.Get(TransferLine_PT."Item No.");
-                        Item_LT.TestField(Blocked, false);
-                    end;
+                InsertTransRcptLine(TransRcptHeader_GT, TransferLine_PT);
+            until TransferLine_PT.Next() = 0;
 
-                    InsertTransRcptLine(TransRcptHeader_GT, TransferLine_PT);
-                until TransferLine_PT.Next() = 0;
+        TransHeader_PT."Last Receipt No." := TransRcptHeader_GT."No.";
 
-            "Last Receipt No." := TransRcptHeader_GT."No.";
+        TransHeader_PT."Receiving No." := '';
 
-            "Receiving No." := '';
-        end;
     end;
 
     local procedure CreateItemJnlLine(var TransLine3_PT: Record "Transfer Line"; TransShptHeader2_PT: Record "Transfer Shipment Header"; TransShptLine2_PT: Record "Transfer Shipment Line")
@@ -603,23 +598,22 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         WMSMgmt_LC: Codeunit "WMS Management";
         WhseJnlPostLine_LC: Codeunit "Whse. Jnl.-Register Line";
     begin
-        with ItemJnlLine_PT do begin
-            Quantity := OriginalQuantity_P;
-            "Quantity (Base)" := OriginalQuantityBase_P;
-            GetLocation("Location Code");
-            if Location_GT."Bin Mandatory" then
-                if WMSMgmt_LC.CreateWhseJnlLine(ItemJnlLine_PT, 1, WhseJnlLine_LT, false) then begin
-                    WMSMgmt_LC.SetTransferLine(TransferLine_PT, WhseJnlLine_LT, 0, TransShptHeader_GT."No.");
+        ItemJnlLine_PT.Quantity := OriginalQuantity_P;
+        ItemJnlLine_PT."Quantity (Base)" := OriginalQuantityBase_P;
+        GetLocation(ItemJnlLine_PT."Location Code");
+        if Location_GT."Bin Mandatory" then
+            if WMSMgmt_LC.CreateWhseJnlLine(ItemJnlLine_PT, 1, WhseJnlLine_LT, false) then begin
+                WMSMgmt_LC.SetTransferLine(TransferLine_PT, WhseJnlLine_LT, 0, TransShptHeader_GT."No.");
 
-                    ItemTrackingMgt_LC.SplitWhseJnlLine(
-                      WhseJnlLine_LT, TempWhseJnlLine2_LT, TempWhseSplitSpecification_GT, true);
-                    if TempWhseJnlLine2_LT.Find('-') then
-                        repeat
-                            WMSMgmt_LC.CheckWhseJnlLine(TempWhseJnlLine2_LT, 1, 0, true);
-                            WhseJnlPostLine_LC.Run(TempWhseJnlLine2_LT);
-                        until TempWhseJnlLine2_LT.Next() = 0;
-                end;
-        end;
+                ItemTrackingMgt_LC.SplitWhseJnlLine(
+                  WhseJnlLine_LT, TempWhseJnlLine2_LT, TempWhseSplitSpecification_GT, true);
+                if TempWhseJnlLine2_LT.Find('-') then
+                    repeat
+                        WMSMgmt_LC.CheckWhseJnlLine(TempWhseJnlLine2_LT, 1, 0, true);
+                        WhseJnlPostLine_LC.Run(TempWhseJnlLine2_LT);
+                    until TempWhseJnlLine2_LT.Next() = 0;
+            end;
+
     end;
 
     local procedure PostWhseJnlLineForReceipt(ItemJnlLine: Record "Item Journal Line"; OriginalQuantity: Decimal; OriginalQuantityBase: Decimal; var TempHandlingSpecification: Record "Tracking Specification" temporary)
@@ -631,21 +625,20 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
     begin
         // Post warehouse journal line for transfer receipt
-        with ItemJnlLine do begin
-            Quantity := OriginalQuantity;
-            "Quantity (Base)" := OriginalQuantityBase;
-            GetLocation("New Location Code");
-            if Location_GT."Bin Mandatory" then
-                if WMSMgmt.CreateWhseJnlLine(ItemJnlLine, 1, WhseJnlLine, true) then begin
-                    WMSMgmt.SetTransferLine(TransferLine_PT, WhseJnlLine, 1, TransRcptHeader_GT."No.");
-                    ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine, TempWhseJnlLine2, TempHandlingSpecification, true);
-                    if TempWhseJnlLine2.Find('-') then
-                        repeat
-                            WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine2, 1, 0, true);
-                            WhseJnlRegisterLine_LC.RegisterWhseJnlLine(TempWhseJnlLine2);
-                        until TempWhseJnlLine2.Next() = 0;
-                end;
-        end;
+        ItemJnlLine.Quantity := OriginalQuantity;
+        ItemJnlLine."Quantity (Base)" := OriginalQuantityBase;
+        GetLocation(ItemJnlLine."New Location Code");
+        if Location_GT."Bin Mandatory" then
+            if WMSMgmt.CreateWhseJnlLine(ItemJnlLine, 1, WhseJnlLine, true) then begin
+                WMSMgmt.SetTransferLine(TransferLine_PT, WhseJnlLine, 1, TransRcptHeader_GT."No.");
+                ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine, TempWhseJnlLine2, TempHandlingSpecification, true);
+                if TempWhseJnlLine2.Find('-') then
+                    repeat
+                        WMSMgmt.CheckWhseJnlLine(TempWhseJnlLine2, 1, 0, true);
+                        WhseJnlRegisterLine_LC.RegisterWhseJnlLine(TempWhseJnlLine2);
+                    until TempWhseJnlLine2.Next() = 0;
+            end;
+
     end;
 
     local procedure IsWarehousePostingReceipt(LocationCode: Code[10]): Boolean
@@ -726,19 +719,18 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         ReceiptItemLedgerEntry_PT.DeleteAll();
 
         ItemApplicationEntry_LT.Reset();
-        with ShipItemLedgerEntry_PT do begin
-            ItemApplicationEntry_LT.Reset();
-            ItemApplicationEntry_LT.SetCurrentKey("Outbound Item Entry No.", "Item Ledger Entry No.", "Cost Application");
-            ItemApplicationEntry_LT.SetRange("Outbound Item Entry No.", "Entry No.");
-            ItemApplicationEntry_LT.SetFilter("Item Ledger Entry No.", '<>%1', "Entry No.");
-            ItemApplicationEntry_LT.SetFilter("Inbound Item Entry No.", '<>%1', 0);
-            if ItemApplicationEntry_LT.FindSet() then
-                repeat
-                    ItemLedgerEntry_LT.Get(ItemApplicationEntry_LT."Inbound Item Entry No.");
-                    ReceiptItemLedgerEntry_PT := ItemLedgerEntry_LT;
-                    ReceiptItemLedgerEntry_PT.Insert();
-                until ItemApplicationEntry_LT.Next() = 0;
-        end;
+        ItemApplicationEntry_LT.Reset();
+        ItemApplicationEntry_LT.SetCurrentKey("Outbound Item Entry No.", "Item Ledger Entry No.", "Cost Application");
+        ItemApplicationEntry_LT.SetRange("Outbound Item Entry No.", ShipItemLedgerEntry_PT."Entry No.");
+        ItemApplicationEntry_LT.SetFilter("Item Ledger Entry No.", '<>%1', ShipItemLedgerEntry_PT."Entry No.");
+        ItemApplicationEntry_LT.SetFilter("Inbound Item Entry No.", '<>%1', 0);
+        if ItemApplicationEntry_LT.FindSet() then
+            repeat
+                ItemLedgerEntry_LT.Get(ItemApplicationEntry_LT."Inbound Item Entry No.");
+                ReceiptItemLedgerEntry_PT := ItemLedgerEntry_LT;
+                ReceiptItemLedgerEntry_PT.Insert();
+            until ItemApplicationEntry_LT.Next() = 0;
+
     end;
 
     local procedure InsertTransShptHeader(TransferHeader_LT: Record "Transfer Header")

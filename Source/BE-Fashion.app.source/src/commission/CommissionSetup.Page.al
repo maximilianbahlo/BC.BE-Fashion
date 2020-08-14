@@ -1,5 +1,6 @@
 page 5232636 "Commission Setup"
 {
+    ApplicationArea = All;
     Caption = 'Commission Setup';
     DeleteAllowed = false;
     InsertAllowed = false;

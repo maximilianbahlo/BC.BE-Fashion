@@ -1,5 +1,7 @@
 page 5079421 "OUT INVOIC"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT INVOIC';
     DelayedInsert = true;
     DeleteAllowed = false;

@@ -1,6 +1,9 @@
 report 5079376 "Phys. Inventory List Fashion"
 {
     // BEDAV DAN 07.10.16 Anpassung für Identnummern - PostingDate_G statt IdentCard."Posting Date"
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PhysInventoryListFashion.rdlc';
 

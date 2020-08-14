@@ -1,6 +1,10 @@
 report 5079373 "Commission List Salesperson"
 {
     // BEDAV DAN 05.10.16 Seriennummer vom Artikelposten holen
+
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CommissionListSalesperson.rdlc';
 

@@ -13,8 +13,7 @@ codeunit 5232588 "Return Shipment Line Functions"
     begin
         // beterna 02.09.2019
         // Übernommen aus TAB6651 "Return Shipment Line" Vendor Item No. - OnValidate().
-        with ReturnShipmentLine_PT do
-            "Vendor Item No." := UpperCase("Vendor Item No.");
+        ReturnShipmentLine_PT."Vendor Item No." := UpperCase(ReturnShipmentLine_PT."Vendor Item No.");
     end;
 
     [Scope('OnPrem')]
@@ -24,13 +23,13 @@ codeunit 5232588 "Return Shipment Line Functions"
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
-        with ReturnShipmentLine_PT do begin
-            PurchaseHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
+        PurchaseHeader_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
 
-            PurchaseLine_PT.Status := PurchaseHeader_LT.Status;  // Fashion BEDAV USC 26.01.15
-            PurchaseLine_PT."Return Qty. Shipped" := Quantity - "Quantity Invoiced";
-            PurchaseLine_PT."Return Qty. Shipped (Base)" := "Quantity (Base)" - "Qty. Invoiced (Base)";
-        end;
+        PurchaseLine_PT.Status := PurchaseHeader_LT.Status;
+        // Fashion BEDAV USC 26.01.15
+        PurchaseLine_PT."Return Qty. Shipped" := ReturnShipmentLine_PT.Quantity - ReturnShipmentLine_PT."Quantity Invoiced";
+        PurchaseLine_PT."Return Qty. Shipped (Base)" := ReturnShipmentLine_PT."Quantity (Base)" - ReturnShipmentLine_PT."Qty. Invoiced (Base)";
+
     end;
 
     [Scope('OnPrem')]
@@ -38,11 +37,10 @@ codeunit 5232588 "Return Shipment Line Functions"
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
-        with ReturnShipmentLine_PT do
-            if (Abs(Quantity) - Abs("Quantity in Cr. Memo")) > 0 then begin
-                PurchaseLine_PT.Validate(Quantity, Quantity - "Quantity in Cr. Memo");
-                IsHandled_P := true;
-            end;
+        if (Abs(ReturnShipmentLine_PT.Quantity) - Abs(ReturnShipmentLine_PT."Quantity in Cr. Memo")) > 0 then begin
+            PurchaseLine_PT.Validate(Quantity, ReturnShipmentLine_PT.Quantity - ReturnShipmentLine_PT."Quantity in Cr. Memo");
+            IsHandled_P := true;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -50,11 +48,10 @@ codeunit 5232588 "Return Shipment Line Functions"
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
-        with ReturnShipmentLine_PT do
-            if (Abs(Quantity) - Abs("Quantity in Cr. Memo")) > 0 then
-                IsHandled_P := false
-            else
-                IsHandled_P := true // skip line
+        if (Abs(ReturnShipmentLine_PT.Quantity) - Abs(ReturnShipmentLine_PT."Quantity in Cr. Memo")) > 0 then
+            IsHandled_P := false
+        else
+            IsHandled_P := true // skip line
     end;
 }
 

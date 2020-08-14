@@ -148,7 +148,6 @@ table 5079322 "Label Print Job Tracking Line"
         LabelPrintJobLine_LT.TestField(Status, LabelPrintJobLine_LT.Status::Open);
     end;
 
-    [Scope('Internal')]
     procedure SetTrackingInfoFromLabelPrintJobLine(var LabelPrintJobTrackingLine_PT: Record "Label Print Job Tracking Line"; LabelPrintJobLine_PT: Record "Label Print Job Line")
     begin
         LabelPrintJobTrackingLine_PT."Item No." := LabelPrintJobLine_PT."Item No.";

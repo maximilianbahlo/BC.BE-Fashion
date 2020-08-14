@@ -1,5 +1,6 @@
 page 5138705 "Attachment Type"
 {
+    ApplicationArea = All;
     Caption = 'Attachment Type';
     PageType = List;
     SourceTable = "Attachment Type";

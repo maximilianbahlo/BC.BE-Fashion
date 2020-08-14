@@ -3,6 +3,7 @@ page 5232598 "IN REMADV Archive List"
     // BEDAV FLB 29.03.11 Objekt angelegt
     // BEDAV USC 27.05.13 in NAV 2013 eingebaut und im Nummernereich verschoben
 
+    ApplicationArea = All;
     Caption = 'IN REMADV Archive List';
     CardPageID = "IN REMADV Archive";
     DeleteAllowed = false;

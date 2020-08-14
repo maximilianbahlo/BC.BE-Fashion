@@ -30,50 +30,49 @@ codeunit 5079326 "Commission Mgt."
         MinAmtFilterUpperValue_L: Decimal;
         Commission_L: Decimal;
     begin
-        with DocCommissionLine_PT do begin
-            AmtLCY_L := DocAmt_P / CurrencyExchangeRate_LT.ExchangeRate("Posting Date", "Currency Code");
-            AmtVATLCY_L := DocAmtVAT_P / CurrencyExchangeRate_LT.ExchangeRate("Posting Date", "Currency Code");
+        AmtLCY_L := DocAmt_P / CurrencyExchangeRate_LT.ExchangeRate(DocCommissionLine_PT."Posting Date", DocCommissionLine_PT."Currency Code");
+        AmtVATLCY_L := DocAmtVAT_P / CurrencyExchangeRate_LT.ExchangeRate(DocCommissionLine_PT."Posting Date", DocCommissionLine_PT."Currency Code");
 
-            if Amount = 0 then
+        if DocCommissionLine_PT.Amount = 0 then
+            exit(0);
+
+        if DocCommissionLine_PT."Commission Code" = '' then begin
+            DocCommissionLine_PT."Base Amount" := DocCommissionLine_PT.Amount;
+            exit(DocCommissionLine_PT."Commission %");
+        end else begin
+            CommissionCode_LT.Get(DocCommissionLine_PT."Commission Code");
+
+            CommissionCodeLine_LT.Reset();
+            CommissionCodeLine_LT.SetRange("Commission Code", DocCommissionLine_PT."Commission Code");
+            CommissionCodeLine_LT.SetFilter("Maximum Line Discount %", '%1..', DocDiscPercent_P);
+
+            case CommissionCode_LT.Type of
+                CommissionCode_LT.Type::"Gross Turnover":
+                    begin
+                        DocCommissionLine_PT."Base Amount" := DocCommissionLine_PT.Amount;
+                        CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, AmtVATLCY_L);
+                    end;
+                CommissionCode_LT.Type::"Net Turnover":
+                    begin
+                        DocCommissionLine_PT."Base Amount" := DocCommissionLine_PT."Amount Including VAT";
+                        CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, AmtLCY_L);
+                    end;
+            end;
+
+            if CommissionCodeLine_LT.IsEmpty() then
                 exit(0);
 
-            if "Commission Code" = '' then begin
-                "Base Amount" := Amount;
-                exit("Commission %");
-            end else begin
-                CommissionCode_LT.Get("Commission Code");
+            MinAmtFilterUpperValue_L := CommissionCodeLine_LT.GetRangeMax("Minimum Amount (Document)");
+            repeat
+                CommissionCodeLine_LT.FindFirst();
 
-                CommissionCodeLine_LT.Reset();
-                CommissionCodeLine_LT.SetRange("Commission Code", "Commission Code");
-                CommissionCodeLine_LT.SetFilter("Maximum Line Discount %", '%1..', DocDiscPercent_P);
+                Commission_L := CommissionCodeLine_LT."Commission %";
+                CommissionCodeLine_LT.SetFilter("Minimum Amount (Document)", '>%1 & <=%2', CommissionCodeLine_LT."Minimum Amount (Document)", MinAmtFilterUpperValue_L);
+            until CommissionCodeLine_LT.IsEmpty();
 
-                case CommissionCode_LT.Type of
-                    CommissionCode_LT.Type::"Gross Turnover":
-                        begin
-                            "Base Amount" := Amount;
-                            CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, AmtVATLCY_L);
-                        end;
-                    CommissionCode_LT.Type::"Net Turnover":
-                        begin
-                            "Base Amount" := "Amount Including VAT";
-                            CommissionCodeLine_LT.SetRange("Minimum Amount (Document)", 0, AmtLCY_L);
-                        end;
-                end;
-
-                if CommissionCodeLine_LT.IsEmpty() then
-                    exit(0);
-
-                MinAmtFilterUpperValue_L := CommissionCodeLine_LT.GetRangeMax("Minimum Amount (Document)");
-                repeat
-                    CommissionCodeLine_LT.FindFirst();
-
-                    Commission_L := CommissionCodeLine_LT."Commission %";
-                    CommissionCodeLine_LT.SetFilter("Minimum Amount (Document)", '>%1 & <=%2', CommissionCodeLine_LT."Minimum Amount (Document)", MinAmtFilterUpperValue_L);
-                until CommissionCodeLine_LT.IsEmpty();
-
-                exit(Commission_L);
-            end;
+            exit(Commission_L);
         end;
+
     end;
 
     local procedure CalcCommissionFromCommEntry(CommEntry_PT: Record "Commission Entry"; var CommCalcLine_PT: Record "Commission Calculation Line"; DocAmtinclVAT_LCY_P: Decimal; DocAmtLCY_P: Decimal)
@@ -337,20 +336,19 @@ codeunit 5079326 "Commission Mgt."
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
     begin
         // beterna MTH 08.03.18
-        with CommissionCalculationLine_PT do
-            case "Source Document Type" of
-                "Source Document Type"::"Sales Invoice":
-                    begin
-                        SalesInvoiceHeader_LT.Get("Source Document No.");
-                        Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader_LT);
-                    end;
-                "Source Document Type"::"Sales Credit Memo":
-                    begin
-                        SalesCrMemoHeader_LT.Get("Source Document No.");
-                        Page.Run(Page::"Posted Sales Credit Memo", SalesCrMemoHeader_LT);
-                    end;
+        case CommissionCalculationLine_PT."Source Document Type" of
+            CommissionCalculationLine_PT."Source Document Type"::"Sales Invoice":
+                begin
+                    SalesInvoiceHeader_LT.Get(CommissionCalculationLine_PT."Source Document No.");
+                    Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader_LT);
+                end;
+            CommissionCalculationLine_PT."Source Document Type"::"Sales Credit Memo":
+                begin
+                    SalesCrMemoHeader_LT.Get(CommissionCalculationLine_PT."Source Document No.");
+                    Page.Run(Page::"Posted Sales Credit Memo", SalesCrMemoHeader_LT);
+                end;
 
-            end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1794,10 +1792,9 @@ codeunit 5079326 "Commission Mgt."
     procedure CreatePurchaseCommissionLinesForNo(PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     begin
         // Calc Commission for Purchase Line No.
-        with PurchaseLine_PT do
-            if ("No." <> xPurchaseLine_PT."No.") and (Type = Type::Item) then
-                // if not PurchHeader_LT."Create No Commission Lines" then begin // siehe #12768 refactoring notwendig
-                CreatePurchaseCommissionLines(PurchaseLine_PT);
+        if (PurchaseLine_PT."No." <> xPurchaseLine_PT."No.") and (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) then
+            // if not PurchHeader_LT."Create No Commission Lines" then begin // siehe #12768 refactoring notwendig
+            CreatePurchaseCommissionLines(PurchaseLine_PT);
         // end;
     end;
 }

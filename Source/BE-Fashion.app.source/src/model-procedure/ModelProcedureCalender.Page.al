@@ -1,5 +1,7 @@
 page 5138688 "Model Procedure Calender"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Model Procedur Calender';
     Editable = false;
     PageType = List;

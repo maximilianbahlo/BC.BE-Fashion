@@ -1,5 +1,6 @@
 page 5138716 "Ingredient Content"
 {
+    ApplicationArea = All;
     Caption = 'Ingredient Content';
     PageType = List;
     SourceTable = "Ingredient Content";

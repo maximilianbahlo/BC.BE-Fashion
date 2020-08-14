@@ -1,5 +1,6 @@
 page 5079350 "Stocktaking Depreciation List"
 {
+    ApplicationArea = All;
     Caption = 'Stocktaking  Depreciation List';
     CardPageID = "Stocktaking Depreciation Card";
     DataCaptionFields = "No.", Description;

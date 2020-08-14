@@ -7,6 +7,9 @@ report 5079321 "Return Order FN"
     //                      - wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist wird keine Farbbeschreibung gedruckt
     //                      - Druck Reklamationsgrundbeschreibung
     // beterna ROP 14.06.18 #1141, Anp. Purchase Header - OnAfterGetRecord()
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ReturnOrderFN.rdlc';
 

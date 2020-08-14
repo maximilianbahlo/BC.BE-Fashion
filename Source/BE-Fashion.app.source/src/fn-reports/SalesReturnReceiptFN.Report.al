@@ -4,6 +4,9 @@ report 5079231 "Sales - Return Receipt FN"
     // BEDAV   CLI 29.08.16 Fkt. Return Receipt Header - OnAfterGetRecord -> Aufruf Fkt. FormatAddr.SalesRcptBillTo mit zusätzlichem Parameter
     // BEDAV   HW  12.09.16 Picture korrekt holen
     // beterna ROP 14.06.18 #1141, Anp. Return Receipt Header - OnAfterGetRecord()
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesReturnReceiptFN.rdlc';
 
@@ -352,7 +355,7 @@ report 5079231 "Sales - Return Receipt FN"
                             CurrReport.Skip();
 
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
-                        TypeInt := Type;
+                        TypeInt := Type.AsInteger();
 
                         if (Type = Type::"G/L Account") and not ShowInternalInfo then
                             "No." := '';

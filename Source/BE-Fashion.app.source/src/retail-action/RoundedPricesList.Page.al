@@ -1,5 +1,6 @@
 page 5079237 "Rounded Prices List"
 {
+    ApplicationArea = All;
     Caption = 'Rounded Prices List';
     CardPageID = "Rounded Prices";
     DataCaptionFields = "Code";

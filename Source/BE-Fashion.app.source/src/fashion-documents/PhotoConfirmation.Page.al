@@ -1,5 +1,7 @@
 page 5079339 "Photo Confirmation"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Photo Confirmation';
     PageType = Card;
 

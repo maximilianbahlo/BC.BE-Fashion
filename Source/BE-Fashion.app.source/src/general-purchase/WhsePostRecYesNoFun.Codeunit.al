@@ -23,32 +23,34 @@ codeunit 5138664 "Whse.-Post Rec. (Yes/No) Fun."
         // Wareneingang buchen. Ersetzt COD5761 Whse.-Post Receipt (Yes/No)
         IsPosted_P := true;
 
-        with WhseReceiptLine_PT do begin
-            if Find() then
-                if not IsAutomaticPosting_G then begin  // Fashion IC
-                    WarehouseReceiptHeader_LT.Get("No.");
-                    if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
-                       (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
-                    then
-                        Selection_L := StrMenu(ShipShipAndCreateInvoiceLbl, 1)
-                    else begin
-                        if not HideDialog_P then
-                            if not Confirm(PostReceiptQst, false) then
-                                exit;
-                        Selection_L := 1;
-                    end;
-                    if Selection_L = 0 then
-                        exit;
-                    Ship_L := Selection_L in [1, 2];
-                    CreateInvoice_L := Selection_L in [2];
-                end; //Fashion IC
-            WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
+        if WhseReceiptLine_PT.Find() then
+            if not IsAutomaticPosting_G then begin
+                // Fashion IC
+                WarehouseReceiptHeader_LT.Get(WhseReceiptLine_PT."No.");
+                if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
+                   (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
+                then
+                    Selection_L := StrMenu(ShipShipAndCreateInvoiceLbl, 1)
+                else begin
+                    if not HideDialog_P then
+                        if not Confirm(PostReceiptQst, false) then
+                            exit;
+                    Selection_L := 1;
+                end;
+                if Selection_L = 0 then
+                    exit;
+                Ship_L := Selection_L in [1, 2];
+                CreateInvoice_L := Selection_L in [2];
+            end;
+        //Fashion IC
+        WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
 
-            WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
+        WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
 
-            if not IsAutomaticPosting_G then  // Fashion IC
-                WhsePostReceiptFN_LC.GetResultMessage();
-        end;
+        if not IsAutomaticPosting_G then
+            // Fashion IC
+            WhsePostReceiptFN_LC.GetResultMessage();
+
     end;
 
     [Scope('OnPrem')]

@@ -1,5 +1,7 @@
 page 5232543 "Purchase Lines Statistic"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Purchase Lines Statistic';
     PageType = Card;
 

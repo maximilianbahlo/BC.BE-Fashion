@@ -2,6 +2,8 @@ page 5407605 "Webshop Availabilities"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Availabilities';
     Editable = false;
     PageType = List;

@@ -1,5 +1,7 @@
 page 5232550 Package
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Package';
     PageType = ListPlus;
     SourceTable = "Package Header";

@@ -1,5 +1,7 @@
 page 5079265 "Opening Times"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Opening Times';
     DataCaptionFields = "Location Code";
     PageType = List;

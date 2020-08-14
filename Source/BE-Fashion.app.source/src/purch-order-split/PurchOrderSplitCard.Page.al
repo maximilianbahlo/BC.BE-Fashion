@@ -1,5 +1,7 @@
 page 5407536 "Purch. Order Split Card"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Order Split';
     InsertAllowed = false;
     PageType = ListPlus;

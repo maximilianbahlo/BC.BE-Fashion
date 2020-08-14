@@ -1,5 +1,7 @@
 page 5407599 "Channel Properties Selections"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Properties Selections';
 
     layout

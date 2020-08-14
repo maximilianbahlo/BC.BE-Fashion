@@ -2,6 +2,8 @@ page 5232696 "Shipping Agent Service Options"
 {
     // beterna bsf 29.10.2018 Objekt erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Shipping Agent Service Options';
     PageType = List;
     SourceTable = "Shipping Agent Service Option";

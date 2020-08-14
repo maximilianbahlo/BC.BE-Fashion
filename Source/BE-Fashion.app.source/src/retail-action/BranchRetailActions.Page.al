@@ -2,6 +2,8 @@ page 5407860 "Branch Retail Actions"
 {
     // beterna FD 05.09.2018 Objekt angelegt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Branch Retail Actions';
     Editable = false;
     PageType = List;

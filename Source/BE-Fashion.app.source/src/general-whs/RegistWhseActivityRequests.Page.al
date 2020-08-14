@@ -1,5 +1,7 @@
 page 5407737 "Regist. Whse.Activity Requests"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Regist. Whse.Activity Requests';
     DeleteAllowed = false;
     Editable = false;

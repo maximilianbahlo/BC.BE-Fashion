@@ -1,6 +1,9 @@
 report 5079415 "Package Content Label"
 {
     // beterna CLI 05.03.19 Code-Isolierung: Anpassung Variable FormatAddr_LC in Trigger "Package Header - OnAfterGetRecord" (COD365 -> COD5079419)
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageContentLabel.rdlc';
 

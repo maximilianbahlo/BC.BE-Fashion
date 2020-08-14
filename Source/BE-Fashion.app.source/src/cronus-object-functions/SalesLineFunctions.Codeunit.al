@@ -31,23 +31,21 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna USC 01.02.2018
         // Copy FN fields from header to line
-        with SalesLine_PT do begin
-            "Order Date" := SalesHeader_PT."Order Date";
-            "Order Season" := SalesHeader_PT."Order Season";
-            "Agent No." := SalesHeader_PT."Agent No.";
-            "Order Type (fix)" := SalesHeader_PT."Order Type (fix)";
-            "Option Order" := SalesHeader_PT."Option Order";
-            "Option Order End Date" := SalesHeader_PT."Option Order End Date";
-            "Customer Type" := SalesHeader_PT."Customer Type";
-            "Business Type" := SalesHeader_PT."Business Type";
-            "Order Type (variable)" := SalesHeader_PT."Order Type (variable)";
-            Status := SalesHeader_PT.Status;
-            Priority := SalesHeader_PT.Priority;
-            "Ship-to Code" := SalesHeader_PT."Ship-to Code";
-            "Ship-to Country/Region Code" := SalesHeader_PT."Ship-to Country/Region Code";
-            "Block Order" := SalesHeader_PT."Block Order";
-            "Due Date" := SalesHeader_PT."Due Date";  // beterna USC 28.11.17 #1049
-        end;
+        SalesLine_PT."Order Date" := SalesHeader_PT."Order Date";
+        SalesLine_PT."Order Season" := SalesHeader_PT."Order Season";
+        SalesLine_PT."Agent No." := SalesHeader_PT."Agent No.";
+        SalesLine_PT."Order Type (fix)" := SalesHeader_PT."Order Type (fix)";
+        SalesLine_PT."Option Order" := SalesHeader_PT."Option Order";
+        SalesLine_PT."Option Order End Date" := SalesHeader_PT."Option Order End Date";
+        SalesLine_PT."Customer Type" := SalesHeader_PT."Customer Type";
+        SalesLine_PT."Business Type" := SalesHeader_PT."Business Type";
+        SalesLine_PT."Order Type (variable)" := SalesHeader_PT."Order Type (variable)";
+        SalesLine_PT.Status := SalesHeader_PT.Status;
+        SalesLine_PT.Priority := SalesHeader_PT.Priority;
+        SalesLine_PT."Ship-to Code" := SalesHeader_PT."Ship-to Code";
+        SalesLine_PT."Ship-to Country/Region Code" := SalesHeader_PT."Ship-to Country/Region Code";
+        SalesLine_PT."Block Order" := SalesHeader_PT."Block Order";
+        SalesLine_PT."Due Date" := SalesHeader_PT."Due Date";  // beterna USC 28.11.17 #1049
     end;
 
     [Scope('OnPrem')]
@@ -200,15 +198,12 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB37
-        with SalesLine_PT do begin
-            if (("Ident Numbers Type" <> "Ident Numbers Type"::Default) and ("Variant Code" = '')) or (Type <> Type::Item) then
-                exit;
+        if ((SalesLine_PT."Ident Numbers Type" <> SalesLine_PT."Ident Numbers Type"::Default) and (SalesLine_PT."Variant Code" = '')) or (SalesLine_PT.Type <> SalesLine_PT.Type::Item) then
+            exit;
+        // BEDAV SF 22.02.16...
+        if EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then
+            SalesLine_PT."EAN-Code" := EAN_LT.Code
 
-            // BEDAV SF 22.02.16...
-            if EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then
-                "EAN-Code" := EAN_LT.Code
-            // ...BEDAV SF 22.02.16
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -550,23 +545,22 @@ codeunit 5079401 "Sales Line Functions"
         // beterna KWE 06.08.2019
         // Set weight fields for item/item variant
         // Orig: TAB37 Sales Line MTH 27.07.18
-        with SalesLine_PT do begin
-            if Type <> Type::Item then
-                exit;
+        if SalesLine_PT.Type <> SalesLine_PT.Type::Item then
+            exit;
 
-            if ("No." = '') and ("Variant Code" = '') then begin
-                "Gross Weight" := 0;
-                "Net Weight" := 0;
-            end else
-                if ("Variant Code" <> '') then begin
-                    ItemVariant_LT.Get("No.", "Variant Code");
-                    "Gross Weight" := ItemVariant_LT."Gross Weight" * "Qty. per Unit of Measure";
-                    "Net Weight" := ItemVariant_LT."Net Weight" * "Qty. per Unit of Measure";
-                end else begin
-                    "Gross Weight" := Item_PT."Gross Weight" * "Qty. per Unit of Measure";
-                    "Net Weight" := Item_PT."Net Weight" * "Qty. per Unit of Measure";
-                end;
-        end
+        if (SalesLine_PT."No." = '') and (SalesLine_PT."Variant Code" = '') then begin
+            SalesLine_PT."Gross Weight" := 0;
+            SalesLine_PT."Net Weight" := 0;
+        end else
+            if (SalesLine_PT."Variant Code" <> '') then begin
+                ItemVariant_LT.Get(SalesLine_PT."No.", SalesLine_PT."Variant Code");
+                SalesLine_PT."Gross Weight" := ItemVariant_LT."Gross Weight" * SalesLine_PT."Qty. per Unit of Measure";
+                SalesLine_PT."Net Weight" := ItemVariant_LT."Net Weight" * SalesLine_PT."Qty. per Unit of Measure";
+            end else begin
+                SalesLine_PT."Gross Weight" := Item_PT."Gross Weight" * SalesLine_PT."Qty. per Unit of Measure";
+                SalesLine_PT."Net Weight" := Item_PT."Net Weight" * SalesLine_PT."Qty. per Unit of Measure";
+            end;
+
     end;
 
     [Scope('OnPrem')]
@@ -574,11 +568,10 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 06.09.2019
         // Set last modification fields
-        with SalesLine_PT do begin
-            "Last Modification User ID" := UserId();
-            "Last Modification Date" := WorkDate();
-            "Last Modification Time" := Time();
-        end;
+        SalesLine_PT."Last Modification User ID" := UserId();
+        SalesLine_PT."Last Modification Date" := WorkDate();
+        SalesLine_PT."Last Modification Time" := Time();
+
     end;
 
     [Scope('OnPrem')]
@@ -588,18 +581,17 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 09.09.2019
         // Reset "Quantity in Invoice"
-        with SalesLine_PT do
-            if ("Document Type" = "Document Type"::Invoice) and ("Shipment No." <> '') and ("Shipment Line No." <> 0) then begin
-                SalesShipmentLine_LT.LockTable();
-                if SalesShipmentLine_LT.Get("Shipment No.", "Shipment Line No.") then begin
-                    SalesShipmentLine_LT.Validate("Quantity in Invoice", SalesShipmentLine_LT."Quantity in Invoice" - Quantity);
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."Shipment No." <> '') and (SalesLine_PT."Shipment Line No." <> 0) then begin
+            SalesShipmentLine_LT.LockTable();
+            if SalesShipmentLine_LT.Get(SalesLine_PT."Shipment No.", SalesLine_PT."Shipment Line No.") then begin
+                SalesShipmentLine_LT.Validate("Quantity in Invoice", SalesShipmentLine_LT."Quantity in Invoice" - SalesLine_PT.Quantity);
 
-                    if SalesShipmentLine_LT."Quantity in Invoice" < 0 then
-                        SalesShipmentLine_LT.Validate("Quantity in Invoice", 0);
+                if SalesShipmentLine_LT."Quantity in Invoice" < 0 then
+                    SalesShipmentLine_LT.Validate("Quantity in Invoice", 0);
 
-                    SalesShipmentLine_LT.Modify();
-                end;
+                SalesShipmentLine_LT.Modify();
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -613,25 +605,24 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 09.09.2019
         // Update "Quantity in Invoice"
-        with SalesLine_PT do
-            if ("Document Type" = "Document Type"::Invoice) and ("Shipment No." <> '') and ("Shipment Line No." <> 0) and
-              SalesShipmentLine_LT.Get("Shipment No.", "Shipment Line No.") then begin
-                if SalesShipmentLine_LT.Quantity < 0 then begin
-                    if Quantity > 0 then
-                        FieldError(Quantity, MustBeNegativeErr);
-                    if (SalesShipmentLine_LT.Quantity + Abs(SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity + Quantity)) > 0 then
-                        Error(YouCannotChargeLessThanErr,
-                          SalesShipmentLine_LT.Quantity + Abs(SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity));
-                end else begin
-                    if Quantity < 0 then
-                        FieldError(Quantity, MustBePositiveErr);
-                    if (SalesShipmentLine_LT.Quantity - (SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity + Quantity)) < 0 then
-                        Error(YouCannotChargeMoreThanErr,
-                          SalesShipmentLine_LT.Quantity - (SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity));
-                end;
-                SalesShipmentLine_LT.Validate("Quantity in Invoice", SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity + Quantity);
-                SalesShipmentLine_LT.Modify();
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."Shipment No." <> '') and (SalesLine_PT."Shipment Line No." <> 0) and
+              SalesShipmentLine_LT.Get(SalesLine_PT."Shipment No.", SalesLine_PT."Shipment Line No.") then begin
+            if SalesShipmentLine_LT.Quantity < 0 then begin
+                if SalesLine_PT.Quantity > 0 then
+                    SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBeNegativeErr);
+                if (SalesShipmentLine_LT.Quantity + Abs(SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) > 0 then
+                    Error(YouCannotChargeLessThanErr,
+                      SalesShipmentLine_LT.Quantity + Abs(SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity));
+            end else begin
+                if SalesLine_PT.Quantity < 0 then
+                    SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBePositiveErr);
+                if (SalesShipmentLine_LT.Quantity - (SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) < 0 then
+                    Error(YouCannotChargeMoreThanErr,
+                      SalesShipmentLine_LT.Quantity - (SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity));
             end;
+            SalesShipmentLine_LT.Validate("Quantity in Invoice", SalesShipmentLine_LT."Quantity in Invoice" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity);
+            SalesShipmentLine_LT.Modify();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -641,16 +632,15 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 10.09.2019
         // Reset "Quantity in Cr. Memo"
-        with SalesLine_PT do
-            if ("Document Type" = "Document Type"::"Credit Memo") and ("Return Receipt No." <> '') and ("Return Receipt Line No." <> 0) then begin
-                ReturnReceiptLine_LT.LockTable();
-                if ReturnReceiptLine_LT.Get("Return Receipt No.", "Return Receipt Line No.") then begin
-                    ReturnReceiptLine_LT.Validate("Quantity in Cr. Memo", ReturnReceiptLine_LT."Quantity in Cr. Memo" - Quantity);
-                    if ReturnReceiptLine_LT."Quantity in Cr. Memo" < 0 then
-                        ReturnReceiptLine_LT.Validate("Quantity in Cr. Memo", 0);
-                    ReturnReceiptLine_LT.Modify();
-                end;
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Credit Memo") and (SalesLine_PT."Return Receipt No." <> '') and (SalesLine_PT."Return Receipt Line No." <> 0) then begin
+            ReturnReceiptLine_LT.LockTable();
+            if ReturnReceiptLine_LT.Get(SalesLine_PT."Return Receipt No.", SalesLine_PT."Return Receipt Line No.") then begin
+                ReturnReceiptLine_LT.Validate("Quantity in Cr. Memo", ReturnReceiptLine_LT."Quantity in Cr. Memo" - SalesLine_PT.Quantity);
+                if ReturnReceiptLine_LT."Quantity in Cr. Memo" < 0 then
+                    ReturnReceiptLine_LT.Validate("Quantity in Cr. Memo", 0);
+                ReturnReceiptLine_LT.Modify();
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -664,26 +654,25 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 10.09.2019
         // Update "Quantity in Cr. Memo"
-        with SalesLine_PT do
-            if ("Document Type" = "Document Type"::"Credit Memo") and ("Return Receipt No." <> '') and ("Return Receipt Line No." <> 0) and
-               ReturnReceiptLine_LT.Get("Return Receipt No.", "Return Receipt Line No.")
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Credit Memo") and (SalesLine_PT."Return Receipt No." <> '') and (SalesLine_PT."Return Receipt Line No." <> 0) and
+               ReturnReceiptLine_LT.Get(SalesLine_PT."Return Receipt No.", SalesLine_PT."Return Receipt Line No.")
             then begin
-                if ReturnReceiptLine_LT.Quantity < 0 then begin
-                    if Quantity > 0 then
-                        FieldError(Quantity, MustBeNegativeErr);
-                    if (ReturnReceiptLine_LT.Quantity + Abs(ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity + Quantity)) > 0 then
-                        Error(YouCannotChargeLessThanErr,
-                          ReturnReceiptLine_LT.Quantity + Abs(ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity));
-                end else begin
-                    if Quantity < 0 then
-                        FieldError(Quantity, MustBePositiveErr);
-                    if (ReturnReceiptLine_LT.Quantity - (ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity + Quantity)) < 0 then
-                        Error(YouCannotChargeMoreThanErr,
-                          ReturnReceiptLine_LT.Quantity - (ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity));
-                end;
-                ReturnReceiptLine_LT.Validate("Quantity in Cr. Memo", ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity + Quantity);
-                ReturnReceiptLine_LT.Modify();
+            if ReturnReceiptLine_LT.Quantity < 0 then begin
+                if SalesLine_PT.Quantity > 0 then
+                    SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBeNegativeErr);
+                if (ReturnReceiptLine_LT.Quantity + Abs(ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) > 0 then
+                    Error(YouCannotChargeLessThanErr,
+                      ReturnReceiptLine_LT.Quantity + Abs(ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity));
+            end else begin
+                if SalesLine_PT.Quantity < 0 then
+                    SalesLine_PT.FieldError(SalesLine_PT.Quantity, MustBePositiveErr);
+                if (ReturnReceiptLine_LT.Quantity - (ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity)) < 0 then
+                    Error(YouCannotChargeMoreThanErr,
+                      ReturnReceiptLine_LT.Quantity - (ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity));
             end;
+            ReturnReceiptLine_LT.Validate("Quantity in Cr. Memo", ReturnReceiptLine_LT."Quantity in Cr. Memo" - xSalesLine_PT.Quantity + SalesLine_PT.Quantity);
+            ReturnReceiptLine_LT.Modify();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -693,13 +682,12 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 10.09.2019
         // Skip shipment date calculation using calendar
-        with SalesHeader_PT do begin
-            FashionSetup_LT.Get();
-            if not FashionSetup_LT."Use Calendar for Sale" then begin
-                "Shipment Date" := SalesHeader_PT."Shipment Date";
-                IsHandled_P := true;
-            end;
+        FashionSetup_LT.Get();
+        if not FashionSetup_LT."Use Calendar for Sale" then begin
+            SalesHeader_PT."Shipment Date" := SalesHeader_PT."Shipment Date";
+            IsHandled_P := true;
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -709,9 +697,8 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 10.09.2019
         // Get() Gross Sales Price for Location
-        with SalesLine_PT do
-            if xSalesLine_PT."Location Code" <> "Location Code" then
-                Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Type, "No.", "Variant Code", "Location Code", "Shipment Date"));
+        if xSalesLine_PT."Location Code" <> SalesLine_PT."Location Code" then
+            SalesLine_PT.Validate(SalesLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
     end;
 
     [Scope('OnPrem')]
@@ -721,9 +708,8 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 10.09.2019
         // Get() Gross Sales Price for Shipment Date
-        with SalesLine_PT do
-            if xSalesLine_PT."Shipment Date" <> "Shipment Date" then
-                Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Type, "No.", "Variant Code", "Location Code", "Shipment Date"));
+        if xSalesLine_PT."Shipment Date" <> SalesLine_PT."Shipment Date" then
+            SalesLine_PT.Validate(SalesLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
     end;
 
     [Scope('OnPrem')]
@@ -733,8 +719,7 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 10.09.2019
         // Get() Gross Sales Price for Variant Code
-        with SalesLine_PT do
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Type, "No.", "Variant Code", "Location Code", "Shipment Date"));
+        SalesLine_PT.Validate(SalesLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"));
     end;
 
     [Scope('OnPrem')]
@@ -744,8 +729,7 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 10.09.2019
         // Get() Gross Sales Price for standard items without variants
-        with SalesLine_PT do
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Type, "No.", "Variant Code", "Location Code", "Shipment Date"))
+        SalesLine_PT.Validate(SalesLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(SalesLine_PT.Type, SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", SalesLine_PT."Shipment Date"))
     end;
 
     [Scope('OnPrem')]
@@ -755,11 +739,10 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 11.09.2019
         // DIM of Location
-        with SalesLine_PT do
-            SalesLine_PT.CreateDim(
-              DimMgt_LC.TypeToTableID3(Type), "No.",
-              Database::Job, "Job No.",
-              Database::"Responsibility Center", "Responsibility Center");
+        SalesLine_PT.CreateDim(
+              DimMgt_LC.TypeToTableID3(SalesLine_PT.Type), SalesLine_PT."No.",
+              Database::Job, SalesLine_PT."Job No.",
+              Database::"Responsibility Center", SalesLine_PT."Responsibility Center");
 
     end;
 
@@ -768,9 +751,8 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 11.09.2019
         // Set "Amount (LCY)" to zero if amount/quantity is zero (#745).
-        with SalesLine_PT do
-            if Amount = 0 then
-                "Amount (LCY)" := 0;
+        if SalesLine_PT.Amount = 0 then
+            SalesLine_PT."Amount (LCY)" := 0;
     end;
 
     [Scope('OnPrem')]
@@ -783,25 +765,24 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 11.09.2019
         // Calculate "Amount (LCY)"
-        with SalesLine_PT do begin
-            // instead of: SalesHeader.GetDate()
-            SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-            if SalesHeader_LT."Posting Date" <> 0D then
-                Date_L := SalesHeader_LT."Posting Date"
-            else
-                Date_L := WorkDate();
+        // instead of: SalesHeader.GetDate()
+        SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+        if SalesHeader_LT."Posting Date" <> 0D then
+            Date_L := SalesHeader_LT."Posting Date"
+        else
+            Date_L := WorkDate();
 
-            Currency_LT.InitRoundingPrecision();
-            if SalesHeader_LT."Currency Code" <> '' then begin
-                "Amount (LCY)" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, "Currency Code", Amount,
-                  SalesHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision");
-                "Inv. Discount Amount (LCY)" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, "Currency Code", "Inv. Discount Amount",
-                  SalesHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision");
-            end else begin
-                "Amount (LCY)" := Round(Amount, Currency_LT."Amount Rounding Precision");
-                "Inv. Discount Amount (LCY)" := Round("Inv. Discount Amount", Currency_LT."Amount Rounding Precision");
-            end;
+        Currency_LT.InitRoundingPrecision();
+        if SalesHeader_LT."Currency Code" <> '' then begin
+            SalesLine_PT."Amount (LCY)" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, SalesLine_PT."Currency Code", SalesLine_PT.Amount,
+              SalesHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision");
+            SalesLine_PT."Inv. Discount Amount (LCY)" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, SalesLine_PT."Currency Code", SalesLine_PT."Inv. Discount Amount",
+              SalesHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision");
+        end else begin
+            SalesLine_PT."Amount (LCY)" := Round(SalesLine_PT.Amount, Currency_LT."Amount Rounding Precision");
+            SalesLine_PT."Inv. Discount Amount (LCY)" := Round(SalesLine_PT."Inv. Discount Amount", Currency_LT."Amount Rounding Precision");
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -817,32 +798,30 @@ codeunit 5079401 "Sales Line Functions"
         // beterna SKe 11.09.2019
         // Update "Canceled Amount (LCY)"
         // aus Sales Line
-        with SalesLine_PT do begin
-            if not Canceled then
-                exit;
+        if not SalesLine_PT.Canceled then
+            exit;
+        // instead of: SalesHeader.GetDate()
+        SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+        if SalesHeader_LT."Posting Date" <> 0D then
+            Date_L := SalesHeader_LT."Posting Date"
+        else
+            Date_L := WorkDate();
 
-            // instead of: SalesHeader.GetDate()
-            SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-            if SalesHeader_LT."Posting Date" <> 0D then
-                Date_L := SalesHeader_LT."Posting Date"
-            else
-                Date_L := WorkDate();
+        DiscountAmount_L := Round(Round(SalesLine_PT."Canceled Quantity" * SalesLine_PT."Unit Price", Currency_LT."Amount Rounding Precision")
+        *
+          SalesLine_PT."Line Discount %" / 100, Currency_LT."Amount Rounding Precision");
 
-            DiscountAmount_L := Round(Round(SalesLine_PT."Canceled Quantity" * SalesLine_PT."Unit Price", Currency_LT."Amount Rounding Precision")
-            *
-              SalesLine_PT."Line Discount %" / 100, Currency_LT."Amount Rounding Precision");
+        LineAmount_L := Round(SalesLine_PT."Canceled Quantity" * SalesLine_PT."Unit Price", Currency_LT."Amount Rounding Precision") -
+          DiscountAmount_L;
 
-            LineAmount_L := Round(SalesLine_PT."Canceled Quantity" * SalesLine_PT."Unit Price", Currency_LT."Amount Rounding Precision") -
-              DiscountAmount_L;
+        Currency_LT.InitRoundingPrecision();
 
-            Currency_LT.InitRoundingPrecision();
+        if SalesHeader_LT."Currency Code" <> '' then
+            SalesLine_PT."Canceled Amount (LCY)" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, SalesLine_PT."Currency Code", LineAmount_L,
+              SalesHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision")
+        else
+            SalesLine_PT."Canceled Amount (LCY)" := Round(LineAmount_L, Currency_LT."Amount Rounding Precision");
 
-            if SalesHeader_LT."Currency Code" <> '' then
-                SalesLine_PT."Canceled Amount (LCY)" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, "Currency Code", LineAmount_L,
-                  SalesHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision")
-            else
-                SalesLine_PT."Canceled Amount (LCY)" := Round(LineAmount_L, Currency_LT."Amount Rounding Precision");
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -856,26 +835,25 @@ codeunit 5079401 "Sales Line Functions"
         // beterna SKe 11.09.2019
         // Calculate "Canceled Amount (LCY)"
         // aus Sales Line
-        with SalesLineSave_PT do begin
-            // instead of: SalesHeader.GetDate()
-            SalesHeader_LT.Get(SalesLineSave_PT."Document Type", SalesLineSave_PT."Document No.");
-            if SalesHeader_LT."Posting Date" <> 0D then
-                Date_L := SalesHeader_LT."Posting Date"
-            else
-                Date_L := WorkDate();
+        // instead of: SalesHeader.GetDate()
+        SalesHeader_LT.Get(SalesLineSave_PT."Document Type", SalesLineSave_PT."Document No.");
+        if SalesHeader_LT."Posting Date" <> 0D then
+            Date_L := SalesHeader_LT."Posting Date"
+        else
+            Date_L := WorkDate();
 
-            if SalesLineSave_PT.Quantity <> 0 then begin
-                Currency_LT.InitRoundingPrecision();
-                if SalesHeader_LT."Currency Code" <> '' then
-                    exit(Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, "Currency Code", (SalesLineSave_PT."Line Amount" /
-                      SalesLineSave_PT.Quantity) * SalesLineSave_PT."Canceled Quantity", SalesHeader_LT."Currency Factor"),
-                      Currency_LT."Amount Rounding Precision"))
-                else
-                    exit(Round((SalesLineSave_PT."Line Amount" / SalesLineSave_PT.Quantity) * SalesLineSave_PT."Canceled Quantity",
-                      Currency_LT."Amount Rounding Precision"));
-            end else
-                exit(0);
-        end;
+        if SalesLineSave_PT.Quantity <> 0 then begin
+            Currency_LT.InitRoundingPrecision();
+            if SalesHeader_LT."Currency Code" <> '' then
+                exit(Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(Date_L, SalesLineSave_PT."Currency Code", (SalesLineSave_PT."Line Amount" /
+                  SalesLineSave_PT.Quantity) * SalesLineSave_PT."Canceled Quantity", SalesHeader_LT."Currency Factor"),
+                  Currency_LT."Amount Rounding Precision"))
+            else
+                exit(Round((SalesLineSave_PT."Line Amount" / SalesLineSave_PT.Quantity) * SalesLineSave_PT."Canceled Quantity",
+                  Currency_LT."Amount Rounding Precision"));
+        end else
+            exit(0);
+
     end;
 
     [Scope('OnPrem')]
@@ -941,11 +919,10 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 17.09.2019
         // Set block order quantity
-        with SalesLine_PT do begin
-            SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-            if SalesHeader_LT."Block Order" then
-                "Block Order Quantity" := Quantity;
-        end;
+        SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+        if SalesHeader_LT."Block Order" then
+            SalesLine_PT."Block Order Quantity" := SalesLine_PT.Quantity;
+
     end;
 
     [Scope('OnPrem')]
@@ -956,62 +933,59 @@ codeunit 5079401 "Sales Line Functions"
         Item_LT: Record Item;
     begin
         // Get() Size Run, Size, Colour, Item Variant for given attributes
-        with SalesLine_PT do begin
-            if not (SalesLine_PT.Type = SalesLine_PT.Type::Item) then
-                exit;
+        if not (SalesLine_PT.Type = SalesLine_PT.Type::Item) then
+            exit;
 
-            if SalesLine_PT."No." = '' then
-                exit;
+        if SalesLine_PT."No." = '' then
+            exit;
 
-            if "Ident Numbers Type" = "Ident Numbers Type"::Default then
-                exit;
+        if SalesLine_PT."Ident Numbers Type" = SalesLine_PT."Ident Numbers Type"::Default then
+            exit;
 
-            case true of
-                CalledByFieldNo_P in [SalesLine_PT.FieldNo("Variant Code"), SalesLine_PT.FieldNo("EAN-Code")]:
-                    if SalesLine_PT."Variant Code" <> '' then begin
-                        ItemVariant_LT.Get(SalesLine_PT."No.", SalesLine_PT."Variant Code");
-                        SalesLine_PT."Size Run" := ItemVariant_LT."Size Run";
-                        SalesLine_PT.Size := ItemVariant_LT.Size;
-                        SalesLine_PT.Colour := ItemVariant_LT.Colour;
-                        SalesLine_PT.Validate("Size Run");
-                        SalesLine_PT.Validate(Size);
-                        SalesLine_PT.Validate(Colour);
-                    end else begin
-                        SalesLine_PT.Validate("Size Run", '');
-                        SalesLine_PT.Validate(Size, '');
-                        SalesLine_PT.Validate(Colour, '');
-                    end;
-                (CalledByFieldNo_P = SalesLine_PT.FieldNo("Size Run")) or
-                (CalledByFieldNo_P = SalesLine_PT.FieldNo(Size)) or
-                (CalledByFieldNo_P = SalesLine_PT.FieldNo(Colour)):
-                    begin
-                        if (SalesLine_PT."Size Run" <> '') and (SalesLine_PT.Size <> '') and (SalesLine_PT.Colour <> '') then begin
-                            GetItemVariant_FN(ItemVariant_LT, SalesLine_PT."No.", SalesLine_PT."Size Run", SalesLine_PT.Size,
-                              SalesLine_PT.Colour, true);
-                            if ItemVariant_LT.Code <> SalesLine_PT."Variant Code" then
-                                SalesLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+        case true of
+            CalledByFieldNo_P in [SalesLine_PT.FieldNo("Variant Code"), SalesLine_PT.FieldNo("EAN-Code")]:
+                if SalesLine_PT."Variant Code" <> '' then begin
+                    ItemVariant_LT.Get(SalesLine_PT."No.", SalesLine_PT."Variant Code");
+                    SalesLine_PT."Size Run" := ItemVariant_LT."Size Run";
+                    SalesLine_PT.Size := ItemVariant_LT.Size;
+                    SalesLine_PT.Colour := ItemVariant_LT.Colour;
+                    SalesLine_PT.Validate("Size Run");
+                    SalesLine_PT.Validate(Size);
+                    SalesLine_PT.Validate(Colour);
+                end else begin
+                    SalesLine_PT.Validate("Size Run", '');
+                    SalesLine_PT.Validate(Size, '');
+                    SalesLine_PT.Validate(Colour, '');
+                end;
+            (CalledByFieldNo_P = SalesLine_PT.FieldNo("Size Run")) or
+            (CalledByFieldNo_P = SalesLine_PT.FieldNo(Size)) or
+            (CalledByFieldNo_P = SalesLine_PT.FieldNo(Colour)):
+                begin
+                    if (SalesLine_PT."Size Run" <> '') and (SalesLine_PT.Size <> '') and (SalesLine_PT.Colour <> '') then begin
+                        GetItemVariant_FN(ItemVariant_LT, SalesLine_PT."No.", SalesLine_PT."Size Run", SalesLine_PT.Size,
+                          SalesLine_PT.Colour, true);
+                        if ItemVariant_LT.Code <> SalesLine_PT."Variant Code" then
+                            SalesLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+                    end else
+                        if SalesLine_PT."Variant Code" <> '' then
+                            SalesLine_PT.Validate("Variant Code", '');
+
+                    SalesLine_PT.UpdateUnitPrice(CalledByFieldNo_P);
+
+                    if CalledByFieldNo_P = SalesLine_PT.FieldNo(Colour) then
+                        if SalesLine_PT.Colour <> '' then begin
+                            ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT.Colour);
+                            SalesLine_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
                         end else
-                            if SalesLine_PT."Variant Code" <> '' then
-                                SalesLine_PT.Validate("Variant Code", '');
-
-                        UpdateUnitPrice(CalledByFieldNo_P);
-
-                        if CalledByFieldNo_P = SalesLine_PT.FieldNo(Colour) then
-                            if SalesLine_PT.Colour <> '' then begin
-                                ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT.Colour);
-                                SalesLine_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
-                            end else
-                                SalesLine_PT."Colour Description" := '';
-                    end;
-            end;
-
-            // beterna SFI 09.07.18 Check if item is assigned to order season
-            CheckSeasonInSalesLine(SalesLine_PT, true);
-
-            // beterna MTH 27.07.18 Set weight fields for item/item variant #1158
-            Item_LT.Get(SalesLine_PT."No.");
-            GetWeights_FN(SalesLine_PT, Item_LT);
+                            SalesLine_PT."Colour Description" := '';
+                end;
         end;
+        // beterna SFI 09.07.18 Check if item is assigned to order season
+        CheckSeasonInSalesLine(SalesLine_PT, true);
+        // beterna MTH 27.07.18 Set weight fields for item/item variant #1158
+        Item_LT.Get(SalesLine_PT."No.");
+        GetWeights_FN(SalesLine_PT, Item_LT);
+
     end;
 
     [Scope('OnPrem')]
@@ -1019,12 +993,11 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 17.09.2019
         // Set EAN code for item variant
-        with SalesLine_PT do begin
-            if "Variant Code" <> xSalesLine_PT."Variant Code" then
-                "EAN-Code" := '';
+        if SalesLine_PT."Variant Code" <> xSalesLine_PT."Variant Code" then
+            SalesLine_PT."EAN-Code" := '';
 
-            GetEAN_FN(SalesLine_PT);
-        end;
+        GetEAN_FN(SalesLine_PT);
+
     end;
 
     [Scope('OnPrem')]
@@ -1032,16 +1005,15 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 18.09.2019
         // Calc FN outstanding amount fields
-        with SalesLine_PT do
-            if Quantity = 0 then begin
-                "Net Outstanding Amount" := 0;
-                "Net Outstanding Amount (LCY)" := 0;
-            end else
-                Validate(
-                  "Net Outstanding Amount",
-                  Round(
-                    Amount * "Outstanding Quantity" / Quantity,
-                    Currency_PT."Amount Rounding Precision"));
+        if SalesLine_PT.Quantity = 0 then begin
+            SalesLine_PT."Net Outstanding Amount" := 0;
+            SalesLine_PT."Net Outstanding Amount (LCY)" := 0;
+        end else
+            SalesLine_PT.Validate(
+              SalesLine_PT."Net Outstanding Amount",
+              Round(
+                SalesLine_PT.Amount * SalesLine_PT."Outstanding Quantity" / SalesLine_PT.Quantity,
+                Currency_PT."Amount Rounding Precision"));
     end;
 
     [Scope('OnPrem')]
@@ -1049,26 +1021,24 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 18.09.2019
         // Copy attributes from item
-        with SalesLine_PT do begin
-            Season := Item_PT.Season;
-            Validate("Ident Numbers Type", Item_PT."Ident Numbers Type");
-            "No. 2" := Item_PT."No. 2";
-            "Label Price (LCY)" := Item_PT."Label Price (LCY)";
-            Brand := Item_PT.Brand;
-            Division := Item_PT.Division;
-            "Main Waregroup" := Item_PT."Main Waregroup";
-            FDim1 := Item_PT.FDim1;
-            FDim2 := Item_PT.FDim2;
-            FDim3 := Item_PT.FDim3;
-            FDim4 := Item_PT.FDim4;
-            FDim5 := Item_PT.FDim5;
-            FDim6 := Item_PT.FDim6;
-            FDim7 := Item_PT.FDim7;
-            FDim8 := Item_PT.FDim8;
-            FDim9 := Item_PT.FDim9;
-            FDim10 := Item_PT.FDim10;
-            // GetEAN_FN(SalesLine_PT); #todo obsolete bc of variant code OnValidate()
-        end;
+        SalesLine_PT.Season := Item_PT.Season;
+        SalesLine_PT.Validate(SalesLine_PT."Ident Numbers Type", Item_PT."Ident Numbers Type");
+        SalesLine_PT."No. 2" := Item_PT."No. 2";
+        SalesLine_PT."Label Price (LCY)" := Item_PT."Label Price (LCY)";
+        SalesLine_PT.Brand := Item_PT.Brand;
+        SalesLine_PT.Division := Item_PT.Division;
+        SalesLine_PT."Main Waregroup" := Item_PT."Main Waregroup";
+        SalesLine_PT.FDim1 := Item_PT.FDim1;
+        SalesLine_PT.FDim2 := Item_PT.FDim2;
+        SalesLine_PT.FDim3 := Item_PT.FDim3;
+        SalesLine_PT.FDim4 := Item_PT.FDim4;
+        SalesLine_PT.FDim5 := Item_PT.FDim5;
+        SalesLine_PT.FDim6 := Item_PT.FDim6;
+        SalesLine_PT.FDim7 := Item_PT.FDim7;
+        SalesLine_PT.FDim8 := Item_PT.FDim8;
+        SalesLine_PT.FDim9 := Item_PT.FDim9;
+        SalesLine_PT.FDim10 := Item_PT.FDim10;
+
     end;
 
     [Scope('OnPrem')]
@@ -1079,10 +1049,9 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 18.09.2019
         // Set inner company fields
-        with SalesLine_PT do begin
-            SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-            InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(SalesHeader_LT, SalesLine_PT, 1);
-        end;
+        SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+        InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(SalesHeader_LT, SalesLine_PT, 1);
+
     end;
 
     [Scope('OnPrem')]
@@ -1090,12 +1059,11 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 18.09.2019
         // Get() unit price for sales return order from last posted invoice
-        with SalesLine_PT do begin
-            IsHandled_P := false;
-            if ("Document Type" = "Document Type"::"Return Order") and ("Variant Code" <> '') then
-                if FindLastInvoicePrice_FN(SalesLine_PT) then
-                    IsHandled_P := true;
-        end;
+        IsHandled_P := false;
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Return Order") and (SalesLine_PT."Variant Code" <> '') then
+            if FindLastInvoicePrice_FN(SalesLine_PT) then
+                IsHandled_P := true;
+
     end;
 
     [Scope('OnPrem')]
@@ -1103,13 +1071,12 @@ codeunit 5079401 "Sales Line Functions"
     begin
         // beterna SKe 19.09.2019
         // Set "whole discount" and skip discount finding
-        with SalesLine_PT do begin
-            IsHandled_P := false;
-            if (SalesHeader_PT."Whole Discount %" <> 0) and ("Price from Sls. Inv. No." = '') then begin
-                "Line Discount %" := SalesHeader_PT."Whole Discount %";
-                IsHandled_P := true;
-            end;
+        IsHandled_P := false;
+        if (SalesHeader_PT."Whole Discount %" <> 0) and (SalesLine_PT."Price from Sls. Inv. No." = '') then begin
+            SalesLine_PT."Line Discount %" := SalesHeader_PT."Whole Discount %";
+            IsHandled_P := true;
         end;
+
     end;
 
     [Scope('OnPrem')]

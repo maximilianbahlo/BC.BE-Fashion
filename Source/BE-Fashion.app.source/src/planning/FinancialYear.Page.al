@@ -1,5 +1,7 @@
 page 5138648 "Financial Year"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Financial Year';
     PageType = List;
     SourceTable = "Financial Year";

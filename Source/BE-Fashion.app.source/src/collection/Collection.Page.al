@@ -1,5 +1,7 @@
 page 5138726 Collection
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Collection';
     PageType = ListPlus;
     SourceTable = "Collection Header";

@@ -257,7 +257,7 @@ table 5232710 "Order Proposal Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Order Proposal Line"."Replenishment Qty." WHERE("Order Proposal No." = FIELD("No."),
+            CalcFormula = Sum("Order Proposal Line"."Replenishment Qty." WHERE("Order Proposal No." = FIELD("No."),
                                                                                 Sum = CONST(false)));
             Caption = 'Replenishment Qty.';
             DecimalPlaces = 0 : 5;
@@ -325,17 +325,16 @@ table 5232710 "Order Proposal Header"
         OrderProposalHeader_LT: Record "Order Proposal Header";
     begin
         OrderProposalHeader_LT := Rec;
-        with OrderProposalHeader_LT do begin
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField("Order Proposal Nos.");
+        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."Order Proposal Nos.", OldOrderProposalHeader_PT."No. Series", OrderProposalHeader_LT."No. Series") then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Order Proposal Nos.");
-            if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."Order Proposal Nos.", OldOrderProposalHeader_PT."No. Series", "No. Series") then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField("Order Proposal Nos.");
-                NoSeriesMgt_GC.SetSeries("No.");
-                Rec := OrderProposalHeader_LT;
-                exit(true);
-            end;
+            NoSeriesMgt_GC.SetSeries(OrderProposalHeader_LT."No.");
+            Rec := OrderProposalHeader_LT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

@@ -1,5 +1,7 @@
 report 5079353 "Stocktaking Item Cat/Season"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/StocktakingItemCatSeason.rdlc';
     Caption = 'Stocktaking Item Cat/Season';

@@ -1,5 +1,7 @@
 page 5407749 "Item Cost Tracing"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Item Cost Tracing';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -308,66 +310,63 @@ page 5407749 "Item Cost Tracing"
         IndirCostAmountActual: Decimal;
         IndirCostAmountExpected: Decimal;
     begin
-        with TempAvgCostCalcOverview do begin
-            TempAvgCostCalcOverview2.Copy(TempAvgCostCalcOverview, true);
+        TempAvgCostCalcOverview2.Copy(TempAvgCostCalcOverview, true);
 
-            if not TempAvgCostCalcOverview2.FindLast() then
-                TempAvgCostCalcOverview2."Entry No." := 0;
+        if not TempAvgCostCalcOverview2.FindLast() then
+            TempAvgCostCalcOverview2."Entry No." := 0;
 
-            Init();
-            "Entry No." := TempAvgCostCalcOverview2."Entry No." + 10000;
-            Level := NewLevel;
+        TempAvgCostCalcOverview.Init();
+        TempAvgCostCalcOverview."Entry No." := TempAvgCostCalcOverview2."Entry No." + 10000;
+        TempAvgCostCalcOverview.Level := NewLevel;
 
-            "Item Ledger Entry No." := ItemLedgEntry."Entry No.";
-            "Item No." := ItemLedgEntry."Item No.";
-            "Location Code" := ItemLedgEntry."Location Code";
-            "Variant Code" := ItemLedgEntry."Variant Code";
-            "Posting Date" := ItemLedgEntry."Posting Date";
+        TempAvgCostCalcOverview."Item Ledger Entry No." := ItemLedgEntry."Entry No.";
+        TempAvgCostCalcOverview."Item No." := ItemLedgEntry."Item No.";
+        TempAvgCostCalcOverview."Location Code" := ItemLedgEntry."Location Code";
+        TempAvgCostCalcOverview."Variant Code" := ItemLedgEntry."Variant Code";
+        TempAvgCostCalcOverview."Posting Date" := ItemLedgEntry."Posting Date";
 
-            Quantity := ItemLedgEntry.Quantity;
-            "Traced Quantity" := ItemLedgEntry."Invoiced Quantity";
+        TempAvgCostCalcOverview.Quantity := ItemLedgEntry.Quantity;
+        TempAvgCostCalcOverview."Traced Quantity" := ItemLedgEntry."Invoiced Quantity";
 
-            if "Traced Quantity" = 0 then
-                "Traced Quantity" := ItemLedgEntry.Quantity;
+        if TempAvgCostCalcOverview."Traced Quantity" = 0 then
+            TempAvgCostCalcOverview."Traced Quantity" := ItemLedgEntry.Quantity;
 
-            ItemLedgEntry.CalcFields("Cost Amount (Actual)", "Cost Amount (Expected)");
-            "Cost Amount (Actual)" := ItemLedgEntry."Cost Amount (Actual)";
-            "Cost Amount (Expected)" := ItemLedgEntry."Cost Amount (Expected)";
+        ItemLedgEntry.CalcFields("Cost Amount (Actual)", "Cost Amount (Expected)");
+        TempAvgCostCalcOverview."Cost Amount (Actual)" := ItemLedgEntry."Cost Amount (Actual)";
+        TempAvgCostCalcOverview."Cost Amount (Expected)" := ItemLedgEntry."Cost Amount (Expected)";
+        //IF (Quantity <> "Traced Quantity") AND CollectItemLedgEntryInChain(ItemLedgEntry,TempPrevItemLedgEntry) THEN BEGIN
+        //  TotalCostAmountActual := 0;
+        //  TotalCostAmountExpected := 0;
+        //  TotalQuantity := 0;
+        //
+        //  IF TempPrevItemLedgEntry.FINDSET THEN
+        //    REPEAT
+        //      GetCostAmount(TempPrevItemLedgEntry,CostAmountActual,CostAmountExpected,IndirCostAmountActual,IndirCostAmountExpected);
+        //      TotalQuantity := TotalQuantity + TempPrevItemLedgEntry.Quantity;
+        //      TotalCostAmountActual := TotalCostAmountActual + CostAmountActual;
+        //      TotalCostAmountExpected := TotalCostAmountExpected + CostAmountExpected;
+        //      TotalIndirCostAmountActual := TotalIndirCostAmountActual + IndirCostAmountActual;
+        //      TotalIndirCostAmountExpected := TotalIndirCostAmountExpected + IndirCostAmountExpected;
+        //    UNTIL TempPrevItemLedgEntry.Next() = 0;
+        //
+        //  "Traced Cost Amount (Actual)" := TotalCostAmountActual / TotalQuantity * "Traced Quantity";
+        //  "Traced Cost Amount (Expected)" := TotalCostAmountExpected / TotalQuantity * "Traced Quantity";
+        //  "Traced Ind. Cost Amt. (Act.)" := TotalIndirCostAmountActual / TotalQuantity * "Traced Quantity";
+        //  "Traced Ind. Cost Amt. (Exp.)" := TotalIndirCostAmountExpected / TotalQuantity * "Traced Quantity";
+        //END ELSE BEGIN
+        GetCostAmount(ItemLedgEntry, CostAmountActual, CostAmountExpected, IndirCostAmountActual, IndirCostAmountExpected);
+        TempAvgCostCalcOverview."Traced Cost Amount (Actual)" := CostAmountActual / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."Traced Quantity";
+        TempAvgCostCalcOverview."Traced Cost Amount (Expected)" := CostAmountExpected / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."Traced Quantity";
+        TempAvgCostCalcOverview."Traced Ind. Cost Amt. (Act.)" := IndirCostAmountActual / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."Traced Quantity";
+        TempAvgCostCalcOverview."Traced Ind. Cost Amt. (Exp.)" := IndirCostAmountExpected / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."Traced Quantity";
+        //END;
+        TempAvgCostCalcOverview."Entry Type" := ItemLedgEntry."Entry Type";
+        TempAvgCostCalcOverview."Document Type" := ItemLedgEntry."Document Type";
+        TempAvgCostCalcOverview."Document No." := ItemLedgEntry."Document No.";
+        TempAvgCostCalcOverview."Document Line No." := ItemLedgEntry."Document Line No.";
 
-            //IF (Quantity <> "Traced Quantity") AND CollectItemLedgEntryInChain(ItemLedgEntry,TempPrevItemLedgEntry) THEN BEGIN
-            //  TotalCostAmountActual := 0;
-            //  TotalCostAmountExpected := 0;
-            //  TotalQuantity := 0;
-            //
-            //  IF TempPrevItemLedgEntry.FINDSET THEN
-            //    REPEAT
-            //      GetCostAmount(TempPrevItemLedgEntry,CostAmountActual,CostAmountExpected,IndirCostAmountActual,IndirCostAmountExpected);
-            //      TotalQuantity := TotalQuantity + TempPrevItemLedgEntry.Quantity;
-            //      TotalCostAmountActual := TotalCostAmountActual + CostAmountActual;
-            //      TotalCostAmountExpected := TotalCostAmountExpected + CostAmountExpected;
-            //      TotalIndirCostAmountActual := TotalIndirCostAmountActual + IndirCostAmountActual;
-            //      TotalIndirCostAmountExpected := TotalIndirCostAmountExpected + IndirCostAmountExpected;
-            //    UNTIL TempPrevItemLedgEntry.Next() = 0;
-            //
-            //  "Traced Cost Amount (Actual)" := TotalCostAmountActual / TotalQuantity * "Traced Quantity";
-            //  "Traced Cost Amount (Expected)" := TotalCostAmountExpected / TotalQuantity * "Traced Quantity";
-            //  "Traced Ind. Cost Amt. (Act.)" := TotalIndirCostAmountActual / TotalQuantity * "Traced Quantity";
-            //  "Traced Ind. Cost Amt. (Exp.)" := TotalIndirCostAmountExpected / TotalQuantity * "Traced Quantity";
-            //END ELSE BEGIN
-            GetCostAmount(ItemLedgEntry, CostAmountActual, CostAmountExpected, IndirCostAmountActual, IndirCostAmountExpected);
-            "Traced Cost Amount (Actual)" := CostAmountActual / ItemLedgEntry.Quantity * "Traced Quantity";
-            "Traced Cost Amount (Expected)" := CostAmountExpected / ItemLedgEntry.Quantity * "Traced Quantity";
-            "Traced Ind. Cost Amt. (Act.)" := IndirCostAmountActual / ItemLedgEntry.Quantity * "Traced Quantity";
-            "Traced Ind. Cost Amt. (Exp.)" := IndirCostAmountExpected / ItemLedgEntry.Quantity * "Traced Quantity";
-            //END;
+        TempAvgCostCalcOverview.Insert();
 
-            "Entry Type" := ItemLedgEntry."Entry Type";
-            "Document Type" := ItemLedgEntry."Document Type";
-            "Document No." := ItemLedgEntry."Document No.";
-            "Document Line No." := ItemLedgEntry."Document Line No.";
-
-            Insert();
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -436,44 +435,43 @@ page 5407749 "Item Cost Tracing"
         ItemApplnEntry: Record "Item Application Entry";
         ReturnValue: Boolean;
     begin
-        with ItemLedgEntry do begin
-            ReturnValue := false;
+        ReturnValue := false;
 
-            if Positive then begin
-                ItemApplnEntry.Reset();
-                ItemApplnEntry.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.", "Cost Application");
-                ItemApplnEntry.SetRange("Inbound Item Entry No.", "Entry No.");
-                ItemApplnEntry.SetFilter("Outbound Item Entry No.", '<>%1&<>%2', "Entry No.", 0);
-                ItemApplnEntry.SetRange("Item Ledger Entry No.", "Entry No.");
-                if ItemApplnEntry.Find('-') then begin
-                    ReturnValue := true;
-                    repeat
-                        ItemLedgEntry.Get(ItemApplnEntry."Outbound Item Entry No.");
-                        ToItemLedgEntry := ItemLedgEntry;
-                        ToItemLedgEntry."Invoiced Quantity" := -ItemApplnEntry.Quantity;
-                        if ItemApplnEntry."Transferred-from Entry No." <> 0 then
-                            ToItemLedgEntry."Applies-to Entry" := ItemApplnEntry."Transferred-from Entry No.";
-                        ToItemLedgEntry.Insert();
-                    until ItemApplnEntry.Next() = 0;
-                end;
-            end else begin
-                ItemApplnEntry.Reset();
-                ItemApplnEntry.SetCurrentKey("Outbound Item Entry No.", "Item Ledger Entry No.", "Cost Application");
-                ItemApplnEntry.SetRange("Outbound Item Entry No.", "Entry No.");
-                ItemApplnEntry.SetRange("Item Ledger Entry No.", "Entry No.");
-                if "Applies-to Entry" <> 0 then
-                    ItemApplnEntry.SetRange("Inbound Item Entry No.", "Applies-to Entry");
-                if ItemApplnEntry.Find('-') then begin
-                    ReturnValue := true;
-                    repeat
-                        ItemLedgEntry.Get(ItemApplnEntry."Inbound Item Entry No.");
-                        ToItemLedgEntry := ItemLedgEntry;
-                        ToItemLedgEntry."Invoiced Quantity" := -ItemApplnEntry.Quantity;
-                        ToItemLedgEntry.Insert();
-                    until ItemApplnEntry.Next() = 0;
-                end;
+        if ItemLedgEntry.Positive then begin
+            ItemApplnEntry.Reset();
+            ItemApplnEntry.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.", "Cost Application");
+            ItemApplnEntry.SetRange("Inbound Item Entry No.", ItemLedgEntry."Entry No.");
+            ItemApplnEntry.SetFilter("Outbound Item Entry No.", '<>%1&<>%2', ItemLedgEntry."Entry No.", 0);
+            ItemApplnEntry.SetRange("Item Ledger Entry No.", ItemLedgEntry."Entry No.");
+            if ItemApplnEntry.Find('-') then begin
+                ReturnValue := true;
+                repeat
+                    ItemLedgEntry.Get(ItemApplnEntry."Outbound Item Entry No.");
+                    ToItemLedgEntry := ItemLedgEntry;
+                    ToItemLedgEntry."Invoiced Quantity" := -ItemApplnEntry.Quantity;
+                    if ItemApplnEntry."Transferred-from Entry No." <> 0 then
+                        ToItemLedgEntry."Applies-to Entry" := ItemApplnEntry."Transferred-from Entry No.";
+                    ToItemLedgEntry.Insert();
+                until ItemApplnEntry.Next() = 0;
+            end;
+        end else begin
+            ItemApplnEntry.Reset();
+            ItemApplnEntry.SetCurrentKey("Outbound Item Entry No.", "Item Ledger Entry No.", "Cost Application");
+            ItemApplnEntry.SetRange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
+            ItemApplnEntry.SetRange("Item Ledger Entry No.", ItemLedgEntry."Entry No.");
+            if ItemLedgEntry."Applies-to Entry" <> 0 then
+                ItemApplnEntry.SetRange("Inbound Item Entry No.", ItemLedgEntry."Applies-to Entry");
+            if ItemApplnEntry.Find('-') then begin
+                ReturnValue := true;
+                repeat
+                    ItemLedgEntry.Get(ItemApplnEntry."Inbound Item Entry No.");
+                    ToItemLedgEntry := ItemLedgEntry;
+                    ToItemLedgEntry."Invoiced Quantity" := -ItemApplnEntry.Quantity;
+                    ToItemLedgEntry.Insert();
+                until ItemApplnEntry.Next() = 0;
             end;
         end;
+
 
         exit(ReturnValue);
     end;

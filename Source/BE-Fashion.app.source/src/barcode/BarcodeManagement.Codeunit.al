@@ -1297,8 +1297,8 @@ codeunit 5407858 "Barcode Management"
         BarcodeHelper_PTT.Insert();
 
         BarcodeHelper_PTT.Init();
-        BarcodeHelper_PTT.CharA := '.';
-        BarcodeHelper_PTT.CharB := '.';
+        BarcodeHelper_PTT.CharA := '!';
+        BarcodeHelper_PTT.CharB := '!';
         BarcodeHelper_PTT.CharC := '01';
         BarcodeHelper_PTT.Value := '01';
         BarcodeHelper_PTT.Encoding := '11001101100';

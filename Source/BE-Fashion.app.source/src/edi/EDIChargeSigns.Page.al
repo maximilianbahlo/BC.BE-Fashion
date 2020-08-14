@@ -1,5 +1,7 @@
 page 5407788 "EDI Charge Signs"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Charge Signs';
     PageType = List;
     SourceTable = "EDI Charge Sign ";

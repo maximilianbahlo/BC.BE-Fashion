@@ -1,5 +1,7 @@
 report 5079463 "EAN Import Protocol"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/EANImportProtocol.rdlc';
     Caption = 'EAN Import Protocol';

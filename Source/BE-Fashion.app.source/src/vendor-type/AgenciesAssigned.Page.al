@@ -2,6 +2,8 @@ page 5407792 "Agencies Assigned"
 {
     // beterna FD 09.03.17  - #867 New object
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Agencies Assigned';
     PageType = List;
     SourceTable = "Agencies Assigned";

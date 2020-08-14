@@ -1,5 +1,7 @@
 page 5407675 "Transport Medium"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Transport Medium';
     PageType = List;
     SourceTable = "Transport Medium";

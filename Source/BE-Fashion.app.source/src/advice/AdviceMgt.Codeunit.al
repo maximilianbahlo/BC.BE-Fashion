@@ -273,8 +273,7 @@ codeunit 5079203 "Advice Mgt."
             WhseRequest_LT."Source Type" := Database::"Advice Line";
             WhseRequest_LT."Source Subtype" := 0;
             WhseRequest_LT."Source No." := AdviceHeader_PT."No.";
-            // WhseRequest_LT."Source Document" := WhseRequest_LT."Source Document"::Advice;
-            WhseRequest_LT."Source Document FN" := WhseRequest_LT."Source Document FN"::Advice;
+            WhseRequest_LT."Source Document" := WhseRequest_LT."Source Document"::Advice;
             WhseRequest_LT."Shipment Method Code" := '';
             WhseRequest_LT."Document Status" := WhseRequest_LT."Document Status"::Released;
             WhseRequest_LT."Location Code" := AdviceHeader_PT."Target Location Code";
@@ -1050,28 +1049,45 @@ codeunit 5079203 "Advice Mgt."
         OnAfterFinishAdvice(AdviceHeader_PT);
     end;
 
-
-    [Scope('OnPrem')]
     procedure CreateWhsReceiptFromAdviceOrder(AdviceHeader_PT: Record "Advice Header"; AskConfirm_P: Boolean)
     var
+        QstCreateWhseRec: Label 'Would you like to create a whs. receipt for Advice %1?';
+        ErrCancelledByUser: Label 'Canceled from User.';
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
+        WarehouseRequest_LT: Record "Warehouse Request";
+        WhsReceiptCreated_L: Boolean;
+        GetSourceAdvices_LR: Report "Get Source Advices";
         GetSourceDocInboundFunc_LC: Codeunit "Get Source Doc. Inbound Func.";
-        CreateWHSReceiptQst: Label 'Would you like to create a whs. receipt for Advice %1?', Comment = '%1';
-        CancelledFromUserErr: Label 'Canceled from User.';
+        WarehouseReceipt_LP: Page "Warehouse Receipt";
+        AdviceLine_LT: Record "Advice Line";
+        WhseReceiptCreated_L: Boolean;
+        WhseRqst_LT: Record "Warehouse Request";
     begin
-        if AskConfirm_P then
-            if not Confirm(StrSubstNo(CreateWHSReceiptQst, AdviceHeader_PT."No.")) then
-                Error(CancelledFromUserErr);
+        if AskConfirm_P then begin
+            if not Confirm(StrSubstNo(QstCreateWhseRec, AdviceHeader_PT."No.")) then
+                Error(ErrCancelledByUser);
+        end;
 
-        if AskConfirm_P then
-            // beterna CLI 25.07.19...
-            // GetSourceDocInbound_LC.CreateFromAdvice(AdviceHeader_PT)
-            GetSourceDocInboundFunc_LC.CreateFromAdvice_FN(AdviceHeader_PT)
-        // ...beterna CLI 25.07.19
-        else
-            // beterna CLI 25.07.19...
-            // GetSourceDocInbound_LC.CreateFromAdviceHideDialog(AdviceHeader_PT);
-            GetSourceDocInboundFunc_LC.CreateFromAdviceHideDialog_FN(AdviceHeader_PT);
-        // ...beterna CLI 25.07.19
+        FindWarehouseRequestForAdvice_FN(WhseRqst_LT, AdviceHeader_PT);
+
+        if WhseRqst_LT.IsEmpty then
+            WhseReceiptCreated_L := false;
+
+        Clear(GetSourceAdvices_LR);
+        GetSourceAdvices_LR.UseRequestPage(false);
+        GetSourceAdvices_LR.SetTableView(WhseRqst_LT);
+        GetSourceAdvices_LR.SetHideDialog(true);
+        GetSourceAdvices_LR.RunModal();
+        WhseReceiptCreated_L := true;
+
+        if AskConfirm_P then begin
+            GetSourceAdvices_LR.ShowReceiptDialog;
+            if WhseReceiptCreated_L then begin
+                GetSourceAdvices_LR.GetLastReceiptHeader(WarehouseReceiptHeader_LT);
+                PAGE.Run(PAGE::"Warehouse Receipt", WarehouseReceiptHeader_LT);
+            end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -1257,6 +1273,39 @@ codeunit 5079203 "Advice Mgt."
             exit(true);
 
         exit(false);
+    end;
+
+    local procedure FindWarehouseRequestForAdvice_FN(var WhseRqst_PT: Record "Warehouse Request"; AdviceHeader_PT: Record "Advice Header")
+    begin
+        with AdviceHeader_PT do begin
+            TestField(Status, Status::Created);
+            WhseRqst_PT.SetRange(Type, WhseRqst_PT.Type::Inbound);
+            WhseRqst_PT.SetRange("Source Type", DATABASE::"Advice Line");
+            WhseRqst_PT.SetRange("Source Subtype", 0);
+            WhseRqst_PT.SetRange("Source No.", "No.");
+            WhseRqst_PT.SetRange("Document Status", WhseRqst_PT."Document Status"::Released);
+            GetRequireReceiveRqst_FN(WhseRqst_PT);
+        end;
+    end;
+
+    local procedure GetRequireReceiveRqst_FN(var WhseRqst_PT: Record "Warehouse Request")
+    var
+        Location_LT: Record Location;
+        LocationCode_L: Text;
+    begin
+        // beterna CLI 25.07.19 aus COD5751
+        if WhseRqst_PT.FindSet then begin
+            repeat
+                if Location_LT.RequireReceive(WhseRqst_PT."Location Code") then
+                    LocationCode_L += WhseRqst_PT."Location Code" + '|';
+            until WhseRqst_PT.Next = 0;
+            if LocationCode_L <> '' then begin
+                LocationCode_L := CopyStr(LocationCode_L, 1, StrLen(LocationCode_L) - 1);
+                if LocationCode_L[1] = '|' then
+                    LocationCode_L := '''''' + LocationCode_L;
+            end;
+            WhseRqst_PT.SetFilter("Location Code", LocationCode_L);
+        end;
     end;
 
     [IntegrationEvent(false, false)]

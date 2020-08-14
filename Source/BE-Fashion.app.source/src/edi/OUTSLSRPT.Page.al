@@ -1,5 +1,7 @@
 page 5079424 "OUT SLSRPT"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT SLSRPT';
     DeleteAllowed = false;
     Editable = false;

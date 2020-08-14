@@ -1,5 +1,6 @@
 page 5079240 "Price Class"
 {
+    ApplicationArea = All;
     Caption = 'Price Class';
     DataCaptionFields = "Code";
     PageType = List;

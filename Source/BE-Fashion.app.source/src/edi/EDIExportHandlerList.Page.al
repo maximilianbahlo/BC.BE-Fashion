@@ -1,5 +1,7 @@
 page 5407768 "EDI Export Handler List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Export Handler List';
     DeleteAllowed = false;
     Editable = false;

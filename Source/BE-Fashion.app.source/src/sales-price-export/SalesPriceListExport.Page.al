@@ -2,6 +2,7 @@ page 5079304 "Sales Price List Export"
 {
     // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
 
+    ApplicationArea = All;
     Caption = 'Sales Price List';
     Editable = false;
     PageType = List;

@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 page 5138692 "Admeasurement Scale Line"
 {
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
@@ -16,19 +17,19 @@ page 5138692 "Admeasurement Scale Line"
             {
                 FreezeColumn = Tolerance;
                 ShowCaption = false;
-                field("Admeasurement Code"; "Admeasurement Code")
+                field("Admeasurement Code"; Rec."Admeasurement Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Admeasurement Code.';
                     Width = 5;
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                     Width = 20;
                 }
-                field(Tolerance; Tolerance)
+                field(Tolerance; Rec.Tolerance)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tolerance.';
@@ -36,7 +37,7 @@ page 5138692 "Admeasurement Scale Line"
                     DecimalPlaces = 0 : 2;
                     Width = 5;
                 }
-                field("1"; "1")
+                field("1"; Rec."1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 1.';
@@ -47,7 +48,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("2"; "2")
+                field("2"; Rec."2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 2.';
@@ -56,7 +57,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("3"; "3")
+                field("3"; Rec."3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 3.';
@@ -65,7 +66,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("4"; "4")
+                field("4"; Rec."4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 4.';
@@ -74,7 +75,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("5"; "5")
+                field("5"; Rec."5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 5.';
@@ -83,7 +84,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("6"; "6")
+                field("6"; Rec."6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 6.';
@@ -92,7 +93,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("7"; "7")
+                field("7"; Rec."7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 7.';
@@ -101,7 +102,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("8"; "8")
+                field("8"; Rec."8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 8.';
@@ -110,7 +111,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("9"; "9")
+                field("9"; Rec."9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 9.';
@@ -119,7 +120,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("10"; "10")
+                field("10"; Rec."10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 10.';
@@ -128,7 +129,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("11"; "11")
+                field("11"; Rec."11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 11.';
@@ -137,7 +138,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("12"; "12")
+                field("12"; Rec."12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 12.';
@@ -146,7 +147,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("13"; "13")
+                field("13"; Rec."13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 13.';
@@ -155,7 +156,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("14"; "14")
+                field("14"; Rec."14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 14.';
@@ -164,7 +165,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("15"; "15")
+                field("15"; Rec."15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 15.';
@@ -173,7 +174,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("16"; "16")
+                field("16"; Rec."16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 16.';
@@ -182,7 +183,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("17"; "17")
+                field("17"; Rec."17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 17.';
@@ -191,7 +192,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("18"; "18")
+                field("18"; Rec."18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 18.';
@@ -200,7 +201,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("19"; "19")
+                field("19"; Rec."19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 19.';
@@ -209,7 +210,7 @@ page 5138692 "Admeasurement Scale Line"
                     //DecimalPlaces = 1:2;
                     Width = 5;
                 }
-                field("20"; "20")
+                field("20"; Rec."20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the 20.';
@@ -231,7 +232,7 @@ page 5138692 "Admeasurement Scale Line"
         AdmScaleLine_LT: Record "Admeasurement Scale Line";
     begin
         AdmScaleLine_LT.Reset();
-        AdmScaleLine_LT.SetRange("Document No.", "Document No.");  // beterna FD 21.06.17
+        AdmScaleLine_LT.SetRange("Document No.", Rec."Document No.");  // beterna FD 21.06.17
         AdmScaleLine_LT.SetRange("Line Type", AdmScaleLine_LT."Line Type"::Size);
         if AdmScaleLine_LT.Find('-') then
             ShowSize(AdmScaleLine_LT)
@@ -242,7 +243,7 @@ page 5138692 "Admeasurement Scale Line"
         AdmScaleLine_LT: Record "Admeasurement Scale Line";
     begin
         AdmScaleLine_LT.Reset();
-        AdmScaleLine_LT.SetRange("Document No.", GetFilter("Document No."));  // beterna FD 21.06.17
+        AdmScaleLine_LT.SetRange("Document No.", Rec.GetFilter("Document No."));  // beterna FD 21.06.17
         AdmScaleLine_LT.SetRange("Line Type", AdmScaleLine_LT."Line Type"::Size);
         if AdmScaleLine_LT.Find('-') then
             ShowSize(AdmScaleLine_LT)
@@ -287,4 +288,6 @@ page 5138692 "Admeasurement Scale Line"
         exit(SizeCaption[FieldNo_P]);
     end;
 }
+
+//#pragma implicitwith restore
 

@@ -1,5 +1,7 @@
 report 5138646 "Component Usage"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ComponentUsage.rdlc';
     Caption = 'Component Usage';

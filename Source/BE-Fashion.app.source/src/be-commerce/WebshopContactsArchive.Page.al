@@ -2,6 +2,8 @@ page 5407610 "Webshop Contacts Archive"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Contacts Archive';
     CardPageID = "Webshop Contact Archive";
     PageType = List;

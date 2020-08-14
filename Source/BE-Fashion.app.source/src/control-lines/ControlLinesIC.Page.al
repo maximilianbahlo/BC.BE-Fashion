@@ -2,6 +2,7 @@ page 5232709 "Control Lines IC"
 {
     // #347 BEDAV FL 01.12.16 - Objekt NEU
 
+    ApplicationArea = All;
     Caption = 'Control Lines IC';
     Editable = false;
     PageType = List;

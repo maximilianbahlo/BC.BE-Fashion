@@ -5,6 +5,7 @@ page 5407520 "Item Search"
     // BEDAV CLI 17.12.15 OnLookUp-Trigger angepasst
     // beterna KWE 22.07.2019 - Action5079248() Aufruf angepasst
 
+    ApplicationArea = All;
     Caption = 'Item Search';
     DataCaptionExpression = ItemSearchLbl;
     DeleteAllowed = false;

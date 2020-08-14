@@ -3,6 +3,8 @@ page 5407558 "Webshop Item Card"
     // BE.Commerce
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Item Card';
     PageType = Card;
     RefreshOnActivate = true;

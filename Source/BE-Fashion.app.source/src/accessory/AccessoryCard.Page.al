@@ -2,6 +2,8 @@ page 5138721 "Accessory Card"
 {
     // BEDAV DAN 15.04.2014 Anpassung für FDOC
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Accessory';
     PageType = ListPlus;
     SourceTable = Accessories;

@@ -2,6 +2,7 @@ page 5407573 "Webshop Change Queue"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Change Queue';
     DeleteAllowed = false;
     Editable = false;

@@ -1,5 +1,6 @@
 page 5138698 "Price Level"
 {
+    ApplicationArea = All;
     Caption = 'Price Level';
     PageType = List;
     SourceTable = "Price Level";

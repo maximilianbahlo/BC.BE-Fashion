@@ -2,6 +2,8 @@ page 5232644 "Replenishment Statistic"
 {
     // Fashion NOS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Replenishment Statistic';
     DeleteAllowed = false;
     Editable = false;

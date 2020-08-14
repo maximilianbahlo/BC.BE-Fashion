@@ -69,37 +69,36 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB38
-        with PurchaseHeader_PT do begin
-            case "Discount Type" of
-                "Discount Type"::Addition:
-                    "Total Discount %" := "1. Discount %" +
-                                        "2. Discount %" +
-                                        "3. Discount %" +
-                                        "4. Discount %" +
-                                        "5. Discount %";
+        case PurchaseHeader_PT."Discount Type" of
+            PurchaseHeader_PT."Discount Type"::Addition:
+                PurchaseHeader_PT."Total Discount %" := PurchaseHeader_PT."1. Discount %" +
+                                    PurchaseHeader_PT."2. Discount %" +
+                                    PurchaseHeader_PT."3. Discount %" +
+                                    PurchaseHeader_PT."4. Discount %" +
+                                    PurchaseHeader_PT."5. Discount %";
 
-                "Discount Type"::"Chain Discount":
-                    "Total Discount %" := (1 - (1 - "1. Discount %" / 100) *
-                                             (1 - "2. Discount %" / 100) *
-                                             (1 - "3. Discount %" / 100) *
-                                             (1 - "4. Discount %" / 100) *
-                                             (1 - "5. Discount %" / 100)
-                                              ) * 100;
-            end;
-
-            PurchaseLine_LT.Reset();
-            PurchaseLine_LT.SetRange("Document Type", "Document Type");
-            PurchaseLine_LT.SetRange("Document No.", "No.");
-            PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-            if PurchaseLine_LT.Find('-') then
-                if Confirm(UpdatePurchaseLinesQst, true) then
-                    repeat
-                        PurchaseLine_LT.Validate("Line Discount %", "Total Discount %");
-                        PurchaseLine_LT.Modify();
-                    until PurchaseLine_LT.Next() = 0
-                else
-                    Error(DiscardChangesErr);
+            PurchaseHeader_PT."Discount Type"::"Chain Discount":
+                PurchaseHeader_PT."Total Discount %" := (1 - (1 - PurchaseHeader_PT."1. Discount %" / 100) *
+                                         (1 - PurchaseHeader_PT."2. Discount %" / 100) *
+                                         (1 - PurchaseHeader_PT."3. Discount %" / 100) *
+                                         (1 - PurchaseHeader_PT."4. Discount %" / 100) *
+                                         (1 - PurchaseHeader_PT."5. Discount %" / 100)
+                                          ) * 100;
         end;
+
+        PurchaseLine_LT.Reset();
+        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+        PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
+        if PurchaseLine_LT.Find('-') then
+            if Confirm(UpdatePurchaseLinesQst, true) then
+                repeat
+                    PurchaseLine_LT.Validate("Line Discount %", PurchaseHeader_PT."Total Discount %");
+                    PurchaseLine_LT.Modify();
+                until PurchaseLine_LT.Next() = 0
+            else
+                Error(DiscardChangesErr);
+
     end;
 
     [Scope('OnPrem')]
@@ -111,27 +110,26 @@ codeunit 5079402 "Purchase Header Functions"
         // beterna KWE 06.08.2019
         // Reset consignment invoice entries
         // Orig: TAB38 Purchase Header
-        with PurchaseHeader_PT do begin
-            if not (("Document Type" = "Document Type"::Invoice) and ("Purchase Type" = "Purchase Type"::"Consigned Goods")) then
-                exit;
+        if not ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (PurchaseHeader_PT."Purchase Type" = PurchaseHeader_PT."Purchase Type"::"Consigned Goods")) then
+            exit;
 
-            ConsiInvEntries_LT.Reset();
-            ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document Type", "Document Type");
-            ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document No.", "No.");
-            if ConsiInvEntries_LT.Find('-') then
-                repeat
-                    ItemLedgEntries_LT.Get(ConsiInvEntries_LT."Item Ledger Entry No.");
-                    if ItemLedgEntries_LT."Consign. Invoice Qty." <= ConsiInvEntries_LT."Consigm. Invoice Qty." then
-                        ItemLedgEntries_LT."Consign. Invoice Qty." :=
-                          ItemLedgEntries_LT."Consign. Invoice Qty." - ConsiInvEntries_LT."Consigm. Invoice Qty."
-                    else
-                        ItemLedgEntries_LT."Consign. Invoice Qty." := 0;
-                    if (ItemLedgEntries_LT.Quantity + ItemLedgEntries_LT."Consign. Invoice Qty." <> 0) then
-                        ItemLedgEntries_LT."Consignment Done" := false;
-                    ItemLedgEntries_LT.Modify();
-                    ConsiInvEntries_LT.Delete();
-                until ConsiInvEntries_LT.Next() = 0;
-        end;
+        ConsiInvEntries_LT.Reset();
+        ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document Type", PurchaseHeader_PT."Document Type");
+        ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document No.", PurchaseHeader_PT."No.");
+        if ConsiInvEntries_LT.Find('-') then
+            repeat
+                ItemLedgEntries_LT.Get(ConsiInvEntries_LT."Item Ledger Entry No.");
+                if ItemLedgEntries_LT."Consign. Invoice Qty." <= ConsiInvEntries_LT."Consigm. Invoice Qty." then
+                    ItemLedgEntries_LT."Consign. Invoice Qty." :=
+                      ItemLedgEntries_LT."Consign. Invoice Qty." - ConsiInvEntries_LT."Consigm. Invoice Qty."
+                else
+                    ItemLedgEntries_LT."Consign. Invoice Qty." := 0;
+                if (ItemLedgEntries_LT.Quantity + ItemLedgEntries_LT."Consign. Invoice Qty." <> 0) then
+                    ItemLedgEntries_LT."Consignment Done" := false;
+                ItemLedgEntries_LT.Modify();
+                ConsiInvEntries_LT.Delete();
+            until ConsiInvEntries_LT.Next() = 0;
+
     end;
 
     [Scope('OnPrem')]
@@ -141,32 +139,31 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB38
-        with PurchaseHeader_PT do
-            case FieldNo_P of
-                FieldNo("Expected Receipt Date"):
-                    if Format("Lead Time Calculation") <> '' then
-                        Validate("Shipment Date Ex Work", CalcDate('-' + Format("Lead Time Calculation"), "Expected Receipt Date"))
-                    else
-                        if ("Shipment Date Ex Work" = 0D) or
-                           ("Expected Receipt Date" < "Shipment Date Ex Work")
-                        then
-                            Validate("Shipment Date Ex Work", "Expected Receipt Date");
-                FieldNo("Lead Time Calculation"), FieldNo("Shipment Date Ex Work"):
-                    if Format("Lead Time Calculation") <> '' then begin
-                        if "Shipment Date Ex Work" <> 0D then
-                            Validate("Expected Receipt Date", CalcDate("Lead Time Calculation", "Shipment Date Ex Work"));
-                        if ("Shipment Date Ex Work" = 0D) and
-                           ("Expected Receipt Date" <> 0D)
-                        then begin
-                            LeadTimeCalc_L := '-' + Format("Lead Time Calculation");
-                            Validate("Shipment Date Ex Work", CalcDate(LeadTimeCalc_L, "Expected Receipt Date"));
-                        end;
-                    end else
-                        if ("Shipment Date Ex Work" > "Expected Receipt Date") or
-                           ("Expected Receipt Date" = 0D)
-                        then
-                            Validate("Expected Receipt Date", "Shipment Date Ex Work");
-            end;
+        case FieldNo_P of
+            PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Expected Receipt Date"):
+                if Format(PurchaseHeader_PT."Lead Time Calculation") <> '' then
+                    PurchaseHeader_PT.Validate(PurchaseHeader_PT."Shipment Date Ex Work", CalcDate('-' + Format(PurchaseHeader_PT."Lead Time Calculation"), PurchaseHeader_PT."Expected Receipt Date"))
+                else
+                    if (PurchaseHeader_PT."Shipment Date Ex Work" = 0D) or
+                       (PurchaseHeader_PT."Expected Receipt Date" < PurchaseHeader_PT."Shipment Date Ex Work")
+                    then
+                        PurchaseHeader_PT.Validate(PurchaseHeader_PT."Shipment Date Ex Work", PurchaseHeader_PT."Expected Receipt Date");
+            PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Lead Time Calculation"), PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Shipment Date Ex Work"):
+                if Format(PurchaseHeader_PT."Lead Time Calculation") <> '' then begin
+                    if PurchaseHeader_PT."Shipment Date Ex Work" <> 0D then
+                        PurchaseHeader_PT.Validate(PurchaseHeader_PT."Expected Receipt Date", CalcDate(PurchaseHeader_PT."Lead Time Calculation", PurchaseHeader_PT."Shipment Date Ex Work"));
+                    if (PurchaseHeader_PT."Shipment Date Ex Work" = 0D) and
+                       (PurchaseHeader_PT."Expected Receipt Date" <> 0D)
+                    then begin
+                        LeadTimeCalc_L := '-' + Format(PurchaseHeader_PT."Lead Time Calculation");
+                        PurchaseHeader_PT.Validate(PurchaseHeader_PT."Shipment Date Ex Work", CalcDate(LeadTimeCalc_L, PurchaseHeader_PT."Expected Receipt Date"));
+                    end;
+                end else
+                    if (PurchaseHeader_PT."Shipment Date Ex Work" > PurchaseHeader_PT."Expected Receipt Date") or
+                       (PurchaseHeader_PT."Expected Receipt Date" = 0D)
+                    then
+                        PurchaseHeader_PT.Validate(PurchaseHeader_PT."Expected Receipt Date", PurchaseHeader_PT."Shipment Date Ex Work");
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -174,15 +171,14 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB38
-        with PurchaseHeader_PT do begin
-            if "Total Outst. Quantity Items" > 0 then
-                if "Expected Receipt Date" < WorkDate() then
-                    exit('Attention')
-                else
-                    if "Expected Receipt Date" < (WorkDate() + 10) then
-                        exit('AttentionAccent');
-            exit('Standard');
-        end;
+        if PurchaseHeader_PT."Total Outst. Quantity Items" > 0 then
+            if PurchaseHeader_PT."Expected Receipt Date" < WorkDate() then
+                exit('Attention')
+            else
+                if PurchaseHeader_PT."Expected Receipt Date" < (WorkDate() + 10) then
+                    exit('AttentionAccent');
+        exit('Standard');
+
     end;
 
     [Scope('OnPrem')]
@@ -231,17 +227,16 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" Payment Terms Code - OnValidate().
-        with PurchaseHeader_PT do
-            if "Valuta Date" <> 0D then
-                DueDateCalcStartingDate_L := "Valuta Date"
-            else
-                if "Document Type" = "Document Type"::Order then
-                    if "Expected Receipt Date" <> 0D then
-                        DueDateCalcStartingDate_L := "Expected Receipt Date"
-                    else
-                        DueDateCalcStartingDate_L := "Document Date"
+        if PurchaseHeader_PT."Valuta Date" <> 0D then
+            DueDateCalcStartingDate_L := PurchaseHeader_PT."Valuta Date"
+        else
+            if PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order then
+                if PurchaseHeader_PT."Expected Receipt Date" <> 0D then
+                    DueDateCalcStartingDate_L := PurchaseHeader_PT."Expected Receipt Date"
                 else
-                    DueDateCalcStartingDate_L := "Document Date";
+                    DueDateCalcStartingDate_L := PurchaseHeader_PT."Document Date"
+            else
+                DueDateCalcStartingDate_L := PurchaseHeader_PT."Document Date";
     end;
 
     [Scope('OnPrem')]
@@ -249,14 +244,13 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" Expected Receipt Date - OnValidate().
-        with PurchaseHeader_PT do begin
-            if "Document Type" = "Document Type"::Order then
-                Validate("Valuta Days");
-            if (CurrFieldNo_P = FieldNo("Expected Receipt Date")) and
-            ("Expected Receipt Date" <> 0D) and (Format("Lead Time Calculation") <> '')
-            then
-                CalcLeadTime_FN(PurchaseHeader_PT, FieldNo("Expected Receipt Date"));
-        end;
+        if PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order then
+            PurchaseHeader_PT.Validate(PurchaseHeader_PT."Valuta Days");
+        if (CurrFieldNo_P = PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Expected Receipt Date")) and
+        (PurchaseHeader_PT."Expected Receipt Date" <> 0D) and (Format(PurchaseHeader_PT."Lead Time Calculation") <> '')
+        then
+            CalcLeadTime_FN(PurchaseHeader_PT, PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Expected Receipt Date"));
+
     end;
 
     [Scope('OnPrem')]
@@ -264,9 +258,8 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" Lead Time Calculation - OnValidate().
-        with PurchaseHeader_PT do
-            if (CurrFieldNo_P = FieldNo("Lead Time Calculation")) and (Format("Lead Time Calculation") <> '') then
-                CalcLeadTime_FN(PurchaseHeader_PT, FieldNo("Lead Time Calculation"));
+        if (CurrFieldNo_P = PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Lead Time Calculation")) and (Format(PurchaseHeader_PT."Lead Time Calculation") <> '') then
+            CalcLeadTime_FN(PurchaseHeader_PT, PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Lead Time Calculation"));
     end;
 
     [Scope('OnPrem')]
@@ -274,9 +267,8 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" Document Date - OnValidate().
-        with PurchaseHeader_PT do
-            if "Document Type" <> "Document Type"::Order then
-                Validate("Valuta Days");
+        if PurchaseHeader_PT."Document Type" <> PurchaseHeader_PT."Document Type"::Order then
+            PurchaseHeader_PT.Validate(PurchaseHeader_PT."Valuta Days");
     end;
 
     [Scope('OnPrem')]
@@ -284,38 +276,37 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" UpdatePurchLinesByFieldNo().
-        with PurchHeader_PT do
-            case ChangedFieldNo_P of
-                FieldNo("Location Code"):
-                    PurchLine_PT.Validate("Location Code", "Location Code");
-                FieldNo("Purchaser Code"):
-                    PurchLine_PT.Validate("Purchaser Code", "Purchaser Code");
-                FieldNo("Due Date"):
-                    PurchLine_PT.Validate("Due Date", "Due Date");
-                FieldNo("Campaign No."):
-                    PurchLine_PT.Validate("Campaign No.", "Campaign No.");
-                FieldNo("Order Type (fix)"):
-                    PurchLine_PT.Validate("Order Type (fix)", "Order Type (fix)");
-                FieldNo("Purchase Type"):
-                    PurchLine_PT.Validate("Purchase Type", "Purchase Type");
-                FieldNo("Order Season"):
-                    PurchLine_PT.Validate("Order Season", "Order Season");
-                FieldNo("Vendor Order No."):
-                    PurchLine_PT.Validate("Vendor Order No.", "Vendor Order No.");
-                FieldNo("Order Type (variable)"):
-                    PurchLine_PT.Validate("Order Type (variable)", "Order Type (variable)");
-                FieldNo("Shipment Date Ex Work"):
-                    PurchLine_PT.Validate("Shipment Date Ex Work", "Shipment Date Ex Work");
-                FieldNo("Agent No."):
-                    if (PurchLine_PT."Receipt No." = '') and (PurchLine_PT."Receipt Line No." = 0) and
-                        (PurchLine_PT."Return Shipment No." = '') and (PurchLine_PT."Return Shipment Line No." = 0)
-                    then
-                        PurchLine_PT.Validate("Agent No.", "Agent No.");
-                // beterna MTH 25.07.18...
-                FieldNo("Component Providing Date"):
-                    PurchLine_PT.Validate("Component Providing Date", "Component Providing Date");
-            // ...beterna MTH 25.07.18
-            end;
+        case ChangedFieldNo_P of
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Location Code"):
+                PurchLine_PT.Validate("Location Code", PurchHeader_PT."Location Code");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Purchaser Code"):
+                PurchLine_PT.Validate("Purchaser Code", PurchHeader_PT."Purchaser Code");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Due Date"):
+                PurchLine_PT.Validate("Due Date", PurchHeader_PT."Due Date");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Campaign No."):
+                PurchLine_PT.Validate("Campaign No.", PurchHeader_PT."Campaign No.");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Order Type (fix)"):
+                PurchLine_PT.Validate("Order Type (fix)", PurchHeader_PT."Order Type (fix)");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Purchase Type"):
+                PurchLine_PT.Validate("Purchase Type", PurchHeader_PT."Purchase Type");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Order Season"):
+                PurchLine_PT.Validate("Order Season", PurchHeader_PT."Order Season");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Vendor Order No."):
+                PurchLine_PT.Validate("Vendor Order No.", PurchHeader_PT."Vendor Order No.");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Order Type (variable)"):
+                PurchLine_PT.Validate("Order Type (variable)", PurchHeader_PT."Order Type (variable)");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Shipment Date Ex Work"):
+                PurchLine_PT.Validate("Shipment Date Ex Work", PurchHeader_PT."Shipment Date Ex Work");
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Agent No."):
+                if (PurchLine_PT."Receipt No." = '') and (PurchLine_PT."Receipt Line No." = 0) and
+                    (PurchLine_PT."Return Shipment No." = '') and (PurchLine_PT."Return Shipment Line No." = 0)
+                then
+                    PurchLine_PT.Validate("Agent No.", PurchHeader_PT."Agent No.");
+            // beterna MTH 25.07.18...
+            PurchHeader_PT.FieldNo(PurchHeader_PT."Component Providing Date"):
+                PurchLine_PT.Validate("Component Providing Date", PurchHeader_PT."Component Providing Date");
+        // ...beterna MTH 25.07.18
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -323,8 +314,7 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" Due Date - OnValidate().
-        with PurchaseHeader_PT do
-            UpdatePurchLines(FieldCaption("Due Date"), CurrFieldNo_P <> 0);
+        PurchaseHeader_PT.UpdatePurchLines(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Due Date"), CurrFieldNo_P <> 0);
     end;
 
     [Scope('OnPrem')]
@@ -332,10 +322,9 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" Vendor Order No. - OnValidate().
-        with PurchaseHeader_PT do begin
-            TestField(Status, Status::Open);
-            UpdatePurchLines(FieldCaption("Vendor Order No."), CurrFieldNo_P <> 0);
-        end;
+        PurchaseHeader_PT.TestField(PurchaseHeader_PT.Status, PurchaseHeader_PT.Status::Open);
+        PurchaseHeader_PT.UpdatePurchLines(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Vendor Order No."), CurrFieldNo_P <> 0);
+
     end;
 
     [Scope('OnPrem')]
@@ -343,8 +332,7 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" UpdateInboundWhseTime().
-        with PurchaseHeader_PT do
-            UpdatePurchLines(FieldCaption("Location Code"), CurrFieldNo_P <> 0);
+        PurchaseHeader_PT.UpdatePurchLines(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Location Code"), CurrFieldNo_P <> 0);
     end;
 
     [Scope('OnPrem')]
@@ -356,8 +344,7 @@ codeunit 5079402 "Purchase Header Functions"
         // Übernommen aus TAB38 "Purchase Header" Payment Terms Code - OnValidate().
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(PurchaseHeader_PT);
 
-        with PurchaseHeader_PT do
-            Validate("Due Date", DueDateCalcStartingDate_L);
+        PurchaseHeader_PT.Validate(PurchaseHeader_PT."Due Date", DueDateCalcStartingDate_L);
 
         IsHandled_P := true;
     end;
@@ -372,12 +359,11 @@ codeunit 5079402 "Purchase Header Functions"
         // Übernommen aus TAB38 "Purchase Header" Payment Terms Code - OnValidate().
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(PurchaseHeader_PT);
 
-        with PurchaseHeader_PT do begin
-            PaymentTerms_LT.Get("Payment Terms Code");
+        PaymentTerms_LT.Get(PurchaseHeader_PT."Payment Terms Code");
 
-            if DueDateCalcStartingDate_L <> 0D then
-                "Due Date" := CalcDate(PaymentTerms_LT."Due Date Calculation", DueDateCalcStartingDate_L);
-        end;
+        if DueDateCalcStartingDate_L <> 0D then
+            PurchaseHeader_PT."Due Date" := CalcDate(PaymentTerms_LT."Due Date Calculation", DueDateCalcStartingDate_L);
+
 
         IsHandled_P := true;
     end;
@@ -392,12 +378,11 @@ codeunit 5079402 "Purchase Header Functions"
         // Übernommen aus TAB38 "Purchase Header" Payment Terms Code - OnValidate().
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(PurchaseHeader_PT);
 
-        with PurchaseHeader_PT do begin
-            PaymentTerms_LT.Get("Payment Terms Code");
+        PaymentTerms_LT.Get(PurchaseHeader_PT."Payment Terms Code");
 
-            if DueDateCalcStartingDate_L <> 0D then
-                "Pmt. Discount Date" := CalcDate(PaymentTerms_LT."Discount Date Calculation", DueDateCalcStartingDate_L);
-        end;
+        if DueDateCalcStartingDate_L <> 0D then
+            PurchaseHeader_PT."Pmt. Discount Date" := CalcDate(PaymentTerms_LT."Discount Date Calculation", DueDateCalcStartingDate_L);
+
 
         IsHandled_P := true;
     end;
@@ -411,8 +396,7 @@ codeunit 5079402 "Purchase Header Functions"
         // Übernommen aus TAB38 "Purchase Header" Payment Terms Code - OnValidate().
         DueDateCalcStartingDate_L := CalcDueDateStartingDate_FN(PurchaseHeader_PT);
 
-        with PurchaseHeader_PT do
-            Validate("Due Date", DueDateCalcStartingDate_L);
+        PurchaseHeader_PT.Validate(PurchaseHeader_PT."Due Date", DueDateCalcStartingDate_L);
 
         IsHandled_P := true;
     end;
@@ -422,9 +406,8 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna SKe 04.09.2019
         // Set "Deleted manually"
-        with PurchaseHeader_PT do
-            if "Document Type" = "Document Type"::Order then
-                "Deleted manually" := true;
+        if PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order then
+            PurchaseHeader_PT."Deleted manually" := true;
     end;
 
     [Scope('OnPrem')]
@@ -432,9 +415,8 @@ codeunit 5079402 "Purchase Header Functions"
     begin
         // beterna SKe 20.09.2019
         // Set "Supplier Condition"
-        with PurchaseHeader_PT do
-            if Vendor_PT."Def. Condition" <> '' then
-                Validate("Supplier Condition", Vendor_PT."Def. Condition");
+        if Vendor_PT."Def. Condition" <> '' then
+            PurchaseHeader_PT.Validate(PurchaseHeader_PT."Supplier Condition", Vendor_PT."Def. Condition");
     end;
 
     [Scope('OnPrem')]
@@ -447,13 +429,12 @@ codeunit 5079402 "Purchase Header Functions"
         // beterna SKe 20.09.2019
         // Update Location Code to default return location
         IsHandled_P := false;
-        with PurchaseHeader_PT do begin
-            FashionSetupMgt_LC.GetFashionSetup(FashionSetup_LT);
-            if PurchaseHeader_PT.IsCreditDocType() and (FashionSetup_LT."Default Return Location" <> '') then begin
-                Validate("Location Code", UserSetupMgt_LC.GetLocation(1, FashionSetup_LT."Default Return Location", "Responsibility Center"));
-                IsHandled_P := true;
-            end;
+        FashionSetupMgt_LC.GetFashionSetup(FashionSetup_LT);
+        if PurchaseHeader_PT.IsCreditDocType() and (FashionSetup_LT."Default Return Location" <> '') then begin
+            PurchaseHeader_PT.Validate(PurchaseHeader_PT."Location Code", UserSetupMgt_LC.GetLocation(1, FashionSetup_LT."Default Return Location", PurchaseHeader_PT."Responsibility Center"));
+            IsHandled_P := true;
         end;
+
     end;
 
     [Scope('OnPrem')]

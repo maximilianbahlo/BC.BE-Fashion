@@ -4,6 +4,8 @@ page 5079344 "Washing Labels"
     // beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz
     // beterna KWE 25.04.19 - Code-Isolierung: OnInsertRecord - CreateBitmap() entfernt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Washing Labels';
     PageType = List;
     SourceTable = "Washing Labels";

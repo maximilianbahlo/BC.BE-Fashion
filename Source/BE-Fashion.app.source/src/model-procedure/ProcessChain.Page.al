@@ -1,5 +1,7 @@
 page 5232647 "Process Chain"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Process Chain';
     DataCaptionExpression = ProcessChainLbl;
     DeleteAllowed = false;

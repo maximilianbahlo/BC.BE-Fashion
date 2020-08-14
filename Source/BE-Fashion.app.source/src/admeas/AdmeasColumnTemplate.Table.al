@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138695 "Admeas. Column Template"
 {
     Caption = 'Admeas. Column Template';
@@ -47,4 +48,6 @@ table 5138695 "Admeas. Column Template"
         Error(RenameNotAllowedErr);
     end;
 }
+
+//#pragma implicitwith restore
 

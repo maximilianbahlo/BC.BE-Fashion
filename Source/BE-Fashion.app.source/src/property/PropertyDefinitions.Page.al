@@ -1,5 +1,6 @@
 page 5138714 "Property Definitions"
 {
+    ApplicationArea = All;
     Caption = 'Property Definitions';
     PageType = List;
     PopulateAllFields = true;

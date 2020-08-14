@@ -1,5 +1,7 @@
 page 5079269 "Whse. Additional Costs"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Whse. Additional Costs';
     PageType = List;

@@ -1,5 +1,6 @@
 page 5232650 "BE.Warehouse Setup"
 {
+    ApplicationArea = All;
     Caption = 'BE.Warehouse Setup';
     DeleteAllowed = false;
     InsertAllowed = false;

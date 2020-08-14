@@ -564,6 +564,88 @@ codeunit 92014 "FN Advice"
         until PostedWhseReceiptLine_LT.Next() = 0;
     end;
 
+    [Test]
+    [HandlerFunctions('AdviceCardConfirmHandler,WhseRecPageHandler,WhseRecCreatedMsgHandler')]
+    procedure CreateWhseReceiptFromAdvicePage()
+    var
+        AdviceHeader_LT: Record "Advice Header";
+        Location_LT: Record Location;
+        PurchaseHeader_LT: Record "Purchase Header";
+        Vendor_LT: Record Vendor;
+        WarehouseEmployee_LT: Record "Warehouse Employee";
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
+        FNPurchaseDocuments_LC: Codeunit "FN Purchase Documents";
+        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        PostedDocumentNo_L: Code[20];
+        Advice_LTP: TestPage Advice;
+    begin
+        // beterna SKe 10.08.2020
+        // [FEATURE] [Purchase] [Advice]
+        // [SCENARIO] Create a warehouse receipt from the advice card.
+
+        Initialize();
+
+        // [GIVEN] Create purchase order, post warehouse receipt and create advice
+        LibraryAdviceFN_GC.CreateVendorWithAdviceLocation(Vendor_LT);
+        Location_LT.Get(Vendor_LT."Location Code");
+
+        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, Vendor_LT."No.");
+        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
+        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate, false);
+        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+
+        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        WarehouseReceiptLine_LT.Reset();
+        WarehouseReceiptLine_LT.SetRange("Source No.", PurchaseHeader_LT."No.");
+        WarehouseReceiptLine_LT.FindSet();
+
+        WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_LT."No.");
+        WarehouseReceiptHeader_LT."Create Advice" := true;
+        WarehouseReceiptHeader_LT."Expected Receipt Date" := WorkDate();
+        WarehouseReceiptHeader_LT.Modify();
+        repeat
+            WarehouseReceiptLine_LT.Validate("Qty. to Receive", WarehouseReceiptLine_LT.Quantity);
+            WarehouseReceiptLine_LT.Modify();
+        until WarehouseReceiptLine_LT.Next() = 0;
+
+        FNPurchaseDocuments_LC.ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, false);
+
+        // Avis suchen
+        AdviceHeader_LT.Reset();
+        AdviceHeader_LT.SetRange("Whse. Receipt No.", WarehouseReceiptHeader_LT."No.");
+        AdviceHeader_LT.FindFirst();
+
+        // [WHEN] Call "Create Advice" on advice card
+        AdviceHeader_LT.FindLast();
+        AdviceHeader_LT.SetRecFilter();
+        Advice_LTP.OpenView();
+        Advice_LTP.GotoRecord(AdviceHeader_LT);
+        Advice_LTP."Create Whs. Receipt".Invoke();
+
+        // [THEN] Warehouse receipt must exist
+        WarehouseReceiptLine_LT.Reset();
+        WarehouseReceiptLine_LT.SetRange("Source No.", AdviceHeader_LT."No.");
+        Assert_GC.RecordIsNotEmpty(WarehouseReceiptLine_LT);
+    end;
+
+    [ConfirmHandler]
+    procedure AdviceCardConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true; // Create whse receipt
+    end;
+
+    [MessageHandler]
+    procedure WhseRecCreatedMsgHandler(Msg: Text[1024])
+    begin
+        ;
+    end;
+
+    [PageHandler]
+    procedure WhseRecPageHandler(var "Page": Page "Warehouse Receipt")
+    begin
+    end;
+
     local procedure EnableFNWhseEntryPosting()
     var
         BEWarehouseSetup_LT: Record "BE.Warehouse Setup";

@@ -18,11 +18,10 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
     procedure OnAfterInitNewWhseShptLine_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
-        with WhseShptLine_PT do begin
-            Validate("Item No.", SalesLine_PT."No.");
-            Validate("Variant Code", SalesLine_PT."Variant Code");
-            "EAN-Code" := SalesLine_PT."EAN-Code";
-        end;
+        WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", SalesLine_PT."No.");
+        WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", SalesLine_PT."Variant Code");
+        WhseShptLine_PT."EAN-Code" := SalesLine_PT."EAN-Code";
+
     end;
 
     [Scope('OnPrem')]
@@ -31,34 +30,31 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
         FashionSetup_LT: Record "Fashion Setup";
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
-        with WarehouseShipmentLine_PT do begin
-            FashionSetup_LT.Get();
-            if FashionSetup_LT."Init. Whse. Qty. to Ship" then
-                Validate("Qty. to Ship", 0);
-            FillWhseShpmtLineFields_FN(WarehouseShipmentLine_PT, SalesLine_PT);
-        end;
+        FashionSetup_LT.Get();
+        if FashionSetup_LT."Init. Whse. Qty. to Ship" then
+            WarehouseShipmentLine_PT.Validate(WarehouseShipmentLine_PT."Qty. to Ship", 0);
+        FillWhseShpmtLineFields_FN(WarehouseShipmentLine_PT, SalesLine_PT);
+
     end;
 
     [Scope('OnPrem')]
     procedure OnFromPurchLine2ShptLineOnAfterInitNewLine_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; PurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. FromPurchLine2ShptLine
-        with WhseShptLine_PT do begin
-            Validate("Item No.", PurchLine_PT."No.");
-            Validate("Variant Code", PurchLine_PT."Variant Code");
-            "EAN-Code" := PurchLine_PT."EAN-Code";
-        end;
+        WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", PurchLine_PT."No.");
+        WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", PurchLine_PT."Variant Code");
+        WhseShptLine_PT."EAN-Code" := PurchLine_PT."EAN-Code";
+
     end;
 
     [Scope('OnPrem')]
     procedure OnFromTransLine2ShptLineOnAfterInitNewLine_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; TransLine_PT: Record "Transfer Line")
     begin
         // beterna CLI 25.07.19 aus COD5750 Fkt. FromTransLine2ShptLine
-        with WhseShptLine_PT do begin
-            Validate("Item No.", TransLine_PT."Item No.");
-            Validate("Variant Code", TransLine_PT."Variant Code");
-            "EAN-Code" := TransLine_PT."EAN-Code";
-        end;
+        WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", TransLine_PT."Item No.");
+        WhseShptLine_PT.Validate(WhseShptLine_PT."Variant Code", TransLine_PT."Variant Code");
+        WhseShptLine_PT."EAN-Code" := TransLine_PT."EAN-Code";
+
     end;
 
     [Scope('OnPrem')]
@@ -89,8 +85,7 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
         // beterna KWE 26.08.2019
         // Übernommen aus TAB 7321 "Warehouse Shipment Line" Qty. to Ship (Base) - OnValidate().
 
-        with WarehouseShipmentLine_PT do
-            TestField("Qty. per Unit of Measure", 1);
+        WarehouseShipmentLine_PT.TestField(WarehouseShipmentLine_PT."Qty. per Unit of Measure", 1);
     end;
 
     [Scope('OnPrem')]
@@ -101,13 +96,12 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
         // beterna KWE 26.08.2019
         // Übernommen aus TAB 7321 "Warehouse Shipment Line" Variant Code - OnValidate().
 
-        with WarehouseShipmentLine_PT do
-            if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                Description := ItemVariant_LT.Description;
-                Validate(Colour, ItemVariant_LT.Colour);
-                "Size Run" := ItemVariant_LT."Size Run";
-                Validate(Size, ItemVariant_LT.Size);
-            end;
+        if ItemVariant_LT.Get(WarehouseShipmentLine_PT."Item No.", WarehouseShipmentLine_PT."Variant Code") then begin
+            WarehouseShipmentLine_PT.Description := ItemVariant_LT.Description;
+            WarehouseShipmentLine_PT.Validate(WarehouseShipmentLine_PT.Colour, ItemVariant_LT.Colour);
+            WarehouseShipmentLine_PT."Size Run" := ItemVariant_LT."Size Run";
+            WarehouseShipmentLine_PT.Validate(WarehouseShipmentLine_PT.Size, ItemVariant_LT.Size);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -224,6 +218,21 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
         PackageLine_LT.SetRange("Shipment Line No.", WhsShipLine_PT."Line No.");
         if not PackageLine_LT.IsEmpty() then
             PackageLine_LT.DeleteAll(true);
+    end;
+
+    procedure CreatePickDocFromWhseShpt_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; HideValidationDialog: Boolean; var IsHandled: Boolean)
+    var
+        WhseShipmentCreatePick: Report "Whse.-Shipment - Create Pick";
+    begin
+        // Call report with additional commit
+        IsHandled := true;
+        WhseShipmentCreatePick.SetWhseShipmentLine(WarehouseShipmentLine, WarehouseShipmentHeader);
+        WhseShipmentCreatePick.SetHideValidationDialog(HideValidationDialog);
+        WhseShipmentCreatePick.UseRequestPage(not HideValidationDialog);
+        Commit;  // Fashion
+        WhseShipmentCreatePick.RunModal;
+        WhseShipmentCreatePick.GetResultMessage;
+        Clear(WhseShipmentCreatePick);
     end;
 }
 

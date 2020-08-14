@@ -12,8 +12,7 @@ codeunit 5232586 "Purch. Rcpt. Line Functions"
     begin
         // beterna KWE 09.09.2019
         // Übernommen aus TAB121 "Purch. Rcpt. Line" Vendor Item No. - OnValidate().
-        with PurchRcptLine_PT do
-            "Vendor Item No." := UpperCase("Vendor Item No.");
+        PurchRcptLine_PT."Vendor Item No." := UpperCase(PurchRcptLine_PT."Vendor Item No.");
     end;
 
     [Scope('OnPrem')]
@@ -73,39 +72,21 @@ codeunit 5232586 "Purch. Rcpt. Line Functions"
 
         PurchInvHeader.Get(PurchLine."Document Type", PurchLine."Document No.");
 
-        with PurchRcptLine do begin
-            PostedWhseRcptLine_LT.Reset();
-            PostedWhseRcptLine_LT.SetCurrentKey("Posted Source No.", "Posting Date");
-            PostedWhseRcptLine_LT.SetRange("Posted Source No.", "Document No.");
-            PostedWhseRcptLine_LT.SetRange("Posted Source Document", PostedWhseRcptLine_LT."Posted Source Document"::"Posted Receipt");
-            if PostedWhseRcptLine_LT.FindFirst() then begin
-                if not PurchRcptLineFunctions_LC.PostedWhseRcptShown_FN(PostedWhseRcptLine_LT, PurchLine) then begin
-                    NewPurchLine_LT.Init();
-                    NewPurchLine_LT."Line No." := NextLineNo;
-                    NewPurchLine_LT."Document Type" := PurchLine."Document Type";
-                    NewPurchLine_LT."Document No." := PurchLine."Document No.";
-
-                    if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
-                        NewPurchLine_LT.Description := StrSubstNo(ReceiptNoDELbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date")
-                    else
-                        NewPurchLine_LT.Description := StrSubstNo(ReceiptNoLbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date");
-
-                    NewPurchLine_LT.Insert();
-                    NextLineNo := NextLineNo + 10000;
-
-                    PurchLine."Line No." := NextLineNo;
-                    NextLineNo := NextLineNo + 10000;
-                end;
-            end else begin
+        PostedWhseRcptLine_LT.Reset();
+        PostedWhseRcptLine_LT.SetCurrentKey("Posted Source No.", "Posting Date");
+        PostedWhseRcptLine_LT.SetRange("Posted Source No.", PurchRcptLine."Document No.");
+        PostedWhseRcptLine_LT.SetRange("Posted Source Document", PostedWhseRcptLine_LT."Posted Source Document"::"Posted Receipt");
+        if PostedWhseRcptLine_LT.FindFirst() then begin
+            if not PurchRcptLineFunctions_LC.PostedWhseRcptShown_FN(PostedWhseRcptLine_LT, PurchLine) then begin
                 NewPurchLine_LT.Init();
                 NewPurchLine_LT."Line No." := NextLineNo;
                 NewPurchLine_LT."Document Type" := PurchLine."Document Type";
                 NewPurchLine_LT."Document No." := PurchLine."Document No.";
 
                 if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
-                    NewPurchLine_LT.Description := StrSubstNo(ReceiptNoDELbl, "Document No.", "Posting Date")
+                    NewPurchLine_LT.Description := StrSubstNo(ReceiptNoDELbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date")
                 else
-                    NewPurchLine_LT.Description := StrSubstNo(ReceiptNoLbl, "Document No.", "Posting Date");
+                    NewPurchLine_LT.Description := StrSubstNo(ReceiptNoLbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date");
 
                 NewPurchLine_LT.Insert();
                 NextLineNo := NextLineNo + 10000;
@@ -113,7 +94,24 @@ codeunit 5232586 "Purch. Rcpt. Line Functions"
                 PurchLine."Line No." := NextLineNo;
                 NextLineNo := NextLineNo + 10000;
             end;
+        end else begin
+            NewPurchLine_LT.Init();
+            NewPurchLine_LT."Line No." := NextLineNo;
+            NewPurchLine_LT."Document Type" := PurchLine."Document Type";
+            NewPurchLine_LT."Document No." := PurchLine."Document No.";
+
+            if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
+                NewPurchLine_LT.Description := StrSubstNo(ReceiptNoDELbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date")
+            else
+                NewPurchLine_LT.Description := StrSubstNo(ReceiptNoLbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date");
+
+            NewPurchLine_LT.Insert();
+            NextLineNo := NextLineNo + 10000;
+
+            PurchLine."Line No." := NextLineNo;
+            NextLineNo := NextLineNo + 10000;
         end;
+
     end;
 
     procedure CalcDirectUnitCostAndLineDiscount(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line")
@@ -123,21 +121,20 @@ codeunit 5232586 "Purch. Rcpt. Line Functions"
     begin
         // beterna SKe 02.01.2020
         // use direct unit cost and line discount from pst. whse receipt instead of purch. order
-        with PurchRcptLine do begin
-            PurchReceiptLine_LT.Get("Document No.", "Line No.");
-            if PurchRcptLine."Whse. Receipt No." <> '' then begin
-                PostedWhseRcptLine2_LT.Reset();
-                PostedWhseRcptLine2_LT.SetCurrentKey("Posted Source No.");
-                PostedWhseRcptLine2_LT.SetRange("Posted Source No.", "Document No.");
-                PostedWhseRcptLine2_LT.SetRange("Whse. Receipt No.", PurchReceiptLine_LT."Whse. Receipt No.");
-                PostedWhseRcptLine2_LT.SetRange("Source No.", PurchReceiptLine_LT."Order No.");
-                PostedWhseRcptLine2_LT.SetRange("Source Line No.", PurchReceiptLine_LT."Order Line No.");
-                if PostedWhseRcptLine2_LT.FindFirst() then begin
-                    PurchLine.Validate("Direct Unit Cost", PostedWhseRcptLine2_LT."Direct Unit Cost");
-                    PurchLine.Validate("Line Discount %", PostedWhseRcptLine2_LT."Line Discount %");
-                end;
+        PurchReceiptLine_LT.Get(PurchRcptLine."Document No.", PurchRcptLine."Line No.");
+        if PurchRcptLine."Whse. Receipt No." <> '' then begin
+            PostedWhseRcptLine2_LT.Reset();
+            PostedWhseRcptLine2_LT.SetCurrentKey("Posted Source No.");
+            PostedWhseRcptLine2_LT.SetRange("Posted Source No.", PurchRcptLine."Document No.");
+            PostedWhseRcptLine2_LT.SetRange("Whse. Receipt No.", PurchReceiptLine_LT."Whse. Receipt No.");
+            PostedWhseRcptLine2_LT.SetRange("Source No.", PurchReceiptLine_LT."Order No.");
+            PostedWhseRcptLine2_LT.SetRange("Source Line No.", PurchReceiptLine_LT."Order Line No.");
+            if PostedWhseRcptLine2_LT.FindFirst() then begin
+                PurchLine.Validate("Direct Unit Cost", PostedWhseRcptLine2_LT."Direct Unit Cost");
+                PurchLine.Validate("Line Discount %", PostedWhseRcptLine2_LT."Line Discount %");
             end;
         end;
+
     end;
 
     procedure SetStatusFromHeader(var PurchaseLine: Record "Purchase Line")
@@ -154,22 +151,20 @@ codeunit 5232586 "Purch. Rcpt. Line Functions"
     begin
         // beterna SKe 03.01.2020
         // Validate only quantity that is not in another invoice
-        with PurchRecLine do
-            if (Abs(Quantity) - Abs("Quantity in Invoice")) > 0 then begin
-                PurchaseLine.Validate(Quantity, Quantity - "Quantity in Invoice");
-                IsHandled := true;
-            end;
+        if (Abs(PurchRecLine.Quantity) - Abs(PurchRecLine."Quantity in Invoice")) > 0 then begin
+            PurchaseLine.Validate(Quantity, PurchRecLine.Quantity - PurchRecLine."Quantity in Invoice");
+            IsHandled := true;
+        end;
     end;
 
     procedure CheckIfInsertPurchLine(PurchRecLine: Record "Purch. Rcpt. Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
         // beterna SKe 03.01.2020
         // Check if purchase line has enough quantity to be relevant
-        with PurchRecLine do
-            if (Abs(Quantity) - Abs("Quantity in Invoice")) > 0 then
-                IsHandled := false
-            else
-                IsHandled := true // skip line
+        if (Abs(PurchRecLine.Quantity) - Abs(PurchRecLine."Quantity in Invoice")) > 0 then
+            IsHandled := false
+        else
+            IsHandled := true // skip line
     end;
 }
 

@@ -2,6 +2,8 @@ page 5079342 "Material Card"
 {
     // BEDAV DAN 15.04.2014 Anpassung für FDOC
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Material Card';
     PageType = ListPlus;
     SourceTable = Material;

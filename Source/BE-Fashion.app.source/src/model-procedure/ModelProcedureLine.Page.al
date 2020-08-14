@@ -1,5 +1,7 @@
 page 5138686 "Model Procedure Line"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Model Procedure Line';
     DataCaptionFields = "Item No.";

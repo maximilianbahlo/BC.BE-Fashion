@@ -2,6 +2,7 @@ page 5407581 "Webshop Line Types"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     PageType = List;
     SourceTable = "Webshop Line Type";
     UsageCategory = Lists;

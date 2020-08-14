@@ -1,5 +1,6 @@
 page 5079276 "Redistribution List"
 {
+    ApplicationArea = All;
     Caption = 'Redistribution List';
     CardPageID = "Redistribution Document";
     DataCaptionFields = "No.";

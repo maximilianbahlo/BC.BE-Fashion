@@ -224,24 +224,23 @@ page 5079262 "Order Correction Subform"
         NewShipmentDateVISIBLE_G := false;
         SubstFieldsVISIBLE_G := false;
 
-        with OrderCorrectionHeader_PT do
-            case Type of
-                Type::"New Shipment Date":
-                    begin
-                        NewShipmentDateVISIBLE_G := true;
-                        SubstFieldsVISIBLE_G := false;
-                    end;
-                Type::Cancel:
-                    begin
-                        NewShipmentDateVISIBLE_G := false;
-                        SubstFieldsVISIBLE_G := false;
-                    end;
-                Type::Substitute:
-                    begin
-                        NewShipmentDateVISIBLE_G := false;
-                        SubstFieldsVISIBLE_G := true;
-                    end;
-            end;
+        case OrderCorrectionHeader_PT.Type of
+            OrderCorrectionHeader_PT.Type::"New Shipment Date":
+                begin
+                    NewShipmentDateVISIBLE_G := true;
+                    SubstFieldsVISIBLE_G := false;
+                end;
+            OrderCorrectionHeader_PT.Type::Cancel:
+                begin
+                    NewShipmentDateVISIBLE_G := false;
+                    SubstFieldsVISIBLE_G := false;
+                end;
+            OrderCorrectionHeader_PT.Type::Substitute:
+                begin
+                    NewShipmentDateVISIBLE_G := false;
+                    SubstFieldsVISIBLE_G := true;
+                end;
+        end;
 
         CurrPage.Update(false);
     end;

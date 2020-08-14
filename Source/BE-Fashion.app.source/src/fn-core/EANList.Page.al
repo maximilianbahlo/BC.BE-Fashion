@@ -3,6 +3,7 @@ page 5079221 "EAN List"
     // BEDAV USC 14.10.15 diverse Felder ein- und ausgeblendet
     // BEDADV YB 23.02.17 - Fashion Cloud
 
+    ApplicationArea = All;
     Caption = 'EAN List';
     CardPageID = "EAN Card";
     Editable = false;

@@ -2,6 +2,8 @@ page 5407783 "EDI Partner IN ORDERS Types"
 {
     // BEDAV BL 05.04.2016 : erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Partner assigned Order Types IN ORDERS';
     DelayedInsert = true;
     PageType = List;

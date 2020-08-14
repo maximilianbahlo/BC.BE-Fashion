@@ -2,6 +2,8 @@ page 5079244 "Gratification Document"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Gratification Document';
     DataCaptionFields = "No.", Description;
     PageType = Document;

@@ -205,7 +205,7 @@ table 5079261 "Order Correction Header"
         field(47; "Cancel Reason Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("Cancel Reason".Description WHERE(Code = FIELD("Cancel Reason Code")));
+            CalcFormula = Lookup("Cancel Reason".Description WHERE(Code = FIELD("Cancel Reason Code")));
             Caption = 'Cancel Reason Description';
             Editable = false;
             FieldClass = FlowField;
@@ -265,24 +265,23 @@ table 5079261 "Order Correction Header"
         FashionSetup_GT: Record "Fashion Setup";
         CorrectionDoc_GT: Record "Order Correction Header";
         NoSeriesMngmt_GC: Codeunit NoSeriesManagement;
-        
+
     [Scope('OnPrem')]
     procedure AssistEdit(OldCorrectionDoc_PT: Record "Order Correction Header"): Boolean
     begin
-        with CorrectionDoc_GT do begin
-            CorrectionDoc_GT := Rec;
+        CorrectionDoc_GT := Rec;
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField("Sales Order Corrections");
+        if NoSeriesMngmt_GC.SelectSeries(FashionSetup_GT."Sales Order Corrections", OldCorrectionDoc_PT."No. Series",
+           CorrectionDoc_GT."No. Series")
+        then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Sales Order Corrections");
-            if NoSeriesMngmt_GC.SelectSeries(FashionSetup_GT."Sales Order Corrections", OldCorrectionDoc_PT."No. Series",
-               "No. Series")
-            then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField("Sales Order Corrections");
-                NoSeriesMngmt_GC.SetSeries("No.");
-                Rec := CorrectionDoc_GT;
-                exit(true);
-            end;
+            NoSeriesMngmt_GC.SetSeries(CorrectionDoc_GT."No.");
+            Rec := CorrectionDoc_GT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

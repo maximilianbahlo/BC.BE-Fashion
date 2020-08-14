@@ -31,8 +31,7 @@ codeunit 5138689 "Purchase Credit Memo Functions"
     begin
         // beterna KWE 16.08.2019
         // Übernommen aus TAB125
-        with PurchCrMemoLine_PT do
-            "Vendor Item No." := UpperCase("Vendor Item No.");
+        PurchCrMemoLine_PT."Vendor Item No." := UpperCase(PurchCrMemoLine_PT."Vendor Item No.");
     end;
 }
 

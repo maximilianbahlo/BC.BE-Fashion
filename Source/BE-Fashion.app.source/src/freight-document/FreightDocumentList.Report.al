@@ -1,5 +1,7 @@
 report 5079332 "Freight Document List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/FreightDocumentList.rdlc';
     Caption = 'Load List';

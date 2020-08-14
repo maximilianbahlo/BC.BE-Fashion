@@ -1,5 +1,7 @@
 page 5079496 "OUT DESADV"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT DESADV';
     DeleteAllowed = false;
     Editable = false;

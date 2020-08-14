@@ -502,7 +502,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         end else
             //ErrorMsg_P := STRSUBSTNO(Text003_L,'StatusInfoContainer/Start');
             exit(ErrorMsg_P = '');
-        
+
         xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/OnTheRoad';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
 
@@ -690,7 +690,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         end else
             //ErrorMsg_P := STRSUBSTNO(Text003_L,'StatusInfoContainer/Delivered');
             exit(ErrorMsg_P = '');
-        
+
         xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Delivered';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
 
@@ -747,47 +747,44 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
     begin
         Clear(URL_P);
 
-        with SalSetup_PT do begin
-            Get();
+        SalSetup_PT.Get();
 
-            if "DPD Cloud Test Mode" then begin
-                TestField("DPD Cloud Test Url");
-                TestField("DPD Cloud Test Partner Name");
-                TestField("DPD Cloud Test Partner Token");
-                TestField("DPD Cloud Test Cloud User ID");
-                TestField("DPD Cloud Test Cloud Token");
+        if SalSetup_PT."DPD Cloud Test Mode" then begin
+            SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Test Url");
+            SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Test Partner Name");
+            SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Test Partner Token");
+            SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Test Cloud User ID");
+            SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Test Cloud Token");
 
-                "DPD Cloud Url" := "DPD Cloud Test Url";
-                "DPD Cloud Partner Name" := "DPD Cloud Test Partner Name";
-                "DPD Cloud Partner Token" := "DPD Cloud Test Partner Token";
-                "DPD Cloud Cloud User ID" := "DPD Cloud Test Cloud User ID";
-                "DPD Cloud Token" := "DPD Cloud Test Cloud Token";
-            end;
-
-            TestField("DPD Cloud Url");
-            TestField("DPD Cloud Archive Request");
-            TestField("DPD Cloud Archive Response");
-            TestField("DPD Cloud Partner Name");
-            TestField("DPD Cloud Partner Token");
-            TestField("DPD Cloud Cloud User ID");
-            TestField("DPD Cloud Token");
-
-            ShipAgLabelURL_LT.Get(SalSetup_PT."DPD Cloud Url");
-            URL_P := ShipAgLabelURL_LT.URL;
+            SalSetup_PT."DPD Cloud Url" := SalSetup_PT."DPD Cloud Test Url";
+            SalSetup_PT."DPD Cloud Partner Name" := SalSetup_PT."DPD Cloud Test Partner Name";
+            SalSetup_PT."DPD Cloud Partner Token" := SalSetup_PT."DPD Cloud Test Partner Token";
+            SalSetup_PT."DPD Cloud Cloud User ID" := SalSetup_PT."DPD Cloud Test Cloud User ID";
+            SalSetup_PT."DPD Cloud Token" := SalSetup_PT."DPD Cloud Test Cloud Token";
         end;
+
+        SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Url");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Archive Request");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Archive Response");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Partner Name");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Partner Token");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Cloud User ID");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Cloud Token");
+
+        ShipAgLabelURL_LT.Get(SalSetup_PT."DPD Cloud Url");
+        URL_P := ShipAgLabelURL_LT.URL;
+
     end;
 
     local procedure GetFileExt(SalSetup_PT: Record "Ship. Ag. Label Setup"): Text
     begin
-        with SalSetup_PT do
-            exit('xml');
-            /*
-            CASE "DPD File Extension" OF
-             "DPD File Extension"::XML : EXIT('xml');
-             "DPD File Extension"::TXT : EXIT('txt');
-            END;
-            */
-
+        exit('xml');
+        /*
+        CASE "DPD File Extension" OF
+         "DPD File Extension"::XML : EXIT('xml');
+         "DPD File Extension"::TXT : EXIT('txt');
+        END;
+        */
     end;
 
     local procedure GetDate(Date_P: Date): Text[250]
@@ -892,26 +889,25 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
     var
         MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attrribut %3', Comment = '%1 %2 %3';
     begin
-        with Buffer_PTT do begin
-            case "Attribute Count" of
-                0:
-                    "Attribute 1" := NewAttribute_P;
-                1:
-                    "Attribute 2" := NewAttribute_P;
-                2:
-                    "Attribute 3" := NewAttribute_P;
-                3:
-                    "Attribute 4" := NewAttribute_P;
-                4:
-                    "Attribute 5" := NewAttribute_P;
-                5:
-                    "Attribute 6" := NewAttribute_P;
-                else
-                    Error(MaxAttributesErr, "Attribute Count", "Node Name", NewAttribute_P);
-            end;
-            "Attribute Count" += 1;
-            Modify();
+        case Buffer_PTT."Attribute Count" of
+            0:
+                Buffer_PTT."Attribute 1" := NewAttribute_P;
+            1:
+                Buffer_PTT."Attribute 2" := NewAttribute_P;
+            2:
+                Buffer_PTT."Attribute 3" := NewAttribute_P;
+            3:
+                Buffer_PTT."Attribute 4" := NewAttribute_P;
+            4:
+                Buffer_PTT."Attribute 5" := NewAttribute_P;
+            5:
+                Buffer_PTT."Attribute 6" := NewAttribute_P;
+            else
+                Error(MaxAttributesErr, Buffer_PTT."Attribute Count", Buffer_PTT."Node Name", NewAttribute_P);
         end;
+        Buffer_PTT."Attribute Count" += 1;
+        Buffer_PTT.Modify();
+
     end;
 }
 

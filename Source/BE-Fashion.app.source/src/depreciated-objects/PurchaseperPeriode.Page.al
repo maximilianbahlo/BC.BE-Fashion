@@ -1,5 +1,6 @@
 page 5079414 "Purchase per Periode"
 {
+    ApplicationArea = All;
     Caption = 'Purchase per Periode';
     PageType = Card;
     SaveValues = true;

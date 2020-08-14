@@ -12,8 +12,7 @@ codeunit 5232552 "Purch. Inv. Line Functions"
     begin
         // beterna KWE 15.08.2019
         // Übernommen aus TAB123
-        with PurchInvLine_PT do
-            "Vendor Item No." := UpperCase("Vendor Item No.");
+        PurchInvLine_PT."Vendor Item No." := UpperCase(PurchInvLine_PT."Vendor Item No.");
     end;
 }
 

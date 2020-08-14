@@ -5,6 +5,7 @@ page 5232585 "Ingredient List"
     // beterna CLI 09.12.2018 SourceTableView im Zuge Upgrade BC 130 CU1 angepasst
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
 
+    ApplicationArea = All;
     Caption = 'Ingredient List';
     CardPageID = "Ingredient Card";
     Editable = false;

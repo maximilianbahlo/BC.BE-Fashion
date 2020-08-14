@@ -235,17 +235,16 @@ codeunit 5138663 "Chart Management Functions"
     begin
         // beterna CLI 20.05.19
         // analog COD1315
-        with LastUsedChart_LT do
-            if Get(UserId()) then begin
-                Validate("Code Unit ID", ChartDefinition_PT."Code Unit ID");
-                Validate("Chart Name", ChartDefinition_PT."Chart Name");
-                Modify();
-            end else begin
-                Validate(UID, UserId());
-                Validate("Code Unit ID", ChartDefinition_PT."Code Unit ID");
-                Validate("Chart Name", ChartDefinition_PT."Chart Name");
-                Insert();
-            end;
+        if LastUsedChart_LT.Get(UserId()) then begin
+            LastUsedChart_LT.Validate(LastUsedChart_LT."Code Unit ID", ChartDefinition_PT."Code Unit ID");
+            LastUsedChart_LT.Validate(LastUsedChart_LT."Chart Name", ChartDefinition_PT."Chart Name");
+            LastUsedChart_LT.Modify();
+        end else begin
+            LastUsedChart_LT.Validate(LastUsedChart_LT.UID, UserId());
+            LastUsedChart_LT.Validate(LastUsedChart_LT."Code Unit ID", ChartDefinition_PT."Code Unit ID");
+            LastUsedChart_LT.Validate(LastUsedChart_LT."Chart Name", ChartDefinition_PT."Chart Name");
+            LastUsedChart_LT.Insert();
+        end;
     end;
 }
 

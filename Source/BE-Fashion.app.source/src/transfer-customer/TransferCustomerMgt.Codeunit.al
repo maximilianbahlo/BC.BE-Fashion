@@ -95,197 +95,198 @@ codeunit 5232621 "Transfer Customer Mgt."
         SourceCodeSetup_LT.Get();
         SrcCode_L := SourceCodeSetup_LT.Sales;
 
-        with TransLine3 do begin
-            ItemJnlLine_LT.Init();
-            ItemJnlLine_LT."Posting Date" := SalesHeader."Posting Date";
-            ;
-            ItemJnlLine_LT."Document Date" := SalesHeader."Document Date";
+        ItemJnlLine_LT.Init();
+        ItemJnlLine_LT."Posting Date" := SalesHeader."Posting Date";
+        ;
+        ItemJnlLine_LT."Document Date" := SalesHeader."Document Date";
 
-            ItemJnlLine_LT."Order Type" := ItemJnlLine_LT."Order Type"::Transfer;
-            ItemJnlLine_LT."Order No." := SalesHeader."No.";
+        ItemJnlLine_LT."Order Type" := ItemJnlLine_LT."Order Type"::Transfer;
+        ItemJnlLine_LT."Order No." := SalesHeader."No.";
 
-            ItemJnlLine_LT."External Document No." := SalesHeader."External Document No.";
-            ItemJnlLine_LT."Entry Type" := ItemJnlLine_LT."Entry Type"::Transfer;
+        ItemJnlLine_LT."External Document No." := SalesHeader."External Document No.";
+        ItemJnlLine_LT."Entry Type" := ItemJnlLine_LT."Entry Type"::Transfer;
 
-            ItemJnlLine_LT.Validate("Item No.", "No.");
-            ItemJnlLine_LT.Validate("Variant Code", "Variant Code");
+        ItemJnlLine_LT.Validate("Item No.", TransLine3."No.");
+        ItemJnlLine_LT.Validate("Variant Code", TransLine3."Variant Code");
 
-            ItemJnlLine_LT."Whse. Source Type" := Database::"Sales Line";
-            ItemJnlLine_LT."Whse. Source Subtype" := TransLine3."Document Type";
-            ItemJnlLine_LT."Whse. Source No." := TransLine3."Document No.";
-            ItemJnlLine_LT."Whse. Source Line No." := TransLine3."Line No.";
-            ItemJnlLine_LT."Whse. Source Subline No." := 0;
+        ItemJnlLine_LT."Whse. Source Type" := Database::"Sales Line";
+        ItemJnlLine_LT."Whse. Source Subtype" := TransLine3."Document Type".AsInteger();
+        ItemJnlLine_LT."Whse. Source No." := TransLine3."Document No.";
+        ItemJnlLine_LT."Whse. Source Line No." := TransLine3."Line No.";
+        ItemJnlLine_LT."Whse. Source Subline No." := 0;
 
-            case TransLine3."Document Type" of
-                TransLine3."Document Type"::Order:
-                    ItemJnlLine_LT."Whse. Source Document" := ItemJnlLine_LT."Whse. Source Document"::"S. Order";
-                TransLine3."Document Type"::Invoice:
-                    ItemJnlLine_LT."Whse. Source Document" := ItemJnlLine_LT."Whse. Source Document"::"S. Invoice";
-                TransLine3."Document Type"::"Credit Memo":
-                    ItemJnlLine_LT."Whse. Source Document" := ItemJnlLine_LT."Whse. Source Document"::"S. Credit Memo";
-                TransLine3."Document Type"::"Return Order":
-                    ItemJnlLine_LT."Whse. Source Document" := ItemJnlLine_LT."Whse. Source Document"::"S. Return Order";
-            end;
+        case TransLine3."Document Type" of
+            TransLine3."Document Type"::Order:
+                ItemJnlLine_LT."Whse. Source Document" := ItemJnlLine_LT."Whse. Source Document"::"S. Order";
+            TransLine3."Document Type"::Invoice:
+                ItemJnlLine_LT."Whse. Source Document" := ItemJnlLine_LT."Whse. Source Document"::"S. Invoice";
+            TransLine3."Document Type"::"Credit Memo":
+                ItemJnlLine_LT."Whse. Source Document" := ItemJnlLine_LT."Whse. Source Document"::"S. Credit Memo";
+            TransLine3."Document Type"::"Return Order":
+                ItemJnlLine_LT."Whse. Source Document" := ItemJnlLine_LT."Whse. Source Document"::"S. Return Order";
+        end;
 
-            ItemJnlLine_LT."Whse. Source Code" := TransLine3."Sell-to Customer No.";
+        ItemJnlLine_LT."Whse. Source Code" := TransLine3."Sell-to Customer No.";
 
-            ItemJnlLine_LT.Description := Description;
-            case SalesHeader."Document Type" of
-                SalesHeader."Document Type"::Order:
-                    begin
-                        ItemJnlLine_LT."Document No." := SalesHeader."Shipping No.";
-                        ItemJnlLine_LT."Location Code" := "Location Code";
-                        ItemJnlLine_LT."New Location Code" := SalesHeader."Transfer Cust. Location Code";
-                    end;
-                SalesHeader."Document Type"::"Return Order":
-                    begin
-                        ItemJnlLine_LT."Document No." := SalesHeader."Return Receipt No.";
-                        ItemJnlLine_LT."Location Code" := SalesHeader."Transfer Cust. Location Code";
-                        ItemJnlLine_LT."New Location Code" := "Location Code";
-                    end;
-            end;
-
-            // ist unwarscheinlich, dennoch
-            ItemJnlLine_LT."Is IC Sale" := SalesHeader."Sell-to IC Partner Code" <> '';
-
-            ItemJnlLine_LT."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            ItemJnlLine_LT."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            ItemJnlLine_LT."Dimension Set ID" := "Dimension Set ID";
-            ItemJnlLine_LT."New Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            ItemJnlLine_LT."New Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            ItemJnlLine_LT."New Dimension Set ID" := "Dimension Set ID";
-
-            case SalesHeader."Document Type" of
-                SalesHeader."Document Type"::Order:
-                    begin
-                        NewLocation_LT.Get(ItemJnlLine_LT."New Location Code");
-                        if (NewLocation_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."New Shortcut Dimension 1 Code") or
-                          (NewLocation_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."New Shortcut Dimension 2 Code") then begin
-                            CreateNewTransferDim_FN(
-                              ItemJnlLine_LT,
-                              true,
-                              Database::Location, ItemJnlLine_LT."New Location Code",
-                              Database::Item, ItemJnlLine_LT."Item No.",
-                              Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
-                              Database::"Work Center", ItemJnlLine_LT."Work Center No.");
-                        end;
-                    end;
-                SalesHeader."Document Type"::"Return Order":
-                    begin
-                        Location_LT.Get(ItemJnlLine_LT."Location Code");
-                        if (Location_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."Shortcut Dimension 1 Code") or
-                          (Location_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then begin
-                            CreateNewTransferDim_FN(
-                              ItemJnlLine_LT,
-                              false,
-                              Database::Location, ItemJnlLine_LT."Location Code",
-                              Database::Item, ItemJnlLine_LT."Item No.",
-                              Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
-                              Database::"Work Center", ItemJnlLine_LT."Work Center No.");
-                        end;
-                    end;
-            end;
-
-            ItemJnlLine_LT."Source Code" := SrcCode_L;
-            ItemJnlLine_LT."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
-            ItemJnlLine_LT."Inventory Posting Group" := "Posting Group";
-            ItemJnlLine_LT."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
-            ItemJnlLine_LT."Unit of Measure Code" := "Unit of Measure Code";
-            ItemJnlLine_LT."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-
-            case SalesHeader."Document Type" of
-                SalesHeader."Document Type"::Order:
-                    begin
-                        ItemJnlLine_LT."Bin Code" := "Bin Code";
-                    end;
-                SalesHeader."Document Type"::"Return Order":
-                    begin
-                        ItemJnlLine_LT."New Bin Code" := "Bin Code";
-                    end;
-            end;
-
-            case SalesHeader."Document Type" of
-                SalesHeader."Document Type"::Order:
-                    begin
-                        ItemJnlLine_LT.Quantity := -QtyToBeShipped;
-                        ItemJnlLine_LT."Invoiced Quantity" := -QtyToBeInvoiced;
-                        ItemJnlLine_LT."Quantity (Base)" := -QtyToBeShippedBase;
-                        ItemJnlLine_LT."Invoiced Qty. (Base)" := -QtyToBeInvoicedBase;
-                    end;
-                SalesHeader."Document Type"::"Return Order":
-                    begin
-                        ItemJnlLine_LT.Quantity := QtyToBeShipped;
-                        ItemJnlLine_LT."Invoiced Quantity" := QtyToBeInvoiced;
-                        ItemJnlLine_LT."Quantity (Base)" := QtyToBeShippedBase;
-                        ItemJnlLine_LT."Invoiced Qty. (Base)" := QtyToBeInvoicedBase;
-                    end;
-            end;
-
-            ItemJnlLine_LT.Validate(Quantity);
-
-            FashionItem_LT.Get("No.");
-            ItemJnlLine_LT."Label Type" := FashionItem_LT."Label Type";
-            ItemJnlLine_LT."Vendor No." := FashionItem_LT."Vendor No.";
-            ItemJnlLine_LT."Vendor Item No." := FashionItem_LT."Vendor Item No.";
-            ItemJnlLine_LT."Item Category Code" := "Item Category Code";
-            ItemJnlLine_LT.Season := FashionItem_LT.Season;
-            ItemJnlLine_LT.Colour := Colour;
-            ItemJnlLine_LT."Size Run" := "Size Run";
-            ItemJnlLine_LT.Size := Size;
-            ItemJnlLine_LT."Ident Numbers Type" := "Ident Numbers Type";
-            ItemJnlLine_LT."EAN-Code" := "EAN-Code";
-            ItemJnlLine_LT."Agent No." := SalesHeader."Agent No.";
-            ItemJnlLine_LT."Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
-            ItemJnlLine_LT."Order Type (fix)" := SalesHeader."Order Type (fix)";
-            ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
-            ItemJnlLine_LT."Order Season" := "Order Season";
-            ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
-            ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
-
-            ItemJnlLine_LT."Statistic Colour Code" := "Statistic Colour Code";
-            ItemJnlLine_LT.Brand := Brand;
-            ItemJnlLine_LT.Division := FashionItem_LT.Division;
-            ItemJnlLine_LT."Main Waregroup" := FashionItem_LT."Main Waregroup";
-            ItemJnlLine_LT."Order Type (fix)" := "Order Type (fix)";
-            ItemJnlLine_LT."Planned Delivery Date" := "Planned Delivery Date";
-            ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
-
-            ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
-            ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
-            ItemJnlLine_LT.FDim1 := FDim1;
-            ItemJnlLine_LT.FDim2 := FDim2;
-            ItemJnlLine_LT.FDim3 := FDim3;
-            ItemJnlLine_LT.FDim4 := FDim4;
-            ItemJnlLine_LT.FDim5 := FDim5;
-            ItemJnlLine_LT.FDim6 := FDim6;
-            ItemJnlLine_LT.FDim7 := FDim7;
-            ItemJnlLine_LT.FDim8 := FDim8;
-            ItemJnlLine_LT.FDim9 := FDim9;
-            ItemJnlLine_LT.FDim10 := FDim10;
-            ItemJnlLine_LT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-            ItemJnlLine_LT."Valuation Price" := ItemJnlLine_LT."Gross Sales Price (LCY)";
-
-            if ItemJnlLine_LT."Location Code" <> ItemJnlLine_LT."New Location Code" then begin
-                Location_LT.Get(ItemJnlLine_LT."Location Code");
-                NewLocation_LT.Get(ItemJnlLine_LT."New Location Code");
-                if Location_LT."Location Price Group" <> NewLocation_LT."Location Price Group" then begin
-                    ItemJnlLine_LT."New Gross Sales Price (LCY)" := SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(2,
-                                                                                                                        ItemJnlLine_LT."Item No.",
-                                                                                                                        ItemJnlLine_LT."Variant Code",
-                                                                                                                        ItemJnlLine_LT."New Location Code",
-                                                                                                                        ItemJnlLine_LT."Posting Date");
-                    ItemJnlLine_LT."New Valuation Price" := ItemJnlLine_LT."New Gross Sales Price (LCY)";
+        ItemJnlLine_LT.Description := TransLine3.Description;
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                begin
+                    ItemJnlLine_LT."Document No." := SalesHeader."Shipping No.";
+                    ItemJnlLine_LT."Location Code" := TransLine3."Location Code";
+                    ItemJnlLine_LT."New Location Code" := SalesHeader."Transfer Cust. Location Code";
                 end;
-            end;
+            SalesHeader."Document Type"::"Return Order":
+                begin
+                    ItemJnlLine_LT."Document No." := SalesHeader."Return Receipt No.";
+                    ItemJnlLine_LT."Location Code" := SalesHeader."Transfer Cust. Location Code";
+                    ItemJnlLine_LT."New Location Code" := TransLine3."Location Code";
+                end;
+        end;
+        // ist unwarscheinlich, dennoch
+        ItemJnlLine_LT."Is IC Sale" := SalesHeader."Sell-to IC Partner Code" <> '';
 
-            if PostTransfer_L then
-                ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
+        ItemJnlLine_LT."Shortcut Dimension 1 Code" := TransLine3."Shortcut Dimension 1 Code";
+        ItemJnlLine_LT."Shortcut Dimension 2 Code" := TransLine3."Shortcut Dimension 2 Code";
+        ItemJnlLine_LT."Dimension Set ID" := TransLine3."Dimension Set ID";
+        ItemJnlLine_LT."New Shortcut Dimension 1 Code" := TransLine3."Shortcut Dimension 1 Code";
+        ItemJnlLine_LT."New Shortcut Dimension 2 Code" := TransLine3."Shortcut Dimension 2 Code";
+        ItemJnlLine_LT."New Dimension Set ID" := TransLine3."Dimension Set ID";
 
-            if DecimalBuffer_L > 0 then begin  //BEDAV HW nur im Falle einer Return Order kann der DecimalBuffer_L > 0 sein
-                PostNegPosAdjustment_FN(TransLine3, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, TrackingSpecification, 1, SalesHeader);  // Abgang
-                PostNegPosAdjustment_FN(TransLine3, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, TrackingSpecification, 0, SalesHeader);  // Zugang
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                begin
+                    NewLocation_LT.Get(ItemJnlLine_LT."New Location Code");
+                    if (NewLocation_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."New Shortcut Dimension 1 Code") or
+                      (NewLocation_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."New Shortcut Dimension 2 Code") then begin
+                        CreateNewTransferDim_FN(
+                          ItemJnlLine_LT,
+                          true,
+                          Database::Location, ItemJnlLine_LT."New Location Code",
+                          Database::Item, ItemJnlLine_LT."Item No.",
+                          Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
+                          Database::"Work Center", ItemJnlLine_LT."Work Center No.");
+                    end;
+                end;
+            SalesHeader."Document Type"::"Return Order":
+                begin
+                    Location_LT.Get(ItemJnlLine_LT."Location Code");
+                    if (Location_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."Shortcut Dimension 1 Code") or
+                      (Location_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then begin
+                        CreateNewTransferDim_FN(
+                          ItemJnlLine_LT,
+                          false,
+                          Database::Location, ItemJnlLine_LT."Location Code",
+                          Database::Item, ItemJnlLine_LT."Item No.",
+                          Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
+                          Database::"Work Center", ItemJnlLine_LT."Work Center No.");
+                    end;
+                end;
+        end;
+
+        ItemJnlLine_LT."Source Code" := SrcCode_L;
+        ItemJnlLine_LT."Gen. Prod. Posting Group" := TransLine3."Gen. Prod. Posting Group";
+        ItemJnlLine_LT."Inventory Posting Group" := TransLine3."Posting Group";
+        ItemJnlLine_LT."Gen. Bus. Posting Group" := TransLine3."Gen. Bus. Posting Group";
+        ItemJnlLine_LT."Unit of Measure Code" := TransLine3."Unit of Measure Code";
+        ItemJnlLine_LT."Qty. per Unit of Measure" := TransLine3."Qty. per Unit of Measure";
+
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                begin
+                    ItemJnlLine_LT."Bin Code" := TransLine3."Bin Code";
+                end;
+            SalesHeader."Document Type"::"Return Order":
+                begin
+                    ItemJnlLine_LT."New Bin Code" := TransLine3."Bin Code";
+                end;
+        end;
+
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                begin
+                    ItemJnlLine_LT.Quantity := -QtyToBeShipped;
+                    ItemJnlLine_LT."Invoiced Quantity" := -QtyToBeInvoiced;
+                    ItemJnlLine_LT."Quantity (Base)" := -QtyToBeShippedBase;
+                    ItemJnlLine_LT."Invoiced Qty. (Base)" := -QtyToBeInvoicedBase;
+                end;
+            SalesHeader."Document Type"::"Return Order":
+                begin
+                    ItemJnlLine_LT.Quantity := QtyToBeShipped;
+                    ItemJnlLine_LT."Invoiced Quantity" := QtyToBeInvoiced;
+                    ItemJnlLine_LT."Quantity (Base)" := QtyToBeShippedBase;
+                    ItemJnlLine_LT."Invoiced Qty. (Base)" := QtyToBeInvoicedBase;
+                end;
+        end;
+
+        ItemJnlLine_LT.Validate(Quantity);
+
+        FashionItem_LT.Get(TransLine3."No.");
+        ItemJnlLine_LT."Label Type" := FashionItem_LT."Label Type";
+        ItemJnlLine_LT."Vendor No." := FashionItem_LT."Vendor No.";
+        ItemJnlLine_LT."Vendor Item No." := FashionItem_LT."Vendor Item No.";
+        ItemJnlLine_LT."Item Category Code" := TransLine3."Item Category Code";
+        ItemJnlLine_LT.Season := FashionItem_LT.Season;
+        ItemJnlLine_LT.Colour := TransLine3.Colour;
+        ItemJnlLine_LT."Size Run" := TransLine3."Size Run";
+        ItemJnlLine_LT.Size := TransLine3.Size;
+        ItemJnlLine_LT."Ident Numbers Type" := TransLine3."Ident Numbers Type";
+        ItemJnlLine_LT."EAN-Code" := TransLine3."EAN-Code";
+        ItemJnlLine_LT."Agent No." := SalesHeader."Agent No.";
+        ItemJnlLine_LT."Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
+        ItemJnlLine_LT."Order Type (fix)" := SalesHeader."Order Type (fix)";
+        ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
+        ItemJnlLine_LT."Order Season" := TransLine3."Order Season";
+        ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
+        ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
+
+        ItemJnlLine_LT."Statistic Colour Code" := TransLine3."Statistic Colour Code";
+        ItemJnlLine_LT.Brand := TransLine3.Brand;
+        ItemJnlLine_LT.Division := FashionItem_LT.Division;
+        ItemJnlLine_LT."Main Waregroup" := FashionItem_LT."Main Waregroup";
+        ItemJnlLine_LT."Order Type (fix)" := TransLine3."Order Type (fix)";
+        ItemJnlLine_LT."Planned Delivery Date" := TransLine3."Planned Delivery Date";
+        ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
+
+        ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
+        ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
+        ItemJnlLine_LT.FDim1 := TransLine3.FDim1;
+        ItemJnlLine_LT.FDim2 := TransLine3.FDim2;
+        ItemJnlLine_LT.FDim3 := TransLine3.FDim3;
+        ItemJnlLine_LT.FDim4 := TransLine3.FDim4;
+        ItemJnlLine_LT.FDim5 := TransLine3.FDim5;
+        ItemJnlLine_LT.FDim6 := TransLine3.FDim6;
+        ItemJnlLine_LT.FDim7 := TransLine3.FDim7;
+        ItemJnlLine_LT.FDim8 := TransLine3.FDim8;
+        ItemJnlLine_LT.FDim9 := TransLine3.FDim9;
+        ItemJnlLine_LT.FDim10 := TransLine3.FDim10;
+        ItemJnlLine_LT."Gross Sales Price (LCY)" := TransLine3."Gross Sales Price (LCY)";
+        ItemJnlLine_LT."Valuation Price" := ItemJnlLine_LT."Gross Sales Price (LCY)";
+
+        if ItemJnlLine_LT."Location Code" <> ItemJnlLine_LT."New Location Code" then begin
+            Location_LT.Get(ItemJnlLine_LT."Location Code");
+            NewLocation_LT.Get(ItemJnlLine_LT."New Location Code");
+            if Location_LT."Location Price Group" <> NewLocation_LT."Location Price Group" then begin
+                ItemJnlLine_LT."New Gross Sales Price (LCY)" := SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Enum::"Sales Line Type".FromInteger(2),
+                                                                                                                    ItemJnlLine_LT."Item No.",
+                                                                                                                    ItemJnlLine_LT."Variant Code",
+                                                                                                                    ItemJnlLine_LT."New Location Code",
+                                                                                                                    ItemJnlLine_LT."Posting Date");
+                ItemJnlLine_LT."New Valuation Price" := ItemJnlLine_LT."New Gross Sales Price (LCY)";
             end;
         end;
+
+        if PostTransfer_L then
+            ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
+
+        if DecimalBuffer_L > 0 then begin
+            //BEDAV HW nur im Falle einer Return Order kann der DecimalBuffer_L > 0 sein
+            PostNegPosAdjustment_FN(TransLine3, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, TrackingSpecification, 1, SalesHeader);
+            // Abgang
+            PostNegPosAdjustment_FN(TransLine3, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, TrackingSpecification, 0, SalesHeader);
+            // Zugang
+        end;
+
     end;
 
     local procedure PostTransferAsInvoice(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var QtyToBeShipped: Decimal; var QtyToBeShippedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal)
@@ -366,23 +367,21 @@ codeunit 5232621 "Transfer Customer Mgt."
         if not IsTransferCustomerWorkingDoc(SalesHeader) then
             exit;
 
-        with SalesHeader do begin
-            case "Document Type" of
-                "Document Type"::Order:
-                    begin
-                        Receive := false;
-                        Ship := true;
-                        Invoice := true;
-                    end;
-                "Document Type"::"Return Order":
-                    begin
-                        Receive := true;
-                        Ship := false;
-                        Invoice := true;
-                    end;
-                else
-                    Error(DocTypeNotAllowedErr_L);
-            end;
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                begin
+                    SalesHeader.Receive := false;
+                    SalesHeader.Ship := true;
+                    SalesHeader.Invoice := true;
+                end;
+            SalesHeader."Document Type"::"Return Order":
+                begin
+                    SalesHeader.Receive := true;
+                    SalesHeader.Ship := false;
+                    SalesHeader.Invoice := true;
+                end;
+            else
+                Error(DocTypeNotAllowedErr_L);
         end;
     end;
 
@@ -524,127 +523,125 @@ codeunit 5232621 "Transfer Customer Mgt."
         PostWhseJnlLine_L: Boolean;
     begin
         // Transfer
-        with TransLine3 do begin
-            if "Job No." <> '' then
-                exit(0);
-            //  IF NOT ItemJnlRollRndg THEN BEGIN #todo
-            //    RemAmt := 0;
-            //    RemDiscAmt := 0;
-            //  END;
+        if TransLine3."Job No." <> '' then
+            exit(0);
+        //  IF NOT ItemJnlRollRndg THEN BEGIN #todo
+        //    RemAmt := 0;
+        //    RemDiscAmt := 0;
+        //  END;
+        ItemJnlLine_LT.Init();
+        ItemJnlLine_LT."Posting Date" := SalesHeader."Posting Date";
+        ;
+        ItemJnlLine_LT."Document Date" := SalesHeader."Document Date";
 
-            ItemJnlLine_LT.Init();
-            ItemJnlLine_LT."Posting Date" := SalesHeader."Posting Date";
-            ;
-            ItemJnlLine_LT."Document Date" := SalesHeader."Document Date";
+        ItemJnlLine_LT."Order Type" := ItemJnlLine_LT."Order Type"::Transfer;
+        ItemJnlLine_LT."Order No." := SalesHeader."No.";
+        ItemJnlLine_LT."Order Line No." := TransLine3."Line No.";
+        ItemJnlLine_LT."External Document No." := SalesHeader."External Document No.";
 
-            ItemJnlLine_LT."Order Type" := ItemJnlLine_LT."Order Type"::Transfer;
-            ItemJnlLine_LT."Order No." := SalesHeader."No.";
-            ItemJnlLine_LT."Order Line No." := TransLine3."Line No.";
-            ItemJnlLine_LT."External Document No." := SalesHeader."External Document No.";
-
-            case EntryType_P of
-                EntryType_P::NegAdj:
-                    ItemJnlLine_LT."Entry Type" := ItemJnlLine_LT."Entry Type"::"Negative Adjmt.";
-                EntryType_P::PosAdj:
-                    ItemJnlLine_LT."Entry Type" := ItemJnlLine_LT."Entry Type"::"Positive Adjmt.";
-            end;
-
-            ItemJnlLine_LT.Validate("Item No.", "No.");
-            ItemJnlLine_LT.Validate("Variant Code", "Variant Code");
-
-            ItemJnlLine_LT.Description := Description;
-            ItemJnlLine_LT."Document No." := SalesHeader."Return Receipt No.";
-
-            ItemJnlLine_LT."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            ItemJnlLine_LT."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            ItemJnlLine_LT."Dimension Set ID" := "Dimension Set ID";
-
-            case EntryType_P of
-                EntryType_P::NegAdj:
-                    begin
-                        ItemJnlLine_LT."Location Code" := SalesHeader."Transfer Cust. Location Code";
-                        //BEDAV HW 29.10.15...
-                        Location_LT.Get(ItemJnlLine_LT."Location Code");
-                        if (Location_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."Shortcut Dimension 1 Code") or
-                          (Location_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then begin
-                            CreateNewTransferDim_FN(
-                              ItemJnlLine_LT,
-                              false,
-                              Database::Location, ItemJnlLine_LT."Location Code",
-                              Database::Item, ItemJnlLine_LT."Item No.",
-                              Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
-                              Database::"Work Center", ItemJnlLine_LT."Work Center No.");
-                        end;
-                        //...BEDAV HW 29.10.15
-                    end;
-                EntryType_P::PosAdj:
-                    ItemJnlLine_LT."Location Code" := "Location Code";
-            end;
-
-            //HB HW 29.10.15  ItemJnlLine_LT."New Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
-            //HB HW 29.10.15  ItemJnlLine_LT."New Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
-            //HB HW 29.10.15  ItemJnlLine_LT."New Dimension Set ID" := "Dimension Set ID"; //Fashion HW 29.10.15 statt: // ?? USC ItemJnlLine_LT."New Dimension Set ID" := "New Dimension Set ID";
-
-            SourceCodeSetup_LT.Get();
-            SrcCode_L := SourceCodeSetup_LT.Sales;
-
-            ItemJnlLine_LT."Source Code" := SrcCode_L;
-            ItemJnlLine_LT."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
-            ItemJnlLine_LT."Inventory Posting Group" := "Posting Group";
-            ItemJnlLine_LT."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";  // beterna USC 20.04.17 (#899)
-            ItemJnlLine_LT."Unit of Measure Code" := "Unit of Measure Code";
-            ItemJnlLine_LT."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-            ItemJnlLine_LT."Bin Code" := "Bin Code";
-
-            ItemJnlLine_LT.Quantity := QtyToBeShipped;
-            ItemJnlLine_LT."Invoiced Quantity" := QtyToBeInvoiced;
-            ItemJnlLine_LT."Quantity (Base)" := QtyToBeShippedBase;
-            ItemJnlLine_LT."Invoiced Qty. (Base)" := QtyToBeInvoicedBase;
-
-            ItemJnlLine_LT.Validate(Quantity);
-
-            FashionItem_LT.Get("No.");
-            ItemJnlLine_LT."Label Type" := FashionItem_LT."Label Type";
-            ItemJnlLine_LT."Vendor No." := FashionItem_LT."Vendor No.";
-            ItemJnlLine_LT."Vendor Item No." := FashionItem_LT."Vendor Item No.";
-            ItemJnlLine_LT."Item Category Code" := "Item Category Code";
-            ItemJnlLine_LT.Season := FashionItem_LT.Season;
-            ItemJnlLine_LT.Colour := Colour;
-            ItemJnlLine_LT."Size Run" := "Size Run";
-            ItemJnlLine_LT.Size := Size;
-            ItemJnlLine_LT."Ident Numbers Type" := "Ident Numbers Type";
-            ItemJnlLine_LT."EAN-Code" := "EAN-Code";
-            ItemJnlLine_LT."Agent No." := SalesHeader."Agent No.";
-            ItemJnlLine_LT."Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
-            ItemJnlLine_LT."Order Type (fix)" := SalesHeader."Order Type (fix)";
-            ItemJnlLine_LT."Planned Delivery Date" := "Planned Delivery Date";
-            ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
-            ItemJnlLine_LT."Order Season" := "Order Season";
-            ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
-            ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
-            ItemJnlLine_LT."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
-            ItemJnlLine_LT.Brand := Brand;
-            ItemJnlLine_LT.Division := FashionItem_LT.Division;
-            ItemJnlLine_LT."Main Waregroup" := FashionItem_LT."Main Waregroup";
-            ItemJnlLine_LT."Order Type (fix)" := "Order Type (fix)";
-            ItemJnlLine_LT."Planned Delivery Date" := "Planned Delivery Date";
-            ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
-            ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
-            ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
-            ItemJnlLine_LT.FDim1 := FDim1;
-            ItemJnlLine_LT.FDim2 := FDim2;
-            ItemJnlLine_LT.FDim3 := FDim3;
-            ItemJnlLine_LT.FDim4 := FDim4;
-            ItemJnlLine_LT.FDim5 := FDim5;
-            ItemJnlLine_LT.FDim6 := FDim6;
-            ItemJnlLine_LT.FDim7 := FDim7;
-            ItemJnlLine_LT.FDim8 := FDim8;
-            ItemJnlLine_LT.FDim9 := FDim9;
-            ItemJnlLine_LT.FDim10 := FDim10;
-            ItemJnlLine_LT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-            ItemJnlLine_LT."Valuation Price" := ItemJnlLine_LT."Gross Sales Price (LCY)";
-            ItemJnlLine_LT."Salespers./Purch. Code" := SalesHeader."Salesperson Code";
+        case EntryType_P of
+            EntryType_P::NegAdj:
+                ItemJnlLine_LT."Entry Type" := ItemJnlLine_LT."Entry Type"::"Negative Adjmt.";
+            EntryType_P::PosAdj:
+                ItemJnlLine_LT."Entry Type" := ItemJnlLine_LT."Entry Type"::"Positive Adjmt.";
         end;
+
+        ItemJnlLine_LT.Validate("Item No.", TransLine3."No.");
+        ItemJnlLine_LT.Validate("Variant Code", TransLine3."Variant Code");
+
+        ItemJnlLine_LT.Description := TransLine3.Description;
+        ItemJnlLine_LT."Document No." := SalesHeader."Return Receipt No.";
+
+        ItemJnlLine_LT."Shortcut Dimension 1 Code" := TransLine3."Shortcut Dimension 1 Code";
+        ItemJnlLine_LT."Shortcut Dimension 2 Code" := TransLine3."Shortcut Dimension 2 Code";
+        ItemJnlLine_LT."Dimension Set ID" := TransLine3."Dimension Set ID";
+
+        case EntryType_P of
+            EntryType_P::NegAdj:
+                begin
+                    ItemJnlLine_LT."Location Code" := SalesHeader."Transfer Cust. Location Code";
+                    //BEDAV HW 29.10.15...
+                    Location_LT.Get(ItemJnlLine_LT."Location Code");
+                    if (Location_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."Shortcut Dimension 1 Code") or
+                      (Location_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then begin
+                        CreateNewTransferDim_FN(
+                          ItemJnlLine_LT,
+                          false,
+                          Database::Location, ItemJnlLine_LT."Location Code",
+                          Database::Item, ItemJnlLine_LT."Item No.",
+                          Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
+                          Database::"Work Center", ItemJnlLine_LT."Work Center No.");
+                    end;
+                    //...BEDAV HW 29.10.15
+                end;
+            EntryType_P::PosAdj:
+                ItemJnlLine_LT."Location Code" := TransLine3."Location Code";
+        end;
+        //HB HW 29.10.15  ItemJnlLine_LT."New Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+        //HB HW 29.10.15  ItemJnlLine_LT."New Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+        //HB HW 29.10.15  ItemJnlLine_LT."New Dimension Set ID" := "Dimension Set ID"; //Fashion HW 29.10.15 statt: // ?? USC ItemJnlLine_LT."New Dimension Set ID" := "New Dimension Set ID";
+        SourceCodeSetup_LT.Get();
+        SrcCode_L := SourceCodeSetup_LT.Sales;
+
+        ItemJnlLine_LT."Source Code" := SrcCode_L;
+        ItemJnlLine_LT."Gen. Prod. Posting Group" := TransLine3."Gen. Prod. Posting Group";
+        ItemJnlLine_LT."Inventory Posting Group" := TransLine3."Posting Group";
+        ItemJnlLine_LT."Gen. Bus. Posting Group" := TransLine3."Gen. Bus. Posting Group";
+        // beterna USC 20.04.17 (#899)
+        ItemJnlLine_LT."Unit of Measure Code" := TransLine3."Unit of Measure Code";
+        ItemJnlLine_LT."Qty. per Unit of Measure" := TransLine3."Qty. per Unit of Measure";
+        ItemJnlLine_LT."Bin Code" := TransLine3."Bin Code";
+
+        ItemJnlLine_LT.Quantity := QtyToBeShipped;
+        ItemJnlLine_LT."Invoiced Quantity" := QtyToBeInvoiced;
+        ItemJnlLine_LT."Quantity (Base)" := QtyToBeShippedBase;
+        ItemJnlLine_LT."Invoiced Qty. (Base)" := QtyToBeInvoicedBase;
+
+        ItemJnlLine_LT.Validate(Quantity);
+
+        FashionItem_LT.Get(TransLine3."No.");
+        ItemJnlLine_LT."Label Type" := FashionItem_LT."Label Type";
+        ItemJnlLine_LT."Vendor No." := FashionItem_LT."Vendor No.";
+        ItemJnlLine_LT."Vendor Item No." := FashionItem_LT."Vendor Item No.";
+        ItemJnlLine_LT."Item Category Code" := TransLine3."Item Category Code";
+        ItemJnlLine_LT.Season := FashionItem_LT.Season;
+        ItemJnlLine_LT.Colour := TransLine3.Colour;
+        ItemJnlLine_LT."Size Run" := TransLine3."Size Run";
+        ItemJnlLine_LT.Size := TransLine3.Size;
+        ItemJnlLine_LT."Ident Numbers Type" := TransLine3."Ident Numbers Type";
+        ItemJnlLine_LT."EAN-Code" := TransLine3."EAN-Code";
+        ItemJnlLine_LT."Agent No." := SalesHeader."Agent No.";
+        ItemJnlLine_LT."Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
+        ItemJnlLine_LT."Order Type (fix)" := SalesHeader."Order Type (fix)";
+        ItemJnlLine_LT."Planned Delivery Date" := TransLine3."Planned Delivery Date";
+        ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
+        ItemJnlLine_LT."Order Season" := TransLine3."Order Season";
+        ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
+        ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
+        ItemJnlLine_LT."Statistic Colour Code" := TransLine3."Statistic Colour Code";
+        // BEDAV USC 16.10.15
+        ItemJnlLine_LT.Brand := TransLine3.Brand;
+        ItemJnlLine_LT.Division := FashionItem_LT.Division;
+        ItemJnlLine_LT."Main Waregroup" := FashionItem_LT."Main Waregroup";
+        ItemJnlLine_LT."Order Type (fix)" := TransLine3."Order Type (fix)";
+        ItemJnlLine_LT."Planned Delivery Date" := TransLine3."Planned Delivery Date";
+        ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
+        ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
+        ItemJnlLine_LT."Lot No." := TrackingSpecification."Lot No.";
+        ItemJnlLine_LT.FDim1 := TransLine3.FDim1;
+        ItemJnlLine_LT.FDim2 := TransLine3.FDim2;
+        ItemJnlLine_LT.FDim3 := TransLine3.FDim3;
+        ItemJnlLine_LT.FDim4 := TransLine3.FDim4;
+        ItemJnlLine_LT.FDim5 := TransLine3.FDim5;
+        ItemJnlLine_LT.FDim6 := TransLine3.FDim6;
+        ItemJnlLine_LT.FDim7 := TransLine3.FDim7;
+        ItemJnlLine_LT.FDim8 := TransLine3.FDim8;
+        ItemJnlLine_LT.FDim9 := TransLine3.FDim9;
+        ItemJnlLine_LT.FDim10 := TransLine3.FDim10;
+        ItemJnlLine_LT."Gross Sales Price (LCY)" := TransLine3."Gross Sales Price (LCY)";
+        ItemJnlLine_LT."Valuation Price" := ItemJnlLine_LT."Gross Sales Price (LCY)";
+        ItemJnlLine_LT."Salespers./Purch. Code" := SalesHeader."Salesperson Code";
+
 
         ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
     end;

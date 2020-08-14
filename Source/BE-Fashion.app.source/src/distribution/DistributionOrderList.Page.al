@@ -1,5 +1,7 @@
 page 5079291 "Distribution Order List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Distribution Order List';
     CardPageID = "Distribution Order";
     Editable = false;

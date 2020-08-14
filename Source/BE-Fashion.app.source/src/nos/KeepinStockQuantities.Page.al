@@ -2,6 +2,8 @@ page 5079409 "Keep in Stock Quantities"
 {
     // Fashion NOS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Keep in Stock Quantities';
     PageType = List;
     SourceTable = "Keep in Stock Quantities";

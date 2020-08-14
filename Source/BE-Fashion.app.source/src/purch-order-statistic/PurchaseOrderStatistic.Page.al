@@ -1,5 +1,7 @@
 page 5232539 "Purchase Order Statistic"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Purchase Order Statistic';
     DeleteAllowed = false;
     Editable = false;

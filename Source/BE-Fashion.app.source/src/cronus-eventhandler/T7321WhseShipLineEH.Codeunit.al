@@ -43,5 +43,14 @@ codeunit 5232641 T_7321_WhseShipLine_EH
         // beterna KWE 26.08.2019
         WhseShptLineFunctions_LC.OnBeforeValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnBeforeCreatePickDoc', '', false, false)]
+    local procedure OnBeforeCreatePickDoc_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; HideValidationDialog: Boolean; var IsHandled: Boolean)
+    var
+        WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
+    begin
+        // Call report with additional commit
+        WhseShptLineFunctions_LC.CreatePickDocFromWhseShpt_FN(WarehouseShipmentLine, WarehouseShipmentHeader, HideValidationDialog, IsHandled);
+    end;
 }
 

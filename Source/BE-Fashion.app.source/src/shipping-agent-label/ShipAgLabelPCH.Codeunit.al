@@ -169,13 +169,13 @@ codeunit 5232723 "Ship. Ag. Label PCH"
                     ShippingAgentServices_LT.TestField("PCH Retoure", SalHeader_GTT."PCH GAS Retoure");
                 end;
             // 'ReadServiceGroups':
-                // begin
-                    //      SalLine_GTT.RESET;
-                    //      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
-                    //      SalLine_GTT.SETFILTER("Shipment Number",'<>%1',' ');
-                    //      IF SalLine_GTT.ISEMPTY THEN
-                    //        ERROR(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
-                // end;
+            // begin
+            //      SalLine_GTT.RESET;
+            //      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            //      SalLine_GTT.SETFILTER("Shipment Number",'<>%1',' ');
+            //      IF SalLine_GTT.ISEMPTY THEN
+            //        ERROR(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
+            // end;
             'ReadBasicServices':
                 SalHeader_GTT.TestField("Shipping Agent Code");
 
@@ -396,7 +396,7 @@ codeunit 5232723 "Ship. Ag. Label PCH"
                                                                                                             (Reihenfolge der einzelnen Elemente spielt keine Rolle):
                                                                                                             <PRZL>PRI</PRZL>
                                                                                                             <PRZL>SP</PRZL>*/
-            
+
             //            ValueNode(Buffer_PTT,'typ:FreeText',);                             // STRING(0..34) - Freitext für Empfängeradresse, z.B. "Danke für Ihre Bestellung!"
             //            ValueNode(Buffer_PTT,'typ:DeliveryDate',);                         // Zustelldatum (für Zustellanweisung 3217(Terminlieferung; zustellen am ... (F))
             //            ValueNode(Buffer_PTT,'typ:ParcelNo',SalLine_GTT."Package No.");     // Paket-Nummer von Total (für Zustellanweisung 3218(Zustellen, wenn alle Sendungen vor Ort sind))
@@ -570,8 +570,7 @@ codeunit 5232723 "Ship. Ag. Label PCH"
 
     local procedure GetFileExt(SalSetup_PT: Record "Ship. Ag. Label Setup"): Text
     begin
-        with SalSetup_PT do
-            exit('xml');
+        exit('xml');
     end;
 
     local procedure GetDate(Date_P: Date): Text
@@ -661,26 +660,25 @@ codeunit 5232723 "Ship. Ag. Label PCH"
     var
         MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attrribute %3', Comment = '%1 %2 %3';
     begin
-        with Buffer_PTT do begin
-            case "Attribute Count" of
-                0:
-                    "Attribute 1" := NewAttribute_P;
-                1:
-                    "Attribute 2" := NewAttribute_P;
-                2:
-                    "Attribute 3" := NewAttribute_P;
-                3:
-                    "Attribute 4" := NewAttribute_P;
-                4:
-                    "Attribute 5" := NewAttribute_P;
-                5:
-                    "Attribute 6" := NewAttribute_P;
-                else
-                    Error(MaxAttributesErr, "Attribute Count", "Node Name", NewAttribute_P);
-            end;
-            "Attribute Count" += 1;
-            Modify();
+        case Buffer_PTT."Attribute Count" of
+            0:
+                Buffer_PTT."Attribute 1" := NewAttribute_P;
+            1:
+                Buffer_PTT."Attribute 2" := NewAttribute_P;
+            2:
+                Buffer_PTT."Attribute 3" := NewAttribute_P;
+            3:
+                Buffer_PTT."Attribute 4" := NewAttribute_P;
+            4:
+                Buffer_PTT."Attribute 5" := NewAttribute_P;
+            5:
+                Buffer_PTT."Attribute 6" := NewAttribute_P;
+            else
+                Error(MaxAttributesErr, Buffer_PTT."Attribute Count", Buffer_PTT."Node Name", NewAttribute_P);
         end;
+        Buffer_PTT."Attribute Count" += 1;
+        Buffer_PTT.Modify();
+
     end;
 }
 

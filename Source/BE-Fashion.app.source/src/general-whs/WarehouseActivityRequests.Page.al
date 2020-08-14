@@ -1,5 +1,7 @@
 page 5407711 "Warehouse Activity Requests"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Warehouse Activity Requests';
     Editable = false;
     PageType = List;

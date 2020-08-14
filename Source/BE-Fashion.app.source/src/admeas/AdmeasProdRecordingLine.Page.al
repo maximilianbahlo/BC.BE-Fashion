@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 page 5407796 "Admeas. Prod. Recording Line"
 {
     // beterna FD 25.07.17  - FieldEmphasis
@@ -14,23 +15,23 @@ page 5407796 "Admeas. Prod. Recording Line"
         {
             repeater(Group)
             {
-                field("Admeasurement Code"; "Admeasurement Code")
+                field("Admeasurement Code"; Rec."Admeasurement Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Admeasurement Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Tolerance; Tolerance)
+                field(Tolerance; Rec.Tolerance)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tolerance.';
                     Editable = false;
                 }
-                field("Reference 1"; "Reference 1")
+                field("Reference 1"; Rec."Reference 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 1.';
@@ -38,7 +39,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 1"; "Size 1")
+                field("Size 1"; Rec."Size 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 1.';
@@ -49,7 +50,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 1"; "Difference 1")
+                field("Difference 1"; Rec."Difference 1")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 1.';
@@ -57,7 +58,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize01Style_G;
                 }
-                field("Reference 2"; "Reference 2")
+                field("Reference 2"; Rec."Reference 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 2.';
@@ -65,7 +66,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 2"; "Size 2")
+                field("Size 2"; Rec."Size 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 2.';
@@ -76,7 +77,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 2"; "Difference 2")
+                field("Difference 2"; Rec."Difference 2")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 2.';
@@ -84,7 +85,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize02Style_G;
                 }
-                field("Reference 3"; "Reference 3")
+                field("Reference 3"; Rec."Reference 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 3.';
@@ -92,7 +93,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 3"; "Size 3")
+                field("Size 3"; Rec."Size 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 3.';
@@ -103,7 +104,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 3"; "Difference 3")
+                field("Difference 3"; Rec."Difference 3")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 3.';
@@ -111,7 +112,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize03Style_G;
                 }
-                field("Reference 4"; "Reference 4")
+                field("Reference 4"; Rec."Reference 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 4.';
@@ -119,7 +120,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 4"; "Size 4")
+                field("Size 4"; Rec."Size 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 4.';
@@ -130,7 +131,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 4"; "Difference 4")
+                field("Difference 4"; Rec."Difference 4")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 4.';
@@ -138,7 +139,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize04Style_G;
                 }
-                field("Reference 5"; "Reference 5")
+                field("Reference 5"; Rec."Reference 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 5.';
@@ -146,7 +147,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 5"; "Size 5")
+                field("Size 5"; Rec."Size 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 5.';
@@ -157,7 +158,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 5"; "Difference 5")
+                field("Difference 5"; Rec."Difference 5")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 5.';
@@ -165,7 +166,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize05Style_G;
                 }
-                field("Reference 6"; "Reference 6")
+                field("Reference 6"; Rec."Reference 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 6.';
@@ -173,7 +174,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 6"; "Size 6")
+                field("Size 6"; Rec."Size 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 6.';
@@ -184,7 +185,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 6"; "Difference 6")
+                field("Difference 6"; Rec."Difference 6")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 6.';
@@ -192,7 +193,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize06Style_G;
                 }
-                field("Reference 7"; "Reference 7")
+                field("Reference 7"; Rec."Reference 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 7.';
@@ -200,7 +201,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 7"; "Size 7")
+                field("Size 7"; Rec."Size 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 7.';
@@ -211,7 +212,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 7"; "Difference 7")
+                field("Difference 7"; Rec."Difference 7")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 7.';
@@ -219,7 +220,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize07Style_G;
                 }
-                field("Reference 8"; "Reference 8")
+                field("Reference 8"; Rec."Reference 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 8.';
@@ -227,7 +228,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 8"; "Size 8")
+                field("Size 8"; Rec."Size 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 8.';
@@ -238,7 +239,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 8"; "Difference 8")
+                field("Difference 8"; Rec."Difference 8")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 8.';
@@ -246,7 +247,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize08Style_G;
                 }
-                field("Reference 9"; "Reference 9")
+                field("Reference 9"; Rec."Reference 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 9.';
@@ -254,7 +255,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 9"; "Size 9")
+                field("Size 9"; Rec."Size 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 9.';
@@ -265,7 +266,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 9"; "Difference 9")
+                field("Difference 9"; Rec."Difference 9")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 9.';
@@ -273,7 +274,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize09Style_G;
                 }
-                field("Reference 10"; "Reference 10")
+                field("Reference 10"; Rec."Reference 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 10.';
@@ -281,7 +282,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 10"; "Size 10")
+                field("Size 10"; Rec."Size 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 10.';
@@ -292,7 +293,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 10"; "Difference 10")
+                field("Difference 10"; Rec."Difference 10")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 10.';
@@ -300,7 +301,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize10Style_G;
                 }
-                field("Reference 11"; "Reference 11")
+                field("Reference 11"; Rec."Reference 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 11.';
@@ -308,7 +309,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 11"; "Size 11")
+                field("Size 11"; Rec."Size 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 11.';
@@ -319,7 +320,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 11"; "Difference 11")
+                field("Difference 11"; Rec."Difference 11")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 11.';
@@ -327,7 +328,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize11Style_G;
                 }
-                field("Reference 12"; "Reference 12")
+                field("Reference 12"; Rec."Reference 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 12.';
@@ -335,7 +336,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 12"; "Size 12")
+                field("Size 12"; Rec."Size 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 12.';
@@ -346,7 +347,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 12"; "Difference 12")
+                field("Difference 12"; Rec."Difference 12")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 12.';
@@ -354,7 +355,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize12Style_G;
                 }
-                field("Reference 13"; "Reference 13")
+                field("Reference 13"; Rec."Reference 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 13.';
@@ -362,7 +363,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 13"; "Size 13")
+                field("Size 13"; Rec."Size 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 13.';
@@ -373,7 +374,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 13"; "Difference 13")
+                field("Difference 13"; Rec."Difference 13")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 13.';
@@ -381,7 +382,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize13Style_G;
                 }
-                field("Reference 14"; "Reference 14")
+                field("Reference 14"; Rec."Reference 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 14.';
@@ -389,7 +390,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 14"; "Size 14")
+                field("Size 14"; Rec."Size 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 14.';
@@ -400,7 +401,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 14"; "Difference 14")
+                field("Difference 14"; Rec."Difference 14")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 14.';
@@ -408,7 +409,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize14Style_G;
                 }
-                field("Reference 15"; "Reference 15")
+                field("Reference 15"; Rec."Reference 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 15.';
@@ -416,7 +417,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 15"; "Size 15")
+                field("Size 15"; Rec."Size 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 15.';
@@ -427,7 +428,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 15"; "Difference 15")
+                field("Difference 15"; Rec."Difference 15")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 15.';
@@ -435,7 +436,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize15Style_G;
                 }
-                field("Reference 16"; "Reference 16")
+                field("Reference 16"; Rec."Reference 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 16.';
@@ -443,7 +444,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 16"; "Size 16")
+                field("Size 16"; Rec."Size 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 16.';
@@ -454,7 +455,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 16"; "Difference 16")
+                field("Difference 16"; Rec."Difference 16")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 16.';
@@ -462,7 +463,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize16Style_G;
                 }
-                field("Reference 17"; "Reference 17")
+                field("Reference 17"; Rec."Reference 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 17.';
@@ -470,7 +471,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 17"; "Size 17")
+                field("Size 17"; Rec."Size 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 17.';
@@ -481,7 +482,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 17"; "Difference 17")
+                field("Difference 17"; Rec."Difference 17")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 17.';
@@ -489,7 +490,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize17Style_G;
                 }
-                field("Reference 18"; "Reference 18")
+                field("Reference 18"; Rec."Reference 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 18.';
@@ -497,7 +498,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 18"; "Size 18")
+                field("Size 18"; Rec."Size 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 18.';
@@ -508,7 +509,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 18"; "Difference 18")
+                field("Difference 18"; Rec."Difference 18")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 18.';
@@ -516,7 +517,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize18Style_G;
                 }
-                field("Reference 19"; "Reference 19")
+                field("Reference 19"; Rec."Reference 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 19.';
@@ -524,7 +525,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 19"; "Size 19")
+                field("Size 19"; Rec."Size 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 19.';
@@ -535,7 +536,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 19"; "Difference 19")
+                field("Difference 19"; Rec."Difference 19")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 19.';
@@ -543,7 +544,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     StyleExpr = DiffSize19Style_G;
                 }
-                field("Reference 20"; "Reference 20")
+                field("Reference 20"; Rec."Reference 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Reference 20.';
@@ -551,7 +552,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
-                field("Size 20"; "Size 20")
+                field("Size 20"; Rec."Size 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Size 20.';
@@ -562,7 +563,7 @@ page 5407796 "Admeas. Prod. Recording Line"
                         CurrPage.Update();  // beterna FD 25.07.17
                     end;
                 }
-                field("Difference 20"; "Difference 20")
+                field("Difference 20"; Rec."Difference 20")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Difference 20.';
@@ -680,28 +681,29 @@ page 5407796 "Admeas. Prod. Recording Line"
         Clear(DiffSize19Style_G);
         Clear(DiffSize20Style_G);
 
-        with AdmeasProdRecordingLine_PT do begin
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, '0', "Reference 1", "Reference 2", "Difference 1", DiffSize01Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 1", "Reference 2", "Reference 3", "Difference 2", DiffSize02Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 2", "Reference 3", "Reference 4", "Difference 3", DiffSize03Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 3", "Reference 4", "Reference 5", "Difference 4", DiffSize04Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 4", "Reference 5", "Reference 6", "Difference 5", DiffSize05Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 5", "Reference 6", "Reference 7", "Difference 6", DiffSize06Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 6", "Reference 7", "Reference 8", "Difference 7", DiffSize07Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 7", "Reference 8", "Reference 9", "Difference 8", DiffSize08Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 8", "Reference 9", "Reference 10", "Difference 9", DiffSize09Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 9", "Reference 10", "Reference 11", "Difference 10", DiffSize10Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 10", "Reference 11", "Reference 12", "Difference 11", DiffSize11Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 11", "Reference 12", "Reference 13", "Difference 12", DiffSize12Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 12", "Reference 13", "Reference 14", "Difference 13", DiffSize13Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 13", "Reference 14", "Reference 15", "Difference 14", DiffSize14Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 14", "Reference 15", "Reference 16", "Difference 15", DiffSize15Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 15", "Reference 16", "Reference 17", "Difference 16", DiffSize16Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 16", "Reference 17", "Reference 18", "Difference 17", DiffSize17Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 17", "Reference 18", "Reference 19", "Difference 18", DiffSize18Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 18", "Reference 19", "Reference 20", "Difference 19", DiffSize19Style_G);
-            CalcStyleEmphasis(AdmeasProdRecordingLine_PT, "Reference 19", "Reference 20", '0', "Difference 20", DiffSize20Style_G);
-        end;
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, '0', AdmeasProdRecordingLine_PT."Reference 1", AdmeasProdRecordingLine_PT."Reference 2", AdmeasProdRecordingLine_PT."Difference 1", DiffSize01Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 1", AdmeasProdRecordingLine_PT."Reference 2", AdmeasProdRecordingLine_PT."Reference 3", AdmeasProdRecordingLine_PT."Difference 2", DiffSize02Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 2", AdmeasProdRecordingLine_PT."Reference 3", AdmeasProdRecordingLine_PT."Reference 4", AdmeasProdRecordingLine_PT."Difference 3", DiffSize03Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 3", AdmeasProdRecordingLine_PT."Reference 4", AdmeasProdRecordingLine_PT."Reference 5", AdmeasProdRecordingLine_PT."Difference 4", DiffSize04Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 4", AdmeasProdRecordingLine_PT."Reference 5", AdmeasProdRecordingLine_PT."Reference 6", AdmeasProdRecordingLine_PT."Difference 5", DiffSize05Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 5", AdmeasProdRecordingLine_PT."Reference 6", AdmeasProdRecordingLine_PT."Reference 7", AdmeasProdRecordingLine_PT."Difference 6", DiffSize06Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 6", AdmeasProdRecordingLine_PT."Reference 7", AdmeasProdRecordingLine_PT."Reference 8", AdmeasProdRecordingLine_PT."Difference 7", DiffSize07Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 7", AdmeasProdRecordingLine_PT."Reference 8", AdmeasProdRecordingLine_PT."Reference 9", AdmeasProdRecordingLine_PT."Difference 8", DiffSize08Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 8", AdmeasProdRecordingLine_PT."Reference 9", AdmeasProdRecordingLine_PT."Reference 10", AdmeasProdRecordingLine_PT."Difference 9", DiffSize09Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 9", AdmeasProdRecordingLine_PT."Reference 10", AdmeasProdRecordingLine_PT."Reference 11", AdmeasProdRecordingLine_PT."Difference 10", DiffSize10Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 10", AdmeasProdRecordingLine_PT."Reference 11", AdmeasProdRecordingLine_PT."Reference 12", AdmeasProdRecordingLine_PT."Difference 11", DiffSize11Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 11", AdmeasProdRecordingLine_PT."Reference 12", AdmeasProdRecordingLine_PT."Reference 13", AdmeasProdRecordingLine_PT."Difference 12", DiffSize12Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 12", AdmeasProdRecordingLine_PT."Reference 13", AdmeasProdRecordingLine_PT."Reference 14", AdmeasProdRecordingLine_PT."Difference 13", DiffSize13Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 13", AdmeasProdRecordingLine_PT."Reference 14", AdmeasProdRecordingLine_PT."Reference 15", AdmeasProdRecordingLine_PT."Difference 14", DiffSize14Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 14", AdmeasProdRecordingLine_PT."Reference 15", AdmeasProdRecordingLine_PT."Reference 16", AdmeasProdRecordingLine_PT."Difference 15", DiffSize15Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 15", AdmeasProdRecordingLine_PT."Reference 16", AdmeasProdRecordingLine_PT."Reference 17", AdmeasProdRecordingLine_PT."Difference 16", DiffSize16Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 16", AdmeasProdRecordingLine_PT."Reference 17", AdmeasProdRecordingLine_PT."Reference 18", AdmeasProdRecordingLine_PT."Difference 17", DiffSize17Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 17", AdmeasProdRecordingLine_PT."Reference 18", AdmeasProdRecordingLine_PT."Reference 19", AdmeasProdRecordingLine_PT."Difference 18", DiffSize18Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 18", AdmeasProdRecordingLine_PT."Reference 19", AdmeasProdRecordingLine_PT."Reference 20", AdmeasProdRecordingLine_PT."Difference 19", DiffSize19Style_G);
+        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 19", AdmeasProdRecordingLine_PT."Reference 20", '0', AdmeasProdRecordingLine_PT."Difference 20", DiffSize20Style_G);
+
     end;
 }
+
+//#pragma implicitwith restore
 

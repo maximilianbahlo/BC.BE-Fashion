@@ -2,6 +2,8 @@ page 5232713 "Order Proposal"
 {
     // beterna MTH 25.07.18 KBS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Order Proposal';
     PageType = Document;
     SourceTable = "Order Proposal Header";

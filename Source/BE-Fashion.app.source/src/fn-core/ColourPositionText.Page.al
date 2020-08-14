@@ -1,5 +1,7 @@
 page 5138681 "Colour Position Text"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Colour Position Text';
     MultipleNewLines = true;

@@ -1,5 +1,6 @@
 page 5079463 "OUT ORDERS List"
 {
+    ApplicationArea = All;
     Caption = 'OUT ORDERS List';
     CardPageID = "OUT ORDERS";
     DeleteAllowed = false;

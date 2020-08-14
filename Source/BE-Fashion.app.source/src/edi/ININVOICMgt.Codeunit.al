@@ -2173,25 +2173,24 @@ codeunit 5079468 "IN INVOIC Mgt."
         // beterna SKe 12.08.2019
         // Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
         // Ursprünglich BEDAV CZ 09.03.16
-        with PurchaseHeader_PT do
-            if "Source Type" = Database::"IN INVOIC Header" then begin
-                PurchaseHeader_LT.Reset();
-                PurchaseHeader_LT.SetFilter("Document Type", '%1|%2', PurchaseHeader_LT."Document Type"::Invoice, PurchaseHeader_LT."Document Type"::"Credit Memo");
-                PurchaseHeader_LT.SetFilter("No.", '<>%1', "No.");
-                PurchaseHeader_LT.SetRange("Source Type", Database::"IN INVOIC Header");
-                PurchaseHeader_LT.SetRange("Source No.", "Source No.");
-                if PurchaseHeader_LT.IsEmpty() then
-                    if ININVOICHeader_LT.Get("Source No.") then begin
-                        ININVOICHeader_LT."Document created" := false;
-                        Clear(ININVOICHeader_LT."Document Type");
-                        ININVOICHeader_LT."Document No." := '';
-                        ININVOICHeader_LT."Document Creation Date" := 0D;
-                        ININVOICHeader_LT."Amount all Doc. (int.)" := 0;
-                        ININVOICHeader_LT."Amount Diff. all Doc. (int.)" := 0;
-                        ININVOICHeader_LT."Amount Diff. % all Doc. (int.)" := 0;
-                        ININVOICHeader_LT.Modify();
-                    end;
-            end;
+        if PurchaseHeader_PT."Source Type" = Database::"IN INVOIC Header" then begin
+            PurchaseHeader_LT.Reset();
+            PurchaseHeader_LT.SetFilter("Document Type", '%1|%2', PurchaseHeader_LT."Document Type"::Invoice, PurchaseHeader_LT."Document Type"::"Credit Memo");
+            PurchaseHeader_LT.SetFilter("No.", '<>%1', PurchaseHeader_PT."No.");
+            PurchaseHeader_LT.SetRange("Source Type", Database::"IN INVOIC Header");
+            PurchaseHeader_LT.SetRange("Source No.", PurchaseHeader_PT."Source No.");
+            if PurchaseHeader_LT.IsEmpty() then
+                if ININVOICHeader_LT.Get(PurchaseHeader_PT."Source No.") then begin
+                    ININVOICHeader_LT."Document created" := false;
+                    Clear(ININVOICHeader_LT."Document Type");
+                    ININVOICHeader_LT."Document No." := '';
+                    ININVOICHeader_LT."Document Creation Date" := 0D;
+                    ININVOICHeader_LT."Amount all Doc. (int.)" := 0;
+                    ININVOICHeader_LT."Amount Diff. all Doc. (int.)" := 0;
+                    ININVOICHeader_LT."Amount Diff. % all Doc. (int.)" := 0;
+                    ININVOICHeader_LT.Modify();
+                end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -2204,35 +2203,27 @@ codeunit 5079468 "IN INVOIC Mgt."
         InvoiceLineAmount_L: Decimal;
     begin
         // MR CZ 06.07.15 aus OL
-        with Purchaseline_PT do begin
-            if not ("Document Type" in ["Document Type"::Invoice, "Document Type"::"Credit Memo"]) or (Type <> Type::Item) then
-                exit;
+        if not (Purchaseline_PT."Document Type" in [Purchaseline_PT."Document Type"::Invoice, Purchaseline_PT."Document Type"::"Credit Memo"]) or (Purchaseline_PT.Type <> Purchaseline_PT.Type::Item) then
+            exit;
 
-            PurchaseHeader_LT.get("Document Type", "Document No.");
+        PurchaseHeader_LT.get(Purchaseline_PT."Document Type", Purchaseline_PT."Document No.");
+        // BEDAV MR FL 28.08.15...
+        if PurchaseHeader_LT."Source Type" <> Database::"IN INVOIC Header" then
+            exit;
+        // ...BEDAV MR FL 28.08.15
+        PurchaseHeader_LT.TestStatusOpen();
+        Currency_LT.InitRoundingPrecision();
+        // In der EK-Rechnung wird NUR das Feld "Menge" verwendet und nicht das Feld "Menge zu fakturieren" (dies nur in der EK-Bestellung)!!!
+        Purchaseline_PT."Difference Qty. IN INVOICE" := Purchaseline_PT.Quantity - Purchaseline_PT."IN INVOICE Qty.";
+        // IN INVOICE Beträge ausrechnen...
+        ININVOICELineDiscountAmount_L := Round(Round(Purchaseline_PT."IN INVOICE Qty." * Purchaseline_PT."IN INVOICE Direct Unit Cost", Currency_LT."Amount Rounding Precision") * Purchaseline_PT."IN INVOICE Line Discount %" / 100, Currency_LT."Amount Rounding Precision");
+        Purchaseline_PT."IN INVOICE Amount" := Round(Purchaseline_PT."IN INVOICE Qty." * Purchaseline_PT."IN INVOICE Direct Unit Cost", Currency_LT."Amount Rounding Precision") - ININVOICELineDiscountAmount_L;
+        // Zu berechnen Beträge ausrechnen...
+        ToInvoiceDiscountAmount_L := Purchaseline_PT."Line Discount Amount";
+        InvoiceLineAmount_L := Purchaseline_PT."Line Amount";
+        // Differenz ausrechnen...
+        Purchaseline_PT."Difference Amount IN INVOICE" := InvoiceLineAmount_L - Purchaseline_PT."IN INVOICE Amount";
 
-            // BEDAV MR FL 28.08.15...
-            if PurchaseHeader_LT."Source Type" <> Database::"IN INVOIC Header" then
-                exit;
-            // ...BEDAV MR FL 28.08.15
-
-            PurchaseHeader_LT.TestStatusOpen();
-            Currency_LT.InitRoundingPrecision();
-
-            // In der EK-Rechnung wird NUR das Feld "Menge" verwendet und nicht das Feld "Menge zu fakturieren" (dies nur in der EK-Bestellung)!!!
-            "Difference Qty. IN INVOICE" := Quantity - "IN INVOICE Qty.";
-
-            // IN INVOICE Beträge ausrechnen...
-            ININVOICELineDiscountAmount_L := Round(Round("IN INVOICE Qty." * "IN INVOICE Direct Unit Cost", Currency_LT."Amount Rounding Precision") * "IN INVOICE Line Discount %" / 100, Currency_LT."Amount Rounding Precision");
-            "IN INVOICE Amount" := Round("IN INVOICE Qty." * "IN INVOICE Direct Unit Cost", Currency_LT."Amount Rounding Precision") - ININVOICELineDiscountAmount_L;
-
-
-            // Zu berechnen Beträge ausrechnen...
-            ToInvoiceDiscountAmount_L := "Line Discount Amount";
-            InvoiceLineAmount_L := "Line Amount";
-
-            // Differenz ausrechnen...
-            "Difference Amount IN INVOICE" := InvoiceLineAmount_L - "IN INVOICE Amount";
-        end;
     end;
 }
 

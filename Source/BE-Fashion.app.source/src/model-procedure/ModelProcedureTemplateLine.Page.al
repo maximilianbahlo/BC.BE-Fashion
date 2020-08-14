@@ -1,5 +1,7 @@
 page 5138684 "Model Procedure Template Line"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Model Procedur Template Line';
     DataCaptionFields = "Code";

@@ -1,5 +1,6 @@
 page 5407574 "Webshop Colours"
 {
+    ApplicationArea = All;
     Caption = 'Webshop Colours';
     DataCaptionFields = "Code";
     PageType = List;

@@ -4,6 +4,7 @@ page 5407786 "IN ORDERS Archive List"
     // BEDAV BL 01.02.2017 : Archivefelder eingeblendet
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
     Caption = 'IN ORDERS List';
     CardPageID = "IN ORDERS Archive";
     DeleteAllowed = false;

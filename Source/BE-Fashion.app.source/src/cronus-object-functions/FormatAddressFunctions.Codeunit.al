@@ -49,10 +49,9 @@ codeunit 5079419 "Format Address Functions"
     var
         FormatAddress_LC: Codeunit "Format Address";
     begin
-        with PackageHeader_PT do
-            FormatAddress_LC.FormatAddr(
-              AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
-              "Ship-to City", "Ship-to Post Code", "Ship-to County", "Ship-to Country/Region Code");
+        FormatAddress_LC.FormatAddr(
+              AddrArray, PackageHeader_PT."Ship-to Name", PackageHeader_PT."Ship-to Name 2", PackageHeader_PT."Ship-to Contact", PackageHeader_PT."Ship-to Address", PackageHeader_PT."Ship-to Address 2",
+              PackageHeader_PT."Ship-to City", PackageHeader_PT."Ship-to Post Code", PackageHeader_PT."Ship-to County", PackageHeader_PT."Ship-to Country/Region Code");
     end;
 
     [Scope('OnPrem')]
@@ -60,10 +59,9 @@ codeunit 5079419 "Format Address Functions"
     var
         FormatAddress_LC: Codeunit "Format Address";
     begin
-        with PostedWhseShipmentHeader_PT do
-            FormatAddress_LC.FormatAddr(
-              AddrArray, "Ship-to Name", "Ship-to Name 2", "Ship-to Contact", "Ship-to Address", "Ship-to Address 2",
-              "Ship-to City", "Ship-to Post Code", "Ship-to County", "Ship-to Country/Region Code");
+        FormatAddress_LC.FormatAddr(
+              AddrArray, PostedWhseShipmentHeader_PT."Ship-to Name", PostedWhseShipmentHeader_PT."Ship-to Name 2", PostedWhseShipmentHeader_PT."Ship-to Contact", PostedWhseShipmentHeader_PT."Ship-to Address", PostedWhseShipmentHeader_PT."Ship-to Address 2",
+              PostedWhseShipmentHeader_PT."Ship-to City", PostedWhseShipmentHeader_PT."Ship-to Post Code", PostedWhseShipmentHeader_PT."Ship-to County", PostedWhseShipmentHeader_PT."Ship-to Country/Region Code");
     end;
 
     [Scope('OnPrem')]
@@ -72,8 +70,7 @@ codeunit 5079419 "Format Address Functions"
         FormatAddress_LC: Codeunit "Format Address";
     begin
         // Fashion BEDAV SF 25.05.16
-        with Location do
-            FormatAddress_LC.FormatAddr(AddrArray, Name, "Name 2", Contact, Address, "Address 2", City, "Post Code", County, "Country/Region Code");
+        FormatAddress_LC.FormatAddr(AddrArray, Location.Name, Location."Name 2", Location.Contact, Location.Address, Location."Address 2", Location.City, Location."Post Code", Location.County, Location."Country/Region Code");
     end;
 }
 

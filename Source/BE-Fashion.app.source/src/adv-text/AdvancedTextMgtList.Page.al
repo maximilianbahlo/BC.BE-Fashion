@@ -1,7 +1,8 @@
 page 5232637 "Advanced Text Mgt. List"
 {
     // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard
-
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Text Management List';
     CardPageID = "Advanced Text Mgt.";
     Editable = false;

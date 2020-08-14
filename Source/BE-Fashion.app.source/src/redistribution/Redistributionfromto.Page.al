@@ -1,5 +1,7 @@
 page 5079275 "Redistribution from to"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Redistribution from to';
     DataCaptionFields = "Document No.";
     Editable = false;

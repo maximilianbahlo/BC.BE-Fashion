@@ -1,5 +1,7 @@
 page 5079250 "Item Category Vendor"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Item Category Vendor';
     DataCaptionFields = "Item Category Code";
     PageType = List;

@@ -1,5 +1,7 @@
 page 5079235 "Rounded Prices"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Rounded Prices';
     DataCaptionFields = "Code";
     PageType = ListPlus;

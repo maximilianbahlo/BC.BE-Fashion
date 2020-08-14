@@ -75,7 +75,7 @@ table 5079211 "Lot Header"
         field(10; "Quantity per Lot"; Decimal)
         {
 
-            CalcFormula = Sum ("Lot Line"."Qty. per Lot Colour" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum("Lot Line"."Qty. per Lot Colour" WHERE("Item No." = FIELD("Item No."),
                                                                       "Lot Code" = FIELD("Lot Code"),
                                                                       "Line Type" = CONST(Colour)));
             Caption = 'Quantity per Lot';
@@ -86,7 +86,7 @@ table 5079211 "Lot Header"
         field(11; "No. of Colours"; Integer)
         {
 
-            CalcFormula = Sum ("Lot Detail Line"."Colour Counter" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum("Lot Detail Line"."Colour Counter" WHERE("Item No." = FIELD("Item No."),
                                                                         "Lot Code" = FIELD("Lot Code")));
             Caption = 'Nos. of colours';
             Description = 'BEDAV THK 13.04.16 Berechnung auf Lot Detailzeilen umgestellt';
@@ -96,7 +96,7 @@ table 5079211 "Lot Header"
         field(12; "Total Quantity (Base)"; Decimal)
         {
 
-            CalcFormula = Sum ("Lot Detail Line".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum("Lot Detail Line".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                 "Lot Code" = FIELD("Lot Code")));
             Caption = 'Total Quantity (Base)';
             DecimalPlaces = 0 : 3;
@@ -107,7 +107,7 @@ table 5079211 "Lot Header"
         field(13; "Total Amount"; Decimal)
         {
 
-            CalcFormula = Sum ("Lot Line"."Sales Amount (Colour,Base)" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum("Lot Line"."Sales Amount (Colour,Base)" WHERE("Item No." = FIELD("Item No."),
                                                                              "Lot Code" = FIELD("Lot Code"),
                                                                              "Line Type" = CONST(Colour)));
             Caption = 'Total Amount';
@@ -117,7 +117,7 @@ table 5079211 "Lot Header"
         field(14; "No. of Lots"; Integer)
         {
 
-            CalcFormula = Count ("Lot Header" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Count("Lot Header" WHERE("Item No." = FIELD("Item No."),
                                                     "Lot Code" = FILTER(<> '')));
             Caption = 'Nos. of Lots';
             Editable = false;
@@ -306,29 +306,28 @@ table 5079211 "Lot Header"
         InTxt: Label ' in ';
     begin
         LotDescription := '';
-        with LotHead_PT do
-            if ("Item No." <> '') and ("Lot Code" <> '') then begin
-                CalcFields("Quantity per Lot", "No. of Colours");
-                if "Packing Units" > 1 then
-                    LotDescription := CopyStr(Format("Packing Units") + ' x ', 1, 200);
-                LotDescription := CopyStr(LotDescription + Format("Quantity per Lot") + LotTxt, 1, 200);
-                LotLine_LT.SetRange("Item No.", "Item No.");
-                LotLine_LT.SetRange("Lot Code", "Lot Code");
-                LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Colour);
+        if (LotHead_PT."Item No." <> '') and (LotHead_PT."Lot Code" <> '') then begin
+            LotHead_PT.CalcFields(LotHead_PT."Quantity per Lot", LotHead_PT."No. of Colours");
+            if LotHead_PT."Packing Units" > 1 then
+                LotDescription := CopyStr(Format(LotHead_PT."Packing Units") + ' x ', 1, 200);
+            LotDescription := CopyStr(LotDescription + Format(LotHead_PT."Quantity per Lot") + LotTxt, 1, 200);
+            LotLine_LT.SetRange("Item No.", LotHead_PT."Item No.");
+            LotLine_LT.SetRange("Lot Code", LotHead_PT."Lot Code");
+            LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Colour);
 
-                if "No. of Colours" = 1 then
-                    if LotLine_LT.Find('-') then
-                        LotDescription := CopyStr(LotDescription + InTxt + DelChr(LotLine_LT.Text, '>', ' '), 1, 200)
-                    else
-                        if LotLine_LT.Find('-') then begin
-                            LotDescription := CopyStr(LotDescription + InTxt + Format("No. of Colours") + ColoursTxt, 1, 200);
-                            repeat
-                                LotDescription := CopyStr(LotDescription + DelChr(LotLine_LT.Text, '>', ' ') + '/', 1, 200);
-                            until LotLine_LT.Next() = 0;
-                            LotDescription := DelChr(LotDescription, '>', '/');
-                            LotDescription := CopyStr(LotDescription + ')', 1, 200);
-                        end;
-            end;
+            if LotHead_PT."No. of Colours" = 1 then
+                if LotLine_LT.Find('-') then
+                    LotDescription := CopyStr(LotDescription + InTxt + DelChr(LotLine_LT.Text, '>', ' '), 1, 200)
+                else
+                    if LotLine_LT.Find('-') then begin
+                        LotDescription := CopyStr(LotDescription + InTxt + Format(LotHead_PT."No. of Colours") + ColoursTxt, 1, 200);
+                        repeat
+                            LotDescription := CopyStr(LotDescription + DelChr(LotLine_LT.Text, '>', ' ') + '/', 1, 200);
+                        until LotLine_LT.Next() = 0;
+                        LotDescription := DelChr(LotDescription, '>', '/');
+                        LotDescription := CopyStr(LotDescription + ')', 1, 200);
+                    end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -507,38 +506,37 @@ table 5079211 "Lot Header"
         if (LotCode_P = '') or (ItemNo_P = '') then
             exit;
 
-        if LotHeader_LT.Get(ItemNo_P, LotCode_P) then
-            with LotHeader_LT do begin
-                CalcFields("Quantity per Lot");
-                if "Packing Units" > 1 then
-                    LotDescription := CopyStr(Format("Packing Units") + ' x ', 1, 200);
-                LotDescription := CopyStr(LotDescription + Format("Quantity per Lot") + LotTxt, 1, 200);
+        if LotHeader_LT.Get(ItemNo_P, LotCode_P) then begin
+            LotHeader_LT.CalcFields(LotHeader_LT."Quantity per Lot");
+            if LotHeader_LT."Packing Units" > 1 then
+                LotDescription := CopyStr(Format(LotHeader_LT."Packing Units") + ' x ', 1, 200);
+            LotDescription := CopyStr(LotDescription + Format(LotHeader_LT."Quantity per Lot") + LotTxt, 1, 200);
 
-                if LotLine_LT.Find('-') then begin
-                    LotLine2_LT.Reset();
-                    LotLine2_LT.SetRange("Item No.", "Item No.");
-                    LotLine2_LT.SetRange("Lot Code", "Lot Code");
-                    LotLine2_LT.SetRange("Line Type", LotLine2_LT."Line Type"::Colour);
-                    LotLine2_LT.SetFilter(Colour, '<>%1', LotLine_LT.Colour);
-                    if LotLine2_LT.IsEmpty() then
-                        LotDescription := CopyStr(LotDescription + DelChr(LotLine_LT.Text, '>', ' '), 1, 200)
-                    else begin
-                        LotLine2_LT.SetRange(Colour);
-                        LotLine2_LT.SetCurrentKey("Item No.", "Line Type", "Lot Code", Colour);
-                        if LotLine2_LT.Find('-') then begin
-                            repeat
-                                if LotLine2_LT.Colour <> xColour_L then
-                                    ColoursTemp_L := CopyStr(ColoursTemp_L + DelChr(LotLine2_LT.Text, '>', ' ') + '/', 1, 200);
-                                
-                                xColour_L := LotLine2_LT.Colour;
-                            until LotLine2_LT.Next() = 0;
+            if LotLine_LT.Find('-') then begin
+                LotLine2_LT.Reset();
+                LotLine2_LT.SetRange("Item No.", LotHeader_LT."Item No.");
+                LotLine2_LT.SetRange("Lot Code", LotHeader_LT."Lot Code");
+                LotLine2_LT.SetRange("Line Type", LotLine2_LT."Line Type"::Colour);
+                LotLine2_LT.SetFilter(Colour, '<>%1', LotLine_LT.Colour);
+                if LotLine2_LT.IsEmpty() then
+                    LotDescription := CopyStr(LotDescription + DelChr(LotLine_LT.Text, '>', ' '), 1, 200)
+                else begin
+                    LotLine2_LT.SetRange(Colour);
+                    LotLine2_LT.SetCurrentKey("Item No.", "Line Type", "Lot Code", Colour);
+                    if LotLine2_LT.Find('-') then begin
+                        repeat
+                            if LotLine2_LT.Colour <> xColour_L then
+                                ColoursTemp_L := CopyStr(ColoursTemp_L + DelChr(LotLine2_LT.Text, '>', ' ') + '/', 1, 200);
 
-                            ColoursTemp_L := DelChr(ColoursTemp_L, '>', '/');
-                            LotDescription := CopyStr(LotDescription + ' ' + ColoursTemp_L, 1, 200);
-                        end;
+                            xColour_L := LotLine2_LT.Colour;
+                        until LotLine2_LT.Next() = 0;
+
+                        ColoursTemp_L := DelChr(ColoursTemp_L, '>', '/');
+                        LotDescription := CopyStr(LotDescription + ' ' + ColoursTemp_L, 1, 200);
                     end;
                 end;
             end;
+        end;
 
         LotDescription := CopyStr(LotDescription, 1, 23);  // Anzeige in Caption auf max 30 Zeichen begrenzt
     end;

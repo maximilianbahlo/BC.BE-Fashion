@@ -2,6 +2,7 @@ page 5138724 "Collections List"
 {
     // BEDAV USC 07.10.13 Model Status Matrix wieder eingebaut
 
+    ApplicationArea = All;
     Caption = 'Collection Header';
     CardPageID = Collection;
     Editable = false;

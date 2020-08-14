@@ -89,44 +89,43 @@ codeunit 5079418 "Assembly Line Functions"
         SkipVerificationsThatChangeDatabase: Boolean;
     begin
         // beterna CLI 09.05.19
-        with AsmHeader do begin
-            SkipVerificationsThatChangeDatabase := AsmLineRecordIsTemporary;
-            AssemblyLine.SetSkipVerificationsThatChangeDatabase(SkipVerificationsThatChangeDatabase);
-            AssemblyLine.Validate(Type, ProductionBOMLine_PT.Type);
-            AssemblyLine.Validate("No.", ProductionBOMLine_PT."No.");
+        SkipVerificationsThatChangeDatabase := AsmLineRecordIsTemporary;
+        AssemblyLine.SetSkipVerificationsThatChangeDatabase(SkipVerificationsThatChangeDatabase);
+        AssemblyLine.Validate(Type, ProductionBOMLine_PT.Type);
+        AssemblyLine.Validate("No.", ProductionBOMLine_PT."No.");
 
-            AssemblyLine.Validate("Unit of Measure Code", ProductionBOMLine_PT."Unit of Measure Code");
-            if AssemblyLine.Type <> AssemblyLine.Type::" " then
-                AssemblyLine.Validate(
-                  "Quantity per",
-                  AssemblyLine.CalcQuantityFromBOM(
-                    ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", 1, "Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
+        AssemblyLine.Validate("Unit of Measure Code", ProductionBOMLine_PT."Unit of Measure Code");
+        if AssemblyLine.Type <> AssemblyLine.Type::" " then
             AssemblyLine.Validate(
-              Quantity,
+              "Quantity per",
               AssemblyLine.CalcQuantityFromBOM(
-                ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", Quantity, "Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
-            AssemblyLine.Validate(
-              "Quantity to Consume",
-              AssemblyLine.CalcQuantityFromBOM(
-                ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", "Quantity to Assemble", "Qty. per Unit of Measure",
-                AssemblyLine."Resource Usage Type"));
-            AssemblyLine.ValidateDueDate(AsmHeader, "Starting Date", ShowDueDateBeforeWorkDateMessage);
-            DueDateBeforeWorkDateMsgShown := (AssemblyLine."Due Date" < WorkDate()) and ShowDueDateBeforeWorkDateMessage;
-            AssemblyLine.ValidateLeadTimeOffset(
-              AsmHeader, ProductionBOMLine_PT."Lead-Time Offset", not DueDateBeforeWorkDateMsgShown and ShowDueDateBeforeWorkDateMessage);
-            AssemblyLine.Description := ProductionBOMLine_PT.Description;
-            AssemblyLine."Description 2" := "Description 2";
+                ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", 1, AsmHeader."Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
+        AssemblyLine.Validate(
+          Quantity,
+          AssemblyLine.CalcQuantityFromBOM(
+            ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", AsmHeader.Quantity, AsmHeader."Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
+        AssemblyLine.Validate(
+          "Quantity to Consume",
+          AssemblyLine.CalcQuantityFromBOM(
+            ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", AsmHeader."Quantity to Assemble", AsmHeader."Qty. per Unit of Measure",
+            AssemblyLine."Resource Usage Type"));
+        AssemblyLine.ValidateDueDate(AsmHeader, AsmHeader."Starting Date", ShowDueDateBeforeWorkDateMessage);
+        DueDateBeforeWorkDateMsgShown := (AssemblyLine."Due Date" < WorkDate()) and ShowDueDateBeforeWorkDateMessage;
+        AssemblyLine.ValidateLeadTimeOffset(
+          AsmHeader, ProductionBOMLine_PT."Lead-Time Offset", not DueDateBeforeWorkDateMsgShown and ShowDueDateBeforeWorkDateMessage);
+        AssemblyLine.Description := ProductionBOMLine_PT.Description;
+        AssemblyLine."Description 2" := AsmHeader."Description 2";
+        if AssemblyLine.Type = AssemblyLine.Type::Item then
+            AssemblyLine.Validate("Variant Code", ProductionBOMLine_PT."Variant Code");
+        AssemblyLine.Position := ProductionBOMLine_PT.Position;
+        AssemblyLine."Position 2" := ProductionBOMLine_PT."Position 2";
+        AssemblyLine."Position 3" := ProductionBOMLine_PT."Position 3";
+        if AsmHeader."Location Code" <> '' then
             if AssemblyLine.Type = AssemblyLine.Type::Item then
-                AssemblyLine.Validate("Variant Code", ProductionBOMLine_PT."Variant Code");
-            AssemblyLine.Position := ProductionBOMLine_PT.Position;
-            AssemblyLine."Position 2" := ProductionBOMLine_PT."Position 2";
-            AssemblyLine."Position 3" := ProductionBOMLine_PT."Position 3";
-            if "Location Code" <> '' then
-                if AssemblyLine.Type = AssemblyLine.Type::Item then
-                    AssemblyLine.Validate("Location Code", "Location Code");
+                AssemblyLine.Validate("Location Code", AsmHeader."Location Code");
 
-            AssemblyLine.Modify(true);
-        end;
+        AssemblyLine.Modify(true);
+
     end;
 
     local procedure InsertAsmLine(AsmHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; AsmLineRecordIsTemporary_P: Boolean)
@@ -135,13 +134,12 @@ codeunit 5079418 "Assembly Line Functions"
     begin
         // beterna CLI 09.05.19
         // kopiert aus COD905
-        with AsmHeader_PT do begin
-            AssemblyLine_PT.Init();
-            AssemblyLine_PT."Document Type" := "Document Type";
-            AssemblyLine_PT."Document No." := "No.";
-            AssemblyLine_PT."Line No." := AssemblyLineManagement_LC.GetNextAsmLineNo(AssemblyLine_PT, AsmLineRecordIsTemporary_P);
-            AssemblyLine_PT.Insert(true);
-        end;
+        AssemblyLine_PT.Init();
+        AssemblyLine_PT."Document Type" := AsmHeader_PT."Document Type";
+        AssemblyLine_PT."Document No." := AsmHeader_PT."No.";
+        AssemblyLine_PT."Line No." := AssemblyLineManagement_LC.GetNextAsmLineNo(AssemblyLine_PT, AsmLineRecordIsTemporary_P);
+        AssemblyLine_PT.Insert(true);
+
     end;
 
     [Scope('OnPrem')]
@@ -149,10 +147,9 @@ codeunit 5079418 "Assembly Line Functions"
     begin
         // beterna KWE 19.07.2019
         // FN-Felder füllen in PostItemConsumption().
-        with AssemblyLine_PT do begin
-            ItemJournalLine_PT.Validate("Item No.", "No.");
-            ItemJournalLine_PT.Validate("Variant Code", "Variant Code");
-        end;
+        ItemJournalLine_PT.Validate("Item No.", AssemblyLine_PT."No.");
+        ItemJournalLine_PT.Validate("Variant Code", AssemblyLine_PT."Variant Code");
+
     end;
 
     [Scope('OnPrem')]
@@ -160,10 +157,9 @@ codeunit 5079418 "Assembly Line Functions"
     begin
         // beterna KWE 19.07.2019
         // FN-Felder füllen in PostItemOutput().
-        with AssemblyHeader_PT do begin
-            ItemJournalLine_PT.Validate("Item No.", "Item No.");
-            ItemJournalLine_PT.Validate("Variant Code", "Variant Code");
-        end;
+        ItemJournalLine_PT.Validate("Item No.", AssemblyHeader_PT."Item No.");
+        ItemJournalLine_PT.Validate("Variant Code", AssemblyHeader_PT."Variant Code");
+
     end;
 
     [Scope('OnPrem')]
@@ -281,11 +277,9 @@ codeunit 5079418 "Assembly Line Functions"
     begin
         // beterna KWE 22.08.2019
         // Übernommen aus TAB901 "Assembly Line" CopyFromItem().
+        AssemblyLine_PT."Item No. 2" := Item_PT."No. 2";
+        AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
 
-        with AssemblyLine_PT do begin
-            "Item No. 2" := Item_PT."No. 2";
-            AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -296,9 +290,8 @@ codeunit 5079418 "Assembly Line Functions"
         // beterna KWE 22.08.2019
         // Übernommen aus TAB901 "Assembly Line" Location Code - OnValidate().
 
-        with AssemblyLine_PT do
-            if "Unit Cost" = 0 then
-                "Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
+        if AssemblyLine_PT."Unit Cost" = 0 then
+            AssemblyLine_PT."Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
     end;
 
     [Scope('OnPrem')]
@@ -308,19 +301,17 @@ codeunit 5079418 "Assembly Line Functions"
     begin
         // beterna KWE 22.08.2019
         // Übernommen aus TAB901 "Assembly Line" Variant Code - OnValidate().
-
-        with AssemblyLine_PT do begin
-            case Type of
-                Type::Item:
-                    begin
-                        AssemblyLineFunctions_LC.VerifyFashionAttributes_FN(AssemblyLine_PT, FieldNo("Variant Code"));
-                        AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
-                    end;
-            end;
-
-            if "Unit Cost" = 0 then
-                "Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
+        case AssemblyLine_PT.Type of
+            AssemblyLine_PT.Type::Item:
+                begin
+                    AssemblyLineFunctions_LC.VerifyFashionAttributes_FN(AssemblyLine_PT, AssemblyLine_PT.FieldNo(AssemblyLine_PT."Variant Code"));
+                    AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
+                end;
         end;
+
+        if AssemblyLine_PT."Unit Cost" = 0 then
+            AssemblyLine_PT."Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
+
     end;
 }
 

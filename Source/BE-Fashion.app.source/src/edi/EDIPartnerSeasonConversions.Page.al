@@ -3,6 +3,8 @@ page 5407774 "EDI Partner Season Conversions"
     // BEDAV BL 10.03.2016 : erstellt
     // BEDAV BL 05.04.2016 : Color Cylce entfernt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Partner Season Conversions';
     DelayedInsert = true;
     PageType = List;

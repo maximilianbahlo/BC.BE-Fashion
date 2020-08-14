@@ -8,6 +8,9 @@ report 5079407 "Purchase - Return Shipment FN"
     //                 - wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist wird keine Farbbeschreibung gedruckt
     //                 - Druck Reklamationsgrundbeschreibung
     // FN ROP 15.06.18 #1141, Anp. Return Shipment Header - OnAfterGetRecord()
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseReturnShipmentFN.rdlc';
 

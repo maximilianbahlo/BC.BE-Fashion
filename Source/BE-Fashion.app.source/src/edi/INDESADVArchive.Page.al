@@ -3,6 +3,8 @@ page 5079431 "IN DESADV Archive"
     // BEDAV BL 27.05.2016 : Aktion "öffne geb. Belege" angepasst
     // BEDAV BL 02.02.2017 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN DESADV Archive';
     DeleteAllowed = false;
     Editable = false;

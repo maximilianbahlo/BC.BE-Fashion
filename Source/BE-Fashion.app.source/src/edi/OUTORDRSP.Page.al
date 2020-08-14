@@ -1,5 +1,7 @@
 page 5079486 "OUT ORDRSP"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT ORDRSP';
     DeleteAllowed = false;
     Editable = false;

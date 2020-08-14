@@ -1,5 +1,7 @@
 page 5407754 "EDI Error Codes"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Error Codes';
     PageType = List;
     SourceTable = "EDI Error Codes";

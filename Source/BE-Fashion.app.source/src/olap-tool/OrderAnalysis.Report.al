@@ -1,5 +1,7 @@
 report 5407617 "Order Analysis"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/OrderAnalysis.rdlc';
     Caption = 'Orders by Vendors';

@@ -1,6 +1,8 @@
 page 5138707 "Fashion Documents"
 {
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Fashion Documents';
     DataCaptionExpression = Caption();

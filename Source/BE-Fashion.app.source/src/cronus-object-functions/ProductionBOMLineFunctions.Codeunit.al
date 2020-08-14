@@ -15,45 +15,43 @@ codeunit 5232585 "Production BOM Line Functions"
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - OnDelete()).
-        with Rec do begin
-            ProdBOMSize_LT.Reset();
-            ProdBOMSize_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
-            ProdBOMSize_LT.SetRange("Production BOM No.", "Production BOM No.");
-            ProdBOMSize_LT.SetRange("Prod. BOM Line No. Base", "Line No.");
-            if not ProdBOMSize_LT.IsEmpty() then
-                ProdBOMSize_LT.DeleteAll(true);
+        ProdBOMSize_LT.Reset();
+        ProdBOMSize_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
+        ProdBOMSize_LT.SetRange("Production BOM No.", Rec."Production BOM No.");
+        ProdBOMSize_LT.SetRange("Prod. BOM Line No. Base", Rec."Line No.");
+        if not ProdBOMSize_LT.IsEmpty() then
+            ProdBOMSize_LT.DeleteAll(true);
 
-            ProdBOMColour_LT.Reset();
-            ProdBOMColour_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
-            ProdBOMColour_LT.SetRange("Production BOM No.", "Production BOM No.");
-            ProdBOMColour_LT.SetRange("Prod. BOM Line No. Base", "Line No.");
-            if not ProdBOMColour_LT.IsEmpty() then
-                ProdBOMColour_LT.DeleteAll(true);
+        ProdBOMColour_LT.Reset();
+        ProdBOMColour_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
+        ProdBOMColour_LT.SetRange("Production BOM No.", Rec."Production BOM No.");
+        ProdBOMColour_LT.SetRange("Prod. BOM Line No. Base", Rec."Line No.");
+        if not ProdBOMColour_LT.IsEmpty() then
+            ProdBOMColour_LT.DeleteAll(true);
 
-            ProdBOMConsumption_LT.Reset();
-            ProdBOMConsumption_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
-            ProdBOMConsumption_LT.SetRange("Production BOM No.", "Production BOM No.");
-            ProdBOMConsumption_LT.SetRange("Prod. BOM Line No. Base", "Line No.");
-            if not ProdBOMConsumption_LT.IsEmpty() then
-                ProdBOMConsumption_LT.DeleteAll(true);
+        ProdBOMConsumption_LT.Reset();
+        ProdBOMConsumption_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
+        ProdBOMConsumption_LT.SetRange("Production BOM No.", Rec."Production BOM No.");
+        ProdBOMConsumption_LT.SetRange("Prod. BOM Line No. Base", Rec."Line No.");
+        if not ProdBOMConsumption_LT.IsEmpty() then
+            ProdBOMConsumption_LT.DeleteAll(true);
 
-            if "Base BOM" then begin
-                ProdBOMLine_LT.Reset();
-                ProdBOMLine_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
-                ProdBOMLine_LT.SetRange("Production BOM No.", "Production BOM No.");
-                ProdBOMLine_LT.SetRange("Prod. BOM Line No. Base", "Line No.");
-                if not ProdBOMLine_LT.IsEmpty() then
-                    ProdBOMLine_LT.DeleteAll(true);
-            end;
+        if Rec."Base BOM" then begin
+            ProdBOMLine_LT.Reset();
+            ProdBOMLine_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
+            ProdBOMLine_LT.SetRange("Production BOM No.", Rec."Production BOM No.");
+            ProdBOMLine_LT.SetRange("Prod. BOM Line No. Base", Rec."Line No.");
+            if not ProdBOMLine_LT.IsEmpty() then
+                ProdBOMLine_LT.DeleteAll(true);
         end;
+
     end;
 
     procedure OnBeforeInsert_FN(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - OnInsert().
-        with Rec do
-            TestField("Production BOM No.");    // beterna MTH 25.07.18
+        Rec.TestField(Rec."Production BOM No.");    // beterna MTH 25.07.18
     end;
 
     procedure OnAfterInsert_FN(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
@@ -84,25 +82,24 @@ codeunit 5232585 "Production BOM Line Functions"
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - No. - OnValidate().
-        with Rec do begin
-            ProductionBOMColourMatrix_LT.Reset();
-            ProductionBOMColourMatrix_LT.SetRange("Production BOM No.", "Production BOM No.");
-            ProductionBOMColourMatrix_LT.SetRange("Prod. BOM Line No. Base", "Line No.");
-            if not ProductionBOMColourMatrix_LT.IsEmpty() then
-                Error(UpdateNotAllowedErr);
+        ProductionBOMColourMatrix_LT.Reset();
+        ProductionBOMColourMatrix_LT.SetRange("Production BOM No.", Rec."Production BOM No.");
+        ProductionBOMColourMatrix_LT.SetRange("Prod. BOM Line No. Base", Rec."Line No.");
+        if not ProductionBOMColourMatrix_LT.IsEmpty() then
+            Error(UpdateNotAllowedErr);
 
-            ProductionBOMSizeMatrix_LT.Reset();
-            ProductionBOMSizeMatrix_LT.SetRange("Production BOM No.", "Production BOM No.");
-            ProductionBOMSizeMatrix_LT.SetRange("Prod. BOM Line No. Base", "Line No.");
-            if not ProductionBOMSizeMatrix_LT.IsEmpty() then
-                Error(UpdateNotAllowedErr);
+        ProductionBOMSizeMatrix_LT.Reset();
+        ProductionBOMSizeMatrix_LT.SetRange("Production BOM No.", Rec."Production BOM No.");
+        ProductionBOMSizeMatrix_LT.SetRange("Prod. BOM Line No. Base", Rec."Line No.");
+        if not ProductionBOMSizeMatrix_LT.IsEmpty() then
+            Error(UpdateNotAllowedErr);
 
-            ProductionBOMConsumption_LT.Reset();
-            ProductionBOMConsumption_LT.SetRange("Production BOM No.", "Production BOM No.");
-            ProductionBOMConsumption_LT.SetRange("Prod. BOM Line No. Base", "Line No.");
-            if not ProductionBOMConsumption_LT.IsEmpty() then
-                Error(UpdateNotAllowedErr);
-        end;
+        ProductionBOMConsumption_LT.Reset();
+        ProductionBOMConsumption_LT.SetRange("Production BOM No.", Rec."Production BOM No.");
+        ProductionBOMConsumption_LT.SetRange("Prod. BOM Line No. Base", Rec."Line No.");
+        if not ProductionBOMConsumption_LT.IsEmpty() then
+            Error(UpdateNotAllowedErr);
+
     end;
 
     procedure OnValidateNoOnAfterAssignItemFields_FN(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item)
@@ -112,21 +109,20 @@ codeunit 5232585 "Production BOM Line Functions"
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - No. - OnValidate().
-        with ProductionBOMLine do begin
-            // beterna CLI 08.07.2019...
-            FashionSetup_LT.Get();
-            if FashionSetup_LT."Use Item Category" then
-                ItemCat_LT.Get(Item."Item Category Code");
-            // ...beterna CLI 08.07.2019
-            "Item Category Code" := Item."Item Category Code";
-            //"Product Group"      := Item."Product Group Code";  // beterna CLI 09.12.2018
-            "Ingredient Vendor No." := Item."Vendor No.";
-            "Ingredient Vendor Item No." := Item."Vendor Item No.";
-            "Description 2" := Item."Description 2";
-            "Description 3" := Item."Description 3";
-            "No. 2" := Item."No. 2";
-            CopyExternalTextLines_FN(ProductionBOMLine);
-        end;
+        // beterna CLI 08.07.2019...
+        FashionSetup_LT.Get();
+        if FashionSetup_LT."Use Item Category" then
+            ItemCat_LT.Get(Item."Item Category Code");
+        // ...beterna CLI 08.07.2019
+        ProductionBOMLine."Item Category Code" := Item."Item Category Code";
+        //"Product Group"      := Item."Product Group Code";  // beterna CLI 09.12.2018
+        ProductionBOMLine."Ingredient Vendor No." := Item."Vendor No.";
+        ProductionBOMLine."Ingredient Vendor Item No." := Item."Vendor Item No.";
+        ProductionBOMLine."Description 2" := Item."Description 2";
+        ProductionBOMLine."Description 3" := Item."Description 3";
+        ProductionBOMLine."No. 2" := Item."No. 2";
+        CopyExternalTextLines_FN(ProductionBOMLine);
+
     end;
 
     [Scope('OnPrem')]

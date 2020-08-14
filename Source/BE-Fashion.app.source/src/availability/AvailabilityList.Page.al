@@ -485,7 +485,7 @@ page 5232537 "Availability List"
     var
         AvailabilityCalcMgt_GC: Codeunit "Availability Calc. Mgt.";
         CWText_G: Text[30];
-        SizeCaptions_G: array[20] of Code[30];
+        SizeCaptions_G: array[40] of Code[30];
         ShowSizes_G: Boolean;
         ShowOnlyNegatives_G: Boolean;
         [InDataSet]
@@ -604,28 +604,15 @@ page 5232537 "Availability List"
         "Field 20Emphasize": Boolean;
 
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[20] of Code[30]; AvailMatrixLine_PT: Record "Availability Matrix Line")
+    var
+        I_L: Integer;
+        RecRef_L: RecordRef;
     begin
         Clear(SizeCaptions_P);
-        SizeCaptions_P[1] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '1' + ',' + AvailMatrixLine_PT."Field 1";
-        SizeCaptions_P[2] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '2' + ',' + AvailMatrixLine_PT."Field 2";
-        SizeCaptions_P[3] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '3' + ',' + AvailMatrixLine_PT."Field 3";
-        SizeCaptions_P[4] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '4' + ',' + AvailMatrixLine_PT."Field 4";
-        SizeCaptions_P[5] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '5' + ',' + AvailMatrixLine_PT."Field 5";
-        SizeCaptions_P[6] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '6' + ',' + AvailMatrixLine_PT."Field 6";
-        SizeCaptions_P[7] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '7' + ',' + AvailMatrixLine_PT."Field 7";
-        SizeCaptions_P[8] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '8' + ',' + AvailMatrixLine_PT."Field 8";
-        SizeCaptions_P[9] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '9' + ',' + AvailMatrixLine_PT."Field 9";
-        SizeCaptions_P[10] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '10' + ',' + AvailMatrixLine_PT."Field 10";
-        SizeCaptions_P[11] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '11' + ',' + AvailMatrixLine_PT."Field 11";
-        SizeCaptions_P[12] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '12' + ',' + AvailMatrixLine_PT."Field 12";
-        SizeCaptions_P[13] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '13' + ',' + AvailMatrixLine_PT."Field 13";
-        SizeCaptions_P[14] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '14' + ',' + AvailMatrixLine_PT."Field 14";
-        SizeCaptions_P[15] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '15' + ',' + AvailMatrixLine_PT."Field 15";
-        SizeCaptions_P[16] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '16' + ',' + AvailMatrixLine_PT."Field 16";
-        SizeCaptions_P[17] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '17' + ',' + AvailMatrixLine_PT."Field 17";
-        SizeCaptions_P[18] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '18' + ',' + AvailMatrixLine_PT."Field 18";
-        SizeCaptions_P[19] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '19' + ',' + AvailMatrixLine_PT."Field 19";
-        SizeCaptions_P[20] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + '20' + ',' + AvailMatrixLine_PT."Field 20";
+        RecRef_L.GETTABLE(AvailMatrixLine_PT);
+        for I_L := 1 to 40 do begin
+            SizeCaptions_P[I_L] := '11,' + CONVERTSTR(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + Format(I_L) + ',' + FORMAT(RecRef_L.FIELD(199 + I_L));
+        end;
     end;
 
     procedure SetCWText()

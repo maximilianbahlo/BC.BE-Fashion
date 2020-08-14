@@ -132,11 +132,10 @@ codeunit 5138712 "Location Functions"
         // beterna KWE 16.08.2019
         // Übernommen aus TAB14 OnDelete().
         // NOS: Delete NOS Correction Factors
-        with Location_PT do begin
-            NOSCorrectionFactor_LT.Reset();
-            NOSCorrectionFactor_LT.SetRange("Location Code", Code);
-            NOSCorrectionFactor_LT.DeleteAll();
-        end;
+        NOSCorrectionFactor_LT.Reset();
+        NOSCorrectionFactor_LT.SetRange("Location Code", Location_PT.Code);
+        NOSCorrectionFactor_LT.DeleteAll();
+
     end;
 
     [Scope('OnPrem')]
@@ -147,11 +146,10 @@ codeunit 5138712 "Location Functions"
         // beterna KWE 16.08.2019
         // Übernommen aus TAB14 OnDelete().
         // NOS: Delete Replenishment Locations
-        with Location_PT do begin
-            ReplenishmentLocations_LT.Reset();
-            ReplenishmentLocations_LT.SetRange("Location Code", Code);
-            ReplenishmentLocations_LT.DeleteAll(true);
-        end;
+        ReplenishmentLocations_LT.Reset();
+        ReplenishmentLocations_LT.SetRange("Location Code", Location_PT.Code);
+        ReplenishmentLocations_LT.DeleteAll(true);
+
     end;
 }
 

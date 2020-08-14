@@ -1,5 +1,6 @@
 page 5079346 "Stocktaking Age Group"
 {
+    ApplicationArea = All;
     Caption = 'Stocktaking Age Group';
     PageType = List;
     SourceTable = "Stockt. Depr. Age Group";

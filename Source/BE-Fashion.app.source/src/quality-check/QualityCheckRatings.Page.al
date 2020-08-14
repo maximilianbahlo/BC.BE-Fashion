@@ -1,5 +1,6 @@
 page 5232679 "Quality Check Ratings"
 {
+    ApplicationArea = All;
     Caption = 'Quality Check Ratings';
     PageType = List;
     SourceTable = "Quality Check Rating";

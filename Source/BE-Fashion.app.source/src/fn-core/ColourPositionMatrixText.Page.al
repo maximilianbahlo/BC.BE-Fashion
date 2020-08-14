@@ -1,5 +1,7 @@
 page 5138682 "Colour Position Matrix Text"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Colour Position Matrix Text';
     DelayedInsert = true;

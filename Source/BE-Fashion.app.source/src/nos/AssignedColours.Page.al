@@ -5,6 +5,8 @@ page 5079216 "Assigned Colours"
     //                    Feld "Statistic Colour Code" eingebaut
     // beterna DAN 16.04.18 Funktion für externe Dokumente
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Assigned Colours';
     DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;

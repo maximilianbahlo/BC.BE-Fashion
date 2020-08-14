@@ -1,5 +1,6 @@
 page 5232673 "Quality Check Setup"
 {
+    ApplicationArea = All;
     Caption = 'Quality Check Setup';
     PageType = Card;
     SourceTable = "Quality Check Setup";

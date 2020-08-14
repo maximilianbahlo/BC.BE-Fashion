@@ -61,27 +61,26 @@ codeunit 5079449 "Purch-Post Print Functions"
         if IsHandled_P then
             exit;
 
-        with PurchaseHeader_PT do
-            case "Document Type" of
-                "Document Type"::Order:
-                    begin
-                        if Receive then
-                            PrintReceive_FN(PurchaseHeader_PT);
-                        if Invoice then
-                            PrintInvoice_FN(PurchaseHeader_PT);
-                    end;
-                "Document Type"::Invoice:
-                    PrintInvoice_FN(PurchaseHeader_PT);
-                "Document Type"::"Return Order":
-                    begin
-                        if Ship then
-                            PrintShip_FN(PurchaseHeader_PT);
-                        if Invoice then
-                            PrintCrMemo_FN(PurchaseHeader_PT);
-                    end;
-                "Document Type"::"Credit Memo":
-                    PrintCrMemo_FN(PurchaseHeader_PT);
-            end;
+        case PurchaseHeader_PT."Document Type" of
+            PurchaseHeader_PT."Document Type"::Order:
+                begin
+                    if PurchaseHeader_PT.Receive then
+                        PrintReceive_FN(PurchaseHeader_PT);
+                    if PurchaseHeader_PT.Invoice then
+                        PrintInvoice_FN(PurchaseHeader_PT);
+                end;
+            PurchaseHeader_PT."Document Type"::Invoice:
+                PrintInvoice_FN(PurchaseHeader_PT);
+            PurchaseHeader_PT."Document Type"::"Return Order":
+                begin
+                    if PurchaseHeader_PT.Ship then
+                        PrintShip_FN(PurchaseHeader_PT);
+                    if PurchaseHeader_PT.Invoice then
+                        PrintCrMemo_FN(PurchaseHeader_PT);
+                end;
+            PurchaseHeader_PT."Document Type"::"Credit Memo":
+                PrintCrMemo_FN(PurchaseHeader_PT);
+        end;
         IsHandled_P := true;
     end;
 
@@ -94,30 +93,29 @@ codeunit 5079449 "Purch-Post Print Functions"
     begin
         // beterna CLI 13.05.19
         // analog CU 92 ConfirmPost().
-        with PurchHeader do begin
-            case "Document Type" of
-                "Document Type"::Order:
-                    begin
-                        Selection := StrMenu(ReceiveInvoiceQst, 3);
-                        if Selection = 0 then
-                            exit(false);
-                        Receive := Selection in [1, 3];
-                        Invoice := Selection in [2, 3];
-                    end;
-                "Document Type"::"Return Order":
-                    begin
-                        Selection := StrMenu(ShipInvoiceQst, 3);
-                        if Selection = 0 then
-                            exit(false);
-                        Ship := Selection in [1, 3];
-                        Invoice := Selection in [2, 3];
-                    end
-                else
-                    if not Confirm(PostAndPrintQst, false, "Document Type") then
+        case PurchHeader."Document Type" of
+            PurchHeader."Document Type"::Order:
+                begin
+                    Selection := StrMenu(ReceiveInvoiceQst, 3);
+                    if Selection = 0 then
                         exit(false);
-            end;
-            "Print Posted Documents" := true;
+                    PurchHeader.Receive := Selection in [1, 3];
+                    PurchHeader.Invoice := Selection in [2, 3];
+                end;
+            PurchHeader."Document Type"::"Return Order":
+                begin
+                    Selection := StrMenu(ShipInvoiceQst, 3);
+                    if Selection = 0 then
+                        exit(false);
+                    PurchHeader.Ship := Selection in [1, 3];
+                    PurchHeader.Invoice := Selection in [2, 3];
+                end
+            else
+                if not Confirm(PostAndPrintQst, false, PurchHeader."Document Type") then
+                    exit(false);
         end;
+        PurchHeader."Print Posted Documents" := true;
+
         exit(true);
     end;
 
@@ -128,17 +126,16 @@ codeunit 5079449 "Purch-Post Print Functions"
         // beterna CLI 13.05.19
         // Confirm vor Buchung aus COD 92.
         if not HideDialog_P then
-            with PurchaseHeader_PT do
-                case "Document Type" of
-                    "Document Type"::"Return Order":
-                        if "Buy-from IC Partner Code" <> '' then begin
-                            if not Confirm(PostAndPrintQst, false, "Document Type") then
-                                exit(false);
+            case PurchaseHeader_PT."Document Type" of
+                PurchaseHeader_PT."Document Type"::"Return Order":
+                    if PurchaseHeader_PT."Buy-from IC Partner Code" <> '' then begin
+                        if not Confirm(PostAndPrintQst, false, PurchaseHeader_PT."Document Type") then
+                            exit(false);
 
-                            Ship := true;
-                            Invoice := false;
-                        end;
-                end;
+                        PurchaseHeader_PT.Ship := true;
+                        PurchaseHeader_PT.Invoice := false;
+                    end;
+            end;
         exit(true);
     end;
 

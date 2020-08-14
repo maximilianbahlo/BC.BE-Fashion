@@ -1,5 +1,7 @@
 page 5407766 "OUT SLSRPT Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT SLSRPT Entries';
     Editable = false;
     PageType = List;

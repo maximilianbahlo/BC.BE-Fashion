@@ -2,6 +2,8 @@ page 5079295 "Distribution Shipment Date"
 {
     // BEDAV DAN #790 12.12.2016 Optimierung Modul
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Distribution Shipment Date';
     PageType = Worksheet;
     PopulateAllFields = true;

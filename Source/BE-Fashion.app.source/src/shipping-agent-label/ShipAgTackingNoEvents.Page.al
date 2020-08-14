@@ -2,6 +2,8 @@ page 5407844 "Ship. Ag. Tacking No. Events"
 {
     // beterna bsf 07.11.2018 Objekt angelegt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Shipping Agent Tacking No. Events';
     PageType = List;
     SourceTable = "Shipping Agent Tacking Event";

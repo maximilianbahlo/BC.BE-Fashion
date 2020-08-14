@@ -1,5 +1,6 @@
 page 5079266 "Shop Classes"
 {
+    ApplicationArea = All;
     Caption = 'Shop Classes';
     PageType = List;
     SourceTable = "Shop Class";

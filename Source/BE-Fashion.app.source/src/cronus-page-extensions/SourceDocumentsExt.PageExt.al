@@ -1,17 +1,5 @@
 pageextension 5079217 "Source Documents Ext" extends "Source Documents"
 {
-    layout
-    {
-        addafter("Source Document")
-        {
-            field("Source Document FN"; "Source Document FN")
-            {
-                Tooltip = 'Specifies the BE-Fashion Source Document.';
-                ApplicationArea = All;
-            }
-        }
-    }
-
     actions
     {
         addafter(Card)
@@ -36,15 +24,6 @@ pageextension 5079217 "Source Documents Ext" extends "Source Documents"
                     ServiceHeader: Record "Service Header";
                     AdviceHeader_LT: Record "Advice Header";
                 begin
-                    // Advice
-                    case "Source Document FN" of
-                        "Source Document FN"::Advice:
-                            begin
-                                AdviceHeader_LT.Get("Source No.");
-                                Page.Run(Page::Advice, AdviceHeader_LT);
-                                exit;
-                            end;
-                    end;
                     case "Source Document" of
                         "Source Document"::"Purchase Order":
                             begin
@@ -80,6 +59,12 @@ pageextension 5079217 "Source Documents Ext" extends "Source Documents"
                             begin
                                 ServiceHeader.Get("Source Subtype", "Source No.");
                                 Page.Run(Page::"Service Order", ServiceHeader);
+                            end;
+                        "Source Document"::Advice:
+                            begin
+                                AdviceHeader_LT.Get("Source No.");
+                                Page.Run(Page::Advice, AdviceHeader_LT);
+                                exit;
                             end;
                     end;
                 end;

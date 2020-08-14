@@ -3,6 +3,7 @@ page 5079484 "IN INVOIC Archive List"
     // BEDAV SK 26.03.12 BTE V.15: Neu Felder 2047, 3017, 3018
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
     Caption = 'IN INVOIC Archive List';
     CardPageID = "IN INVOIC Archive";
     DeleteAllowed = false;

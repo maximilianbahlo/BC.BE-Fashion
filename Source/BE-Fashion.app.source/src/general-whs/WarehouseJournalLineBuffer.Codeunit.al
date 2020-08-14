@@ -69,63 +69,62 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
     begin
         // beterna SKe 13.06.2019
         // Analog" Whse.-Post Shipment" CreateWhseJnlLine()
-        with PostedWhseShptLine do begin
-            WhseJnlLine.Init();
-            WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
-            WhseJnlLine."Location Code" := "Location Code";
-            WhseJnlLine."From Zone Code" := "Zone Code";
-            WhseJnlLine."From Bin Code" := "Bin Code";
-            WhseJnlLine."Item No." := "Item No.";
-            WhseJnlLine.Description := Description;
-            WhseJnlLine."Qty. (Absolute)" := Quantity;
-            WhseJnlLine."Qty. (Absolute, Base)" := "Qty. (Base)";
-            WhseJnlLine."User ID" := UserId();
-            WhseJnlLine."Variant Code" := "Variant Code";
-            WhseJnlLine."Unit of Measure Code" := "Unit of Measure Code";
-            WhseJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-            WhseJnlLine.SetSource("Source Type", "Source Subtype", "Source No.", "Source Line No.", 0);
-            WhseJnlLine."Source Document" := "Source Document";
-            WhseJnlLine.SetWhseDoc(WhseJnlLine."Whse. Document Type"::Shipment, "No.", "Line No.");
-            GetItemUnitOfMeasure_FN("Item No.", "Unit of Measure Code");
-            WhseJnlLine.Cubage := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure_GT.Cubage;
-            WhseJnlLine.Weight := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure_GT.Weight;
-            WhseJnlLine."Reference No." := PostedWhseShptLine."Posted Source No.";
-            WhseJnlLine."Registering Date" := PostedWhseShptLine."Posting Date";
-            //WhseJnlLine."Registering No. Series" := WhseShptHeader."Shipping No. Series";
-            SourceCodeSetup.Get();
-            case "Source Document" of
-                "Source Document"::"Purchase Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Purchases;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rcpt.";
-                    end;
-                "Source Document"::"Sales Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Sales;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Shipment";
-                    end;
-                "Source Document"::"Service Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup."Service Management";
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Shipment";
-                    end;
-                "Source Document"::"Purchase Return Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Purchases;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rtrn. Shipment";
-                    end;
-                "Source Document"::"Sales Return Order":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Sales;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rtrn. Rcpt.";
-                    end;
-                "Source Document"::"Outbound Transfer":
-                    begin
-                        WhseJnlLine."Source Code" := SourceCodeSetup.Transfer;
-                        WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted T. Shipment";
-                    end;
-            end;
+        WhseJnlLine.Init();
+        WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
+        WhseJnlLine."Location Code" := PostedWhseShptLine."Location Code";
+        WhseJnlLine."From Zone Code" := PostedWhseShptLine."Zone Code";
+        WhseJnlLine."From Bin Code" := PostedWhseShptLine."Bin Code";
+        WhseJnlLine."Item No." := PostedWhseShptLine."Item No.";
+        WhseJnlLine.Description := PostedWhseShptLine.Description;
+        WhseJnlLine."Qty. (Absolute)" := PostedWhseShptLine.Quantity;
+        WhseJnlLine."Qty. (Absolute, Base)" := PostedWhseShptLine."Qty. (Base)";
+        WhseJnlLine."User ID" := UserId();
+        WhseJnlLine."Variant Code" := PostedWhseShptLine."Variant Code";
+        WhseJnlLine."Unit of Measure Code" := PostedWhseShptLine."Unit of Measure Code";
+        WhseJnlLine."Qty. per Unit of Measure" := PostedWhseShptLine."Qty. per Unit of Measure";
+        WhseJnlLine.SetSource(PostedWhseShptLine."Source Type", PostedWhseShptLine."Source Subtype", PostedWhseShptLine."Source No.", PostedWhseShptLine."Source Line No.", 0);
+        WhseJnlLine."Source Document" := PostedWhseShptLine."Source Document";
+        WhseJnlLine.SetWhseDoc(WhseJnlLine."Whse. Document Type"::Shipment, PostedWhseShptLine."No.", PostedWhseShptLine."Line No.");
+        GetItemUnitOfMeasure_FN(PostedWhseShptLine."Item No.", PostedWhseShptLine."Unit of Measure Code");
+        WhseJnlLine.Cubage := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure_GT.Cubage;
+        WhseJnlLine.Weight := WhseJnlLine."Qty. (Absolute)" * ItemUnitOfMeasure_GT.Weight;
+        WhseJnlLine."Reference No." := PostedWhseShptLine."Posted Source No.";
+        WhseJnlLine."Registering Date" := PostedWhseShptLine."Posting Date";
+        //WhseJnlLine."Registering No. Series" := WhseShptHeader."Shipping No. Series";
+        SourceCodeSetup.Get();
+        case PostedWhseShptLine."Source Document" of
+            PostedWhseShptLine."Source Document"::"Purchase Order":
+                begin
+                    WhseJnlLine."Source Code" := SourceCodeSetup.Purchases;
+                    WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rcpt.";
+                end;
+            PostedWhseShptLine."Source Document"::"Sales Order":
+                begin
+                    WhseJnlLine."Source Code" := SourceCodeSetup.Sales;
+                    WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Shipment";
+                end;
+            PostedWhseShptLine."Source Document"::"Service Order":
+                begin
+                    WhseJnlLine."Source Code" := SourceCodeSetup."Service Management";
+                    WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Shipment";
+                end;
+            PostedWhseShptLine."Source Document"::"Purchase Return Order":
+                begin
+                    WhseJnlLine."Source Code" := SourceCodeSetup.Purchases;
+                    WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rtrn. Shipment";
+                end;
+            PostedWhseShptLine."Source Document"::"Sales Return Order":
+                begin
+                    WhseJnlLine."Source Code" := SourceCodeSetup.Sales;
+                    WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted Rtrn. Rcpt.";
+                end;
+            PostedWhseShptLine."Source Document"::"Outbound Transfer":
+                begin
+                    WhseJnlLine."Source Code" := SourceCodeSetup.Transfer;
+                    WhseJnlLine."Reference Document" := WhseJnlLine."Reference Document"::"Posted T. Shipment";
+                end;
         end;
+
 
         // analog COD5763 CreateWhseJnlLine():
         WhsePostShipmentFN_LC.FillFNFieldsOnWarehouseJournalLine(WhseJnlLine, PostedWhseShptLine);
@@ -159,37 +158,37 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
 
         IsHandled_P := true;
 
-        with PostedWhseReceiptLine_PT do begin
-            Location_LT.Get("Location Code");
-            InsertWhseItemEntryRelation_FN(PostedWhseReceiptHeader_PT, PostedWhseReceiptLine_PT, TempTrackingSpecification_PTT);
+        Location_LT.Get(PostedWhseReceiptLine_PT."Location Code");
+        InsertWhseItemEntryRelation_FN(PostedWhseReceiptHeader_PT, PostedWhseReceiptLine_PT, TempTrackingSpecification_PTT);
 
-            if Location_LT."Bin Mandatory" then begin
-                InsertTempWhseJnlLine_FN(PostedWhseReceiptLine_PT);
+        if Location_LT."Bin Mandatory" then begin
+            InsertTempWhseJnlLine_FN(PostedWhseReceiptLine_PT);
 
-                TempWhseJnlLine_GT.Get('', '', "Location Code", "Line No.");
-                TempWhseJnlLine_GT."Line No." := 0;
-                TempWhseJnlLine_GT."Reference No." := PostedWhseReceiptLine_PT."Posted Source No."; // ToDo
-                TempWhseJnlLine_GT."Registering Date" := PostedWhseReceiptLine_PT."Posting Date";
-                TempWhseJnlLine_GT."Whse. Document Type" := TempWhseJnlLine_GT."Whse. Document Type"::Receipt;
-                TempWhseJnlLine_GT."Whse. Document No." := "No.";
-                TempWhseJnlLine_GT."Whse. Document Line No." := "Line No.";
-                TempWhseJnlLine_GT."Registering No. Series" := PostedWhseReceiptHeader_PT."No. Series";
+            TempWhseJnlLine_GT.Get('', '', PostedWhseReceiptLine_PT."Location Code", PostedWhseReceiptLine_PT."Line No.");
+            TempWhseJnlLine_GT."Line No." := 0;
+            TempWhseJnlLine_GT."Reference No." := PostedWhseReceiptLine_PT."Posted Source No.";
+            // ToDo
+            TempWhseJnlLine_GT."Registering Date" := PostedWhseReceiptLine_PT."Posting Date";
+            TempWhseJnlLine_GT."Whse. Document Type" := TempWhseJnlLine_GT."Whse. Document Type"::Receipt;
+            TempWhseJnlLine_GT."Whse. Document No." := PostedWhseReceiptLine_PT."No.";
+            TempWhseJnlLine_GT."Whse. Document Line No." := PostedWhseReceiptLine_PT."Line No.";
+            TempWhseJnlLine_GT."Registering No. Series" := PostedWhseReceiptHeader_PT."No. Series";
 
-                ItemTrackingMgt_LC.SplitWhseJnlLine(TempWhseJnlLine_GT, TempWhseJnlLine2_LTT, TempTrackingSpecification_PTT, false);
-                if TempWhseJnlLine2_LTT.Find('-') then
-                    WhseJournalLine_GTT.Reset();
-                if WhseJournalLine_GTT.FindLast() then
-                    NextLineNo_L := WhseJournalLine_GTT."Line No." + 10000
-                else
-                    NextLineNo_L := 10000;
-                repeat
-                    WhseJournalLine_GTT := TempWhseJnlLine2_LTT;
-                    WhseJournalLine_GTT."Line No." := NextLineNo_L;
-                    NextLineNo_L := NextLineNo_L + 10000;
-                    WhseJournalLine_GTT.Insert();
-                until TempWhseJnlLine2_LTT.Next() = 0;
-            end;
+            ItemTrackingMgt_LC.SplitWhseJnlLine(TempWhseJnlLine_GT, TempWhseJnlLine2_LTT, TempTrackingSpecification_PTT, false);
+            if TempWhseJnlLine2_LTT.Find('-') then
+                WhseJournalLine_GTT.Reset();
+            if WhseJournalLine_GTT.FindLast() then
+                NextLineNo_L := WhseJournalLine_GTT."Line No." + 10000
+            else
+                NextLineNo_L := 10000;
+            repeat
+                WhseJournalLine_GTT := TempWhseJnlLine2_LTT;
+                WhseJournalLine_GTT."Line No." := NextLineNo_L;
+                NextLineNo_L := NextLineNo_L + 10000;
+                WhseJournalLine_GTT.Insert();
+            until TempWhseJnlLine2_LTT.Next() = 0;
         end;
+
 
         TempWhseJnlLine_GT.Reset();
         TempWhseJnlLine_GT.DeleteAll();
@@ -237,78 +236,76 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
     begin
         // beterna SKe 14.06.2019
         // Analog "Whse.-Post Receipt" InsertTempWhseJnlLine()
-        with PostedWhseRcptLine_PT do begin
-            TempWhseJnlLine_GT.Init();
-            TempWhseJnlLine_GT."Entry Type" := TempWhseJnlLine_GT."Entry Type"::"Positive Adjmt.";
-            TempWhseJnlLine_GT."Line No." := "Line No.";
-            TempWhseJnlLine_GT."Location Code" := "Location Code";
-            TempWhseJnlLine_GT."To Zone Code" := "Zone Code";
-            TempWhseJnlLine_GT."To Bin Code" := "Bin Code";
-            TempWhseJnlLine_GT."Item No." := "Item No.";
-            TempWhseJnlLine_GT.Description := Description;
-            Location.Get("Location Code");
-            if Location."Directed Put-away and Pick" then begin
-                TempWhseJnlLine_GT."Qty. (Absolute)" := Quantity;
-                TempWhseJnlLine_GT."Unit of Measure Code" := "Unit of Measure Code";
-                TempWhseJnlLine_GT."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
-                GetItemUnitOfMeasure_FN("Item No.", "Unit of Measure Code");
-                TempWhseJnlLine_GT.Cubage := Abs(TempWhseJnlLine_GT."Qty. (Absolute)") * ItemUnitOfMeasure_GT.Cubage;
-                TempWhseJnlLine_GT.Weight := Abs(TempWhseJnlLine_GT."Qty. (Absolute)") * ItemUnitOfMeasure_GT.Weight;
-            end else begin
-                TempWhseJnlLine_GT."Qty. (Absolute)" := "Qty. (Base)";
-                TempWhseJnlLine_GT."Unit of Measure Code" := WMSMgt_LC.GetBaseUOM("Item No.");
-                TempWhseJnlLine_GT."Qty. per Unit of Measure" := 1;
-            end;
-
-            TempWhseJnlLine_GT."Qty. (Absolute, Base)" := "Qty. (Base)";
-            TempWhseJnlLine_GT."User ID" := UserId();
-            TempWhseJnlLine_GT."Variant Code" := "Variant Code";
-            TempWhseJnlLine_GT.SetSource("Source Type", "Source Subtype", "Source No.", "Source Line No.", 0);
-            TempWhseJnlLine_GT."Source Document" := "Source Document";
-            SourceCodeSetup_LT.Get();
-            case "Source Document" of
-                "Source Document"::"Purchase Order":
-                    begin
-                        TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Purchases;
-                        TempWhseJnlLine_GT."Reference Document" :=
-                          TempWhseJnlLine_GT."Reference Document"::"Posted Rcpt.";
-                    end;
-                "Source Document"::"Sales Order":
-                    begin
-                        TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Sales;
-                        TempWhseJnlLine_GT."Reference Document" :=
-                          TempWhseJnlLine_GT."Reference Document"::"Posted Shipment";
-                    end;
-                "Source Document"::"Purchase Return Order":
-                    begin
-                        TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Purchases;
-                        TempWhseJnlLine_GT."Reference Document" :=
-                          TempWhseJnlLine_GT."Reference Document"::"Posted Rtrn. Shipment";
-                    end;
-                "Source Document"::"Sales Return Order":
-                    begin
-                        TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Sales;
-                        TempWhseJnlLine_GT."Reference Document" :=
-                          TempWhseJnlLine_GT."Reference Document"::"Posted Rtrn. Rcpt.";
-                    end;
-                "Source Document"::"Inbound Transfer":
-                    begin
-                        TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Transfer;
-                        TempWhseJnlLine_GT."Reference Document" :=
-                          TempWhseJnlLine_GT."Reference Document"::"Posted T. Receipt";
-                    end;
-            end;
-
-            // analog COD5760 CreateWhseJnlLine
-            WhsePostReceiptFN_LC.FillFNFieldsOnWarehouseJournalLine(TempWhseJnlLine_GT, PostedWhseRcptLine_PT);
-
-            ItemTrackingMgt_LC.CheckWhseItemTrkgSetup("Item No.", SNRequired, LNRequired, false);
-            if SNRequired then
-                TestField("Qty. per Unit of Measure", 1);
-
-            WMSMgt_LC.CheckWhseJnlLine(TempWhseJnlLine_GT, 0, 0, false);
-            TempWhseJnlLine_GT.Insert();
+        TempWhseJnlLine_GT.Init();
+        TempWhseJnlLine_GT."Entry Type" := TempWhseJnlLine_GT."Entry Type"::"Positive Adjmt.";
+        TempWhseJnlLine_GT."Line No." := PostedWhseRcptLine_PT."Line No.";
+        TempWhseJnlLine_GT."Location Code" := PostedWhseRcptLine_PT."Location Code";
+        TempWhseJnlLine_GT."To Zone Code" := PostedWhseRcptLine_PT."Zone Code";
+        TempWhseJnlLine_GT."To Bin Code" := PostedWhseRcptLine_PT."Bin Code";
+        TempWhseJnlLine_GT."Item No." := PostedWhseRcptLine_PT."Item No.";
+        TempWhseJnlLine_GT.Description := PostedWhseRcptLine_PT.Description;
+        Location.Get(PostedWhseRcptLine_PT."Location Code");
+        if Location."Directed Put-away and Pick" then begin
+            TempWhseJnlLine_GT."Qty. (Absolute)" := PostedWhseRcptLine_PT.Quantity;
+            TempWhseJnlLine_GT."Unit of Measure Code" := PostedWhseRcptLine_PT."Unit of Measure Code";
+            TempWhseJnlLine_GT."Qty. per Unit of Measure" := PostedWhseRcptLine_PT."Qty. per Unit of Measure";
+            GetItemUnitOfMeasure_FN(PostedWhseRcptLine_PT."Item No.", PostedWhseRcptLine_PT."Unit of Measure Code");
+            TempWhseJnlLine_GT.Cubage := Abs(TempWhseJnlLine_GT."Qty. (Absolute)") * ItemUnitOfMeasure_GT.Cubage;
+            TempWhseJnlLine_GT.Weight := Abs(TempWhseJnlLine_GT."Qty. (Absolute)") * ItemUnitOfMeasure_GT.Weight;
+        end else begin
+            TempWhseJnlLine_GT."Qty. (Absolute)" := PostedWhseRcptLine_PT."Qty. (Base)";
+            TempWhseJnlLine_GT."Unit of Measure Code" := WMSMgt_LC.GetBaseUOM(PostedWhseRcptLine_PT."Item No.");
+            TempWhseJnlLine_GT."Qty. per Unit of Measure" := 1;
         end;
+
+        TempWhseJnlLine_GT."Qty. (Absolute, Base)" := PostedWhseRcptLine_PT."Qty. (Base)";
+        TempWhseJnlLine_GT."User ID" := UserId();
+        TempWhseJnlLine_GT."Variant Code" := PostedWhseRcptLine_PT."Variant Code";
+        TempWhseJnlLine_GT.SetSource(PostedWhseRcptLine_PT."Source Type", PostedWhseRcptLine_PT."Source Subtype", PostedWhseRcptLine_PT."Source No.", PostedWhseRcptLine_PT."Source Line No.", 0);
+        TempWhseJnlLine_GT."Source Document" := PostedWhseRcptLine_PT."Source Document";
+        SourceCodeSetup_LT.Get();
+        case PostedWhseRcptLine_PT."Source Document" of
+            PostedWhseRcptLine_PT."Source Document"::"Purchase Order":
+                begin
+                    TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Purchases;
+                    TempWhseJnlLine_GT."Reference Document" :=
+                      TempWhseJnlLine_GT."Reference Document"::"Posted Rcpt.";
+                end;
+            PostedWhseRcptLine_PT."Source Document"::"Sales Order":
+                begin
+                    TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Sales;
+                    TempWhseJnlLine_GT."Reference Document" :=
+                      TempWhseJnlLine_GT."Reference Document"::"Posted Shipment";
+                end;
+            PostedWhseRcptLine_PT."Source Document"::"Purchase Return Order":
+                begin
+                    TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Purchases;
+                    TempWhseJnlLine_GT."Reference Document" :=
+                      TempWhseJnlLine_GT."Reference Document"::"Posted Rtrn. Shipment";
+                end;
+            PostedWhseRcptLine_PT."Source Document"::"Sales Return Order":
+                begin
+                    TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Sales;
+                    TempWhseJnlLine_GT."Reference Document" :=
+                      TempWhseJnlLine_GT."Reference Document"::"Posted Rtrn. Rcpt.";
+                end;
+            PostedWhseRcptLine_PT."Source Document"::"Inbound Transfer":
+                begin
+                    TempWhseJnlLine_GT."Source Code" := SourceCodeSetup_LT.Transfer;
+                    TempWhseJnlLine_GT."Reference Document" :=
+                      TempWhseJnlLine_GT."Reference Document"::"Posted T. Receipt";
+                end;
+        end;
+        // analog COD5760 CreateWhseJnlLine
+        WhsePostReceiptFN_LC.FillFNFieldsOnWarehouseJournalLine(TempWhseJnlLine_GT, PostedWhseRcptLine_PT);
+
+        ItemTrackingMgt_LC.CheckWhseItemTrkgSetup(PostedWhseRcptLine_PT."Item No.", SNRequired, LNRequired, false);
+        if SNRequired then
+            PostedWhseRcptLine_PT.TestField(PostedWhseRcptLine_PT."Qty. per Unit of Measure", 1);
+
+        WMSMgt_LC.CheckWhseJnlLine(TempWhseJnlLine_GT, 0, 0, false);
+        TempWhseJnlLine_GT.Insert();
+
     end;
 
     [Scope('OnPrem')]

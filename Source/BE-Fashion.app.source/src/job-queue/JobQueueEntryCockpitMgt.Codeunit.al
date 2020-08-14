@@ -87,31 +87,29 @@ codeunit 5407710 "Job Queue Entry Cockpit Mgt."
     var
         JobQueueEntry_LT: Record "Job Queue Entry";
     begin
-        with JobQueueEntryCockpit_PT do begin
-            if Indentation = 0 then
-                exit;
+        if JobQueueEntryCockpit_PT.Indentation = 0 then
+            exit;
 
-            JobQueueEntry_LT.Reset();
-            JobQueueEntry_LT.ChangeCompany(Company);
-            JobQueueEntry_LT.LockTable();
-            JobQueueEntry_LT.Get(ID);
+        JobQueueEntry_LT.Reset();
+        JobQueueEntry_LT.ChangeCompany(JobQueueEntryCockpit_PT.Company);
+        JobQueueEntry_LT.LockTable();
+        JobQueueEntry_LT.Get(JobQueueEntryCockpit_PT.ID);
 
-            JobQueueEntry_LT."User Session Started" := 0DT;
-            JobQueueEntry_LT."User Service Instance ID" := 0;
-            JobQueueEntry_LT."User Session ID" := 0;
+        JobQueueEntry_LT."User Session Started" := 0DT;
+        JobQueueEntry_LT."User Service Instance ID" := 0;
+        JobQueueEntry_LT."User Session ID" := 0;
 
-            SetStatusValue(JobQueueEntry_LT, NewStatus);
-            JobQueueEntry_LT.Modify();
-        end;
+        SetStatusValue(JobQueueEntry_LT, NewStatus);
+        JobQueueEntry_LT.Modify();
+
     end;
 
     local procedure ClearServiceValues(var JobQueueEntryCockpit_PT: Record "Job Queue Entry Cockpit")
     begin
-        with JobQueueEntryCockpit_PT do begin
-            "User Session Started" := 0DT;
-            "User Service Instance ID" := 0;
-            "User Session ID" := 0;
-        end;
+        JobQueueEntryCockpit_PT."User Session Started" := 0DT;
+        JobQueueEntryCockpit_PT."User Service Instance ID" := 0;
+        JobQueueEntryCockpit_PT."User Session ID" := 0;
+
     end;
 
     local procedure SetStatusValue(var JobQueueEntry_PT: Record "Job Queue Entry"; NewStatus: Option Ready,"In Process",Error,"On Hold",Finished)

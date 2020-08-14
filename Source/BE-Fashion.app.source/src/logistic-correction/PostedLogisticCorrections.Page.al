@@ -1,5 +1,6 @@
 page 5407660 "Posted Logistic Corrections"
 {
+    ApplicationArea = All;
     Caption = 'Posted Logistic Corrections';
     CardPageID = "Posted Logistic Correction";
     DeleteAllowed = false;

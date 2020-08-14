@@ -1,5 +1,7 @@
 page 5407532 "Phys. Inventory Date Archive"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Phys. Inventory Date Archive';
     DeleteAllowed = false;
     Editable = false;

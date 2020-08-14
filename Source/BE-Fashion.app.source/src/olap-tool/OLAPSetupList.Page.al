@@ -1,5 +1,7 @@
 page 5407615 "OLAP - Setup List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OLAP Setup List';
     CardPageID = "Webshop Activities";
     Editable = false;

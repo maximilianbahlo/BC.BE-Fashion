@@ -1,5 +1,6 @@
 page 5407529 "Customer Structure List"
 {
+    ApplicationArea = All;
     Caption = 'Customer Structure List';
     DeleteAllowed = false;
     Editable = true;

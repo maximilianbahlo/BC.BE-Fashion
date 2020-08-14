@@ -2,6 +2,8 @@ page 5407540 "Transfer Order Statistic"
 {
     // BEDAV OL FL 10.11.14 Objekt NEU
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Transfer Order Statistik';
     DeleteAllowed = false;
     InsertAllowed = false;

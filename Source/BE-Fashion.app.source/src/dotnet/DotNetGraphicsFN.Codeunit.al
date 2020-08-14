@@ -2,6 +2,7 @@ codeunit 5407562 DotNet_Graphics_FN
 {
     // beterna KWE 22.03.19 - angelegt
     // beterna KWE 25.04.19 - weitere Methoden hinzugefügt
+    // beterna KWE 22.07.20 - FillEllipse(), FillRectangle(), SetSmoothingMode() angelegt
 
 
     trigger OnRun()
@@ -47,6 +48,14 @@ codeunit 5407562 DotNet_Graphics_FN
         DotNetGraphics.InterpolationMode := DotNetInterpolationMode;
     end;
 
+    procedure SetSmoothingMode(DotNet_SmoothingMode: Codeunit DotNet_SmoothingMode_FN)
+    var
+        DotNetSmoothingMode: DotNet SmoothingMode;
+    begin
+        DotNet_SmoothingMode.GetSmoothingMode(DotNetSmoothingMode);
+        DotNetGraphics.SmoothingMode := DotNetSmoothingMode;
+    end;
+
     procedure Dispose()
     begin
         DotNetGraphics.Dispose();
@@ -58,6 +67,32 @@ codeunit 5407562 DotNet_Graphics_FN
     begin
         DotNet_Color.GetColor(DotNetColor);
         DotNetGraphics.Clear(DotNetColor);
+    end;
+
+    procedure FillEllipse(DotNet_Color: Codeunit DotNet_Color_FN; DotNet_Image: Codeunit DotNet_Image_FN)
+    var
+        DotNetColor: DotNet Color;
+        DotNetBrush: DotNet SolidBrush;
+        Width, Height : Integer;
+    begin
+        DotNet_Image.GetWidth(Width);
+        DotNet_Image.GetHeight(Height);
+        DotNet_Color.GetColor(DotNetColor);
+        DotNetBrush := DotNetBrush.SolidBrush(DotNetColor);
+        DotNetGraphics.FillEllipse(DotNetBrush, 0, 0, Width, Height);
+    end;
+
+    procedure FillRectangle(DotNet_Color: Codeunit DotNet_Color_FN; DotNet_Image: Codeunit DotNet_Image_FN)
+    var
+        DotNetColor: DotNet Color;
+        DotNetBrush: DotNet SolidBrush;
+        Width, Height : Integer;
+    begin
+        DotNet_Image.GetWidth(Width);
+        DotNet_Image.GetHeight(Height);
+        DotNet_Color.GetColor(DotNetColor);
+        DotNetBrush := DotNetBrush.SolidBrush(DotNetColor);
+        DotNetGraphics.FillRectangle(DotNetBrush, 0, 0, Width, Height);
     end;
 }
 

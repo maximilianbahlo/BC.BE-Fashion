@@ -3,6 +3,8 @@ page 5407578 "Assigned Colours Webshop"
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
     // beterna KWE 26.04.19 - Code-Isolierung: RGB Value OnAssistEdit() entfernt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Assigned Colours';
     DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;

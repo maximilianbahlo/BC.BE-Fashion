@@ -210,13 +210,12 @@ codeunit 5138669 "Release Sales Document Fcts."
     begin
         // beterna SKe 25.06.2019
         // IC Source Company füllen
-        with SalesHeader_PT do
-            if ("Document Type" in ["Document Type"::Invoice, "Document Type"::"Credit Memo"]) and
-               ("Sell-to IC Partner Code" <> '') then begin
-                ICPostingMgt_LC.GetICPartner("Sell-to IC Partner Code", ICPartner_LT);
-                "IC Source Company" := ICPartner_LT."Inbox Details";
-                SalesHeader_PT.Modify();
-            end;
+        if (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) and
+               (SalesHeader_PT."Sell-to IC Partner Code" <> '') then begin
+            ICPostingMgt_LC.GetICPartner(SalesHeader_PT."Sell-to IC Partner Code", ICPartner_LT);
+            SalesHeader_PT."IC Source Company" := ICPartner_LT."Inbox Details";
+            SalesHeader_PT.Modify();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -224,12 +223,11 @@ codeunit 5138669 "Release Sales Document Fcts."
     begin
         // beterna SKe 25.06.2019
         // IC Source Company zurücksetzen
-        with SalesHeader_PT do begin
-            if ("Document Type" in ["Document Type"::Invoice, "Document Type"::"Credit Memo"]) and
-                ("Sell-to IC Partner Code" <> '') then
-                "IC Source Company" := '';
-            SalesHeader_PT.Modify();
-        end;
+        if (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) and
+    (SalesHeader_PT."Sell-to IC Partner Code" <> '') then
+            SalesHeader_PT."IC Source Company" := '';
+        SalesHeader_PT.Modify();
+
     end;
 
     [Scope('OnPrem')]

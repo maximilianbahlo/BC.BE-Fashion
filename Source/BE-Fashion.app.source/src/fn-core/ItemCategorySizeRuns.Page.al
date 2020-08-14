@@ -1,5 +1,7 @@
 page 5079210 "Item Category Size Runs"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Item Category Size Runs';
     DataCaptionFields = "Item Category Code", "Size Run";
     PageType = List;

@@ -1,5 +1,6 @@
 page 5232565 "Report PDF Path Storages"
 {
+    ApplicationArea = All;
     Caption = 'Report PDF Path Storages';
     PageType = List;
     SourceTable = "Report PDF Path Storage";

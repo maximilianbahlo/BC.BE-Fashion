@@ -1,5 +1,7 @@
 page 5138634 "OTB Statistic"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OTB Statistic';
     DeleteAllowed = false;
     InsertAllowed = false;

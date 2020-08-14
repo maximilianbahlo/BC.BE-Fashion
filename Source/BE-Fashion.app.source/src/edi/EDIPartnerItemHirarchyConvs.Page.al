@@ -2,6 +2,8 @@ page 5407773 "EDI Partner ItemHirarchy Convs"
 {
     // BEDAV BL 10.03.2016 : erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Partner Item Hierarchy Conversions';
     DelayedInsert = true;
     PageType = List;

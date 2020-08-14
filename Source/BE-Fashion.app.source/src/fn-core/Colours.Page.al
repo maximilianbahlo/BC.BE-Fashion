@@ -5,6 +5,7 @@ page 5079215 Colours
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
     // beterna KWE 25.04.19 - Code-Isolierung: RGB Value - OnAssistEdit entfernt
 
+    ApplicationArea = All;
     Caption = 'Colours';
     DataCaptionFields = "Code";
     PageType = List;

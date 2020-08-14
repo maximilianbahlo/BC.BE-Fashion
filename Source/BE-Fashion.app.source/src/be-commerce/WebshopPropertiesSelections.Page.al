@@ -2,6 +2,8 @@ page 5407579 "Webshop Properties Selections"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Properties Selections';
 
     layout

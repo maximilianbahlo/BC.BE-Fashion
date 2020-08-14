@@ -42,15 +42,15 @@ codeunit 5138716 "Warehouse Receipt Header Func."
         // beterna KWE 27.08.2019
         // Übernommen aus TAB7316 "Warehouse Receipt Header" OnDelete().
 
-        with WarehouseReceiptHeader_PT do
-            // Fashion BEDAV CZ 09.03.16 ...
-            if "Source Type" = Database::"IN DESADV Header" then //BEDAV BL 27.05.2016 //statt: IF "Created from IN DESADV" THEN BEGIN
-                if INDESADVHeader_LT.Get("Source No.") then begin //BEDAV BL 27.05.2016 statt: GET("IN DESADV No.")
-                    INDESADVHeader_LT."Document created" := false;
-                    INDESADVHeader_LT."Document No." := '';
-                    INDESADVHeader_LT."Document Creation Date" := 0D;
-                    INDESADVHeader_LT.Modify();
-                end;
+        if WarehouseReceiptHeader_PT."Source Type" = Database::"IN DESADV Header" then
+            //BEDAV BL 27.05.2016 //statt: IF "Created from IN DESADV" THEN BEGIN
+            if INDESADVHeader_LT.Get(WarehouseReceiptHeader_PT."Source No.") then begin
+                //BEDAV BL 27.05.2016 statt: GET("IN DESADV No.")
+                INDESADVHeader_LT."Document created" := false;
+                INDESADVHeader_LT."Document No." := '';
+                INDESADVHeader_LT."Document Creation Date" := 0D;
+                INDESADVHeader_LT.Modify();
+            end;
         // ...Fashion BEDAV CZ 09.03.16
     end;
 
@@ -61,13 +61,11 @@ codeunit 5138716 "Warehouse Receipt Header Func."
     begin
         // beterna KWE 27.08.2019
         // Übernommen aus TAB7316 "Warehouse Receipt Header" Location Code - OnValidate().
+        GetLocation(Location_LT, WarehouseReceiptHeader_PT."Location Code");
 
-        with WarehouseReceiptHeader_PT do begin
-            GetLocation(Location_LT, "Location Code");
+        if Location_LT."Advice Default Target Location" <> '' then
+            WarehouseReceiptHeader_PT."Create Advice" := true;
 
-            if Location_LT."Advice Default Target Location" <> '' then
-                "Create Advice" := true;
-        end;
     end;
 }
 

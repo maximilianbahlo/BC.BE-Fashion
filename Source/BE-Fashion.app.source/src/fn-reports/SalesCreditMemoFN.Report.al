@@ -18,6 +18,9 @@ report 5079403 "Sales - Credit Memo FN"
     // beterna LS  20.06.2018 : Code-Kapselung, Footer, Layout-Anpassungen
     // beterna ROP 03.07.2018 #1139, Ländergrößen
     // beterna CLI 05.11.2018 #1087 PrintSize
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesCreditMemoFN.rdlc';
 
@@ -2270,18 +2273,17 @@ report 5079403 "Sales - Credit Memo FN"
             exit;
         end;
 
-        with SalesShipmentBuffer do begin
-            Init();
-            "Document No." := SalesCrMemoLine."Document No.";
-            "Line No." := SalesCrMemoLine."Line No.";
-            "Entry No." := NextEntryNo;
-            Type := SalesCrMemoLine.Type;
-            "No." := SalesCrMemoLine."No.";
-            Quantity := -QtyOnShipment;
-            "Posting Date" := PostingDate;
-            Insert();
-            NextEntryNo := NextEntryNo + 1
-        end;
+        SalesShipmentBuffer.Init();
+        SalesShipmentBuffer."Document No." := SalesCrMemoLine."Document No.";
+        SalesShipmentBuffer."Line No." := SalesCrMemoLine."Line No.";
+        SalesShipmentBuffer."Entry No." := NextEntryNo;
+        SalesShipmentBuffer.Type := SalesCrMemoLine.Type;
+        SalesShipmentBuffer."No." := SalesCrMemoLine."No.";
+        SalesShipmentBuffer.Quantity := -QtyOnShipment;
+        SalesShipmentBuffer."Posting Date" := PostingDate;
+        SalesShipmentBuffer.Insert();
+        NextEntryNo := NextEntryNo + 1
+
     end;
 
     local procedure GetDocumentCaption(): Text
@@ -2315,19 +2317,18 @@ report 5079403 "Sales - Credit Memo FN"
 
     local procedure FormatDocumentFields(SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     begin
-        with SalesCrMemoHeader do begin
-            FashionLayoutMgt_GC.SetTotalLabels("Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-            FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, "Salesperson Code", SalesPersonText);
-            FashionLayoutMgt_GC.GetFooterFromSalesCrMemo(Report::"Sales - Credit Memo FN", SalesCrMemoHeader, FooterArray_G);
+        FashionLayoutMgt_GC.SetTotalLabels(SalesCrMemoHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
+        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesCrMemoHeader."Salesperson Code", SalesPersonText);
+        FashionLayoutMgt_GC.GetFooterFromSalesCrMemo(Report::"Sales - Credit Memo FN", SalesCrMemoHeader, FooterArray_G);
 
-            ReturnOrderNoText := FormatDocument.SetText("Return Order No." <> '', ReturnOrderNoLbl);
-            ReferenceText := FormatDocument.SetText("Your Reference" <> '', YourRefLbl);
-            VATNoText := FormatDocument.SetText("VAT Registration No." <> '', VatRegNoLbl);
-            AppliedToText := FormatDocument.SetText("Applies-to Doc. No." <> '',
-                                                    Format(StrSubstNo(AppliesToLbl, Format("Applies-to Doc. Type"),
-                                                    "Applies-to Doc. No.")));
-            CopyText := FormatDocument.SetText("No. Printed" <> 0, CopyLbl);
-        end;
+        ReturnOrderNoText := FormatDocument.SetText(SalesCrMemoHeader."Return Order No." <> '', ReturnOrderNoLbl);
+        ReferenceText := FormatDocument.SetText(SalesCrMemoHeader."Your Reference" <> '', YourRefLbl);
+        VATNoText := FormatDocument.SetText(SalesCrMemoHeader."VAT Registration No." <> '', VatRegNoLbl);
+        AppliedToText := FormatDocument.SetText(SalesCrMemoHeader."Applies-to Doc. No." <> '',
+                                                Format(StrSubstNo(AppliesToLbl, Format(SalesCrMemoHeader."Applies-to Doc. Type"),
+                                                SalesCrMemoHeader."Applies-to Doc. No.")));
+        CopyText := FormatDocument.SetText(SalesCrMemoHeader."No. Printed" <> 0, CopyLbl);
+
     end;
 
     [Scope('OnPrem')]
@@ -2358,30 +2359,29 @@ report 5079403 "Sales - Credit Memo FN"
         NNC_TotalAmount := 0;
         NNC_TotalAmountInclVat := 0;
 
-        with SalesCrMemoLine_LT do begin
-            SetRange("Document No.", SalesCrMemoHeader_PT."No.");
-            if FindSet() then
-                repeat
-                    VATAmountLine.Init();
-                    VATAmountLine."VAT Identifier" := "VAT Identifier";
-                    VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
-                    VATAmountLine."Tax Group Code" := "Tax Group Code";
-                    VATAmountLine."VAT %" := "VAT %";
-                    VATAmountLine."VAT Base" := Amount;
-                    VATAmountLine."Amount Including VAT" := "Amount Including VAT";
-                    VATAmountLine."Line Amount" := "Line Amount";
-                    if "Allow Invoice Disc." then
-                        VATAmountLine."Inv. Disc. Base Amount" := "Line Amount";
-                    VATAmountLine."Invoice Discount Amount" := "Inv. Discount Amount";
-                    VATAmountLine."VAT Clause Code" := "VAT Clause Code";
-                    VATAmountLine.InsertLine();
+        SalesCrMemoLine_LT.SetRange(SalesCrMemoLine_LT."Document No.", SalesCrMemoHeader_PT."No.");
+        if SalesCrMemoLine_LT.FindSet() then
+            repeat
+                VATAmountLine.Init();
+                VATAmountLine."VAT Identifier" := SalesCrMemoLine_LT."VAT Identifier";
+                VATAmountLine."VAT Calculation Type" := SalesCrMemoLine_LT."VAT Calculation Type";
+                VATAmountLine."Tax Group Code" := SalesCrMemoLine_LT."Tax Group Code";
+                VATAmountLine."VAT %" := SalesCrMemoLine_LT."VAT %";
+                VATAmountLine."VAT Base" := SalesCrMemoLine_LT.Amount;
+                VATAmountLine."Amount Including VAT" := SalesCrMemoLine_LT."Amount Including VAT";
+                VATAmountLine."Line Amount" := SalesCrMemoLine_LT."Line Amount";
+                if SalesCrMemoLine_LT."Allow Invoice Disc." then
+                    VATAmountLine."Inv. Disc. Base Amount" := SalesCrMemoLine_LT."Line Amount";
+                VATAmountLine."Invoice Discount Amount" := SalesCrMemoLine_LT."Inv. Discount Amount";
+                VATAmountLine."VAT Clause Code" := SalesCrMemoLine_LT."VAT Clause Code";
+                VATAmountLine.InsertLine();
 
-                    NNC_TotalLineAmount += "Line Amount";
-                    NNC_TotalInvDiscAmount -= "Inv. Discount Amount";
-                    NNC_TotalAmount += Amount;
-                    NNC_TotalAmountInclVat += "Amount Including VAT";
-                until Next() = 0;
-        end;
+                NNC_TotalLineAmount += SalesCrMemoLine_LT."Line Amount";
+                NNC_TotalInvDiscAmount -= SalesCrMemoLine_LT."Inv. Discount Amount";
+                NNC_TotalAmount += SalesCrMemoLine_LT.Amount;
+                NNC_TotalAmountInclVat += SalesCrMemoLine_LT."Amount Including VAT";
+            until SalesCrMemoLine_LT.Next() = 0;
+
         // ... FN TB 01.07.14
     end;
 

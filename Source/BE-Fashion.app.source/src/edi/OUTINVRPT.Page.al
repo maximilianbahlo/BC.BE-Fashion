@@ -1,5 +1,7 @@
 page 5079475 "OUT INVRPT"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT INVRPT';
     DeleteAllowed = false;
     Editable = false;

@@ -3,6 +3,8 @@ page 5079338 Photos
     // BEDAV DAN 15.04.2014 Wiederhergestellt für FDOC
     // beterna KWE 26.04.19 - Code-Isolierung: OnAfterGetCurrRecord() entfernt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Local Documents';
     DeleteAllowed = false;
     InsertAllowed = false;

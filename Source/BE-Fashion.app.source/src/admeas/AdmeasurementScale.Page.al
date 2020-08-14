@@ -4,6 +4,8 @@ page 5138691 "Admeasurement Scale"
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel, Update aus AS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Admeasurement Scale';
     DelayedInsert = true;
     InsertAllowed = false;

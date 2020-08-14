@@ -4,6 +4,9 @@ report 5407507 "Package Label"
     // 
     // BEDAV LT 09.07.15 Beachtung wenn WA aus UA dann kein Debitor vorhanden
     // beterna CLI 05.03.19 Code-Isolierung: Variable FormatAddress_LC in Trigger "Package Header - OnAfterGetRecord" angepasst (COD365 -> COD5079419)
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageLabel.rdlc';
 

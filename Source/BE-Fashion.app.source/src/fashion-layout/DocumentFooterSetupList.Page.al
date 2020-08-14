@@ -1,5 +1,7 @@
 page 5407828 "Document Footer Setup List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Document Footer Setup List';
     CardPageID = "Document Footer Setup Card";
     PageType = List;

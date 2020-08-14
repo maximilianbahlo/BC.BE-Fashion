@@ -63,7 +63,7 @@ table 5079332 "Freight Document Header"
         field(7; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup ("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
@@ -72,7 +72,7 @@ table 5079332 "Freight Document Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Freight Document Line".Weight WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Sum("Freight Document Line".Weight WHERE("Document No." = FIELD("No.")));
             Caption = 'Total Weight';
             Editable = false;
             FieldClass = FlowField;
@@ -81,7 +81,7 @@ table 5079332 "Freight Document Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Freight Document Line".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Sum("Freight Document Line".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Total Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -463,18 +463,17 @@ table 5079332 "Freight Document Header"
         FashionSetup_LT: Record "Fashion Setup";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
     begin
-        with FreightDocumentHeader_LT do begin
-            FreightDocumentHeader_LT := Rec;
-            FashionSetup_LT.Get();
-            FashionSetup_LT.TestField("Freight List Nos.");
-            if NoSeriesManagement_LC.SelectSeries(FashionSetup_LT."Freight List Nos.", OldFreightDocHeader_PT."No. Series",
-               "No. Series")
-            then begin
-                NoSeriesManagement_LC.SetSeries("No.");
-                Rec := FreightDocumentHeader_LT;
-                exit(true);
-            end;
+        FreightDocumentHeader_LT := Rec;
+        FashionSetup_LT.Get();
+        FashionSetup_LT.TestField("Freight List Nos.");
+        if NoSeriesManagement_LC.SelectSeries(FashionSetup_LT."Freight List Nos.", OldFreightDocHeader_PT."No. Series",
+           FreightDocumentHeader_LT."No. Series")
+        then begin
+            NoSeriesManagement_LC.SetSeries(FreightDocumentHeader_LT."No.");
+            Rec := FreightDocumentHeader_LT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

@@ -25,15 +25,14 @@ codeunit 5407512 "Sales by Brand Chart Mgt."
     begin
         GetChartSetupForCurrentUser();
 
-        with BusChartBuf_PT do begin
-            Initialize();
-            "Period Length" := UserChartPeriodSetup_GT."Period Length";
-            "Period Filter Start Date" := UserChartPeriodSetup_GT."Start Date";
-            "Period Filter End Date" := 0D;
+        BusChartBuf_PT.Initialize();
+        BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
+        BusChartBuf_PT."Period Filter Start Date" := UserChartPeriodSetup_GT."Start Date";
+        BusChartBuf_PT."Period Filter End Date" := 0D;
 
-            NoOfPeriods_L := 5;
-            CalcBrandSales(BusChartBuf_PT, NoOfPeriods_L);
-        end;
+        NoOfPeriods_L := 5;
+        CalcBrandSales(BusChartBuf_PT, NoOfPeriods_L);
+
     end;
 
     [Scope('OnPrem')]
@@ -46,12 +45,11 @@ codeunit 5407512 "Sales by Brand Chart Mgt."
     begin
         GetChartSetupForCurrentUser();
 
-        with BusChartBuf_PT do begin
-            "Period Length" := UserChartPeriodSetup_GT."Period Length";
-            ToDate_L := GetXValueAsDate("Drill-Down X Index");
-            FromDate_L := CalcFromDate(ToDate_L);
-            MeasureValueString_L := GetMeasureValueString("Drill-Down Measure Index");
-        end;
+        BusChartBuf_PT."Period Length" := UserChartPeriodSetup_GT."Period Length";
+        ToDate_L := BusChartBuf_PT.GetXValueAsDate(BusChartBuf_PT."Drill-Down X Index");
+        FromDate_L := BusChartBuf_PT.CalcFromDate(ToDate_L);
+        MeasureValueString_L := BusChartBuf_PT.GetMeasureValueString(BusChartBuf_PT."Drill-Down Measure Index");
+
 
         if MeasureValueString_L <> '' then
             Item_LT.SetRange(Brand, MeasureValueString_L);
@@ -137,13 +135,12 @@ codeunit 5407512 "Sales by Brand Chart Mgt."
 
     local procedure GetChartSetupForCurrentUser()
     begin
-        with UserChartPeriodSetup_GT do
-            if not Get(UserId()) then begin
-                "User ID" := UserId();
-                "Start Date" := WorkDate();
-                "Period Length" := "Period Length"::Week;
-                Insert();
-            end;
+        if not UserChartPeriodSetup_GT.Get(UserId()) then begin
+            UserChartPeriodSetup_GT."User ID" := UserId();
+            UserChartPeriodSetup_GT."Start Date" := WorkDate();
+            UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Week;
+            UserChartPeriodSetup_GT.Insert();
+        end;
     end;
 }
 

@@ -1,5 +1,7 @@
 page 5138667 "Fields List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Fields List';
     DeleteAllowed = false;
     Editable = false;

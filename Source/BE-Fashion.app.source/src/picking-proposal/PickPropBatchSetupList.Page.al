@@ -2,6 +2,8 @@ page 5407853 "Pick. Prop. Batch Setup List"
 {
     // beterna MTH 28.09.2018 Objekt angelegt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Picking Proposal Batch Setup List';
     CardPageID = "Pick. Prop. Batch Setup Card";
     Editable = false;

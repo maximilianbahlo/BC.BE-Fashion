@@ -120,7 +120,7 @@ codeunit 5079470 "OUT INVRPT Mgt."
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
             until OUTINVRPTHeaderTemp_GT.Next() = 0;
-        
+
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVRPT", FileCreated_L);
     end;
 
@@ -155,69 +155,67 @@ codeunit 5079470 "OUT INVRPT Mgt."
         NextEntryNo_L: Integer;
     begin
         // BEDAV CZ 22.02.16 ...
-        with ItemLedgerEntry_PT do begin
-            // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
-            if not CheckIfOutInvrptEntryTransferShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
-                exit;
+        // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
+        if not CheckIfOutInvrptEntryTransferShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
+            exit;
 
-            EDIExportEntry_LT.Reset();
-            if EDIExportEntry_LT.FindLast() then
-                NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-            else
-                NextEntryNo_L := 1;
+        EDIExportEntry_LT.Reset();
+        if EDIExportEntry_LT.FindLast() then
+            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
+        else
+            NextEntryNo_L := 1;
 
-            EDIExportEntry_LT.Reset();
-            EDIExportEntry_LT.Init();
-            EDIExportEntry_LT."Entry No." := NextEntryNo_L;
-            EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
-            EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Transfer;
-            EDIExportEntry_LT."Source Type" := Database::"Item Ledger Entry";
-            EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
-            EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
-            EDIExportEntry_LT."Vendor Item No." := ItemLedgerEntry_PT."Vendor Item No.";
-            EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
-            EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."EAN-Code";
-            EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."Size Run";
-            EDIExportEntry_LT.Size := ItemLedgerEntry_PT.Size;
-            EDIExportEntry_LT.Colour := ItemLedgerEntry_PT.Colour;
-            EDIExportEntry_LT.Division := ItemLedgerEntry_PT.Division;
-            EDIExportEntry_LT."Main Waregroup" := ItemLedgerEntry_PT."Main Waregroup";
-            EDIExportEntry_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
+        EDIExportEntry_LT.Reset();
+        EDIExportEntry_LT.Init();
+        EDIExportEntry_LT."Entry No." := NextEntryNo_L;
+        EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
+        EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Transfer;
+        EDIExportEntry_LT."Source Type" := Database::"Item Ledger Entry";
+        EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+        EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
+        EDIExportEntry_LT."Vendor Item No." := ItemLedgerEntry_PT."Vendor Item No.";
+        EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
+        EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."EAN-Code";
+        EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."Size Run";
+        EDIExportEntry_LT.Size := ItemLedgerEntry_PT.Size;
+        EDIExportEntry_LT.Colour := ItemLedgerEntry_PT.Colour;
+        EDIExportEntry_LT.Division := ItemLedgerEntry_PT.Division;
+        EDIExportEntry_LT."Main Waregroup" := ItemLedgerEntry_PT."Main Waregroup";
+        EDIExportEntry_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
 
-            if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
-                exit;
+        if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
+            exit;
 
-            EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
-            EDIExportEntry_LT.Brand := Item_LT.Brand;
-            EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);
+        EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
+        EDIExportEntry_LT.Brand := Item_LT.Brand;
+        EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);
 
-            EDIPartner_LT.Get(EDIExportEntry_LT."EDI Partner Code");
-            EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Tr. Document Type";
+        EDIPartner_LT.Get(EDIExportEntry_LT."EDI Partner Code");
+        EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Tr. Document Type";
 
-            EDIExportEntry_LT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
-            EDIExportEntry_LT."Document No." := ItemLedgerEntry_PT."Document No.";
-            EDIExportEntry_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
-            EDIExportEntry_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
-            EDIExportEntry_LT.Quantity := ItemLedgerEntry_PT.Quantity;
+        EDIExportEntry_LT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
+        EDIExportEntry_LT."Document No." := ItemLedgerEntry_PT."Document No.";
+        EDIExportEntry_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
+        EDIExportEntry_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+        EDIExportEntry_LT.Quantity := ItemLedgerEntry_PT.Quantity;
 
-            EDIExportEntry_LT."Retail Consigment Type" := ItemLedgerEntry_PT."Retail Consigment Type";
+        EDIExportEntry_LT."Retail Consigment Type" := ItemLedgerEntry_PT."Retail Consigment Type";
 
-            EDIExportEntry_LT."Phys. Inventory" := ItemLedgerEntry_PT."Phys. Inventory";
+        EDIExportEntry_LT."Phys. Inventory" := ItemLedgerEntry_PT."Phys. Inventory";
 
-            EDIExportEntry_LT."Transfer-from Code" := ItemLedgerEntry_PT."Location Code";
-            EDIExportEntry_LT."Transfer-to Code" := ItemLedgerEntry_PT."Equation Location Code";
+        EDIExportEntry_LT."Transfer-from Code" := ItemLedgerEntry_PT."Location Code";
+        EDIExportEntry_LT."Transfer-to Code" := ItemLedgerEntry_PT."Equation Location Code";
+        // Prüfen, ob OUT INVRPT auch für Transitläger zu erstellen sind
+        // Diese Möglichkeit geht nur, wenn Umlagerungsaufträge verwendet werden
+        Location_LT.Get(ItemLedgerEntry_PT."Equation Location Code");
+        if Location_LT."Use As In-Transit" then
+            if not EDIPartner_LT."Create OUT INVRPT from Transit" and
+               TransferShipmentHeader_LT.Get(ItemLedgerEntry_PT."Document No.")
+            then
+                EDIExportEntry_LT."Transfer-to Code" := TransferShipmentHeader_LT."Transfer-to Code";
 
-            // Prüfen, ob OUT INVRPT auch für Transitläger zu erstellen sind
-            // Diese Möglichkeit geht nur, wenn Umlagerungsaufträge verwendet werden
-            Location_LT.Get(ItemLedgerEntry_PT."Equation Location Code");
-            if Location_LT."Use As In-Transit" then
-                if not EDIPartner_LT."Create OUT INVRPT from Transit" and
-                   TransferShipmentHeader_LT.Get(ItemLedgerEntry_PT."Document No.")
-                then
-                    EDIExportEntry_LT."Transfer-to Code" := TransferShipmentHeader_LT."Transfer-to Code";
+        EDIExportEntry_LT.Insert();
 
-            EDIExportEntry_LT.Insert();
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -277,72 +275,70 @@ codeunit 5079470 "OUT INVRPT Mgt."
         NextEntryNo_L: Integer;
     begin
         // BEDAV CZ 22.02.16 ...
-        with ValueEntry_PT do begin
-            // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
-            if not CheckIfOutInvrptEntryTransferShouldBeCreate(ValueEntry_PT, ValueEntry_PT."Item No.", ValueEntry_PT."Location Code") then
-                exit;
+        // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
+        if not CheckIfOutInvrptEntryTransferShouldBeCreate(ValueEntry_PT, ValueEntry_PT."Item No.", ValueEntry_PT."Location Code") then
+            exit;
 
-            EDIExportEntry_LT.Reset();
-            if EDIExportEntry_LT.FindLast() then
-                NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-            else
-                NextEntryNo_L := 1;
+        EDIExportEntry_LT.Reset();
+        if EDIExportEntry_LT.FindLast() then
+            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
+        else
+            NextEntryNo_L := 1;
 
-            EDIExportEntry_LT.Reset();
-            EDIExportEntry_LT.Init();
-            EDIExportEntry_LT."Entry No." := NextEntryNo_L;
-            EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
-            EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Transfer;
-            EDIExportEntry_LT."Source Type" := Database::"Value Entry";
-            EDIExportEntry_LT."Value Entry No." := ValueEntry_PT."Entry No.";
-            EDIExportEntry_LT."Item Ledger Entry Type" := ValueEntry_PT."Item Ledger Entry Type";
-            EDIExportEntry_LT."Item No." := ValueEntry_PT."Item No.";
-            EDIExportEntry_LT."Vendor Item No." := ValueEntry_PT."Vendor Item No.";
-            EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
-            EDIExportEntry_LT.EAN := ValueEntry_PT."EAN-Code";
-            EDIExportEntry_LT."Size Run" := ValueEntry_PT."Size Run";
-            EDIExportEntry_LT.Size := ValueEntry_PT.Size;
-            EDIExportEntry_LT.Colour := ValueEntry_PT.Colour;
-            EDIExportEntry_LT.Division := ValueEntry_PT.Division;
-            EDIExportEntry_LT."Main Waregroup" := ValueEntry_PT."Main Waregroup";
-            EDIExportEntry_LT."Item Category Code" := ValueEntry_PT."Item Category Code";
+        EDIExportEntry_LT.Reset();
+        EDIExportEntry_LT.Init();
+        EDIExportEntry_LT."Entry No." := NextEntryNo_L;
+        EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
+        EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Transfer;
+        EDIExportEntry_LT."Source Type" := Database::"Value Entry";
+        EDIExportEntry_LT."Value Entry No." := ValueEntry_PT."Entry No.";
+        EDIExportEntry_LT."Item Ledger Entry Type" := ValueEntry_PT."Item Ledger Entry Type";
+        EDIExportEntry_LT."Item No." := ValueEntry_PT."Item No.";
+        EDIExportEntry_LT."Vendor Item No." := ValueEntry_PT."Vendor Item No.";
+        EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
+        EDIExportEntry_LT.EAN := ValueEntry_PT."EAN-Code";
+        EDIExportEntry_LT."Size Run" := ValueEntry_PT."Size Run";
+        EDIExportEntry_LT.Size := ValueEntry_PT.Size;
+        EDIExportEntry_LT.Colour := ValueEntry_PT.Colour;
+        EDIExportEntry_LT.Division := ValueEntry_PT.Division;
+        EDIExportEntry_LT."Main Waregroup" := ValueEntry_PT."Main Waregroup";
+        EDIExportEntry_LT."Item Category Code" := ValueEntry_PT."Item Category Code";
 
-            if not Item_LT.Get(ValueEntry_PT."Item No.") then
-                exit;
+        if not Item_LT.Get(ValueEntry_PT."Item No.") then
+            exit;
 
-            EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
-            EDIExportEntry_LT.Brand := Item_LT.Brand;
-            EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);
+        EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
+        EDIExportEntry_LT.Brand := Item_LT.Brand;
+        EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);
 
-            EDIPartner_LT.Get(EDIExportEntry_LT."EDI Partner Code");
-            EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Tr. Document Type";
+        EDIPartner_LT.Get(EDIExportEntry_LT."EDI Partner Code");
+        EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Tr. Document Type";
 
-            EDIExportEntry_LT."Posting Date" := ValueEntry_PT."Posting Date";
-            EDIExportEntry_LT."Document No." := ValueEntry_PT."Document No.";
-            EDIExportEntry_LT."Location Code" := ValueEntry_PT."Location Code";
-            EDIExportEntry_LT."Item Ledger Entry No." := ValueEntry_PT."Item Ledger Entry No.";
-            EDIExportEntry_LT.Quantity := ValueEntry_PT."Item Ledger Entry Quantity";
+        EDIExportEntry_LT."Posting Date" := ValueEntry_PT."Posting Date";
+        EDIExportEntry_LT."Document No." := ValueEntry_PT."Document No.";
+        EDIExportEntry_LT."Location Code" := ValueEntry_PT."Location Code";
+        EDIExportEntry_LT."Item Ledger Entry No." := ValueEntry_PT."Item Ledger Entry No.";
+        EDIExportEntry_LT.Quantity := ValueEntry_PT."Item Ledger Entry Quantity";
 
-            EDIExportEntry_LT."VAT Bus. Posting Gr. (Price)" := ValueEntry_PT."VAT Bus. Posting Gr. (Price)";
-            EDIExportEntry_LT."VAT Prod. Posting Group" := ValueEntry_PT."VAT Prod. Posting Group";
-            EDIExportEntry_LT."Retail Consigment Type" := ValueEntry_PT."Retail Consigment Type";
+        EDIExportEntry_LT."VAT Bus. Posting Gr. (Price)" := ValueEntry_PT."VAT Bus. Posting Gr. (Price)";
+        EDIExportEntry_LT."VAT Prod. Posting Group" := ValueEntry_PT."VAT Prod. Posting Group";
+        EDIExportEntry_LT."Retail Consigment Type" := ValueEntry_PT."Retail Consigment Type";
 
-            EDIExportEntry_LT."Phys. Inventory" := ValueEntry_PT."Phys. Inventory";
+        EDIExportEntry_LT."Phys. Inventory" := ValueEntry_PT."Phys. Inventory";
 
-            EDIExportEntry_LT."Transfer-from Code" := ValueEntry_PT."Location Code";
-            EDIExportEntry_LT."Transfer-to Code" := ValueEntry_PT."Equation Location Code";
+        EDIExportEntry_LT."Transfer-from Code" := ValueEntry_PT."Location Code";
+        EDIExportEntry_LT."Transfer-to Code" := ValueEntry_PT."Equation Location Code";
+        // Prüfen, ob OUT INVRPT auch für Transitläger zu erstellen sind
+        // Diese Möglichkeit geht nur, wenn Umlagerungsaufträge verwendet werden
+        Location_LT.Get(ValueEntry_PT."Equation Location Code");
+        if Location_LT."Use As In-Transit" then
+            if not EDIPartner_LT."Create OUT INVRPT from Transit" and
+               TransferShipmentHeader_LT.Get(ValueEntry_PT."Document No.")
+            then
+                EDIExportEntry_LT."Transfer-to Code" := TransferShipmentHeader_LT."Transfer-to Code";
 
-            // Prüfen, ob OUT INVRPT auch für Transitläger zu erstellen sind
-            // Diese Möglichkeit geht nur, wenn Umlagerungsaufträge verwendet werden
-            Location_LT.Get(ValueEntry_PT."Equation Location Code");
-            if Location_LT."Use As In-Transit" then
-                if not EDIPartner_LT."Create OUT INVRPT from Transit" and
-                   TransferShipmentHeader_LT.Get(ValueEntry_PT."Document No.")
-                then
-                    EDIExportEntry_LT."Transfer-to Code" := TransferShipmentHeader_LT."Transfer-to Code";
+        EDIExportEntry_LT.Insert();
 
-            EDIExportEntry_LT.Insert();
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -403,57 +399,54 @@ codeunit 5079470 "OUT INVRPT Mgt."
         NextEntryNo_L: Integer;
     begin
         // BEDAV CZ 22.02.16 ...
-        with PhysInventoryLedgerEntry_PT do begin
-            // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
-            if not CheckIfOutInvrptEntryPhysInventoryShouldBeCreate(PhysInventoryLedgerEntry_PT, PhysInventoryLedgerEntry_PT."Item No.", PhysInventoryLedgerEntry_PT."Location Code") then
-                exit;
+        // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
+        if not CheckIfOutInvrptEntryPhysInventoryShouldBeCreate(PhysInventoryLedgerEntry_PT, PhysInventoryLedgerEntry_PT."Item No.", PhysInventoryLedgerEntry_PT."Location Code") then
+            exit;
 
-            EDIExportEntry_LT.Reset();
-            if EDIExportEntry_LT.FindLast() then
-                NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-            else
-                NextEntryNo_L := 1;
+        EDIExportEntry_LT.Reset();
+        if EDIExportEntry_LT.FindLast() then
+            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
+        else
+            NextEntryNo_L := 1;
 
-            EDIExportEntry_LT.Reset();
-            EDIExportEntry_LT.Init();
-            EDIExportEntry_LT."Entry No." := NextEntryNo_L;
-            EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
-            EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Inventory;
-            EDIExportEntry_LT."Source Type" := Database::"Phys. Inventory Ledger Entry";
-            EDIExportEntry_LT."Item Ledger Entry Type" := PhysInventoryLedgerEntry_PT."Entry Type";
-            EDIExportEntry_LT."Item No." := PhysInventoryLedgerEntry_PT."Item No.";
-            EDIExportEntry_LT."Vendor Item No." := PhysInventoryLedgerEntry_PT."Vendor Item No.";
-            EDIExportEntry_LT."Variant Code" := PhysInventoryLedgerEntry_PT."Variant Code";
-            EDIExportEntry_LT.EAN := PhysInventoryLedgerEntry_PT."EAN-Code";
-            EDIExportEntry_LT."Size Run" := PhysInventoryLedgerEntry_PT."Size Run";
-            EDIExportEntry_LT.Size := PhysInventoryLedgerEntry_PT.Size;
-            EDIExportEntry_LT.Colour := PhysInventoryLedgerEntry_PT.Colour;
-            EDIExportEntry_LT.Division := PhysInventoryLedgerEntry_PT.Division;
-            EDIExportEntry_LT."Main Waregroup" := PhysInventoryLedgerEntry_PT."Main Waregroup";
-            EDIExportEntry_LT."Item Category Code" := PhysInventoryLedgerEntry_PT."Item Category Code";
+        EDIExportEntry_LT.Reset();
+        EDIExportEntry_LT.Init();
+        EDIExportEntry_LT."Entry No." := NextEntryNo_L;
+        EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
+        EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Inventory;
+        EDIExportEntry_LT."Source Type" := Database::"Phys. Inventory Ledger Entry";
+        EDIExportEntry_LT."Item Ledger Entry Type" := PhysInventoryLedgerEntry_PT."Entry Type";
+        EDIExportEntry_LT."Item No." := PhysInventoryLedgerEntry_PT."Item No.";
+        EDIExportEntry_LT."Vendor Item No." := PhysInventoryLedgerEntry_PT."Vendor Item No.";
+        EDIExportEntry_LT."Variant Code" := PhysInventoryLedgerEntry_PT."Variant Code";
+        EDIExportEntry_LT.EAN := PhysInventoryLedgerEntry_PT."EAN-Code";
+        EDIExportEntry_LT."Size Run" := PhysInventoryLedgerEntry_PT."Size Run";
+        EDIExportEntry_LT.Size := PhysInventoryLedgerEntry_PT.Size;
+        EDIExportEntry_LT.Colour := PhysInventoryLedgerEntry_PT.Colour;
+        EDIExportEntry_LT.Division := PhysInventoryLedgerEntry_PT.Division;
+        EDIExportEntry_LT."Main Waregroup" := PhysInventoryLedgerEntry_PT."Main Waregroup";
+        EDIExportEntry_LT."Item Category Code" := PhysInventoryLedgerEntry_PT."Item Category Code";
 
-            if not Item_LT.Get(PhysInventoryLedgerEntry_PT."Item No.") then
-                exit;
+        if not Item_LT.Get(PhysInventoryLedgerEntry_PT."Item No.") then
+            exit;
 
-            EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
-            EDIExportEntry_LT.Brand := Item_LT.Brand;
-            EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);
+        EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
+        EDIExportEntry_LT.Brand := Item_LT.Brand;
+        EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);
 
-            EDIPartner_LT.Get(EDIExportEntry_LT."EDI Partner Code");
-            EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Phy. Inv. Doc Type";
+        EDIPartner_LT.Get(EDIExportEntry_LT."EDI Partner Code");
+        EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Phy. Inv. Doc Type";
 
-            EDIExportEntry_LT."Posting Date" := PhysInventoryLedgerEntry_PT."Posting Date";
-            EDIExportEntry_LT."Document No." := PhysInventoryLedgerEntry_PT."Document No.";
-            EDIExportEntry_LT."Location Code" := PhysInventoryLedgerEntry_PT."Location Code";
+        EDIExportEntry_LT."Posting Date" := PhysInventoryLedgerEntry_PT."Posting Date";
+        EDIExportEntry_LT."Document No." := PhysInventoryLedgerEntry_PT."Document No.";
+        EDIExportEntry_LT."Location Code" := PhysInventoryLedgerEntry_PT."Location Code";
 
-            EDIExportEntry_LT.Quantity := PhysInventoryLedgerEntry_PT."Qty. (Phys. Inventory)";
-            EDIExportEntry_LT."Retail Consigment Type" := PhysInventoryLedgerEntry_PT."Retail Consigment Type";
-            EDIExportEntry_LT."Phys. Inventory" := true;
+        EDIExportEntry_LT.Quantity := PhysInventoryLedgerEntry_PT."Qty. (Phys. Inventory)";
+        EDIExportEntry_LT."Retail Consigment Type" := PhysInventoryLedgerEntry_PT."Retail Consigment Type";
+        EDIExportEntry_LT."Phys. Inventory" := true;
+        // beterna SKe 09.04.2019 -> prüfen, ob Differenzbestellung erstellt werden muss?
+        EDIExportEntry_LT.Insert();
 
-            // beterna SKe 09.04.2019 -> prüfen, ob Differenzbestellung erstellt werden muss?
-
-            EDIExportEntry_LT.Insert();
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -494,56 +487,55 @@ codeunit 5079470 "OUT INVRPT Mgt."
         NextEntryNo_L: Integer;
     begin
         // beterna TSC 22.08.2017 ...
-        with ItemLedgerEntry_PT do begin
-            // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
-            if not CheckIfOutInvrptEntryAdjShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
-                exit;
+        // Prüfung ob überhaupt ein INVRPT Posten erstellt werden soll..............
+        if not CheckIfOutInvrptEntryAdjShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Location Code") then
+            exit;
 
-            EDIExportEntry_LT.Reset();
-            if EDIExportEntry_LT.FindLast() then
-                NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
-            else
-                NextEntryNo_L := 1;
+        EDIExportEntry_LT.Reset();
+        if EDIExportEntry_LT.FindLast() then
+            NextEntryNo_L := EDIExportEntry_LT."Entry No." + 1
+        else
+            NextEntryNo_L := 1;
 
-            EDIExportEntry_LT.Reset();
-            EDIExportEntry_LT.Init();
-            EDIExportEntry_LT."Entry No." := NextEntryNo_L;
-            EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
-            EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Adjustment;
-            EDIExportEntry_LT."Source Type" := Database::"Item Ledger Entry";
-            EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
-            EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
-            EDIExportEntry_LT."Vendor Item No." := ItemLedgerEntry_PT."Vendor Item No.";
-            EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
-            EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."EAN-Code";
-            EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."Size Run";
-            EDIExportEntry_LT.Size := ItemLedgerEntry_PT.Size;
-            EDIExportEntry_LT.Colour := ItemLedgerEntry_PT.Colour;
-            EDIExportEntry_LT.Division := ItemLedgerEntry_PT.Division;
-            EDIExportEntry_LT."Main Waregroup" := ItemLedgerEntry_PT."Main Waregroup";
-            EDIExportEntry_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
+        EDIExportEntry_LT.Reset();
+        EDIExportEntry_LT.Init();
+        EDIExportEntry_LT."Entry No." := NextEntryNo_L;
+        EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT";
+        EDIExportEntry_LT."OUT INVRPT Type" := EDIExportEntry_LT."OUT INVRPT Type"::Adjustment;
+        EDIExportEntry_LT."Source Type" := Database::"Item Ledger Entry";
+        EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+        EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
+        EDIExportEntry_LT."Vendor Item No." := ItemLedgerEntry_PT."Vendor Item No.";
+        EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
+        EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."EAN-Code";
+        EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."Size Run";
+        EDIExportEntry_LT.Size := ItemLedgerEntry_PT.Size;
+        EDIExportEntry_LT.Colour := ItemLedgerEntry_PT.Colour;
+        EDIExportEntry_LT.Division := ItemLedgerEntry_PT.Division;
+        EDIExportEntry_LT."Main Waregroup" := ItemLedgerEntry_PT."Main Waregroup";
+        EDIExportEntry_LT."Item Category Code" := ItemLedgerEntry_PT."Item Category Code";
 
-            if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
-                exit;
+        if not Item_LT.Get(ItemLedgerEntry_PT."Item No.") then
+            exit;
 
-            EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
-            EDIExportEntry_LT.Brand := Item_LT.Brand;
-            EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);
+        EDIExportEntry_LT."Vendor No." := Item_LT."Vendor No.";
+        EDIExportEntry_LT.Brand := Item_LT.Brand;
+        EDIExportEntry_LT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(Item_LT."Vendor No.", 1);
 
-            EDIPartner_LT.Get(EDIExportEntry_LT."EDI Partner Code");
-            EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Adj. Document Type";
+        EDIPartner_LT.Get(EDIExportEntry_LT."EDI Partner Code");
+        EDIExportEntry_LT."OUT INVRPT Document Type" := EDIPartner_LT."OUT INVRPT Adj. Document Type";
 
-            EDIExportEntry_LT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
-            EDIExportEntry_LT."Document No." := ItemLedgerEntry_PT."Document No.";
-            EDIExportEntry_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
-            EDIExportEntry_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
-            EDIExportEntry_LT.Quantity := ItemLedgerEntry_PT.Quantity;
+        EDIExportEntry_LT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
+        EDIExportEntry_LT."Document No." := ItemLedgerEntry_PT."Document No.";
+        EDIExportEntry_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
+        EDIExportEntry_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+        EDIExportEntry_LT.Quantity := ItemLedgerEntry_PT.Quantity;
 
-            EDIExportEntry_LT."Retail Consigment Type" := ItemLedgerEntry_PT."Retail Consigment Type";
-            EDIExportEntry_LT."Phys. Inventory" := ItemLedgerEntry_PT."Phys. Inventory";
+        EDIExportEntry_LT."Retail Consigment Type" := ItemLedgerEntry_PT."Retail Consigment Type";
+        EDIExportEntry_LT."Phys. Inventory" := ItemLedgerEntry_PT."Phys. Inventory";
 
-            EDIExportEntry_LT.Insert();
-        end;
+        EDIExportEntry_LT.Insert();
+
     end;
 
     [Scope('OnPrem')]

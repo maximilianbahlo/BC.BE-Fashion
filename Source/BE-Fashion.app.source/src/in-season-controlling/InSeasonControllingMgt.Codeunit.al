@@ -638,14 +638,13 @@ codeunit 5079237 "In-Season Controlling Mgt."
         FashionSetup_LT.Get();
         FashionSetup_LT.TestField("Retail Price Group");
 
-        with SalesPrice_LT do begin
-            Reset();
-            SetRange("Item No.", Item_PT."No.");
-            SetRange("Sales Type", "Sales Type"::"Customer Price Group");
-            SetRange("Sales Code", PriceGroup_G);
-            if FindFirst() then
-                exit("Unit Price");
-        end;
+        SalesPrice_LT.Reset();
+        SalesPrice_LT.SetRange(SalesPrice_LT."Item No.", Item_PT."No.");
+        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
+        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", PriceGroup_G);
+        if SalesPrice_LT.FindFirst() then
+            exit(SalesPrice_LT."Unit Price");
+
     end;
 
     local procedure GetFirstItemCatReceiptDate(ItemCat_P: Code[20]): Date
@@ -673,50 +672,49 @@ codeunit 5079237 "In-Season Controlling Mgt."
         ReduceItemInColourQst: Label 'Wollen Sie wirklich den Artikel %1 in der Farbe %2 reduzieren?', Comment = '%1 %2';
         ItemHasFollowingPropertiesQst: Label 'Der Artikel %1 verfügt über folgende abschriftsrelevante Eigenschaften:\\%2: %3\%4: %5\\Trotzdem fortfahren?', Comment = '%1 %2 %3 %4 %5';
     begin
-        with ControllingMatrix_PT do begin
-            if CompressionType_P in [CompressionType_P::Item, CompressionType_P::"Item Colour"] then
-                if NOS or ("Item Status" = "Item Status"::Retoure) then begin
+        if CompressionType_P in [CompressionType_P::Item, CompressionType_P::"Item Colour"] then
+            if ControllingMatrix_PT.NOS or (ControllingMatrix_PT."Item Status" = ControllingMatrix_PT."Item Status"::Retoure) then begin
+                if not HideValidationDialog_P then
+                    if not Confirm(StrSubstNo(ItemHasFollowingPropertiesQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT.FieldCaption(ControllingMatrix_PT.NOS), ControllingMatrix_PT.NOS, ControllingMatrix_PT.FieldCaption(ControllingMatrix_PT."Item Status"), ControllingMatrix_PT."Item Status"), false)
+                    then begin
+                        Message(CancelledMsg);
+                        exit(false);
+                    end;
+                IncludeNOS_L := true;
+                IncludeReturn_L := true;
+            end;
+
+        case CompressionType_P of
+            CompressionType_P::"Item Category":
+                Error(NoTranscriptPossibleErr, CompressionType_P);
+            CompressionType_P::Item:
+                if ControllingMatrix_PT."Item No." <> '' then begin
                     if not HideValidationDialog_P then
-                        if not Confirm(StrSubstNo(ItemHasFollowingPropertiesQst, "Item No.", FieldCaption(NOS), NOS, FieldCaption("Item Status"), "Item Status"), false)
-                        then begin
+                        if not Confirm(StrSubstNo(ReduceCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
                             Message(CancelledMsg);
                             exit(false);
                         end;
-                    IncludeNOS_L := true;
-                    IncludeReturn_L := true;
+                    Item_LT.Reset();
+                    Item_LT.SetRange("No.", ControllingMatrix_PT."Item No.");
+                    if Item_LT.FindFirst() then
+                        CollectReductions(ControllingMatrix_PT, Item_LT, IncludeNOS_L, IncludeReturn_L, HideValidationDialog_P);
                 end;
-
-            case CompressionType_P of
-                CompressionType_P::"Item Category":
-                    Error(NoTranscriptPossibleErr, CompressionType_P);
-                CompressionType_P::Item:
-                    if "Item No." <> '' then begin
-                        if not HideValidationDialog_P then
-                            if not Confirm(StrSubstNo(ReduceCompleteItemQst, "Item No."), false) then begin
-                                Message(CancelledMsg);
-                                exit(false);
-                            end;
-                        Item_LT.Reset();
-                        Item_LT.SetRange("No.", "Item No.");
-                        if Item_LT.FindFirst() then
-                            CollectReductions(ControllingMatrix_PT, Item_LT, IncludeNOS_L, IncludeReturn_L, HideValidationDialog_P);
-                    end;
-                CompressionType_P::"Item Colour":
-                    if "Item No." <> '' then begin
-                        if not HideValidationDialog_P then
-                            if not Confirm(StrSubstNo(ReduceItemInColourQst, "Item No.", "Colour Code"), false) then begin
-                                Message(CancelledMsg);
-                                exit(false);
-                            end;
-                        Item_LT.Reset();
-                        Item_LT.SetRange("No.", "Item No.");
-                        if "Colour Code" <> '' then
-                            Item_LT.SetFilter("Colour Filter", "Colour Code");
-                        if Item_LT.FindFirst() then
-                            CollectReductions(ControllingMatrix_PT, Item_LT, IncludeNOS_L, IncludeReturn_L, HideValidationDialog_P);
-                    end;
-            end;
+            CompressionType_P::"Item Colour":
+                if ControllingMatrix_PT."Item No." <> '' then begin
+                    if not HideValidationDialog_P then
+                        if not Confirm(StrSubstNo(ReduceItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
+                            Message(CancelledMsg);
+                            exit(false);
+                        end;
+                    Item_LT.Reset();
+                    Item_LT.SetRange("No.", ControllingMatrix_PT."Item No.");
+                    if ControllingMatrix_PT."Colour Code" <> '' then
+                        Item_LT.SetFilter("Colour Filter", ControllingMatrix_PT."Colour Code");
+                    if Item_LT.FindFirst() then
+                        CollectReductions(ControllingMatrix_PT, Item_LT, IncludeNOS_L, IncludeReturn_L, HideValidationDialog_P);
+                end;
         end;
+
 
         exit(true);
     end;
@@ -809,29 +807,28 @@ codeunit 5079237 "In-Season Controlling Mgt."
         RestackItemInColourQst: Label 'Do you really want to restack the item %1 in colour %2?', Comment = '%1 %2';
     begin
         // beterna FD 05.09.18
-        with ControllingMatrix_PT do
-            case CompressionType_P of
-                CompressionType_P::"Item Category":
-                    Error(RestackingNotPossibleErr, CompressionType_P);
-                CompressionType_P::Item:
-                    if "Item No." <> '' then begin
-                        if not Confirm(StrSubstNo(RestackCompleteItemQst, "Item No."), false) then begin
-                            Message(CancelledMsg);
-                            exit;
-                        end;
-
-                        CollectRestackings(ControllingMatrix_PT, false);
+        case CompressionType_P of
+            CompressionType_P::"Item Category":
+                Error(RestackingNotPossibleErr, CompressionType_P);
+            CompressionType_P::Item:
+                if ControllingMatrix_PT."Item No." <> '' then begin
+                    if not Confirm(StrSubstNo(RestackCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
+                        Message(CancelledMsg);
+                        exit;
                     end;
-                CompressionType_P::"Item Colour":
-                    if "Item No." <> '' then begin
-                        if not Confirm(StrSubstNo(RestackItemInColourQst, "Item No.", "Colour Code"), false) then begin
-                            Message(CancelledMsg);
-                            exit;
-                        end;
 
-                        CollectRestackings(ControllingMatrix_PT, true);
+                    CollectRestackings(ControllingMatrix_PT, false);
+                end;
+            CompressionType_P::"Item Colour":
+                if ControllingMatrix_PT."Item No." <> '' then begin
+                    if not Confirm(StrSubstNo(RestackItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
+                        Message(CancelledMsg);
+                        exit;
                     end;
-            end;
+
+                    CollectRestackings(ControllingMatrix_PT, true);
+                end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -2368,14 +2365,13 @@ codeunit 5079237 "In-Season Controlling Mgt."
         FashionSetup_LT.Get();
         FashionSetup_LT.TestField("Retail Price Group");
 
-        with SalesPrice_LT do begin
-            Reset();
-            SetRange("Item No.", Item_PT."No.");
-            SetRange("Sales Type", "Sales Type"::"Customer Price Group");
-            SetRange("Sales Code", PriceGroup_G);
-            SetRange("Unit Price", UnitPrice_P);
-            exit(not IsEmpty());
-        end;
+        SalesPrice_LT.Reset();
+        SalesPrice_LT.SetRange(SalesPrice_LT."Item No.", Item_PT."No.");
+        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
+        SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", PriceGroup_G);
+        SalesPrice_LT.SetRange(SalesPrice_LT."Unit Price", UnitPrice_P);
+        exit(not SalesPrice_LT.IsEmpty());
+
     end;
 
     [Scope('OnPrem')]
@@ -2388,76 +2384,75 @@ codeunit 5079237 "In-Season Controlling Mgt."
     var
         RetailActionAssigned_LT: Record "Retail Action Assigned";
     begin
-        with ControllingMatrix_PT do
-            if "Colour Code" = '' then begin
-                RetailActionAssigned_LT.Reset();
-                RetailActionAssigned_LT.SetCurrentKey("Item No.", "Campaign Starting Date", Canceled);
-                RetailActionAssigned_LT.SetRange("Item No.", "Item No.");
-                RetailActionAssigned_LT.SetFilter("Campaign Starting Date", '%1..%2', "From Date", "To Date");
-                RetailActionAssigned_LT.SetRange(Canceled, false);
+        if ControllingMatrix_PT."Colour Code" = '' then begin
+            RetailActionAssigned_LT.Reset();
+            RetailActionAssigned_LT.SetCurrentKey("Item No.", "Campaign Starting Date", Canceled);
+            RetailActionAssigned_LT.SetRange("Item No.", ControllingMatrix_PT."Item No.");
+            RetailActionAssigned_LT.SetFilter("Campaign Starting Date", '%1..%2', ControllingMatrix_PT."From Date", ControllingMatrix_PT."To Date");
+            RetailActionAssigned_LT.SetRange(Canceled, false);
+            if RetailActionAssigned_LT.FindFirst() then
+                ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action
+            else begin
+                RetailActionAssigned_LT.SetRange("Campaign Starting Date");
+                RetailActionAssigned_LT.SetFilter("Campaign Ending Date", '%1..%2', ControllingMatrix_PT."From Date", ControllingMatrix_PT."To Date");
                 if RetailActionAssigned_LT.FindFirst() then
-                    "Campaign No." := RetailActionAssigned_LT.Action
+                    ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action
                 else begin
-                    RetailActionAssigned_LT.SetRange("Campaign Starting Date");
-                    RetailActionAssigned_LT.SetFilter("Campaign Ending Date", '%1..%2', "From Date", "To Date");
-                    if RetailActionAssigned_LT.FindFirst() then
-                        "Campaign No." := RetailActionAssigned_LT.Action
-                    else begin
-                        RetailActionAssigned_LT.SetRange("Campaign Ending Date");
-                        if RetailActionAssigned_LT.FindSet() then
-                            repeat
-                                if (RetailActionAssigned_LT."Campaign Starting Date" <= "From Date") and
-                                    (RetailActionAssigned_LT."Campaign Ending Date" >= "To Date") then
-                                    "Campaign No." := RetailActionAssigned_LT.Action;
-                            until RetailActionAssigned_LT.Next() = 0;
-                    end;
+                    RetailActionAssigned_LT.SetRange("Campaign Ending Date");
+                    if RetailActionAssigned_LT.FindSet() then
+                        repeat
+                            if (RetailActionAssigned_LT."Campaign Starting Date" <= ControllingMatrix_PT."From Date") and
+                                (RetailActionAssigned_LT."Campaign Ending Date" >= ControllingMatrix_PT."To Date") then
+                                ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action;
+                        until RetailActionAssigned_LT.Next() = 0;
                 end;
-            end else begin
-                RetailActionAssigned_LT.Reset();
-                RetailActionAssigned_LT.SetCurrentKey("Item No.", "Campaign Starting Date", Canceled);
-                RetailActionAssigned_LT.SetRange("Item No.", "Item No.");
-                RetailActionAssigned_LT.SetRange("Colour Code", "Colour Code");
-                RetailActionAssigned_LT.SetFilter("Campaign Starting Date", '%1..%2', "From Date", "To Date");
-                RetailActionAssigned_LT.SetRange(Canceled, false);
+            end;
+        end else begin
+            RetailActionAssigned_LT.Reset();
+            RetailActionAssigned_LT.SetCurrentKey("Item No.", "Campaign Starting Date", Canceled);
+            RetailActionAssigned_LT.SetRange("Item No.", ControllingMatrix_PT."Item No.");
+            RetailActionAssigned_LT.SetRange("Colour Code", ControllingMatrix_PT."Colour Code");
+            RetailActionAssigned_LT.SetFilter("Campaign Starting Date", '%1..%2', ControllingMatrix_PT."From Date", ControllingMatrix_PT."To Date");
+            RetailActionAssigned_LT.SetRange(Canceled, false);
+            if RetailActionAssigned_LT.FindFirst() then
+                ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action
+            else begin
+                RetailActionAssigned_LT.SetRange("Colour Code", '');
                 if RetailActionAssigned_LT.FindFirst() then
-                    "Campaign No." := RetailActionAssigned_LT.Action
+                    ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action
                 else begin
-                    RetailActionAssigned_LT.SetRange("Colour Code", '');
+                    RetailActionAssigned_LT.SetRange("Colour Code", ControllingMatrix_PT."Colour Code");
+                    RetailActionAssigned_LT.SetRange("Campaign Starting Date");
+                    RetailActionAssigned_LT.SetFilter("Campaign Ending Date", '%1..%2', ControllingMatrix_PT."From Date", ControllingMatrix_PT."To Date");
                     if RetailActionAssigned_LT.FindFirst() then
-                        "Campaign No." := RetailActionAssigned_LT.Action
+                        ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action
                     else begin
-                        RetailActionAssigned_LT.SetRange("Colour Code", "Colour Code");
-                        RetailActionAssigned_LT.SetRange("Campaign Starting Date");
-                        RetailActionAssigned_LT.SetFilter("Campaign Ending Date", '%1..%2', "From Date", "To Date");
+                        RetailActionAssigned_LT.SetRange("Colour Code", '');
                         if RetailActionAssigned_LT.FindFirst() then
-                            "Campaign No." := RetailActionAssigned_LT.Action
+                            ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action
                         else begin
-                            RetailActionAssigned_LT.SetRange("Colour Code", '');
-                            if RetailActionAssigned_LT.FindFirst() then
-                                "Campaign No." := RetailActionAssigned_LT.Action
+                            RetailActionAssigned_LT.SetRange("Colour Code", ControllingMatrix_PT."Colour Code");
+                            RetailActionAssigned_LT.SetRange("Campaign Ending Date");
+                            if RetailActionAssigned_LT.FindSet() then
+                                repeat
+                                    if (RetailActionAssigned_LT."Campaign Starting Date" <= ControllingMatrix_PT."From Date") and
+                                        (RetailActionAssigned_LT."Campaign Ending Date" >= ControllingMatrix_PT."To Date") then
+                                        ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action;
+                                until RetailActionAssigned_LT.Next() = 0
                             else begin
-                                RetailActionAssigned_LT.SetRange("Colour Code", "Colour Code");
-                                RetailActionAssigned_LT.SetRange("Campaign Ending Date");
+                                RetailActionAssigned_LT.SetRange("Colour Code", '');
                                 if RetailActionAssigned_LT.FindSet() then
                                     repeat
-                                        if (RetailActionAssigned_LT."Campaign Starting Date" <= "From Date") and
-                                            (RetailActionAssigned_LT."Campaign Ending Date" >= "To Date") then
-                                            "Campaign No." := RetailActionAssigned_LT.Action;
-                                    until RetailActionAssigned_LT.Next() = 0
-                                else begin
-                                    RetailActionAssigned_LT.SetRange("Colour Code", '');
-                                    if RetailActionAssigned_LT.FindSet() then
-                                        repeat
-                                            if (RetailActionAssigned_LT."Campaign Starting Date" <= "From Date") and
-                                                (RetailActionAssigned_LT."Campaign Ending Date" >= "To Date") then
-                                                "Campaign No." := RetailActionAssigned_LT.Action;
-                                        until RetailActionAssigned_LT.Next() = 0;
-                                end;
+                                        if (RetailActionAssigned_LT."Campaign Starting Date" <= ControllingMatrix_PT."From Date") and
+                                            (RetailActionAssigned_LT."Campaign Ending Date" >= ControllingMatrix_PT."To Date") then
+                                            ControllingMatrix_PT."Campaign No." := RetailActionAssigned_LT.Action;
+                                    until RetailActionAssigned_LT.Next() = 0;
                             end;
                         end;
                     end;
                 end;
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -2469,25 +2464,24 @@ codeunit 5079237 "In-Season Controlling Mgt."
         CostValueCW_L: Decimal;
         SalesValueCW_L: Decimal;
     begin
-        with ControllingMatrix_PT do begin
-            ControllingMatrix2_LTT.Copy(ControllingMatrix_PT, true);
-            ControllingMatrix2_LTT.Reset();
-            ControllingMatrix2_LTT.SetRange("Item No.", "Item No.");
-            ControllingMatrix2_LTT.SetRange("Colour Code", "Colour Code");
-            ControllingMatrix2_LTT.SetFilter("Entry No.", '<%1', "Entry No.");
-            if not ControllingMatrix2_LTT.IsEmpty() then begin
-                ControllingMatrix2_LTT.CalcSums("Purchase Amount Sales (LCY)", "Sales Amount (LCY)");
-                CumulCostAmount_L := ControllingMatrix2_LTT."Purchase Amount Sales (LCY)";
-                CumulSalesAmount_L := ControllingMatrix2_LTT."Sales Amount (LCY)";
-            end;
-
-            CostValueCW_L := "Total Sales Quantity" * "Reference Price";
-            SalesValueCW_L := "Total Sales Quantity" * "Current Gr. Sales Price";
-            CumulCostAmount_L += CostValueCW_L;
-            CumulSalesAmount_L += SalesValueCW_L;
-            if CumulSalesAmount_L <> 0 then
-                exit((CumulSalesAmount_L - CumulCostAmount_L) / CumulSalesAmount_L * 100);
+        ControllingMatrix2_LTT.Copy(ControllingMatrix_PT, true);
+        ControllingMatrix2_LTT.Reset();
+        ControllingMatrix2_LTT.SetRange("Item No.", ControllingMatrix_PT."Item No.");
+        ControllingMatrix2_LTT.SetRange("Colour Code", ControllingMatrix_PT."Colour Code");
+        ControllingMatrix2_LTT.SetFilter("Entry No.", '<%1', ControllingMatrix_PT."Entry No.");
+        if not ControllingMatrix2_LTT.IsEmpty() then begin
+            ControllingMatrix2_LTT.CalcSums("Purchase Amount Sales (LCY)", "Sales Amount (LCY)");
+            CumulCostAmount_L := ControllingMatrix2_LTT."Purchase Amount Sales (LCY)";
+            CumulSalesAmount_L := ControllingMatrix2_LTT."Sales Amount (LCY)";
         end;
+
+        CostValueCW_L := ControllingMatrix_PT."Total Sales Quantity" * ControllingMatrix_PT."Reference Price";
+        SalesValueCW_L := ControllingMatrix_PT."Total Sales Quantity" * ControllingMatrix_PT."Current Gr. Sales Price";
+        CumulCostAmount_L += CostValueCW_L;
+        CumulSalesAmount_L += SalesValueCW_L;
+        if CumulSalesAmount_L <> 0 then
+            exit((CumulSalesAmount_L - CumulCostAmount_L) / CumulSalesAmount_L * 100);
+
 
         exit(0);
     end;
@@ -2686,66 +2680,66 @@ codeunit 5079237 "In-Season Controlling Mgt."
         Location_LT.SetRange("Use As In-Transit", false);
         Location_LT.SetRange(Shop, true);
 
-        with GetInSeasonPerLocation_LQ do begin
-            SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
-            SetFilter(Colour_Code_Filter, InSeasonControllingMatrix_PT."Colour Code");
-            SetFilter(To_Date_Filter, StrSubstNo('..%1', Format(InSeasonControllingMatrix_PT."To Date")));
-            SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
-            SetFilter(Location_Price_Group_Filter, InSeasonControllingMatrix_PT.GetFilter("Price Group Filter"));
+        GetInSeasonPerLocation_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
+        GetInSeasonPerLocation_LQ.SetFilter(Colour_Code_Filter, InSeasonControllingMatrix_PT."Colour Code");
+        GetInSeasonPerLocation_LQ.SetFilter(To_Date_Filter, StrSubstNo('..%1', Format(InSeasonControllingMatrix_PT."To Date")));
+        GetInSeasonPerLocation_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
+        GetInSeasonPerLocation_LQ.SetFilter(Location_Price_Group_Filter, InSeasonControllingMatrix_PT.GetFilter("Price Group Filter"));
 
-            if Location_LT.FindSet() then
-                repeat
-                    SetFilter(Location_Code_Filter, Location_LT.Code);
+        if Location_LT.FindSet() then
+            repeat
+                GetInSeasonPerLocation_LQ.SetFilter(Location_Code_Filter, Location_LT.Code);
 
-                    Open();
-                    while Read() do begin
-                        InSeasonLocContMatrix_PT.Reset();
-                        InSeasonLocContMatrix_PT.SetCurrentKey("Branch Sales Rate", "Location Code");
-                        InSeasonLocContMatrix_PT.SetRange("Item No.", InSeasonControllingMatrix_PT."Item No.");
-                        InSeasonLocContMatrix_PT.SetRange("Colour Code", InSeasonControllingMatrix_PT."Colour Code");
-                        InSeasonLocContMatrix_PT.SetRange("From Date", InSeasonControllingMatrix_PT."From Date");
-                        InSeasonLocContMatrix_PT.SetFilter("To Date", StrSubstNo('..%1', Format(InSeasonControllingMatrix_PT."To Date")));
-                        InSeasonLocContMatrix_PT.SetRange("Location Code", Location_LT.Code);
-                        if not InSeasonLocContMatrix_PT.FindFirst() then begin
-                            NextLineNo_L += 10;
-                            InSeasonLocContMatrix_PT.Init();  // beterna FD 11.10.18
-                            InSeasonLocContMatrix_PT."Entry No." := NextLineNo_L;
-                            InSeasonLocContMatrix_PT."Item No." := InSeasonControllingMatrix_PT."Item No.";
-                            InSeasonLocContMatrix_PT."Colour Code" := InSeasonControllingMatrix_PT."Colour Code";
-                            InSeasonLocContMatrix_PT."Size Run Code" := InSeasonControllingMatrix_PT."Size Run Code";
-                            InSeasonLocContMatrix_PT.Brand := InSeasonControllingMatrix_PT.Brand;
-                            InSeasonLocContMatrix_PT.Description := InSeasonControllingMatrix_PT.Description;
-                            InSeasonLocContMatrix_PT."From Date" := InSeasonControllingMatrix_PT."From Date";
-                            InSeasonLocContMatrix_PT."To Date" := InSeasonControllingMatrix_PT."To Date";
-                            InSeasonLocContMatrix_PT."Colour Text" := InSeasonControllingMatrix_PT."Colour Text";
-                            InSeasonLocContMatrix_PT.Validate("Location Code", Location_LT.Code);
-                            InSeasonLocContMatrix_PT.Insert();
-                        end;
-
-                        InvEnd_L := Sum_Inventory_Modification;
-                        SumSalesQty_L := Sum_Sales_Quantity;
-                        InvStart_L := InvEnd_L + SumSalesQty_L;
-                        InSeasonLocContMatrix_PT."Branch Ending Inventory" += InvEnd_L;
-                        InSeasonLocContMatrix_PT."Branch Sales Quantity" += SumSalesQty_L;
-                        if InSeasonLocContMatrix_PT."Branch Ending Inventory" + InSeasonLocContMatrix_PT."Branch Sales Quantity" <> 0 then begin
-                            InSeasonLocContMatrix_PT."Branch Sales Rate" := InSeasonLocContMatrix_PT."Branch Sales Quantity" /
-                                                                           (InSeasonLocContMatrix_PT."Branch Ending Inventory" + InSeasonLocContMatrix_PT."Branch Sales Quantity") * 100;
-                            InSeasonLocContMatrix_PT."Branch Stock Turnover" := InSeasonLocContMatrix_PT."Branch Sales Quantity" /
-                                                                               ((InSeasonLocContMatrix_PT."Branch Ending Inventory" +
-                                                                                 InSeasonLocContMatrix_PT."Branch Ending Inventory" + InSeasonLocContMatrix_PT."Branch Sales Quantity") / 2);
-                        end else begin
-                            InSeasonLocContMatrix_PT."Branch Sales Rate" := 0;
-                            InSeasonLocContMatrix_PT."Branch Stock Turnover" := 0;
-                        end;
-                        InSeasonLocContMatrix_PT."Total Ending Inventory" := InSeasonControllingMatrix_PT."Total Ending Inventory";
-                        InSeasonLocContMatrix_PT."Total Stock Turnover" := InSeasonControllingMatrix_PT."Total Stock Turnover";
-                        InSeasonLocContMatrix_PT."Total Sales Rate" := InSeasonControllingMatrix_PT."Total Sales Rate";
-                        InSeasonLocContMatrix_PT."Total Sales Quantity" := InSeasonControllingMatrix_PT."Total Sales Quantity";
-                        InSeasonLocContMatrix_PT.Modify();
+                GetInSeasonPerLocation_LQ.Open();
+                while GetInSeasonPerLocation_LQ.Read() do begin
+                    InSeasonLocContMatrix_PT.Reset();
+                    InSeasonLocContMatrix_PT.SetCurrentKey("Branch Sales Rate", "Location Code");
+                    InSeasonLocContMatrix_PT.SetRange("Item No.", InSeasonControllingMatrix_PT."Item No.");
+                    InSeasonLocContMatrix_PT.SetRange("Colour Code", InSeasonControllingMatrix_PT."Colour Code");
+                    InSeasonLocContMatrix_PT.SetRange("From Date", InSeasonControllingMatrix_PT."From Date");
+                    InSeasonLocContMatrix_PT.SetFilter("To Date", StrSubstNo('..%1', Format(InSeasonControllingMatrix_PT."To Date")));
+                    InSeasonLocContMatrix_PT.SetRange("Location Code", Location_LT.Code);
+                    if not InSeasonLocContMatrix_PT.FindFirst() then begin
+                        NextLineNo_L += 10;
+                        InSeasonLocContMatrix_PT.Init();
+                        // beterna FD 11.10.18
+                        InSeasonLocContMatrix_PT."Entry No." := NextLineNo_L;
+                        InSeasonLocContMatrix_PT."Item No." := InSeasonControllingMatrix_PT."Item No.";
+                        InSeasonLocContMatrix_PT."Colour Code" := InSeasonControllingMatrix_PT."Colour Code";
+                        InSeasonLocContMatrix_PT."Size Run Code" := InSeasonControllingMatrix_PT."Size Run Code";
+                        InSeasonLocContMatrix_PT.Brand := InSeasonControllingMatrix_PT.Brand;
+                        InSeasonLocContMatrix_PT.Description := InSeasonControllingMatrix_PT.Description;
+                        InSeasonLocContMatrix_PT."From Date" := InSeasonControllingMatrix_PT."From Date";
+                        InSeasonLocContMatrix_PT."To Date" := InSeasonControllingMatrix_PT."To Date";
+                        InSeasonLocContMatrix_PT."Colour Text" := InSeasonControllingMatrix_PT."Colour Text";
+                        InSeasonLocContMatrix_PT.Validate("Location Code", Location_LT.Code);
+                        InSeasonLocContMatrix_PT.Insert();
                     end;
-                    Close();
-                until Location_LT.Next() = 0;
-        end;
+
+                    InvEnd_L := GetInSeasonPerLocation_LQ.Sum_Inventory_Modification;
+                    SumSalesQty_L := GetInSeasonPerLocation_LQ.Sum_Sales_Quantity;
+                    InvStart_L := InvEnd_L + SumSalesQty_L;
+                    InSeasonLocContMatrix_PT."Branch Ending Inventory" += InvEnd_L;
+                    InSeasonLocContMatrix_PT."Branch Sales Quantity" += SumSalesQty_L;
+                    if InSeasonLocContMatrix_PT."Branch Ending Inventory" + InSeasonLocContMatrix_PT."Branch Sales Quantity" <> 0 then begin
+                        InSeasonLocContMatrix_PT."Branch Sales Rate" := InSeasonLocContMatrix_PT."Branch Sales Quantity" /
+                                                                       (InSeasonLocContMatrix_PT."Branch Ending Inventory" + InSeasonLocContMatrix_PT."Branch Sales Quantity") * 100;
+                        InSeasonLocContMatrix_PT."Branch Stock Turnover" := InSeasonLocContMatrix_PT."Branch Sales Quantity" /
+                                                                           ((InSeasonLocContMatrix_PT."Branch Ending Inventory" +
+                                                                             InSeasonLocContMatrix_PT."Branch Ending Inventory" + InSeasonLocContMatrix_PT."Branch Sales Quantity") / 2);
+                    end else begin
+                        InSeasonLocContMatrix_PT."Branch Sales Rate" := 0;
+                        InSeasonLocContMatrix_PT."Branch Stock Turnover" := 0;
+                    end;
+                    InSeasonLocContMatrix_PT."Total Ending Inventory" := InSeasonControllingMatrix_PT."Total Ending Inventory";
+                    InSeasonLocContMatrix_PT."Total Stock Turnover" := InSeasonControllingMatrix_PT."Total Stock Turnover";
+                    InSeasonLocContMatrix_PT."Total Sales Rate" := InSeasonControllingMatrix_PT."Total Sales Rate";
+                    InSeasonLocContMatrix_PT."Total Sales Quantity" := InSeasonControllingMatrix_PT."Total Sales Quantity";
+                    InSeasonLocContMatrix_PT.Modify();
+                end;
+                GetInSeasonPerLocation_LQ.Close();
+            until Location_LT.Next() = 0;
+
 
         InSeasonLocContMatrix_PT.SetRange("Location Code");
     end;

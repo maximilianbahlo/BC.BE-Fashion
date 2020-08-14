@@ -2,6 +2,8 @@ page 5079450 "IN PRICAT"
 {
     // beterna BL 10.05.2017 : nicht editierbar
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN PRICAT';
     DeleteAllowed = false;
     Editable = false;

@@ -1,5 +1,7 @@
 report 5079352 "Stocktaking by Valuation"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/StocktakingbyValuation.rdlc';
     Caption = 'Stocktaking by Valuation';

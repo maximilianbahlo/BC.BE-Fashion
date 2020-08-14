@@ -2,6 +2,8 @@ page 5407593 "Webshop Order History"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Order History';
     DataCaptionFields = "Entry No.", "Sales Order No.", "Created at";
     Editable = false;

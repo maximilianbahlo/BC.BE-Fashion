@@ -1,5 +1,7 @@
 page 5079321 "Label Print Job"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Label Print Job';
     PageType = Card;
     SourceTable = "Label Print Job Header";

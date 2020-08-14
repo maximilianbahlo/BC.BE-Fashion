@@ -1,5 +1,7 @@
 report 5079300 "Set Item Filter"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Set Item Filter';
     ProcessingOnly = true;
 

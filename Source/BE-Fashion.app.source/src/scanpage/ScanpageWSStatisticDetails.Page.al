@@ -1,5 +1,7 @@
 page 5407513 "Scanpage WS Statistic Details"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Scanpage WS Statistic Details';
     Editable = false;
     PageType = Worksheet;

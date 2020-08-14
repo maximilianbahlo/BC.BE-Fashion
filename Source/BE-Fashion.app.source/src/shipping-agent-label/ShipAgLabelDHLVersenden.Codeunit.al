@@ -369,7 +369,7 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
         StartNode(Buffer_PTT, 'Shipment');
         StartNode(Buffer_PTT, 'ShipmentDetails');
         ValueNode(Buffer_PTT, 'product', SalHeader_GTT."DHL ProductCode");                 // V01PAK normles Inlands DHL Paket
-        
+
         // immer 14-stellig "EKP(10) + Verfahren(2) + Teilnahme(2)"
         // EKP z.B. 2222222222
         // Verfahren one of "01,06,53,54,55,82,86"
@@ -1104,15 +1104,13 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
 
     local procedure GetFileExt(SalSetup_PT: Record "Ship. Ag. Label Setup"): Text
     begin
-        with SalSetup_PT do
-            exit('xml');
-            /*
-            CASE "DHL File Extension" OF
-             "DHL File Extension"::XML : EXIT('xml');
-             "DHL File Extension"::TXT : EXIT('txt');
-            END;
-            */
-
+        exit('xml');
+        /*
+        CASE "DHL File Extension" OF
+         "DHL File Extension"::XML : EXIT('xml');
+         "DHL File Extension"::TXT : EXIT('txt');
+        END;
+        */
     end;
 
     local procedure GetDate(Date_P: Date): Text[250]
@@ -1217,26 +1215,25 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
     var
         MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attrribute %3', Comment = '%1 %2 %3';
     begin
-        with Buffer_PTT do begin
-            case "Attribute Count" of
-                0:
-                    "Attribute 1" := NewAttribute_P;
-                1:
-                    "Attribute 2" := NewAttribute_P;
-                2:
-                    "Attribute 3" := NewAttribute_P;
-                3:
-                    "Attribute 4" := NewAttribute_P;
-                4:
-                    "Attribute 5" := NewAttribute_P;
-                5:
-                    "Attribute 6" := NewAttribute_P;
-                else
-                    Error(MaxAttributesErr, "Attribute Count", "Node Name", NewAttribute_P);
-            end;
-            "Attribute Count" += 1;
-            Modify();
+        case Buffer_PTT."Attribute Count" of
+            0:
+                Buffer_PTT."Attribute 1" := NewAttribute_P;
+            1:
+                Buffer_PTT."Attribute 2" := NewAttribute_P;
+            2:
+                Buffer_PTT."Attribute 3" := NewAttribute_P;
+            3:
+                Buffer_PTT."Attribute 4" := NewAttribute_P;
+            4:
+                Buffer_PTT."Attribute 5" := NewAttribute_P;
+            5:
+                Buffer_PTT."Attribute 6" := NewAttribute_P;
+            else
+                Error(MaxAttributesErr, Buffer_PTT."Attribute Count", Buffer_PTT."Node Name", NewAttribute_P);
         end;
+        Buffer_PTT."Attribute Count" += 1;
+        Buffer_PTT.Modify();
+
     end;
 }
 

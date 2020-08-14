@@ -1,5 +1,7 @@
 page 5079222 "Vendor Oversizes"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Vendor Oversizes';
     DataCaptionFields = "Vendor No.", "Size Run";
     PageType = List;

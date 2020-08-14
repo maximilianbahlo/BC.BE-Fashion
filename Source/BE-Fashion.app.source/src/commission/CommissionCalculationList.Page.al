@@ -1,5 +1,6 @@
 page 5079327 "Commission Calculation List"
 {
+    ApplicationArea = All;
     Caption = 'Commission Calcualtion List';
     CardPageID = "Commission Calculation";
     Editable = false;

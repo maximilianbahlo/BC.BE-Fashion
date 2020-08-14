@@ -1,5 +1,7 @@
 page 5079285 "Stockt. Shelf Protocol"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stockt. Shelf Protocol';
     DataCaptionFields = "No.", Description;
     PageType = Document;

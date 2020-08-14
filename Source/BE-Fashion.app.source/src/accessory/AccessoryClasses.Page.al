@@ -1,5 +1,7 @@
+//#pragma implicitwith disable
 page 5138720 "Accessory Classes"
 {
+    ApplicationArea = All;
     Caption = 'Accessory Classe';
     PageType = List;
     SourceTable = "Accessory Class";
@@ -12,12 +14,12 @@ page 5138720 "Accessory Classes"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -43,4 +45,6 @@ page 5138720 "Accessory Classes"
     {
     }
 }
+
+//#pragma implicitwith restore
 

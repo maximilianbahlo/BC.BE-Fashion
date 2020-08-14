@@ -3,6 +3,8 @@ page 5407576 "Webshop Vendor Colours"
     // BE.Commerce
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Vendor Colours';
     PageType = List;
     SourceTable = "Vendor Colour";

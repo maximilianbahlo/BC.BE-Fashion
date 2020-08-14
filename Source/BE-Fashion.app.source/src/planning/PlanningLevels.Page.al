@@ -1,5 +1,6 @@
 page 5138658 "Planning Levels"
 {
+    ApplicationArea = All;
     Caption = 'Planning Levels';
     DelayedInsert = true;
     PageType = List;

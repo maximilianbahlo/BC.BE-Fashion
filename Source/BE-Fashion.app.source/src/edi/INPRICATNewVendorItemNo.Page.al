@@ -1,5 +1,7 @@
 page 5079456 "IN PRICAT New Vendor Item No."
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN PRICAT New Vendor Item No.';
     DeleteAllowed = false;
     Editable = false;

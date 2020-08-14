@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5407731 "Admeas. Prod. Rec. Text"
 {
     // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
@@ -84,4 +85,6 @@ table 5407731 "Admeas. Prod. Rec. Text"
         end;
     end;
 }
+
+//#pragma implicitwith restore
 

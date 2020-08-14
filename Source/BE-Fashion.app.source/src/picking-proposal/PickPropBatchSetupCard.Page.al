@@ -2,6 +2,8 @@ page 5407854 "Pick. Prop. Batch Setup Card"
 {
     // beterna MTH 01.10.2018 Objekt angelegt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Picking Proposal Batch Setup';
     SourceTable = "Picking Proposal Batch Setup";
 

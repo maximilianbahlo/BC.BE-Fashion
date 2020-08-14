@@ -1,5 +1,7 @@
 page 5232718 "Picking Proposal Presel. Det."
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Picking Proposal Presel. Det.';
     Editable = false;
     PageType = List;

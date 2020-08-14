@@ -10,6 +10,9 @@ report 5079406 "Purchase - Credit Memo FN"
     // beterna LS  22.06.2018 : Code-Auslagerung, Footer, Layout Anpassungen
     // beterna ROP 29.06.2018 : #1139, Ländergrößen
     // beterna CLI 05.11.2018 #1087 PrintSize
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseCreditMemoFN.rdlc';
 
@@ -1958,32 +1961,31 @@ report 5079406 "Purchase - Credit Memo FN"
         TotalAmountInclVAT := 0;
         TotalPaymentDiscountOnVAT := 0;
 
-        with PurchCrMemoLine_LT do begin
-            SetRange("Document No.", PurchCrMemoHdr_PT."No.");
-            if FindSet() then
-                repeat
-                    VATAmountLine.Init();
-                    VATAmountLine."VAT Identifier" := "VAT Identifier";
-                    VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
-                    VATAmountLine."Tax Group Code" := "Tax Group Code";
-                    VATAmountLine."Use Tax" := "Use Tax";
-                    VATAmountLine."VAT %" := "VAT %";
-                    VATAmountLine."VAT Base" := Amount;
-                    VATAmountLine."Amount Including VAT" := "Amount Including VAT";
-                    VATAmountLine."Line Amount" := "Line Amount";
-                    if "Allow Invoice Disc." then
-                        VATAmountLine."Inv. Disc. Base Amount" := "Line Amount";
-                    VATAmountLine."Invoice Discount Amount" := "Inv. Discount Amount";
-                    VATAmountLine.InsertLine();
+        PurchCrMemoLine_LT.SetRange(PurchCrMemoLine_LT."Document No.", PurchCrMemoHdr_PT."No.");
+        if PurchCrMemoLine_LT.FindSet() then
+            repeat
+                VATAmountLine.Init();
+                VATAmountLine."VAT Identifier" := PurchCrMemoLine_LT."VAT Identifier";
+                VATAmountLine."VAT Calculation Type" := PurchCrMemoLine_LT."VAT Calculation Type";
+                VATAmountLine."Tax Group Code" := PurchCrMemoLine_LT."Tax Group Code";
+                VATAmountLine."Use Tax" := PurchCrMemoLine_LT."Use Tax";
+                VATAmountLine."VAT %" := PurchCrMemoLine_LT."VAT %";
+                VATAmountLine."VAT Base" := PurchCrMemoLine_LT.Amount;
+                VATAmountLine."Amount Including VAT" := PurchCrMemoLine_LT."Amount Including VAT";
+                VATAmountLine."Line Amount" := PurchCrMemoLine_LT."Line Amount";
+                if PurchCrMemoLine_LT."Allow Invoice Disc." then
+                    VATAmountLine."Inv. Disc. Base Amount" := PurchCrMemoLine_LT."Line Amount";
+                VATAmountLine."Invoice Discount Amount" := PurchCrMemoLine_LT."Inv. Discount Amount";
+                VATAmountLine.InsertLine();
 
-                    TotalSubTotal += "Line Amount";
-                    TotalInvoiceDiscountAmount -= "Inv. Discount Amount";
-                    TotalAmount += Amount;
-                    TotalAmountVAT += "Amount Including VAT" - Amount;
-                    TotalAmountInclVAT += "Amount Including VAT";
-                    TotalPaymentDiscountOnVAT += -("Line Amount" - "Inv. Discount Amount" - "Amount Including VAT");
-                until Next() = 0;
-        end;
+                TotalSubTotal += PurchCrMemoLine_LT."Line Amount";
+                TotalInvoiceDiscountAmount -= PurchCrMemoLine_LT."Inv. Discount Amount";
+                TotalAmount += PurchCrMemoLine_LT.Amount;
+                TotalAmountVAT += PurchCrMemoLine_LT."Amount Including VAT" - PurchCrMemoLine_LT.Amount;
+                TotalAmountInclVAT += PurchCrMemoLine_LT."Amount Including VAT";
+                TotalPaymentDiscountOnVAT += -(PurchCrMemoLine_LT."Line Amount" - PurchCrMemoLine_LT."Inv. Discount Amount" - PurchCrMemoLine_LT."Amount Including VAT");
+            until PurchCrMemoLine_LT.Next() = 0;
+
         // ... FN TB 11.07.14
     end;
 
@@ -1999,19 +2001,18 @@ report 5079406 "Purchase - Credit Memo FN"
 
     local procedure FormatDocumentFields(PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr.")
     begin
-        with PurchCrMemoHdr_PT do begin
-            FashionLayoutMgt_GC.SetTotalLabels("Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-            FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, "Purchaser Code", PurchaserText);
-            FashionLayoutMgt_GC.GetFooterFromPurchCrMemo(Report::"Purchase - Credit Memo FN", PurchCrMemoHdr_PT, FooterArray_G);
+        FashionLayoutMgt_GC.SetTotalLabels(PurchCrMemoHdr_PT."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
+        FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchCrMemoHdr_PT."Purchaser Code", PurchaserText);
+        FashionLayoutMgt_GC.GetFooterFromPurchCrMemo(Report::"Purchase - Credit Memo FN", PurchCrMemoHdr_PT, FooterArray_G);
 
-            AppliedToText := FormatDocument.SetText("Applies-to Doc. No." <> '',
-                                                    Format(StrSubstNo(AppliesToLbl, Format("Applies-to Doc. Type"), "Applies-to Doc. No.")));
-            ReferenceText := FormatDocument.SetText("Your Reference" <> '', YourRefLbl);
-            VATNoText := FormatDocument.SetText("VAT Registration No." <> '', FieldCaption("VAT Registration No."));
-            RegNoText := FormatDocument.SetText("Registration No." <> '', FieldCaption("Registration No."));
-            ReturnOrderNoText := FormatDocument.SetText("Return Order No." <> '', FieldCaption("Return Order No."));
-            CopyText := FormatDocument.SetText("No. Printed" > 0, CopyLbl);
-        end;
+        AppliedToText := FormatDocument.SetText(PurchCrMemoHdr_PT."Applies-to Doc. No." <> '',
+                                                Format(StrSubstNo(AppliesToLbl, Format(PurchCrMemoHdr_PT."Applies-to Doc. Type"), PurchCrMemoHdr_PT."Applies-to Doc. No.")));
+        ReferenceText := FormatDocument.SetText(PurchCrMemoHdr_PT."Your Reference" <> '', YourRefLbl);
+        VATNoText := FormatDocument.SetText(PurchCrMemoHdr_PT."VAT Registration No." <> '', PurchCrMemoHdr_PT.FieldCaption(PurchCrMemoHdr_PT."VAT Registration No."));
+        RegNoText := FormatDocument.SetText(PurchCrMemoHdr_PT."Registration No." <> '', PurchCrMemoHdr_PT.FieldCaption(PurchCrMemoHdr_PT."Registration No."));
+        ReturnOrderNoText := FormatDocument.SetText(PurchCrMemoHdr_PT."Return Order No." <> '', PurchCrMemoHdr_PT.FieldCaption(PurchCrMemoHdr_PT."Return Order No."));
+        CopyText := FormatDocument.SetText(PurchCrMemoHdr_PT."No. Printed" > 0, CopyLbl);
+
     end;
 }
 

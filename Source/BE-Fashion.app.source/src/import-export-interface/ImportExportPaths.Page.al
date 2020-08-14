@@ -2,6 +2,7 @@ page 5407539 "Import/Export Paths"
 {
     // # 1077
 
+    ApplicationArea = All;
     Caption = 'Import/Export Paths';
     PageType = List;
     SourceTable = "Import/Export Path";

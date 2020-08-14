@@ -95,16 +95,15 @@ codeunit 5232575 "Purch. Price Calc. Functions"
         // beterna KWE 24.01.2020
         // Übernommen aus COD7010 FindItemJnlLinePrice().
         // Fashion BEDAV SF 27.07.16
-        with ItemJournalLine do begin
-            Item_LT.Get("Item No.");
-            Currency_L := '';
-            if Vendor_LT.Get(Item_LT."Vendor No.") then
-                Currency_L := Vendor_LT."Currency Code";
+        Item_LT.Get(ItemJournalLine."Item No.");
+        Currency_L := '';
+        if Vendor_LT.Get(Item_LT."Vendor No.") then
+            Currency_L := Vendor_LT."Currency Code";
 
-            PurchPriceCalcMgt_LC.FindPurchPrice(
-                TempPurchasePrice, Item_LT."Vendor No.", "Item No.", "Variant Code",
-                "Unit of Measure Code", Currency_L, "Posting Date", false);
-        end;
+        PurchPriceCalcMgt_LC.FindPurchPrice(
+            TempPurchasePrice, Item_LT."Vendor No.", ItemJournalLine."Item No.", ItemJournalLine."Variant Code",
+            ItemJournalLine."Unit of Measure Code", Currency_L, ItemJournalLine."Posting Date", false);
+
     end;
 }
 

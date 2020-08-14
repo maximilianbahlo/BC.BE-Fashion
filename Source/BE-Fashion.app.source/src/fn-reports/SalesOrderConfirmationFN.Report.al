@@ -26,6 +26,9 @@ report 5079400 "Sales - Order Confirmation FN"
     // beterna ROP 29.06.2018 #1139, Druck von Ländergrößen
     // beterna LS  04.07.2018 : Status als ReqFilterField für Sales Header
     // beterna CLI 05.11.2018 #1087 PrintSize
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesOrderConfirmationFN.rdlc';
 
@@ -2701,20 +2704,19 @@ report 5079400 "Sales - Order Confirmation FN"
 
     local procedure FormatDocumentFields(SalesHeader: Record "Sales Header")
     begin
-        with SalesHeader do begin
-            FashionLayoutMgt_GC.SetTotalLabels("Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-            FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, "Salesperson Code", SalesPersonText);
-            FormatDocument.SetPaymentTerms(PaymentTerms, "Payment Terms Code", "Language Code");
-            FormatDocument.SetPaymentTerms(PrepmtPaymentTerms, "Prepmt. Payment Terms Code", "Language Code");
-            FormatDocument.SetShipmentMethod(ShipmentMethod, "Shipment Method Code", "Language Code");
-            //beterna LS 05.06.2018
-            FashionLayoutMgt_GC.GetFooterFromSalesHeader(Report::"Sales - Order Confirmation FN", "Sales Header", FooterArray_G);
+        FashionLayoutMgt_GC.SetTotalLabels(SalesHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
+        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesHeader."Salesperson Code", SalesPersonText);
+        FormatDocument.SetPaymentTerms(PaymentTerms, SalesHeader."Payment Terms Code", SalesHeader."Language Code");
+        FormatDocument.SetPaymentTerms(PrepmtPaymentTerms, SalesHeader."Prepmt. Payment Terms Code", SalesHeader."Language Code");
+        FormatDocument.SetShipmentMethod(ShipmentMethod, SalesHeader."Shipment Method Code", SalesHeader."Language Code");
+        //beterna LS 05.06.2018
+        FashionLayoutMgt_GC.GetFooterFromSalesHeader(Report::"Sales - Order Confirmation FN", "Sales Header", FooterArray_G);
 
-            VATNoText := FormatDocument.SetText("VAT Registration No." <> '', VatRegistrationNoLbl);
-            ReferenceText := FormatDocument.SetText("Your Reference" <> '', YourReferenceLbl);
-            ExternalDocumentNoCaption_G := FormatDocument.SetText("External Document No." <> '', ExtDocNoLbl);
-            CopyText := FormatDocument.SetText("No. Printed" <> 0, CopyLbl);
-        end;
+        VATNoText := FormatDocument.SetText(SalesHeader."VAT Registration No." <> '', VatRegistrationNoLbl);
+        ReferenceText := FormatDocument.SetText(SalesHeader."Your Reference" <> '', YourReferenceLbl);
+        ExternalDocumentNoCaption_G := FormatDocument.SetText(SalesHeader."External Document No." <> '', ExtDocNoLbl);
+        CopyText := FormatDocument.SetText(SalesHeader."No. Printed" <> 0, CopyLbl);
+
     end;
 
     [Scope('OnPrem')]

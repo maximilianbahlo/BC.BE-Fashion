@@ -1,5 +1,7 @@
 page 5232656 "Zone Group"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Zone Group';
     PageType = List;
     SourceTable = "Zone Group";

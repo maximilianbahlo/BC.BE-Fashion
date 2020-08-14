@@ -1243,20 +1243,19 @@ codeunit 5407530 "Phys. Inventory Mgt."
         end;
 
         Clear(PhysInvRecHeader_PT);
-        with PhysInvRecHeader_PT do begin
-            Init();
-            "Order No." := PhysInvOrderHeader_PT."No.";
-            Insert(true);
+        PhysInvRecHeader_PT.Init();
+        PhysInvRecHeader_PT."Order No." := PhysInvOrderHeader_PT."No.";
+        PhysInvRecHeader_PT.Insert(true);
 
-            "Date Recorded" := WorkDate();
-            "Time Recorded" := Time();
-            "Location Code" := LocationCode_P;
-            "Source Type" := 121;         // Purch. Rcpt. Line
-            "Source No." := ReceiptNo_P;
-            Description := CopyStr(StrSubstNo(FromReceiptLbl, ReceiptNo_P), 1, MaxStrLen(Description));
-            "Allow Recording Without Order" := true;
-            Modify(); //(TRUE);
-        end;
+        PhysInvRecHeader_PT."Date Recorded" := WorkDate();
+        PhysInvRecHeader_PT."Time Recorded" := Time();
+        PhysInvRecHeader_PT."Location Code" := LocationCode_P;
+        PhysInvRecHeader_PT."Source Type" := 121;
+        // Purch. Rcpt. Line
+        PhysInvRecHeader_PT."Source No." := ReceiptNo_P;
+        PhysInvRecHeader_PT.Description := CopyStr(StrSubstNo(FromReceiptLbl, ReceiptNo_P), 1, MaxStrLen(PhysInvRecHeader_PT.Description));
+        PhysInvRecHeader_PT."Allow Recording Without Order" := true;
+        PhysInvRecHeader_PT.Modify(); //(TRUE);
 
         PurchRcptLine_LT.SetRange("Document No.", ReceiptNo_P);
         PurchRcptLine_LT.SetRange(Type, PurchRcptLine_LT.Type::Item);
@@ -1283,23 +1282,22 @@ codeunit 5407530 "Phys. Inventory Mgt."
             exit;
 
         LineNo_P += 10000;
-        with PhysInvtRecordingLine_LT do begin
-            Init();
-            "Order No." := PhysInvtRecordingHeader_PT."Order No.";
-            "Recording No." := PhysInvtRecordingHeader_PT."Recording No.";
-            "Line No." := LineNo_P;
-            "Person Recorded" := UserId();
-            "Location Code" := PurchRcptLine_PT."Location Code";
-            Recorded := true;
-            Validate("Item No.", PurchRcptLine_PT."No.");
-            Validate("Variant Code", PurchRcptLine_PT."Variant Code");
-            Validate("Unit of Measure Code", PurchRcptLine_PT."Unit of Measure Code");
-            Validate(Quantity, PurchRcptLine_PT.Quantity);
-            "Source Type" := 121;
-            "Source No." := PurchRcptLine_PT."Document No.";
-            "Source Line No." := PurchRcptLine_PT."Line No.";
-            Insert();
-        end;
+        PhysInvtRecordingLine_LT.Init();
+        PhysInvtRecordingLine_LT."Order No." := PhysInvtRecordingHeader_PT."Order No.";
+        PhysInvtRecordingLine_LT."Recording No." := PhysInvtRecordingHeader_PT."Recording No.";
+        PhysInvtRecordingLine_LT."Line No." := LineNo_P;
+        PhysInvtRecordingLine_LT."Person Recorded" := UserId();
+        PhysInvtRecordingLine_LT."Location Code" := PurchRcptLine_PT."Location Code";
+        PhysInvtRecordingLine_LT.Recorded := true;
+        PhysInvtRecordingLine_LT.Validate(PhysInvtRecordingLine_LT."Item No.", PurchRcptLine_PT."No.");
+        PhysInvtRecordingLine_LT.Validate(PhysInvtRecordingLine_LT."Variant Code", PurchRcptLine_PT."Variant Code");
+        PhysInvtRecordingLine_LT.Validate(PhysInvtRecordingLine_LT."Unit of Measure Code", PurchRcptLine_PT."Unit of Measure Code");
+        PhysInvtRecordingLine_LT.Validate(PhysInvtRecordingLine_LT.Quantity, PurchRcptLine_PT.Quantity);
+        PhysInvtRecordingLine_LT."Source Type" := 121;
+        PhysInvtRecordingLine_LT."Source No." := PurchRcptLine_PT."Document No.";
+        PhysInvtRecordingLine_LT."Source Line No." := PurchRcptLine_PT."Line No.";
+        PhysInvtRecordingLine_LT.Insert();
+
     end;
 
     [Scope('OnPrem')]

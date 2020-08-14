@@ -311,7 +311,7 @@ table 5407674 "Warehouse Activity Request"
         field(7310; "Location Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Target Location Name';
             Editable = false;
             FieldClass = FlowField;
@@ -319,7 +319,7 @@ table 5407674 "Warehouse Activity Request"
         field(7311; "Zone Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Zone.Description WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Lookup(Zone.Description WHERE("Location Code" = FIELD("Location Code"),
                                                          Code = FIELD("Zone Code")));
             Caption = 'Target Zone Description';
             Editable = false;
@@ -328,7 +328,7 @@ table 5407674 "Warehouse Activity Request"
         field(7312; "Bin Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Bin.Description WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Lookup(Bin.Description WHERE("Location Code" = FIELD("Location Code"),
                                                         Code = FIELD("Bin Code")));
             Caption = 'Target Bin Description';
             Editable = false;
@@ -396,7 +396,7 @@ table 5407674 "Warehouse Activity Request"
         field(5232654; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
             Editable = false;
@@ -576,50 +576,49 @@ table 5407674 "Warehouse Activity Request"
         ItemVariant_LT: Record "Item Variant";
         EAN_LT: Record EAN;
     begin
-        with WarehouseActivityRequest_PT do begin
-            if "Item No." = '' then
-                exit;
+        if WarehouseActivityRequest_PT."Item No." = '' then
+            exit;
 
-            case true of
-                CalledByFieldNo_P in [FieldNo("Variant Code")]:
-                    if "Variant Code" <> '' then begin
-                        ItemVariant_LT.Get("Item No.", "Variant Code");
-                        "Size Run" := ItemVariant_LT."Size Run";
-                        Size := ItemVariant_LT.Size;
-                        Colour := ItemVariant_LT.Colour;
-                        Validate("Size Run");
-                        Validate(Size);
-                        Validate(Colour);
-                    end else begin
-                        Validate("Size Run", '');
-                        Validate(Size, '');
-                        Validate(Colour, '');
-                    end;
-                (CalledByFieldNo_P = FieldNo("Size Run")) or
-                (CalledByFieldNo_P = FieldNo(Size)) or
-                (CalledByFieldNo_P = FieldNo(Colour)):
-                    if ("Size Run" <> '') and (Size <> '')
-                        and (Colour <> '')
-                    then begin
-                        GetItemVariant_FN(ItemVariant_LT,
-                                            "Item No.",
-                                            "Size Run",
-                                            Size,
-                                            Colour,
-                                            true);
-                        if ItemVariant_LT.Code <> "Variant Code" then
-                            Validate("Variant Code", ItemVariant_LT.Code);
-                    end else
-                        if "Variant Code" <> '' then
-                            Validate("Variant Code", '');
-            end;
-
-            "EAN-Code" := '';
-
-            if "Variant Code" <> '' then
-                if GetEAN_FN(EAN_LT, "Item No.", "Variant Code") then
-                    "EAN-Code" := EAN_LT.Code;
+        case true of
+            CalledByFieldNo_P in [WarehouseActivityRequest_PT.FieldNo(WarehouseActivityRequest_PT."Variant Code")]:
+                if WarehouseActivityRequest_PT."Variant Code" <> '' then begin
+                    ItemVariant_LT.Get(WarehouseActivityRequest_PT."Item No.", WarehouseActivityRequest_PT."Variant Code");
+                    WarehouseActivityRequest_PT."Size Run" := ItemVariant_LT."Size Run";
+                    WarehouseActivityRequest_PT.Size := ItemVariant_LT.Size;
+                    WarehouseActivityRequest_PT.Colour := ItemVariant_LT.Colour;
+                    WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT."Size Run");
+                    WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT.Size);
+                    WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT.Colour);
+                end else begin
+                    WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT."Size Run", '');
+                    WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT.Size, '');
+                    WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT.Colour, '');
+                end;
+            (CalledByFieldNo_P = WarehouseActivityRequest_PT.FieldNo(WarehouseActivityRequest_PT."Size Run")) or
+            (CalledByFieldNo_P = WarehouseActivityRequest_PT.FieldNo(WarehouseActivityRequest_PT.Size)) or
+            (CalledByFieldNo_P = WarehouseActivityRequest_PT.FieldNo(WarehouseActivityRequest_PT.Colour)):
+                if (WarehouseActivityRequest_PT."Size Run" <> '') and (WarehouseActivityRequest_PT.Size <> '')
+                    and (WarehouseActivityRequest_PT.Colour <> '')
+                then begin
+                    WarehouseActivityRequest_PT.GetItemVariant_FN(ItemVariant_LT,
+                                        WarehouseActivityRequest_PT."Item No.",
+                                        WarehouseActivityRequest_PT."Size Run",
+                                        WarehouseActivityRequest_PT.Size,
+                                        WarehouseActivityRequest_PT.Colour,
+                                        true);
+                    if ItemVariant_LT.Code <> WarehouseActivityRequest_PT."Variant Code" then
+                        WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT."Variant Code", ItemVariant_LT.Code);
+                end else
+                    if WarehouseActivityRequest_PT."Variant Code" <> '' then
+                        WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT."Variant Code", '');
         end;
+
+        WarehouseActivityRequest_PT."EAN-Code" := '';
+
+        if WarehouseActivityRequest_PT."Variant Code" <> '' then
+            if WarehouseActivityRequest_PT.GetEAN_FN(EAN_LT, WarehouseActivityRequest_PT."Item No.", WarehouseActivityRequest_PT."Variant Code") then
+                WarehouseActivityRequest_PT."EAN-Code" := EAN_LT.Code;
+
     end;
 
     [Scope('OnPrem')]
@@ -655,32 +654,31 @@ table 5407674 "Warehouse Activity Request"
         ItemVariant_LT: Record "Item Variant";
         SizesAss_LT: Record "Sizes Assigned";
     begin
-        with WarehouseActivityRequest_PT do begin
-            if "Item No." = '' then
-                exit;
+        if WarehouseActivityRequest_PT."Item No." = '' then
+            exit;
 
-            ItemVariant_LT.Reset();
-            ItemVariant_LT.SetRange("Item No.", "Item No.");
-            if ItemVariant_LT.Find('-') and (ItemVariant_LT.Next() = 0) then
-                Validate("Variant Code", ItemVariant_LT.Code)
-            else begin
-                ColoursAssigned_LT.Reset();
-                ColoursAssigned_LT.SetRange("Item No.", "Item No.");
-                if ColoursAssigned_LT.Find('-') and (ColoursAssigned_LT.Next() = 0) then
-                    Validate(Colour, ColoursAssigned_LT."Colour Code");
+        ItemVariant_LT.Reset();
+        ItemVariant_LT.SetRange("Item No.", WarehouseActivityRequest_PT."Item No.");
+        if ItemVariant_LT.Find('-') and (ItemVariant_LT.Next() = 0) then
+            WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT."Variant Code", ItemVariant_LT.Code)
+        else begin
+            ColoursAssigned_LT.Reset();
+            ColoursAssigned_LT.SetRange("Item No.", WarehouseActivityRequest_PT."Item No.");
+            if ColoursAssigned_LT.Find('-') and (ColoursAssigned_LT.Next() = 0) then
+                WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT.Colour, ColoursAssigned_LT."Colour Code");
 
-                SizeRunsAssigned_LT.Reset();
-                SizeRunsAssigned_LT.SetRange("Item No.", "Item No.");
-                if SizeRunsAssigned_LT.Find('-') and (SizeRunsAssigned_LT.Next() = 0) then begin
-                    Validate("Size Run", SizeRunsAssigned_LT."Size Run");
+            SizeRunsAssigned_LT.Reset();
+            SizeRunsAssigned_LT.SetRange("Item No.", WarehouseActivityRequest_PT."Item No.");
+            if SizeRunsAssigned_LT.Find('-') and (SizeRunsAssigned_LT.Next() = 0) then begin
+                WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT."Size Run", SizeRunsAssigned_LT."Size Run");
 
-                    SizesAss_LT.Reset();
-                    SizesAss_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
-                    if SizesAss_LT.Find('-') and (SizesAss_LT.Next() = 0) then
-                        Validate(Size, SizesAss_LT.Size);
-                end;
+                SizesAss_LT.Reset();
+                SizesAss_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
+                if SizesAss_LT.Find('-') and (SizesAss_LT.Next() = 0) then
+                    WarehouseActivityRequest_PT.Validate(WarehouseActivityRequest_PT.Size, SizesAss_LT.Size);
             end;
         end;
+
     end;
 
     [Scope('OnPrem')]

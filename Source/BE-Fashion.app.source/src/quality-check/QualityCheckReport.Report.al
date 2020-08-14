@@ -1,5 +1,7 @@
 report 5079301 "Quality Check Report"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/QualityCheckReport.rdlc';
     Caption = 'Inspection Report';

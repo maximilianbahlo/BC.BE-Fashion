@@ -1,5 +1,7 @@
 page 5232642 "Adv. Text Mgt. Tables Cat. Ass"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Text Management Tables Categories Assigned';
     DataCaptionExpression = '';
     DataCaptionFields = "Source Table", "Category Code";

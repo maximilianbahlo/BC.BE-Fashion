@@ -1,5 +1,7 @@
 page 5079356 "Stockt. Depr. Division List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stockt. Depr. Division';
     CardPageID = "Stockt. Depr. Division";
     DataCaptionFields = "No.", Description;

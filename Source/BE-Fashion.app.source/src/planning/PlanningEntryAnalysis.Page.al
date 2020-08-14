@@ -1,5 +1,7 @@
 page 5138666 "Planning Entry Analysis"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Entry Analysis';
     DeleteAllowed = false;
     InsertAllowed = false;

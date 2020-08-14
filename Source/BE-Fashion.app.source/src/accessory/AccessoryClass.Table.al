@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138702 "Accessory Class"
 {
     Caption = 'Accessory Class';
@@ -37,4 +38,6 @@ table 5138702 "Accessory Class"
         Error(RenameNotAllowedErr);
     end;
 }
+
+//#pragma implicitwith restore
 

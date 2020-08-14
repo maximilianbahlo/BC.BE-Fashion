@@ -1,5 +1,7 @@
 page 5079406 "Price Lists Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price Lists Lines';
     CardPageID = "Price Lists Line as Card";
     PageType = List;

@@ -3,6 +3,8 @@ page 5079481 "IN ORDRSP Archive"
     // BEDAV BL 02.02.2017 : Layout
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN ORDRSP Archive';
     DeleteAllowed = false;
     Editable = false;

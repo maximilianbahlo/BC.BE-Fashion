@@ -3,6 +3,8 @@ page 5407750 "EDI Partner List"
     // BEDAV BL 10.03.2016 : Aktionen für Umschlüsselungen
     // BEDAV BL 05.04.2016 : Aktion "Auftragsarten (IN ORDERS)"
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Partner List';
     CardPageID = "EDI Partner Card";
     Editable = false;

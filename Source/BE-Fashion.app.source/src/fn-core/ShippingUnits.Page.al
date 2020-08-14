@@ -1,5 +1,6 @@
 page 5407698 "Shipping Units"
 {
+    ApplicationArea = All;
     Caption = 'Shipping Units';
     PageType = List;
     SourceTable = "Shipping Unit";

@@ -145,59 +145,54 @@ codeunit 5079252 "Price Management Mgt."
         OnBeforeRecalcDetailLine(PriceMgtDetailLine_PT, PriceManagementLine_PT, IsHandled);
         if IsHandled then
             exit;
+        // Calculate "Expected Quantity"
+        PriceMgtDetailLine_PT."Expected Quantity" := 0;
+        ItemInventoryQuantPriceGroup_LQ.SetRange(Item_No, PriceMgtDetailLine_PT."Item No.");
+        ItemInventoryQuantPriceGroup_LQ.SetRange(Variant_Code, PriceMgtDetailLine_PT."Variant Code");
+        ItemInventoryQuantPriceGroup_LQ.SetRange(Location_Price_Group, PriceMgtDetailLine_PT."Customer Price Group");
+        ItemInventoryQuantPriceGroup_LQ.Open();
+        while ItemInventoryQuantPriceGroup_LQ.Read() do
+            PriceMgtDetailLine_PT."Expected Quantity" += ItemInventoryQuantPriceGroup_LQ.Sum_Quantity;
+        ItemInventoryQuantPriceGroup_LQ.Close();
+        // Calculate "Exp. Inventory Sales Value"
+        PriceMgtDetailLine_PT."Exp. Inventory Sales Value" := 0;
+        ItemInventoryStockVPriceGroup_LQ.SetRange(Item_No, PriceMgtDetailLine_PT."Item No.");
+        ItemInventoryStockVPriceGroup_LQ.SetRange(Variant_Code, PriceMgtDetailLine_PT."Variant Code");
+        ItemInventoryStockVPriceGroup_LQ.SetRange(Location_Price_Group, PriceMgtDetailLine_PT."Customer Price Group");
+        ItemInventoryStockVPriceGroup_LQ.Open();
+        while ItemInventoryStockVPriceGroup_LQ.Read() do
+            PriceMgtDetailLine_PT."Exp. Inventory Sales Value" += ItemInventoryStockVPriceGroup_LQ.Sum_Sales_Stock_Value;
+        ItemInventoryStockVPriceGroup_LQ.Close();
 
-        with PriceMgtDetailLine_PT do begin
-            // Calculate "Expected Quantity"
-            "Expected Quantity" := 0;
-            ItemInventoryQuantPriceGroup_LQ.SetRange(Item_No, "Item No.");
-            ItemInventoryQuantPriceGroup_LQ.SetRange(Variant_Code, "Variant Code");
-            ItemInventoryQuantPriceGroup_LQ.SetRange(Location_Price_Group, "Customer Price Group");
-            ItemInventoryQuantPriceGroup_LQ.Open();
-            while ItemInventoryQuantPriceGroup_LQ.Read() do
-                "Expected Quantity" += ItemInventoryQuantPriceGroup_LQ.Sum_Quantity;
-            ItemInventoryQuantPriceGroup_LQ.Close();
-
-            // Calculate "Exp. Inventory Sales Value"
-            "Exp. Inventory Sales Value" := 0;
-            ItemInventoryStockVPriceGroup_LQ.SetRange(Item_No, "Item No.");
-            ItemInventoryStockVPriceGroup_LQ.SetRange(Variant_Code, "Variant Code");
-            ItemInventoryStockVPriceGroup_LQ.SetRange(Location_Price_Group, "Customer Price Group");
-            ItemInventoryStockVPriceGroup_LQ.Open();
-            while ItemInventoryStockVPriceGroup_LQ.Read() do
-                "Exp. Inventory Sales Value" += ItemInventoryStockVPriceGroup_LQ.Sum_Sales_Stock_Value;
-            ItemInventoryStockVPriceGroup_LQ.Close();
-
-            "Change Gross Sales Prices" := PriceManagementLine_PT."Change Gross Sales Prices";
-            "Change Sales Price Table" := PriceManagementLine_PT."Change Sales Price Table";
-            "Change Item Cards" := PriceManagementLine_PT."Change Item Cards";
-            "Change Label Prices" := PriceManagementLine_PT."Change Label Prices";
-
-            // Calculate "Inventory Sales Value Price"
-            if "Expected Quantity" <> 0 then
-                "Inventory Sales Value Price" := "Exp. Inventory Sales Value" / "Expected Quantity"
-            else
-                "Inventory Sales Value Price" := 0;
-
-            // Calculate "New Gross Sales Price (LCY)"
-            case "Reduction Method" of
-                "Reduction Method"::"New Gross Sales Price":
-                    "New Gross Sales Price (LCY)" := Value;
-                "Reduction Method"::"Reduction %":
-                    "New Gross Sales Price (LCY)" := "Curr. Gross Sales Price (LCY)" * ((100 - Value) / 100);
-                "Reduction Method"::"Reduction Amount":
-                    if "Expected Quantity" <> 0 then
-                        "New Gross Sales Price (LCY)" := ("Exp. Inventory Sales Value" - Value) / "Expected Quantity"
-                    else
-                        "New Gross Sales Price (LCY)" := 0;
-            end;
-
-            if "Use Rounded Prices Table" then
-                "New Gross Sales Price (LCY)" := GetRoundedPrice("New Gross Sales Price (LCY)", PriceMgtDetailLine_PT);
-
-            "Exp. New Inventory Sales Value" := "Expected Quantity" * "New Gross Sales Price (LCY)";
-            "Exp. Reduction Amount" := "Exp. New Inventory Sales Value" - "Exp. Inventory Sales Value";
-            "New Label Price (LCY)" := "New Gross Sales Price (LCY)";
+        PriceMgtDetailLine_PT."Change Gross Sales Prices" := PriceManagementLine_PT."Change Gross Sales Prices";
+        PriceMgtDetailLine_PT."Change Sales Price Table" := PriceManagementLine_PT."Change Sales Price Table";
+        PriceMgtDetailLine_PT."Change Item Cards" := PriceManagementLine_PT."Change Item Cards";
+        PriceMgtDetailLine_PT."Change Label Prices" := PriceManagementLine_PT."Change Label Prices";
+        // Calculate "Inventory Sales Value Price"
+        if PriceMgtDetailLine_PT."Expected Quantity" <> 0 then
+            PriceMgtDetailLine_PT."Inventory Sales Value Price" := PriceMgtDetailLine_PT."Exp. Inventory Sales Value" / PriceMgtDetailLine_PT."Expected Quantity"
+        else
+            PriceMgtDetailLine_PT."Inventory Sales Value Price" := 0;
+        // Calculate "New Gross Sales Price (LCY)"
+        case PriceMgtDetailLine_PT."Reduction Method" of
+            PriceMgtDetailLine_PT."Reduction Method"::"New Gross Sales Price":
+                PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := PriceMgtDetailLine_PT.Value;
+            PriceMgtDetailLine_PT."Reduction Method"::"Reduction %":
+                PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)" * ((100 - PriceMgtDetailLine_PT.Value) / 100);
+            PriceMgtDetailLine_PT."Reduction Method"::"Reduction Amount":
+                if PriceMgtDetailLine_PT."Expected Quantity" <> 0 then
+                    PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := (PriceMgtDetailLine_PT."Exp. Inventory Sales Value" - PriceMgtDetailLine_PT.Value) / PriceMgtDetailLine_PT."Expected Quantity"
+                else
+                    PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := 0;
         end;
+
+        if PriceMgtDetailLine_PT."Use Rounded Prices Table" then
+            PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := GetRoundedPrice(PriceMgtDetailLine_PT."New Gross Sales Price (LCY)", PriceMgtDetailLine_PT);
+
+        PriceMgtDetailLine_PT."Exp. New Inventory Sales Value" := PriceMgtDetailLine_PT."Expected Quantity" * PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
+        PriceMgtDetailLine_PT."Exp. Reduction Amount" := PriceMgtDetailLine_PT."Exp. New Inventory Sales Value" - PriceMgtDetailLine_PT."Exp. Inventory Sales Value";
+        PriceMgtDetailLine_PT."New Label Price (LCY)" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
+
     end;
 
     procedure GetRoundedPrice(Price_P: Decimal; PriceMgtDetailLine_PT: Record "Price Management Detail Line"): Decimal

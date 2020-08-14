@@ -6,6 +6,8 @@ page 5407751 "EDI Partner Card"
     // BEDAV BL 09.05.2016 : OUT INVOIC
     // beterna TSC 21.08.2017 : Felder "Create OUT INVRPT Adjustment","OUT INVRPT Adj. Document Type" eingeblendet
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Partner Card';
     PromotedActionCategories = 'New,Process,Report,Process Types (Export),Process Types (Import),Conversion';
     SourceTable = "EDI Partner";

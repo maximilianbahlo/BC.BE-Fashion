@@ -691,54 +691,18 @@ page 5079315 "Inventory Matrix Subform"
 
     [Scope('OnPrem')]
     procedure ShowSize(InvMatrix: Record "Inventory Matrix")
+    var
+        I_L: Integer;
+        RecRef_L: RecordRef;
     begin
         if InvMatrix."Line Type" <> InvMatrix."Line Type"::Size then
             exit;
 
         Clear(SizeCaption_G);
-        SizeCaption_G[1] := InvMatrix."Field 1";
-        SizeCaption_G[2] := InvMatrix."Field 2";
-        SizeCaption_G[3] := InvMatrix."Field 3";
-        SizeCaption_G[4] := InvMatrix."Field 4";
-        SizeCaption_G[5] := InvMatrix."Field 5";
-        SizeCaption_G[6] := InvMatrix."Field 6";
-        SizeCaption_G[7] := InvMatrix."Field 7";
-        SizeCaption_G[8] := InvMatrix."Field 8";
-        SizeCaption_G[9] := InvMatrix."Field 9";
-        SizeCaption_G[10] := InvMatrix."Field 10";
-        SizeCaption_G[11] := InvMatrix."Field 11";
-        SizeCaption_G[12] := InvMatrix."Field 12";
-        SizeCaption_G[13] := InvMatrix."Field 13";
-        SizeCaption_G[14] := InvMatrix."Field 14";
-        SizeCaption_G[15] := InvMatrix."Field 15";
-        SizeCaption_G[16] := InvMatrix."Field 16";
-        SizeCaption_G[17] := InvMatrix."Field 17";
-        SizeCaption_G[18] := InvMatrix."Field 18";
-        SizeCaption_G[19] := InvMatrix."Field 19";
-        SizeCaption_G[20] := InvMatrix."Field 20";
-
-        //FN ROP 12.06.18...
-        SizeCaption_G[21] := InvMatrix."Field 21";
-        SizeCaption_G[22] := InvMatrix."Field 22";
-        SizeCaption_G[23] := InvMatrix."Field 23";
-        SizeCaption_G[24] := InvMatrix."Field 24";
-        SizeCaption_G[25] := InvMatrix."Field 25";
-        SizeCaption_G[26] := InvMatrix."Field 26";
-        SizeCaption_G[27] := InvMatrix."Field 27";
-        SizeCaption_G[28] := InvMatrix."Field 28";
-        SizeCaption_G[29] := InvMatrix."Field 29";
-        SizeCaption_G[30] := InvMatrix."Field 30";
-        SizeCaption_G[31] := InvMatrix."Field 31";
-        SizeCaption_G[32] := InvMatrix."Field 32";
-        SizeCaption_G[33] := InvMatrix."Field 33";
-        SizeCaption_G[34] := InvMatrix."Field 34";
-        SizeCaption_G[35] := InvMatrix."Field 35";
-        SizeCaption_G[36] := InvMatrix."Field 36";
-        SizeCaption_G[37] := InvMatrix."Field 37";
-        SizeCaption_G[38] := InvMatrix."Field 38";
-        SizeCaption_G[39] := InvMatrix."Field 39";
-        SizeCaption_G[40] := InvMatrix."Field 40";
-        // ...FN ROP 12.06.18
+        RecRef_L.GETTABLE(InvMatrix);
+        for I_L := 1 to 40 do begin
+            SizeCaption_G[I_L] := '11,' + CONVERTSTR(InvMatrix."Size Run", ',', '.') + ',' + FORMAT(I_L) + ',' + FORMAT(RecRef_L.FIELD(29 + I_L));
+        end;
     end;
 
     [Scope('OnPrem')]

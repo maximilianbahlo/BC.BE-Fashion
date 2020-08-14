@@ -1,5 +1,6 @@
 page 5079477 "OUT INVRPT List"
 {
+    ApplicationArea = All;
     Caption = 'OUT INVRPT List';
     CardPageID = "OUT INVRPT";
     DeleteAllowed = false;

@@ -4,6 +4,8 @@ page 5407804 "Inventory Matrix Restacking"
     // //Timer aus alter Version - prüfen ob Funktionalität notwendig
     // //Prüfen subpage temporär
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Inventory Matrix Restacking';
     PageType = Document;
     SourceTable = Item;

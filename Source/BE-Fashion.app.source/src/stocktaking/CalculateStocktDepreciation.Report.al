@@ -1,5 +1,7 @@
 report 5079351 "Calculate Stockt. Depreciation"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Calculate Stockt. Depreciation';
     ProcessingOnly = true;
 

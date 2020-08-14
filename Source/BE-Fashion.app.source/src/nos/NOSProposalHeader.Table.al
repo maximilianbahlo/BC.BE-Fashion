@@ -39,7 +39,7 @@ table 5079374 "NOS Proposal Header"
         field(5; "Season Name"; Text[30])
         {
 
-            CalcFormula = Lookup (Season.Description WHERE(Code = FIELD(Season)));
+            CalcFormula = Lookup(Season.Description WHERE(Code = FIELD(Season)));
             Caption = 'Season Name';
             Editable = false;
             FieldClass = FlowField;
@@ -75,7 +75,7 @@ table 5079374 "NOS Proposal Header"
         field(50; "Nos. of Item/Colours"; Integer)
         {
 
-            CalcFormula = Count ("NOS Proposal Line" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Count("NOS Proposal Line" WHERE("Document No." = FIELD("No."),
                                                            "Line Type" = CONST(Quantity)));
             Caption = 'Nos. of Item/Colours';
             Editable = false;
@@ -84,7 +84,7 @@ table 5079374 "NOS Proposal Header"
         field(51; "Total Qantitiy"; Decimal)
         {
 
-            CalcFormula = Sum ("NOS Proposal Line"."Total Quantity" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Sum("NOS Proposal Line"."Total Quantity" WHERE("Document No." = FIELD("No."),
                                                                           "Line Type" = CONST(Quantity)));
             Caption = 'Total Qantitiy';
             DecimalPlaces = 0 : 3;
@@ -94,7 +94,7 @@ table 5079374 "NOS Proposal Header"
         field(56; "Unit Cost Amount"; Decimal)
         {
 
-            CalcFormula = Sum ("NOS Proposal Line"."Unit Cost Amount" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Sum("NOS Proposal Line"."Unit Cost Amount" WHERE("Document No." = FIELD("No."),
                                                                             "Line Type" = CONST(Quantity)));
             Caption = 'Unit Cost Amount';
             Editable = false;
@@ -103,7 +103,7 @@ table 5079374 "NOS Proposal Header"
         field(57; "Whole Sales Amount"; Decimal)
         {
 
-            CalcFormula = Sum ("NOS Proposal Line"."Whole Sales Amount" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Sum("NOS Proposal Line"."Whole Sales Amount" WHERE("Document No." = FIELD("No."),
                                                                               "Line Type" = CONST(Quantity)));
             Caption = 'Whole Sales Amount';
             DecimalPlaces = 2 : 5;
@@ -115,7 +115,7 @@ table 5079374 "NOS Proposal Header"
         field(58; "Gross Sales Amount"; Decimal)
         {
 
-            CalcFormula = Sum ("NOS Proposal Line"."Gross Sales Amount" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Sum("NOS Proposal Line"."Gross Sales Amount" WHERE("Document No." = FIELD("No."),
                                                                               "Line Type" = CONST(Quantity)));
             Caption = 'Gross Sales Amount';
             Editable = false;
@@ -191,20 +191,19 @@ table 5079374 "NOS Proposal Header"
     [Scope('OnPrem')]
     procedure AssistEdit(OldDoc_PT: Record "NOS Proposal Header"): Boolean
     begin
-        with NOSHeader_GT do begin
-            NOSHeader_GT := Rec;
+        NOSHeader_GT := Rec;
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField("NOS Proposal");
+        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."NOS Proposal", OldDoc_PT."No. Series",
+           NOSHeader_GT."No. Series")
+        then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("NOS Proposal");
-            if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."NOS Proposal", OldDoc_PT."No. Series",
-               "No. Series")
-            then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField("NOS Proposal");
-                NoSeriesMgt_GC.SetSeries("No.");
-                Rec := NOSHeader_GT;
-                exit(true);
-            end;
+            NoSeriesMgt_GC.SetSeries(NOSHeader_GT."No.");
+            Rec := NOSHeader_GT;
+            exit(true);
         end;
+
     end;
 }
 

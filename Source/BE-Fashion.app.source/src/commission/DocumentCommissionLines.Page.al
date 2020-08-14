@@ -3,6 +3,8 @@ page 5232630 "Document Commission Lines"
     // BEDAV SF 04.05.15 manuell Prov Zeilen
     // BEDAV DP 30.05.16 manuelle Prov. Felder nicht editierbar (erstellt von etc.)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Document Commission Lines';
     PageType = List;
     SourceTable = "Document Commission Line";

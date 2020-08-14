@@ -1,5 +1,6 @@
 page 5079465 "IN PRICAT Existing EAN"
 {
+    ApplicationArea = All;
     Caption = 'IN PRICAT Existing EAN';
     DeleteAllowed = false;
     Editable = false;

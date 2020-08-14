@@ -3,6 +3,8 @@ page 5079461 "OUT ORDERS"
     // BEDAV BL 27.05.2016 : Aktion "Exportiere in Datei"
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT ORDERS';
     DeleteAllowed = false;
     Editable = false;

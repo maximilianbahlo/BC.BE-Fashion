@@ -1,5 +1,7 @@
 page 5138657 "Planning Levels List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Levels List';
     DeleteAllowed = false;
     Editable = false;

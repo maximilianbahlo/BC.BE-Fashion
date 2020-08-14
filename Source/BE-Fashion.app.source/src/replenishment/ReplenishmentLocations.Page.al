@@ -2,6 +2,8 @@ page 5232643 "Replenishment Locations"
 {
     // Fashion NOS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Replenishment Locations';
     PageType = List;
     SourceTable = "Replenishment Locations";

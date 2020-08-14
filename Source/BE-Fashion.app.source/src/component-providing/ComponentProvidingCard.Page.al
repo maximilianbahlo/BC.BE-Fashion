@@ -2,6 +2,8 @@ page 5407834 "Component Providing Card"
 {
     // beterna MTH 25.07.18 KBS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Component Providing Card';
     PageType = Card;
     SourceTable = "Component Providing Header";

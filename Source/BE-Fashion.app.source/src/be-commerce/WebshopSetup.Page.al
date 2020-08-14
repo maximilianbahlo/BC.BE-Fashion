@@ -2,6 +2,7 @@ page 5407607 "Webshop Setup"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Setup';
     DeleteAllowed = false;
     InsertAllowed = false;

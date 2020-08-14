@@ -1,5 +1,6 @@
 page 5232690 "Type of Send Doucments"
 {
+    ApplicationArea = All;
     Caption = 'Type of Send Doucments';
     PageType = List;
     SourceTable = "Type of Send Document";

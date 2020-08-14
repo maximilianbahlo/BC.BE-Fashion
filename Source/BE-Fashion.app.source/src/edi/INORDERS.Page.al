@@ -6,6 +6,8 @@ page 5079458 "IN ORDERS"
     // BEDAV BL 01.02.2017 : einheitliches Pagelayout für EDI Belege
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN ORDERS';
     DeleteAllowed = false;
     Editable = false;

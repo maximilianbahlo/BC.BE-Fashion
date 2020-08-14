@@ -12,8 +12,7 @@ codeunit 5232577 "Stockkeeping Unit Functions"
     begin
         // beterna KWE 19.08.2019
         // Übernommen aus TAB5700 Vendor Item No. - OnValidate().
-        with StockkeepingUnit_PT do
-            "Vendor Item No." := UpperCase("Vendor Item No.");
+        StockkeepingUnit_PT."Vendor Item No." := UpperCase(StockkeepingUnit_PT."Vendor Item No.");
     end;
 }
 

@@ -1,5 +1,7 @@
 report 5079310 "Distribution List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/DistributionList.rdlc';
     Caption = 'Distribution List';

@@ -2,6 +2,7 @@ page 5232552 "Package List"
 {
     // BEDAV BSF 31.03.16 - Versandlabel erstellen / löschen
 
+    ApplicationArea = All;
     Caption = 'Package List';
     CardPageID = Package;
     Editable = false;

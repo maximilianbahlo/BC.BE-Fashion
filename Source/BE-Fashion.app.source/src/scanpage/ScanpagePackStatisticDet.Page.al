@@ -1,5 +1,7 @@
 page 5407515 "Scanpage Pack. Statistic Det."
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Scanpage Pack. Statistic Det.';
     Editable = false;
     PageType = Worksheet;

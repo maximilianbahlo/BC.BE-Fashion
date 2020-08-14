@@ -6,6 +6,8 @@ report 5079326 "Create Commission Calculation"
     // beterna MTH 07.03.18 Berechnung der Zeilen am Ende
     // beterna MTH 02.05.18 Währungsfaktor vom Beleg - nicht neu rechnen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Create Commission Calculation';
     ProcessingOnly = true;
 

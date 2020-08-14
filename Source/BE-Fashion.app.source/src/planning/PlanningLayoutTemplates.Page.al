@@ -1,5 +1,6 @@
 page 5138637 "Planning Layout Templates"
 {
+    ApplicationArea = All;
     Caption = 'Planning Layout Templates';
     CardPageID = "Planning Layout Template";
     DeleteAllowed = false;

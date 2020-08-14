@@ -2,6 +2,8 @@ page 5232711 "Order Proposal Lines"
 {
     // beterna MTH 25.07.18 KBS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Order Proposal Lines';
     DeleteAllowed = false;
     Editable = false;

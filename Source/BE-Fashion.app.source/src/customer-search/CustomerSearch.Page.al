@@ -5,6 +5,7 @@ page 5407526 "Customer Search"
     // BEDAV USC 17.09.15 - Action: Neuer Verkaufsauftrag eingebaut
     // BEDAV CLI 17.12.15 - OnLookUp-Trigger erweitert
 
+    ApplicationArea = All;
     Caption = 'Customer Search';
     DataCaptionExpression = CustomerSearchLbl;
     DeleteAllowed = false;

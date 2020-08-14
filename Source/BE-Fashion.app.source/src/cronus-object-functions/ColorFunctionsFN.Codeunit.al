@@ -1,6 +1,7 @@
 codeunit 5407590 ColorFunctions_FN
 {
     // beterna KWE 25.04.19 - Code-Isolierung: angelegt
+    // beterna KWE 22.07.20 - CreateCircleImageFromColor() angelegt
 
 
     trigger OnRun()
@@ -49,6 +50,36 @@ codeunit 5407590 ColorFunctions_FN
             DotNet_Graphics_LC.FromImage(DotNet_Image_LC);
             DotNet_Color_LC.FromArgb(255, Red_L, Green_L, Blue_L);
             DotNet_Graphics_LC.Clear(DotNet_Color_LC);
+            DotNet_ImageFormat_LC.Png();
+            DotNet_Image_LC.Save(OutStream_P, DotNet_ImageFormat_LC);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateCircleImageFromColor(NavColor_P: Integer; var Width_P: Integer; var Height_P: Integer; var OutStream_P: OutStream)
+    var
+        DotNet_Image_LC: Codeunit DotNet_Image_FN;
+        DotNet_ImageFormat_LC: Codeunit DotNet_ImageFormat;
+        DotNet_Graphics_LC: Codeunit DotNet_Graphics_FN;
+        DotNet_Color_LC: Codeunit DotNet_Color_FN;
+        DotNet_SmoothingMode_LC: Codeunit DotNet_SmoothingMode_FN;
+        Red_L: Integer;
+        Green_L: Integer;
+        Blue_L: Integer;
+    begin
+        if NavColor_P > -1 then begin
+            RgbFromNavColorValue(NavColor_P, Red_L, Green_L, Blue_L);
+
+            DotNet_Image_LC.FromBitmap(Width_P, Height_P);
+            DotNet_Graphics_LC.FromImage(DotNet_Image_LC);
+            DotNet_SmoothingMode_LC.SetSmoothingMode(DotNet_SmoothingMode_LC.HighQuality());
+            DotNet_Graphics_LC.SetSmoothingMode(DotNet_SmoothingMode_LC);
+
+            DotNet_Color_LC.FromArgb(1, 255, 255, 255);
+            DotNet_Graphics_LC.FillRectangle(DotNet_Color_LC, DotNet_Image_LC);
+
+            DotNet_Color_LC.FromArgb(255, Red_L, Green_L, Blue_L);
+            DotNet_Graphics_LC.FillEllipse(DotNet_Color_LC, DotNet_Image_LC);
             DotNet_ImageFormat_LC.Png();
             DotNet_Image_LC.Save(OutStream_P, DotNet_ImageFormat_LC);
         end;

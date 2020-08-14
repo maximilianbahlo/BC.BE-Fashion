@@ -2,6 +2,8 @@ page 5407534 "Phys. Inventory Deviances"
 {
     // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Temp. Phys. Inventory Deviances';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -4,6 +4,9 @@ report 5407609 "Brief Info by Month"
     // FN CLI 18.01.15 RDLC-Layout angepasst
     // FN CLI 19.01.16 Umstellung auf SQL-Verbindung mit ODBC
     // FN CLI 20.01.16 Ausführungsmodus geändert
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/BriefInfobyMonth.rdlc';
 

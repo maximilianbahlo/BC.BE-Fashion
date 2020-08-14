@@ -3,6 +3,8 @@ page 5138694 "Admeas. Prod. Development List"
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
     // beterna FD 21.06.17  - #859 Primärschlüssel
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Admeas. Prod. Development List';
     CardPageID = "Admeas. Prod. Development";
     Editable = false;

@@ -1,5 +1,7 @@
 page 5079453 "OUT PRICAT"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT PRICAT';
     DeleteAllowed = false;
     Editable = false;

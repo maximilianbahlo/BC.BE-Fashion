@@ -1,5 +1,6 @@
 page 5138727 "Target Group"
 {
+    ApplicationArea = All;
     Caption = 'Target Group';
     PageType = List;
     SourceTable = "Target Group";

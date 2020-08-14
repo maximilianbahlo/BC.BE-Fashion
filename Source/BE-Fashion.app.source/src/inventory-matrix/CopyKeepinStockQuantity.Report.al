@@ -1,5 +1,7 @@
 report 5079389 "Copy Keep in Stock Quantity"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Copy Keep in Stock Quantity';
     ProcessingOnly = true;
 

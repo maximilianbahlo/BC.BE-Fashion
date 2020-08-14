@@ -2,6 +2,8 @@ report 5079339 "Inventory Adjustment per Item"
 {
     // beterna CLI 03.04.2019 #1296 Objekt angelegt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Inventory Adjustment per Item';
     ProcessingOnly = true;
 

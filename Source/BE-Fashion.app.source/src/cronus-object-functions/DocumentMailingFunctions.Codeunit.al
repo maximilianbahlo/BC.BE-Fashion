@@ -33,16 +33,15 @@ codeunit 5079424 "Document Mailing Functions"
         // Fashion BEDAV USC 26.08.15
         AttachmentFileName := StrSubstNo(ReportAsPdfFileNameMsg, EmailDocName, PostedDocNo);
 
-        with TempEmailItem do begin
-            "Send to" := GetToAddressFromVendor_FN(SendEmaillToVendNo);
-            Subject := CopyStr(
-                StrSubstNo(
-                  EmailSubjectCapTxt, SendEmaillToVendName, EmailDocName, PostedDocNo), 1,
-                MaxStrLen(Subject));
-            "Attachment File Path" := AttachmentFilePath;
-            "Attachment Name" := AttachmentFileName;
-            Send(false);
-        end;
+        TempEmailItem."Send to" := GetToAddressFromVendor_FN(SendEmaillToVendNo);
+        TempEmailItem.Subject := CopyStr(
+            StrSubstNo(
+              EmailSubjectCapTxt, SendEmaillToVendName, EmailDocName, PostedDocNo), 1,
+            MaxStrLen(TempEmailItem.Subject));
+        TempEmailItem."Attachment File Path" := AttachmentFilePath;
+        TempEmailItem."Attachment Name" := AttachmentFileName;
+        TempEmailItem.Send(false);
+
     end;
 
     local procedure GetToAddressFromVendor_FN(BuyFromVendorNo: Code[20]): Text[250]
@@ -70,27 +69,26 @@ codeunit 5079424 "Document Mailing Functions"
         // Fashion BEDAV SF 23.03.16 Automatisches Senden von E-Mails (aktuell geb. Rechnung / geb. Gutschrift
         AttachmentFileName := StrSubstNo(ReportAsPdfFileNameTxt, EmailDocType_P, DocumentNo_P);
 
-        with TempEmailItem do begin
-            Clear(TempEmailItem);
-            Init();
-            "Send to" := SendTo_P;
-            Subject := CopyStr(StrSubstNo(EmailSubjectCapTxt, SendToName_P, EmailDocType_P, DocumentNo_P), 1, MaxStrLen(Subject));
+        Clear(TempEmailItem);
+        TempEmailItem.Init();
+        TempEmailItem."Send to" := SendTo_P;
+        TempEmailItem.Subject := CopyStr(StrSubstNo(EmailSubjectCapTxt, SendToName_P, EmailDocType_P, DocumentNo_P), 1, MaxStrLen(TempEmailItem.Subject));
 
-            SetBodyText('');
-            "Attachment File Path" := CopyStr(ParmAttachmentFilePath, 1, MaxStrLen("Attachment File Path"));
-            "Attachment Name" := CopyStr(AttachmentFileName, 1, MaxStrLen("Attachment Name"));
-            // Zur Sicherheit: Nur Textzeilen verwenden, wenn diese zuvor in der vorherigen Fkt. auch gefiltert übergeben wurden.
-            LR_L := 13;
-            FF_L := 10;
-            Clear(TextendedText_L);
-            if ExtendedTextLine_PT.GetFilters() <> '' then
-                if ExtendedTextLine_PT.FindSet(false, false) then
-                    repeat
-                        TextendedText_L := TextendedText_L + Format(LR_L) + Format(FF_L) + ExtendedTextLine_PT.Text + '<br>';
-                    until ExtendedTextLine_PT.Next() = 0;
-            SetBodyText(TextendedText_L);
-            Send(true);
-        end;
+        TempEmailItem.SetBodyText('');
+        TempEmailItem."Attachment File Path" := CopyStr(ParmAttachmentFilePath, 1, MaxStrLen(TempEmailItem."Attachment File Path"));
+        TempEmailItem."Attachment Name" := CopyStr(AttachmentFileName, 1, MaxStrLen(TempEmailItem."Attachment Name"));
+        // Zur Sicherheit: Nur Textzeilen verwenden, wenn diese zuvor in der vorherigen Fkt. auch gefiltert übergeben wurden.
+        LR_L := 13;
+        FF_L := 10;
+        Clear(TextendedText_L);
+        if ExtendedTextLine_PT.GetFilters() <> '' then
+            if ExtendedTextLine_PT.FindSet(false, false) then
+                repeat
+                    TextendedText_L := TextendedText_L + Format(LR_L) + Format(FF_L) + ExtendedTextLine_PT.Text + '<br>';
+                until ExtendedTextLine_PT.Next() = 0;
+        TempEmailItem.SetBodyText(TextendedText_L);
+        TempEmailItem.Send(true);
+
     end;
 
     [Scope('OnPrem')]

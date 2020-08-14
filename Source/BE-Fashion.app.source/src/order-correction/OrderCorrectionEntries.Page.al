@@ -2,6 +2,8 @@ page 5079264 "Order Correction Entries"
 {
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Correction Entries';
     Editable = false;
     PageType = List;

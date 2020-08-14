@@ -1209,41 +1209,40 @@ table 5232609 "Control Line"
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
         HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
     begin
-        with ControlLine_PT do begin
-            DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
-            ControlLineCompanySetup_LT.Reset();
-            ControlLineCompanySetup_LT.SetRange("Show in IC Control Center", true);
-            if ControlLineCompanySetup_LT.Find('-') then
-                repeat
-                    ICSetup_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    if ICSetup_LT.Get() then begin
-                        InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+        ControlLineCompanySetup_LT.Reset();
+        ControlLineCompanySetup_LT.SetRange("Show in IC Control Center", true);
+        if ControlLineCompanySetup_LT.Find('-') then
+            repeat
+                ICSetup_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                if ICSetup_LT.Get() then begin
+                    InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
 
-                        ICInboxTransaction_LT.Reset();
-                        ICInboxTransaction_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                        ICInboxTransaction_LT.SetRange("Has Error", true);
-                        ICInboxTransaction_LT.SetFilter("Line Action", '<>%1', ICInboxTransaction_LT."Line Action"::Cancel);
-                        "IC Error" := ICInboxTransaction_LT.Count();
+                    ICInboxTransaction_LT.Reset();
+                    ICInboxTransaction_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                    ICInboxTransaction_LT.SetRange("Has Error", true);
+                    ICInboxTransaction_LT.SetFilter("Line Action", '<>%1', ICInboxTransaction_LT."Line Action"::Cancel);
+                    ControlLine_PT."IC Error" := ICInboxTransaction_LT.Count();
 
-                        ICInboxTransaction_LT.Reset();
-                        ICInboxTransaction_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                        ICInboxTransaction_LT.SetRange("Has Error", false);
-                        "IC Queue" := ICInboxTransaction_LT.Count();
+                    ICInboxTransaction_LT.Reset();
+                    ICInboxTransaction_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                    ICInboxTransaction_LT.SetRange("Has Error", false);
+                    ControlLine_PT."IC Queue" := ICInboxTransaction_LT.Count();
 
-                        HandledICInboxTrans_LT.Reset();
-                        HandledICInboxTrans_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                        "IC Handled Transactions" := HandledICInboxTrans_LT.Count();
+                    HandledICInboxTrans_LT.Reset();
+                    HandledICInboxTrans_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                    ControlLine_PT."IC Handled Transactions" := HandledICInboxTrans_LT.Count();
 
-                        ICInboxTransaction_LT.Reset();
-                        ICInboxTransaction_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                        ICInboxTransaction_LT.SetRange("Line Action", ICInboxTransaction_LT."Line Action"::Cancel);
-                        "IC Canceled Transactions" := ICInboxTransaction_LT.Count();
+                    ICInboxTransaction_LT.Reset();
+                    ICInboxTransaction_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                    ICInboxTransaction_LT.SetRange("Line Action", ICInboxTransaction_LT."Line Action"::Cancel);
+                    ControlLine_PT."IC Canceled Transactions" := ICInboxTransaction_LT.Count();
 
-                        Modify();
-                    end;
-                until ControlLineCompanySetup_LT.Next() = 0;
-        end;
+                    ControlLine_PT.Modify();
+                end;
+            until ControlLineCompanySetup_LT.Next() = 0;
+
     end;
 
     [Scope('OnPrem')]
@@ -1252,53 +1251,46 @@ table 5232609 "Control Line"
         ControlLineCompanySetup_LT: Record "Control Line Company Setup";
         JobQueueEntry: Record "Job Queue Entry";
     begin
-        with ControlLine_PT do begin
-            DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
-            ControlLineCompanySetup_LT.Reset();
-            ControlLineCompanySetup_LT.SetRange("Show in Job Que Contol Center", true);
-            if ControlLineCompanySetup_LT.Find('-') then
-                repeat
-                    InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+        ControlLineCompanySetup_LT.Reset();
+        ControlLineCompanySetup_LT.SetRange("Show in Job Que Contol Center", true);
+        if ControlLineCompanySetup_LT.Find('-') then
+            repeat
+                InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                //Ready
+                JobQueueEntry.Reset();
+                JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                JobQueueEntry.SetRange(Status, JobQueueEntry.Status::Ready);
+                ControlLine_PT."JobQueue Ready" := JobQueueEntry.Count();
+                //In Process
+                JobQueueEntry.Reset();
+                JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                JobQueueEntry.SetRange(Status, JobQueueEntry.Status::"In Process");
+                ControlLine_PT."JobQueue In Process" := JobQueueEntry.Count();
+                //Error
+                JobQueueEntry.Reset();
+                JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                JobQueueEntry.SetRange(Status, JobQueueEntry.Status::Error);
+                ControlLine_PT."JobQueue Error" := JobQueueEntry.Count();
+                //On Hold
+                JobQueueEntry.Reset();
+                JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                JobQueueEntry.SetRange(Status, JobQueueEntry.Status::"On Hold");
+                ControlLine_PT."JobQueue On Hold" := JobQueueEntry.Count();
+                //Finished
+                JobQueueEntry.Reset();
+                JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                JobQueueEntry.SetRange(Status, JobQueueEntry.Status::Finished);
+                ControlLine_PT."JobQueue Finished" := JobQueueEntry.Count();
+                //Total
+                JobQueueEntry.Reset();
+                JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                ControlLine_PT."JobQueue Total" := JobQueueEntry.Count();
 
-                    //Ready
-                    JobQueueEntry.Reset();
-                    JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    JobQueueEntry.SetRange(Status, JobQueueEntry.Status::Ready);
-                    "JobQueue Ready" := JobQueueEntry.Count();
+                ControlLine_PT.Modify();
+            until ControlLineCompanySetup_LT.Next() = 0;
 
-                    //In Process
-                    JobQueueEntry.Reset();
-                    JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    JobQueueEntry.SetRange(Status, JobQueueEntry.Status::"In Process");
-                    "JobQueue In Process" := JobQueueEntry.Count();
-
-                    //Error
-                    JobQueueEntry.Reset();
-                    JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    JobQueueEntry.SetRange(Status, JobQueueEntry.Status::Error);
-                    "JobQueue Error" := JobQueueEntry.Count();
-
-                    //On Hold
-                    JobQueueEntry.Reset();
-                    JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    JobQueueEntry.SetRange(Status, JobQueueEntry.Status::"On Hold");
-                    "JobQueue On Hold" := JobQueueEntry.Count();
-
-                    //Finished
-                    JobQueueEntry.Reset();
-                    JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    JobQueueEntry.SetRange(Status, JobQueueEntry.Status::Finished);
-                    "JobQueue Finished" := JobQueueEntry.Count();
-
-                    //Total
-                    JobQueueEntry.Reset();
-                    JobQueueEntry.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    "JobQueue Total" := JobQueueEntry.Count();
-
-                    Modify();
-                until ControlLineCompanySetup_LT.Next() = 0;
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -1313,188 +1305,176 @@ table 5232609 "Control Line"
         ININVOICHeader_LT: Record "IN INVOIC Header";
         EDIExportHandler_LT: Record "EDI Export Handler";
     begin
-        with ControlLine_PT do begin
-            DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
-            ControlLineCompanySetup_LT.Reset();
-            ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in EDI Control Center", true);
-            if ControlLineCompanySetup_LT.Find('-') then
-                repeat
-                    InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
-                    // IN PRICAT
-                    // Ohne Fehler
-                    INPRICATHeader_LT.Reset();
-                    INPRICATHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    INPRICATHeader_LT.SetRange("Has Error", false);
-                    "IN PRICAT Without Error" := INPRICATHeader_LT.Count();
-                    // mit Fehler
-                    INPRICATHeader_LT.Reset();
-                    INPRICATHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    INPRICATHeader_LT.SetRange("Has Error", true);
-                    "IN PRICAT Error" := INPRICATHeader_LT.Count();
+        ControlLineCompanySetup_LT.Reset();
+        ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in EDI Control Center", true);
+        if ControlLineCompanySetup_LT.Find('-') then
+            repeat
+                InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                // IN PRICAT
+                // Ohne Fehler
+                INPRICATHeader_LT.Reset();
+                INPRICATHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                INPRICATHeader_LT.SetRange("Has Error", false);
+                ControlLine_PT."IN PRICAT Without Error" := INPRICATHeader_LT.Count();
+                // mit Fehler
+                INPRICATHeader_LT.Reset();
+                INPRICATHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                INPRICATHeader_LT.SetRange("Has Error", true);
+                ControlLine_PT."IN PRICAT Error" := INPRICATHeader_LT.Count();
+                // IN ORDRSP
+                // Ohne Fehler
+                INORDRSPHeader_LT.Reset();
+                INORDRSPHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                INORDRSPHeader_LT.SetRange("Has Error", false);
+                ControlLine_PT."IN ORDRSP Without Error" := INORDRSPHeader_LT.Count();
+                // mit Fehler
+                INORDRSPHeader_LT.Reset();
+                INORDRSPHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                INORDRSPHeader_LT.SetRange("Has Error", true);
+                ControlLine_PT."IN ORDRSP Error" := INORDRSPHeader_LT.Count();
+                // IN DESDAV
+                // Ohne Fehler
+                INDESADVHeader_LT.Reset();
+                INDESADVHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                INDESADVHeader_LT.SetRange("Has Error", false);
+                INDESADVHeader_LT.SetRange("Document created", false);
+                ControlLine_PT."IN DESADV Without Error" := INDESADVHeader_LT.Count();
+                // mit Fehler
+                INDESADVHeader_LT.Reset();
+                INDESADVHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                INDESADVHeader_LT.SetRange("Has Error", true);
+                ControlLine_PT."IN DESADV Error" := INDESADVHeader_LT.Count();
+                // IN SLSRPT
+                // Ohne Fehler
+                INSLSRPTHeader_LT.Reset();
+                INSLSRPTHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                INSLSRPTHeader_LT.SetRange("Has Error", false);
+                ControlLine_PT."IN SLSRPT Without Error" := INSLSRPTHeader_LT.Count();
+                // mit Fehler
+                INSLSRPTHeader_LT.Reset();
+                INSLSRPTHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                INSLSRPTHeader_LT.SetRange("Has Error", true);
+                ControlLine_PT."IN SLSRPT Error" := INSLSRPTHeader_LT.Count();
+                // IN INVRPT
+                // Ohne Fehler
+                ININVRPTHeader_LT.Reset();
+                ININVRPTHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                ININVRPTHeader_LT.SetRange("Has Error", false);
+                ControlLine_PT."IN INVRPT Without Error" := ININVRPTHeader_LT.Count();
+                // mit Fehler
+                ININVRPTHeader_LT.Reset();
+                ININVRPTHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                ININVRPTHeader_LT.SetRange("Has Error", true);
+                ControlLine_PT."IN INVRPT Error" := ININVRPTHeader_LT.Count();
+                // IN INVOIC
+                // Ohne Fehler
+                ININVOICHeader_LT.Reset();
+                ININVOICHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                ININVOICHeader_LT.SetRange("Has Error", false);
+                ControlLine_PT."IN INVOIC Without Error" := ININVOICHeader_LT.Count();
+                // mit Fehler
+                ININVOICHeader_LT.Reset();
+                ININVOICHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                ININVOICHeader_LT.SetRange("Has Error", true);
+                ControlLine_PT."IN INVOIC Error" := ININVOICHeader_LT.Count();
+                // OUT ORDERS
+                // zu erstellen
+                // ohne Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", false);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+                ControlLine_PT."OUT ORDERS To Create" := EDIExportHandler_LT.Count();
+                // mit Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", true);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+                ControlLine_PT."OUT ORDERS To Create Error" := EDIExportHandler_LT.Count();
+                // zu exportieren
+                // ohne Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", false);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+                ControlLine_PT."OUT ORDERS To Export" := EDIExportHandler_LT.Count();
+                // mit Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", true);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+                ControlLine_PT."OUT ORDERS To Export Error" := EDIExportHandler_LT.Count();
+                // OUT INVRPT
+                // zu erstellen
+                // ohne Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", false);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
+                ControlLine_PT."OUT INVRPT To Create" := EDIExportHandler_LT.Count();
+                // mit Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", true);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
+                ControlLine_PT."OUT INVRPT To Create Error" := EDIExportHandler_LT.Count();
+                // zu exportieren
+                // ohne Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", false);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
+                ControlLine_PT."OUT INVRPT To Export" := EDIExportHandler_LT.Count();
+                // mit Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", true);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
+                ControlLine_PT."OUT INVRPT To Export Error" := EDIExportHandler_LT.Count();
+                // OUT SLSRPT
+                // zu erstellen
+                // ohne Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", false);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
+                ControlLine_PT."OUT SLSRPT To Create" := EDIExportHandler_LT.Count();
+                // mit Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", true);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
+                ControlLine_PT."OUT SLSRPT To Create Error" := EDIExportHandler_LT.Count();
+                // zu exportieren
+                // ohne Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", false);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
+                ControlLine_PT."OUT SLSRPT To Export" := EDIExportHandler_LT.Count();
+                // mit Fehler
+                EDIExportHandler_LT.Reset();
+                EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                EDIExportHandler_LT.SetRange("Has Error", true);
+                EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
+                EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
+                ControlLine_PT."OUT SLSRPT To Export Error" := EDIExportHandler_LT.Count();
+                ControlLine_PT.Modify();
+            until ControlLineCompanySetup_LT.Next() = 0;
 
-                    // IN ORDRSP
-                    // Ohne Fehler
-                    INORDRSPHeader_LT.Reset();
-                    INORDRSPHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    INORDRSPHeader_LT.SetRange("Has Error", false);
-                    "IN ORDRSP Without Error" := INORDRSPHeader_LT.Count();
-                    // mit Fehler
-                    INORDRSPHeader_LT.Reset();
-                    INORDRSPHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    INORDRSPHeader_LT.SetRange("Has Error", true);
-                    "IN ORDRSP Error" := INORDRSPHeader_LT.Count();
-
-                    // IN DESDAV
-                    // Ohne Fehler
-                    INDESADVHeader_LT.Reset();
-                    INDESADVHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    INDESADVHeader_LT.SetRange("Has Error", false);
-                    INDESADVHeader_LT.SetRange("Document created", false);
-                    "IN DESADV Without Error" := INDESADVHeader_LT.Count();
-                    // mit Fehler
-                    INDESADVHeader_LT.Reset();
-                    INDESADVHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    INDESADVHeader_LT.SetRange("Has Error", true);
-                    "IN DESADV Error" := INDESADVHeader_LT.Count();
-
-                    // IN SLSRPT
-                    // Ohne Fehler
-                    INSLSRPTHeader_LT.Reset();
-                    INSLSRPTHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    INSLSRPTHeader_LT.SetRange("Has Error", false);
-                    "IN SLSRPT Without Error" := INSLSRPTHeader_LT.Count();
-                    // mit Fehler
-                    INSLSRPTHeader_LT.Reset();
-                    INSLSRPTHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    INSLSRPTHeader_LT.SetRange("Has Error", true);
-                    "IN SLSRPT Error" := INSLSRPTHeader_LT.Count();
-
-                    // IN INVRPT
-                    // Ohne Fehler
-                    ININVRPTHeader_LT.Reset();
-                    ININVRPTHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    ININVRPTHeader_LT.SetRange("Has Error", false);
-                    "IN INVRPT Without Error" := ININVRPTHeader_LT.Count();
-                    // mit Fehler
-                    ININVRPTHeader_LT.Reset();
-                    ININVRPTHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    ININVRPTHeader_LT.SetRange("Has Error", true);
-                    "IN INVRPT Error" := ININVRPTHeader_LT.Count();
-
-                    // IN INVOIC
-                    // Ohne Fehler
-                    ININVOICHeader_LT.Reset();
-                    ININVOICHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    ININVOICHeader_LT.SetRange("Has Error", false);
-                    "IN INVOIC Without Error" := ININVOICHeader_LT.Count();
-                    // mit Fehler
-                    ININVOICHeader_LT.Reset();
-                    ININVOICHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    ININVOICHeader_LT.SetRange("Has Error", true);
-                    "IN INVOIC Error" := ININVOICHeader_LT.Count();
-
-                    // OUT ORDERS
-                    // zu erstellen
-                    // ohne Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", false);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
-                    "OUT ORDERS To Create" := EDIExportHandler_LT.Count();
-                    // mit Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", true);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
-                    "OUT ORDERS To Create Error" := EDIExportHandler_LT.Count();
-
-                    // zu exportieren
-                    // ohne Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", false);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
-                    "OUT ORDERS To Export" := EDIExportHandler_LT.Count();
-                    // mit Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", true);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
-                    "OUT ORDERS To Export Error" := EDIExportHandler_LT.Count();
-
-                    // OUT INVRPT
-                    // zu erstellen
-                    // ohne Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", false);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
-                    "OUT INVRPT To Create" := EDIExportHandler_LT.Count();
-                    // mit Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", true);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
-                    "OUT INVRPT To Create Error" := EDIExportHandler_LT.Count();
-
-                    // zu exportieren
-                    // ohne Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", false);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
-                    "OUT INVRPT To Export" := EDIExportHandler_LT.Count();
-                    // mit Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", true);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
-                    "OUT INVRPT To Export Error" := EDIExportHandler_LT.Count();
-
-                    // OUT SLSRPT
-                    // zu erstellen
-                    // ohne Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", false);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
-                    "OUT SLSRPT To Create" := EDIExportHandler_LT.Count();
-                    // mit Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", true);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
-                    "OUT SLSRPT To Create Error" := EDIExportHandler_LT.Count();
-
-                    // zu exportieren
-                    // ohne Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", false);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
-                    "OUT SLSRPT To Export" := EDIExportHandler_LT.Count();
-                    // mit Fehler
-                    EDIExportHandler_LT.Reset();
-                    EDIExportHandler_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    EDIExportHandler_LT.SetRange("Has Error", true);
-                    EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Export);
-                    EDIExportHandler_LT.SetRange("EDI Document Type", EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
-                    "OUT SLSRPT To Export Error" := EDIExportHandler_LT.Count();
-                    Modify();
-                until ControlLineCompanySetup_LT.Next() = 0;
-        end
     end;
 
     [Scope('OnPrem')]
@@ -1507,41 +1487,38 @@ table 5232609 "Control Line"
         LocationFilter_L: Text;
         UpdateListMsg: Label 'Update List: ';
     begin
-        with ControlLine_PT do begin
-            LocationFilter_L := '';
-            LocationFilter_L := CalcTransitLocationFilter();
+        LocationFilter_L := '';
+        LocationFilter_L := ControlLine_PT.CalcTransitLocationFilter();
 
-            DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
-            ControlLineCompanySetup_LT.Reset();
-            ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in WWS Control Center", true);
-            Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(ControlLineCompanySetup_LT.Count(), UpdateListMsg);
-            if ControlLineCompanySetup_LT.Find('-') then begin
-                repeat
-                    DialogMgt_LC.UpdateDialog(0);
+        ControlLineCompanySetup_LT.Reset();
+        ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in WWS Control Center", true);
+        Clear(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(ControlLineCompanySetup_LT.Count(), UpdateListMsg);
+        if ControlLineCompanySetup_LT.Find('-') then begin
+            repeat
+                DialogMgt_LC.UpdateDialog(0);
 
-                    InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                // VK-Lieferungen nicht fakturiert....
+                SalesShipmentHeader_LT.Reset();
+                SalesShipmentHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                SalesShipmentHeader_LT.SetCurrentKey("Shipped Not Invoiced");
+                SalesShipmentHeader_LT.SetRange("Shipped Not Invoiced", true);
+                ControlLine_PT."S. Shpt. Shipped Not Invoiced" := SalesShipmentHeader_LT.Count();
+                // EK-Lieferungen nicht fakturiert....
+                PurchRcptHeader_LT.Reset();
+                PurchRcptHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                PurchRcptHeader_LT.SetCurrentKey("Received Not Invoiced");
+                PurchRcptHeader_LT.SetRange("Received Not Invoiced", true);
+                ControlLine_PT."P. Rcpt. Received Not Invoiced" := PurchRcptHeader_LT.Count();
 
-                    // VK-Lieferungen nicht fakturiert....
-                    SalesShipmentHeader_LT.Reset();
-                    SalesShipmentHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    SalesShipmentHeader_LT.SetCurrentKey("Shipped Not Invoiced");
-                    SalesShipmentHeader_LT.SetRange("Shipped Not Invoiced", true);
-                    "S. Shpt. Shipped Not Invoiced" := SalesShipmentHeader_LT.Count();
+                ControlLine_PT.Modify();
+            until ControlLineCompanySetup_LT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
 
-                    // EK-Lieferungen nicht fakturiert....
-                    PurchRcptHeader_LT.Reset();
-                    PurchRcptHeader_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    PurchRcptHeader_LT.SetCurrentKey("Received Not Invoiced");
-                    PurchRcptHeader_LT.SetRange("Received Not Invoiced", true);
-                    "P. Rcpt. Received Not Invoiced" := PurchRcptHeader_LT.Count();
-
-                    Modify();
-                until ControlLineCompanySetup_LT.Next() = 0;
-                DialogMgt_LC.CloseDialog();
-            end;
-        end
     end;
 
     [Scope('OnPrem')]
@@ -1555,54 +1532,51 @@ table 5232609 "Control Line"
         UpdateListMsg: Label 'Update List: ';
     begin
         // beterna FL 20.03.17 #807...
-        with ControlLine_PT do begin
-            LocationFilter_L := '';
-            LocationFilter_L := CalcTransitLocationFilter();
+        LocationFilter_L := '';
+        LocationFilter_L := ControlLine_PT.CalcTransitLocationFilter();
 
-            DeleteLinesBefore(ControlLine_PT, InitLines_P);
+        DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
-            ControlLineCompanySetup_LT.Reset();
-            ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in FICO Control Center", true);
-            Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(ControlLineCompanySetup_LT.Count(), UpdateListMsg);
-            if ControlLineCompanySetup_LT.Find('-') then begin
-                repeat
-                    DialogMgt_LC.UpdateDialog(0);
+        ControlLineCompanySetup_LT.Reset();
+        ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in FICO Control Center", true);
+        Clear(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(ControlLineCompanySetup_LT.Count(), UpdateListMsg);
+        if ControlLineCompanySetup_LT.Find('-') then begin
+            repeat
+                DialogMgt_LC.UpdateDialog(0);
 
-                    InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
+                // Felder füllen....
+                GeneralLedgerSetup_LT.Reset();
+                GeneralLedgerSetup_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                if GeneralLedgerSetup_LT.FindFirst() then begin
+                    ControlLine_PT."Allow Posting From" := GeneralLedgerSetup_LT."Allow Posting From";
+                    ControlLine_PT."Allow Posting To" := GeneralLedgerSetup_LT."Allow Posting To";
+                end;
 
-                    // Felder füllen....
-                    GeneralLedgerSetup_LT.Reset();
-                    GeneralLedgerSetup_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    if GeneralLedgerSetup_LT.FindFirst() then begin
-                        "Allow Posting From" := GeneralLedgerSetup_LT."Allow Posting From";
-                        "Allow Posting To" := GeneralLedgerSetup_LT."Allow Posting To";
-                    end;
+                InventoryPeriod_LT.Reset();
+                InventoryPeriod_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
+                InventoryPeriod_LT.SetCurrentKey("Ending Date");
+                InventoryPeriod_LT.SetRange(Closed, false);
+                if InventoryPeriod_LT.FindFirst() then begin
+                    ControlLine_PT."Last Open Inv. Period Name" := InventoryPeriod_LT.Name;
+                    ControlLine_PT."Last Open Inv. Period End Date" := InventoryPeriod_LT."Ending Date";
+                end;
 
-                    InventoryPeriod_LT.Reset();
-                    InventoryPeriod_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
-                    InventoryPeriod_LT.SetCurrentKey("Ending Date");
-                    InventoryPeriod_LT.SetRange(Closed, false);
-                    if InventoryPeriod_LT.FindFirst() then begin
-                        "Last Open Inv. Period Name" := InventoryPeriod_LT.Name;
-                        "Last Open Inv. Period End Date" := InventoryPeriod_LT."Ending Date";
-                    end;
+                ControlLine_PT.Modify();
+            until ControlLineCompanySetup_LT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
 
-                    Modify();
-                until ControlLineCompanySetup_LT.Next() = 0;
-                DialogMgt_LC.CloseDialog();
-            end;
-        end
         // ...beterna FL 20.03.17 #807
     end;
 
     local procedure InitLine(var ControlLine_PT: Record "Control Line"; CompanyName_P: Text[50])
     begin
-        with ControlLine_PT do begin
-            Init();
-            Company := CompanyName_P;
-            Insert();
-        end;
+        ControlLine_PT.Init();
+        ControlLine_PT.Company := CompanyName_P;
+        ControlLine_PT.Insert();
+
     end;
 
     local procedure DeleteLinesBefore(var ControlLine_PT: Record "Control Line"; InitLines_P: Boolean)

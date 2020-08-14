@@ -1,5 +1,8 @@
 page 5407618 "BI Test Tool"
 {
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'BI Test Tool';
     PageType = Card;
     SourceTable = "BI Test Tool Parameter";

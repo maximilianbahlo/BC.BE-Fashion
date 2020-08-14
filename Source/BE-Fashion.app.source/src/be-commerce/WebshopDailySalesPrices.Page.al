@@ -2,6 +2,8 @@ page 5407580 "Webshop Daily Sales Prices"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Daily Sales Prices';
     PageType = List;
     SourceTable = "Webshop Daily Sales Price";

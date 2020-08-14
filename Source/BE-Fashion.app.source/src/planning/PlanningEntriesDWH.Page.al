@@ -1,5 +1,7 @@
 page 5138633 "Planning Entries (DWH)"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Entries (DWH)';
     DeleteAllowed = false;
     Editable = false;

@@ -1,5 +1,7 @@
 page 5407807 "Restacking Statistics"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Restacking Statistics';
     Editable = false;
 

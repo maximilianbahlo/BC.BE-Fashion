@@ -1,5 +1,7 @@
 page 5138651 "Planning Buffer Selection"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Buffer Selection';
     DeleteAllowed = false;
     Editable = false;

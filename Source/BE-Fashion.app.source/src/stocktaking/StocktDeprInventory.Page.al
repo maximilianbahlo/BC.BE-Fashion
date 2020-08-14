@@ -1,5 +1,7 @@
 page 5079353 "Stockt. Depr. Inventory"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stockt. Depr. Inventory';
     DataCaptionFields = "No.";
     Editable = false;

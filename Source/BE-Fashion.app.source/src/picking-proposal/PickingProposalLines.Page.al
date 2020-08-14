@@ -1,5 +1,7 @@
 page 5232714 "Picking Proposal Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Picking Proposal Lines';
     DeleteAllowed = false;
     InsertAllowed = false;

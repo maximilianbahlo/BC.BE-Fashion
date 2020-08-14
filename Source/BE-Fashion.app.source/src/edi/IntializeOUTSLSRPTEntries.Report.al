@@ -2,6 +2,8 @@ report 5079440 "Intialize OUT SLSRPT Entries"
 {
     // Initialisiert nachtrõglich OUT SLSRPT Posten fü³r einen Lieferanten
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Intialize OUT SLSRPT Entries';
     ProcessingOnly = true;
     UseRequestPage = false;

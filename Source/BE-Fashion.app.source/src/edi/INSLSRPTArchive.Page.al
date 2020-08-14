@@ -5,6 +5,8 @@ page 5407777 "IN SLSRPT Archive"
     // BEDAV BL 02.02.2017 : Navigate Aktionen eingefügt, Seite nicht editierbar
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN SLSRPT Archive';
     DeleteAllowed = false;
     Editable = false;

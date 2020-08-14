@@ -2,6 +2,8 @@ page 5138679 "Colour Position"
 {
     // BEDAV FD 17.03.16 Actions überarbeitet
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Colour Position';
     DelayedInsert = true;
     PageType = List;

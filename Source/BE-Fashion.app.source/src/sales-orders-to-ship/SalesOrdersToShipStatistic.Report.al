@@ -1,5 +1,7 @@
 report 5079412 "Sales Orders To Ship Statistic"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesOrdersToShipStatistic.rdlc';
     Caption = 'Sales Orders To Ship Statistic';
@@ -115,8 +117,8 @@ report 5079412 "Sales Orders To Ship Statistic"
                 if FirstLineZeile_G then
                     if SOToShipStatTmp_GTT.Find('-') then
                         FirstLineZeile_G := false
-                else
-                    SOToShipStatTmp_GTT.Next(1);
+                    else
+                        SOToShipStatTmp_GTT.Next(1);
 
                 Cust_GT.Get(SOToShipStatTmp_GTT."Sell-to Customer No.");
                 SumLineAmount();

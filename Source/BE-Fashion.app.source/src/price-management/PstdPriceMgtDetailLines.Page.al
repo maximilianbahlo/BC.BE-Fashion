@@ -3,6 +3,8 @@ page 5232626 "Pstd. Price Mgt. Detail Lines"
     // BEDAV CZ Mai 2013 komplett überarbeitet
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Posted Price Management Detail Lines';
     DelayedInsert = false;
     DeleteAllowed = false;

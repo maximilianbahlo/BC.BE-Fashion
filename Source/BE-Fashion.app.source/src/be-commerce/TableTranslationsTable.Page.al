@@ -2,6 +2,8 @@ page 5407561 "Table Translations Table"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Table Translations Table';
     PageType = List;
     SourceTable = "Table Translation";

@@ -27,6 +27,9 @@ report 5079401 "Sales - Invoice FN"
     // beterna CLI 05.11.2018 #1087 PrintSize
     // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
     // beterna CLI 02.10.19 Entfernung OPP-Modul, Globale Variablen (OPPDisc2_G..OPPDisc5_G) angelegt, Dataset angepasst, Code auskommentiert
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesInvoiceFN.rdlc';
 
@@ -2878,17 +2881,16 @@ report 5079401 "Sales - Invoice FN"
             exit;
         end;
 
-        with SalesShipmentBuffer do begin
-            "Document No." := SalesInvoiceLine."Document No.";
-            "Line No." := SalesInvoiceLine."Line No.";
-            "Entry No." := NextEntryNo;
-            Type := SalesInvoiceLine.Type;
-            "No." := SalesInvoiceLine."No.";
-            Quantity := QtyOnShipment;
-            "Posting Date" := PostingDate;
-            Insert();
-            NextEntryNo := NextEntryNo + 1
-        end;
+        SalesShipmentBuffer."Document No." := SalesInvoiceLine."Document No.";
+        SalesShipmentBuffer."Line No." := SalesInvoiceLine."Line No.";
+        SalesShipmentBuffer."Entry No." := NextEntryNo;
+        SalesShipmentBuffer.Type := SalesInvoiceLine.Type;
+        SalesShipmentBuffer."No." := SalesInvoiceLine."No.";
+        SalesShipmentBuffer.Quantity := QtyOnShipment;
+        SalesShipmentBuffer."Posting Date" := PostingDate;
+        SalesShipmentBuffer.Insert();
+        NextEntryNo := NextEntryNo + 1
+
     end;
 
     local procedure DocumentCaption(): Text[250]
@@ -2909,19 +2911,18 @@ report 5079401 "Sales - Invoice FN"
 
     local procedure FormatDocumentFields(SalesInvoiceHeader: Record "Sales Invoice Header")
     begin
-        with SalesInvoiceHeader do begin
-            FashionLayoutMgt_GC.SetTotalLabels("Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-            FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, "Salesperson Code", SalesPersonText);
-            FormatDocument.SetPaymentTerms(PaymentTerms, "Payment Terms Code", "Language Code");
-            FormatDocument.SetShipmentMethod(ShipmentMethod, "Shipment Method Code", "Language Code");
-            FashionLayoutMgt_GC.GetFooterFromSalesInvoice(Report::"Sales - Invoice FN", SalesInvoiceHeader, FooterArray_G);
+        FashionLayoutMgt_GC.SetTotalLabels(SalesInvoiceHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
+        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesInvoiceHeader."Salesperson Code", SalesPersonText);
+        FormatDocument.SetPaymentTerms(PaymentTerms, SalesInvoiceHeader."Payment Terms Code", SalesInvoiceHeader."Language Code");
+        FormatDocument.SetShipmentMethod(ShipmentMethod, SalesInvoiceHeader."Shipment Method Code", SalesInvoiceHeader."Language Code");
+        FashionLayoutMgt_GC.GetFooterFromSalesInvoice(Report::"Sales - Invoice FN", SalesInvoiceHeader, FooterArray_G);
 
-            OrderNoText := FormatDocument.SetText("Order No." <> '', OrderNoLbl);
-            ReferenceText := FormatDocument.SetText("Your Reference" <> '', YourRefLbl);
-            VATNoText := FormatDocument.SetText("VAT Registration No." <> '', VatRegNoLbl);
-            ExternalDocumentNoCaption_G := FormatDocument.SetText("External Document No." <> '', ExtDocNoLbl);
-            CopyText := FormatDocument.SetText("No. Printed" <> 0, CopyLbl);
-        end;
+        OrderNoText := FormatDocument.SetText(SalesInvoiceHeader."Order No." <> '', OrderNoLbl);
+        ReferenceText := FormatDocument.SetText(SalesInvoiceHeader."Your Reference" <> '', YourRefLbl);
+        VATNoText := FormatDocument.SetText(SalesInvoiceHeader."VAT Registration No." <> '', VatRegNoLbl);
+        ExternalDocumentNoCaption_G := FormatDocument.SetText(SalesInvoiceHeader."External Document No." <> '', ExtDocNoLbl);
+        CopyText := FormatDocument.SetText(SalesInvoiceHeader."No. Printed" <> 0, CopyLbl);
+
     end;
 
     local procedure FormatAddressFields(SalesInvoiceHeader: Record "Sales Invoice Header")
@@ -2952,15 +2953,14 @@ report 5079401 "Sales - Invoice FN"
         if SalesInvoiceLine_PT.Type <> SalesInvoiceLine_PT.Type::Item then
             exit;
 
-        with ValueEntry do begin
-            SetCurrentKey("Document No.");
-            SetRange("Document No.", SalesInvoiceLine_PT."Document No.");
-            SetRange("Document Type", "Document Type"::"Sales Invoice");
-            SetRange("Document Line No.", SalesInvoiceLine_PT."Line No.");
-            SetRange(Adjustment, false);
-            if not FindSet() then
-                exit;
-        end;
+        ValueEntry.SetCurrentKey(ValueEntry."Document No.");
+        ValueEntry.SetRange(ValueEntry."Document No.", SalesInvoiceLine_PT."Document No.");
+        ValueEntry.SetRange(ValueEntry."Document Type", ValueEntry."Document Type"::"Sales Invoice");
+        ValueEntry.SetRange(ValueEntry."Document Line No.", SalesInvoiceLine_PT."Line No.");
+        ValueEntry.SetRange(ValueEntry.Adjustment, false);
+        if not ValueEntry.FindSet() then
+            exit;
+
 
         repeat
             if ItemLedgerEntry.Get(ValueEntry."Item Ledger Entry No.") then
@@ -3027,32 +3027,31 @@ report 5079401 "Sales - Invoice FN"
         TotalAmountInclVAT := 0;
         TotalPaymentDiscountOnVAT := 0;
 
-        with SalesInvoiceLine_LT do begin
-            SetRange("Document No.", SalesInvoiceHeader_PT."No.");
-            if FindSet() then
-                repeat
-                    VATAmountLine.Init();
-                    VATAmountLine."VAT Identifier" := "VAT Identifier";
-                    VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
-                    VATAmountLine."Tax Group Code" := "Tax Group Code";
-                    VATAmountLine."VAT %" := "VAT %";
-                    VATAmountLine."VAT Base" := Amount;
-                    VATAmountLine."Amount Including VAT" := "Amount Including VAT";
-                    VATAmountLine."Line Amount" := "Line Amount";
-                    if "Allow Invoice Disc." then
-                        VATAmountLine."Inv. Disc. Base Amount" := "Line Amount";
-                    VATAmountLine."Invoice Discount Amount" := "Inv. Discount Amount";
-                    VATAmountLine."VAT Clause Code" := "VAT Clause Code";
-                    VATAmountLine.InsertLine();
+        SalesInvoiceLine_LT.SetRange(SalesInvoiceLine_LT."Document No.", SalesInvoiceHeader_PT."No.");
+        if SalesInvoiceLine_LT.FindSet() then
+            repeat
+                VATAmountLine.Init();
+                VATAmountLine."VAT Identifier" := SalesInvoiceLine_LT."VAT Identifier";
+                VATAmountLine."VAT Calculation Type" := SalesInvoiceLine_LT."VAT Calculation Type";
+                VATAmountLine."Tax Group Code" := SalesInvoiceLine_LT."Tax Group Code";
+                VATAmountLine."VAT %" := SalesInvoiceLine_LT."VAT %";
+                VATAmountLine."VAT Base" := SalesInvoiceLine_LT.Amount;
+                VATAmountLine."Amount Including VAT" := SalesInvoiceLine_LT."Amount Including VAT";
+                VATAmountLine."Line Amount" := SalesInvoiceLine_LT."Line Amount";
+                if SalesInvoiceLine_LT."Allow Invoice Disc." then
+                    VATAmountLine."Inv. Disc. Base Amount" := SalesInvoiceLine_LT."Line Amount";
+                VATAmountLine."Invoice Discount Amount" := SalesInvoiceLine_LT."Inv. Discount Amount";
+                VATAmountLine."VAT Clause Code" := SalesInvoiceLine_LT."VAT Clause Code";
+                VATAmountLine.InsertLine();
 
-                    TotalSubTotal += "Line Amount";
-                    TotalInvoiceDiscountAmt -= "Inv. Discount Amount";
-                    TotalAmount += Amount;
-                    TotalAmountVAT += "Amount Including VAT" - Amount;
-                    TotalAmountInclVAT += "Amount Including VAT";
-                    TotalPaymentDiscountOnVAT += -("Line Amount" - "Inv. Discount Amount" - "Amount Including VAT");
-                until Next() = 0;
-        end;
+                TotalSubTotal += SalesInvoiceLine_LT."Line Amount";
+                TotalInvoiceDiscountAmt -= SalesInvoiceLine_LT."Inv. Discount Amount";
+                TotalAmount += SalesInvoiceLine_LT.Amount;
+                TotalAmountVAT += SalesInvoiceLine_LT."Amount Including VAT" - SalesInvoiceLine_LT.Amount;
+                TotalAmountInclVAT += SalesInvoiceLine_LT."Amount Including VAT";
+                TotalPaymentDiscountOnVAT += -(SalesInvoiceLine_LT."Line Amount" - SalesInvoiceLine_LT."Inv. Discount Amount" - SalesInvoiceLine_LT."Amount Including VAT");
+            until SalesInvoiceLine_LT.Next() = 0;
+
         // ... FN TB 02.06.14
     end;
 

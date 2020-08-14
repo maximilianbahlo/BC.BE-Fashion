@@ -2,6 +2,8 @@ report 5079234 "Copy Document Transfer"
 {
     // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "OnPreReport" angepasst
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Copy Document Transfer';
     ProcessingOnly = true;
 

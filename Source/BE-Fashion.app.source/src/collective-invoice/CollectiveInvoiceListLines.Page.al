@@ -2,6 +2,8 @@ page 5407842 "Collective Invoice List Lines"
 {
     // beterna MTH 08.10.2018 Objekt erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Collective Invoice List Lines';
     PageType = List;
     SourceTable = "Collective Invoice List Line";

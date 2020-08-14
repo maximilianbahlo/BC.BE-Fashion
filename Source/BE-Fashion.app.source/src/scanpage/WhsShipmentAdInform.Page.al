@@ -1,5 +1,7 @@
 page 5407519 "Whs. Shipment Ad Inform."
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Whs. Shipment Ad Inform. ';
     DeleteAllowed = false;
     InsertAllowed = false;

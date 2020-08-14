@@ -85,37 +85,36 @@ codeunit 5079438 "Undo Sales Ship. Line Function"
     begin
         // beterna SKe 16.04.2019
         // Fashion Felder auf Item Journal Line füllen
-        with SalesShipmentLine_PT do begin
-            ItemJournalLine_PT."Item Category Code" := "Item Category Code";
-            //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
-            ItemJournalLine_PT.Colour := Colour;
-            ItemJournalLine_PT."Size Run" := "Size Run";
-            ItemJournalLine_PT.Size := Size;
-            ItemJournalLine_PT."Ident Numbers Type" := "Ident Numbers Type";
-            ItemJournalLine_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-            ItemJournalLine_PT."Label Price (LCY)" := "Label Price (LCY)";
-            ItemJournalLine_PT."EAN-Code" := "EAN-Code";
-            ItemJournalLine_PT.Season := Season;
-            ItemJournalLine_PT."Order Season" := "Order Season";
-            ItemJournalLine_PT.Brand := Brand;
-            ItemJournalLine_PT.Division := Division;
-            ItemJournalLine_PT."Main Waregroup" := "Main Waregroup";
-            ItemJournalLine_PT."Source Document No." := "Document No.";
-            ItemJournalLine_PT."Order Type (fix)" := "Order Type (fix)";
-            ItemJournalLine_PT."Order Type (variable)" := "Order Type (variable)";
-            ItemJournalLine_PT.FDim1 := FDim1;
-            ItemJournalLine_PT.FDim2 := FDim2;
-            ItemJournalLine_PT.FDim3 := FDim3;
-            ItemJournalLine_PT.FDim4 := FDim4;
-            ItemJournalLine_PT.FDim5 := FDim5;
-            ItemJournalLine_PT.FDim6 := FDim6;
-            ItemJournalLine_PT.FDim7 := FDim7;
-            ItemJournalLine_PT.FDim8 := FDim8;
-            ItemJournalLine_PT.FDim9 := FDim9;
-            ItemJournalLine_PT.FDim10 := FDim10;
-            Item_LT.Get("No.");
-            ItemJournalLine_PT."VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)";
-        end;
+        ItemJournalLine_PT."Item Category Code" := SalesShipmentLine_PT."Item Category Code";
+        //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        ItemJournalLine_PT.Colour := SalesShipmentLine_PT.Colour;
+        ItemJournalLine_PT."Size Run" := SalesShipmentLine_PT."Size Run";
+        ItemJournalLine_PT.Size := SalesShipmentLine_PT.Size;
+        ItemJournalLine_PT."Ident Numbers Type" := SalesShipmentLine_PT."Ident Numbers Type";
+        ItemJournalLine_PT."Gross Sales Price (LCY)" := SalesShipmentLine_PT."Gross Sales Price (LCY)";
+        ItemJournalLine_PT."Label Price (LCY)" := SalesShipmentLine_PT."Label Price (LCY)";
+        ItemJournalLine_PT."EAN-Code" := SalesShipmentLine_PT."EAN-Code";
+        ItemJournalLine_PT.Season := SalesShipmentLine_PT.Season;
+        ItemJournalLine_PT."Order Season" := SalesShipmentLine_PT."Order Season";
+        ItemJournalLine_PT.Brand := SalesShipmentLine_PT.Brand;
+        ItemJournalLine_PT.Division := SalesShipmentLine_PT.Division;
+        ItemJournalLine_PT."Main Waregroup" := SalesShipmentLine_PT."Main Waregroup";
+        ItemJournalLine_PT."Source Document No." := SalesShipmentLine_PT."Document No.";
+        ItemJournalLine_PT."Order Type (fix)" := SalesShipmentLine_PT."Order Type (fix)";
+        ItemJournalLine_PT."Order Type (variable)" := SalesShipmentLine_PT."Order Type (variable)";
+        ItemJournalLine_PT.FDim1 := SalesShipmentLine_PT.FDim1;
+        ItemJournalLine_PT.FDim2 := SalesShipmentLine_PT.FDim2;
+        ItemJournalLine_PT.FDim3 := SalesShipmentLine_PT.FDim3;
+        ItemJournalLine_PT.FDim4 := SalesShipmentLine_PT.FDim4;
+        ItemJournalLine_PT.FDim5 := SalesShipmentLine_PT.FDim5;
+        ItemJournalLine_PT.FDim6 := SalesShipmentLine_PT.FDim6;
+        ItemJournalLine_PT.FDim7 := SalesShipmentLine_PT.FDim7;
+        ItemJournalLine_PT.FDim8 := SalesShipmentLine_PT.FDim8;
+        ItemJournalLine_PT.FDim9 := SalesShipmentLine_PT.FDim9;
+        ItemJournalLine_PT.FDim10 := SalesShipmentLine_PT.FDim10;
+        Item_LT.Get(SalesShipmentLine_PT."No.");
+        ItemJournalLine_PT."VAT Bus. Posting Gr. (Price)" := Item_LT."VAT Bus. Posting Gr. (Price)";
+
     end;
 
     [Scope('OnPrem')]
@@ -123,10 +122,9 @@ codeunit 5079438 "Undo Sales Ship. Line Function"
     begin
         // beterna SKe 16.04.2019
         // Fashion Felder auf neuer (Storno-) Verkaufslieferzeile füllen
-        with OldSalesShipmentLine_PT do begin
-            NewSalesShipmentLine_PT."Amount (LCY)" := -"Amount (LCY)";
-            NewSalesShipmentLine_PT.Amount := -Amount;
-        end;
+        NewSalesShipmentLine_PT."Amount (LCY)" := -OldSalesShipmentLine_PT."Amount (LCY)";
+        NewSalesShipmentLine_PT.Amount := -OldSalesShipmentLine_PT.Amount;
+
     end;
 }
 

@@ -1,5 +1,7 @@
 page 5232631 "Doc. Commission Lines Archive"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Document Commission Lines Archive';
     Editable = false;
     PageType = List;

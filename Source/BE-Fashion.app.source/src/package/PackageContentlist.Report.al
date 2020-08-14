@@ -8,6 +8,9 @@ report 5079414 "Package Contentlist"
     // beterna ROP 14.06.18 #1141, Anp. Package Header - OnAfterGetRecord()
     // beterna CLI 05.03.19 Code-Isolierung: Anpassung Variable in Trigger "Package Header - OnAfterGetRecord" (COD365 -> COD5079419)
     // beterna OW 01.07.20 #993 Barcodes: Font durch Bild ersetzt, Package Header - OnAfterGetRecord() angepasst
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageContentlist.rdlc';
 

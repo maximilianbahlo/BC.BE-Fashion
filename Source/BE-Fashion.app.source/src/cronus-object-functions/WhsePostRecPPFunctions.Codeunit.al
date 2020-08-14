@@ -24,40 +24,39 @@ codeunit 5138668 "Whse.-Post Rec. PP Functions"
         // Ersetzt COD5766 Whse.-Post Receipt + Pr. Pos.
         IsPosted_P := true;
 
-        with WarehouseReceiptLine_PT do begin
-            if Find() then begin
-                WarehouseReceiptHeader_LT.Get("No.");
-                if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
-                   (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
-                then
-                    Selection_L := StrMenu(ShipShipAndCreateInvoiceLbl, 1)
-                else begin
-                    if not Confirm(PostAndPrintReceiptQst, false) then
-                        exit;
-                    Selection_L := 1;
-                end;
-
-                if Selection_L = 0 then
+        if WarehouseReceiptLine_PT.Find() then begin
+            WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
+            if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
+               (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
+            then
+                Selection_L := StrMenu(ShipShipAndCreateInvoiceLbl, 1)
+            else begin
+                if not Confirm(PostAndPrintReceiptQst, false) then
                     exit;
-                Ship_L := Selection_L in [1, 2];
-                CreateInvoice_L := Selection_L in [2];
-            end; //Fashion IC
+                Selection_L := 1;
+            end;
 
-            WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
-            WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_PT);
-            WhsePostReceiptFN_LC.GetResultMessage();
-
-            Commit();
-
-            PostedWhseRcptHeader_LT.SetRange("Whse. Receipt No.", "No.");
-            PostedWhseRcptHeader_LT.SetRange("Location Code", "Location Code");
-            PostedWhseRcptHeader_LT.FindLast();
-            PostedWhseRcptHeader_LT.SetRange("No.", PostedWhseRcptHeader_LT."No.");
-            Report.Run(Report::"Whse. - Posted Receipt", false, false, PostedWhseRcptHeader_LT);
-            Message(NoOfPostedWhseReceiptsPrintedTxt);
-
-            Clear(WarehouseReceiptLine_PT);
+            if Selection_L = 0 then
+                exit;
+            Ship_L := Selection_L in [1, 2];
+            CreateInvoice_L := Selection_L in [2];
         end;
+        //Fashion IC
+        WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
+        WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_PT);
+        WhsePostReceiptFN_LC.GetResultMessage();
+
+        Commit();
+
+        PostedWhseRcptHeader_LT.SetRange("Whse. Receipt No.", WarehouseReceiptLine_PT."No.");
+        PostedWhseRcptHeader_LT.SetRange("Location Code", WarehouseReceiptLine_PT."Location Code");
+        PostedWhseRcptHeader_LT.FindLast();
+        PostedWhseRcptHeader_LT.SetRange("No.", PostedWhseRcptHeader_LT."No.");
+        Report.Run(Report::"Whse. - Posted Receipt", false, false, PostedWhseRcptHeader_LT);
+        Message(NoOfPostedWhseReceiptsPrintedTxt);
+
+        Clear(WarehouseReceiptLine_PT);
+
     end;
 }
 

@@ -1,5 +1,6 @@
 page 5407776 "Customer Block Reasons"
 {
+    ApplicationArea = All;
     Caption = 'Customer Block Reasons';
     PageType = List;
     SourceTable = "Customer Block Reason";

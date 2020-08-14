@@ -1,5 +1,7 @@
 report 5079354 "Stocktaking Transfer"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stocktaking Transfer';
     ProcessingOnly = true;
 

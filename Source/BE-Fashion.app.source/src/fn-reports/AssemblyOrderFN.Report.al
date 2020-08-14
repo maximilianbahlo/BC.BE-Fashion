@@ -1,5 +1,7 @@
 report 5079443 "Assembly Order FN"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/AssemblyOrderFN.rdlc';
     Caption = 'Assembly Order FN';

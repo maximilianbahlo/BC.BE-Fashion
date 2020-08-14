@@ -1,8 +1,11 @@
+//#pragma implicitwith disable
 page 5138693 "Admeasurement Scale Text"
 {
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
     //                      - Texteditor
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Admeasurement Scale Text';
     PageType = List;
@@ -16,7 +19,7 @@ page 5138693 "Admeasurement Scale Text"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -46,7 +49,7 @@ page 5138693 "Admeasurement Scale Text"
             {
                 ApplicationArea = All;
                 Caption = 'Edit &Text';
-                Tooltip ='Edit &Text';
+                Tooltip = 'Edit &Text';
                 Image = EditLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -57,10 +60,12 @@ page 5138693 "Admeasurement Scale Text"
                 begin
                     // beterna FD 21.06.17
                     CurrPage.Update();
-                    EditTextLines();
+                    Rec.EditTextLines();
                 end;
             }
         }
     }
 }
+
+//#pragma implicitwith restore
 

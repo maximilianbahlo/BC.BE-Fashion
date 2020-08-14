@@ -9,46 +9,37 @@ codeunit 5232615 R_5753_GetSourceDocumentsEH
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnSalesLineOnAfterCreateRcptHeader', '', false, false)]
     local procedure OnSalesLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request")
     var
-        GetSourceDocumentsFunctions_LC: Codeunit "Get Source Documents Functions";
+        GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // beterna CLI 25.10.19
-        GetSourceDocumentsFunctions_LC.OnSalesLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
+        // Fill FN fields on warehouse receipt header with values from sales line
+        GetSourceDocumentsMgt_LC.FillFNFieldsForSalesLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnSalesLineOnAfterCreateShptHeader', '', false, false)]
-    local procedure OnSalesLineOnAfterGetRecordOnAfterCreateShptHeader_FN(var WhseShptHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request"; var OneHeaderCreated: Boolean)
+    local procedure OnSalesLineOnAfterGetRecordOnAfterCreateShptHeader_FN(var WhseShptHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request")
     var
-        GetSourceDocumentsFunctions_LC: Codeunit "Get Source Documents Functions";
+        GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // beterna CLI 25.10.19
-        GetSourceDocumentsFunctions_LC.OnSalesLineOnAfterGetRecordOnAfterCreateShptHeader_FN(WarehouseRequest, WhseShptHeader, WhseHeaderCreated);
-    end;
-
-    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnAfterProcessDocumentLine', '', false, false)]
-    local procedure OnAfterProcessDocumentLine_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; LineCreated: Boolean; RequestType: Option)
-    var
-        GetSourceDocumentsFunctions_LC: Codeunit "Get Source Documents Functions";
-    begin
-        // beterna CLI 25.10.19
-        GetSourceDocumentsFunctions_LC.OnAfterProcessDocumentLine_FN(WarehouseShipmentHeader, RequestType);
+        // Fill FN fields from whse request
+        GetSourceDocumentsMgt_LC.FillFNFieldsFromWhseRequest(WarehouseRequest, WhseShptHeader);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnPurchaseLineOnAfterCreateRcptHeader', '', false, false)]
     local procedure OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; PurchaseHeader: Record "Purchase Header"; WarehouseRequest: Record "Warehouse Request")
     var
-        GetSourceDocumentsFunctions_LC: Codeunit "Get Source Documents Functions";
+        GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // beterna CLI 25.10.19
-        GetSourceDocumentsFunctions_LC.OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
+        // Fill FN fields on warehouse receipt header with values from purchase line
+        GetSourceDocumentsMgt_LC.FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnTransferLineOnAfterCreateRcptHeader', '', false, false)]
     local procedure OnTransferLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; TransferHeader: Record "Transfer Header"; WarehouseRequest: Record "Warehouse Request")
     var
-        GetSourceDocumentsFunctions_LC: Codeunit "Get Source Documents Functions";
+        GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // beterna CLI 25.10.19
-        GetSourceDocumentsFunctions_LC.OnTransferLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
+        // Fill FN fields on warehouse receipt header with values from transfer line
+        GetSourceDocumentsMgt_LC.FillFNFieldsForTransferLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnBeforeWhseShptHeaderInsert', '', false, false)]
@@ -56,9 +47,17 @@ codeunit 5232615 R_5753_GetSourceDocumentsEH
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
     begin
-        // beterna SKe 05.02.2020
-        // var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request"; SalesLine: Record "Sales Line"; TransferLine: Record "Transfer Line"
+        // Fill FN fields in Warehouse Shipment Header
         WhseShpmtHeaderFunctions_LC.FillFNFieldsInWhseShptHeader(WarehouseShipmentHeader, WarehouseRequest, SalesLine, TransferLine);
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnAfterProcessDocumentLine', '', false, false)]
+    local procedure OnAfterProcessDocumentLine_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; LineCreated: Boolean)
+    var
+        GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
+    begin
+        // Sort warehouse document
+        GetSourceDocumentsMgt_LC.SortWhseDoc(WarehouseShipmentHeader, WarehouseRequest);
     end;
 
 }

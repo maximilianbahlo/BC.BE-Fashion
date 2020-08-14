@@ -1,5 +1,7 @@
 page 5079270 "Redistribution Document"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Redistribution Document';
     DataCaptionFields = "No.";
     PageType = Document;

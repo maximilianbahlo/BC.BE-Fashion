@@ -1,5 +1,7 @@
 page 5407661 "Posted Logistic Correction"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Posted Logistic Correction';
     DeleteAllowed = false;
     Editable = false;

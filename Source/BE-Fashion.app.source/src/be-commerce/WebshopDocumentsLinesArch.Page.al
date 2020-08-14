@@ -2,6 +2,8 @@ page 5407589 "Webshop Documents Lines Arch."
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Documents Lines Arch.';
     DeleteAllowed = false;
     InsertAllowed = false;

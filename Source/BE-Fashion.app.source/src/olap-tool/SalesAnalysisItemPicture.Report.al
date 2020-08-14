@@ -5,6 +5,9 @@ report 5407614 "Sales Analysis Item Picture"
     // FN CLI 27.01.16 Ausführungsmodus geändert
     // 
     // BEDAV HW 12.09.16 Results Sales Analysis Item - Picture angepasst
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesAnalysisItemPicture.rdlc';
 

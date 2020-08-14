@@ -6,6 +6,8 @@ page 5079242 "Item Category Tree List"
     //   - Konkreter Datensatz ist identifizierbar über Indentation (D = 0, MW = 1, IC = 2) und Parent Category (Code in der jew. Tabelle)
     //   - Darstellung erfolgt nur über eine globale Variable Description_G
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Goods Hierarchy';
     DeleteAllowed = false;
     InsertAllowed = false;

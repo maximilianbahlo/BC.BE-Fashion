@@ -104,9 +104,8 @@ codeunit 5138728 "Assembly Header Functions"
         // beterna 23.08.2019
         // Übernommen aus TAB900 "Assembly Header" Quantity - OnValidate().
 
-        with AssemblyHeader_PT do
-            if Quantity <> 0 then
-                UpdateUnitCost();
+        if AssemblyHeader_PT.Quantity <> 0 then
+            AssemblyHeader_PT.UpdateUnitCost();
     end;
 
     [Scope('OnPrem')]
@@ -114,12 +113,10 @@ codeunit 5138728 "Assembly Header Functions"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
+        VerifyFashionAttributes_FN(AssemblyHeader_PT, AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Variant Code"));
+        if AssemblyHeader_PT.Quantity <> 0 then
+            AssemblyHeader_PT.UpdateUnitCost();
 
-        with AssemblyHeader_PT do begin
-            VerifyFashionAttributes_FN(AssemblyHeader_PT, FieldNo("Variant Code"));
-            if Quantity <> 0 then
-                UpdateUnitCost();
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -132,13 +129,11 @@ codeunit 5138728 "Assembly Header Functions"
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB900 "Assembly Header" ReplaceLinesFromBOM().
+        NoLinesWerePresent_L := (xAssemblyHeader_PT.Quantity * xAssemblyHeader_PT."Qty. per Unit of Measure" = 0);
+        LinesPresent_L := (AssemblyHeader_PT.Quantity * AssemblyHeader_PT."Qty. per Unit of Measure" <> 0);
+        DeleteLines_L := (AssemblyHeader_PT.Quantity = 0);
+        VariantPresent_L := AssemblyHeader_PT."Variant Code" <> '';
 
-        with AssemblyHeader_PT do begin
-            NoLinesWerePresent_L := (xAssemblyHeader_PT.Quantity * xAssemblyHeader_PT."Qty. per Unit of Measure" = 0);
-            LinesPresent_L := (Quantity * "Qty. per Unit of Measure" <> 0);
-            DeleteLines_L := (Quantity = 0);
-            VariantPresent_L := "Variant Code" <> '';
-        end;
 
         ReturnValue_P := (NoLinesWerePresent_L and LinesPresent_L and VariantPresent_L) or DeleteLines_L;
         IsHandled_P := true;
@@ -149,13 +144,11 @@ codeunit 5138728 "Assembly Header Functions"
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
+        if AssemblyHeader_PT."Variant Code" <> '' then
+            GetEAN_FN(AssemblyHeader_PT);
 
-        with AssemblyHeader_PT do begin
-            if "Variant Code" <> '' then
-                GetEAN_FN(AssemblyHeader_PT);
+        AssemblyHeader_PT.ValidateDates(AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Starting Date"), true);
 
-            ValidateDates(FieldNo("Starting Date"), true);
-        end;
 
         IsHandled_P := true;
     end;
@@ -168,8 +161,7 @@ codeunit 5138728 "Assembly Header Functions"
         // beterna KWE 02.09.2019
         // Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
 
-        with AssemblyHeader_PT do
-            AssemblyLineMgt_LC.UpdateAssemblyLines(AssemblyHeader_PT, xAssemblyHeader_PT, FieldNo("Variant Code"), true, CurrFieldNo_P, CurrFieldNum_P);//BEDAV SF 26.03.15 Montagezeilen aufbauen!!!
+        AssemblyLineMgt_LC.UpdateAssemblyLines(AssemblyHeader_PT, xAssemblyHeader_PT, AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Variant Code"), true, CurrFieldNo_P, CurrFieldNum_P);//BEDAV SF 26.03.15 Montagezeilen aufbauen!!!
 
         IsHandled_P := true;
     end;
@@ -180,8 +172,7 @@ codeunit 5138728 "Assembly Header Functions"
         // beterna KWE 03.09.2019
         // Übernommen aus TAB900 "Assembly Header" Item No. - OnValidate().
 
-        with AssemblyHeader_PT do
-            ValidateDates(FieldNo("Starting Date"), true);
+        AssemblyHeader_PT.ValidateDates(AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Starting Date"), true);
 
         IsHandled_P := true;
     end;
@@ -191,11 +182,9 @@ codeunit 5138728 "Assembly Header Functions"
     begin
         // beterna KWE 03.09.2019
         // Übernommen aus TAB900 "Assemby Header" Item No. - OnValidate().
+        AssemblyHeader_PT."Item No. 2" := Item_PT."No. 2";
+        GetEAN_FN(AssemblyHeader_PT);
 
-        with AssemblyHeader_PT do begin
-            "Item No. 2" := Item_PT."No. 2";
-            GetEAN_FN(AssemblyHeader_PT);
-        end;
     end;
 }
 

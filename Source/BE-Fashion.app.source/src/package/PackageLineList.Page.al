@@ -1,5 +1,7 @@
 page 5232553 "Package Line List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Package Line List';
     Editable = false;
     PageType = List;

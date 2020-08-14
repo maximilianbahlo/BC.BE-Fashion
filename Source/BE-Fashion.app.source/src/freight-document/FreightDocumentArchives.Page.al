@@ -1,5 +1,6 @@
 page 5407855 "Freight Document Archives"
 {
+    ApplicationArea = All;
     Caption = 'Freight Document Archives';
     CardPageID = "Freight Document Archive";
     DeleteAllowed = false;

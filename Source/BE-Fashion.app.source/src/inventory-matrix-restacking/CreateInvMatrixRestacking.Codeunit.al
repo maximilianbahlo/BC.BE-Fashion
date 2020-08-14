@@ -258,7 +258,7 @@ codeunit 5407726 "Create Inv Matrix Restacking"
                 end;
                 i_L += 1;
             until (SizesAssigned_LT.Next() = 0) or (i_L = InventoryMatrix_PT.FieldNo("Field 20"));   //beterna MTH 15.02.17  OR (i_L = 20)
-        
+
         while i_L <= InventoryMatrix_PT.FieldNo("Field 20") do begin
             Matrix_LFR := Matrix_LRR.Field(i_L);
             Matrix_LFR.Value('');
@@ -307,26 +307,24 @@ codeunit 5407726 "Create Inv Matrix Restacking"
         Value_L: Code[20];
     begin
         //RM 07.09.07 von CU 5079330 hierher kompiert und angepasst
-
         //01 BEDAV FL 09.05.2007 BEGIN...
-        with InventoryMatrix_RP do begin
-            InventoryMatrix_LT := InventoryMatrix_RP;
-            Clear(RecordRef_L);
-            SetFilter("Line Type", '<>%1', "Line Type"::Size);
-            if Find('-') then
-                repeat
-                    RecordRef_L.GetTable(InventoryMatrix_RP);
-                    FieldRef_L := RecordRef_L.Field(ColumNo_LP);
-                    Value_L := FieldRef_L.Value();
-                    if Value_L <> '' then begin
-                        InventoryMatrix_RP := InventoryMatrix_LT;
-                        exit(true);
-                    end;
-                until Next() = 0;
+        InventoryMatrix_LT := InventoryMatrix_RP;
+        Clear(RecordRef_L);
+        InventoryMatrix_RP.SetFilter(InventoryMatrix_RP."Line Type", '<>%1', InventoryMatrix_RP."Line Type"::Size);
+        if InventoryMatrix_RP.Find('-') then
+            repeat
+                RecordRef_L.GetTable(InventoryMatrix_RP);
+                FieldRef_L := RecordRef_L.Field(ColumNo_LP);
+                Value_L := FieldRef_L.Value();
+                if Value_L <> '' then begin
+                    InventoryMatrix_RP := InventoryMatrix_LT;
+                    exit(true);
+                end;
+            until InventoryMatrix_RP.Next() = 0;
 
-            InventoryMatrix_RP := InventoryMatrix_LT;
-            exit(false);
-        end;
+        InventoryMatrix_RP := InventoryMatrix_LT;
+        exit(false);
+
         //...BEDAV ENDE
     end;
 }

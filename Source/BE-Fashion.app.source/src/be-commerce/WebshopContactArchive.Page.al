@@ -1,5 +1,7 @@
 page 5407611 "Webshop Contact Archive"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Contact Archive';
     DeleteAllowed = false;
     InsertAllowed = false;

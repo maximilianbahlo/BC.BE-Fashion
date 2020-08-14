@@ -307,40 +307,35 @@ codeunit 5079410 "Item Functions"
     begin
         // beterna KWE 26.07.2019
         // Übernommen aus TAB27
+        ItemLedgerEntry_LT.Reset();
+        ItemLedgerEntry_LT.SetCurrentKey(ItemLedgerEntry_LT."Item No.");
+        ItemLedgerEntry_LT.SetRange(ItemLedgerEntry_LT."Item No.", ItemNo_P);
+        if not ItemLedgerEntry_LT.IsEmpty() then
+            exit(true);
 
-        with ItemLedgerEntry_LT do begin
-            Reset();
-            SetCurrentKey("Item No.");
-            SetRange("Item No.", ItemNo_P);
-            if not IsEmpty() then
-                exit(true);
-        end;
 
-        with ItemJournalLine_LT do begin
-            Reset();
-            SetCurrentKey("Item No.");
-            SetRange("Item No.", ItemNo_P);
-            if not IsEmpty() then
-                exit(true);
-        end;
+        ItemJournalLine_LT.Reset();
+        ItemJournalLine_LT.SetCurrentKey(ItemJournalLine_LT."Item No.");
+        ItemJournalLine_LT.SetRange(ItemJournalLine_LT."Item No.", ItemNo_P);
+        if not ItemJournalLine_LT.IsEmpty() then
+            exit(true);
 
-        with PurchaseLine_LT do begin
-            Reset();
-            SetCurrentKey(Type, "No.");
-            SetRange(Type, Type::Item);
-            SetRange("No.", ItemNo_P);
-            if not IsEmpty() then
-                exit(true);
-        end;
 
-        with SalesLine_LT do begin
-            Reset();
-            SetCurrentKey(Type, "No.");
-            SetRange(Type, Type::Item);
-            SetRange("No.", ItemNo_P);
-            if not IsEmpty() then
-                exit(true);
-        end;
+        PurchaseLine_LT.Reset();
+        PurchaseLine_LT.SetCurrentKey(PurchaseLine_LT.Type, PurchaseLine_LT."No.");
+        PurchaseLine_LT.SetRange(PurchaseLine_LT.Type, PurchaseLine_LT.Type::Item);
+        PurchaseLine_LT.SetRange(PurchaseLine_LT."No.", ItemNo_P);
+        if not PurchaseLine_LT.IsEmpty() then
+            exit(true);
+
+
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey(SalesLine_LT.Type, SalesLine_LT."No.");
+        SalesLine_LT.SetRange(SalesLine_LT.Type, SalesLine_LT.Type::Item);
+        SalesLine_LT.SetRange(SalesLine_LT."No.", ItemNo_P);
+        if not SalesLine_LT.IsEmpty() then
+            exit(true);
+
     end;
 
     [Scope('OnPrem')]
@@ -393,9 +388,9 @@ codeunit 5079410 "Item Functions"
         if CurrFieldNo_P <> 0 then
             if Item_PT.Description <> xItem_PT.Description then
                 CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description)
-        else
-            if (Item_PT.Description <> xItem_PT.Description) and (xItem_PT.Description <> '') then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description);
+            else
+                if (Item_PT.Description <> xItem_PT.Description) and (xItem_PT.Description <> '') then
+                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description);
     end;
 
     [Scope('OnPrem')]
@@ -411,9 +406,9 @@ codeunit 5079410 "Item Functions"
         if CurrFieldNo_P <> 0 then
             if Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No." then
                 CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.")
-        else
-            if (Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No.") and (xItem_PT."Vendor Item No." <> '') then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.");
+            else
+                if (Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No.") and (xItem_PT."Vendor Item No." <> '') then
+                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.");
     end;
 
     [Scope('OnPrem')]
@@ -425,53 +420,51 @@ codeunit 5079410 "Item Functions"
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Ident Numbers Type - OnValidate().
-
-        with Item_PT do begin
-            ItemLedgerEntry_LT.SetCurrentKey("Item No.");
-            ItemLedgerEntry_LT.SetRange("Item No.", "No.");
-            ItemLedgerEntry_LT.SetRange(Open, true);
-            if not ItemLedgerEntry_LT.IsEmpty() then begin
-                if ("Ident Numbers Type" <> xItem_PT."Ident Numbers Type") and
-                   ((xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::Default) or
-                   (xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::EAN))
-                then
-                    Error(OpenEntriesExistForItemErr, "No.", xItem_PT."Ident Numbers Type");
-                if ((xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::"Group Ident") or
-                    (xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::"Single Ident")) and
-                    (("Ident Numbers Type" = "Ident Numbers Type"::EAN) or
-                     ("Ident Numbers Type" = "Ident Numbers Type"::Default))
-                then
-                    Error(OpenEntriesExistForItemErr, "No.", xItem_PT."Ident Numbers Type");
-            end;
-
-            case "Ident Numbers Type" of
-                "Ident Numbers Type"::"Single Ident":
-                    begin
-                        FashSetup_LT.Get();
-                        FashSetup_LT.TestField("Single Ident Allowed");
-                        FashSetup_LT.TestField("Disable Reservation", false);
-                        FashSetup_LT.TestField("Tracking Code Single Ident");
-                        FashSetup_LT.TestField("Single Ident Nos.");
-                        Validate("Item Tracking Code", FashSetup_LT."Tracking Code Single Ident");
-                        Validate("Serial Nos.", FashSetup_LT."Single Ident Nos.");
-                    end;
-                "Ident Numbers Type"::"Group Ident":
-                    begin
-                        FashSetup_LT.Get();
-                        FashSetup_LT.TestField("Tracking Code Group Ident");
-                        FashSetup_LT.TestField("Group Ident Nos.");
-                        Validate("Item Tracking Code", FashSetup_LT."Tracking Code Group Ident");
-                        Validate("Serial Nos.", '');
-                        Validate("Lot Nos.", FashSetup_LT."Group Ident Nos.");
-                    end;
-                "Ident Numbers Type"::EAN, "Ident Numbers Type"::Default:
-                    begin
-                        Validate("Item Tracking Code", '');
-                        Validate("Serial Nos.", '');
-                        Validate("Lot Nos.", '');
-                    end;
-            end;
+        ItemLedgerEntry_LT.SetCurrentKey("Item No.");
+        ItemLedgerEntry_LT.SetRange("Item No.", Item_PT."No.");
+        ItemLedgerEntry_LT.SetRange(Open, true);
+        if not ItemLedgerEntry_LT.IsEmpty() then begin
+            if (Item_PT."Ident Numbers Type" <> xItem_PT."Ident Numbers Type") and
+               ((xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::Default) or
+               (xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::EAN))
+            then
+                Error(OpenEntriesExistForItemErr, Item_PT."No.", xItem_PT."Ident Numbers Type");
+            if ((xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::"Group Ident") or
+                (xItem_PT."Ident Numbers Type" = xItem_PT."Ident Numbers Type"::"Single Ident")) and
+                ((Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::EAN) or
+                 (Item_PT."Ident Numbers Type" = Item_PT."Ident Numbers Type"::Default))
+            then
+                Error(OpenEntriesExistForItemErr, Item_PT."No.", xItem_PT."Ident Numbers Type");
         end;
+
+        case Item_PT."Ident Numbers Type" of
+            Item_PT."Ident Numbers Type"::"Single Ident":
+                begin
+                    FashSetup_LT.Get();
+                    FashSetup_LT.TestField("Single Ident Allowed");
+                    FashSetup_LT.TestField("Disable Reservation", false);
+                    FashSetup_LT.TestField("Tracking Code Single Ident");
+                    FashSetup_LT.TestField("Single Ident Nos.");
+                    Item_PT.Validate(Item_PT."Item Tracking Code", FashSetup_LT."Tracking Code Single Ident");
+                    Item_PT.Validate(Item_PT."Serial Nos.", FashSetup_LT."Single Ident Nos.");
+                end;
+            Item_PT."Ident Numbers Type"::"Group Ident":
+                begin
+                    FashSetup_LT.Get();
+                    FashSetup_LT.TestField("Tracking Code Group Ident");
+                    FashSetup_LT.TestField("Group Ident Nos.");
+                    Item_PT.Validate(Item_PT."Item Tracking Code", FashSetup_LT."Tracking Code Group Ident");
+                    Item_PT.Validate(Item_PT."Serial Nos.", '');
+                    Item_PT.Validate(Item_PT."Lot Nos.", FashSetup_LT."Group Ident Nos.");
+                end;
+            Item_PT."Ident Numbers Type"::EAN, Item_PT."Ident Numbers Type"::Default:
+                begin
+                    Item_PT.Validate(Item_PT."Item Tracking Code", '');
+                    Item_PT.Validate(Item_PT."Serial Nos.", '');
+                    Item_PT.Validate(Item_PT."Lot Nos.", '');
+                end;
+        end;
+
     end;
 
     [Scope('OnPrem')]
@@ -499,9 +492,9 @@ codeunit 5079410 "Item Functions"
         if CurrFieldNo_P <> 0 then
             if Item_PT.Brand <> xItem_PT.Brand then
                 CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand)
-        else
-            if (Item_PT.Brand <> xItem_PT.Brand) and (xItem_PT.Brand <> '') then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand);
+            else
+                if (Item_PT.Brand <> xItem_PT.Brand) and (xItem_PT.Brand <> '') then
+                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand);
     end;
 
     [Scope('OnPrem')]
@@ -530,97 +523,89 @@ codeunit 5079410 "Item Functions"
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 DeleteRelatedData()
+        OverSize_LT.Reset();
+        OverSize_LT.SetRange("Item No.", Item_PT."No.");
+        OverSize_LT.DeleteAll();
 
-        with Item_PT do begin
-            OverSize_LT.Reset();
-            OverSize_LT.SetRange("Item No.", "No.");
-            OverSize_LT.DeleteAll();
+        SizeRuns_LT.Reset();
+        SizeRuns_LT.SetRange("Item No.", Item_PT."No.");
+        SizeRuns_LT.DeleteAll();
+        // BEDAV USC 26.10.15...
+        ColoursAssigned_LT.Reset();
+        ColoursAssigned_LT.SetRange("Item No.", Item_PT."No.");
+        ColoursAssigned_LT.DeleteAll();
 
-            SizeRuns_LT.Reset();
-            SizeRuns_LT.SetRange("Item No.", "No.");
-            SizeRuns_LT.DeleteAll();
+        VendorColoursAssigned_LT.Reset();
+        VendorColoursAssigned_LT.SetRange("Item No.", Item_PT."No.");
+        VendorColoursAssigned_LT.DeleteAll();
+        // ...BEDAV USC 26.10.15
+        Lots_LT.Reset();
+        Lots_LT.SetRange("Item No.", Item_PT."No.");
+        Lots_LT.DeleteAll(true);
 
-            // BEDAV USC 26.10.15...
-            ColoursAssigned_LT.Reset();
-            ColoursAssigned_LT.SetRange("Item No.", "No.");
-            ColoursAssigned_LT.DeleteAll();
+        EAN_LT.Reset();
+        EAN_LT.SetCurrentKey("Item No.");
+        EAN_LT.SetRange("Item No.", Item_PT."No.");
+        EAN_LT.DeleteAll(true);
 
-            VendorColoursAssigned_LT.Reset();
-            VendorColoursAssigned_LT.SetRange("Item No.", "No.");
-            VendorColoursAssigned_LT.DeleteAll();
-            // ...BEDAV USC 26.10.15
+        PriceManagementDetailLine_LT.Reset();
+        PriceManagementDetailLine_LT.SetCurrentKey("Item No.");
+        PriceManagementDetailLine_LT.SetRange("Item No.", Item_PT."No.");
+        PriceManagementDetailLine_LT.DeleteAll();
 
-            Lots_LT.Reset();
-            Lots_LT.SetRange("Item No.", "No.");
-            Lots_LT.DeleteAll(true);
+        RetailAction_LT.Reset();
+        RetailAction_LT.SetCurrentKey("Item No.");
+        RetailAction_LT.SetRange("Item No.", Item_PT."No.");
+        RetailAction_LT.DeleteAll();
 
-            EAN_LT.Reset();
-            EAN_LT.SetCurrentKey("Item No.");
-            EAN_LT.SetRange("Item No.", "No.");
-            EAN_LT.DeleteAll(true);
+        ItemBonusEntries_LT.Reset();
+        ItemBonusEntries_LT.SetRange("Item No.", Item_PT."No.");
+        ItemBonusEntries_LT.DeleteAll();
 
-            PriceManagementDetailLine_LT.Reset();
-            PriceManagementDetailLine_LT.SetCurrentKey("Item No.");
-            PriceManagementDetailLine_LT.SetRange("Item No.", "No.");
-            PriceManagementDetailLine_LT.DeleteAll();
+        KeepInStock_LT.Reset();
+        KeepInStock_LT.SetCurrentKey("Item No.");
+        KeepInStock_LT.SetRange("Item No.", Item_PT."No.");
+        KeepInStock_LT.DeleteAll();
+        // Fashion PDM...
+        // Fashion FDOC ...
+        RecRef_LRR.GetTable(Item_PT);
+        FashionDocumentMgt_LC.SetCalledFromItemDelete(true);
+        //BEDAV DAN 06.12.16
+        FashionDocumentMgt_LC.RemoveDocumentsforRec(RecRef_LRR, false);
+        // ...Fashion FDOC
+        Calculation_LT.Reset();
+        Calculation_LT.SetCurrentKey("Item No.");
+        Calculation_LT.SetRange("Item No.", Item_PT."No.");
+        Calculation_LT.DeleteAll();
 
-            RetailAction_LT.Reset();
-            RetailAction_LT.SetCurrentKey("Item No.");
-            RetailAction_LT.SetRange("Item No.", "No.");
-            RetailAction_LT.DeleteAll();
+        Properties_LT.Reset();
+        Properties_LT.SetRange("Item No.", Item_PT."No.");
+        Properties_LT.DeleteAll();
 
-            ItemBonusEntries_LT.Reset();
-            ItemBonusEntries_LT.SetRange("Item No.", "No.");
-            ItemBonusEntries_LT.DeleteAll();
+        ProcessChainHeader_LT.Reset();
+        ProcessChainHeader_LT.SetRange("Item No.", Item_PT."No.");
+        ProcessChainHeader_LT.DeleteAll(true);
 
-            KeepInStock_LT.Reset();
-            KeepInStock_LT.SetCurrentKey("Item No.");
-            KeepInStock_LT.SetRange("Item No.", "No.");
-            KeepInStock_LT.DeleteAll();
+        AdmeasScales_LT.Reset();
+        AdmeasScales_LT.SetRange("Item No.", Item_PT."No.");
+        AdmeasScales_LT.DeleteAll();
 
-            // Fashion PDM...
-            // Fashion FDOC ...
-            RecRef_LRR.GetTable(Item_PT);
-            FashionDocumentMgt_LC.SetCalledFromItemDelete(true);  //BEDAV DAN 06.12.16
-            FashionDocumentMgt_LC.RemoveDocumentsforRec(RecRef_LRR, false);
-            // ...Fashion FDOC
+        AdmeaDevel_LT.Reset();
+        AdmeaDevel_LT.SetRange("Item No.", Item_PT."No.");
+        AdmeaDevel_LT.DeleteAll();
+        // ...Fashion PDM
+        // Fashion TB...
+        RecRef_LRR.GetTable(Item_PT);
+        FashionExtendedTextMgt_LC.TraceRecordDelete(RecRef_LRR);
+        // ...Fashion TB
+        SeasonColour_LT.Reset();
+        SeasonColour_LT.SetRange("Item No.", Item_PT."No.");
+        SeasonColour_LT.DeleteAll();
+        // beterna DAN 11.08.17
+        WashingLabelsassigned_LT.Reset();
+        WashingLabelsassigned_LT.SetRange("Item No.", Item_PT."No.");
+        WashingLabelsassigned_LT.DeleteAll();
 
-            Calculation_LT.Reset();
-            Calculation_LT.SetCurrentKey("Item No.");
-            Calculation_LT.SetRange("Item No.", "No.");
-            Calculation_LT.DeleteAll();
-
-            Properties_LT.Reset();
-            Properties_LT.SetRange("Item No.", "No.");
-            Properties_LT.DeleteAll();
-
-            ProcessChainHeader_LT.Reset();
-            ProcessChainHeader_LT.SetRange("Item No.", "No.");
-            ProcessChainHeader_LT.DeleteAll(true);
-
-            AdmeasScales_LT.Reset();
-            AdmeasScales_LT.SetRange("Item No.", "No.");
-            AdmeasScales_LT.DeleteAll();
-
-            AdmeaDevel_LT.Reset();
-            AdmeaDevel_LT.SetRange("Item No.", "No.");
-            AdmeaDevel_LT.DeleteAll();
-            // ...Fashion PDM
-
-            // Fashion TB...
-            RecRef_LRR.GetTable(Item_PT);
-            FashionExtendedTextMgt_LC.TraceRecordDelete(RecRef_LRR);
-            // ...Fashion TB
-
-            SeasonColour_LT.Reset();
-            SeasonColour_LT.SetRange("Item No.", "No.");
-            SeasonColour_LT.DeleteAll();
-
-            // beterna DAN 11.08.17
-            WashingLabelsassigned_LT.Reset();
-            WashingLabelsassigned_LT.SetRange("Item No.", "No.");
-            WashingLabelsassigned_LT.DeleteAll();
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -873,16 +858,15 @@ codeunit 5079410 "Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Purchase Type - OnValidate().
 
-        with Item_PT do
-            if "Purchase Type" <> xItem_PT."Purchase Type" then begin
-                PurchReceiptLine_LT.Reset();
-                PurchReceiptLine_LT.SetCurrentKey("No.", Type);
-                PurchReceiptLine_LT.SetRange(Type, PurchReceiptLine_LT.Type::Item);
-                PurchReceiptLine_LT.SetRange("No.", "No.");
-                PurchReceiptLine_LT.SetFilter("Qty. Rcd. Not Invoiced", '<>0');
-                if not PurchReceiptLine_LT.IsEmpty() then
-                    Error(ChangePurchaseTypeNotAllowedErr);
-            end;
+        if Item_PT."Purchase Type" <> xItem_PT."Purchase Type" then begin
+            PurchReceiptLine_LT.Reset();
+            PurchReceiptLine_LT.SetCurrentKey("No.", Type);
+            PurchReceiptLine_LT.SetRange(Type, PurchReceiptLine_LT.Type::Item);
+            PurchReceiptLine_LT.SetRange("No.", Item_PT."No.");
+            PurchReceiptLine_LT.SetFilter("Qty. Rcd. Not Invoiced", '<>0');
+            if not PurchReceiptLine_LT.IsEmpty() then
+                Error(ChangePurchaseTypeNotAllowedErr);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -892,11 +876,10 @@ codeunit 5079410 "Item Functions"
         // Übernommen aus TAB27 Ingredient - OnValidate().
 
         // beterna MTH 11.09.18...
-        with Item_PT do
-            if Ingredient then
-                "Providing Unit of Measure" := "Base Unit of Measure"
-            else
-                "Providing Unit of Measure" := '';
+        if Item_PT.Ingredient then
+            Item_PT."Providing Unit of Measure" := Item_PT."Base Unit of Measure"
+        else
+            Item_PT."Providing Unit of Measure" := '';
         // ...beterna MTH 11.09.18
     end;
 
@@ -908,14 +891,12 @@ codeunit 5079410 "Item Functions"
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Depository Item - OnValidate().
+        if ItemFunctions_LC.CheckTransactionData_FN(Item_PT."No.") then
+            Error(DocumentPostingsAlreadyExistForItemErr, Item_PT."No.");
 
-        with Item_PT do begin
-            if ItemFunctions_LC.CheckTransactionData_FN("No.") then
-                Error(DocumentPostingsAlreadyExistForItemErr, "No.");
+        if Item_PT."Depository Item" then
+            Item_PT."Purchase Type" := Item_PT."Purchase Type"::"Consigned Goods"
 
-            if "Depository Item" then
-                "Purchase Type" := "Purchase Type"::"Consigned Goods"
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -927,11 +908,10 @@ codeunit 5079410 "Item Functions"
         // Übernommen aus TAB27 No Check Unit Cost necessary - OnValidate().
 
         // beterna SFI 08.06.18 ...
-        with Item_PT do
-            if "No Check Unit Cost necessary" and (CurrFieldNo_P = FieldNo("No Check Unit Cost necessary")) then
-                if not Confirm(PostWithoutUnitCostQst, false, "No.") then
-                    Validate("No Check Unit Cost necessary", false);
-            // ... beterna SFI 08.06.18
+        if Item_PT."No Check Unit Cost necessary" and (CurrFieldNo_P = Item_PT.FieldNo(Item_PT."No Check Unit Cost necessary")) then
+            if not Confirm(PostWithoutUnitCostQst, false, Item_PT."No.") then
+                Item_PT.Validate(Item_PT."No Check Unit Cost necessary", false);
+        // ... beterna SFI 08.06.18
     end;
 
     [Scope('OnPrem')]
@@ -942,15 +922,13 @@ codeunit 5079410 "Item Functions"
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Webshop Item - OnValidate().
-
         // Fashion BE.Commerce...
-        with Item_PT do begin
-            Clear(WebshopMgt_LC);
-            WebshopMgt_LC.UpdateItemFieldsOnWebshopAssigned(Item_PT, FieldCaption("Webshop Item"));
+        Clear(WebshopMgt_LC);
+        WebshopMgt_LC.UpdateItemFieldsOnWebshopAssigned(Item_PT, Item_PT.FieldCaption(Item_PT."Webshop Item"));
 
-            Clear(WebshopItemSelectionMgt_LC);
-            WebshopItemSelectionMgt_LC.StartCalculateWebshopItem(Item_PT, CurrFieldNo_P <> 0);
-        end;
+        Clear(WebshopItemSelectionMgt_LC);
+        WebshopItemSelectionMgt_LC.StartCalculateWebshopItem(Item_PT, CurrFieldNo_P <> 0);
+
         // ...Fashion BE.Commerce
     end;
 
@@ -979,77 +957,72 @@ codeunit 5079410 "Item Functions"
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Item Category Code - OnValidate().
+        if (Item_PT."Item Category Code" <> xItem_PT."Item Category Code")
+            or (xItem_PT."Item Category Code" = '') then
+            if ItemCategory_LT.Get(Item_PT."Item Category Code") then begin
 
-        with Item_PT do begin
-            if ("Item Category Code" <> xItem_PT."Item Category Code")
-              or (xItem_PT."Item Category Code" = '')
-            then
-                if ItemCategory_LT.Get("Item Category Code") then begin
-
-                    FashionSetup_LT.Get();
-                    if (FashionSetup_LT."Item Numbering" = FashionSetup_LT."Item Numbering"::"Item Category") and ("No. Series" <> '') then
-                        TestField("No. Series", ItemCategory_LT."Def. No. Series");
-
-                    // KONSI BEDAV CZ 12.02.16 ...
-                    ConsignmentMgt_LC.ChangePostingGroupsForItemConsignment(Item_PT, true);
-                    // ...KONSI BEDAV CZ 12.02.16
-
-                    Validate("Ident Numbers Type", ItemCategory_LT."Def. Ident No. Type");
-                    FashionSetup_LT.Get();
-                    if FashionSetup_LT."Division used" then
-                        ItemCategory_LT.TestField(Division);
-                    if FashionSetup_LT."Main Waregroups used" then
-                        ItemCategory_LT.TestField("Main Waregroup");
-                    Division := ItemCategory_LT.Division;
-                    "Main Waregroup" := ItemCategory_LT."Main Waregroup";
-                    if "VAT Bus. Posting Gr. (Price)" = '' then begin
-                        ItemCategory_LT.TestField("Def. VAT Bus. PostingGr.(Pr.)");
-                        Validate("VAT Bus. Posting Gr. (Price)", ItemCategory_LT."Def. VAT Bus. PostingGr.(Pr.)");
-                    end;
+                FashionSetup_LT.Get();
+                if (FashionSetup_LT."Item Numbering" = FashionSetup_LT."Item Numbering"::"Item Category") and (Item_PT."No. Series" <> '') then
+                    Item_PT.TestField(Item_PT."No. Series", ItemCategory_LT."Def. No. Series");
+                // KONSI BEDAV CZ 12.02.16 ...
+                ConsignmentMgt_LC.ChangePostingGroupsForItemConsignment(Item_PT, true);
+                // ...KONSI BEDAV CZ 12.02.16
+                Item_PT.Validate(Item_PT."Ident Numbers Type", ItemCategory_LT."Def. Ident No. Type");
+                FashionSetup_LT.Get();
+                if FashionSetup_LT."Division used" then
+                    ItemCategory_LT.TestField(Division);
+                if FashionSetup_LT."Main Waregroups used" then
+                    ItemCategory_LT.TestField("Main Waregroup");
+                Item_PT.Division := ItemCategory_LT.Division;
+                Item_PT."Main Waregroup" := ItemCategory_LT."Main Waregroup";
+                if Item_PT."VAT Bus. Posting Gr. (Price)" = '' then begin
+                    ItemCategory_LT.TestField("Def. VAT Bus. PostingGr.(Pr.)");
+                    Item_PT.Validate(Item_PT."VAT Bus. Posting Gr. (Price)", ItemCategory_LT."Def. VAT Bus. PostingGr.(Pr.)");
                 end;
+            end;
 
-            if ("Item Category Code" <> xItem_PT."Item Category Code") and ("Item Category Code" <> '') then begin
-                DefaultDimensionCategory_LT.SetRange("Table ID", Database::"Item Category");
-                DefaultDimensionCategory_LT.SetRange("No.", "Item Category Code");
-                if DefaultDimensionCategory_LT.Find('-') then
-                    repeat
-                        DefaultDimensionItem_LT.Init();
-                        DefaultDimensionItem_LT."Table ID" := Database::Item;
-                        DefaultDimensionItem_LT."No." := "No.";
-                        DefaultDimensionItem_LT."Dimension Code" := DefaultDimensionCategory_LT."Dimension Code";
-                        DefaultDimensionItem_LT."Dimension Value Code" := DefaultDimensionCategory_LT."Dimension Value Code";
-                        DefaultDimensionItem_LT."Value Posting" := DefaultDimensionCategory_LT."Value Posting";
-                        if DefaultDimensionItem_LT.Insert() then begin
-                            // beterna USC 25.04.2017 (#900)...
-                            GLSetup_LT.Get();
-                            if GLSetup_LT."Global Dimension 1 Code" = DefaultDimensionItem_LT."Dimension Code" then
-                                "Global Dimension 1 Code" := DefaultDimensionItem_LT."Dimension Value Code";
-                            if GLSetup_LT."Global Dimension 2 Code" = DefaultDimensionItem_LT."Dimension Code" then
-                                "Global Dimension 2 Code" := DefaultDimensionItem_LT."Dimension Value Code";
-                        end;
-                    // ...beterna USC 25.04.2017
-                    until DefaultDimensionCategory_LT.Next() = 0;
-            end;
-            if "Base Unit of Measure" = '' then
-                if ItemCategory_LT.Get("Item Category Code") then
-                    if ItemCategory_LT."Base Unit of Measure" <> '' then begin
-                        if not UnitOfMeasure_LT.Get("No.", ItemCategory_LT."Base Unit of Measure") then begin
-                            UnitOfMeasure_LT.Init();
-                            UnitOfMeasure_LT."Item No." := "No.";
-                            UnitOfMeasure_LT.Code := ItemCategory_LT."Base Unit of Measure";
-                            UnitOfMeasure_LT."Qty. per Unit of Measure" := ItemCategory_LT."Quantity per Unit Of Measure";
-                            UnitOfMeasure_LT.Insert();
-                        end;
-                        Validate("Base Unit of Measure", UnitOfMeasure_LT.Code);
+        if (Item_PT."Item Category Code" <> xItem_PT."Item Category Code") and (Item_PT."Item Category Code" <> '') then begin
+            DefaultDimensionCategory_LT.SetRange("Table ID", Database::"Item Category");
+            DefaultDimensionCategory_LT.SetRange("No.", Item_PT."Item Category Code");
+            if DefaultDimensionCategory_LT.Find('-') then
+                repeat
+                    DefaultDimensionItem_LT.Init();
+                    DefaultDimensionItem_LT."Table ID" := Database::Item;
+                    DefaultDimensionItem_LT."No." := Item_PT."No.";
+                    DefaultDimensionItem_LT."Dimension Code" := DefaultDimensionCategory_LT."Dimension Code";
+                    DefaultDimensionItem_LT."Dimension Value Code" := DefaultDimensionCategory_LT."Dimension Value Code";
+                    DefaultDimensionItem_LT."Value Posting" := DefaultDimensionCategory_LT."Value Posting";
+                    if DefaultDimensionItem_LT.Insert() then begin
+                        // beterna USC 25.04.2017 (#900)...
+                        GLSetup_LT.Get();
+                        if GLSetup_LT."Global Dimension 1 Code" = DefaultDimensionItem_LT."Dimension Code" then
+                            Item_PT."Global Dimension 1 Code" := DefaultDimensionItem_LT."Dimension Value Code";
+                        if GLSetup_LT."Global Dimension 2 Code" = DefaultDimensionItem_LT."Dimension Code" then
+                            Item_PT."Global Dimension 2 Code" := DefaultDimensionItem_LT."Dimension Value Code";
                     end;
-            // Correction
-            if ("Item Category Code" <> xItem_PT."Item Category Code") and (xItem_PT."Item Category Code" <> '')
-            then begin
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, FieldNo("Item Category Code"), xItem_PT."Item Category Code", "Item Category Code");
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, FieldNo("Main Waregroup"), xItem_PT."Main Waregroup", "Main Waregroup");
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, FieldNo(Division), xItem_PT.Division, Division);
-            end;
+                // ...beterna USC 25.04.2017
+                until DefaultDimensionCategory_LT.Next() = 0;
         end;
+        if Item_PT."Base Unit of Measure" = '' then
+            if ItemCategory_LT.Get(Item_PT."Item Category Code") then
+                if ItemCategory_LT."Base Unit of Measure" <> '' then begin
+                    if not UnitOfMeasure_LT.Get(Item_PT."No.", ItemCategory_LT."Base Unit of Measure") then begin
+                        UnitOfMeasure_LT.Init();
+                        UnitOfMeasure_LT."Item No." := Item_PT."No.";
+                        UnitOfMeasure_LT.Code := ItemCategory_LT."Base Unit of Measure";
+                        UnitOfMeasure_LT."Qty. per Unit of Measure" := ItemCategory_LT."Quantity per Unit Of Measure";
+                        UnitOfMeasure_LT.Insert();
+                    end;
+                    Item_PT.Validate(Item_PT."Base Unit of Measure", UnitOfMeasure_LT.Code);
+                end;
+        // Correction
+        if (Item_PT."Item Category Code" <> xItem_PT."Item Category Code") and (xItem_PT."Item Category Code" <> '')
+        then begin
+            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Item_PT."Item Category Code"), xItem_PT."Item Category Code", Item_PT."Item Category Code");
+            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Item_PT."Main Waregroup"), xItem_PT."Main Waregroup", Item_PT."Main Waregroup");
+            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Item_PT.Division), xItem_PT.Division, Item_PT.Division);
+        end;
+
     end;
 
     [Scope('OnPrem')]
@@ -1060,19 +1033,15 @@ codeunit 5079410 "Item Functions"
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Vendor No. - OnValidate().
-
         // Fashion Correction..
-        with Item_PT do begin
-            if (xItem_PT."Vendor No." <> "Vendor No.") and
-             ("Vendor No." <> '')
-            then
-                // KONSI BEDAV CZ 12.02.16
-                if Vendor_LT.Get("Vendor No.") then
-                    Validate("Retail Consigment Type", Vendor_LT."Retail Consigment Type");
+        if (xItem_PT."Vendor No." <> Item_PT."Vendor No.") and (Item_PT."Vendor No." <> '') then
+            // KONSI BEDAV CZ 12.02.16
+            if Vendor_LT.Get(Item_PT."Vendor No.") then
+                Item_PT.Validate(Item_PT."Retail Consigment Type", Vendor_LT."Retail Consigment Type");
 
-            if ("Vendor No." <> xItem_PT."Vendor No.") and (xItem_PT."Vendor No." <> '') then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, FieldNo("Vendor No."), xItem_PT."Vendor No.", "Vendor No.");
-        end;
+        if (Item_PT."Vendor No." <> xItem_PT."Vendor No.") and (xItem_PT."Vendor No." <> '') then
+            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Item_PT."Vendor No."), xItem_PT."Vendor No.", Item_PT."Vendor No.");
+
     end;
 
     [Scope('OnPrem')]
@@ -1081,15 +1050,13 @@ codeunit 5079410 "Item Functions"
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Base Unit of Measure - OnValidate().
 
-        with Item_PT do
-            if "Base Unit of Measure" <> xItem_PT."Base Unit of Measure" then begin
-                TestNoOpenEntriesExist(FieldCaption("Base Unit of Measure"));
-
-                // beterna MTH 11.09.18...
-                if Ingredient then
-                    "Providing Unit of Measure" := "Base Unit of Measure";
-                // ...beterna MTH 11.09.18
-            end;
+        if Item_PT."Base Unit of Measure" <> xItem_PT."Base Unit of Measure" then begin
+            Item_PT.TestNoOpenEntriesExist(Item_PT.FieldCaption(Item_PT."Base Unit of Measure"));
+            // beterna MTH 11.09.18...
+            if Item_PT.Ingredient then
+                Item_PT."Providing Unit of Measure" := Item_PT."Base Unit of Measure";
+            // ...beterna MTH 11.09.18
+        end;
     end;
 }
 

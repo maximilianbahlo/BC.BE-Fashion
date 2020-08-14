@@ -2,6 +2,8 @@ page 5079207 "Size Run Card"
 {
     // FN ROP 25.06.18 #1139, Action Ländergrößen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Size Run Card';
     PageType = ListPlus;
     SourceTable = "Size Runs Total";

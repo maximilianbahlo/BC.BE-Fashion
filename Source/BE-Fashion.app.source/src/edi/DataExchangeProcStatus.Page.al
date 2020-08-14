@@ -1,5 +1,7 @@
 page 5232555 "Data Exchange Proc. Status"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Data Exchange Proc. Status';
     DeleteAllowed = false;
     InsertAllowed = false;

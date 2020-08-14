@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138693 "Admeas. Prod. Development Line"
 {
     // BEDAV bg LT 06.11.14
@@ -625,8 +626,10 @@ table 5138693 "Admeas. Prod. Development Line"
             //BEDAV LT 06.11.14...
             //FieldRef_L.VALUE := '';
             FieldRef_L.Value := 0;
-            //...BEDAV bg LT 06.11.14
+        //...BEDAV bg LT 06.11.14
         RecRef_L.SetTable(AdmeasureLine_P);
     end;
 }
+
+//#pragma implicitwith restore
 

@@ -3,6 +3,7 @@ page 5407568 "Webshop Event Journal"
     // BE.Commerce
     // BEDAV SF 16.02.16 markierte DS als geprüft setzen
 
+    ApplicationArea = All;
     Caption = 'Webshop Event Journal';
     PageType = List;
     SourceTable = "Webshop Event Journal";

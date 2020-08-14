@@ -1,7 +1,8 @@
 page 5232638 "Advanced Text Mgt."
 {
     // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard
-
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Text Management';
     DataCaptionExpression = Caption();
     PageType = ListPlus;

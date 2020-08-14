@@ -1,5 +1,7 @@
 page 5407668 "Sanction Template Card"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sanction Template Card';
     SourceTable = "Sanction Template Header";
 

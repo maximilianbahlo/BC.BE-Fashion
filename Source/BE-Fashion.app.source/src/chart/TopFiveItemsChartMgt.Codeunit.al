@@ -19,16 +19,15 @@ codeunit 5407510 "Top Five Items Chart Mgt."
         ItemDescription: array[11] of Text[50];
         SalesLCY: array[11] of Decimal;
     begin
-        with BusChartBuf_PT do begin
-            Initialize();
-            AddMeasure(SalesLCYYCaptionTxt, 1, "Data Type"::Decimal, "Chart Type"::Pie);
-            SetXAxis(ItemXCaptionTxt, "Data Type"::String);
-            CalcTopFiveSalesItems(ItemDescription, SalesLCY);
-            for ColumnIndex := 1 to 6 do begin
-                AddColumn(ItemDescription[ColumnIndex]);
-                SetValueByIndex(0, ColumnIndex - 1, SalesLCY[ColumnIndex]);
-            end;
+        BusChartBuf_PT.Initialize();
+        BusChartBuf_PT.AddMeasure(SalesLCYYCaptionTxt, 1, BusChartBuf_PT."Data Type"::Decimal, BusChartBuf_PT."Chart Type"::Pie);
+        BusChartBuf_PT.SetXAxis(ItemXCaptionTxt, BusChartBuf_PT."Data Type"::String);
+        CalcTopFiveSalesItems(ItemDescription, SalesLCY);
+        for ColumnIndex := 1 to 6 do begin
+            BusChartBuf_PT.AddColumn(ItemDescription[ColumnIndex]);
+            BusChartBuf_PT.SetValueByIndex(0, ColumnIndex - 1, SalesLCY[ColumnIndex]);
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -54,19 +53,18 @@ codeunit 5407510 "Top Five Items Chart Mgt."
         Item_LT.CalcFields("Sales (LCY)");
         Item_LT.SetCurrentKey("Sales (LCY)");
         Item_LT.Ascending(false);
-        with Item_LT do begin
-            if Find('-') then
-                repeat
-                    // Return Sales (LCY) for top 5 items, and as 6th measure - the sum of Sales (LCY) for all other items
-                    if ColumnIndex_L <= 5 then begin
-                        ItemDescription_P[ColumnIndex_L] := Description;
-                        SalesLCY_P[ColumnIndex_L] := "Sales (LCY)";
-                    end else
-                        SalesLCY_P[6] += "Sales (LCY)";
-                    ColumnIndex_L := ColumnIndex_L + 1;
-                until Next() = 0;
-            ItemDescription_P[6] := AllOtherItemsTxt;
-        end;
+        if Item_LT.Find('-') then
+            repeat
+                // Return Sales (LCY) for top 5 items, and as 6th measure - the sum of Sales (LCY) for all other items
+                if ColumnIndex_L <= 5 then begin
+                    ItemDescription_P[ColumnIndex_L] := Item_LT.Description;
+                    SalesLCY_P[ColumnIndex_L] := Item_LT."Sales (LCY)";
+                end else
+                    SalesLCY_P[6] += Item_LT."Sales (LCY)";
+                ColumnIndex_L := ColumnIndex_L + 1;
+            until Item_LT.Next() = 0;
+        ItemDescription_P[6] := AllOtherItemsTxt;
+
     end;
 
     local procedure DrillDownItems(DrillDownName_P: Text[50])
@@ -98,15 +96,14 @@ codeunit 5407510 "Top Five Items Chart Mgt."
         Item_LT.CalcFields("Sales (LCY)");
         Item_LT.SetCurrentKey("Sales (LCY)");
         Item_LT.Ascending(false);
-        with Item_LT do
-            if Find('-') then
-                repeat
-                    if ItemCounter_L = 1 then
-                        FilterToExcludeTopFiveItems_L := StrSubstNo('<>%1', "No.")
-                    else
-                        FilterToExcludeTopFiveItems_L += StrSubstNo('&<>%1', "No.");
-                    ItemCounter_L := ItemCounter_L + 1;
-                until (Next() = 0) or (ItemCounter_L = 6);
+        if Item_LT.Find('-') then
+            repeat
+                if ItemCounter_L = 1 then
+                    FilterToExcludeTopFiveItems_L := StrSubstNo('<>%1', Item_LT."No.")
+                else
+                    FilterToExcludeTopFiveItems_L += StrSubstNo('&<>%1', Item_LT."No.");
+                ItemCounter_L := ItemCounter_L + 1;
+            until (Item_LT.Next() = 0) or (ItemCounter_L = 6);
         exit(FilterToExcludeTopFiveItems_L);
     end;
 }

@@ -1,5 +1,7 @@
 page 5079397 "Price List Whole Sale"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price List Whole Sale';
     PageType = Document;
     SourceTable = "Price List Whole Sale";

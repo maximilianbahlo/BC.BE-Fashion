@@ -1,5 +1,7 @@
 report 5079284 "NOS Proposal Fillment"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'NOS Proposal Fillment';
     ProcessingOnly = true;
 

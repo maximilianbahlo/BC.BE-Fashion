@@ -2,6 +2,7 @@ page 5407591 "Webshop Payment IDs"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Payment IDs';
     PageType = List;
     SourceTable = "Webshop Payment ID";

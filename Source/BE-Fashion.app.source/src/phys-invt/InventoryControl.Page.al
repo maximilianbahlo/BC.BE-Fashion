@@ -1,5 +1,7 @@
 page 5407533 "Inventory Control"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Inventory Control';
     PageType = Worksheet;
     SourceTable = "Inventory Control";

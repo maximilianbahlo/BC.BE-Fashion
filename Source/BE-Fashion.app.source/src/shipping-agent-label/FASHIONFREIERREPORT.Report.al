@@ -1,5 +1,7 @@
 report 5079461 "FASHION FREIER Report 1"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'FASHION FREIER Report 1';
     ProcessingOnly = true;
 

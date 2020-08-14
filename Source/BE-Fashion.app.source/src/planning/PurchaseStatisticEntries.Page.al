@@ -1,5 +1,7 @@
 page 5138636 "Purchase Statistic Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Purchase Statistic Entries';
     Editable = false;
     PageType = List;

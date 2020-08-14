@@ -1,5 +1,7 @@
 page 5407770 "EDI Export"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Export';
     DeleteAllowed = false;
     InsertAllowed = false;

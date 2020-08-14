@@ -2,6 +2,7 @@ page 5407597 "Webshop Country/Regions"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Country/Regions';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -6,6 +6,8 @@ page 5079252 "Price Management"
     // Beterna PhK 16.03.18 Action Errichte Druckaufträge #1099
     // BETERNA TK 25.04.2018 ##1121 diverse Fehlerbehebungen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price Management';
     PageType = Document;
     SourceTable = "Price Management";

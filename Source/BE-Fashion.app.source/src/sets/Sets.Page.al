@@ -1,5 +1,7 @@
 page 5079362 Sets
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sets';
     DataCaptionFields = "No.";
     PageType = ListPlus;

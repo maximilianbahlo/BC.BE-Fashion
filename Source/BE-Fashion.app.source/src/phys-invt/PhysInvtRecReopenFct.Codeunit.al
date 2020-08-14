@@ -16,22 +16,21 @@ codeunit 5138696 "Phys. Invt. Rec.-Reopen Fct."
     begin
         // beterna SKe 19.07.2019
         // Inventurterminverwaltung aktualisieren, wenn alle Inventurerfassungen abgeschlossen sind
-        with PhysInvtRecordHeader_PT do
-            if PhysInventoryOrderHeader_LT.Get("Order No.") and
+        if PhysInventoryOrderHeader_LT.Get(PhysInvtRecordHeader_PT."Order No.") and
                PhysInventoryOrderHeader_LT."Created by Phys. Inv. Mgt."
             then begin
-                PhysInvtRecordingHeader_LT.Reset();
-                PhysInvtRecordingHeader_LT.SetRange("Order No.", "Order No.");
-                PhysInvtRecordingHeader_LT.SetFilter(Status, '<>%1', PhysInvtRecordingHeader_LT.Status::Finished);
+            PhysInvtRecordingHeader_LT.Reset();
+            PhysInvtRecordingHeader_LT.SetRange("Order No.", PhysInvtRecordHeader_PT."Order No.");
+            PhysInvtRecordingHeader_LT.SetFilter(Status, '<>%1', PhysInvtRecordingHeader_LT.Status::Finished);
 
 
-                PhysInventoryManagement_LT.Reset();
-                PhysInventoryManagement_LT.SetRange("Document No.", "Order No.");
-                if PhysInventoryManagement_LT.FindFirst() then begin
-                    PhysInventoryManagement_LT."POS Data imported" := PhysInvtRecordingHeader_LT.IsEmpty();
-                    PhysInventoryManagement_LT.Modify();
-                end;
+            PhysInventoryManagement_LT.Reset();
+            PhysInventoryManagement_LT.SetRange("Document No.", PhysInvtRecordHeader_PT."Order No.");
+            if PhysInventoryManagement_LT.FindFirst() then begin
+                PhysInventoryManagement_LT."POS Data imported" := PhysInvtRecordingHeader_LT.IsEmpty();
+                PhysInventoryManagement_LT.Modify();
             end;
+        end;
     end;
 
     [Scope('OnPrem')]

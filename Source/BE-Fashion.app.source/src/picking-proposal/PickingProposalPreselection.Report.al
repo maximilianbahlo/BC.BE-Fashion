@@ -2,6 +2,8 @@ report 5232714 "Picking Proposal Preselection"
 {
     // beterna MTH 26.09.18 Kundengruppe
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Picking Proposal Preselection';
     ProcessingOnly = true;
 

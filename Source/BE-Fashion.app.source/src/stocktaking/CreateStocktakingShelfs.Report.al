@@ -1,5 +1,7 @@
 report 5079386 "Create Stocktaking Shelfs"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Create Stocktaking Shelfs';
     ProcessingOnly = true;
 

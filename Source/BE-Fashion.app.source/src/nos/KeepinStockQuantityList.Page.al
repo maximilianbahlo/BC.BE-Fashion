@@ -2,6 +2,8 @@ page 5079366 "Keep in Stock Quantity List"
 {
     // Fashion NOS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Keep in Stock Quantity List';
     DataCaptionFields = "Item No.";
     DeleteAllowed = true;

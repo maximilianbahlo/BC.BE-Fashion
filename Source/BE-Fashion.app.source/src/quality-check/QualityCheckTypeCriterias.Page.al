@@ -1,5 +1,7 @@
 page 5232675 "Quality Check Type Criterias"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Quality Check Type Criterias';
     PageType = List;

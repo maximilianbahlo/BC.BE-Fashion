@@ -1,5 +1,6 @@
 page 5079388 "Sales Zone"
 {
+    ApplicationArea = All;
     Caption = 'Sales Zone';
     PageType = List;
     SourceTable = "Sales Zone";

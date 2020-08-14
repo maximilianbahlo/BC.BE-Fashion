@@ -3,6 +3,8 @@ page 5079363 Replenishment
     // Fashion NOS
     // BEterna FL 10.04.18 - Verknüpfung zu dem Unlagerungsaufträgen, falscher Filter korrigiert
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Replenishment';
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Print';

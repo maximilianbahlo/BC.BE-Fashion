@@ -70,44 +70,43 @@ codeunit 5407733 "Post Component Providing Mgt."
         ProvidingSetup_LT.TestField("Comp. neg.Adj. GenB.Post. Grp.");
         ProvidingSetup_LT.TestField("Comp. neg.Adj. Reason Code");
 
-        with ItemJournalLine_LT do begin
-            Init();
-            "Entry Type" := "Entry Type"::"Negative Adjmt.";
-            Validate("Item No.", PurchaseComponentLine_PT."Item No.");
-            Validate("Variant Code", PurchaseComponentLine_PT."Variant Code");
-            Validate("Unit of Measure Code", PurchaseComponentLine_PT."Unit of Measure Code");
+        ItemJournalLine_LT.Init();
+        ItemJournalLine_LT."Entry Type" := ItemJournalLine_LT."Entry Type"::"Negative Adjmt.";
+        ItemJournalLine_LT.Validate(ItemJournalLine_LT."Item No.", PurchaseComponentLine_PT."Item No.");
+        ItemJournalLine_LT.Validate(ItemJournalLine_LT."Variant Code", PurchaseComponentLine_PT."Variant Code");
+        ItemJournalLine_LT.Validate(ItemJournalLine_LT."Unit of Measure Code", PurchaseComponentLine_PT."Unit of Measure Code");
 
-            "Posting Date" := PurchRcptLine_PT."Posting Date";
-            "Reason Code" := ProvidingSetup_LT."Comp. neg.Adj. Reason Code";
+        ItemJournalLine_LT."Posting Date" := PurchRcptLine_PT."Posting Date";
+        ItemJournalLine_LT."Reason Code" := ProvidingSetup_LT."Comp. neg.Adj. Reason Code";
 
-            Validate("Location Code", PurchaseComponentLine_PT."Vendor Component Location Code");
-            Validate("Gen. Bus. Posting Group", ProvidingSetup_LT."Comp. neg.Adj. GenB.Post. Grp.");
-            Validate(Quantity, ConsQty_P);
-            Validate("Unit Amount", PurchaseComponentLine_PT."Unit Cost (LCY)");
-            "Source Type" := "Source Type"::Vendor;
-            "Source No." := PurchRcptLine_PT."Buy-from Vendor No.";
-            "Document Type" := "Document Type"::"Purchase Receipt";
-            "Document No." := PurchRcptLine_PT."Document No.";
-            "Document Line No." := PurchRcptLine_PT."Line No.";
-            "Order No." := PurchRcptLine_PT."Order No.";
-            "Order Line No." := PurchRcptLine_PT."Order Line No.";
-            "Whse. Source Type" := Database::"Purchase Line";
-            "Whse. Source Subtype" := PurchaseHeader_PT."Document Type".AsInteger();
-            "Whse. Source No." := PurchaseHeader_PT."No.";
-            "Whse. Source Line No." := PurchRcptLine_PT."Order Line No.";
-            "Whse. Source Subline No." := 0;
-            case PurchaseHeader_PT."Document Type" of
-                PurchaseHeader_PT."Document Type"::Order:
-                    "Whse. Source Document" := "Whse. Source Document"::"P. Order";
-                PurchaseHeader_PT."Document Type"::Invoice:
-                    "Whse. Source Document" := "Whse. Source Document"::"P. Invoice";
-                PurchaseHeader_PT."Document Type"::"Credit Memo":
-                    "Whse. Source Document" := "Whse. Source Document"::"P. Credit Memo";
-                PurchaseHeader_PT."Document Type"::"Return Order":
-                    "Whse. Source Document" := "Whse. Source Document"::"P. Return Order";
-            end;
-            "Whse. Source Code" := PurchRcptLine_PT."Buy-from Vendor No.";
+        ItemJournalLine_LT.Validate(ItemJournalLine_LT."Location Code", PurchaseComponentLine_PT."Vendor Component Location Code");
+        ItemJournalLine_LT.Validate(ItemJournalLine_LT."Gen. Bus. Posting Group", ProvidingSetup_LT."Comp. neg.Adj. GenB.Post. Grp.");
+        ItemJournalLine_LT.Validate(ItemJournalLine_LT.Quantity, ConsQty_P);
+        ItemJournalLine_LT.Validate(ItemJournalLine_LT."Unit Amount", PurchaseComponentLine_PT."Unit Cost (LCY)");
+        ItemJournalLine_LT."Source Type" := ItemJournalLine_LT."Source Type"::Vendor;
+        ItemJournalLine_LT."Source No." := PurchRcptLine_PT."Buy-from Vendor No.";
+        ItemJournalLine_LT."Document Type" := ItemJournalLine_LT."Document Type"::"Purchase Receipt";
+        ItemJournalLine_LT."Document No." := PurchRcptLine_PT."Document No.";
+        ItemJournalLine_LT."Document Line No." := PurchRcptLine_PT."Line No.";
+        ItemJournalLine_LT."Order No." := PurchRcptLine_PT."Order No.";
+        ItemJournalLine_LT."Order Line No." := PurchRcptLine_PT."Order Line No.";
+        ItemJournalLine_LT."Whse. Source Type" := Database::"Purchase Line";
+        ItemJournalLine_LT."Whse. Source Subtype" := PurchaseHeader_PT."Document Type".AsInteger();
+        ItemJournalLine_LT."Whse. Source No." := PurchaseHeader_PT."No.";
+        ItemJournalLine_LT."Whse. Source Line No." := PurchRcptLine_PT."Order Line No.";
+        ItemJournalLine_LT."Whse. Source Subline No." := 0;
+        case PurchaseHeader_PT."Document Type" of
+            PurchaseHeader_PT."Document Type"::Order:
+                ItemJournalLine_LT."Whse. Source Document" := ItemJournalLine_LT."Whse. Source Document"::"P. Order";
+            PurchaseHeader_PT."Document Type"::Invoice:
+                ItemJournalLine_LT."Whse. Source Document" := ItemJournalLine_LT."Whse. Source Document"::"P. Invoice";
+            PurchaseHeader_PT."Document Type"::"Credit Memo":
+                ItemJournalLine_LT."Whse. Source Document" := ItemJournalLine_LT."Whse. Source Document"::"P. Credit Memo";
+            PurchaseHeader_PT."Document Type"::"Return Order":
+                ItemJournalLine_LT."Whse. Source Document" := ItemJournalLine_LT."Whse. Source Document"::"P. Return Order";
         end;
+        ItemJournalLine_LT."Whse. Source Code" := PurchRcptLine_PT."Buy-from Vendor No.";
+
 
         Clear(ItemJnlPostLine_LC);
         ItemJnlPostLine_LC.Run(ItemJournalLine_LT);

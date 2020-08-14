@@ -1,5 +1,7 @@
 page 5232567 "Package Archive"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Package Archive';
     Editable = false;
     PageType = ListPlus;

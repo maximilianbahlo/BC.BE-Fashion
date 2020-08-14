@@ -12,6 +12,9 @@ report 5079413 "Whse. - Posted Shipment FN"
     // beterna ROP 29.06.2018 #1139
     // beterna CLI 05.11.2018 #1087 PrintSize
     // beterna CLI 05.03.19 Code-Isolierung: Anpassung globale Variable in Fkt. "FormatAddressFields" (COD365 -> COD5079419)
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhsePostedShipmentFN.rdlc';
 
@@ -1118,16 +1121,15 @@ report 5079413 "Whse. - Posted Shipment FN"
 
     local procedure FormatDocumentFields(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
     begin
-        with PostedWhseShipmentHeader_PT do begin
-            FashionLayoutMgt_GC.GetFooterFromPostedWhseShipment(Report::"Whse. - Posted Shipment FN",
-                                                                PostedWhseShipmentHeader_PT, FooterArray_G);
-            ShipmentMethodCaption_G := FormatDocument_GC.SetText(ShipmentMethod_GT.Get("Shipment Method Code"), ShipmentMethodLbl);
-            FormatDocument_GC.SetShipmentMethod(ShipmentMethod_GT, "Shipment Method Code", LanguageCode_G);
+        FashionLayoutMgt_GC.GetFooterFromPostedWhseShipment(Report::"Whse. - Posted Shipment FN",
+                                                    PostedWhseShipmentHeader_PT, FooterArray_G);
+        ShipmentMethodCaption_G := FormatDocument_GC.SetText(ShipmentMethod_GT.Get(PostedWhseShipmentHeader_PT."Shipment Method Code"), ShipmentMethodLbl);
+        FormatDocument_GC.SetShipmentMethod(ShipmentMethod_GT, PostedWhseShipmentHeader_PT."Shipment Method Code", LanguageCode_G);
 
-            UnitPriceCaption_G := FormatDocument_GC.SetText(PrintPrices_G, PriceLbl);
-            SuggestedUnitPriceCaption_G := FormatDocument_GC.SetText(PrintPrices_G, SuggRetPriceLbl);
-            TotalAmountCaption_G := FormatDocument_GC.SetText(PrintPrices_G, TotalValueLbl);
-        end;
+        UnitPriceCaption_G := FormatDocument_GC.SetText(PrintPrices_G, PriceLbl);
+        SuggestedUnitPriceCaption_G := FormatDocument_GC.SetText(PrintPrices_G, SuggRetPriceLbl);
+        TotalAmountCaption_G := FormatDocument_GC.SetText(PrintPrices_G, TotalValueLbl);
+
     end;
 }
 

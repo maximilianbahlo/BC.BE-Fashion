@@ -398,18 +398,17 @@ table 5079493 "Freight DocumentHeader Archive"
         FashionSetup_LT: Record "Fashion Setup";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
     begin
-        with FreightDocumentHeaderArchive_LT do begin
-            FreightDocumentHeaderArchive_LT := Rec;
-            FashionSetup_LT.Get();
-            FashionSetup_LT.TestField("Freight List Nos.");
-            if NoSeriesManagement_LC.SelectSeries(FashionSetup_LT."Freight List Nos.", OldFreightDocumentHeaderArchive_PT."No. Series",
-               "No. Series")
-            then begin
-                NoSeriesManagement_LC.SetSeries("No.");
-                Rec := FreightDocumentHeaderArchive_LT;
-                exit(true);
-            end;
+        FreightDocumentHeaderArchive_LT := Rec;
+        FashionSetup_LT.Get();
+        FashionSetup_LT.TestField("Freight List Nos.");
+        if NoSeriesManagement_LC.SelectSeries(FashionSetup_LT."Freight List Nos.", OldFreightDocumentHeaderArchive_PT."No. Series",
+           FreightDocumentHeaderArchive_LT."No. Series")
+        then begin
+            NoSeriesManagement_LC.SetSeries(FreightDocumentHeaderArchive_LT."No.");
+            Rec := FreightDocumentHeaderArchive_LT;
+            exit(true);
         end;
+
     end;
 }
 

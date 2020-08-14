@@ -2,6 +2,7 @@ page 5407590 "Webshop Shipping Agent IDs"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Shipping Agent IDs';
     PageType = List;
     SourceTable = "Webshop Shipping Agent ID";

@@ -1,5 +1,6 @@
 page 5079277 "Branch Ranking"
 {
+    ApplicationArea = All;
     Caption = 'Branch Ranking';
     DataCaptionFields = "Code";
     PageType = List;

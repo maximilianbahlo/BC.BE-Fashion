@@ -1,5 +1,7 @@
 page 5079359 "Stocktaking Depreciation Card"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stocktaking  Depreciation Card';
     PageType = Card;
     SourceTable = "Stocktaking Depreciation";

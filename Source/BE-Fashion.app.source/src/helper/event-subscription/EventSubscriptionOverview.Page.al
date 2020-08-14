@@ -2,6 +2,8 @@ page 5079203 "Event Subscription Overview"
 {
     // beterna ZN SKe 29.03.2017 erstellt für DEV.
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Event Subscription Overview';
     Editable = false;
     PageType = Worksheet;
@@ -144,7 +146,7 @@ page 5079203 "Event Subscription Overview"
                 StyleExpression_L := 'Favorable';
             else
                 StyleExpression_L := 'Standard';
-                //StyleExpression_L := 'Subordinate';
+        //StyleExpression_L := 'Subordinate';
         end;
 
         //Es sollte nur einen Subscriber für jeden Publisher geben

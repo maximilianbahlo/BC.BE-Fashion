@@ -57,19 +57,18 @@ codeunit 5407719 "Retail Action Mgt."
     begin
         FashionSetup_LT.Get();
 
-        with RetailActionAssigned_PT do begin
-            PurchLine_LT.Reset();
-            PurchLine_LT.SetCurrentKey("Document Type", "Document No.", Type, "No.", "Variant Code",
-                                       "Drop Shipment", "Location Code", "Expected Receipt Date");
-            PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
-            PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
-            PurchLine_LT.SetRange("No.", "Item No.");
-            if "Colour Code" <> '' then
-                PurchLine_LT.SetRange(Colour, "Colour Code");
-            PurchLine_LT.SetRange("Location Code", FashionSetup_LT."Central Warehouse Retail");
-            if PurchLine_LT.FindFirst() then
-                Validate("Order No.", PurchLine_LT."Document No.");
-        end;
+        PurchLine_LT.Reset();
+        PurchLine_LT.SetCurrentKey("Document Type", "Document No.", Type, "No.", "Variant Code",
+                                   "Drop Shipment", "Location Code", "Expected Receipt Date");
+        PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
+        PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
+        PurchLine_LT.SetRange("No.", RetailActionAssigned_PT."Item No.");
+        if RetailActionAssigned_PT."Colour Code" <> '' then
+            PurchLine_LT.SetRange(Colour, RetailActionAssigned_PT."Colour Code");
+        PurchLine_LT.SetRange("Location Code", FashionSetup_LT."Central Warehouse Retail");
+        if PurchLine_LT.FindFirst() then
+            RetailActionAssigned_PT.Validate(RetailActionAssigned_PT."Order No.", PurchLine_LT."Document No.");
+
     end;
 
     [Scope('OnPrem')]
@@ -83,21 +82,20 @@ codeunit 5407719 "Retail Action Mgt."
     begin
         TestStatusOpen_RA(RetailActionAssigned_PT);
 
-        with RetailActionAssigned_PT do begin
-            Campaign_LT.Get(Action);
-            Item_LT.Get("Item No.");
+        Campaign_LT.Get(RetailActionAssigned_PT.Action);
+        Item_LT.Get(RetailActionAssigned_PT."Item No.");
 
-            ItemCostMgt_LC.CalculateAverageCost(Item_LT, AverageCostLCY_L, AverageCostACY_L);
-            "Unit Cost" := AverageCostLCY_L;
+        ItemCostMgt_LC.CalculateAverageCost(Item_LT, AverageCostLCY_L, AverageCostACY_L);
+        RetailActionAssigned_PT."Unit Cost" := AverageCostLCY_L;
 
-            "Unit Price" := GetSalesPrice(RetailActionAssigned_PT);
-            "Campaign Unit Price" := "Unit Price";
-            "Campaign Unit Price" := "Campaign Unit Price" - ("Campaign Unit Price" * "Action Reduction %" / 100);
-            if "Rounded Prices" then
-                GetRoundedPrice(RetailActionAssigned_PT);
+        RetailActionAssigned_PT."Unit Price" := GetSalesPrice(RetailActionAssigned_PT);
+        RetailActionAssigned_PT."Campaign Unit Price" := RetailActionAssigned_PT."Unit Price";
+        RetailActionAssigned_PT."Campaign Unit Price" := RetailActionAssigned_PT."Campaign Unit Price" - (RetailActionAssigned_PT."Campaign Unit Price" * RetailActionAssigned_PT."Action Reduction %" / 100);
+        if RetailActionAssigned_PT."Rounded Prices" then
+            GetRoundedPrice(RetailActionAssigned_PT);
 
-            CalculateProfit(RetailActionAssigned_PT);
-        end;
+        CalculateProfit(RetailActionAssigned_PT);
+
     end;
 
     [Scope('OnPrem')]
@@ -136,22 +134,21 @@ codeunit 5407719 "Retail Action Mgt."
     [Scope('OnPrem')]
     procedure CalculateProfit(var RetailActionAssigned_PT: Record "Retail Action Assigned")
     begin
-        with RetailActionAssigned_PT do begin
-            if "Campaign Unit Price" = 0 then
-                "Action Profit %" := 0
-            else
-                "Action Profit %" :=
-                  Round(("Campaign Unit Price" - "Unit Cost") / "Campaign Unit Price" * 100, 0.1);
+        if RetailActionAssigned_PT."Campaign Unit Price" = 0 then
+            RetailActionAssigned_PT."Action Profit %" := 0
+        else
+            RetailActionAssigned_PT."Action Profit %" :=
+              Round((RetailActionAssigned_PT."Campaign Unit Price" - RetailActionAssigned_PT."Unit Cost") / RetailActionAssigned_PT."Campaign Unit Price" * 100, 0.1);
 
-            if "Unit Price" = 0 then
-                "Gross Sales Profit %" := 0
-            else
-                "Gross Sales Profit %" :=
-                  Round(("Unit Price" - "Unit Cost") / "Unit Price" * 100, 0.1);
+        if RetailActionAssigned_PT."Unit Price" = 0 then
+            RetailActionAssigned_PT."Gross Sales Profit %" := 0
+        else
+            RetailActionAssigned_PT."Gross Sales Profit %" :=
+              Round((RetailActionAssigned_PT."Unit Price" - RetailActionAssigned_PT."Unit Cost") / RetailActionAssigned_PT."Unit Price" * 100, 0.1);
 
-            if ("Unit Price" <> 0) then
-                "Action Reduction %" := 100 - ("Campaign Unit Price" * 100 / "Unit Price");
-        end;
+        if (RetailActionAssigned_PT."Unit Price" <> 0) then
+            RetailActionAssigned_PT."Action Reduction %" := 100 - (RetailActionAssigned_PT."Campaign Unit Price" * 100 / RetailActionAssigned_PT."Unit Price");
+
     end;
 
     [Scope('OnPrem')]
@@ -160,18 +157,17 @@ codeunit 5407719 "Retail Action Mgt."
         RoundedPriceHeader_LT: Record "Rounded Prices Header";
         RoundedPriceLine_LT: Record "Rounded Prices Line";
     begin
-        with RetailActionAssigned_PT do begin
-            RoundedPriceHeader_LT.Reset();
-            RoundedPriceHeader_LT.SetFilter(Date, '%1|<=%2', 0D, "Campaign Starting Date");
-            RoundedPriceHeader_LT.SetFilter("Currency Code", '%1|%2', '', "Currency Code");
-            if RoundedPriceHeader_LT.FindLast() then begin
-                RoundedPriceLine_LT.Reset();
-                RoundedPriceLine_LT.SetRange("Rounded Price Code", RoundedPriceHeader_LT.Code);
-                RoundedPriceLine_LT.SetFilter("Price To", '>=%1', "Campaign Unit Price");
-                if RoundedPriceLine_LT.FindFirst() then
-                    "Campaign Unit Price" := RoundedPriceLine_LT."Price On Label";
-            end;
+        RoundedPriceHeader_LT.Reset();
+        RoundedPriceHeader_LT.SetFilter(Date, '%1|<=%2', 0D, RetailActionAssigned_PT."Campaign Starting Date");
+        RoundedPriceHeader_LT.SetFilter("Currency Code", '%1|%2', '', RetailActionAssigned_PT."Currency Code");
+        if RoundedPriceHeader_LT.FindLast() then begin
+            RoundedPriceLine_LT.Reset();
+            RoundedPriceLine_LT.SetRange("Rounded Price Code", RoundedPriceHeader_LT.Code);
+            RoundedPriceLine_LT.SetFilter("Price To", '>=%1', RetailActionAssigned_PT."Campaign Unit Price");
+            if RoundedPriceLine_LT.FindFirst() then
+                RetailActionAssigned_PT."Campaign Unit Price" := RoundedPriceLine_LT."Price On Label";
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -360,40 +356,39 @@ codeunit 5407719 "Retail Action Mgt."
         if Campaign_PT.IsTemporary() then
             exit;
 
-        with Campaign_PT do begin
-            RetailActionAssigned_LT.Reset();
-            RetailActionAssigned_LT.SetRange(Action, "No.");
-            if RetailActionAssigned_LT.FindSet(true, false) then
-                repeat
-                    case FieldCaption_P of
-                        FieldCaption("Action Reduction %"):
-                            begin
-                                RetailActionAssigned_LT."Action Reduction %" := "Action Reduction %";
-                                UpdatePrices(RetailActionAssigned_LT);
-                                RetailActionAssigned_LT.Modify();
-                            end;
-                        FieldCaption("Starting Date"):
-                            begin
-                                RetailActionAssigned_LT."Campaign Starting Date" := "Starting Date";
-                                UpdatePrices(RetailActionAssigned_LT);
-                                RetailActionAssigned_LT.Modify();
-                            end;
-                        FieldCaption("Ending Date"):
-                            begin
-                                RetailActionAssigned_LT."Campaign Ending Date" := "Ending Date";
-                                RetailActionAssigned_LT.Modify();
-                            end;
-                        FieldCaption("Rounded Prices"):
-                            begin
-                                RetailActionAssigned_LT."Rounded Prices" := "Rounded Prices";
-                                if not "Rounded Prices" then
-                                    RetailActionAssigned_LT."Action Reduction %" := "Action Reduction %";
-                                UpdatePrices(RetailActionAssigned_LT);
-                                RetailActionAssigned_LT.Modify();
-                            end;
-                    end;
-                until RetailActionAssigned_LT.Next() = 0;
-        end;
+        RetailActionAssigned_LT.Reset();
+        RetailActionAssigned_LT.SetRange(Action, Campaign_PT."No.");
+        if RetailActionAssigned_LT.FindSet(true, false) then
+            repeat
+                case FieldCaption_P of
+                    Campaign_PT.FieldCaption(Campaign_PT."Action Reduction %"):
+                        begin
+                            RetailActionAssigned_LT."Action Reduction %" := Campaign_PT."Action Reduction %";
+                            UpdatePrices(RetailActionAssigned_LT);
+                            RetailActionAssigned_LT.Modify();
+                        end;
+                    Campaign_PT.FieldCaption(Campaign_PT."Starting Date"):
+                        begin
+                            RetailActionAssigned_LT."Campaign Starting Date" := Campaign_PT."Starting Date";
+                            UpdatePrices(RetailActionAssigned_LT);
+                            RetailActionAssigned_LT.Modify();
+                        end;
+                    Campaign_PT.FieldCaption(Campaign_PT."Ending Date"):
+                        begin
+                            RetailActionAssigned_LT."Campaign Ending Date" := Campaign_PT."Ending Date";
+                            RetailActionAssigned_LT.Modify();
+                        end;
+                    Campaign_PT.FieldCaption(Campaign_PT."Rounded Prices"):
+                        begin
+                            RetailActionAssigned_LT."Rounded Prices" := Campaign_PT."Rounded Prices";
+                            if not Campaign_PT."Rounded Prices" then
+                                RetailActionAssigned_LT."Action Reduction %" := Campaign_PT."Action Reduction %";
+                            UpdatePrices(RetailActionAssigned_LT);
+                            RetailActionAssigned_LT.Modify();
+                        end;
+                end;
+            until RetailActionAssigned_LT.Next() = 0;
+
     end;
 
     [Scope('OnPrem')]
@@ -404,25 +399,24 @@ codeunit 5407719 "Retail Action Mgt."
         if Campaign_PT.IsTemporary() then
             exit;
 
-        with Campaign_PT do begin
-            CampaignLocationSchedule_LT.Reset();
-            CampaignLocationSchedule_LT.SetRange("Campaign No.", "No.");
-            if CampaignLocationSchedule_LT.FindSet(true, false) then
-                repeat
-                    case FieldCaption_P of
-                        FieldCaption("Starting Date"):
-                            begin
-                                CampaignLocationSchedule_LT."Starting Date" := "Starting Date";
-                                CampaignLocationSchedule_LT.Modify();
-                            end;
-                        FieldCaption("Ending Date"):
-                            begin
-                                CampaignLocationSchedule_LT."Ending Date" := "Ending Date";
-                                CampaignLocationSchedule_LT.Modify();
-                            end;
-                    end;
-                until CampaignLocationSchedule_LT.Next() = 0;
-        end;
+        CampaignLocationSchedule_LT.Reset();
+        CampaignLocationSchedule_LT.SetRange("Campaign No.", Campaign_PT."No.");
+        if CampaignLocationSchedule_LT.FindSet(true, false) then
+            repeat
+                case FieldCaption_P of
+                    Campaign_PT.FieldCaption(Campaign_PT."Starting Date"):
+                        begin
+                            CampaignLocationSchedule_LT."Starting Date" := Campaign_PT."Starting Date";
+                            CampaignLocationSchedule_LT.Modify();
+                        end;
+                    Campaign_PT.FieldCaption(Campaign_PT."Ending Date"):
+                        begin
+                            CampaignLocationSchedule_LT."Ending Date" := Campaign_PT."Ending Date";
+                            CampaignLocationSchedule_LT.Modify();
+                        end;
+                end;
+            until CampaignLocationSchedule_LT.Next() = 0;
+
     end;
 
     [Scope('OnPrem')]
@@ -520,18 +514,17 @@ codeunit 5407719 "Retail Action Mgt."
         if Campaign_PT.IsTemporary() then
             exit;
 
-        with Campaign_PT do begin
-            RetailActionAssigned_LT.Reset();
-            RetailActionAssigned_LT.SetCurrentKey(Action);
-            RetailActionAssigned_LT.SetRange(Action, "No.");
-            if not RetailActionAssigned_LT.IsEmpty() then
-                RetailActionAssigned_LT.DeleteAll();
+        RetailActionAssigned_LT.Reset();
+        RetailActionAssigned_LT.SetCurrentKey(Action);
+        RetailActionAssigned_LT.SetRange(Action, Campaign_PT."No.");
+        if not RetailActionAssigned_LT.IsEmpty() then
+            RetailActionAssigned_LT.DeleteAll();
 
-            CampLocationSchedule_LT.Reset();
-            CampLocationSchedule_LT.SetRange("Campaign No.", "No.");
-            if not CampLocationSchedule_LT.IsEmpty() then
-                CampLocationSchedule_LT.DeleteAll(true);
-        end;
+        CampLocationSchedule_LT.Reset();
+        CampLocationSchedule_LT.SetRange("Campaign No.", Campaign_PT."No.");
+        if not CampLocationSchedule_LT.IsEmpty() then
+            CampLocationSchedule_LT.DeleteAll(true);
+
     end;
 }
 

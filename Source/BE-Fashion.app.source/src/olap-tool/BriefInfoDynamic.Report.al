@@ -4,6 +4,9 @@ report 5407612 "Brief Info Dynamic"
     // FN CLI 20.01.16 Umstellung auf SQL-Verbindung mit ODBC
     // FN CLI 26.01.16 Detailfilter geändert
     // FN CLI 27.01.16 Fkt. CheckDetailGroupingFilter eingefügt
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/BriefInfoDynamic.rdlc';
 

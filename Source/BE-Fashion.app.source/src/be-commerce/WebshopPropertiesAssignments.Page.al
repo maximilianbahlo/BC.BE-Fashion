@@ -2,6 +2,8 @@ page 5407577 "Webshop Properties Assignments"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Properties Assignments';
     DataCaptionFields = "Source Type Description", "Source Code 1";
     PageType = List;

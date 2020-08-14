@@ -290,16 +290,15 @@ table 5079305 "Product Planning"
     var
         ProdPlanning_LT: Record "Product Planning";
     begin
-        with ProdPlanning_LT do begin
-            ProdPlanning_LT := Rec;
-            FashSetup_GT.Get();
-            FashSetup_GT.TestField(Productplanning);
-            if NoSeriesMgt_GC.SelectSeries(FashSetup_GT.Productplanning, OldPlanning_PT."No. Series", "No. Series") then begin
-                NoSeriesMgt_GC.SetSeries(Code);
-                Rec := ProdPlanning_LT;
-                exit(true);
-            end;
+        ProdPlanning_LT := Rec;
+        FashSetup_GT.Get();
+        FashSetup_GT.TestField(Productplanning);
+        if NoSeriesMgt_GC.SelectSeries(FashSetup_GT.Productplanning, OldPlanning_PT."No. Series", ProdPlanning_LT."No. Series") then begin
+            NoSeriesMgt_GC.SetSeries(ProdPlanning_LT.Code);
+            Rec := ProdPlanning_LT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

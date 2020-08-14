@@ -2,6 +2,7 @@ page 5138731 "Status Colours"
 {
     // beterna KWE 25.04.19 - Code-Isolierung: RGB Value - OnAssistEdit entfernt
 
+    ApplicationArea = All;
     Caption = 'Status Colours';
     DataCaptionFields = Status;
     PageType = List;

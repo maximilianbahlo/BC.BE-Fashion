@@ -3,6 +3,8 @@ page 5079206 "Assigned Size Runs"
     // beterna MTH 31.05.18 Setzen der Globalen Variablen
     // beterna ROP 11.06.18 #1141, Anp.OnAfterGetRecord
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Assigned Size Runs';
     DataCaptionFields = "Item No.", "Size Run";
     PageType = List;

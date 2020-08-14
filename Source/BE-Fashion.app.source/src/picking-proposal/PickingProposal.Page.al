@@ -3,6 +3,8 @@ page 5232717 "Picking Proposal"
     // BEDAV USC 29.10.14 - SubPageLink bei FactBox Picking Proposal Details ergänzt
     // beterna MTH 28.09.18 Filter von Template übernehmen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Picking Proposal';
     PageType = Document;
     SourceTable = "Picking Proposal Header";

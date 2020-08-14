@@ -4,6 +4,8 @@ page 5232557 Advice
     // BEDAV FD 18.03.16 Action zum Aufruf von Wareneingangszeilen
     // BEDAV DAN 22.11.16 Parameter für FinishAdvice ergänzt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Advice';
     DeleteAllowed = false;
     InsertAllowed = false;

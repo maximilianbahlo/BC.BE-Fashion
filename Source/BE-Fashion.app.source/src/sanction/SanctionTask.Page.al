@@ -1,5 +1,6 @@
 page 5407670 "Sanction Task"
 {
+    ApplicationArea = All;
     Caption = 'Sanction Task';
     PageType = List;
     SourceTable = "Sanction Task";

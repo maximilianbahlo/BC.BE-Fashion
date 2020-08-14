@@ -4,6 +4,8 @@ page 5079412 "Sales per Location an Period"
     // BEDAV USC 13.07.16 Netto-Werte nicht negativ darstellen (Ticket 720)
     // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sales per Location an Period';
     DataCaptionExpression = SalesPerLocationAndPeriodLbl;
     DeleteAllowed = false;

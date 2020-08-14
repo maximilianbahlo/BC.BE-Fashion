@@ -1,5 +1,7 @@
 page 5407767 "OUT SLSRPT Entry List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT SLSRPT Entry List';
     DeleteAllowed = false;
     Editable = false;

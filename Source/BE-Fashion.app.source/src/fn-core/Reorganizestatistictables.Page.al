@@ -7,6 +7,8 @@ page 5079335 "Reorganize statistic tables"
     //                     - Variablen "ProductGroup_GT", "ProdGroupCreate_G", "ProdGroupDel_G" gelöscht
     //                     - Fkt. "ProdGroupCreateGOnPush" gelöscht
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Reorganize statistic tables';
     DeleteAllowed = false;
     InsertAllowed = false;

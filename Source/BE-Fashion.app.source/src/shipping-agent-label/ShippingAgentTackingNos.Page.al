@@ -2,6 +2,8 @@ page 5407843 "Shipping Agent Tacking Nos."
 {
     // beterna bsf 07.11.2018 Objekt angelegt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Shipping Agent Tacking Nos.';
     PageType = List;
     SourceTable = "Shipping Agent Tacking No.";

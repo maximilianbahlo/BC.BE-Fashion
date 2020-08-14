@@ -1,5 +1,7 @@
 report 5079316 "Print Inventory Inform. Matrix"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintInventoryInformMatrix.rdlc';
     Caption = 'Print Inventory Inform. Matrix';

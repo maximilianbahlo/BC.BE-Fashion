@@ -1,5 +1,6 @@
 page 5138683 "Model Procedure Template"
 {
+    ApplicationArea = All;
     Caption = 'Model Procedur Template';
     PageType = List;
     SourceTable = "Model Procedure Template";

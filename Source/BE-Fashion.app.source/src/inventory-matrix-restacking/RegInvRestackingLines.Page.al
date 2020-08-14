@@ -1,5 +1,7 @@
 page 5407806 "Reg. Inv. Restacking Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Reg. Inv. Restacking Lines';
     Editable = false;
     PageType = List;

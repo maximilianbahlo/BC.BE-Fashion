@@ -1,5 +1,7 @@
 page 5079352 "Stockt. Depr. Item Category"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stockt. Depr. Item Category';
     DataCaptionFields = "No.";
     DeleteAllowed = false;

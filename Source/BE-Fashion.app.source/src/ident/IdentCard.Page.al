@@ -2,6 +2,8 @@ page 5079438 "Ident Card"
 {
     // beterna DAN 27.09.17 #1011 Neu wiederhergestellt für Identnummern
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Ident-Card';
     DataCaptionFields = "No.";
     DeleteAllowed = false;

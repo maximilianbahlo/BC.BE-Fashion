@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138696 "Admeas. Column Template Line"
 {
     // //BEDAV AD 26.03.09 TableRelation von Caption auf "Sample Type" (ohne Prüfung) gestellt
@@ -60,4 +61,6 @@ table 5138696 "Admeas. Column Template Line"
     {
     }
 }
+
+//#pragma implicitwith restore
 

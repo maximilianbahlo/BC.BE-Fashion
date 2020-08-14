@@ -1,5 +1,6 @@
 page 5138654 Scenario
 {
+    ApplicationArea = All;
     Caption = 'Scenario';
     PageType = Card;
     SourceTable = Scenario;

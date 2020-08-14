@@ -1,5 +1,7 @@
 page 5079343 "Material Season Colours"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Material Season Colours';
     DataCaptionFields = "Material Code";
     PageType = List;

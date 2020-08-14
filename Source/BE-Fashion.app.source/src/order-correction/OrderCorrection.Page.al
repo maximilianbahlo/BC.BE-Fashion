@@ -3,6 +3,8 @@ page 5079261 "Order Correction"
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
     // beterna CLI 08.11.2018 #1234 dynamisches Ein-/ausblenden von Feldern: "Cancel Reason Code", "Cancel Reason Description", "New Shipment Date", Fkt. InitRecord
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Correction Document';
     PageType = Document;
     SourceTable = "Order Correction Header";

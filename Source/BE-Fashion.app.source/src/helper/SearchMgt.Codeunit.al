@@ -357,27 +357,26 @@ codeunit 5407520 "Search Mgt."
 
         FashionSetup_LT.Get();
         SalesPrice_LT.Reset();
-        with SalesPrice_LT do begin
-            SetRange("Item No.", Item_PT."No.");
-            SetFilter("Ending Date", '%1|>=%2', 0D, StartingDate_P);
-            SetFilter("Currency Code", '%1|%2', CurrencyCode_P, '');
-            if Item_PT."Base Unit of Measure" <> '' then
-                SetFilter("Unit of Measure Code", '%1|%2', Item_PT."Base Unit of Measure", '');
-            SetRange("Starting Date", 0D, StartingDate_P);
+        SalesPrice_LT.SetRange(SalesPrice_LT."Item No.", Item_PT."No.");
+        SalesPrice_LT.SetFilter(SalesPrice_LT."Ending Date", '%1|>=%2', 0D, StartingDate_P);
+        SalesPrice_LT.SetFilter(SalesPrice_LT."Currency Code", '%1|%2', CurrencyCode_P, '');
+        if Item_PT."Base Unit of Measure" <> '' then
+            SalesPrice_LT.SetFilter(SalesPrice_LT."Unit of Measure Code", '%1|%2', Item_PT."Base Unit of Measure", '');
+        SalesPrice_LT.SetRange(SalesPrice_LT."Starting Date", 0D, StartingDate_P);
 
-            if FashionSetup_LT."Retail Price Group" <> '' then begin
-                SetRange("Sales Type", "Sales Type"::"Customer Price Group");
-                SetRange("Sales Code", FashionSetup_LT."Retail Price Group");
-            end;
-
-            if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then
-                SetFilter("Unit Price", SearchTable_PT.GetFilter("Sales Price Filter"));
-
-            if FindFirst() and ("Unit Price" <> 0) then begin
-                UnitPrice_P := "Unit Price";
-                exit(true);
-            end;
+        if FashionSetup_LT."Retail Price Group" <> '' then begin
+            SalesPrice_LT.SetRange(SalesPrice_LT."Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
+            SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", FashionSetup_LT."Retail Price Group");
         end;
+
+        if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then
+            SalesPrice_LT.SetFilter(SalesPrice_LT."Unit Price", SearchTable_PT.GetFilter("Sales Price Filter"));
+
+        if SalesPrice_LT.FindFirst() and (SalesPrice_LT."Unit Price" <> 0) then begin
+            UnitPrice_P := SalesPrice_LT."Unit Price";
+            exit(true);
+        end;
+
     end;
 
     [Scope('OnPrem')]

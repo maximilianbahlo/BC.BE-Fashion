@@ -1,5 +1,6 @@
 page 5232546 "Location Group"
 {
+    ApplicationArea = All;
     Caption = 'Location Group';
     PageType = List;
     SourceTable = "Location Group";

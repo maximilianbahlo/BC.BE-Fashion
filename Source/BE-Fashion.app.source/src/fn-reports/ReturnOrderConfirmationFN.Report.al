@@ -8,6 +8,9 @@ report 5079404 "Return Order Confirmation FN"
     // BEDAV   SF  22.02.16 Barcode drucken da Rekl.Anmeldung und Belegsuche im Lager durch Barcode
     // BEDAV   SF  20.05.16 Barcode aus ADDIN generieren
     // beterna ROP 18.06.18 #1141, Anp. zum Andruck von 40 Größen
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ReturnOrderConfirmationFN.rdlc';
 

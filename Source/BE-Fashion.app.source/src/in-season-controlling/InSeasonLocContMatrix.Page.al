@@ -2,6 +2,8 @@ page 5232684 "In-Season Loc. Cont. Matrix"
 {
     // beterna BB GVO 15.11.17 - Feld "Location Name" hinzugefügt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'In-Season Controlling Branches';
     DeleteAllowed = false;
     InsertAllowed = false;

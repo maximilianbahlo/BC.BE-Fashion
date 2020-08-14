@@ -15,14 +15,13 @@ codeunit 5232545 "Country/Region Functions"
     begin
         // beterna KWE 07.08.2019
         // Übernommen aus TAB9 ISO Code - OnValidate().
-        with CountryRegion_PT do
-            if "ISO Code" <> '' then begin
-                CountryRegion_LT.Reset();
-                CountryRegion_LT.SetFilter(Code, '<>%1', Code);
-                CountryRegion_LT.SetRange("ISO Code", "ISO Code");
-                if CountryRegion_LT.FindFirst() then
-                    Error(AlreadyInUseForErr, FieldCaption("ISO Code"), "ISO Code", TableCaption(), CountryRegion_LT.Code);
-            end;
+        if CountryRegion_PT."ISO Code" <> '' then begin
+            CountryRegion_LT.Reset();
+            CountryRegion_LT.SetFilter(Code, '<>%1', CountryRegion_PT.Code);
+            CountryRegion_LT.SetRange("ISO Code", CountryRegion_PT."ISO Code");
+            if CountryRegion_LT.FindFirst() then
+                Error(AlreadyInUseForErr, CountryRegion_PT.FieldCaption(CountryRegion_PT."ISO Code"), CountryRegion_PT."ISO Code", CountryRegion_PT.TableCaption(), CountryRegion_LT.Code);
+        end;
     end;
 
     [Scope('OnPrem')]

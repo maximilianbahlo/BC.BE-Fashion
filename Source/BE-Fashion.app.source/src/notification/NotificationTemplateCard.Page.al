@@ -2,6 +2,8 @@ page 5407546 "Notification Template Card"
 {
     // BEDAV SF 16.02.16 PArt NOT Text Link auf Notification gesetzt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Notification Template View';
     PageType = Card;
     SourceTable = "Notification Template Header";

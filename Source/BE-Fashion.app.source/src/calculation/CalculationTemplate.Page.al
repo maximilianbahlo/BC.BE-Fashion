@@ -1,5 +1,7 @@
 page 5138722 "Calculation Template"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Calculation Template';
     PageType = ListPlus;
     SourceTable = "Calculation Template Header";

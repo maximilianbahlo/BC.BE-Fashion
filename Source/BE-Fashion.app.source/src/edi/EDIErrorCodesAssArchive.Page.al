@@ -1,5 +1,7 @@
 page 5407757 "EDI Error Codes Ass. Archive"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Error Codes Assgined Archive';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -1,5 +1,6 @@
 page 5079446 "EDI Season Conversion"
 {
+    ApplicationArea = All;
     Caption = 'EDI Season Conversion';
     PageType = List;
     SourceTable = "EDI Season Conversion";

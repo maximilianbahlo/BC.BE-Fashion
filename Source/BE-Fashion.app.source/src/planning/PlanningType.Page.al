@@ -1,5 +1,7 @@
 page 5138649 "Planning Type"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Type';
     PageType = List;
     SourceTable = "Planning Type";

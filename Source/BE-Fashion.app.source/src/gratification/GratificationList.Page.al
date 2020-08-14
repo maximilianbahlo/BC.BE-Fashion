@@ -2,6 +2,7 @@ page 5079247 "Gratification List"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet
 
+    ApplicationArea = All;
     Caption = 'Gratification List';
     CardPageID = "Gratification Document";
     DataCaptionFields = "No.", Description;

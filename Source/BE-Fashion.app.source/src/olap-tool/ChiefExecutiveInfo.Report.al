@@ -1,5 +1,7 @@
 report 5407616 "Chief Executive Info"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ChiefExecutiveInfo.rdlc';
     Caption = 'Chief Executive Info';

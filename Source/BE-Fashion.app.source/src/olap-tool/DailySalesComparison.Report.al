@@ -1,5 +1,7 @@
 report 5407618 "Daily Sales Comparison"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/DailySalesComparison.rdlc';
     Caption = 'Daily Sales Comparison';

@@ -3,6 +3,8 @@ page 5079493 "IN DESADV"
     // BEDAV BL 27.05.2016 : Aktion "Öffne zugehörige Wareneingänge" angepasst
     // BEDAV BL 02.02.2017 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN DESADV';
     DeleteAllowed = false;
     Editable = false;

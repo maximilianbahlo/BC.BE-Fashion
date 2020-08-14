@@ -1,5 +1,7 @@
 report 5079387 "NOS Proposal Create"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'NOS Proposal Create';
     ProcessingOnly = true;
 

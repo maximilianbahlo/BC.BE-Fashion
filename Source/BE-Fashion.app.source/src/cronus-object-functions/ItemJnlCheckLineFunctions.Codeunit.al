@@ -13,10 +13,10 @@ codeunit 5079435 "Item Jnl.-Check Line Functions"
     begin
         // beterna SKe 03.04.19 #11588 #11587
         // Fashion Prüfungen ausführen
-        with ItemJnlLine_PT do
-            if not EmptyLine() then
-                if ("Value Entry Type" <> "Value Entry Type"::Revaluation) then  // Revaluation = Neubewertung (des EK)
-                    Codeunit.Run(Codeunit::"Fashion Check Mgt.", ItemJnlLine_PT);
+        if not ItemJnlLine_PT.EmptyLine() then
+            if (ItemJnlLine_PT."Value Entry Type" <> ItemJnlLine_PT."Value Entry Type"::Revaluation) then
+                // Revaluation = Neubewertung (des EK)
+                Codeunit.Run(Codeunit::"Fashion Check Mgt.", ItemJnlLine_PT);
     end;
 
     [Scope('OnPrem')]
@@ -33,51 +33,50 @@ codeunit 5079435 "Item Jnl.-Check Line Functions"
         // Handled
         IsHandled_P := true;
 
-        with ItemJnlLine do
-            if not IsValueEntryForDeletedItem() and not Correction and not CalledFromAdjustment then begin
-                if not DimMgt.CheckDimIDComb("Dimension Set ID") then
-                    Error(DimCombBlockedErr, "Journal Template Name", "Journal Batch Name", "Line No.", DimMgt.GetDimCombErr());
-                if "Item Charge No." = '' then begin
-                    TableID[1] := Database::Item;
-                    No[1] := "Item No.";
-                end else begin
-                    TableID[1] := Database::"Item Charge";
-                    No[1] := "Item Charge No.";
-                end;
-                TableID[2] := Database::"Salesperson/Purchaser";
-                No[2] := "Salespers./Purch. Code";
-                TableID[3] := Database::"Work Center";
-                No[3] := "Work Center No.";
-                TableID[4] := Database::Location;
-                No[4] := "Location Code";
-                if not DimMgt.CheckDimValuePosting(TableID, No, "Dimension Set ID") then begin
-                    if "Line No." <> 0 then
-                        Error(DimCausedErr, "Journal Template Name", "Journal Batch Name", "Line No.", DimMgt.GetDimValuePostingErr());
+        if not ItemJnlLine.IsValueEntryForDeletedItem() and not ItemJnlLine.Correction and not CalledFromAdjustment then begin
+            if not DimMgt.CheckDimIDComb(ItemJnlLine."Dimension Set ID") then
+                Error(DimCombBlockedErr, ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name", ItemJnlLine."Line No.", DimMgt.GetDimCombErr());
+            if ItemJnlLine."Item Charge No." = '' then begin
+                TableID[1] := Database::Item;
+                No[1] := ItemJnlLine."Item No.";
+            end else begin
+                TableID[1] := Database::"Item Charge";
+                No[1] := ItemJnlLine."Item Charge No.";
+            end;
+            TableID[2] := Database::"Salesperson/Purchaser";
+            No[2] := ItemJnlLine."Salespers./Purch. Code";
+            TableID[3] := Database::"Work Center";
+            No[3] := ItemJnlLine."Work Center No.";
+            TableID[4] := Database::Location;
+            No[4] := ItemJnlLine."Location Code";
+            if not DimMgt.CheckDimValuePosting(TableID, No, ItemJnlLine."Dimension Set ID") then begin
+                if ItemJnlLine."Line No." <> 0 then
+                    Error(DimCausedErr, ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name", ItemJnlLine."Line No.", DimMgt.GetDimValuePostingErr());
+                Error(DimMgt.GetDimValuePostingErr());
+            end;
+            if (ItemJnlLine."Entry Type" = ItemJnlLine."Entry Type"::Transfer) and (ItemJnlLine."Value Entry Type" <> ItemJnlLine."Value Entry Type"::Revaluation) then begin
+                if not DimMgt.CheckDimIDComb(ItemJnlLine."New Dimension Set ID") then begin
+                    if ItemJnlLine."Line No." <> 0 then
+                        Error(DimCausedErr, ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name", ItemJnlLine."Line No.", DimMgt.GetDimValuePostingErr());
                     Error(DimMgt.GetDimValuePostingErr());
                 end;
-                if ("Entry Type" = "Entry Type"::Transfer) and ("Value Entry Type" <> "Value Entry Type"::Revaluation) then begin
-                    if not DimMgt.CheckDimIDComb("New Dimension Set ID") then begin
-                        if "Line No." <> 0 then
-                            Error(DimCausedErr, "Journal Template Name", "Journal Batch Name", "Line No.", DimMgt.GetDimValuePostingErr());
-                        Error(DimMgt.GetDimValuePostingErr());
-                    end;
-                    Clear(TableID);
-                    Clear(No);
-                    TableID[1] := Database::Item;
-                    No[1] := "Item No.";
-                    TableID[2] := Database::"Salesperson/Purchaser";
-                    No[2] := "Salespers./Purch. Code";
-                    TableID[3] := Database::"Work Center";
-                    No[3] := "Work Center No.";
-                    TableID[4] := Database::Location;
-                    No[4] := "New Location Code";
-                    if not DimMgt.CheckDimValuePosting(TableID, No, "New Dimension Set ID") then begin
-                        if "Line No." <> 0 then
-                            Error(DimCausedErr, "Journal Template Name", "Journal Batch Name", "Line No.", DimMgt.GetDimValuePostingErr());
-                        Error(DimMgt.GetDimValuePostingErr());
-                    end;
+                Clear(TableID);
+                Clear(No);
+                TableID[1] := Database::Item;
+                No[1] := ItemJnlLine."Item No.";
+                TableID[2] := Database::"Salesperson/Purchaser";
+                No[2] := ItemJnlLine."Salespers./Purch. Code";
+                TableID[3] := Database::"Work Center";
+                No[3] := ItemJnlLine."Work Center No.";
+                TableID[4] := Database::Location;
+                No[4] := ItemJnlLine."New Location Code";
+                if not DimMgt.CheckDimValuePosting(TableID, No, ItemJnlLine."New Dimension Set ID") then begin
+                    if ItemJnlLine."Line No." <> 0 then
+                        Error(DimCausedErr, ItemJnlLine."Journal Template Name", ItemJnlLine."Journal Batch Name", ItemJnlLine."Line No.", DimMgt.GetDimValuePostingErr());
+                    Error(DimMgt.GetDimValuePostingErr());
                 end;
             end;
+        end;
     end;
 }
 

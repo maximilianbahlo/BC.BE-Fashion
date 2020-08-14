@@ -9,6 +9,8 @@ page 5138680 "Colour Position Matrix"
     //                             - "1.Editable" .. "10.Editable" -> Editable1_G .. Editable10_G
     //                             - "1.Emphasize" .. "10.Emphasize" -> Emphasize1_G .. Emphasize10_G
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Colour Position Matrix';
     PageType = List;

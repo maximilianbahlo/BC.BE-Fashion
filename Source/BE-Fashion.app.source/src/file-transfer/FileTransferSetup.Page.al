@@ -2,6 +2,8 @@ page 5407802 "File Transfer Setup"
 {
     // beterna StK 13.10.17 - Erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'File Transfer Setup';
     DeleteAllowed = false;
     InsertAllowed = false;

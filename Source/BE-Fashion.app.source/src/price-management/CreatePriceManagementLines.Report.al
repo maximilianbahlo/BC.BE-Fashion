@@ -7,6 +7,8 @@ report 5079251 "Create Price Management Lines"
     // beterna TK 25.04.2018 #1121 Code aus OnInit und OnPreReport in On PreDataItem verschoben
     // beterna FD 05.09.18  Kopplung In-Season <> Preisverwaltung mit Preisvorgabe
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Create Price Management Lines';
     ProcessingOnly = true;
 

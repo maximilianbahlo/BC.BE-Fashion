@@ -3,6 +3,7 @@ page 5407569 "Free Text Attributes"
     // BE.Commerce
     // BEDAV CLI 18.12.15 Action Export -> XMLport geändert
 
+    ApplicationArea = All;
     Caption = 'Free Text Attributes';
     PageType = List;
     SourceTable = "Free Text Attribute";

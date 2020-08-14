@@ -1,5 +1,7 @@
 page 5079259 "Retail Actions"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Retail Actions';
     Editable = false;
     PageType = List;

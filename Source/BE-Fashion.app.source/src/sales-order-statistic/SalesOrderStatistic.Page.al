@@ -1,5 +1,7 @@
 page 5232541 "Sales Order Statistic"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Order Statistic';
     Editable = false;
     PageType = Worksheet;

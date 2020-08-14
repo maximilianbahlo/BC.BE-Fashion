@@ -1,5 +1,7 @@
 page 5232640 "Adv. Text Mgt. Tables"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Text Management Tables';
     PageType = List;
     SourceTable = "Advanced Text Mgt. Table";

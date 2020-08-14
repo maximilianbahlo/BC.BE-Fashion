@@ -1,5 +1,8 @@
+//#pragma implicitwith disable
 page 5232641 "Advanced Text Mgt. Categories"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Text Management Categories';
     PageType = List;
     SourceTable = "Advanced Text Mgt. Category";
@@ -10,12 +13,12 @@ page 5232641 "Advanced Text Mgt. Categories"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -39,4 +42,6 @@ page 5232641 "Advanced Text Mgt. Categories"
     {
     }
 }
+
+//#pragma implicitwith restore
 

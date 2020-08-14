@@ -10,6 +10,9 @@ report 5079409 "Picking Document FN"
     // BEDAV   HW 12.09.16 "Warehouse Shipment Header" - OnAfterGetRecord +CustAddr_G , +Picture auskommentiert
     // beterna ROP 14.06.18 #1141, Anp. Warehouse Shipment Header - OnAfterGetRecord()
     // beterna CLI 05.03.19 Code-Isolierung: Variable FormatAddress_LC in Trigger "Warehouse Shipment Header - OnAfterGetRecord" angepasst (COD365 -> COD5079419)
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PickingDocumentFN.rdlc';
 
@@ -798,16 +801,15 @@ report 5079409 "Picking Document FN"
 
     local procedure SetPrinted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
-        with WarehouseShipmentHeader_PT do begin
-            LockTable();
-            Get("No.");
-            if not "Pickinglist Printed" then begin
-                "Pickinglist Printed" := true;
-                "First Printdate Pickinglist" := Today();
-            end;
-            "No. Printed" += 1;
-            Modify();
+        WarehouseShipmentHeader_PT.LockTable();
+        WarehouseShipmentHeader_PT.Get(WarehouseShipmentHeader_PT."No.");
+        if not WarehouseShipmentHeader_PT."Pickinglist Printed" then begin
+            WarehouseShipmentHeader_PT."Pickinglist Printed" := true;
+            WarehouseShipmentHeader_PT."First Printdate Pickinglist" := Today();
         end;
+        WarehouseShipmentHeader_PT."No. Printed" += 1;
+        WarehouseShipmentHeader_PT.Modify();
+
     end;
 
     local procedure GetWarehouseCommentLines_Header(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")

@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 page 5079341 "Material Description"
 {
     AutoSplitKey = true;
@@ -12,7 +13,7 @@ page 5079341 "Material Description"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Text; Text)
+                field(Text; Rec.Text)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -25,4 +26,6 @@ page 5079341 "Material Description"
     {
     }
 }
+
+//#pragma implicitwith restore
 

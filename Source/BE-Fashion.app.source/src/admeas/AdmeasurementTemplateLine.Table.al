@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138698 "Admeasurement Template Line"
 {
     // beterna FD 21.06.17  - Feldlängen für bessere Beschreibung
@@ -335,4 +336,6 @@ table 5138698 "Admeasurement Template Line"
         RecRef_LRR.SetTable(Rec);
     end;
 }
+
+//#pragma implicitwith restore
 

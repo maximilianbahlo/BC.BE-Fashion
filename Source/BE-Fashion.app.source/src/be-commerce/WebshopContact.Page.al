@@ -1,5 +1,7 @@
 page 5407608 "Webshop Contact"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Contact';
     DeleteAllowed = false;
     InsertAllowed = false;

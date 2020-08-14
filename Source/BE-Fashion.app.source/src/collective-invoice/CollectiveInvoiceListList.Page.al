@@ -2,6 +2,7 @@ page 5407839 "Collective Invoice List List"
 {
     // beterna MTH 11.10.2018 Objekt erstellt
 
+    ApplicationArea = All;
     Caption = 'Collective Invoice Lists';
     CardPageID = "Collective Invoice List Card";
     Editable = false;

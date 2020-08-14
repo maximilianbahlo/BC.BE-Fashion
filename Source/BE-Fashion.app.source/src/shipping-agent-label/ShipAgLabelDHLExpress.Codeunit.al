@@ -420,138 +420,125 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin
-        with SalHeader_GTT do
-            // SpecialServices nur wenn es mind. einen gibt
-            if (("Insurance Amount" > 0) and "DHL Ex. Transport Insurance") or
-              ("DHL Ex. Data Staging" > 0) or
-              "DHL Ex. Early Delivery before8" or
-              "DHL Ex. Evening Delivery 17-22" or
-              "DHL Ex. Saturday deliv. natio." or
-              "DHL Ex. Saturday deliv. inter." or
-              "DHL Ex.Sundays/Holidays Deliv." or
-              "DHL Ex. Late Pickup" or
-              "DHL Ex. Saturday Pickup" or
-              "DHL Ex. Hold for Collection" or
-              "DHL Ex. Neutral Delivery" or
-              "DHL Ex. Duties and Taxes Paid" or
-              "DHL Ex. Import Billing" or
-              "DHL Ex. Deliv. on Appointment" then begin
-                StartNode(Buffer_PTT, 'SpecialServices');
+        if ((SalHeader_GTT."Insurance Amount" > 0) and SalHeader_GTT."DHL Ex. Transport Insurance") or
+              (SalHeader_GTT."DHL Ex. Data Staging" > 0) or
+              SalHeader_GTT."DHL Ex. Early Delivery before8" or
+              SalHeader_GTT."DHL Ex. Evening Delivery 17-22" or
+              SalHeader_GTT."DHL Ex. Saturday deliv. natio." or
+              SalHeader_GTT."DHL Ex. Saturday deliv. inter." or
+              SalHeader_GTT."DHL Ex.Sundays/Holidays Deliv." or
+              SalHeader_GTT."DHL Ex. Late Pickup" or
+              SalHeader_GTT."DHL Ex. Saturday Pickup" or
+              SalHeader_GTT."DHL Ex. Hold for Collection" or
+              SalHeader_GTT."DHL Ex. Neutral Delivery" or
+              SalHeader_GTT."DHL Ex. Duties and Taxes Paid" or
+              SalHeader_GTT."DHL Ex. Import Billing" or
+              SalHeader_GTT."DHL Ex. Deliv. on Appointment" then begin
+            StartNode(Buffer_PTT, 'SpecialServices');
 
-                if (SalHeader_GTT."Insurance Amount" > 0) and "DHL Ex. Transport Insurance" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'II');                       // Enter II if you wish to get a quote for Insurance with your prospect shipment.
-                    ValueNode(Buffer_PTT, 'ServiceValue', SalMgt_LC.DecUsFormat(SalHeader_GTT."Insurance Amount")); // Monetary value of service (e.g. Insured Value)
-                    ValueNode(Buffer_PTT, 'CurrencyCode', 'EUR');
-                    //ValueNode(Buffer_PTT,'PaymentCode','?');
-                    //ValueNode(Buffer_PTT,'StartDate','?');
-                    //ValueNode(Buffer_PTT,'EndDate','?');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Nationaler Expressversand von Waren und Dokumenten mit Zustellung vor 08:00 Uhr, Verfügbarkeit vorab prüfen
-                if "DHL Ex. Early Delivery before8" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'TB');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Nationaler Expressversand von Waren und Dokumenten mit Zustellung zwischen 17:00 - 22:00 Uhr
-                if "DHL Ex. Evening Delivery 17-22" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'TD');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Nationaler Expressversand von Waren und Dokumenten mit Zustellung an Samstagen
-                if "DHL Ex. Saturday deliv. natio." then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'AG');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Internationaler Expressversand von Sendungen mit Zustellung an Samstagen
-                if "DHL Ex. Saturday deliv. inter." then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'AA');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Nationaler Expressversand von Waren und Dokumenten mit Zustellung an Sonn- Feiertagen
-                if "DHL Ex.Sundays/Holidays Deliv." then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'AC');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Abholung nationaler Expresssendungen ausserhalb des regulären Abholzeitraumes, Verfügbarkeit vorab prüfen
-                if "DHL Ex. Late Pickup" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'QD');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Abholung nationaler Expresssendungen an Samstagen
-                if "DHL Ex. Saturday Pickup" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'AB');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Internationaler taggenauer Versand  - Keine Zustellung / Abholung durch Empfänger im Zieldepot (Selbstabholung)
-                // ODER Internationaler Expressversand - Keine Zustellung / Abholung durch Empfänger im Zieldepot (Selbstabholung)
-                if "DHL Ex. Hold for Collection" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'LX');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Internationaler Expressversand von zollpflichtigen - Empfänger erhält keine Information über den Zollwert
-                if "DHL Ex. Neutral Delivery" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'NN');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Internationaler Expressversand von zollpflichtigen Sendungen - Einfuhrabgaben (Zölle, Steuren) zahlt der Empfänger
-                if "DHL Ex. Duties and Taxes Paid" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'DD');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Internationaler taggenauer Versand - Frachtkosten zahlt Empfänger / Dritter
-                if "DHL Ex. Import Billing" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'DT');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Internationaler taggenauer Versand - Zustellung an einem definierten Tag / Terminzustellung (Verfügbarkeit vorab prüfen)
-                if "DHL Ex. Deliv. on Appointment" then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    ValueNode(Buffer_PTT, 'ServiceType', 'TE');
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                // Data Staging Service - Dauer der Lagerung ab Erstellung (z.B. für Retourenlabel)
-                if "DHL Ex. Data Staging" > 0 then begin
-                    StartNode(Buffer_PTT, 'Service');
-                    case "DHL Ex. Data Staging" of
-                        "DHL Ex. Data Staging"::"3 Months":
-                            ValueNode(Buffer_PTT, 'ServiceType', 'PT');
-                        "DHL Ex. Data Staging"::"6 Months":
-                            ValueNode(Buffer_PTT, 'ServiceType', 'PU');
-                        "DHL Ex. Data Staging"::"12 Months":
-                            ValueNode(Buffer_PTT, 'ServiceType', 'PV');
-                        "DHL Ex. Data Staging"::"24 Months":
-                            ValueNode(Buffer_PTT, 'ServiceType', 'PW');
-                    end;
-                    EndinNode(Buffer_PTT, 'Service');
-                end;
-
-                EndinNode(Buffer_PTT, 'SpecialServices');
+            if (SalHeader_GTT."Insurance Amount" > 0) and SalHeader_GTT."DHL Ex. Transport Insurance" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'II');
+                // Enter II if you wish to get a quote for Insurance with your prospect shipment.
+                ValueNode(Buffer_PTT, 'ServiceValue', SalMgt_LC.DecUsFormat(SalHeader_GTT."Insurance Amount"));
+                // Monetary value of service (e.g. Insured Value)
+                ValueNode(Buffer_PTT, 'CurrencyCode', 'EUR');
+                //ValueNode(Buffer_PTT,'PaymentCode','?');
+                //ValueNode(Buffer_PTT,'StartDate','?');
+                //ValueNode(Buffer_PTT,'EndDate','?');
+                EndinNode(Buffer_PTT, 'Service');
             end;
+            // Nationaler Expressversand von Waren und Dokumenten mit Zustellung vor 08:00 Uhr, Verfügbarkeit vorab prüfen
+            if SalHeader_GTT."DHL Ex. Early Delivery before8" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'TB');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Nationaler Expressversand von Waren und Dokumenten mit Zustellung zwischen 17:00 - 22:00 Uhr
+            if SalHeader_GTT."DHL Ex. Evening Delivery 17-22" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'TD');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Nationaler Expressversand von Waren und Dokumenten mit Zustellung an Samstagen
+            if SalHeader_GTT."DHL Ex. Saturday deliv. natio." then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'AG');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Internationaler Expressversand von Sendungen mit Zustellung an Samstagen
+            if SalHeader_GTT."DHL Ex. Saturday deliv. inter." then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'AA');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Nationaler Expressversand von Waren und Dokumenten mit Zustellung an Sonn- Feiertagen
+            if SalHeader_GTT."DHL Ex.Sundays/Holidays Deliv." then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'AC');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Abholung nationaler Expresssendungen ausserhalb des regulären Abholzeitraumes, Verfügbarkeit vorab prüfen
+            if SalHeader_GTT."DHL Ex. Late Pickup" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'QD');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Abholung nationaler Expresssendungen an Samstagen
+            if SalHeader_GTT."DHL Ex. Saturday Pickup" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'AB');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Internationaler taggenauer Versand  - Keine Zustellung / Abholung durch Empfänger im Zieldepot (Selbstabholung)
+            // ODER Internationaler Expressversand - Keine Zustellung / Abholung durch Empfänger im Zieldepot (Selbstabholung)
+            if SalHeader_GTT."DHL Ex. Hold for Collection" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'LX');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Internationaler Expressversand von zollpflichtigen - Empfänger erhält keine Information über den Zollwert
+            if SalHeader_GTT."DHL Ex. Neutral Delivery" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'NN');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Internationaler Expressversand von zollpflichtigen Sendungen - Einfuhrabgaben (Zölle, Steuren) zahlt der Empfänger
+            if SalHeader_GTT."DHL Ex. Duties and Taxes Paid" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'DD');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Internationaler taggenauer Versand - Frachtkosten zahlt Empfänger / Dritter
+            if SalHeader_GTT."DHL Ex. Import Billing" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'DT');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Internationaler taggenauer Versand - Zustellung an einem definierten Tag / Terminzustellung (Verfügbarkeit vorab prüfen)
+            if SalHeader_GTT."DHL Ex. Deliv. on Appointment" then begin
+                StartNode(Buffer_PTT, 'Service');
+                ValueNode(Buffer_PTT, 'ServiceType', 'TE');
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+            // Data Staging Service - Dauer der Lagerung ab Erstellung (z.B. für Retourenlabel)
+            if SalHeader_GTT."DHL Ex. Data Staging" > 0 then begin
+                StartNode(Buffer_PTT, 'Service');
+                case SalHeader_GTT."DHL Ex. Data Staging" of
+                    SalHeader_GTT."DHL Ex. Data Staging"::"3 Months":
+                        ValueNode(Buffer_PTT, 'ServiceType', 'PT');
+                    SalHeader_GTT."DHL Ex. Data Staging"::"6 Months":
+                        ValueNode(Buffer_PTT, 'ServiceType', 'PU');
+                    SalHeader_GTT."DHL Ex. Data Staging"::"12 Months":
+                        ValueNode(Buffer_PTT, 'ServiceType', 'PV');
+                    SalHeader_GTT."DHL Ex. Data Staging"::"24 Months":
+                        ValueNode(Buffer_PTT, 'ServiceType', 'PW');
+                end;
+                EndinNode(Buffer_PTT, 'Service');
+            end;
+
+            EndinNode(Buffer_PTT, 'SpecialServices');
+        end;
     end;
 
     local procedure BuildTagInternationalDetail(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; SalSetup_PT: Record "Ship. Ag. Label Setup")
@@ -596,7 +583,7 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
             ValueNode(Buffer_PTT, 'PhoneNumber', SalSetup_PT."Default Phone No.")
         else
             ValueNode(Buffer_PTT, 'PhoneNumber', SalHeader_GTT."From Phone");
-        
+
         if SalHeader_GTT."From Email" <> '' then
             ValueNode(Buffer_PTT, 'EmailAddress', SalHeader_GTT."From Email");
         //ValueNode(Buffer_PTT,'MobilePhoneNumber',);
@@ -924,7 +911,7 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
         else
             //ErrorMsg_P := STRSUBSTNO(Text003_L,'ArrayOfShipmentEventItem');
             exit(ErrorMsg_P = '');
-        
+
         SalLine_GTT.Modify();
     end;
 
@@ -979,15 +966,13 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
 
     local procedure GetFileExt(SalSetup_PT: Record "Ship. Ag. Label Setup"): Text
     begin
-        with SalSetup_PT do
-            exit('xml');
-            /*
-            CASE "DHL File Extension" OF
-             "DHL File Extension"::XML : EXIT('xml');
-             "DHL File Extension"::TXT : EXIT('txt');
-            END;
-            */
-
+        exit('xml');
+        /*
+        CASE "DHL File Extension" OF
+         "DHL File Extension"::XML : EXIT('xml');
+         "DHL File Extension"::TXT : EXIT('txt');
+        END;
+        */
     end;
 
     local procedure GetDate(Date_P: Date): Text[250]
@@ -1102,26 +1087,25 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
     var
         MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attrribute %3', Comment = '%1 %2 %3';
     begin
-        with Buffer_PTT do begin
-            case "Attribute Count" of
-                0:
-                    "Attribute 1" := NewAttribute_P;
-                1:
-                    "Attribute 2" := NewAttribute_P;
-                2:
-                    "Attribute 3" := NewAttribute_P;
-                3:
-                    "Attribute 4" := NewAttribute_P;
-                4:
-                    "Attribute 5" := NewAttribute_P;
-                5:
-                    "Attribute 6" := NewAttribute_P;
-                else
-                    Error(MaxAttributesErr, "Attribute Count", "Node Name", NewAttribute_P);
-            end;
-            "Attribute Count" += 1;
-            Modify();
+        case Buffer_PTT."Attribute Count" of
+            0:
+                Buffer_PTT."Attribute 1" := NewAttribute_P;
+            1:
+                Buffer_PTT."Attribute 2" := NewAttribute_P;
+            2:
+                Buffer_PTT."Attribute 3" := NewAttribute_P;
+            3:
+                Buffer_PTT."Attribute 4" := NewAttribute_P;
+            4:
+                Buffer_PTT."Attribute 5" := NewAttribute_P;
+            5:
+                Buffer_PTT."Attribute 6" := NewAttribute_P;
+            else
+                Error(MaxAttributesErr, Buffer_PTT."Attribute Count", Buffer_PTT."Node Name", NewAttribute_P);
         end;
+        Buffer_PTT."Attribute Count" += 1;
+        Buffer_PTT.Modify();
+
     end;
 }
 

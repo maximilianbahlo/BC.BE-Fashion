@@ -148,27 +148,26 @@ codeunit 5079251 "Post Price Management"
         PriceManagementEntry_LT: Record "Price Management Entry";
     begin
         // Create price management entries
-        with PriceManagementEntry_LT do begin
-            Init();
-            "Entry No." := NextEntryNo_P;
-            NextEntryNo_P := "Entry No." + 1;
-            "Item No." := PriceMgtDetailLine_PT."Item No.";
-            "Variant Code" := PriceMgtDetailLine_PT."Variant Code";
-            "Document No." := PostedPriceManagement_PT."No.";
-            "Line No." := PriceMgtDetailLine_PT."Line No.";
-            "Posting Date" := PostedPriceManagement_PT."Posting Date";
-            "Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
-            "Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
-            "Curr. Gross Sales Price (LCY)" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
-            "New Gross Sales Price (LCY)" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
-            "Remaining Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
-            "New Inventory Sales Value" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" * ItemLedgerEntry_PT."Remaining Quantity";
-            "Reduction Amount" := (PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" - PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)")
-                                   * ItemLedgerEntry_PT."Remaining Quantity";
-            "Location Code" := ItemLedgerEntry_PT."Location Code";
-            "Equation Location Code" := ItemLedgerEntry_PT."Equation Location Code";
-            Insert();
-        end;
+        PriceManagementEntry_LT.Init();
+        PriceManagementEntry_LT."Entry No." := NextEntryNo_P;
+        NextEntryNo_P := PriceManagementEntry_LT."Entry No." + 1;
+        PriceManagementEntry_LT."Item No." := PriceMgtDetailLine_PT."Item No.";
+        PriceManagementEntry_LT."Variant Code" := PriceMgtDetailLine_PT."Variant Code";
+        PriceManagementEntry_LT."Document No." := PostedPriceManagement_PT."No.";
+        PriceManagementEntry_LT."Line No." := PriceMgtDetailLine_PT."Line No.";
+        PriceManagementEntry_LT."Posting Date" := PostedPriceManagement_PT."Posting Date";
+        PriceManagementEntry_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+        PriceManagementEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+        PriceManagementEntry_LT."Curr. Gross Sales Price (LCY)" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
+        PriceManagementEntry_LT."New Gross Sales Price (LCY)" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
+        PriceManagementEntry_LT."Remaining Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
+        PriceManagementEntry_LT."New Inventory Sales Value" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" * ItemLedgerEntry_PT."Remaining Quantity";
+        PriceManagementEntry_LT."Reduction Amount" := (PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" - PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)")
+                               * ItemLedgerEntry_PT."Remaining Quantity";
+        PriceManagementEntry_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
+        PriceManagementEntry_LT."Equation Location Code" := ItemLedgerEntry_PT."Equation Location Code";
+        PriceManagementEntry_LT.Insert();
+
     end;
 
     [Scope('OnPrem')]
@@ -251,14 +250,13 @@ codeunit 5079251 "Post Price Management"
         PriceManagementEntry_LT: Record "Price Management Entry";
     begin
         // Get last Entry nos. and lock tables
-        with PriceManagementEntry_LT do begin
-            Reset();
-            LockTable();
-            if FindLast() then
-                exit(PriceManagementEntry_LT."Entry No." + 1)
-            else
-                exit(1);
-        end;
+        PriceManagementEntry_LT.Reset();
+        PriceManagementEntry_LT.LockTable();
+        if PriceManagementEntry_LT.FindLast() then
+            exit(PriceManagementEntry_LT."Entry No." + 1)
+        else
+            exit(1);
+
     end;
 
     local procedure GetLastEntryNosAndLockTables(var NextPriceMgtEntryNo_P: Integer; var NextStockValueEntryNo_P: Integer)

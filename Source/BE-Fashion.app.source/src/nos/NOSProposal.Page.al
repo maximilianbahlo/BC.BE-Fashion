@@ -1,5 +1,7 @@
 page 5079374 "NOS Proposal"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'NOS Proposal';
     PageType = Document;
     SourceTable = "NOS Proposal Header";

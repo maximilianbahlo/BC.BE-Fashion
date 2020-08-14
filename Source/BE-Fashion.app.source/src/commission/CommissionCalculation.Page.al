@@ -1,5 +1,6 @@
 page 5079328 "Commission Calculation"
 {
+    ApplicationArea = All;
     Caption = 'Commission Calculation';
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Status';

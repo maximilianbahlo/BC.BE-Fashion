@@ -1,5 +1,6 @@
 page 5079348 "Sales Bonus Item"
 {
+    ApplicationArea = All;
     Caption = 'Sales Bonus Items';
     PageType = List;
     SourceTable = "Sales Bonus Item";

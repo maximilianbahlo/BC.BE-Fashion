@@ -1,5 +1,7 @@
 page 5079358 "Stocktaking % Item Cat/Season"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stocktaking % Item Cat/Season';
     DataCaptionFields = "No.";
     PageType = List;

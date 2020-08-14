@@ -1,5 +1,6 @@
 page 5407667 "Sanction List"
 {
+    ApplicationArea = All;
     Caption = 'Sanction List';
     CardPageID = "Sanction Card";
     Editable = false;

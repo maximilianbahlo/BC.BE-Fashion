@@ -1,5 +1,7 @@
 report 5407541 "Calc Item Check Properties"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     ProcessingOnly = true;
     UseRequestPage = true;
 
@@ -37,8 +39,8 @@ report 5407541 "Calc Item Check Properties"
 
             trigger OnPreDataItem()
             var
-                // DialogArray_L: array[5] of Text[100];
-                // CalcualteDataLbl: Label 'Calculate Data';
+            // DialogArray_L: array[5] of Text[100];
+            // CalcualteDataLbl: Label 'Calculate Data';
             begin
                 ItemPropertiesCheckBuffer_GTT.Reset();
                 ItemPropertiesCheckBuffer_GTT.DeleteAll();

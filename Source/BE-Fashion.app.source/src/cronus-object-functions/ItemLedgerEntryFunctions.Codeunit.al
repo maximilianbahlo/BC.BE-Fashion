@@ -15,23 +15,22 @@ codeunit 5232557 "Item Ledger Entry Functions"
     begin
         // beterna KWE 20.08.2019
         // Übernommen aus TAB32 "Item Ledger Entry" VerifyOnInventory().
-        with ItemLedgerEntry_PT do begin
-            IsHandled_P := true;
+        IsHandled_P := true;
 
-            if not Open then
-                exit;
-            if Quantity >= 0 then
-                exit;
-            case "Entry Type" of
-                "Entry Type"::Consumption, "Entry Type"::"Assembly Consumption", "Entry Type"::Transfer:
-                    Error(IsNotOnInventoryErr, "Item No.", "Variant Code", "Size Run", Size, Colour, "Lot No.", "Serial No.");
-                else begin
-                        Item_LT.Get("Item No.");
-                        if Item_LT.PreventNegativeInventory() then
-                            Error(IsNotOnInventoryErr, "Item No.", "Variant Code", "Size Run", Size, Colour, "Lot No.", "Serial No.");
-                    end;
-            end;
+        if not ItemLedgerEntry_PT.Open then
+            exit;
+        if ItemLedgerEntry_PT.Quantity >= 0 then
+            exit;
+        case ItemLedgerEntry_PT."Entry Type" of
+            ItemLedgerEntry_PT."Entry Type"::Consumption, ItemLedgerEntry_PT."Entry Type"::"Assembly Consumption", ItemLedgerEntry_PT."Entry Type"::Transfer:
+                Error(IsNotOnInventoryErr, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Variant Code", ItemLedgerEntry_PT."Size Run", ItemLedgerEntry_PT.Size, ItemLedgerEntry_PT.Colour, ItemLedgerEntry_PT."Lot No.", ItemLedgerEntry_PT."Serial No.");
+            else begin
+                    Item_LT.Get(ItemLedgerEntry_PT."Item No.");
+                    if Item_LT.PreventNegativeInventory() then
+                        Error(IsNotOnInventoryErr, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Variant Code", ItemLedgerEntry_PT."Size Run", ItemLedgerEntry_PT.Size, ItemLedgerEntry_PT.Colour, ItemLedgerEntry_PT."Lot No.", ItemLedgerEntry_PT."Serial No.");
+                end;
         end;
+
     end;
 }
 

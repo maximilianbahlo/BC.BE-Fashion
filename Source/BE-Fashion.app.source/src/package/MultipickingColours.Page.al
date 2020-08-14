@@ -2,6 +2,7 @@ page 5407731 "Multipicking Colours"
 {
     // beterna KWE 25.04.19 - Code-Isolierung: RGB Value - OnAssistEdit entfernt
 
+    ApplicationArea = All;
     Caption = 'Multipicking Colours';
     DataCaptionFields = "Code";
     PageType = List;

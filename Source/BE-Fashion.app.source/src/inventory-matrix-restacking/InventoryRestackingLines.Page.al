@@ -1,5 +1,7 @@
 page 5407805 "Inventory Restacking Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Inventory Restacking Lines';
     Editable = false;
     PageType = List;

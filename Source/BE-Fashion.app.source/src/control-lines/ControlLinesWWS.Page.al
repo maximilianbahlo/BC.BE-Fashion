@@ -2,6 +2,7 @@ page 5232706 "Control Lines WWS"
 {
     // #347 BEDAV FL 01.12.16 - Objekt NEU
 
+    ApplicationArea = All;
     Caption = 'Control Lines WWS';
     Editable = false;
     PageType = List;

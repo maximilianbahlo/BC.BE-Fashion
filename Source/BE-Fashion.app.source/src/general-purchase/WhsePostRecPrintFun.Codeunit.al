@@ -23,40 +23,40 @@ codeunit 5138665 "Whse.-Post Rec. + Print Fun."
         // Wareneingang buchen und drucken. Ersetzt COD5762 Whse.-Post Receipt + Print
         IsHandled_P := true;
 
-        with WhseReceiptLine_PT do begin
-            if Find() then begin
-                WarehouseReceiptHeader_LT.Get("No.");
-                if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
-                   (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
-                then
-                    Selection_L := StrMenu(ShipShipAndCreateInvoiceLbl, 1)
-                else begin
-                    if not Confirm(PostAndPrintReceiptQst, false) then
-                        exit;
-                    Selection_L := 1;
-                end;
-
-                if Selection_L = 0 then
+        if WhseReceiptLine_PT.Find() then begin
+            WarehouseReceiptHeader_LT.Get(WhseReceiptLine_PT."No.");
+            if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
+               (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
+            then
+                Selection_L := StrMenu(ShipShipAndCreateInvoiceLbl, 1)
+            else begin
+                if not Confirm(PostAndPrintReceiptQst, false) then
                     exit;
-                Ship_L := Selection_L in [1, 2];
-                CreateInvoice_L := Selection_L in [2];
-            end; //Fashion IC
-            WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
-            WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
-            WhsePostReceiptFN_LC.GetResultMessage();
-
-            PrintedDocuments_L := 0;
-            if WhsePostReceiptFN_LC.GetFirstPutAwayDocument(WhseActivHeader_LT) then begin
-                Commit();
-                repeat
-                    WhseActivHeader_LT.SetRecFilter();
-                    Report.Run(Report::"Put-away List", false, false, WhseActivHeader_LT);
-                    PrintedDocuments_L := PrintedDocuments_L + 1;
-                until not WhsePostReceiptFN_LC.GetNextPutAwayDocument(WhseActivHeader_LT);
-                Message(NumberOfPutawayActivitiesPrintedLbl, PrintedDocuments_L);
+                Selection_L := 1;
             end;
-            Clear(WhsePostReceiptFN_LC);
+
+            if Selection_L = 0 then
+                exit;
+            Ship_L := Selection_L in [1, 2];
+            CreateInvoice_L := Selection_L in [2];
         end;
+        //Fashion IC
+        WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
+        WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
+        WhsePostReceiptFN_LC.GetResultMessage();
+
+        PrintedDocuments_L := 0;
+        if WhsePostReceiptFN_LC.GetFirstPutAwayDocument(WhseActivHeader_LT) then begin
+            Commit();
+            repeat
+                WhseActivHeader_LT.SetRecFilter();
+                Report.Run(Report::"Put-away List", false, false, WhseActivHeader_LT);
+                PrintedDocuments_L := PrintedDocuments_L + 1;
+            until not WhsePostReceiptFN_LC.GetNextPutAwayDocument(WhseActivHeader_LT);
+            Message(NumberOfPutawayActivitiesPrintedLbl, PrintedDocuments_L);
+        end;
+        Clear(WhsePostReceiptFN_LC);
+
     end;
 }
 

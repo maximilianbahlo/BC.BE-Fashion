@@ -1,6 +1,9 @@
 report 5079252 "Gross Sales Price Mod."
 {
     // BEDAV TB 16.01.15 komplett Überarbeitung
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/GrossSalesPriceMod.rdlc';
 
@@ -120,37 +123,36 @@ report 5079252 "Gross Sales Price Mod."
         PriceManagementDetailLine_LT: Record "Price Management Detail Line";
         Continue_L: Boolean;
     begin
-        with PriceManagementDetailLine_PT do begin
-            PriceManagementDetailLine_LT.SetCurrentKey("Document No.", "Item No.", "Colour Code");
-            PriceManagementDetailLine_LT.SetRange("Document No.", "Document No.");
-            PriceManagementDetailLine_LT.SetRange("Item No.", "Item No.");
-            Continue_L := PriceManagementDetailLine_LT.FindSet();
-            while (PriceManagementDetailLine_LT."Curr. Gross Sales Price (LCY)" = "Curr. Gross Sales Price (LCY)")
-              and (PriceManagementDetailLine_LT."New Gross Sales Price (LCY)" = "New Gross Sales Price (LCY)")
-              and Continue_L
-            do
-                Continue_L := PriceManagementDetailLine_LT.Next() <> 0;
+        PriceManagementDetailLine_LT.SetCurrentKey("Document No.", "Item No.", "Colour Code");
+        PriceManagementDetailLine_LT.SetRange("Document No.", PriceManagementDetailLine_PT."Document No.");
+        PriceManagementDetailLine_LT.SetRange("Item No.", PriceManagementDetailLine_PT."Item No.");
+        Continue_L := PriceManagementDetailLine_LT.FindSet();
+        while (PriceManagementDetailLine_LT."Curr. Gross Sales Price (LCY)" = PriceManagementDetailLine_PT."Curr. Gross Sales Price (LCY)")
+          and (PriceManagementDetailLine_LT."New Gross Sales Price (LCY)" = PriceManagementDetailLine_PT."New Gross Sales Price (LCY)")
+          and Continue_L
+        do
+            Continue_L := PriceManagementDetailLine_LT.Next() <> 0;
 
-            if not Continue_L then begin
-                AggregationLevel_G := AggregationLevel_G::Item;
-                exit;
-            end;
-
-            PriceManagementDetailLine_LT.SetRange("Colour Code", "Colour Code");
-            Continue_L := PriceManagementDetailLine_LT.FindSet();
-            while (PriceManagementDetailLine_LT."Curr. Gross Sales Price (LCY)" = "Curr. Gross Sales Price (LCY)")
-              and (PriceManagementDetailLine_LT."New Gross Sales Price (LCY)" = "New Gross Sales Price (LCY)")
-              and Continue_L
-            do
-                Continue_L := PriceManagementDetailLine_LT.Next() <> 0;
-
-            if not Continue_L then begin
-                AggregationLevel_G := AggregationLevel_G::Colour;
-                exit;
-            end;
-
-            AggregationLevel_G := AggregationLevel_G::Variant;
+        if not Continue_L then begin
+            AggregationLevel_G := AggregationLevel_G::Item;
+            exit;
         end;
+
+        PriceManagementDetailLine_LT.SetRange("Colour Code", PriceManagementDetailLine_PT."Colour Code");
+        Continue_L := PriceManagementDetailLine_LT.FindSet();
+        while (PriceManagementDetailLine_LT."Curr. Gross Sales Price (LCY)" = PriceManagementDetailLine_PT."Curr. Gross Sales Price (LCY)")
+          and (PriceManagementDetailLine_LT."New Gross Sales Price (LCY)" = PriceManagementDetailLine_PT."New Gross Sales Price (LCY)")
+          and Continue_L
+        do
+            Continue_L := PriceManagementDetailLine_LT.Next() <> 0;
+
+        if not Continue_L then begin
+            AggregationLevel_G := AggregationLevel_G::Colour;
+            exit;
+        end;
+
+        AggregationLevel_G := AggregationLevel_G::Variant;
+
     end;
 }
 

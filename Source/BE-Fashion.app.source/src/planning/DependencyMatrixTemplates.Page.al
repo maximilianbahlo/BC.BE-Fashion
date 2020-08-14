@@ -1,5 +1,7 @@
 page 5138662 "Dependency Matrix Templates"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Dependency Matrix Templates';
     CardPageID = "Dependency Matrix Template";
     DeleteAllowed = false;

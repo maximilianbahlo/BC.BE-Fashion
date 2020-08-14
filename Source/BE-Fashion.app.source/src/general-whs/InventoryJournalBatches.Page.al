@@ -1,5 +1,7 @@
 page 5407535 "Inventory Journal Batches"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Inventory Journal Batches';
     DataCaptionExpression = DataCaption();
     PageType = List;

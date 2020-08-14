@@ -1,5 +1,7 @@
 page 5079377 "NOS Proposal Line List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'NOS Proposal Line List';
     Editable = false;
     PageType = List;

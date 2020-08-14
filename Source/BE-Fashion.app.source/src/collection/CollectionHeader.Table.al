@@ -50,7 +50,7 @@ table 5138708 "Collection Header"
         field(6; "Producer Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD(Producer)));
+            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD(Producer)));
             Caption = 'Producer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -64,7 +64,7 @@ table 5138708 "Collection Header"
         field(8; "Theme Description"; Text[250])
         {
 
-            CalcFormula = Lookup ("Collection Themes".Description WHERE(Code = FIELD(Theme)));
+            CalcFormula = Lookup("Collection Themes".Description WHERE(Code = FIELD(Theme)));
             Caption = 'Theme Description';
             Editable = false;
             FieldClass = FlowField;
@@ -152,20 +152,19 @@ table 5138708 "Collection Header"
     [Scope('OnPrem')]
     procedure AssistEdit(OldColl_PT: Record "Collection Header"): Boolean
     begin
-        with OldColl_PT do begin
-            Collection_GT := Rec;
+        Collection_GT := Rec;
+        PDMSetup_GT.Get();
+        PDMSetup_GT.TestField(PDMSetup_GT.Collections);
+        if NoSeriesMgmt_GC.SelectSeries(PDMSetup_GT.Collections, OldColl_PT."No. Series",
+           OldColl_PT."No. Series")
+        then begin
             PDMSetup_GT.Get();
             PDMSetup_GT.TestField(PDMSetup_GT.Collections);
-            if NoSeriesMgmt_GC.SelectSeries(PDMSetup_GT.Collections, OldColl_PT."No. Series",
-               "No. Series")
-            then begin
-                PDMSetup_GT.Get();
-                PDMSetup_GT.TestField(PDMSetup_GT.Collections);
-                NoSeriesMgmt_GC.SetSeries("No.");
-                Rec := Collection_GT;
-                exit(true);
-            end;
+            NoSeriesMgmt_GC.SetSeries(OldColl_PT."No.");
+            Rec := Collection_GT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -175,24 +174,23 @@ table 5138708 "Collection Header"
         ColoursAssigned_LT: Record "Colours Assigned";
         Colour_LT: Record Colour;
     begin
-        with Item_LP do begin
-            if Collection = '' then
-                exit;
+        if Item_LP.Collection = '' then
+            exit;
 
-            CollectionLine_LT.Reset();
-            CollectionLine_LT.SetRange("Collection No.", Collection);
-            CollectionLine_LT.SetRange("Source Typ", CollectionLine_LT."Source Typ"::Haupwarengruppe);
-            if CollectionLine_LT.Find('-') then
-                repeat
-                    if not ColoursAssigned_LT.Get("No.", CollectionLine_LT."Source Code") then begin
-                        ColoursAssigned_LT.Validate("Item No.", "No.");
-                        ColoursAssigned_LT.Validate("Colour Code", CollectionLine_LT."Source Code");
-                        if Colour_LT.Get(CollectionLine_LT."Source Code") then
-                            ColoursAssigned_LT."Colour Description" := Colour_LT.Description;
-                        ColoursAssigned_LT.Insert();
-                    end;
-                until CollectionLine_LT.Next() = 0;
-        end;
+        CollectionLine_LT.Reset();
+        CollectionLine_LT.SetRange("Collection No.", Item_LP.Collection);
+        CollectionLine_LT.SetRange("Source Typ", CollectionLine_LT."Source Typ"::Haupwarengruppe);
+        if CollectionLine_LT.Find('-') then
+            repeat
+                if not ColoursAssigned_LT.Get(Item_LP."No.", CollectionLine_LT."Source Code") then begin
+                    ColoursAssigned_LT.Validate("Item No.", Item_LP."No.");
+                    ColoursAssigned_LT.Validate("Colour Code", CollectionLine_LT."Source Code");
+                    if Colour_LT.Get(CollectionLine_LT."Source Code") then
+                        ColoursAssigned_LT."Colour Description" := Colour_LT.Description;
+                    ColoursAssigned_LT.Insert();
+                end;
+            until CollectionLine_LT.Next() = 0;
+
     end;
 }
 

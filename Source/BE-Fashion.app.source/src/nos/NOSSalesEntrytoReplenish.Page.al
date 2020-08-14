@@ -2,6 +2,7 @@ page 5079365 "NOS Sales Entry to Replenish"
 {
     // Fashion NOS
 
+    ApplicationArea = All;
     Caption = 'NOS Default Quantities to Replenish';
     Editable = false;
     PageType = List;

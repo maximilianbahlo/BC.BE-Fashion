@@ -2,6 +2,8 @@ page 5407799 "File Transfer"
 {
     // beterna StK 13.10.17 - Erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'File Transfer';
     PageType = Document;
     SourceTable = "File Transfer Header";

@@ -7,6 +7,7 @@ page 5138689 "Model List"
     // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung - Anzeige Artikel- oder Farbbild
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
 
+    ApplicationArea = All;
     Caption = 'Model List';
     CardPageID = "Model Card";
     Editable = false;

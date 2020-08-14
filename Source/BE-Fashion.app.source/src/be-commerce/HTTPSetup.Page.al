@@ -4,6 +4,8 @@ page 5407600 "HTTP Setup"
     // 
     // beterna USC 03.07.17 Paswort-Eingabefeld auf ExtendedDatatype = Masked gestellt (#948)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'HTTP Setup';
     DeleteAllowed = true;
     InsertAllowed = true;

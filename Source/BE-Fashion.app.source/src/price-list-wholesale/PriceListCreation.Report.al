@@ -1,5 +1,7 @@
 report 5079391 "Price List Creation"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Create Price List';
     ProcessingOnly = true;
 

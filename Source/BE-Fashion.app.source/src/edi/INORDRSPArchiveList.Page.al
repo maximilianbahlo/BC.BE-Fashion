@@ -2,6 +2,7 @@ page 5079483 "IN ORDRSP Archive List"
 {
     // BEDAV BL 02.02.2017 Layout
 
+    ApplicationArea = All;
     Caption = 'IN ORDRSP Archive List';
     CardPageID = "IN ORDRSP Archive";
     DeleteAllowed = false;

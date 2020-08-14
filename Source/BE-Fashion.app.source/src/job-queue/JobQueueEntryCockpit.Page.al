@@ -1,5 +1,6 @@
 page 5079442 "Job Queue Entry Cockpit"
 {
+    ApplicationArea = All;
     Caption = 'Job Queue Entry Cockpit';
     Editable = false;
     PageType = List;

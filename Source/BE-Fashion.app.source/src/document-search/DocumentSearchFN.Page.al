@@ -2,6 +2,8 @@ page 5407525 "Document Search FN"
 {
     // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Document Search FN';
     DataCaptionExpression = DocumentSearchLbl;
     DeleteAllowed = false;

@@ -4,6 +4,7 @@ page 5232715 "Picking Proposal List"
     // BEDAV LT 15.03.09 Status OnFormat
     // beterna MTH 26.09.18 Feld "Pick. Prop. Template Code"
 
+    ApplicationArea = All;
     Caption = 'Picking Proposals';
     CardPageID = "Picking Proposal";
     Editable = false;

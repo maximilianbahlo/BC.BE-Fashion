@@ -2,6 +2,7 @@ page 5232705 "Control Lines Job Queue"
 {
     // #347 BEDAV FL 01.12.16 - Objekt NEU
 
+    ApplicationArea = All;
     Caption = 'Control Lines Job Queue';
     Editable = false;
     PageType = List;

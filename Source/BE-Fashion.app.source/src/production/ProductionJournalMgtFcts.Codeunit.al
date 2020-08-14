@@ -12,8 +12,7 @@ codeunit 5138685 "Production Journal Mgt. Fcts"
     begin
         // beterna KWE 15.07.2019
         // FN-Felder füllen in InsertConsumptionJnlLine().
-        with ProdOrderComp_PT do
-            ItemJournalLine_PT.Validate("Variant Code", "Variant Code");
+        ItemJournalLine_PT.Validate("Variant Code", ProdOrderComp_PT."Variant Code");
     end;
 }
 

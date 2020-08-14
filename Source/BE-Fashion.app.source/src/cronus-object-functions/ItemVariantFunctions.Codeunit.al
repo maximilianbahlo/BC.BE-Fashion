@@ -120,15 +120,14 @@ codeunit 5138731 "Item Variant Functions"
         // beterna KWE 16.08.2019
         // Übernommen aus TAB5401
         // Check If Prod Bom Line exists
-        with ItemVariant_PT do begin
-            ProdBOMLine_LT.Reset();
-            ProdBOMLine_LT.SetCurrentKey("Model No.");
-            ProdBOMLine_LT.SetRange(Type, ProdBOMLine_LT.Type::Item);
-            ProdBOMLine_LT.SetRange("Model No.", "Item No.");
-            ProdBOMLine_LT.SetRange("Model Variant", Code);
-            if not ProdBOMLine_LT.IsEmpty() then
-                Error(VariantCodeInUseErr, Code, ProdBOMLine_LT.TableCaption());
-        end;
+        ProdBOMLine_LT.Reset();
+        ProdBOMLine_LT.SetCurrentKey("Model No.");
+        ProdBOMLine_LT.SetRange(Type, ProdBOMLine_LT.Type::Item);
+        ProdBOMLine_LT.SetRange("Model No.", ItemVariant_PT."Item No.");
+        ProdBOMLine_LT.SetRange("Model Variant", ItemVariant_PT.Code);
+        if not ProdBOMLine_LT.IsEmpty() then
+            Error(VariantCodeInUseErr, ItemVariant_PT.Code, ProdBOMLine_LT.TableCaption());
+
     end;
 
     [Scope('OnPrem')]
@@ -138,14 +137,13 @@ codeunit 5138731 "Item Variant Functions"
     begin
         // beterna KWE 16.08.2019
         // Delete keep in stock quantities for item variant
-        with ItemVariant_PT do begin
-            KeepInStockQuantities_LT.Reset();
-            KeepInStockQuantities_LT.SetCurrentKey("Variant Code", "Item No.");
-            KeepInStockQuantities_LT.SetRange("Variant Code", Code);
-            KeepInStockQuantities_LT.SetRange("Item No.", "Item No.");
-            if not KeepInStockQuantities_LT.IsEmpty() then
-                KeepInStockQuantities_LT.DeleteAll();
-        end;
+        KeepInStockQuantities_LT.Reset();
+        KeepInStockQuantities_LT.SetCurrentKey("Variant Code", "Item No.");
+        KeepInStockQuantities_LT.SetRange("Variant Code", ItemVariant_PT.Code);
+        KeepInStockQuantities_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
+        if not KeepInStockQuantities_LT.IsEmpty() then
+            KeepInStockQuantities_LT.DeleteAll();
+
     end;
 
     [Scope('OnPrem')]

@@ -1,5 +1,7 @@
 page 5079361 "Fashion Default Dimensions"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Fashion Default Dimensions';
     PageType = List;
     SourceTable = "Fashion Default Dimension";

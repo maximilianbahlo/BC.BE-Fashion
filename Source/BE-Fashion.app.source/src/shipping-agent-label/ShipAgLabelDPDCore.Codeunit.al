@@ -1040,76 +1040,75 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
     begin
         Clear(URL_P);
 
-        with SalSetup_PT do begin
-            Get();
+        SalSetup_PT.Get();
 
-            if not LogIn_P then
-                if "DPD Core Test Mode" then
-                    if ("DPD Core Test Token Date" < Today()) or
-                       ("DPD Core Test Token" = '') or
-                       ("DPD Core Test Sending Depot" = '') then begin
-                        ShipAgLabelDPDCore_LC.SetMode_getAuth();
-                        if not ShipAgLabelDPDCore_LC.Run() then
-                            Error(ErrorInInterfaceErr, 'DPD Core', GetLastErrorText());
-                        Get();
-                    end
+        if not LogIn_P then
+            if SalSetup_PT."DPD Core Test Mode" then
+                if (SalSetup_PT."DPD Core Test Token Date" < Today()) or
+                   (SalSetup_PT."DPD Core Test Token" = '') or
+                   (SalSetup_PT."DPD Core Test Sending Depot" = '') then begin
+                    ShipAgLabelDPDCore_LC.SetMode_getAuth();
+                    if not ShipAgLabelDPDCore_LC.Run() then
+                        Error(ErrorInInterfaceErr, 'DPD Core', GetLastErrorText());
+                    SalSetup_PT.Get();
+                end
                 else
-                    if ("DPD Core Token Date" < Today()) or
-                       ("DPD Core Token" = '') or
-                       ("DPD Core Sending Depot" = '') then begin
+                    if (SalSetup_PT."DPD Core Token Date" < Today()) or
+                       (SalSetup_PT."DPD Core Token" = '') or
+                       (SalSetup_PT."DPD Core Sending Depot" = '') then begin
                         ShipAgLabelDPDCore_LC.SetMode_getAuth();
                         if not ShipAgLabelDPDCore_LC.Run() then
                             Error(ErrorInInterfaceErr, 'DPD Core', GetLastErrorText());
-                        Get();
+                        SalSetup_PT.Get();
                     end;
 
-            if "DPD Core Test Mode" then begin
-                TestField("DPD Core Test Url");
-                TestField("DPD Core Test Delis. ID");
-                TestField("DPD Core Test Password");
-                TestField("DPD Core Test Cust. No.");
-                if not LogIn_P then begin
-                    TestField("DPD Core Test Token"); // muss täglich abgerufen werden
-                    TestField("DPD Core Test Sending Depot");
-                end;
-
-                "DPD Core Url" := "DPD Core Test Url";
-                "DPD Core Delis. ID" := "DPD Core Test Delis. ID";
-                "DPD Core Password" := "DPD Core Test Password";
-                "DPD Core Cust. No." := "DPD Core Test Cust. No.";
-                "DPD Core Token" := "DPD Core Test Token";
-                "DPD Core Token Date" := "DPD Core Test Token Date";
-                "DPD Core Sending Depot" := "DPD Core Test Sending Depot";
-                "DPD Core own Lbl. Nos." := "DPD Core Test own Lbl. Nos.";
-            end;
-
-            TestField("DPD Core Url");
-            TestField("DPD Core Archive Request");
-            TestField("DPD Core Archive Response");
-            TestField("DPD Core Delis. ID");
-            TestField("DPD Core Password");
-            TestField("DPD Core Cust. No.");
+        if SalSetup_PT."DPD Core Test Mode" then begin
+            SalSetup_PT.TestField(SalSetup_PT."DPD Core Test Url");
+            SalSetup_PT.TestField(SalSetup_PT."DPD Core Test Delis. ID");
+            SalSetup_PT.TestField(SalSetup_PT."DPD Core Test Password");
+            SalSetup_PT.TestField(SalSetup_PT."DPD Core Test Cust. No.");
             if not LogIn_P then begin
-                TestField("DPD Core Token"); // muss täglich abgerufen werden
-                TestField("DPD Core Sending Depot");
+                SalSetup_PT.TestField(SalSetup_PT."DPD Core Test Token");
+                // muss täglich abgerufen werden
+                SalSetup_PT.TestField(SalSetup_PT."DPD Core Test Sending Depot");
             end;
 
-            ShipAgLabelURL_LT.Get(SalSetup_PT."DPD Core Url");
-            URL_P := ShipAgLabelURL_LT.URL;
-
+            SalSetup_PT."DPD Core Url" := SalSetup_PT."DPD Core Test Url";
+            SalSetup_PT."DPD Core Delis. ID" := SalSetup_PT."DPD Core Test Delis. ID";
+            SalSetup_PT."DPD Core Password" := SalSetup_PT."DPD Core Test Password";
+            SalSetup_PT."DPD Core Cust. No." := SalSetup_PT."DPD Core Test Cust. No.";
+            SalSetup_PT."DPD Core Token" := SalSetup_PT."DPD Core Test Token";
+            SalSetup_PT."DPD Core Token Date" := SalSetup_PT."DPD Core Test Token Date";
+            SalSetup_PT."DPD Core Sending Depot" := SalSetup_PT."DPD Core Test Sending Depot";
+            SalSetup_PT."DPD Core own Lbl. Nos." := SalSetup_PT."DPD Core Test own Lbl. Nos.";
         end;
+
+        SalSetup_PT.TestField(SalSetup_PT."DPD Core Url");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Core Archive Request");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Core Archive Response");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Core Delis. ID");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Core Password");
+        SalSetup_PT.TestField(SalSetup_PT."DPD Core Cust. No.");
+        if not LogIn_P then begin
+            SalSetup_PT.TestField(SalSetup_PT."DPD Core Token");
+            // muss täglich abgerufen werden
+            SalSetup_PT.TestField(SalSetup_PT."DPD Core Sending Depot");
+        end;
+
+        ShipAgLabelURL_LT.Get(SalSetup_PT."DPD Core Url");
+        URL_P := ShipAgLabelURL_LT.URL;
+
     end;
 
     local procedure GetFileExt(SalSetup_PT: Record "Ship. Ag. Label Setup"): Text
     begin
-        with SalSetup_PT do
-            exit('xml');
-            /*
-            CASE "DPD File Extension" OF
-             "DPD File Extension"::XML : EXIT('xml');
-             "DPD File Extension"::TXT : EXIT('txt');
-            END;
-            */
+        exit('xml');
+        /*
+        CASE "DPD File Extension" OF
+         "DPD File Extension"::XML : EXIT('xml');
+         "DPD File Extension"::TXT : EXIT('txt');
+        END;
+        */
     end;
 
     local procedure GetDate(Date_P: Date): Text[250]
@@ -1249,26 +1248,25 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
     var
         MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attrribut %3', Comment = '%1 %2 %3';
     begin
-        with Buffer_PTT do begin
-            case "Attribute Count" of
-                0:
-                    "Attribute 1" := NewAttribute_P;
-                1:
-                    "Attribute 2" := NewAttribute_P;
-                2:
-                    "Attribute 3" := NewAttribute_P;
-                3:
-                    "Attribute 4" := NewAttribute_P;
-                4:
-                    "Attribute 5" := NewAttribute_P;
-                5:
-                    "Attribute 6" := NewAttribute_P;
-                else
-                    Error(MaxAttributesErr, "Attribute Count", "Node Name", NewAttribute_P);
-            end;
-            "Attribute Count" += 1;
-            Modify();
+        case Buffer_PTT."Attribute Count" of
+            0:
+                Buffer_PTT."Attribute 1" := NewAttribute_P;
+            1:
+                Buffer_PTT."Attribute 2" := NewAttribute_P;
+            2:
+                Buffer_PTT."Attribute 3" := NewAttribute_P;
+            3:
+                Buffer_PTT."Attribute 4" := NewAttribute_P;
+            4:
+                Buffer_PTT."Attribute 5" := NewAttribute_P;
+            5:
+                Buffer_PTT."Attribute 6" := NewAttribute_P;
+            else
+                Error(MaxAttributesErr, Buffer_PTT."Attribute Count", Buffer_PTT."Node Name", NewAttribute_P);
         end;
+        Buffer_PTT."Attribute Count" += 1;
+        Buffer_PTT.Modify();
+
     end;
 }
 

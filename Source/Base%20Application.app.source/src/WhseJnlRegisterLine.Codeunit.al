@@ -143,7 +143,6 @@ codeunit 7301 "Whse. Jnl.-Register Line"
                     DeleteFromBinContent(WhseEntry);
             end;
 
-            OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(WhseEntry);  // beterna CLI 07.05.19
         end;
     end;
 
@@ -537,11 +536,6 @@ codeunit 7301 "Whse. Jnl.-Register Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnUpdateDefaultBinContentOnBeforeBinContentModify(var BinContent: Record "Bin Content")
-    begin
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterInitWhseEntryCopyFromWhseJnlLine_FN(var WarehouseEntry: Record "Warehouse Entry")
     begin
     end;
 

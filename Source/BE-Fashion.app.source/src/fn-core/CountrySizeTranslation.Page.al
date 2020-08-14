@@ -1,5 +1,6 @@
 page 5079464 "Country Size Translation"
 {
+    ApplicationArea = All;
     Caption = 'Size Run Country Translation';
     DelayedInsert = true;
     PageType = List;

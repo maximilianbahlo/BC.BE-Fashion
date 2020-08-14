@@ -25,11 +25,10 @@ codeunit 5232587 "Return Receipt Line Functions"
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
         // Fashion BEDAV CLI 01.04.16
-        with ReturnReceiptLine_PT do
-            if (Abs(Quantity) - Abs("Quantity in Cr. Memo")) > 0 then begin
-                SalesLine_PT.Validate(Quantity, Quantity - "Quantity in Cr. Memo");
-                IsHandled_P := true;
-            end;
+        if (Abs(ReturnReceiptLine_PT.Quantity) - Abs(ReturnReceiptLine_PT."Quantity in Cr. Memo")) > 0 then begin
+            SalesLine_PT.Validate(Quantity, ReturnReceiptLine_PT.Quantity - ReturnReceiptLine_PT."Quantity in Cr. Memo");
+            IsHandled_P := true;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -38,11 +37,10 @@ codeunit 5232587 "Return Receipt Line Functions"
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
         // skip sales line insert if quantity is alreade in sales line
-        with ReturnReceiptLine_PT do
-            if (Abs(Quantity) - Abs("Quantity in Cr. Memo")) > 0 then
-                IsHandled_P := false
-            else
-                IsHandled_P := true;
+        if (Abs(ReturnReceiptLine_PT.Quantity) - Abs(ReturnReceiptLine_PT."Quantity in Cr. Memo")) > 0 then
+            IsHandled_P := false
+        else
+            IsHandled_P := true;
     end;
 
     [Scope('OnPrem')]
@@ -54,14 +52,12 @@ codeunit 5232587 "Return Receipt Line Functions"
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
+        SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine_PT."Document Type",
+  ReturnReceiptLine_PT."Return Order No.", SalesLine_PT."Document No.", ReturnReceiptLine_PT."Return Order Line No.", SalesLine_PT."Line No.");
 
-        with ReturnReceiptLine_PT do begin
-            SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine_PT."Document Type",
-              "Return Order No.", SalesLine_PT."Document No.", "Return Order Line No.", SalesLine_PT."Line No.");
+        Clear(CommissionMgt_LC);
+        CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine_PT, SalesLine_PT);
 
-            Clear(CommissionMgt_LC);
-            CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine_PT, SalesLine_PT);
-        end;
     end;
 
     procedure OnBeforeInitSalesLine_FN(var ReturnReceiptLine_PT: Record "Return Receipt Line"; SalesLine_PT: Record "Sales Line")
@@ -71,8 +67,7 @@ codeunit 5232587 "Return Receipt Line Functions"
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
-        with ReturnReceiptLine_PT do
-            SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine_PT."Document Type",
-             "Return Order No.", SalesLine_PT."Document No.");
+        SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine_PT."Document Type",
+             ReturnReceiptLine_PT."Return Order No.", SalesLine_PT."Document No.");
     end;
 }

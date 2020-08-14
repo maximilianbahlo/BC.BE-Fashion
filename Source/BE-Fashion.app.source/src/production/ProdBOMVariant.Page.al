@@ -1,5 +1,6 @@
 page 5079428 "Prod. BOM Variant"
 {
+    ApplicationArea = All;
     Caption = 'Model BOM (Details)';
     Editable = true;
     InsertAllowed = false;

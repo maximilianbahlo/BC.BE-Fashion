@@ -1,5 +1,7 @@
 page 5407759 "EDI Partner Order Type"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Partner Order Type Assigned';
     DelayedInsert = true;
     PageType = List;

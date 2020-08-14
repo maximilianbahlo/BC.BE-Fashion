@@ -2,6 +2,7 @@ page 5079290 "Replenishment List"
 {
     // Fashion NOS
 
+    ApplicationArea = All;
     Caption = 'Replenishment List';
     CardPageID = Replenishment;
     Editable = false;

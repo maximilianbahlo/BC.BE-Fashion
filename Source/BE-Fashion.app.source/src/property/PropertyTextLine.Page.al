@@ -1,5 +1,7 @@
 page 5138710 "Property Text Line"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Property Text Line';
     DataCaptionFields = "Text Code";

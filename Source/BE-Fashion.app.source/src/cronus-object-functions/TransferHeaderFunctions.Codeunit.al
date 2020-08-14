@@ -106,17 +106,13 @@ codeunit 5079405 "Transfer Header Functions"
     begin
         // beterna SKe 26.07.2019
         // FN Felder füllen bei InitRecord() auf Transfer Header
-        with TransferHeader_PT do begin
-            // Erstellt durch
-            "Creation From User" := UserId();
-            "Creation Date" := WorkDate();
-            "Creation Time" := Time();
-
-            // Geschäftsbuchungsgruppe Umlagerung
-            FashionSetupMgt_LC.GetFashionSetup(FashionSetup_LT);
-            "Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Group Tr."; // BEDAV CZ 22.04.15
-
-        end;
+        // Erstellt durch
+        TransferHeader_PT."Creation From User" := UserId();
+        TransferHeader_PT."Creation Date" := WorkDate();
+        TransferHeader_PT."Creation Time" := Time();
+        // Geschäftsbuchungsgruppe Umlagerung
+        FashionSetupMgt_LC.GetFashionSetup(FashionSetup_LT);
+        TransferHeader_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Group Tr."; // BEDAV CZ 22.04.15
     end;
 
     [Scope('OnPrem')]
@@ -160,11 +156,10 @@ codeunit 5079405 "Transfer Header Functions"
         // beterna SKe 26.07.2019
         // Geschäftsbuchungsgruppe auf Zeilen aktualisieren
         // Ursprünglich: BEDAV CZ 22.04.15
-        with TransferHeader_PT do
-            case FieldID_P of
-                FieldNo("Gen. Bus. Posting Group"):
-                    TransferLine_PT.Validate("Gen. Bus. Posting Group", TransferHeader_PT."Gen. Bus. Posting Group");
-            end;
+        case FieldID_P of
+            TransferHeader_PT.FieldNo(TransferHeader_PT."Gen. Bus. Posting Group"):
+                TransferLine_PT.Validate("Gen. Bus. Posting Group", TransferHeader_PT."Gen. Bus. Posting Group");
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -173,14 +168,13 @@ codeunit 5079405 "Transfer Header Functions"
         // beterna USC 01.02.2018
         // FN Feldübertragungen auf Geb. Umlag.-Ausgang
         // beterna USC 28.11.17 TransferHeader ergänzt (#1041)
-        with TransferShipmentHeader_PT do begin
-            "Gen. Bus. Posting Group" := TransferHeader_PT."Gen. Bus. Posting Group";  // BEDAV CZ 22.04.15
-                                                                                       // BEDAV SF 30.05.16...
-            "Source Type" := TransferHeader_PT."Source Type";
-            "Source Subtype" := TransferHeader_PT."Source Subtype";
-            "Source No." := TransferHeader_PT."Source No.";
-            // ...BEDAV SF 30.05.16
-        end;
+        TransferShipmentHeader_PT."Gen. Bus. Posting Group" := TransferHeader_PT."Gen. Bus. Posting Group";
+        // BEDAV CZ 22.04.15
+        // BEDAV SF 30.05.16...
+        TransferShipmentHeader_PT."Source Type" := TransferHeader_PT."Source Type";
+        TransferShipmentHeader_PT."Source Subtype" := TransferHeader_PT."Source Subtype";
+        TransferShipmentHeader_PT."Source No." := TransferHeader_PT."Source No.";
+
     end;
 
     [Scope('OnPrem')]
@@ -188,14 +182,13 @@ codeunit 5079405 "Transfer Header Functions"
     begin
         // beterna USC 01.02.2018
         // FN Feldübertragungen auf Geb. Umlag.-Eingang
-        with TransferReceiptHeader_PT do begin
-            "Gen. Bus. Posting Group" := TransferHeader_PT."Gen. Bus. Posting Group";  // BEDAV CZ 22.04.15
-                                                                                       //BEDAV SF 30.05.16...
-            "Source Type" := TransferHeader_PT."Source Type";
-            "Source Subtype" := TransferHeader_PT."Source Subtype";
-            "Source No." := TransferHeader_PT."Source No.";
-            //...BEDAV SF 30.05.16
-        end;
+        TransferReceiptHeader_PT."Gen. Bus. Posting Group" := TransferHeader_PT."Gen. Bus. Posting Group";
+        // BEDAV CZ 22.04.15
+        //BEDAV SF 30.05.16...
+        TransferReceiptHeader_PT."Source Type" := TransferHeader_PT."Source Type";
+        TransferReceiptHeader_PT."Source Subtype" := TransferHeader_PT."Source Subtype";
+        TransferReceiptHeader_PT."Source No." := TransferHeader_PT."Source No.";
+
     end;
 
     [Scope('OnPrem')]
@@ -286,8 +279,8 @@ codeunit 5079405 "Transfer Header Functions"
         // statt:
         // InventoryPerLocation_LQ.SETRANGE(Location_Filter,TransferHeader_PT."Transfer-from Code");
         // InventoryPerLocation_LQ.SETRANGE(Type_Filter,Item_LT.Type::Inventory);  // beterna CLI 12.11.2018 #1238
-        InventoryPerLocation_LQ.SETFILTER(LocationCode,TransferHeader_PT."Transfer-from Code");
-        InventoryPerLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+        InventoryPerLocation_LQ.SETFILTER(LocationCode, TransferHeader_PT."Transfer-from Code");
+        InventoryPerLocation_LQ.SETRANGE(Type, Item_LT.Type::Inventory);
         // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         NextLineNo_L := 10000;
@@ -407,8 +400,8 @@ codeunit 5079405 "Transfer Header Functions"
         if Item_LT.IsEmpty() then
             if not Item_LT.Get(ItemNo_P) then
                 exit
-        else
-            Item_LT.FindFirst();
+            else
+                Item_LT.FindFirst();
 
         ItemNo_P := '';
 

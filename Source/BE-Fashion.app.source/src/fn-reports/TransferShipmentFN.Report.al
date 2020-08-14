@@ -6,6 +6,9 @@ report 5079398 "Transfer Shipment FN"
     // FN      CLI 06.10.15 RDLC-Layout angepasst
     // BEDAV   HW  09.09.16 Picture angepasst
     // beterna ROP 14.06.18 #1141, Anp. Transfer Shipment Header - OnAfterGetRecord()
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferShipmentFN.rdlc';
 

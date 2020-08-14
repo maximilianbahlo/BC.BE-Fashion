@@ -36,26 +36,25 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
     end;
@@ -75,26 +74,25 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
     end;
@@ -114,26 +112,26 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);    // Zeilen werden dadurch mit gelöscht
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            // Zeilen werden dadurch mit gelöscht
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
     end;
@@ -153,26 +151,26 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);    // Zeilen werden dadurch mit gelöscht
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            // Zeilen werden dadurch mit gelöscht
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
     end;
@@ -192,26 +190,26 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);    // Zeilen werden dadurch mit gelöscht
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            // Zeilen werden dadurch mit gelöscht
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
     end;
@@ -231,26 +229,26 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);    // Zeilen werden dadurch mit gelöscht
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            // Zeilen werden dadurch mit gelöscht
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
     end;
@@ -270,26 +268,26 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);    // Zeilen werden dadurch mit gelöscht (inkl. IN INVOICE Header Ext. Archiv)
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            // Zeilen werden dadurch mit gelöscht (inkl. IN INVOICE Header Ext. Archiv)
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
     end;
@@ -309,26 +307,26 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);    // Zeilen werden dadurch mit gelöscht (inkl. IN INVOICE Header Ext. Archiv)
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            // Zeilen werden dadurch mit gelöscht (inkl. IN INVOICE Header Ext. Archiv)
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
     end;
@@ -349,26 +347,26 @@ codeunit 5079471 "Delete EDI Data Archive"
         if DeleteDate_L >= Today() then
             exit;
 
-        with Record2Delete_LT do begin
-            Reset();
-            SetCurrentKey("Date Archived");
-            SetRange("Date Archived", 0D, DeleteDate_L);
-            if not IsEmpty() then begin
-                i := 1;
-                DialogMgt_LC.OpenDialog(Count(), StrSubstNo(DeleteDataTxt, TableCaption()));
-                FindSet(true, false);
-                repeat
-                    DialogMgt_LC.UpdateDialog(100);
+        Record2Delete_LT.Reset();
+        Record2Delete_LT.SetCurrentKey(Record2Delete_LT."Date Archived");
+        Record2Delete_LT.SetRange(Record2Delete_LT."Date Archived", 0D, DeleteDate_L);
+        if not Record2Delete_LT.IsEmpty() then begin
+            i := 1;
+            DialogMgt_LC.OpenDialog(Record2Delete_LT.Count(), StrSubstNo(DeleteDataTxt, Record2Delete_LT.TableCaption()));
+            Record2Delete_LT.FindSet(true, false);
+            repeat
+                DialogMgt_LC.UpdateDialog(100);
 
-                    i += 1;
-                    if i mod GetCounter() = 0 then
-                        Commit();
+                i += 1;
+                if i mod GetCounter() = 0 then
+                    Commit();
 
-                    Record2Delete2_LT := Record2Delete_LT;
-                    Record2Delete2_LT.Delete(true);    // Zeilen werden dadurch mit gelöscht
-                until Next() = 0;
-            end;
+                Record2Delete2_LT := Record2Delete_LT;
+                Record2Delete2_LT.Delete(true);
+            // Zeilen werden dadurch mit gelöscht
+            until Record2Delete_LT.Next() = 0;
         end;
+
 
         Commit();
         // ... beterna BL 16.03.2017

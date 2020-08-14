@@ -1,5 +1,7 @@
 page 5407837 "Component Providing Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Component Providing Lines';
     DeleteAllowed = false;
     Editable = false;

@@ -1,5 +1,6 @@
 page 5138709 "Property Template"
 {
+    ApplicationArea = All;
     Caption = 'Property Template';
     PageType = List;
     SourceTable = "Property Template";

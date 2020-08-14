@@ -1,6 +1,8 @@
 page 5232627 "Price Management Dates"
 {
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price Management Dates';
     Editable = false;
     PageType = List;

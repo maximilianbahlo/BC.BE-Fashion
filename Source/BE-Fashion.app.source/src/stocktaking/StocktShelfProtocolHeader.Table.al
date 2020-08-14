@@ -128,20 +128,19 @@ table 5079285 "Stockt. Shelf Protocol Header"
     [Scope('OnPrem')]
     procedure AssistEdit(OldDoc_PT: Record "Stockt. Shelf Protocol Header"): Boolean
     begin
-        with StocktakingAreaHeader_GT do begin
-            StocktakingAreaHeader_GT := Rec;
+        StocktakingAreaHeader_GT := Rec;
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField(FashionSetup_GT."Stocktaking Bin Check");
+        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Stocktaking Bin Check", OldDoc_PT."No. Series",
+           StocktakingAreaHeader_GT."No. Series")
+        then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(FashionSetup_GT."Stocktaking Bin Check");
-            if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Stocktaking Bin Check", OldDoc_PT."No. Series",
-               "No. Series")
-            then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField(FashionSetup_GT."Stocktaking Bin Check");
-                NoSeriesMgmt_GC.SetSeries("No.");
-                Rec := StocktakingAreaHeader_GT;
-                exit(true);
-            end;
+            NoSeriesMgmt_GC.SetSeries(StocktakingAreaHeader_GT."No.");
+            Rec := StocktakingAreaHeader_GT;
+            exit(true);
         end;
+
     end;
 }
 

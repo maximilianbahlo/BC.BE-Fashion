@@ -1,8 +1,12 @@
 report 5079201 "Get Source Advices"
 {
 
-    // beterna SKe 07.02.2020 Created. Replaces modified "Get Source Documents" for advices.
+    // beterna SKe 07.02.2020 Created. 
 
+    // Report ist used as replacement for Cronus-report "Get Source Documents" when the source document for a warehouse receipt is an advice.
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Get Source Advices';
     ProcessingOnly = true;
 
@@ -21,9 +25,31 @@ report 5079201 "Get Source Advices"
 
                     trigger OnAfterGetRecord()
                     var
-                        GetSourceDocumentsFunctions_LC: Codeunit "Get Source Documents Functions";
+                        GetSourceDocuments_LR: Report "Get Source Documents";
+                        WhseCreateSourceDocAdvice_LC: Codeunit "Whse.-Create Src. Doc. Advice";
+                        GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
                     begin
-                        GetSourceDocumentsFunctions_LC.OnAdviceLineOnAfterGetRecord_FN("Warehouse Request", WhseReceiptHeader, "Advice Line", WhseHeaderCreated, OneHeaderCreated, LineCreated);
+                        if WhseCreateSourceDocAdvice_LC.CheckIfAdviceLine2RecptLine_FN("Advice Line") then begin
+                            if not OneHeaderCreated and not WhseHeaderCreated then begin
+                                // use cronus function to create warehouse receipt header
+                                GetSourceDocuments_LR.SetSuppressCommit(true);
+                                GetSourceDocuments_LR.CreateReceiptHeader();
+                                GetSourceDocuments_LR.GetLastReceiptHeader(WhseReceiptHeader);
+                                ActivitiesCreated := ActivitiesCreated + 1;
+                                WhseHeaderCreated := true;
+                            end;
+
+                            if WhseCreateSourceDocAdvice_LC.CheckIfWhseRcptLinesExist(WhseReceiptHeader) then
+                                WhseReceiptHeader.TestField("Source Type", Database::"Advice Line")
+                            else begin
+                                WhseReceiptHeader."Source Type" := Database::"Advice Line";
+                                GetSourceDocumentsMgt_LC.AddWhsReceiptHeaderFieldsFromAdviceHeader_FN("Warehouse Request", WhseReceiptHeader);  // BEDAV LT 16.03.16
+                                WhseReceiptHeader.Modify();
+                            end;
+
+                            WhseCreateSourceDocAdvice_LC.AdviceLine2ReceiptLine_FN(WhseReceiptHeader, "Advice Line");
+                            LineCreated := true;
+                        end;
                     end;
 
                     trigger OnPreDataItem()
@@ -168,68 +194,6 @@ report 5079201 "Get Source Advices"
         WhseReceiptHeader2 := WhseReceiptHeader;
     end;
 
-    // procedure NotCancelled(): Boolean
-    // begin
-    //     exit(Completed);
-    // end;
-
-    // procedure CreateReceiptHeader()
-    // var
-    //     IsHandled: Boolean;
-    // begin
-    //     // IsHandled := false;
-    //     // OnBeforeCreateRcptHeader(WhseReceiptHeader, "Warehouse Request", "Purchase Line", IsHandled);
-    //     // if IsHandled then
-    //     //     exit;
-
-    //     WhseReceiptHeader.Init();
-    //     WhseReceiptHeader."No." := '';
-    //     // Fashion...
-    //     // WhseReceiptHeader."Location Code" := "Warehouse Request"."Location Code";  // BEDAV FD 15.03.16
-    //     WhseReceiptHeader.Validate("Location Code", "Warehouse Request"."Location Code");  // BEDAV FD 15.03.16
-    //     // Ausgelagert in AddWhsReceiptHeaderFields und Aufruf bei Herkunftstabellen-OnAfterGetRecord
-    //     // ...Fashion
-    //     if Location.Code = WhseReceiptHeader."Location Code" then
-    //         WhseReceiptHeader."Bin Code" := Location."Receipt Bin Code";
-    //     WhseReceiptHeader."Vendor Shipment No." := "Warehouse Request"."External Document No.";
-    //     WhseReceiptLine.LockTable();
-    //     // OnBeforeWhseReceiptHeaderInsert(WhseReceiptHeader, "Warehouse Request");
-    //     WhseReceiptHeader.Insert(true);
-    //     ActivitiesCreated := ActivitiesCreated + 1;
-    //     WhseHeaderCreated := true;
-    //     SuppressCommit := true; // Fashion 
-    //     if not SuppressCommit then
-    //         Commit();
-
-    //     // OnAfterCreateRcptHeader(WhseReceiptHeader, "Warehouse Request", "Purchase Line");
-    // end;
-
-    // local procedure UpdateReceiptHeaderStatus()
-    // begin
-    //     with WhseReceiptHeader do begin
-    //         if "No." = '' then
-    //             exit;
-    //         Validate("Document Status", GetHeaderStatus(0));
-    //         Modify(true);
-    //     end;
-    // end;
-
-    // procedure SetSkipBlockedItem(Skip: Boolean)
-    // begin
-    //     SkipBlockedItem := Skip;
-    // end;
-
-    // local procedure VerifyItemNotBlocked(ItemNo: Code[20])
-    // var
-    //     Item: Record Item;
-    // begin
-    //     Item.Get(ItemNo);
-    //     if SkipBlockedItem and Item.Blocked then
-    //         CurrReport.Skip();
-
-    //     Item.TestField(Blocked, false);
-    // end;
-
     procedure ShowReceiptDialog()
     var
         SpecialHandlingMessage: Text[1024];
@@ -264,12 +228,6 @@ report 5079201 "Get Source Advices"
     procedure SetSuppressCommit(NewSuppressCommit: Boolean)
     begin
         SuppressCommit := NewSuppressCommit;
-    end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnAdviceLineOnAfterGetRecord_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var AdviceLine: Record "Advice Line"; var WhseHeaderCreated: Boolean; var OneHeaderCreated: Boolean; var LineCreated: Boolean)
-    begin
-        // beterna CLI 25.10.19 angelegt
     end;
 
 }

@@ -1,5 +1,7 @@
 page 5079227 "Brands Assigned"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Brands Assigned';
     DataCaptionFields = "Vendor No.", "Brand Code";
     PageType = List;

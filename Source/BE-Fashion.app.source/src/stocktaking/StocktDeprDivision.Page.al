@@ -1,5 +1,7 @@
 page 5079355 "Stockt. Depr. Division"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Stockt. Depr. Division';
     DataCaptionFields = "No.";
     DeleteAllowed = false;

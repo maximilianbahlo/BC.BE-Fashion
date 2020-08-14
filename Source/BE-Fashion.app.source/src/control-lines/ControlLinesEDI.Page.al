@@ -2,6 +2,7 @@ page 5232707 "Control Lines EDI"
 {
     // #347 BEDAV FL 01.12.16 - Objekt NEU
 
+    ApplicationArea = All;
     Caption = 'Control Lines EDI';
     Editable = false;
     PageType = List;

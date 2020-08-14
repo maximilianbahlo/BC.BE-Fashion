@@ -687,57 +687,56 @@ report 5079203 "Phys. Invt. Ord. Diff. List FN"
         ReservEntry: Record "Reservation Entry";
         NextLineNo: Integer;
     begin
-        with PhysInvtOrderLine do begin
-            NoOfBufferLines := 0;
+        NoOfBufferLines := 0;
 
-            NextLineNo := 1;
-            ExpPhysInvtTracking.Reset();
-            ExpPhysInvtTracking.SetRange("Order No", "Document No.");
-            ExpPhysInvtTracking.SetRange("Order Line No.", "Line No.");
-            if ExpPhysInvtTracking.Find('-') then
-                repeat
-                    FindOrCreateDiffListBuffer(NoOfBufferLines, NextLineNo);
-                    TempPhysInvtCountBuffer."Exp. Serial No." := ExpPhysInvtTracking."Serial No.";
-                    TempPhysInvtCountBuffer."Exp. Lot No." := ExpPhysInvtTracking."Lot No.";
-                    TempPhysInvtCountBuffer."Exp. Qty. (Base)" := ExpPhysInvtTracking."Quantity (Base)";
-                    TempPhysInvtCountBuffer.Modify();
-                until ExpPhysInvtTracking.Next() = 0;
+        NextLineNo := 1;
+        ExpPhysInvtTracking.Reset();
+        ExpPhysInvtTracking.SetRange("Order No", PhysInvtOrderLine."Document No.");
+        ExpPhysInvtTracking.SetRange("Order Line No.", PhysInvtOrderLine."Line No.");
+        if ExpPhysInvtTracking.Find('-') then
+            repeat
+                FindOrCreateDiffListBuffer(NoOfBufferLines, NextLineNo);
+                TempPhysInvtCountBuffer."Exp. Serial No." := ExpPhysInvtTracking."Serial No.";
+                TempPhysInvtCountBuffer."Exp. Lot No." := ExpPhysInvtTracking."Lot No.";
+                TempPhysInvtCountBuffer."Exp. Qty. (Base)" := ExpPhysInvtTracking."Quantity (Base)";
+                TempPhysInvtCountBuffer.Modify();
+            until ExpPhysInvtTracking.Next() = 0;
 
-            NextLineNo := 1;
-            PhysInvtRecordLine.Reset();
-            PhysInvtRecordLine.SetCurrentKey("Order No.", "Order Line No.");
-            PhysInvtRecordLine.SetRange("Order No.", "Document No.");
-            PhysInvtRecordLine.SetRange("Order Line No.", "Line No.");
-            if PhysInvtRecordLine.Find('-') then
-                repeat
-                    FindOrCreateDiffListBuffer(NoOfBufferLines, NextLineNo);
-                    TempPhysInvtCountBuffer."Rec. No." := PhysInvtRecordLine."Recording No.";
-                    TempPhysInvtCountBuffer."Rec. Line No." := PhysInvtRecordLine."Line No.";
-                    TempPhysInvtCountBuffer."Rec. Serial No." := PhysInvtRecordLine."Serial No.";
-                    TempPhysInvtCountBuffer."Rec. Lot No." := PhysInvtRecordLine."Lot No.";
-                    TempPhysInvtCountBuffer."Rec. Qty. (Base)" := PhysInvtRecordLine."Quantity (Base)";
-                    TempPhysInvtCountBuffer.Modify();
-                until PhysInvtRecordLine.Next() = 0;
+        NextLineNo := 1;
+        PhysInvtRecordLine.Reset();
+        PhysInvtRecordLine.SetCurrentKey("Order No.", "Order Line No.");
+        PhysInvtRecordLine.SetRange("Order No.", PhysInvtOrderLine."Document No.");
+        PhysInvtRecordLine.SetRange("Order Line No.", PhysInvtOrderLine."Line No.");
+        if PhysInvtRecordLine.Find('-') then
+            repeat
+                FindOrCreateDiffListBuffer(NoOfBufferLines, NextLineNo);
+                TempPhysInvtCountBuffer."Rec. No." := PhysInvtRecordLine."Recording No.";
+                TempPhysInvtCountBuffer."Rec. Line No." := PhysInvtRecordLine."Line No.";
+                TempPhysInvtCountBuffer."Rec. Serial No." := PhysInvtRecordLine."Serial No.";
+                TempPhysInvtCountBuffer."Rec. Lot No." := PhysInvtRecordLine."Lot No.";
+                TempPhysInvtCountBuffer."Rec. Qty. (Base)" := PhysInvtRecordLine."Quantity (Base)";
+                TempPhysInvtCountBuffer.Modify();
+            until PhysInvtRecordLine.Next() = 0;
 
-            NextLineNo := 1;
-            ReservEntry.Reset();
-            ReservEntry.SetSourceFilter(Database::"Phys. Invt. Order Line", 0, "Document No.", "Line No.", true);
-            ReservEntry.SetSourceFilter('', 0);
-            if ReservEntry.FindSet() then
-                repeat
-                    FindOrCreateDiffListBuffer(NoOfBufferLines, NextLineNo);
-                    TempPhysInvtCountBuffer."Track. Serial No." := ReservEntry."Serial No.";
-                    TempPhysInvtCountBuffer."Track. Lot No." := ReservEntry."Lot No.";
-                    if ReservEntry.Positive then begin
-                        TempPhysInvtCountBuffer."Track. Qty. Neg. (Base)" := 0;
-                        TempPhysInvtCountBuffer."Track. Qty. Pos. (Base)" := ReservEntry.Quantity;
-                    end else begin
-                        TempPhysInvtCountBuffer."Track. Qty. Neg. (Base)" := ReservEntry.Quantity;
-                        TempPhysInvtCountBuffer."Track. Qty. Pos. (Base)" := 0;
-                    end;
-                    TempPhysInvtCountBuffer.Modify();
-                until ReservEntry.Next() = 0;
-        end;
+        NextLineNo := 1;
+        ReservEntry.Reset();
+        ReservEntry.SetSourceFilter(Database::"Phys. Invt. Order Line", 0, PhysInvtOrderLine."Document No.", PhysInvtOrderLine."Line No.", true);
+        ReservEntry.SetSourceFilter('', 0);
+        if ReservEntry.FindSet() then
+            repeat
+                FindOrCreateDiffListBuffer(NoOfBufferLines, NextLineNo);
+                TempPhysInvtCountBuffer."Track. Serial No." := ReservEntry."Serial No.";
+                TempPhysInvtCountBuffer."Track. Lot No." := ReservEntry."Lot No.";
+                if ReservEntry.Positive then begin
+                    TempPhysInvtCountBuffer."Track. Qty. Neg. (Base)" := 0;
+                    TempPhysInvtCountBuffer."Track. Qty. Pos. (Base)" := ReservEntry.Quantity;
+                end else begin
+                    TempPhysInvtCountBuffer."Track. Qty. Neg. (Base)" := ReservEntry.Quantity;
+                    TempPhysInvtCountBuffer."Track. Qty. Pos. (Base)" := 0;
+                end;
+                TempPhysInvtCountBuffer.Modify();
+            until ReservEntry.Next() = 0;
+
     end;
 
     procedure FindOrCreateDiffListBuffer(var NoOfBufferLines: Integer; var NextLineNo: Integer)

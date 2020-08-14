@@ -1,5 +1,7 @@
 page 5079326 "Commission Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Commission Lines';
     PageType = List;
     SourceTable = "Commission Line";

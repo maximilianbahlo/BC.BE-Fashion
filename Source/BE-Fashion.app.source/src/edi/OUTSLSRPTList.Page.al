@@ -1,5 +1,6 @@
 page 5079426 "OUT SLSRPT List"
 {
+    ApplicationArea = All;
     Caption = 'OUT SLSRPT List';
     CardPageID = "OUT SLSRPT";
     DeleteAllowed = false;

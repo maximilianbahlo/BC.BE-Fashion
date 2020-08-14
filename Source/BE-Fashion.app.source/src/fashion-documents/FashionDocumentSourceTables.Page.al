@@ -1,6 +1,7 @@
 page 5232722 "Fashion Document Source Tables"
 {
 
+    ApplicationArea = All;
     Caption = 'Fashion Document Source Tables';
     PageType = List;
     SourceTable = "Fashion Document Source Tables";

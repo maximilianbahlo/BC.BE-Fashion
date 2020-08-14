@@ -1,5 +1,7 @@
 page 5079208 "Sizes Assigned"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sizes Assigned';
     DataCaptionFields = "Size Run";
     PageType = List;

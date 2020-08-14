@@ -1,10 +1,11 @@
 page 5079413 "Outst. Orders Item Cat. Period"
 {
+    ApplicationArea = All;
     Caption = 'Outst. Orders Item Cat. per Period';
     PageType = Card;
     SaveValues = true;
     SourceTable = "Item Category";
-    UsageCategory =ReportsAndAnalysis;
+    UsageCategory = ReportsAndAnalysis;
 
     layout
     {

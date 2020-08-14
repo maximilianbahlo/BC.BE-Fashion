@@ -1,5 +1,7 @@
 page 5232624 "Price Management Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price Management Entries';
     Editable = false;
     PageType = List;

@@ -46,11 +46,11 @@ codeunit 5079451 "Purch-PostYesNo Functions"
         if PurchSetup_LT."Post with Job Queue" then
             //PurchSetup_LT.TESTFIELD("Post with Job Queue",FALSE); // PurchPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
             Error(FunctionalityNotSupportedErr)
-            // PurchPostViaJobQueue_LC.EnqueuePurchDoc(PurchaseHeader_PT)
+        // PurchPostViaJobQueue_LC.EnqueuePurchDoc(PurchaseHeader_PT)
         else
             PurchasePostFunctions_LC.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
     end;
-    
+
     local procedure ConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"): Boolean
     var
         Selection: Integer;
@@ -60,30 +60,29 @@ codeunit 5079451 "Purch-PostYesNo Functions"
     begin
         // beterna CLI 13.05.19
         // analog CU 91 ConfirmPost().
-        with PurchaseHeader do begin
-            case "Document Type" of
-                "Document Type"::Order:
-                    begin
-                        Selection := StrMenu(ReceiveInvoiceQst, 3);
-                        if Selection = 0 then
-                            exit(false);
-                        Receive := Selection in [1, 3];
-                        Invoice := Selection in [2, 3];
-                    end;
-                "Document Type"::"Return Order":
-                    begin
-                        Selection := StrMenu(ShipInvoiceQst, 3);
-                        if Selection = 0 then
-                            exit(false);
-                        Ship := Selection in [1, 3];
-                        Invoice := Selection in [2, 3];
-                    end
-                else
-                    if not Confirm(PostConfirmQst, false, Format("Document Type")) then
+        case PurchaseHeader."Document Type" of
+            PurchaseHeader."Document Type"::Order:
+                begin
+                    Selection := StrMenu(ReceiveInvoiceQst, 3);
+                    if Selection = 0 then
                         exit(false);
-            end;
-            "Print Posted Documents" := false;
+                    PurchaseHeader.Receive := Selection in [1, 3];
+                    PurchaseHeader.Invoice := Selection in [2, 3];
+                end;
+            PurchaseHeader."Document Type"::"Return Order":
+                begin
+                    Selection := StrMenu(ShipInvoiceQst, 3);
+                    if Selection = 0 then
+                        exit(false);
+                    PurchaseHeader.Ship := Selection in [1, 3];
+                    PurchaseHeader.Invoice := Selection in [2, 3];
+                end
+            else
+                if not Confirm(PostConfirmQst, false, Format(PurchaseHeader."Document Type")) then
+                    exit(false);
         end;
+        PurchaseHeader."Print Posted Documents" := false;
+
         exit(true);
     end;
 
@@ -94,17 +93,16 @@ codeunit 5079451 "Purch-PostYesNo Functions"
         // beterna CLI 13.05.19
         // Confirm vor Buchung aus COD 91.
         if not HideDialog_P then
-            with PurchaseHeader_PT do
-                case "Document Type" of
-                    "Document Type"::"Return Order":
-                        if "Buy-from IC Partner Code" <> '' then begin
-                            if not Confirm(PostConfirmQst, false, "Document Type") then
-                                exit(false);
+            case PurchaseHeader_PT."Document Type" of
+                PurchaseHeader_PT."Document Type"::"Return Order":
+                    if PurchaseHeader_PT."Buy-from IC Partner Code" <> '' then begin
+                        if not Confirm(PostConfirmQst, false, PurchaseHeader_PT."Document Type") then
+                            exit(false);
 
-                            Ship := true;
-                            Invoice := false;
-                        end;
-                end;
+                        PurchaseHeader_PT.Ship := true;
+                        PurchaseHeader_PT.Invoice := false;
+                    end;
+            end;
         exit(true);
     end;
 }

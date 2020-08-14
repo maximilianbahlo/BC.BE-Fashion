@@ -21,28 +21,27 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec.IsTemporary() then
             exit;
 
-        with Rec do
-            if ("Vendor Type" <> xRec."Vendor Type") and
+        if (Rec."Vendor Type" <> xRec."Vendor Type") and
                (xRec."Vendor Type" <> xRec."Vendor Type"::Vendor)
             then
-                case xRec."Vendor Type" of
-                    xRec."Vendor Type"::Agency:
-                        begin
-                            AgenciesAssigned_LT.Reset();
-                            AgenciesAssigned_LT.SetCurrentKey("Agency No.");
-                            AgenciesAssigned_LT.SetRange("Agency No.", "No.");
-                            if not AgenciesAssigned_LT.IsEmpty() then
-                                Error(CannotBeChangedErr, FieldCaption("Vendor Type"), AgenciesAssigned_LT.TableCaption());
-                        end;
-                    xRec."Vendor Type"::Factory:
-                        begin
-                            FactoriesAssigned_LT.Reset();
-                            FactoriesAssigned_LT.SetCurrentKey("Factory No.");
-                            FactoriesAssigned_LT.SetRange("Factory No.", "No.");
-                            if not FactoriesAssigned_LT.IsEmpty() then
-                                Error(CannotBeChangedErr, FieldCaption("Vendor Type"), FactoriesAssigned_LT.TableCaption());
-                        end;
-                end;
+            case xRec."Vendor Type" of
+                xRec."Vendor Type"::Agency:
+                    begin
+                        AgenciesAssigned_LT.Reset();
+                        AgenciesAssigned_LT.SetCurrentKey("Agency No.");
+                        AgenciesAssigned_LT.SetRange("Agency No.", Rec."No.");
+                        if not AgenciesAssigned_LT.IsEmpty() then
+                            Error(CannotBeChangedErr, Rec.FieldCaption(Rec."Vendor Type"), AgenciesAssigned_LT.TableCaption());
+                    end;
+                xRec."Vendor Type"::Factory:
+                    begin
+                        FactoriesAssigned_LT.Reset();
+                        FactoriesAssigned_LT.SetCurrentKey("Factory No.");
+                        FactoriesAssigned_LT.SetRange("Factory No.", Rec."No.");
+                        if not FactoriesAssigned_LT.IsEmpty() then
+                            Error(CannotBeChangedErr, Rec.FieldCaption(Rec."Vendor Type"), FactoriesAssigned_LT.TableCaption());
+                    end;
+            end;
     end;
 
     [Scope('OnPrem')]
@@ -55,20 +54,19 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec.IsTemporary() then
             exit;
 
-        with Rec do begin
-            if "Factory Certified" and
-               ("Factory Certified" <> xRec."Factory Certified") and
-               (CurrFieldNo = FieldNo("Factory Certified"))
-            then
-                if "Vendor Type" <> "Vendor Type"::Factory then
-                    Error(OnlyFactoryVendorsCanBeCertifiedErr);
+        if Rec."Factory Certified" and
+            (Rec."Factory Certified" <> xRec."Factory Certified") and
+            (CurrFieldNo = Rec.FieldNo(Rec."Factory Certified"))
+        then
+            if Rec."Vendor Type" <> Rec."Vendor Type"::Factory then
+                Error(OnlyFactoryVendorsCanBeCertifiedErr);
 
-            FactoriesAssigned_LT.Reset();
-            FactoriesAssigned_LT.SetCurrentKey("Factory No.");
-            FactoriesAssigned_LT.SetRange("Factory No.", "No.");
-            if not FactoriesAssigned_LT.IsEmpty() then
-                FactoriesAssigned_LT.ModifyAll(Certified, "Factory Certified");
-        end;
+        FactoriesAssigned_LT.Reset();
+        FactoriesAssigned_LT.SetCurrentKey("Factory No.");
+        FactoriesAssigned_LT.SetRange("Factory No.", Rec."No.");
+        if not FactoriesAssigned_LT.IsEmpty() then
+            FactoriesAssigned_LT.ModifyAll(Certified, Rec."Factory Certified");
+
     end;
 
     [Scope('OnPrem')]
@@ -78,18 +76,17 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec.IsTemporary() then
             exit;
 
-        with Rec do begin
-            if "Document Type" <> "Document Type"::Order then
-                exit;
+        if Rec."Document Type" <> Rec."Document Type"::Order then
+            exit;
 
-            if xRec."Buy-from Vendor No." <> "Buy-from Vendor No." then begin
-                Validate("Agency No.", '');
-                Validate("Factory No.", '');
-            end;
-
-            Validate("Agency No.", GetDefaultAgencyByVendorNo("Buy-from Vendor No."));
-            Validate("Factory No.", GetDefaultFactoryByVendorNo("Buy-from Vendor No."));
+        if xRec."Buy-from Vendor No." <> Rec."Buy-from Vendor No." then begin
+            Rec.Validate(Rec."Agency No.", '');
+            Rec.Validate(Rec."Factory No.", '');
         end;
+
+        Rec.Validate(Rec."Agency No.", GetDefaultAgencyByVendorNo(Rec."Buy-from Vendor No."));
+        Rec.Validate(Rec."Factory No.", GetDefaultFactoryByVendorNo(Rec."Buy-from Vendor No."));
+
     end;
 
     [Scope('OnPrem')]
@@ -102,38 +99,36 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec.IsTemporary() then
             exit;
 
-        with Rec do begin
-            if "Agency No." <> xRec."Agency No." then
-                TestStatusOpen();
+        if Rec."Agency No." <> xRec."Agency No." then
+            Rec.TestStatusOpen();
 
-            PurchHeaderExt_LT.LockTable();
-            if PurchHeaderExt_LT.Get("Document Type", "No.") then begin    //beterna DAN 16.10.17 IF
+        PurchHeaderExt_LT.LockTable();
+        if PurchHeaderExt_LT.Get(Rec."Document Type", Rec."No.") then begin
+            //beterna DAN 16.10.17 IF
+            if Vendor_LT.Get(Rec."Agency No.") then begin
+                Vendor_LT.TestField("Vendor Type", Vendor_LT."Vendor Type"::Agency);
 
-                if Vendor_LT.Get("Agency No.") then begin
-                    Vendor_LT.TestField("Vendor Type", Vendor_LT."Vendor Type"::Agency);
+                PurchHeaderExt_LT."Agency Name" := Vendor_LT.Name;
+                PurchHeaderExt_LT."Agency Name 2" := Vendor_LT."Name 2";
+                PurchHeaderExt_LT."Agency Address" := Vendor_LT.Address;
+                PurchHeaderExt_LT."Agency Address 2" := Vendor_LT."Address 2";
+                PurchHeaderExt_LT."Agency City" := Vendor_LT.City;
+                PurchHeaderExt_LT."Agency Post Code" := Vendor_LT."Post Code";
+                PurchHeaderExt_LT."Agency County" := Vendor_LT.County;
+                PurchHeaderExt_LT."Agency Country/Region Code" := Vendor_LT."Country/Region Code";
+            end else begin
+                PurchHeaderExt_LT."Agency Name" := '';
+                PurchHeaderExt_LT."Agency Name 2" := '';
+                PurchHeaderExt_LT."Agency Address" := '';
+                PurchHeaderExt_LT."Agency Address 2" := '';
+                PurchHeaderExt_LT."Agency City" := '';
+                PurchHeaderExt_LT."Agency Post Code" := '';
+                PurchHeaderExt_LT."Agency County" := '';
+                PurchHeaderExt_LT."Agency Country/Region Code" := '';
+            end;
 
-                    PurchHeaderExt_LT."Agency Name" := Vendor_LT.Name;
-                    PurchHeaderExt_LT."Agency Name 2" := Vendor_LT."Name 2";
-                    PurchHeaderExt_LT."Agency Address" := Vendor_LT.Address;
-                    PurchHeaderExt_LT."Agency Address 2" := Vendor_LT."Address 2";
-                    PurchHeaderExt_LT."Agency City" := Vendor_LT.City;
-                    PurchHeaderExt_LT."Agency Post Code" := Vendor_LT."Post Code";
-                    PurchHeaderExt_LT."Agency County" := Vendor_LT.County;
-                    PurchHeaderExt_LT."Agency Country/Region Code" := Vendor_LT."Country/Region Code";
-                end else begin
-                    PurchHeaderExt_LT."Agency Name" := '';
-                    PurchHeaderExt_LT."Agency Name 2" := '';
-                    PurchHeaderExt_LT."Agency Address" := '';
-                    PurchHeaderExt_LT."Agency Address 2" := '';
-                    PurchHeaderExt_LT."Agency City" := '';
-                    PurchHeaderExt_LT."Agency Post Code" := '';
-                    PurchHeaderExt_LT."Agency County" := '';
-                    PurchHeaderExt_LT."Agency Country/Region Code" := '';
-                end;
-
-                PurchHeaderExt_LT.Modify();
-            end;                                                           //beterna DAN 16.10.17 Ende IF
-        end;
+            PurchHeaderExt_LT.Modify();
+        end;                                                           //beterna DAN 16.10.17 Ende IF
     end;
 
     [Scope('OnPrem')]
@@ -145,8 +140,7 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec.IsTemporary() then
             exit;
 
-        with Rec do
-            PostCode_LT.ValidateCity("Agency City", "Agency Post Code", "Agency County", "Agency Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed());
+        PostCode_LT.ValidateCity(Rec."Agency City", Rec."Agency Post Code", Rec."Agency County", Rec."Agency Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed());
     end;
 
     [Scope('OnPrem')]
@@ -158,8 +152,7 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec.IsTemporary() then
             exit;
 
-        with Rec do
-            PostCode_LT.ValidatePostCode("Agency City", "Agency Post Code", "Agency County", "Agency Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed());
+        PostCode_LT.ValidatePostCode(Rec."Agency City", Rec."Agency Post Code", Rec."Agency County", Rec."Agency Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed());
     end;
 
     [Scope('OnPrem')]
@@ -172,23 +165,21 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec.IsTemporary() then
             exit;
 
-        with Rec do begin
-            if "Factory No." <> xRec."Factory No." then
-                Rec.TestStatusOpen();
+        if Rec."Factory No." <> xRec."Factory No." then
+            Rec.TestStatusOpen();
 
-            PurchHeaderExt_LT.LockTable();
-            if PurchHeaderExt_LT.Get("Document Type", "No.") then begin              //beterna DAN 16.10.17 IF
+        PurchHeaderExt_LT.LockTable();
+        if PurchHeaderExt_LT.Get(Rec."Document Type", Rec."No.") then begin
+            //beterna DAN 16.10.17 IF
+            if Vendor_LT.Get(Rec."Factory No.") then begin
+                Vendor_LT.TestField("Vendor Type", Vendor_LT."Vendor Type"::Factory);
 
-                if Vendor_LT.Get("Factory No.") then begin
-                    Vendor_LT.TestField("Vendor Type", Vendor_LT."Vendor Type"::Factory);
+                PurchHeaderExt_LT."Factory Name" := Vendor_LT.Name;
+            end else
+                PurchHeaderExt_LT."Factory Name" := '';
 
-                    PurchHeaderExt_LT."Factory Name" := Vendor_LT.Name;
-                end else
-                    PurchHeaderExt_LT."Factory Name" := '';
-
-                PurchHeaderExt_LT.Modify();
-            end;                                                                    //beterna DAN 16.10.17 Ende IF
-        end;
+            PurchHeaderExt_LT.Modify();
+        end;                                                                    //beterna DAN 16.10.17 Ende IF
     end;
 
     local procedure GetDefaultAgencyByVendorNo(BuyFromVendorNo_P: Code[20]): Code[20]

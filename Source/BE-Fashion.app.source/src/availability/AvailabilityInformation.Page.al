@@ -719,7 +719,7 @@ page 5079314 "Availability Information"
 
                             FieldRef_LFR.Value(DecimalBufferShow_L + AvailabilityMatrixLineTemp_GTT."Total Quantity");
                         until AvailabilityMatrixLineTemp_GTT.Next() = 0;
-                        RecRefShow_LTR.Modify();
+                    RecRefShow_LTR.Modify();
                 until Next(-1) = 0;
         end;
 
@@ -743,51 +743,15 @@ page 5079314 "Availability Information"
 
     [Scope('OnPrem')]
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[40] of Code[30]; AvailMatrixLine_PT: Record "Availability Matrix Line")
+    var
+        I_L: Integer;
+        RecRef_L: RecordRef;
     begin
         Clear(SizeCaptions_P);
-        SizeCaptions_P[1] := AvailMatrixLine_PT."Field 1";
-        SizeCaptions_P[2] := AvailMatrixLine_PT."Field 2";
-        SizeCaptions_P[3] := AvailMatrixLine_PT."Field 3";
-        SizeCaptions_P[4] := AvailMatrixLine_PT."Field 4";
-        SizeCaptions_P[5] := AvailMatrixLine_PT."Field 5";
-        SizeCaptions_P[6] := AvailMatrixLine_PT."Field 6";
-        SizeCaptions_P[7] := AvailMatrixLine_PT."Field 7";
-        SizeCaptions_P[8] := AvailMatrixLine_PT."Field 8";
-        SizeCaptions_P[9] := AvailMatrixLine_PT."Field 9";
-        SizeCaptions_P[10] := AvailMatrixLine_PT."Field 10";
-        SizeCaptions_P[11] := AvailMatrixLine_PT."Field 11";
-        SizeCaptions_P[12] := AvailMatrixLine_PT."Field 12";
-        SizeCaptions_P[13] := AvailMatrixLine_PT."Field 13";
-        SizeCaptions_P[14] := AvailMatrixLine_PT."Field 14";
-        SizeCaptions_P[15] := AvailMatrixLine_PT."Field 15";
-        SizeCaptions_P[16] := AvailMatrixLine_PT."Field 16";
-        SizeCaptions_P[17] := AvailMatrixLine_PT."Field 17";
-        SizeCaptions_P[18] := AvailMatrixLine_PT."Field 18";
-        SizeCaptions_P[19] := AvailMatrixLine_PT."Field 19";
-        SizeCaptions_P[20] := AvailMatrixLine_PT."Field 20";
-
-        //FN ROP 12.06.18...
-        SizeCaptions_P[21] := AvailMatrixLine_PT."Field 21";
-        SizeCaptions_P[22] := AvailMatrixLine_PT."Field 22";
-        SizeCaptions_P[23] := AvailMatrixLine_PT."Field 23";
-        SizeCaptions_P[24] := AvailMatrixLine_PT."Field 24";
-        SizeCaptions_P[25] := AvailMatrixLine_PT."Field 25";
-        SizeCaptions_P[26] := AvailMatrixLine_PT."Field 26";
-        SizeCaptions_P[27] := AvailMatrixLine_PT."Field 27";
-        SizeCaptions_P[28] := AvailMatrixLine_PT."Field 28";
-        SizeCaptions_P[29] := AvailMatrixLine_PT."Field 29";
-        SizeCaptions_P[30] := AvailMatrixLine_PT."Field 30";
-        SizeCaptions_P[31] := AvailMatrixLine_PT."Field 31";
-        SizeCaptions_P[32] := AvailMatrixLine_PT."Field 32";
-        SizeCaptions_P[33] := AvailMatrixLine_PT."Field 33";
-        SizeCaptions_P[34] := AvailMatrixLine_PT."Field 34";
-        SizeCaptions_P[35] := AvailMatrixLine_PT."Field 35";
-        SizeCaptions_P[36] := AvailMatrixLine_PT."Field 36";
-        SizeCaptions_P[37] := AvailMatrixLine_PT."Field 37";
-        SizeCaptions_P[38] := AvailMatrixLine_PT."Field 38";
-        SizeCaptions_P[39] := AvailMatrixLine_PT."Field 39";
-        SizeCaptions_P[40] := AvailMatrixLine_PT."Field 40";
-        // ...FN ROP 12.06.18
+        RecRef_L.GETTABLE(AvailMatrixLine_PT);
+        for I_L := 1 to 40 do begin
+            SizeCaptions_P[I_L] := '11,' + CONVERTSTR(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + FORMAT(I_L) + ',' + FORMAT(RecRef_L.FIELD(199 + I_L));
+        end;
     end;
 
     [Scope('OnPrem')]

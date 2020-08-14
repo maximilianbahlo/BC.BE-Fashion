@@ -13,14 +13,13 @@ codeunit 5232562 "SalesInfo-Pane FN Mgt."
         // beterna KWE 22.07.2019
         // Artikel holen
         // Übernommen aus TAB27 "Item" GetItem()
-        with Item_PT do begin
-            if (SalesLine_PT.Type <> SalesLine_PT.Type::Item) or (SalesLine_PT."No." = '') then
-                exit(false);
+        if (SalesLine_PT.Type <> SalesLine_PT.Type::Item) or (SalesLine_PT."No." = '') then
+            exit(false);
 
-            if SalesLine_PT."No." <> "No." then
-                Get(SalesLine_PT."No.");
-            exit(true);
-        end;
+        if SalesLine_PT."No." <> Item_PT."No." then
+            Item_PT.Get(SalesLine_PT."No.");
+        exit(true);
+
     end;
 
     [Scope('OnPrem')]

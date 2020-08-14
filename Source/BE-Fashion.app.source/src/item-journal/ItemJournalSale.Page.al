@@ -2,6 +2,7 @@ page 5079404 "Item Journal Sale"
 {
     // BEDAV HW 08.09.16 ItemNoOnAfterInput, Aufruf Funktion CU240 - ItemJnlMgt_GC.OnAfterInputItemNo(Text); auskommentiert, da nicht vorhanden
 
+    ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Item Journal';
     DataCaptionFields = "Journal Batch Name";

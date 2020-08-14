@@ -2,6 +2,7 @@ page 5079225 "NOS Correction Factor"
 {
     // Fashion NOS
 
+    ApplicationArea = All;
     Caption = 'NOS Correction Factor';
     PageType = List;
     SourceTable = "NOS Correction Factor";

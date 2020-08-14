@@ -1,5 +1,7 @@
 page 5079229 "Programs Assigned"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Programs Assigned';
     DataCaptionFields = "Vendor No.", Brand;
     PageType = List;

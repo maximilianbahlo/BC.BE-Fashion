@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 codeunit 5079208 "Advanced Inv.Information Mgt."
 {
     // beterna ROP 13.06.18 - #1141 Anp. Fkt. InsertVariants, InsertEmptyLine, InsertQuantityInformation, InsertTheoreticalInventoryLine, InsertTotalLine
@@ -484,10 +485,10 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,ItemNo_P);
         // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,Variant_P);
         // InventoryPerLocation_LQ.SETFILTER(Location_Filter,LocationFilter_P);
-        InventoryPerLocation_LQ.SETRANGE(ItemNo,ItemNo_P);
-        InventoryPerLocation_LQ.SETRANGE(VariantCode,Variant_P);
-        InventoryPerLocation_LQ.SETFILTER(LocationCode,LocationFilter_P);
-        InventoryPerLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+        InventoryPerLocation_LQ.SETRANGE(ItemNo, ItemNo_P);
+        InventoryPerLocation_LQ.SETRANGE(VariantCode, Variant_P);
+        InventoryPerLocation_LQ.SETFILTER(LocationCode, LocationFilter_P);
+        InventoryPerLocation_LQ.SETRANGE(Type, Item_LT.Type::Inventory);
         // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         while InventoryPerLocation_LQ.Read() do
@@ -1394,8 +1395,8 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     [Scope('OnPrem')]
     procedure InsertEmptyLine(var AdvancedInventoryInformation_RTT: Record "Advanced Inventory Information" temporary; var NextEntryNo_R: Integer; Indented_P: Boolean)
     // var
-        // Hyphen1Txt: Label '----------';
-        // Hyphen2Txt: Label '------------------------';
+    // Hyphen1Txt: Label '----------';
+    // Hyphen2Txt: Label '------------------------';
     begin
         exit;   //### BEDAV SCH ASH 151210 : deaktiviert
 
@@ -2193,12 +2194,11 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     if (AdvancedInvInfo_LTT."Line Type" <> LastLine_LTT."Line Type") or
                         (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") or
                         (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") then
-
                         InsertTotalLine(AdvancedInventoryInformation_RTT,
                                         NewEntryNo_L,
                                         AdvancedInvInfo_LTT."Location Code",
                                         AdvancedInvInfo_LTT);
-                    
+
                     AdvancedInventoryInformation_RTT.Init();
                     AdvancedInventoryInformation_RTT.TransferFields(AdvancedInvInfo_LTT);
                     AdvancedInventoryInformation_RTT."Entry No." := NewEntryNo_L;
@@ -2272,9 +2272,9 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     LastLine_LTT := AdvancedInvInfo_LTT;
                 until AdvancedInvInfo_LTT.Next() = 0;
 
-                //### nochmal theor. Bestand:
-                NewEntryNo_L += 1;
-                InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, true);
+            //### nochmal theor. Bestand:
+            NewEntryNo_L += 1;
+            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, true);
         end;
         //### ...BEDAV SCH ASH 151124
     end;
@@ -2466,4 +2466,6 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
             until AdvancedInventoryInformation_RTT.Next() = 0;
     end;
 }
+
+//#pragma implicitwith restore
 

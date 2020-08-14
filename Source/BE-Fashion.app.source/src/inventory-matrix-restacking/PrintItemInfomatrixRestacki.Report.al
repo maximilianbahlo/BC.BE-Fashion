@@ -1,6 +1,9 @@
 report 5407802 "Print Item Infomatrix Restacki"
 {
     // beterna CLI 03.11.17 Objekt aus Schortmann-DB übernommen und angepasst
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintItemInfomatrixRestacki.rdlc';
 
@@ -112,9 +115,9 @@ report 5407802 "Print Item Infomatrix Restacki"
                     else
                         if Item_LT.Get("Item No.") then
                             UnitPrice_G := Item_LT."Unit Price"
-                else
-                    if Item_LT.Get("Item No.") then
-                        UnitPrice_G := Item_LT."Unit Price";
+                        else
+                            if Item_LT.Get("Item No.") then
+                                UnitPrice_G := Item_LT."Unit Price";
             end;
 
             trigger OnPostDataItem()

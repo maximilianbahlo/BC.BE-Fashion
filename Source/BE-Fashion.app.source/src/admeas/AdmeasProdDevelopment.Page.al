@@ -4,6 +4,8 @@ page 5138695 "Admeas. Prod. Development"
     // beterna FD 21.06.17  - #859 Primärschlüssel
     // beterna FD 22.06.17  - #859 Nicht verwendete Funktionen entfernt (Werte kopieren), da Maske nur noch zur Auswertung benötigt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Admeas. Prod. Development';
     DelayedInsert = true;
     InsertAllowed = false;

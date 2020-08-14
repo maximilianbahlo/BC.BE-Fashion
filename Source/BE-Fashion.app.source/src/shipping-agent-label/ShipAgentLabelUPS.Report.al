@@ -1,5 +1,7 @@
 report 5232728 "Ship. Agent Label UPS"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShipAgentLabelUPS.rdlc';
     Caption = 'UPS Shipping Label';

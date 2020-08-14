@@ -1,5 +1,7 @@
 page 5407765 "Export Schedule Card"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Export Schedule Card';
     DelayedInsert = true;
     PageType = Card;

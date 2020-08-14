@@ -2,6 +2,8 @@ page 5407512 "Scanpage WS Statistic"
 {
     // FN Action erst nach Eingabe eines Paketes auf Enable True stellen, sonst ist beim Start der Page der Cursor auf der Action und nicht im Scanfeld
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Scanpage WS Statistic';
     PageType = Worksheet;
     PromotedActionCategories = 'New,Process,Report,Warehouse Shipment';

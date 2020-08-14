@@ -1,5 +1,7 @@
 report 5079368 "Location Sales per Day Hour"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/LocationSalesperDayHour.rdlc';
     Caption = 'Location Sales per Day and Hour';

@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138692 "Admeas. Prod. Development"
 {
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
@@ -298,7 +299,7 @@ table 5138692 "Admeas. Prod. Development"
         SizeRunsAssi_LT: Record "Size Runs Assigned";
         AdmScale_LT: Record "Admeasurement Scale";
         AdmTempl_LT: Record "Admeasurement Template";
-        // AdmTemplColumnHead_LT: Record "Admeas. Column Template";
+    // AdmTemplColumnHead_LT: Record "Admeas. Column Template";
     begin
         Item_LP.TestField("No.");
         SizeRunsAssi_LT.Reset();
@@ -457,39 +458,38 @@ table 5138692 "Admeas. Prod. Development"
         LT_FieldRef: FieldRef;
         i: Integer;
     begin
-        with AdmeasProdDev_PT do begin
-            if AdmeasProdDevLine_LT.Get("No.", AdmeasProdDevLine_LT."Line Type"::Size, 10000) then  // beterna FD 21.06.17
-                AdmeasProdDevLine_LT.Delete();
+        if AdmeasProdDevLine_LT.Get(AdmeasProdDev_PT."No.", AdmeasProdDevLine_LT."Line Type"::Size, 10000) then
+            // beterna FD 21.06.17
+            AdmeasProdDevLine_LT.Delete();
+        // beterna FD 22.06.17...
+        AdmeasProdRecordingHeader_LT.Reset();
+        AdmeasProdRecordingHeader_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDev_PT."No.");
+        AdmeasProdRecordingHeader_LT.SetRange(Status, AdmeasProdRecordingHeader_LT.Status::Finished);
+        // beterna FD 26.06.17
+        if not AdmeasProdRecordingHeader_LT.Find('-') then
+            exit;
 
-            // beterna FD 22.06.17...
-            AdmeasProdRecordingHeader_LT.Reset();
-            AdmeasProdRecordingHeader_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDev_PT."No.");
-            AdmeasProdRecordingHeader_LT.SetRange(Status, AdmeasProdRecordingHeader_LT.Status::Finished);  // beterna FD 26.06.17
-            if not AdmeasProdRecordingHeader_LT.Find('-') then
-                exit;
+        AdmeasProdDevLine_LT.Reset();
+        AdmeasProdDevLine_LT."Document No." := AdmeasProdDev_PT."No.";
+        AdmeasProdDevLine_LT.Validate("Item No.", AdmeasProdDev_PT."Item No.");
+        AdmeasProdDevLine_LT.Validate("Size Run", AdmeasProdDev_PT."Size Run");
+        AdmeasProdDevLine_LT."Line Type" := AdmeasProdDevLine_LT."Line Type"::Size;
+        AdmeasProdDevLine_LT."Line No." := 10000;
+        AdmeasProdDevLine_LT.Insert(true);
 
-            AdmeasProdDevLine_LT.Reset();
-            AdmeasProdDevLine_LT."Document No." := "No.";
-            AdmeasProdDevLine_LT.Validate("Item No.", "Item No.");
-            AdmeasProdDevLine_LT.Validate("Size Run", "Size Run");
-            AdmeasProdDevLine_LT."Line Type" := AdmeasProdDevLine_LT."Line Type"::Size;
-            AdmeasProdDevLine_LT."Line No." := 10000;
-            AdmeasProdDevLine_LT.Insert(true);
+        Clear(LT_RecRef);
+        AdmeasProdDevLine_LT.SetRecFilter();
+        LT_RecRef.GetTable(AdmeasProdDevLine_LT);
+        i := 100;
 
-            Clear(LT_RecRef);
-            AdmeasProdDevLine_LT.SetRecFilter();
-            LT_RecRef.GetTable(AdmeasProdDevLine_LT);
-            i := 100;
+        repeat
+            i += 1;
+            LT_FieldRef := LT_RecRef.Field(i);
+            LT_FieldRef.Value := Format(AdmeasProdRecordingHeader_LT."Recording No.");
+        until (AdmeasProdRecordingHeader_LT.Next() = 0) or (i > 221);
 
-            repeat
-                i += 1;
-                LT_FieldRef := LT_RecRef.Field(i);
-                LT_FieldRef.Value := Format(AdmeasProdRecordingHeader_LT."Recording No.");
-            until (AdmeasProdRecordingHeader_LT.Next() = 0) or (i > 221);
+        LT_RecRef.Modify();
 
-            LT_RecRef.Modify();
-            // ...beterna FD 22.06.17
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -521,55 +521,56 @@ table 5138692 "Admeas. Prod. Development"
         k: Integer;
         Value_L: Code[20];
     begin
-        with AdmeasProdDevelop_LP do begin
-            if "Template Column Header" = '' then
+        if AdmeasProdDevelop_LP."Template Column Header" = '' then
+            exit;
+
+        Clear(CopyValues_LP);
+        CopyValues_LP.LookupMode(true);
+        CopyValues_LP.TransferTemplateColumnHeader(AdmeasProdDevelop_LP."Template Column Header");
+        if CopyValues_LP.RunModal() = Action::LookupOK then begin
+            CopyValues_LP.GetTemplateColumnLines(FromColumn_L, ToColumn_L);
+            if (FromColumn_L = '') or (ToColumn_L = '') then
                 exit;
+        end else
+            exit;
 
-            Clear(CopyValues_LP);
-            CopyValues_LP.LookupMode(true);
-            CopyValues_LP.TransferTemplateColumnHeader("Template Column Header");
-            if CopyValues_LP.RunModal() = Action::LookupOK then begin
-                CopyValues_LP.GetTemplateColumnLines(FromColumn_L, ToColumn_L);
-                if (FromColumn_L = '') or (ToColumn_L = '') then
-                    exit;
-            end else
-                exit;
+        if not AdmeasScaleProdDevLine_LT.Get(AdmeasProdDevelop_LP."No.", AdmeasScaleProdDevLine_LT."Line Type"::Size, 10000) then
+            // beterna FD 21.06.17
+            exit;
 
-            if not AdmeasScaleProdDevLine_LT.Get("No.", AdmeasScaleProdDevLine_LT."Line Type"::Size, 10000) then  // beterna FD 21.06.17
-                exit;
-
-            j := 0;
-            k := 0;
-            Clear(RecRef_L);
-            RecRef_L.GetTable(AdmeasScaleProdDevLine_LT);
-            for i := 101 to 120 do begin
-                FieldRef_L := RecRef_L.Field(i);
-                Value_L := FieldRef_L.Value();
-                if Value_L = FromColumn_L then
-                    j := i;
-                if Value_L = ToColumn_L then
-                    k := i;
-            end;
-
-            if (j = 0) or (k = 0) then
-                exit;
-
-            AdmeasScaleProdDevLine2_LT.Reset();
-            AdmeasScaleProdDevLine2_LT.SetRange("Document No.", "No.");  // beterna FD 21.06.17
-            AdmeasScaleProdDevLine2_LT.SetRange("Line Type", AdmeasScaleProdDevLine2_LT."Line Type"::Admeasurement);
-            if AdmeasScaleProdDevLine2_LT.Find('-') then
-                repeat
-                    Clear(RecRef_L);
-                    RecRef_L.GetTable(AdmeasScaleProdDevLine2_LT);
-                    FieldRef_L := RecRef_L.Field(j);
-                    Value_L := FieldRef_L.Value();
-
-                    FieldRef_L := RecRef_L.Field(k);
-                    FieldRef_L.Validate(Value_L);
-
-                    RecRef_L.Modify();
-                until AdmeasScaleProdDevLine2_LT.Next() = 0;
+        j := 0;
+        k := 0;
+        Clear(RecRef_L);
+        RecRef_L.GetTable(AdmeasScaleProdDevLine_LT);
+        for i := 101 to 120 do begin
+            FieldRef_L := RecRef_L.Field(i);
+            Value_L := FieldRef_L.Value();
+            if Value_L = FromColumn_L then
+                j := i;
+            if Value_L = ToColumn_L then
+                k := i;
         end;
+
+        if (j = 0) or (k = 0) then
+            exit;
+
+        AdmeasScaleProdDevLine2_LT.Reset();
+        AdmeasScaleProdDevLine2_LT.SetRange("Document No.", AdmeasProdDevelop_LP."No.");
+        // beterna FD 21.06.17
+        AdmeasScaleProdDevLine2_LT.SetRange("Line Type", AdmeasScaleProdDevLine2_LT."Line Type"::Admeasurement);
+        if AdmeasScaleProdDevLine2_LT.Find('-') then
+            repeat
+                Clear(RecRef_L);
+                RecRef_L.GetTable(AdmeasScaleProdDevLine2_LT);
+                FieldRef_L := RecRef_L.Field(j);
+                Value_L := FieldRef_L.Value();
+
+                FieldRef_L := RecRef_L.Field(k);
+                FieldRef_L.Validate(Value_L);
+
+                RecRef_L.Modify();
+            until AdmeasScaleProdDevLine2_LT.Next() = 0;
+
     end;
 
     local procedure CheckOpenRecordings(AdmeasProdDevelopment_PT: Record "Admeas. Prod. Development"): Boolean
@@ -677,4 +678,6 @@ table 5138692 "Admeas. Prod. Development"
             until MeasureLine_LT.Next() = 0;
     end;
 }
+
+//#pragma implicitwith restore
 

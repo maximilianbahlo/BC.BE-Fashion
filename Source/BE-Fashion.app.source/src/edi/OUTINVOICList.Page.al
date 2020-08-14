@@ -1,5 +1,6 @@
 page 5079423 "OUT INVOIC List"
 {
+    ApplicationArea = All;
     Caption = 'OUT INVOIC List';
     CardPageID = "OUT INVOIC";
     DeleteAllowed = false;

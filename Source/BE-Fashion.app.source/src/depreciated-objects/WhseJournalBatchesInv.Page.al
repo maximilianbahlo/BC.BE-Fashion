@@ -2,6 +2,8 @@ page 5232660 "Whse. Journal Batches Inv."
 {
     // Fashion WHS
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Whse. Journal Batches Inventory';
     DelayedInsert = true;
     PageType = List;

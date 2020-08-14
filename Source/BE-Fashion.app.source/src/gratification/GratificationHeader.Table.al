@@ -168,20 +168,19 @@ table 5079247 "Gratification Header"
     [Scope('OnPrem')]
     procedure AssistEdit(OldBonus_PT: Record "Gratification Header"): Boolean
     begin
-        with GratificationHeader_GT do begin
-            GratificationHeader_GT := Rec;
+        GratificationHeader_GT := Rec;
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField(Gratifications);
+        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT.Gratifications, OldBonus_PT."No. Series",
+           GratificationHeader_GT."No. Series")
+        then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Gratifications);
-            if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT.Gratifications, OldBonus_PT."No. Series",
-               "No. Series")
-            then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField(Gratifications);
-                NoSeriesMgt_GC.SetSeries("No.");
-                Rec := GratificationHeader_GT;
-                exit(true);
-            end;
+            NoSeriesMgt_GC.SetSeries(GratificationHeader_GT."No.");
+            Rec := GratificationHeader_GT;
+            exit(true);
         end;
+
     end;
 }
 

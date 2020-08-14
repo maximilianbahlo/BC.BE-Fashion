@@ -2,6 +2,7 @@ page 5079437 "Control Lines FICO"
 {
     // #807 BE.Terna FL 20.03.17 - Objekt NEU
 
+    ApplicationArea = All;
     Caption = 'Control Lines FICO';
     Editable = false;
     PageType = List;

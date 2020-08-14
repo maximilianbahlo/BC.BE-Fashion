@@ -1,5 +1,7 @@
 report 5079378 "Test Ident No. Inventory"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TestIdentNoInventory.rdlc';
     Caption = 'Test Inventory Singel Identno.';

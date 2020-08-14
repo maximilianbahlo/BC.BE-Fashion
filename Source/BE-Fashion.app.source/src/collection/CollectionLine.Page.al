@@ -1,5 +1,7 @@
 page 5138725 "Collection Line"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Collection Line';
     PageType = List;
     SourceTable = "Collection Line";

@@ -1,5 +1,7 @@
 report 5079304 "Sales Price List Export"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesPriceListExport.rdlc';
     Caption = 'Sales Price List';

@@ -31,7 +31,7 @@ table 5079270 "Redistribution Document"
         field(3; "No. of Items"; Integer)
         {
 
-            CalcFormula = Count ("Redistribution Item" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Count("Redistribution Item" WHERE("Document No." = FIELD("No.")));
             Caption = 'Nos.of Items';
             Editable = false;
             FieldClass = FlowField;
@@ -138,18 +138,17 @@ table 5079270 "Redistribution Document"
     [Scope('OnPrem')]
     procedure AssistEdit(OldRedistrDoc_PT: Record "Redistribution Document"): Boolean
     begin
-        with RedistrDoc_GT do begin
-            RedistrDoc_GT := Rec;
+        RedistrDoc_GT := Rec;
+        FashSetup_GT.Get();
+        FashSetup_GT.TestField(FashSetup_GT.Redistribution);
+        if NoSeriesMgt_GC.SelectSeries(FashSetup_GT.Redistribution, OldRedistrDoc_PT."No. Series", RedistrDoc_GT."No. Series") then begin
             FashSetup_GT.Get();
             FashSetup_GT.TestField(FashSetup_GT.Redistribution);
-            if NoSeriesMgt_GC.SelectSeries(FashSetup_GT.Redistribution, OldRedistrDoc_PT."No. Series", "No. Series") then begin
-                FashSetup_GT.Get();
-                FashSetup_GT.TestField(FashSetup_GT.Redistribution);
-                NoSeriesMgt_GC.SetSeries("No.");
-                Rec := RedistrDoc_GT;
-                exit(true);
-            end;
+            NoSeriesMgt_GC.SetSeries(RedistrDoc_GT."No.");
+            Rec := RedistrDoc_GT;
+            exit(true);
         end;
+
     end;
 }
 

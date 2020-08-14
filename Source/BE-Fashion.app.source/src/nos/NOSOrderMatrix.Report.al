@@ -1,6 +1,9 @@
 report 5079395 "NOS Order Matrix"
 {
     // BEDAV FD 29.04.16 OldColour_G Code10 -> Code35
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/NOSOrderMatrix.rdlc';
 

@@ -1,5 +1,7 @@
 page 5079372 "Size Run Groups"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Size Run Groups';
     PageType = List;
     SourceTable = "Size Run Group";

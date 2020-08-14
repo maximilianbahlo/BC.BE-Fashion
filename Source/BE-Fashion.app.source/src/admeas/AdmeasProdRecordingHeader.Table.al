@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5407729 "Admeas. Prod. Recording Header"
 {
     // beterna FD 25.07.17  - Übertragung Toleranz
@@ -156,17 +157,16 @@ table 5407729 "Admeas. Prod. Recording Header"
         else
             NextRecordingNo_L := 1;
 
-        with AdmeasProdRecordingHeader_PT do begin
-            Init();
-            "Admeas. Prod. Dev. Doc. No." := AdmeasProdDevelopment_PT."No.";
-            "Recording No." := NextRecordingNo_L;
-            "Item No." := AdmeasProdDevelopment_PT."Item No.";
-            "Size Run" := AdmeasProdDevelopment_PT."Size Run";
-            "Admeasurement Scale No." := AdmeasProdDevelopment_PT."Admeasurement Scale No.";
-            Insert(true);
+        AdmeasProdRecordingHeader_PT.Init();
+        AdmeasProdRecordingHeader_PT."Admeas. Prod. Dev. Doc. No." := AdmeasProdDevelopment_PT."No.";
+        AdmeasProdRecordingHeader_PT."Recording No." := NextRecordingNo_L;
+        AdmeasProdRecordingHeader_PT."Item No." := AdmeasProdDevelopment_PT."Item No.";
+        AdmeasProdRecordingHeader_PT."Size Run" := AdmeasProdDevelopment_PT."Size Run";
+        AdmeasProdRecordingHeader_PT."Admeasurement Scale No." := AdmeasProdDevelopment_PT."Admeasurement Scale No.";
+        AdmeasProdRecordingHeader_PT.Insert(true);
 
-            TransferAdmeasScale(AdmeasProdRecordingHeader_PT);
-        end;
+        TransferAdmeasScale(AdmeasProdRecordingHeader_PT);
+
 
         exit(true);
     end;
@@ -255,4 +255,6 @@ table 5407729 "Admeas. Prod. Recording Header"
         AdmeasProdRecordingHeader_PT.Modify();
     end;
 }
+
+//#pragma implicitwith restore
 

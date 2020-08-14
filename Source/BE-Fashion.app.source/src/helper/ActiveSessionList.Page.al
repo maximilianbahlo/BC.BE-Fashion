@@ -1,5 +1,7 @@
 page 5407613 "Active Session List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Session List';
     DeleteAllowed = false;
     InsertAllowed = false;

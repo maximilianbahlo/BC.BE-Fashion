@@ -1,5 +1,7 @@
 page 5138708 "Model Property"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Model Property';
     PageType = List;

@@ -2,6 +2,8 @@ page 5407856 "Freight Document Archive"
 {
     // Cancel_G = ist vorgesehen, aber nicht umgesetzt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Freight Document Archive';
     DeleteAllowed = false;
     Editable = false;

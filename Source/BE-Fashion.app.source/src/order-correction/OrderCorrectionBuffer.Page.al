@@ -2,6 +2,8 @@ page 5079233 "Order Correction Buffer"
 {
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Order Correction Buffer';
     InsertAllowed = false;
     PageType = List;

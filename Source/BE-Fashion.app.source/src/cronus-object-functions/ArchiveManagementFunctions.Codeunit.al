@@ -18,18 +18,17 @@ codeunit 5138683 "ArchiveManagement Functions"
             SalesLineArchive_PT."Quantity Invoiced" := SalesLine_PT."Quantity Invoiced" + SalesLine_PT."Qty. to Invoice";
             SalesLineArchive_PT."Qty. Invoiced (Base)" := SalesLine_PT."Qty. Invoiced (Base)" + SalesLine_PT."Qty. to Invoice (Base)";
             // Init Outstanding;
-            with SalesLineArchive_PT do
-                if "Document Type" in ["Document Type"::"Return Order", "Document Type"::"Credit Memo"] then begin
-                    "Outstanding Quantity" := Quantity - "Return Qty. Received";
-                    "Outstanding Qty. (Base)" := "Quantity (Base)" - "Return Qty. Received (Base)";
-                    "Return Qty. Rcd. Not Invd." := "Return Qty. Received" - "Quantity Invoiced";
-                    "Ret. Qty. Rcd. Not Invd.(Base)" := "Return Qty. Received (Base)" - "Qty. Invoiced (Base)";
-                end else begin
-                    "Outstanding Quantity" := Quantity - "Quantity Shipped";
-                    "Outstanding Qty. (Base)" := "Quantity (Base)" - "Qty. Shipped (Base)";
-                    "Qty. Shipped Not Invoiced" := "Quantity Shipped" - "Quantity Invoiced";
-                    "Qty. Shipped Not Invd. (Base)" := "Qty. Shipped (Base)" - "Qty. Invoiced (Base)";
-                end;
+            if SalesLineArchive_PT."Document Type" in [SalesLineArchive_PT."Document Type"::"Return Order", SalesLineArchive_PT."Document Type"::"Credit Memo"] then begin
+                SalesLineArchive_PT."Outstanding Quantity" := SalesLineArchive_PT.Quantity - SalesLineArchive_PT."Return Qty. Received";
+                SalesLineArchive_PT."Outstanding Qty. (Base)" := SalesLineArchive_PT."Quantity (Base)" - SalesLineArchive_PT."Return Qty. Received (Base)";
+                SalesLineArchive_PT."Return Qty. Rcd. Not Invd." := SalesLineArchive_PT."Return Qty. Received" - SalesLineArchive_PT."Quantity Invoiced";
+                SalesLineArchive_PT."Ret. Qty. Rcd. Not Invd.(Base)" := SalesLineArchive_PT."Return Qty. Received (Base)" - SalesLineArchive_PT."Qty. Invoiced (Base)";
+            end else begin
+                SalesLineArchive_PT."Outstanding Quantity" := SalesLineArchive_PT.Quantity - SalesLineArchive_PT."Quantity Shipped";
+                SalesLineArchive_PT."Outstanding Qty. (Base)" := SalesLineArchive_PT."Quantity (Base)" - SalesLineArchive_PT."Qty. Shipped (Base)";
+                SalesLineArchive_PT."Qty. Shipped Not Invoiced" := SalesLineArchive_PT."Quantity Shipped" - SalesLineArchive_PT."Quantity Invoiced";
+                SalesLineArchive_PT."Qty. Shipped Not Invd. (Base)" := SalesLineArchive_PT."Qty. Shipped (Base)" - SalesLineArchive_PT."Qty. Invoiced (Base)";
+            end;
             // SalesLine_PT.InitQtyToShip;
             // SalesLine.InitQtyToInvoice;
         end;
@@ -46,18 +45,17 @@ codeunit 5138683 "ArchiveManagement Functions"
             PurchaseLineArchive_PT."Quantity Invoiced" := PurchaseLine_PT."Quantity Invoiced" + PurchaseLine_PT."Qty. to Invoice";
             PurchaseLineArchive_PT."Qty. Invoiced (Base)" := PurchaseLine_PT."Qty. Invoiced (Base)" + PurchaseLine_PT."Qty. to Invoice (Base)";
             //  PurchLine.InitOutstanding;
-            with PurchaseLineArchive_PT do
-                if "Document Type" in ["Document Type"::"Return Order", "Document Type"::"Credit Memo"] then begin
-                    "Outstanding Quantity" := Quantity - "Return Qty. Shipped";
-                    "Outstanding Qty. (Base)" := "Quantity (Base)" - "Return Qty. Shipped (Base)";
-                    "Return Qty. Shipped Not Invd." := "Return Qty. Shipped" - "Quantity Invoiced";
-                    "Ret. Qty. Shpd Not Invd.(Base)" := "Return Qty. Shipped (Base)" - "Qty. Invoiced (Base)";
-                end else begin
-                    "Outstanding Quantity" := Quantity - "Quantity Received";
-                    "Outstanding Qty. (Base)" := "Quantity (Base)" - "Qty. Received (Base)";
-                    "Qty. Rcd. Not Invoiced" := "Quantity Received" - "Quantity Invoiced";
-                    "Qty. Rcd. Not Invoiced (Base)" := "Qty. Received (Base)" - "Qty. Invoiced (Base)";
-                end;
+            if PurchaseLineArchive_PT."Document Type" in [PurchaseLineArchive_PT."Document Type"::"Return Order", PurchaseLineArchive_PT."Document Type"::"Credit Memo"] then begin
+                PurchaseLineArchive_PT."Outstanding Quantity" := PurchaseLineArchive_PT.Quantity - PurchaseLineArchive_PT."Return Qty. Shipped";
+                PurchaseLineArchive_PT."Outstanding Qty. (Base)" := PurchaseLineArchive_PT."Quantity (Base)" - PurchaseLineArchive_PT."Return Qty. Shipped (Base)";
+                PurchaseLineArchive_PT."Return Qty. Shipped Not Invd." := PurchaseLineArchive_PT."Return Qty. Shipped" - PurchaseLineArchive_PT."Quantity Invoiced";
+                PurchaseLineArchive_PT."Ret. Qty. Shpd Not Invd.(Base)" := PurchaseLineArchive_PT."Return Qty. Shipped (Base)" - PurchaseLineArchive_PT."Qty. Invoiced (Base)";
+            end else begin
+                PurchaseLineArchive_PT."Outstanding Quantity" := PurchaseLineArchive_PT.Quantity - PurchaseLineArchive_PT."Quantity Received";
+                PurchaseLineArchive_PT."Outstanding Qty. (Base)" := PurchaseLineArchive_PT."Quantity (Base)" - PurchaseLineArchive_PT."Qty. Received (Base)";
+                PurchaseLineArchive_PT."Qty. Rcd. Not Invoiced" := PurchaseLineArchive_PT."Quantity Received" - PurchaseLineArchive_PT."Quantity Invoiced";
+                PurchaseLineArchive_PT."Qty. Rcd. Not Invoiced (Base)" := PurchaseLineArchive_PT."Qty. Received (Base)" - PurchaseLineArchive_PT."Qty. Invoiced (Base)";
+            end;
             //  PurchLine.InitQtyToShip;
             //  PurchLine.InitQtyToInvoice;
         end;

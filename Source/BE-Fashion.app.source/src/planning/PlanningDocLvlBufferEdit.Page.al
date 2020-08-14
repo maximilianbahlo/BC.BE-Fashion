@@ -1,5 +1,7 @@
 page 5138647 "Planning Doc. Lvl. Buffer Edit"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Document Level';
     DeleteAllowed = false;
     Editable = true;

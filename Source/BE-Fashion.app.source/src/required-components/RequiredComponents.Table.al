@@ -732,373 +732,345 @@ table 5138710 "Required Components"
                             LP_Bestandsübersicht.Insert();
 
                             LT_Item.SetRange("Variant Filter", LP_Bestandsübersicht."Variant Code");
+                            // akt. Woche - 1 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<-1W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."1." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."2." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."3." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."4." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', Today()));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."5." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."6." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."7." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."8." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 1 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+1W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."9." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."10." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."11." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."12." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 2 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+2W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."13." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."14." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."15." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."16." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 3 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+3W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."17." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."18." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."19." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."20." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 4 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+4W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."21." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."22." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."23." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."24." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 5 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+5W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."25." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."26." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."27." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."28." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 6 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+6W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."29." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."30." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."31." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."32." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 7 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+7W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."33." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."34." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."35." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."36." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 8 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+8W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."37." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."38." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."39." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."40." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 9 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+9W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."41." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."42." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."43." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."44." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 10 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+10W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."45." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."46." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."47." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."48." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 11 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+11W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."49." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."50." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."51." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."52." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 12 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+12W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."53." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."54." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."55." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."56." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 13 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+13W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."57." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."58." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."59." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."60." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 14 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+14W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."61." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."62." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."63." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."64." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 15 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+15W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."65." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."66." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."67." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."68." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 16 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+16W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."69." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."70." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."71." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."72." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 17 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+17W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."73." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."74." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."75." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."76." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 18 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+18W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."77." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."78." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."79." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."80." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 19 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+19W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."81." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."82." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."83." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."84." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 20 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+20W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."85." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."86." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."87." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."88." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 21 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+21W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."89." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."90." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."91." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."92." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 22 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+22W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."93." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."94." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."95." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."96." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 23 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+23W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."97." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."98." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."99." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."100." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
+                            // akt. Woche + 24 Woche
+                            LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+24W>', Today())));
+                            LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
+                            if LT_Item.Inventory <> 0 then
+                                LP_Bestandsübersicht."101." := Format(LT_Item.Inventory);
+                            if LT_Item."Qty. on Purch. Order" <> 0 then
+                                LP_Bestandsübersicht."102." := Format(LT_Item."Qty. on Purch. Order");
+                            if LT_Item."Qty. on Component Lines" <> 0 then
+                                LP_Bestandsübersicht."103." := Format(LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
+                                LP_Bestandsübersicht."104." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
+                            if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
+                                LP_Bestandsübersicht."Negative Total" := true;
 
-                            with LP_Bestandsübersicht do begin
-                                // akt. Woche - 1 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<-1W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "1." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "2." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "3." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "4." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', Today()));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "5." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "6." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "7." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "8." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 1 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+1W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "9." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "10." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "11." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "12." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 2 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+2W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "13." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "14." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "15." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "16." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 3 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+3W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "17." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "18." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "19." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "20." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 4 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+4W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "21." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "22." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "23." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "24." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 5 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+5W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "25." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "26." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "27." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "28." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 6 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+6W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "29." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "30." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "31." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "32." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 7 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+7W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "33." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "34." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "35." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "36." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 8 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+8W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "37." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "38." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "39." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "40." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 9 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+9W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "41." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "42." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "43." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "44." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 10 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+10W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "45." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "46." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "47." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "48." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 11 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+11W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "49." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "50." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "51." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "52." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 12 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+12W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "53." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "54." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "55." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "56." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 13 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+13W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "57." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "58." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "59." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "60." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 14 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+14W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "61." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "62." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "63." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "64." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 15 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+15W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "65." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "66." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "67." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "68." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 16 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+16W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "69." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "70." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "71." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "72." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 17 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+17W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "73." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "74." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "75." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "76." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 18 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+18W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "77." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "78." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "79." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "80." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 19 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+19W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "81." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "82." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "83." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "84." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 20 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+20W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "85." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "86." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "87." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "88." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 21 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+21W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "89." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "90." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "91." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "92." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 22 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+22W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "93." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "94." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "95." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "96." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 23 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+23W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "97." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "98." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "99." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "100." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                                // akt. Woche + 24 Woche
-                                LT_Item.SetFilter("Date Filter", '..%1', CalcDate('<CW>', CalcDate('<+24W>', Today())));
-                                LT_Item.CalcFields(Inventory, "Qty. on Purch. Order", "Qty. on Prod. Order", "Qty. on Component Lines");
-                                if LT_Item.Inventory <> 0 then
-                                    "101." := Format(LT_Item.Inventory);
-                                if LT_Item."Qty. on Purch. Order" <> 0 then
-                                    "102." := Format(LT_Item."Qty. on Purch. Order");
-                                if LT_Item."Qty. on Component Lines" <> 0 then
-                                    "103." := Format(LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") <> 0 then
-                                    "104." := Format(LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines");
-                                if (LT_Item.Inventory + LT_Item."Qty. on Purch. Order" - LT_Item."Qty. on Component Lines") < 0 then
-                                    LP_Bestandsübersicht."Negative Total" := true;
-
-                            end;
                             LP_Bestandsübersicht.Modify();
                         until ItemVariant.Next() = 0;
                 end;

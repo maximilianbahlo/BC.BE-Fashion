@@ -1,5 +1,7 @@
 report 5407619 "Price Level Analysis"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PriceLevelAnalysis.rdlc';
     Caption = 'Price Level Analysis';

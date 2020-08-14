@@ -43,19 +43,17 @@ codeunit 5138699 "Phys. Invt. Order-Post Funct."
             PstdPhysInvtOrderHdr_PT."Difference Value" := 0;
         PstdPhysInvtOrderHdr_PT.Modify();
     end;
-	
-	[Scope('OnPrem')]
+
+    [Scope('OnPrem')]
     procedure FillFNFieldsOnItemJnlPostLine(var ItemJournalLine: Record "Item Journal Line"; PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     begin
         // beterna SKe 29.01.2020
-		// Fill additional FN fields
-		with ItemJournalLine do begin
-			Validate("Item No.");
-			Validate("Variant Code");
-			"Gross Sales Price (LCY)" := PhysInvtOrderLine."Gross Sales Price (LCY)";
-			"Valuation Price" := "Gross Sales Price (LCY)";
-			"Retail Consigment Type" := PhysInvtOrderLine."Retail Consigment Type";  // Fashion BEDAV CZ 12.02.16			
-		end;
+        // Fill additional FN fields
+        ItemJournalLine.Validate(ItemJournalLine."Item No.");
+        ItemJournalLine.Validate(ItemJournalLine."Variant Code");
+        ItemJournalLine."Gross Sales Price (LCY)" := PhysInvtOrderLine."Gross Sales Price (LCY)";
+        ItemJournalLine."Valuation Price" := ItemJournalLine."Gross Sales Price (LCY)";
+        ItemJournalLine."Retail Consigment Type" := PhysInvtOrderLine."Retail Consigment Type";  // Fashion BEDAV CZ 12.02.16			
     end;
 }
 

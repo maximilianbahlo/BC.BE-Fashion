@@ -1,5 +1,6 @@
 page 5407753 "GLN Participants"
 {
+    ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'GLN Participants';
     PageType = List;

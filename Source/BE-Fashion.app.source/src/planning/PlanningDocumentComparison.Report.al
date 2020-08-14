@@ -1,5 +1,7 @@
 report 5138632 "Planning Document Comparison"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PlanningDocumentComparison.rdlc';
     Caption = 'Planning Document Comparison';

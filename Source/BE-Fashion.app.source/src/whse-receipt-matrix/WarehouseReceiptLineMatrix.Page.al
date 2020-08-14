@@ -1,5 +1,7 @@
 page 5079280 "Warehouse Receipt Line Matrix"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Warehouse Receipt Line Matrix';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -4,6 +4,8 @@ report 5079467 "Create Quote as PRICAT Catalog"
     // BEDAV CZ 11.04.16 Parameter ergänzt
     // beterna SCH BL 27.04.2017 : SETRECFILTER vor Erstellung PRICAT Beleg
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Create Quote as PRICAT Catalog';
     ProcessingOnly = true;
 

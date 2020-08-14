@@ -1,5 +1,8 @@
+//#pragma implicitwith disable
 page 5407797 "Admeas. Prod. Rec. Text"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Admeas. Prod. Rec. Text Lines';
     DelayedInsert = true;
@@ -12,7 +15,7 @@ page 5407797 "Admeas. Prod. Rec. Text"
         {
             repeater(Group)
             {
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
@@ -29,7 +32,7 @@ page 5407797 "Admeas. Prod. Rec. Text"
             {
                 ApplicationArea = All;
                 Caption = 'Edit &Text';
-                Tooltip ='Edit &Text';
+                Tooltip = 'Edit &Text';
                 Image = EditLines;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -39,10 +42,12 @@ page 5407797 "Admeas. Prod. Rec. Text"
                 trigger OnAction()
                 begin
                     CurrPage.Update();
-                    EditTextLines();
+                    Rec.EditTextLines();
                 end;
             }
         }
     }
 }
+
+//#pragma implicitwith restore
 

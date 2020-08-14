@@ -1,5 +1,7 @@
 page 5232724 "Picking Proposal Item Presel."
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Picking Proposal Item Presel.';
     PageType = List;

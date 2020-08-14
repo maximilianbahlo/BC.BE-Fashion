@@ -330,21 +330,20 @@ codeunit 5407527 "Prepayment FN Mgt."
     begin
         // beterna SKe 18.07.2019
         // Analog COD 443 Sales-Post Prepayment (Yes/No)
-        with SalesHeader_PT do
-            case DocumentType_P of
-                DocumentType_P::Invoice:
-                    begin
-                        SalesInvHeader_LT."No." := "Last Prepayment No.";
-                        SalesInvHeader_LT.SetRecFilter();
-                        SalesInvHeader_LT.PrintRecords(false);
-                    end;
-                DocumentType_P::"Credit Memo":
-                    begin
-                        SalesCrMemoHeader_LT."No." := "Last Prepmt. Cr. Memo No.";
-                        SalesCrMemoHeader_LT.SetRecFilter();
-                        SalesCrMemoHeader_LT.PrintRecords(false);
-                    end;
-            end;
+        case DocumentType_P of
+            DocumentType_P::Invoice:
+                begin
+                    SalesInvHeader_LT."No." := SalesHeader_PT."Last Prepayment No.";
+                    SalesInvHeader_LT.SetRecFilter();
+                    SalesInvHeader_LT.PrintRecords(false);
+                end;
+            DocumentType_P::"Credit Memo":
+                begin
+                    SalesCrMemoHeader_LT."No." := SalesHeader_PT."Last Prepmt. Cr. Memo No.";
+                    SalesCrMemoHeader_LT.SetRecFilter();
+                    SalesCrMemoHeader_LT.PrintRecords(false);
+                end;
+        end;
     end;
 }
 

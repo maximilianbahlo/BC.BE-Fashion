@@ -1,5 +1,6 @@
 page 5079399 "Price Lists Whole Sale"
 {
+    ApplicationArea = All;
     Caption = 'Price Lists Whole Sale';
     CardPageID = "Price List Whole Sale";
     Editable = false;

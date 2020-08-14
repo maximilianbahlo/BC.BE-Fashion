@@ -1,5 +1,6 @@
 page 5138712 "Material List"
 {
+    ApplicationArea = All;
     Caption = 'Material List';
     CardPageID = "Material Card";
     Editable = false;

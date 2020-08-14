@@ -2,6 +2,8 @@ page 5407553 "Job Queue Statistic"
 {
     // BEDAV CLI 29.08.16 Fkt. FieldLookUp auskommentiert -> TODO nach Merge 2017
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Job Queue Statistic';
     DeleteAllowed = false;
     Editable = false;

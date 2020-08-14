@@ -1,5 +1,7 @@
 report 5079349 "Sales Bonus Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesBonusEntries.rdlc';
     Caption = 'Sales Bonus Entries';

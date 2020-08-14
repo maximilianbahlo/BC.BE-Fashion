@@ -1,5 +1,7 @@
 page 5407772 "OUT INVRPT Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OUT INVRPT Entries';
     Editable = false;
     PageType = List;

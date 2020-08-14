@@ -2,6 +2,7 @@ page 5407592 "Webshop Order Histories"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Order Histories';
     CardPageID = "Webshop Order History";
     Editable = false;

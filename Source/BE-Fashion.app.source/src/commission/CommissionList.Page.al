@@ -1,5 +1,7 @@
 page 5079325 "Commission List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Commission List';
     PageType = List;
     SourceTable = Commission;

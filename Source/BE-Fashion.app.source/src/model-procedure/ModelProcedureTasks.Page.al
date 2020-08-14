@@ -1,5 +1,6 @@
 page 5138685 "Model Procedure Tasks"
 {
+    ApplicationArea = All;
     Caption = 'Model Procedur Taks';
     PageType = List;
     SourceTable = "Model Procedure Tasks";

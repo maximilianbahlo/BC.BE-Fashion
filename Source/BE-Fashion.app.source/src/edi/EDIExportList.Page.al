@@ -1,5 +1,7 @@
 page 5407769 "EDI Export List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Export List';
     CardPageID = "EDI Export";
     Editable = false;

@@ -1,5 +1,7 @@
 page 5079298 "Distrib. Attached Order Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Distrib. Attached Order Lines';
     DeleteAllowed = false;
     InsertAllowed = false;

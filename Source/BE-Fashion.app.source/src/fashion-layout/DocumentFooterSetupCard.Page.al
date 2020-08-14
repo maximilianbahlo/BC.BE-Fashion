@@ -1,5 +1,7 @@
 page 5407827 "Document Footer Setup Card"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Document Footer Setup';
     PageType = Card;
     SourceTable = "Document Footer Setup";

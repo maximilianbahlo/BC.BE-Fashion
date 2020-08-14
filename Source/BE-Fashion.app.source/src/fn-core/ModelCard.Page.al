@@ -22,6 +22,8 @@ page 5138671 "Model Card"
     // beterna MTH 11.09.18 KBS div. Felder eingeblendet
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Model Card';
     DataCaptionFields = "No.", Description;
     PageType = Card;

@@ -1,5 +1,7 @@
 report 5079366 "Purchase Inventory per Vendor"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseInventoryperVendor.rdlc';
     Caption = 'Purchase Inventory per Vendor';

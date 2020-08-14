@@ -930,152 +930,145 @@ codeunit 5079473 "Ident No. Mgmt."
         IdentNo_L: Code[20];
         MainIdentNo_L: Code[20];
     begin
-        with ReservationEntry_PT do begin
-            if ("Serial No." = '') and ("Lot No." = '') then
-                exit;
-            if "Serial No." <> '' then begin
-                if IdentCard_LT.Get("Serial No.") then begin
-                    CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
-                    if IdentCard_LT."Main Ident No." <> "Lot No." then begin
-                        //TODO Check Posted
-                        IdentCard_LT."Main Ident No." := "Lot No.";
-                        IdentCard_LT.Modify(true);
-                        exit;
-                    end else
-                        exit;
-                end;
-                IdentNo_L := "Serial No.";
-                MainIdentNo_L := "Lot No.";
-            end else begin
-                if IdentCard_LT.Get("Lot No.") then begin
-                    //TODO IF (ReservationEntry_PT."Item No." <> IdentCard_LT."Item No.") OR (ReservationEntry_PT."Variant Code" <> IdentCard_LT."Variant Code") THEN
-                    CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
+        if (ReservationEntry_PT."Serial No." = '') and (ReservationEntry_PT."Lot No." = '') then
+            exit;
+        if ReservationEntry_PT."Serial No." <> '' then begin
+            if IdentCard_LT.Get(ReservationEntry_PT."Serial No.") then begin
+                CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
+                if IdentCard_LT."Main Ident No." <> ReservationEntry_PT."Lot No." then begin
+                    //TODO Check Posted
+                    IdentCard_LT."Main Ident No." := ReservationEntry_PT."Lot No.";
+                    IdentCard_LT.Modify(true);
                     exit;
-                end;
-                IdentNo_L := "Lot No.";
-                MainIdentNo_L := "Lot No.";
+                end else
+                    exit;
             end;
-
-            IdentCard_LT.Init();
-            IdentCard_LT."No." := IdentNo_L;
-            IdentCard_LT."Main Ident No." := MainIdentNo_L;
-            Item_LT.Get("Item No.");
-            IdentCard_LT."Inventory Posting Group" := Item_LT."Inventory Posting Group";
-            case "Source Type" of
-                //37:
-                39:
-                    begin
-                        PurchaseLine_LT.Get("Source Subtype", "Source ID", "Source Ref. No.");
-                        AddIdentCardFieldsFromPurchLine(IdentCard_LT, PurchaseLine_LT);
-                    end;
-                83:
-                    begin
-                        ItemJournalLine_LT.Get("Source ID", "Source Batch Name", "Source Ref. No.");
-                        AddIdentCardFieldsFromItemJrnlLine(IdentCard_LT, ItemJournalLine_LT);
-                    end;
+            IdentNo_L := ReservationEntry_PT."Serial No.";
+            MainIdentNo_L := ReservationEntry_PT."Lot No.";
+        end else begin
+            if IdentCard_LT.Get(ReservationEntry_PT."Lot No.") then begin
+                //TODO IF (ReservationEntry_PT."Item No." <> IdentCard_LT."Item No.") OR (ReservationEntry_PT."Variant Code" <> IdentCard_LT."Variant Code") THEN
+                CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
+                exit;
             end;
-            IdentCard_LT.Insert(true);
+            IdentNo_L := ReservationEntry_PT."Lot No.";
+            MainIdentNo_L := ReservationEntry_PT."Lot No.";
         end;
+
+        IdentCard_LT.Init();
+        IdentCard_LT."No." := IdentNo_L;
+        IdentCard_LT."Main Ident No." := MainIdentNo_L;
+        Item_LT.Get(ReservationEntry_PT."Item No.");
+        IdentCard_LT."Inventory Posting Group" := Item_LT."Inventory Posting Group";
+        case ReservationEntry_PT."Source Type" of
+            //37:
+            39:
+                begin
+                    PurchaseLine_LT.Get(ReservationEntry_PT."Source Subtype", ReservationEntry_PT."Source ID", ReservationEntry_PT."Source Ref. No.");
+                    AddIdentCardFieldsFromPurchLine(IdentCard_LT, PurchaseLine_LT);
+                end;
+            83:
+                begin
+                    ItemJournalLine_LT.Get(ReservationEntry_PT."Source ID", ReservationEntry_PT."Source Batch Name", ReservationEntry_PT."Source Ref. No.");
+                    AddIdentCardFieldsFromItemJrnlLine(IdentCard_LT, ItemJournalLine_LT);
+                end;
+        end;
+        IdentCard_LT.Insert(true);
+
     end;
 
     local procedure AddIdentCardFieldsFromPurchLine(var IdentCard_PT: Record "Ident Card"; PurchaseLine_PT: Record "Purchase Line")
     begin
-        with PurchaseLine_PT do begin
-            IdentCard_PT."Item No." := "No.";
-            IdentCard_PT.Description := Description;
+        IdentCard_PT."Item No." := PurchaseLine_PT."No.";
+        IdentCard_PT.Description := PurchaseLine_PT.Description;
 
-            IdentCard_PT."Variant Code" := "Variant Code";
-            IdentCard_PT."Size Run" := "Size Run";
-            IdentCard_PT.Size := Size;
-            IdentCard_PT.Colour := Colour;
+        IdentCard_PT."Variant Code" := PurchaseLine_PT."Variant Code";
+        IdentCard_PT."Size Run" := PurchaseLine_PT."Size Run";
+        IdentCard_PT.Size := PurchaseLine_PT.Size;
+        IdentCard_PT.Colour := PurchaseLine_PT.Colour;
 
-            IdentCard_PT."Document No." := "Document No.";
-            IdentCard_PT."Posting Date" := WorkDate();
-            IdentCard_PT."Vendor No." := "Buy-from Vendor No.";
-            IdentCard_PT."Vendor Item No." := "Vendor Item No.";
+        IdentCard_PT."Document No." := PurchaseLine_PT."Document No.";
+        IdentCard_PT."Posting Date" := WorkDate();
+        IdentCard_PT."Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";
+        IdentCard_PT."Vendor Item No." := PurchaseLine_PT."Vendor Item No.";
 
-            IdentCard_PT."Unit Cost (LCY)" := "Unit Cost";
-            IdentCard_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-            if "Label Price (LCY)" = 0 then
-                IdentCard_PT."Label Price (LCY)" := "Gross Sales Price (LCY)"
-            else
-                IdentCard_PT."Label Price (LCY)" := "Label Price (LCY)";
-            IdentCard_PT."Item Category Code" := "Item Category Code";
-            //IdentCard_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        IdentCard_PT."Unit Cost (LCY)" := PurchaseLine_PT."Unit Cost";
+        IdentCard_PT."Gross Sales Price (LCY)" := PurchaseLine_PT."Gross Sales Price (LCY)";
+        if PurchaseLine_PT."Label Price (LCY)" = 0 then
+            IdentCard_PT."Label Price (LCY)" := PurchaseLine_PT."Gross Sales Price (LCY)"
+        else
+            IdentCard_PT."Label Price (LCY)" := PurchaseLine_PT."Label Price (LCY)";
+        IdentCard_PT."Item Category Code" := PurchaseLine_PT."Item Category Code";
+        //IdentCard_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        IdentCard_PT."Label Type" := PurchaseLine_PT."Label Type";
+        IdentCard_PT."Ident Numbers Type" := PurchaseLine_PT."Ident Numbers Type";
+        IdentCard_PT.Season := PurchaseLine_PT.Season;
+        //IdentCard_PT."Season Type" := FashionJrnlLine."Season Type";
+        IdentCard_PT.Brand := PurchaseLine_PT.Brand;
+        IdentCard_PT.Division := PurchaseLine_PT.Division;
+        IdentCard_PT."Main Waregroup" := PurchaseLine_PT."Main Waregroup";
+        IdentCard_PT."Campaign No." := PurchaseLine_PT."Campaign No.";
 
+        IdentCard_PT.FDim1 := PurchaseLine_PT.FDim1;
+        IdentCard_PT.FDim2 := PurchaseLine_PT.FDim2;
+        IdentCard_PT.FDim3 := PurchaseLine_PT.FDim3;
+        IdentCard_PT.FDim4 := PurchaseLine_PT.FDim4;
+        IdentCard_PT.FDim5 := PurchaseLine_PT.FDim5;
+        IdentCard_PT.FDim6 := PurchaseLine_PT.FDim6;
+        IdentCard_PT.FDim7 := PurchaseLine_PT.FDim7;
+        IdentCard_PT.FDim8 := PurchaseLine_PT.FDim8;
+        IdentCard_PT.FDim9 := PurchaseLine_PT.FDim9;
+        IdentCard_PT.FDim10 := PurchaseLine_PT.FDim10;
 
-            IdentCard_PT."Label Type" := "Label Type";
-            IdentCard_PT."Ident Numbers Type" := "Ident Numbers Type";
-            IdentCard_PT.Season := Season;
-            //IdentCard_PT."Season Type" := FashionJrnlLine."Season Type";
-            IdentCard_PT.Brand := Brand;
-            IdentCard_PT.Division := Division;
-            IdentCard_PT."Main Waregroup" := "Main Waregroup";
-            IdentCard_PT."Campaign No." := "Campaign No.";
+        IdentCard_PT."Label Type" := PurchaseLine_PT."Label Type";
 
-            IdentCard_PT.FDim1 := FDim1;
-            IdentCard_PT.FDim2 := FDim2;
-            IdentCard_PT.FDim3 := FDim3;
-            IdentCard_PT.FDim4 := FDim4;
-            IdentCard_PT.FDim5 := FDim5;
-            IdentCard_PT.FDim6 := FDim6;
-            IdentCard_PT.FDim7 := FDim7;
-            IdentCard_PT.FDim8 := FDim8;
-            IdentCard_PT.FDim9 := FDim9;
-            IdentCard_PT.FDim10 := FDim10;
-
-            IdentCard_PT."Label Type" := "Label Type";
-        end;
     end;
 
     local procedure AddIdentCardFieldsFromItemJrnlLine(var IdentCard_PT: Record "Ident Card"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        with ItemJournalLine_PT do begin
-            IdentCard_PT."Item No." := "Item No.";
-            IdentCard_PT.Description := Description;
+        IdentCard_PT."Item No." := ItemJournalLine_PT."Item No.";
+        IdentCard_PT.Description := ItemJournalLine_PT.Description;
 
-            IdentCard_PT."Variant Code" := "Variant Code";
-            IdentCard_PT."Size Run" := "Size Run";
-            IdentCard_PT.Size := Size;
-            IdentCard_PT.Colour := Colour;
+        IdentCard_PT."Variant Code" := ItemJournalLine_PT."Variant Code";
+        IdentCard_PT."Size Run" := ItemJournalLine_PT."Size Run";
+        IdentCard_PT.Size := ItemJournalLine_PT.Size;
+        IdentCard_PT.Colour := ItemJournalLine_PT.Colour;
 
-            IdentCard_PT."Document No." := "Document No.";
-            IdentCard_PT."Posting Date" := WorkDate();
-            IdentCard_PT."Vendor No." := "Vendor No.";
-            IdentCard_PT."Vendor Item No." := "Vendor Item No.";
+        IdentCard_PT."Document No." := ItemJournalLine_PT."Document No.";
+        IdentCard_PT."Posting Date" := WorkDate();
+        IdentCard_PT."Vendor No." := ItemJournalLine_PT."Vendor No.";
+        IdentCard_PT."Vendor Item No." := ItemJournalLine_PT."Vendor Item No.";
 
-            IdentCard_PT."Unit Cost (LCY)" := "Unit Cost";
-            IdentCard_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
-            if "Label Price (LCY)" = 0 then
-                IdentCard_PT."Label Price (LCY)" := "Gross Sales Price (LCY)"
-            else
-                IdentCard_PT."Label Price (LCY)" := "Label Price (LCY)";
-            IdentCard_PT."Item Category Code" := "Item Category Code";
-            //IdentCard_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        IdentCard_PT."Unit Cost (LCY)" := ItemJournalLine_PT."Unit Cost";
+        IdentCard_PT."Gross Sales Price (LCY)" := ItemJournalLine_PT."Gross Sales Price (LCY)";
+        if ItemJournalLine_PT."Label Price (LCY)" = 0 then
+            IdentCard_PT."Label Price (LCY)" := ItemJournalLine_PT."Gross Sales Price (LCY)"
+        else
+            IdentCard_PT."Label Price (LCY)" := ItemJournalLine_PT."Label Price (LCY)";
+        IdentCard_PT."Item Category Code" := ItemJournalLine_PT."Item Category Code";
+        //IdentCard_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
+        IdentCard_PT."Label Type" := ItemJournalLine_PT."Label Type";
+        IdentCard_PT."Ident Numbers Type" := ItemJournalLine_PT."Ident Numbers Type";
+        IdentCard_PT.Season := ItemJournalLine_PT.Season;
+        //IdentCard_PT."Season Type" := FashionJrnlLine."Season Type";
+        IdentCard_PT.Brand := ItemJournalLine_PT.Brand;
+        IdentCard_PT.Division := ItemJournalLine_PT.Division;
+        IdentCard_PT."Main Waregroup" := ItemJournalLine_PT."Main Waregroup";
+        IdentCard_PT."Campaign No." := ItemJournalLine_PT."Campaign No.";
 
+        IdentCard_PT.FDim1 := ItemJournalLine_PT.FDim1;
+        IdentCard_PT.FDim2 := ItemJournalLine_PT.FDim2;
+        IdentCard_PT.FDim3 := ItemJournalLine_PT.FDim3;
+        IdentCard_PT.FDim4 := ItemJournalLine_PT.FDim4;
+        IdentCard_PT.FDim5 := ItemJournalLine_PT.FDim5;
+        IdentCard_PT.FDim6 := ItemJournalLine_PT.FDim6;
+        IdentCard_PT.FDim7 := ItemJournalLine_PT.FDim7;
+        IdentCard_PT.FDim8 := ItemJournalLine_PT.FDim8;
+        IdentCard_PT.FDim9 := ItemJournalLine_PT.FDim9;
+        IdentCard_PT.FDim10 := ItemJournalLine_PT.FDim10;
 
-            IdentCard_PT."Label Type" := "Label Type";
-            IdentCard_PT."Ident Numbers Type" := "Ident Numbers Type";
-            IdentCard_PT.Season := Season;
-            //IdentCard_PT."Season Type" := FashionJrnlLine."Season Type";
-            IdentCard_PT.Brand := Brand;
-            IdentCard_PT.Division := Division;
-            IdentCard_PT."Main Waregroup" := "Main Waregroup";
-            IdentCard_PT."Campaign No." := "Campaign No.";
+        IdentCard_PT."Label Type" := ItemJournalLine_PT."Label Type";
 
-            IdentCard_PT.FDim1 := FDim1;
-            IdentCard_PT.FDim2 := FDim2;
-            IdentCard_PT.FDim3 := FDim3;
-            IdentCard_PT.FDim4 := FDim4;
-            IdentCard_PT.FDim5 := FDim5;
-            IdentCard_PT.FDim6 := FDim6;
-            IdentCard_PT.FDim7 := FDim7;
-            IdentCard_PT.FDim8 := FDim8;
-            IdentCard_PT.FDim9 := FDim9;
-            IdentCard_PT.FDim10 := FDim10;
-
-            IdentCard_PT."Label Type" := "Label Type";
-        end;
     end;
 
     local procedure CheckExistingIdentCard(ReservationEntry_PT: Record "Reservation Entry"; IdentCard_PT: Record "Ident Card")
@@ -1083,12 +1076,11 @@ codeunit 5079473 "Ident No. Mgmt."
         AlreadyExistsForItemErr: Label '%1 %2 already exists for item %3.', Comment = '%1 %2 %3';
         AlreadyExistsForItemVariantErr: Label '%1 %2 already exists for item variant %3.', Comment = '%1 %2 %3';
     begin
-        with ReservationEntry_PT do begin
-            if IdentCard_PT."Item No." <> "Item No." then
-                Error(AlreadyExistsForItemErr, IdentCard_PT.TableCaption(), IdentCard_PT."No.", IdentCard_PT."Item No.");
-            if IdentCard_PT."Variant Code" <> "Variant Code" then
-                Error(AlreadyExistsForItemVariantErr, IdentCard_PT.TableCaption(), IdentCard_PT."No.", IdentCard_PT."Variant Code");
-        end;
+        if IdentCard_PT."Item No." <> ReservationEntry_PT."Item No." then
+            Error(AlreadyExistsForItemErr, IdentCard_PT.TableCaption(), IdentCard_PT."No.", IdentCard_PT."Item No.");
+        if IdentCard_PT."Variant Code" <> ReservationEntry_PT."Variant Code" then
+            Error(AlreadyExistsForItemVariantErr, IdentCard_PT.TableCaption(), IdentCard_PT."No.", IdentCard_PT."Variant Code");
+
     end;
 
     [Scope('OnPrem')]
@@ -1097,17 +1089,16 @@ codeunit 5079473 "Ident No. Mgmt."
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
     begin
-        with ReservationEntry_PT do begin
-            if Description = '' then
-                if Item_LT.Get("Item No.") then
-                    Description := Item_LT.Description;
-            if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                "Size Run" := ItemVariant_LT."Size Run";
-                Size := ItemVariant_LT.Size;
-                Colour := ItemVariant_LT.Colour;
-            end;
-            Modify();
+        if ReservationEntry_PT.Description = '' then
+            if Item_LT.Get(ReservationEntry_PT."Item No.") then
+                ReservationEntry_PT.Description := Item_LT.Description;
+        if ItemVariant_LT.Get(ReservationEntry_PT."Item No.", ReservationEntry_PT."Variant Code") then begin
+            ReservationEntry_PT."Size Run" := ItemVariant_LT."Size Run";
+            ReservationEntry_PT.Size := ItemVariant_LT.Size;
+            ReservationEntry_PT.Colour := ItemVariant_LT.Colour;
         end;
+        ReservationEntry_PT.Modify();
+
     end;
 
     [Scope('OnPrem')]

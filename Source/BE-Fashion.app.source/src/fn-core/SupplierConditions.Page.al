@@ -1,5 +1,7 @@
 page 5079255 "Supplier Conditions"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Supplier Conditions';
     CardPageID = "Supplier Condition";
     DataCaptionFields = "Source No.";

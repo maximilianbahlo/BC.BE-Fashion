@@ -3,6 +3,8 @@ page 5079467 "IN SLSRPT"
     // BEDAV BL 01.02.2017 : Page Layout angeglichen
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN SLSRPT';
     DeleteAllowed = false;
     Editable = false;

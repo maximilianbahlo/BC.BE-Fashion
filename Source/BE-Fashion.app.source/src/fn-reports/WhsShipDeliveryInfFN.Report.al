@@ -1,6 +1,9 @@
 report 5079408 "Whs.Ship. Delivery Inf. FN"
 {
     // BEDAV HW 12.09.16 Anp. "Warehouse Shipment Header" - OnAfterGetRecord
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhsShipDeliveryInfFN.rdlc';
 

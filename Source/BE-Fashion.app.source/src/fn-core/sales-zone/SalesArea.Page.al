@@ -1,5 +1,7 @@
 page 5079389 "Sales Area"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sales Area';
     PageType = List;
     SourceTable = "Sales Area";

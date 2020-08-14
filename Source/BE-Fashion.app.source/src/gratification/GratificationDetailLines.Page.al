@@ -2,6 +2,8 @@ page 5079249 "Gratification Detail Lines"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Gratification Detail Lines';
     DataCaptionFields = "Document No.";
     Editable = false;

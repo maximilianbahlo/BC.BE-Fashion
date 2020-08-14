@@ -1,5 +1,7 @@
 page 5079273 "Redistribution Variant"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Redistribution Variant';
     DataCaptionFields = "Document No.", "Item No.";
     Editable = false;

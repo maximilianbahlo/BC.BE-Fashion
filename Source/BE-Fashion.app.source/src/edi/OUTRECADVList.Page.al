@@ -1,5 +1,7 @@
 page 5232663 "OUT RECADV List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     PageType = List;
     SourceTable = "OUT RECADV Header";
 

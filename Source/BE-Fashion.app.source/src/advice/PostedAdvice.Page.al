@@ -2,6 +2,8 @@ page 5232560 "Posted Advice"
 {
     // BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Posted Advice';
     DeleteAllowed = false;
     Editable = false;

@@ -3,6 +3,8 @@ page 5232628 "Price Management Locations"
     // BEDAV CZ Mai 2013 komplett überarbeitet
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price Management Locations';
     Editable = false;
     PageType = List;

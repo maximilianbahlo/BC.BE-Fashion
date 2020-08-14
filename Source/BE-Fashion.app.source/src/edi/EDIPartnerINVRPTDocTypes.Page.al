@@ -1,5 +1,7 @@
 page 5407790 "EDI Partner INVRPT Doc. Types"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Partner INVRPT Doc. Types';
     DelayedInsert = true;
     PageType = List;

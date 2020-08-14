@@ -57,43 +57,42 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         GetPurchHeader(PurchaseLine_PT, PurchHeader_PT);
-        with PurchaseLine_PT do begin
-            "Buy-from Vendor No." := PurchHeader_PT."Buy-from Vendor No.";
-            "Currency Code" := PurchHeader_PT."Currency Code";
-            "Expected Receipt Date" := PurchHeader_PT."Expected Receipt Date";
-            "Due Date" := PurchHeader_PT."Due Date";
-            "Shortcut Dimension 1 Code" := PurchHeader_PT."Shortcut Dimension 1 Code";
-            "Shortcut Dimension 2 Code" := PurchHeader_PT."Shortcut Dimension 2 Code";
-            "Dimension Set ID" := PurchHeader_PT."Dimension Set ID";
-            "Location Code" := PurchHeader_PT."Location Code";
-            "Transaction Type" := PurchHeader_PT."Transaction Type";
-            "Transport Method" := PurchHeader_PT."Transport Method";
-            "Pay-to Vendor No." := PurchHeader_PT."Pay-to Vendor No.";
-            "Gen. Bus. Posting Group" := PurchHeader_PT."Gen. Bus. Posting Group";
-            "VAT Bus. Posting Group" := PurchHeader_PT."VAT Bus. Posting Group";
-            "Entry Point" := PurchHeader_PT."Entry Point";
-            Area := PurchHeader_PT.Area;
-            "Transaction Specification" := PurchHeader_PT."Transaction Specification";
-            "Tax Area Code" := PurchHeader_PT."Tax Area Code";
-            "Tax Liable" := PurchHeader_PT."Tax Liable";
-            "Responsibility Center" := PurchHeader_PT."Responsibility Center";
-            "Requested Receipt Date" := PurchHeader_PT."Requested Receipt Date";
-            "Promised Receipt Date" := PurchHeader_PT."Promised Receipt Date";
-            "Inbound Whse. Handling Time" := PurchHeader_PT."Inbound Whse. Handling Time";
-            "Order Date" := PurchHeader_PT."Order Date";
-            "Order Type (fix)" := PurchHeader_PT."Order Type (fix)";
-            Season := PurchHeader_PT."Order Season";
-            "Order Season" := PurchHeader_PT."Order Season";
-            "Purchase Type" := PurchHeader_PT."Purchase Type";
-            if Type = Type::Item then begin
-                BrandsAssi_LT.Reset();
-                BrandsAssi_LT.SetRange("Vendor No.", "Buy-from Vendor No.");
-                if BrandsAssi_LT.Find('-') and (BrandsAssi_LT.Next() = 0) then
-                    Brand := BrandsAssi_LT."Brand Code";
-                if Season_LT.Get(PurchHeader_PT."Order Season") then
-                    "Season Type" := Season_LT."Season Type";
-            end;
+        PurchaseLine_PT."Buy-from Vendor No." := PurchHeader_PT."Buy-from Vendor No.";
+        PurchaseLine_PT."Currency Code" := PurchHeader_PT."Currency Code";
+        PurchaseLine_PT."Expected Receipt Date" := PurchHeader_PT."Expected Receipt Date";
+        PurchaseLine_PT."Due Date" := PurchHeader_PT."Due Date";
+        PurchaseLine_PT."Shortcut Dimension 1 Code" := PurchHeader_PT."Shortcut Dimension 1 Code";
+        PurchaseLine_PT."Shortcut Dimension 2 Code" := PurchHeader_PT."Shortcut Dimension 2 Code";
+        PurchaseLine_PT."Dimension Set ID" := PurchHeader_PT."Dimension Set ID";
+        PurchaseLine_PT."Location Code" := PurchHeader_PT."Location Code";
+        PurchaseLine_PT."Transaction Type" := PurchHeader_PT."Transaction Type";
+        PurchaseLine_PT."Transport Method" := PurchHeader_PT."Transport Method";
+        PurchaseLine_PT."Pay-to Vendor No." := PurchHeader_PT."Pay-to Vendor No.";
+        PurchaseLine_PT."Gen. Bus. Posting Group" := PurchHeader_PT."Gen. Bus. Posting Group";
+        PurchaseLine_PT."VAT Bus. Posting Group" := PurchHeader_PT."VAT Bus. Posting Group";
+        PurchaseLine_PT."Entry Point" := PurchHeader_PT."Entry Point";
+        PurchaseLine_PT."Area" := PurchHeader_PT.Area;
+        PurchaseLine_PT."Transaction Specification" := PurchHeader_PT."Transaction Specification";
+        PurchaseLine_PT."Tax Area Code" := PurchHeader_PT."Tax Area Code";
+        PurchaseLine_PT."Tax Liable" := PurchHeader_PT."Tax Liable";
+        PurchaseLine_PT."Responsibility Center" := PurchHeader_PT."Responsibility Center";
+        PurchaseLine_PT."Requested Receipt Date" := PurchHeader_PT."Requested Receipt Date";
+        PurchaseLine_PT."Promised Receipt Date" := PurchHeader_PT."Promised Receipt Date";
+        PurchaseLine_PT."Inbound Whse. Handling Time" := PurchHeader_PT."Inbound Whse. Handling Time";
+        PurchaseLine_PT."Order Date" := PurchHeader_PT."Order Date";
+        PurchaseLine_PT."Order Type (fix)" := PurchHeader_PT."Order Type (fix)";
+        PurchaseLine_PT.Season := PurchHeader_PT."Order Season";
+        PurchaseLine_PT."Order Season" := PurchHeader_PT."Order Season";
+        PurchaseLine_PT."Purchase Type" := PurchHeader_PT."Purchase Type";
+        if PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item then begin
+            BrandsAssi_LT.Reset();
+            BrandsAssi_LT.SetRange("Vendor No.", PurchaseLine_PT."Buy-from Vendor No.");
+            if BrandsAssi_LT.Find('-') and (BrandsAssi_LT.Next() = 0) then
+                PurchaseLine_PT.Brand := BrandsAssi_LT."Brand Code";
+            if Season_LT.Get(PurchHeader_PT."Order Season") then
+                PurchaseLine_PT."Season Type" := Season_LT."Season Type";
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -113,9 +112,8 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 16.01.2020
         // Calc Gross Sales Price
-        with PurchaseLine_PT do
-            if (Type = Type::Item) and (CurrFieldNo = FieldNo("Direct Unit Cost")) then
-                CalcGrossSalesPrice_FN(PurchaseLine_PT);
+        if (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) and (CurrFieldNo = PurchaseLine_PT.FieldNo(PurchaseLine_PT."Direct Unit Cost")) then
+            CalcGrossSalesPrice_FN(PurchaseLine_PT);
     end;
 
     [Scope('OnPrem')]
@@ -177,19 +175,17 @@ codeunit 5079403 "Purchase Line Functions"
         ConsignmentEntriesExistErr: Label 'Changing is not allowed, because consignment entries exists.';
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
-        with PurchaseLine_PT do begin
-            if not (("Document Type" = "Document Type"::Invoice) and ("Purchase Type" = "Purchase Type"::"Consigned Goods") and
-              (CurrFieldNo_P = FieldNo(Quantity)))
-              then
-                exit;
+        if not ((PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Purchase Type" = PurchaseLine_PT."Purchase Type"::"Consigned Goods") and
+            (CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT.Quantity))) then
+            exit;
 
-            ConsiInvEntries_LT.Reset();
-            ConsiInvEntries_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-            ConsiInvEntries_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-            ConsiInvEntries_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
-            if not ConsiInvEntries_LT.IsEmpty() then
-                Error(ConsignmentEntriesExistErr);
-        end;
+        ConsiInvEntries_LT.Reset();
+        ConsiInvEntries_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
+        ConsiInvEntries_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
+        ConsiInvEntries_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
+        if not ConsiInvEntries_LT.IsEmpty() then
+            Error(ConsignmentEntriesExistErr);
+
     end;
 
     [Scope('OnPrem')]
@@ -356,15 +352,12 @@ codeunit 5079403 "Purchase Line Functions"
         EAN_LT: Record EAN;
     begin
         // beterna CLI 07.08.2019 aus TAB39 Purchase Line
-        with PurchaseLine_PT do begin
-            if (("Ident Numbers Type" <> "Ident Numbers Type"::Default) and ("Variant Code" = '')) or (Type <> Type::Item) then
-                exit;
+        if ((PurchaseLine_PT."Ident Numbers Type" <> PurchaseLine_PT."Ident Numbers Type"::Default) and (PurchaseLine_PT."Variant Code" = '')) or (PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item) then
+            exit;
+        // BEDAV SF 22.02.16...
+        if EAN_LT.GetEAN_FN(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", EAN_LT) then
+            PurchaseLine_PT."EAN-Code" := EAN_LT.Code
 
-            // BEDAV SF 22.02.16...
-            if EAN_LT.GetEAN_FN(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", EAN_LT) then
-                "EAN-Code" := EAN_LT.Code
-            // ...BEDAV SF 22.02.16
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -425,99 +418,98 @@ codeunit 5079403 "Purchase Line Functions"
 
         FashionSetup_LT.Get();
 
-        with PurchLine_PT do
-            if Colour = '' then begin
-                "Statistic Colour Code" := '';
-                "Colour Description" := '';
-            end else begin  // Colour <> ''
-                if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and ColourAss_LT.Get("No.", Colour) then begin
-                    "Statistic Colour Code" := ColourAss_LT."Statistic Colour Code";
-                    "Colour Description" := ColourAss_LT."Colour Description";
-                    // beterna DAN 15.11.17 Kreditorfarbe..
-                    if Vendor_LT.Get("Buy-from Vendor No.") and Vendor_LT."Use Vendor Colours" then begin
-                        VendorColoursAssigned_LT.Reset();
-                        VendorColoursAssigned_LT.SetRange("Item No.", "No.");
-                        VendorColoursAssigned_LT.SetRange("Colour Code", Colour);
-                        VendorColoursAssigned_LT.SetRange("Vendor No.", Vendor_LT."No.");
-                        if VendorColoursAssigned_LT.FindFirst() then begin
-                            "Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
-                            "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
-                        end;
+        if PurchLine_PT.Colour = '' then begin
+            PurchLine_PT."Statistic Colour Code" := '';
+            PurchLine_PT."Colour Description" := '';
+        end else begin
+            // Colour <> ''
+            if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and ColourAss_LT.Get(PurchLine_PT."No.", PurchLine_PT.Colour) then begin
+                PurchLine_PT."Statistic Colour Code" := ColourAss_LT."Statistic Colour Code";
+                PurchLine_PT."Colour Description" := ColourAss_LT."Colour Description";
+                // beterna DAN 15.11.17 Kreditorfarbe..
+                if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."Use Vendor Colours" then begin
+                    VendorColoursAssigned_LT.Reset();
+                    VendorColoursAssigned_LT.SetRange("Item No.", PurchLine_PT."No.");
+                    VendorColoursAssigned_LT.SetRange("Colour Code", PurchLine_PT.Colour);
+                    VendorColoursAssigned_LT.SetRange("Vendor No.", Vendor_LT."No.");
+                    if VendorColoursAssigned_LT.FindFirst() then begin
+                        PurchLine_PT."Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
+                        PurchLine_PT."Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
                     end;
-                    // ..beterna DAN 15.11.17
-                end else
-                    // beterna DAN 15.11.17 Kreditorfarbe..
-                    if Vendor_LT.Get("Buy-from Vendor No.") and Vendor_LT."Use Vendor Colours" and FashionSetup_LT."Use Vendor Colour as Internal" then begin
-                        if VendorColour_LT.Get("Buy-from Vendor No.", Colour) then begin
-                            "Vendor Colour Code" := VendorColour_LT."Vendor Colour Code";
-                            "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
-                            "Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
-                            case FashionSetup_LT."Source for Colour Description" of
-                                FashionSetup_LT."Source for Colour Description"::"Internal Colour":
-                                    if Colours_LT.Get(Colour) then
-                                        "Colour Description" := Colours_LT.Description;
-                                FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
-                                    "Colour Description" := VendorColour_LT."Vendor Colour Description";
-                                FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
-                                    if StatisticColour_LT.Get("Statistic Colour Code") then
-                                        "Colour Description" := StatisticColour_LT.Description;
-                            end;
-                        end else
-                            Error(VendorColourDoesNotExistErr, Colour);
-                    end else begin
-                        // ..beterna DAN 15.11.17
-                        Colours_LT.Get(Colour);
-                        "Statistic Colour Code" := Colours_LT."Statistic Colour Code";
-                        "Colour Description" := Colours_LT.Description;
-                    end;      // beterna DAN 15.11.17 Kreditorfarbe
-
-                // neue zugeordnete Farbe eintragen
-                if PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order then begin
-                    if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and (not ColourAss_LT.Get("No.", Colour)) then begin
-                        // beterna DAN 15.11.17..
-                        if Vendor_LT.Get("Buy-from Vendor No.") and Vendor_LT."Purchase only allowed Variants" then
-                            Error(PurchaseExistingItemVariantsErr);
-                        // ..beterna DAN 15.11.17
-                        ColourAss_LT.Init();
-                        ColourAss_LT."Item No." := "No.";
-                        // beterna DAN 15.11.17..
-                        if Colours_LT.Get(Colour) then
-                            ColourAss_LT.Validate("Colour Code", Colour)
-                        else
-                            // ..beterna DAN 15.11.17
-                            ColourAss_LT."Colour Code" := Colour;
-                        ColourAss_LT."Colour Description" := "Colour Description";
-                        ColourAss_LT."Statistic Colour Code" := "Statistic Colour Code";
-                        ColourAss_LT.Insert();
-                    end;
-
-                    // beterna DAN 15.11.17 Kreditorfarbe..
-                    if Vendor_LT.Get("Buy-from Vendor No.") and Vendor_LT."Use Vendor Colours" and ("Vendor Colour Code" <> '') and PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) then begin
-                        if (not VendorColoursAssigned_LT.Get("No.", Colour, "Buy-from Vendor No.", "Vendor Colour Code")) then begin
-                            VendorColoursAssigned_LT.Init();
-                            VendorColoursAssigned_LT."Item No." := "No.";
-                            VendorColoursAssigned_LT."Colour Code" := Colour;
-                            VendorColoursAssigned_LT."Vendor No." := "Buy-from Vendor No.";
-                            VendorColoursAssigned_LT."Vendor Colour Code" := "Vendor Colour Code";
-                            VendorColoursAssigned_LT."Vendor Colour Description" := "Vendor Colour Description";
-                            VendorColoursAssigned_LT."Colour Description" := "Colour Description";
-                            VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
-                            VendorColoursAssigned_LT.Insert();
-                        end;
-                        if Vendor_LT."Unified Vendor Colour List" then
-                            if not VendorColour_LT.Get("Buy-from Vendor No.", "Vendor Colour Code") then begin
-                                VendorColour_LT.Init();
-                                VendorColour_LT."Vendor No." := "Buy-from Vendor No.";
-                                VendorColour_LT."Vendor Colour Code" := "Vendor Colour Code";
-                                VendorColour_LT."Vendor Colour Description" := "Vendor Colour Description";
-                                VendorColour_LT."Colour Code" := Colour;
-                                VendorColour_LT."Statistic Colour Code" := "Statistic Colour Code";
-                                VendorColour_LT.Insert();
-                            end;
-                    end;
-                    // ..beterna DAN 15.11.17
                 end;
+                // ..beterna DAN 15.11.17
+            end else
+                // beterna DAN 15.11.17 Kreditorfarbe..
+                if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."Use Vendor Colours" and FashionSetup_LT."Use Vendor Colour as Internal" then begin
+                    if VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT.Colour) then begin
+                        PurchLine_PT."Vendor Colour Code" := VendorColour_LT."Vendor Colour Code";
+                        PurchLine_PT."Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
+                        PurchLine_PT."Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
+                        case FashionSetup_LT."Source for Colour Description" of
+                            FashionSetup_LT."Source for Colour Description"::"Internal Colour":
+                                if Colours_LT.Get(PurchLine_PT.Colour) then
+                                    PurchLine_PT."Colour Description" := Colours_LT.Description;
+                            FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
+                                PurchLine_PT."Colour Description" := VendorColour_LT."Vendor Colour Description";
+                            FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
+                                if StatisticColour_LT.Get(PurchLine_PT."Statistic Colour Code") then
+                                    PurchLine_PT."Colour Description" := StatisticColour_LT.Description;
+                        end;
+                    end else
+                        Error(VendorColourDoesNotExistErr, PurchLine_PT.Colour);
+                end else begin
+                    // ..beterna DAN 15.11.17
+                    Colours_LT.Get(PurchLine_PT.Colour);
+                    PurchLine_PT."Statistic Colour Code" := Colours_LT."Statistic Colour Code";
+                    PurchLine_PT."Colour Description" := Colours_LT.Description;
+                end;
+                // beterna DAN 15.11.17 Kreditorfarbe
+                // neue zugeordnete Farbe eintragen
+            if PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order then begin
+                if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and (not ColourAss_LT.Get(PurchLine_PT."No.", PurchLine_PT.Colour)) then begin
+                    // beterna DAN 15.11.17..
+                    if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."Purchase only allowed Variants" then
+                        Error(PurchaseExistingItemVariantsErr);
+                    // ..beterna DAN 15.11.17
+                    ColourAss_LT.Init();
+                    ColourAss_LT."Item No." := PurchLine_PT."No.";
+                    // beterna DAN 15.11.17..
+                    if Colours_LT.Get(PurchLine_PT.Colour) then
+                        ColourAss_LT.Validate("Colour Code", PurchLine_PT.Colour)
+                    else
+                        // ..beterna DAN 15.11.17
+                        ColourAss_LT."Colour Code" := PurchLine_PT.Colour;
+                    ColourAss_LT."Colour Description" := PurchLine_PT."Colour Description";
+                    ColourAss_LT."Statistic Colour Code" := PurchLine_PT."Statistic Colour Code";
+                    ColourAss_LT.Insert();
+                end;
+                // beterna DAN 15.11.17 Kreditorfarbe..
+                if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."Use Vendor Colours" and (PurchLine_PT."Vendor Colour Code" <> '') and PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) then begin
+                    if (not VendorColoursAssigned_LT.Get(PurchLine_PT."No.", PurchLine_PT.Colour, PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."Vendor Colour Code")) then begin
+                        VendorColoursAssigned_LT.Init();
+                        VendorColoursAssigned_LT."Item No." := PurchLine_PT."No.";
+                        VendorColoursAssigned_LT."Colour Code" := PurchLine_PT.Colour;
+                        VendorColoursAssigned_LT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";
+                        VendorColoursAssigned_LT."Vendor Colour Code" := PurchLine_PT."Vendor Colour Code";
+                        VendorColoursAssigned_LT."Vendor Colour Description" := PurchLine_PT."Vendor Colour Description";
+                        VendorColoursAssigned_LT."Colour Description" := PurchLine_PT."Colour Description";
+                        VendorColoursAssigned_LT."Statistic Colour Code" := PurchLine_PT."Statistic Colour Code";
+                        VendorColoursAssigned_LT.Insert();
+                    end;
+                    if Vendor_LT."Unified Vendor Colour List" then
+                        if not VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."Vendor Colour Code") then begin
+                            VendorColour_LT.Init();
+                            VendorColour_LT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";
+                            VendorColour_LT."Vendor Colour Code" := PurchLine_PT."Vendor Colour Code";
+                            VendorColour_LT."Vendor Colour Description" := PurchLine_PT."Vendor Colour Description";
+                            VendorColour_LT."Colour Code" := PurchLine_PT.Colour;
+                            VendorColour_LT."Statistic Colour Code" := PurchLine_PT."Statistic Colour Code";
+                            VendorColour_LT.Insert();
+                        end;
+                end;
+                // ..beterna DAN 15.11.17
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -539,99 +531,99 @@ codeunit 5079403 "Purchase Line Functions"
         if not (PurchLine_PT.Type = PurchLine_PT.Type::Item) then
             exit;
 
-        with PurchLine_PT do
-            if "Vendor Colour Code" = '' then begin
-                "Vendor Colour Description" := '';
-                xCurrFieldNo_L := CurrFieldNo_P;
-                CurrFieldNo_P := FieldNo(Colour);
-                Validate(Colour, '');
-                CurrFieldNo_P := xCurrFieldNo_L;
-            end else begin  // "Vendor Colour Code" <> ''
-                if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and VendorColoursAssigned_LT.Get("No.", Colour, "Buy-from Vendor No.", "Vendor Colour Code") then begin
-                    "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
-                    // beterna DAN 15.11.17 Kreditorfarbe..
-                    FashionSetup_LT.Get();
-                    if FashionSetup_LT."Use Vendor Colour as Internal" then
-                        if Colour = '' then
-                            Validate(Colour, VendorColoursAssigned_LT."Colour Code");
-                    // ..beterna DAN 15.11.17
-                end else begin
-                    Vendor_LT.Get("Buy-from Vendor No.");
-                    if Vendor_LT."Unified Vendor Colour List" then
-                        if VendorColour_LT.Get("Buy-from Vendor No.", "Vendor Colour Code") then begin
-                            "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
-                            // beterna DAN 15.11.17 Kreditorfarbe..
-                            FashionSetup_LT.Get();
-                            if FashionSetup_LT."Use Vendor Colour as Internal" then begin
-                                VendorColour_LT.TestField("Colour Code");   //beterna MTH 15.02.17
-                                Colour := VendorColour_LT."Colour Code";
-                                "Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
-                                case FashionSetup_LT."Source for Colour Description" of
-                                    FashionSetup_LT."Source for Colour Description"::"Internal Colour":
-                                        if Colours_LT.Get(Colour) then
-                                            "Colour Description" := Colours_LT.Description;
-                                    FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
-                                        "Colour Description" := "Vendor Colour Description";
-                                    FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
-                                        if StatisticColour_LT.Get("Statistic Colour Code") then
-                                            "Colour Description" := StatisticColour_LT.Description;
-                                end;
-                            end else
-                                // ..beterna DAN 15.11.17
-                                if Colour = '' then begin
-                                    Colour := VendorColour_LT."Colour Code";
-                                    "Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
-                                end; // beterna DAN 15.11.17
-                        end else begin
-                            // beterna DAN 15.11.17 Kreditorfarbe..
-                            FashionSetup_LT.Get();
-                            if FashionSetup_LT."Use Vendor Colour as Internal" then
-                                if not VendorColour_LT.Get("Buy-from Vendor No.", "Vendor Colour Code") then
-                                    Error(VendorColourDoesNotExistErr, "Vendor Colour Code");
+        if PurchLine_PT."Vendor Colour Code" = '' then begin
+            PurchLine_PT."Vendor Colour Description" := '';
+            xCurrFieldNo_L := CurrFieldNo_P;
+            CurrFieldNo_P := PurchLine_PT.FieldNo(PurchLine_PT.Colour);
+            PurchLine_PT.Validate(PurchLine_PT.Colour, '');
+            CurrFieldNo_P := xCurrFieldNo_L;
+        end else begin
+            // "Vendor Colour Code" <> ''
+            if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and VendorColoursAssigned_LT.Get(PurchLine_PT."No.", PurchLine_PT.Colour, PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."Vendor Colour Code") then begin
+                PurchLine_PT."Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
+                // beterna DAN 15.11.17 Kreditorfarbe..
+                FashionSetup_LT.Get();
+                if FashionSetup_LT."Use Vendor Colour as Internal" then
+                    if PurchLine_PT.Colour = '' then
+                        PurchLine_PT.Validate(PurchLine_PT.Colour, VendorColoursAssigned_LT."Colour Code");
+                // ..beterna DAN 15.11.17
+            end else begin
+                Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.");
+                if Vendor_LT."Unified Vendor Colour List" then
+                    if VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."Vendor Colour Code") then begin
+                        PurchLine_PT."Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
+                        // beterna DAN 15.11.17 Kreditorfarbe..
+                        FashionSetup_LT.Get();
+                        if FashionSetup_LT."Use Vendor Colour as Internal" then begin
+                            VendorColour_LT.TestField("Colour Code");
+                            //beterna MTH 15.02.17
+                            PurchLine_PT.Colour := VendorColour_LT."Colour Code";
+                            PurchLine_PT."Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
+                            case FashionSetup_LT."Source for Colour Description" of
+                                FashionSetup_LT."Source for Colour Description"::"Internal Colour":
+                                    if Colours_LT.Get(PurchLine_PT.Colour) then
+                                        PurchLine_PT."Colour Description" := Colours_LT.Description;
+                                FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
+                                    PurchLine_PT."Colour Description" := PurchLine_PT."Vendor Colour Description";
+                                FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
+                                    if StatisticColour_LT.Get(PurchLine_PT."Statistic Colour Code") then
+                                        PurchLine_PT."Colour Description" := StatisticColour_LT.Description;
+                            end;
+                        end else
                             // ..beterna DAN 15.11.17
-                        end;
-                end;
-
-                // neue Vendor Colours Assigned und ggf. Vendor Colour eintragen
-                if (PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order) and PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) then begin
-                    // beterna DAN 15.11.17 Kreditorfarbe..
-                    FashionSetup_LT.Get();
-                    if FashionSetup_LT."Use Vendor Colour as Internal" then
-                        if not VendorColour_LT.Get("Buy-from Vendor No.", "Vendor Colour Code") then
-                            Error(VendorColourDoesNotExistErr, "Vendor Colour Code");
-                    // ..beterna DAN 15.11.17
-
-                    //Prüfe Anlage zug. Farbe
-                    if (Colour <> '') and not ColourAss_LT.Get("No.", Colour) then begin
-                        xCurrFieldNo_L := CurrFieldNo_P;
-                        CurrFieldNo_P := FieldNo(Colour);
-                        Validate(Colour, Colour);
-                        CurrFieldNo_P := xCurrFieldNo_L;
+                            if PurchLine_PT.Colour = '' then begin
+                                PurchLine_PT.Colour := VendorColour_LT."Colour Code";
+                                PurchLine_PT."Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
+                            end;
+                            // beterna DAN 15.11.17
+                    end else begin
+                        // beterna DAN 15.11.17 Kreditorfarbe..
+                        FashionSetup_LT.Get();
+                        if FashionSetup_LT."Use Vendor Colour as Internal" then
+                            if not VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."Vendor Colour Code") then
+                                Error(VendorColourDoesNotExistErr, PurchLine_PT."Vendor Colour Code");
+                        // ..beterna DAN 15.11.17
                     end;
-
-                    if (not VendorColoursAssigned_LT.Get("No.", Colour, "Buy-from Vendor No.", "Vendor Colour Code")) and (Colour <> '') then begin
-                        VendorColoursAssigned_LT.Init();
-                        VendorColoursAssigned_LT."Item No." := "No.";
-                        VendorColoursAssigned_LT."Colour Code" := Colour;
-                        VendorColoursAssigned_LT."Vendor No." := "Buy-from Vendor No.";
-                        VendorColoursAssigned_LT."Vendor Colour Code" := "Vendor Colour Code";
-                        VendorColoursAssigned_LT."Vendor Colour Description" := "Vendor Colour Description";
-                        VendorColoursAssigned_LT."Colour Description" := "Colour Description";
-                        VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
-                        VendorColoursAssigned_LT.Insert();
-                    end;
-                    if Vendor_LT."Unified Vendor Colour List" then
-                        if not VendorColour_LT.Get("Buy-from Vendor No.", "Vendor Colour Code") then begin
-                            VendorColour_LT.Init();
-                            VendorColour_LT."Vendor No." := "Buy-from Vendor No.";
-                            VendorColour_LT."Vendor Colour Code" := "Vendor Colour Code";
-                            VendorColour_LT."Vendor Colour Description" := "Vendor Colour Description";
-                            VendorColour_LT."Colour Code" := Colour;
-                            VendorColour_LT."Statistic Colour Code" := "Statistic Colour Code";
-                            VendorColour_LT.Insert();
-                        end;
-                end;
             end;
+            // neue Vendor Colours Assigned und ggf. Vendor Colour eintragen
+            if (PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order) and PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) then begin
+                // beterna DAN 15.11.17 Kreditorfarbe..
+                FashionSetup_LT.Get();
+                if FashionSetup_LT."Use Vendor Colour as Internal" then
+                    if not VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."Vendor Colour Code") then
+                        Error(VendorColourDoesNotExistErr, PurchLine_PT."Vendor Colour Code");
+                // ..beterna DAN 15.11.17
+                //Prüfe Anlage zug. Farbe
+                if (PurchLine_PT.Colour <> '') and not ColourAss_LT.Get(PurchLine_PT."No.", PurchLine_PT.Colour) then begin
+                    xCurrFieldNo_L := CurrFieldNo_P;
+                    CurrFieldNo_P := PurchLine_PT.FieldNo(PurchLine_PT.Colour);
+                    PurchLine_PT.Validate(PurchLine_PT.Colour, PurchLine_PT.Colour);
+                    CurrFieldNo_P := xCurrFieldNo_L;
+                end;
+
+                if (not VendorColoursAssigned_LT.Get(PurchLine_PT."No.", PurchLine_PT.Colour, PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."Vendor Colour Code")) and (PurchLine_PT.Colour <> '') then begin
+                    VendorColoursAssigned_LT.Init();
+                    VendorColoursAssigned_LT."Item No." := PurchLine_PT."No.";
+                    VendorColoursAssigned_LT."Colour Code" := PurchLine_PT.Colour;
+                    VendorColoursAssigned_LT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";
+                    VendorColoursAssigned_LT."Vendor Colour Code" := PurchLine_PT."Vendor Colour Code";
+                    VendorColoursAssigned_LT."Vendor Colour Description" := PurchLine_PT."Vendor Colour Description";
+                    VendorColoursAssigned_LT."Colour Description" := PurchLine_PT."Colour Description";
+                    VendorColoursAssigned_LT."Statistic Colour Code" := PurchLine_PT."Statistic Colour Code";
+                    VendorColoursAssigned_LT.Insert();
+                end;
+                if Vendor_LT."Unified Vendor Colour List" then
+                    if not VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."Vendor Colour Code") then begin
+                        VendorColour_LT.Init();
+                        VendorColour_LT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";
+                        VendorColour_LT."Vendor Colour Code" := PurchLine_PT."Vendor Colour Code";
+                        VendorColour_LT."Vendor Colour Description" := PurchLine_PT."Vendor Colour Description";
+                        VendorColour_LT."Colour Code" := PurchLine_PT.Colour;
+                        VendorColour_LT."Statistic Colour Code" := PurchLine_PT."Statistic Colour Code";
+                        VendorColour_LT.Insert();
+                    end;
+            end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -685,19 +677,18 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         // beterna MTH 27.07.18
-        with PurchaseLine_PT do begin
-            if Type <> Type::Item then
-                exit;
+        if PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item then
+            exit;
 
-            if ("No." <> '') and ("Variant Code" <> '') then begin
-                ItemVariant_LT.Get("No.", "Variant Code");
-                "Gross Weight" := ItemVariant_LT."Gross Weight" * "Qty. per Unit of Measure";
-                "Net Weight" := ItemVariant_LT."Net Weight" * "Qty. per Unit of Measure";
-            end else begin
-                "Gross Weight" := 0;
-                "Net Weight" := 0;
-            end;
+        if (PurchaseLine_PT."No." <> '') and (PurchaseLine_PT."Variant Code" <> '') then begin
+            ItemVariant_LT.Get(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code");
+            PurchaseLine_PT."Gross Weight" := ItemVariant_LT."Gross Weight" * PurchaseLine_PT."Qty. per Unit of Measure";
+            PurchaseLine_PT."Net Weight" := ItemVariant_LT."Net Weight" * PurchaseLine_PT."Qty. per Unit of Measure";
+        end else begin
+            PurchaseLine_PT."Gross Weight" := 0;
+            PurchaseLine_PT."Net Weight" := 0;
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -707,25 +698,22 @@ codeunit 5079403 "Purchase Line Functions"
         Vendor_LT: Record Vendor;
     begin
         // beterna CLI 07.08.2019 aus TAB39 Purchase Line
-        with PurchaseLine_PT do begin
-            //beterna MTH 15.02.17...
-            if (Colour = '') or ("No." = '') then
-                exit;
-            //...beterna MTH 15.02.17
-
-            // beterna DAN 15.11.17 Kreditorfarbe..
-            if Vendor_LT.Get("Buy-from Vendor No.") and Vendor_LT."Use Vendor Colours" then begin
-                VendorColoursAssigned_LT.Reset();
-                VendorColoursAssigned_LT.SetRange("Item No.", "No.");
-                VendorColoursAssigned_LT.SetRange("Colour Code", Colour);
-                VendorColoursAssigned_LT.SetRange("Vendor No.", "Buy-from Vendor No.");
-                if VendorColoursAssigned_LT.FindFirst() then begin
-                    "Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
-                    "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
-                end;
+        //beterna MTH 15.02.17...
+        if (PurchaseLine_PT.Colour = '') or (PurchaseLine_PT."No." = '') then
+            exit;
+        //...beterna MTH 15.02.17
+        // beterna DAN 15.11.17 Kreditorfarbe..
+        if Vendor_LT.Get(PurchaseLine_PT."Buy-from Vendor No.") and Vendor_LT."Use Vendor Colours" then begin
+            VendorColoursAssigned_LT.Reset();
+            VendorColoursAssigned_LT.SetRange("Item No.", PurchaseLine_PT."No.");
+            VendorColoursAssigned_LT.SetRange("Colour Code", PurchaseLine_PT.Colour);
+            VendorColoursAssigned_LT.SetRange("Vendor No.", PurchaseLine_PT."Buy-from Vendor No.");
+            if VendorColoursAssigned_LT.FindFirst() then begin
+                PurchaseLine_PT."Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
+                PurchaseLine_PT."Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
             end;
-            // ..beterna DAN 15.11.17
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -810,9 +798,8 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 01.10.2019
         // Check if purchase line is assigned to lot
-        with PurchaseLine_PT do
-            if CurrFieldNo_P = FieldNo(Quantity) then
-                TestField("Lot Code", '');
+        if CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT.Quantity) then
+            PurchaseLine_PT.TestField(PurchaseLine_PT."Lot Code", '');
     end;
 
     [Scope('OnPrem')]
@@ -820,9 +807,8 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 01.10.2019
         // Set "Amount (LCY)" to zero if amount/quantity is zero
-        with PurchaseLine_PT do
-            if Amount = 0 then
-                "Amount (LCY)" := 0;
+        if PurchaseLine_PT.Amount = 0 then
+            PurchaseLine_PT."Amount (LCY)" := 0;
     end;
 
     [Scope('OnPrem')]
@@ -832,23 +818,22 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 01.10.2019
         // Reset "Quantity in Invoice" on purchase receipt line
-        with PurchaseLine_PT do
-            if ("Document Type" = "Document Type"::Invoice) and ("Receipt No." <> '') and ("Receipt Line No." <> 0) then begin
-                PurchaseReceiptLine_LT.LockTable();
-                if PurchaseReceiptLine_LT.Get("Receipt No.", "Receipt Line No.") then begin
-                    PurchaseReceiptLine_LT.Validate("Quantity in Invoice", PurchaseReceiptLine_LT."Quantity in Invoice" - Quantity);
-                    // beterna CLI 19.02.19...
-                    // statt:
-                    // IF PurchaseReceiptLine_LT."Quantity in Invoice" < 0 THEN BEGIN
-                    //   PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",0);
-                    // END;
-                    IF ((PurchaseReceiptLine_LT.Quantity > 0) AND (PurchaseReceiptLine_LT."Quantity in Invoice" < 0)) OR
-                        ((PurchaseReceiptLine_LT.Quantity < 0) AND (PurchaseReceiptLine_LT."Quantity in Invoice" > 0)) THEN
-                        PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",0);
-                    // ..beterna CLI 19.02.19
-                    PurchaseReceiptLine_LT.Modify();
-                end;
+        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) then begin
+            PurchaseReceiptLine_LT.LockTable();
+            if PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.") then begin
+                PurchaseReceiptLine_LT.Validate("Quantity in Invoice", PurchaseReceiptLine_LT."Quantity in Invoice" - PurchaseLine_PT.Quantity);
+                // beterna CLI 19.02.19...
+                // statt:
+                // IF PurchaseReceiptLine_LT."Quantity in Invoice" < 0 THEN BEGIN
+                //   PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",0);
+                // END;
+                IF ((PurchaseReceiptLine_LT.Quantity > 0) AND (PurchaseReceiptLine_LT."Quantity in Invoice" < 0)) OR
+                    ((PurchaseReceiptLine_LT.Quantity < 0) AND (PurchaseReceiptLine_LT."Quantity in Invoice" > 0)) THEN
+                    PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice", 0);
+                // ..beterna CLI 19.02.19
+                PurchaseReceiptLine_LT.Modify();
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -862,26 +847,25 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 01.10.2019
         // Update "Quantity in Invoice" on purchase receipt line
-        with PurchaseLine_PT do
-            if ("Document Type" = "Document Type"::Invoice) and ("Receipt No." <> '') and ("Receipt Line No." <> 0) and
-             PurchaseReceiptLine_LT.Get("Receipt No.", "Receipt Line No.")
+        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) and
+             PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.")
             then begin
-                if PurchaseReceiptLine_LT.Quantity < 0 then begin
-                    if Quantity > 0 then
-                        FieldError(Quantity, MustBeNegativeErr);
-                    if (PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + Quantity)) > 0 then
-                        Error(CannotChargeLessErr,
-                          PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity));
-                end else begin
-                    if Quantity < 0 then
-                        FieldError(Quantity, MustBePositiveErr);
-                    if (PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + Quantity)) < 0 then
-                        Error(CannotChargeMoreErr,
-                          PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity));
-                end;
-                PurchaseReceiptLine_LT.Validate("Quantity in Invoice", PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + Quantity);
-                PurchaseReceiptLine_LT.Modify();
+            if PurchaseReceiptLine_LT.Quantity < 0 then begin
+                if PurchaseLine_PT.Quantity > 0 then
+                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBeNegativeErr);
+                if (PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) > 0 then
+                    Error(CannotChargeLessErr,
+                      PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity));
+            end else begin
+                if PurchaseLine_PT.Quantity < 0 then
+                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBePositiveErr);
+                if (PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) < 0 then
+                    Error(CannotChargeMoreErr,
+                      PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity));
             end;
+            PurchaseReceiptLine_LT.Validate("Quantity in Invoice", PurchaseReceiptLine_LT."Quantity in Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity);
+            PurchaseReceiptLine_LT.Modify();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -891,16 +875,15 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 01.10.2019
         // Reset "Quantity in Cr. Memo" on return shipment line
-        with PurchaseLine_PT do
-            if ("Document Type" = "Document Type"::"Credit Memo") and ("Return Shipment No." <> '') and ("Return Shipment Line No." <> 0) then begin
-                ReturnShipmentLine_LT.LockTable();
-                if ReturnShipmentLine_LT.Get("Return Shipment No.", "Return Shipment Line No.") then begin
-                    ReturnShipmentLine_LT.Validate("Quantity in Cr. Memo", ReturnShipmentLine_LT."Quantity in Cr. Memo" - Quantity);
-                    if ReturnShipmentLine_LT."Quantity in Cr. Memo" < 0 then
-                        ReturnShipmentLine_LT.Validate("Quantity in Cr. Memo", 0);
-                    ReturnShipmentLine_LT.Modify();
-                end;
+        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Credit Memo") and (PurchaseLine_PT."Return Shipment No." <> '') and (PurchaseLine_PT."Return Shipment Line No." <> 0) then begin
+            ReturnShipmentLine_LT.LockTable();
+            if ReturnShipmentLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.") then begin
+                ReturnShipmentLine_LT.Validate("Quantity in Cr. Memo", ReturnShipmentLine_LT."Quantity in Cr. Memo" - PurchaseLine_PT.Quantity);
+                if ReturnShipmentLine_LT."Quantity in Cr. Memo" < 0 then
+                    ReturnShipmentLine_LT.Validate("Quantity in Cr. Memo", 0);
+                ReturnShipmentLine_LT.Modify();
             end;
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -914,26 +897,25 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 01.10.2019
         // Update "Quantity in Cr. Memo" on return shipment line
-        with PurchaseLine_PT do
-            if ("Document Type" = "Document Type"::"Credit Memo") and ("Return Shipment No." <> '') and ("Return Shipment Line No." <> 0) and
-             ReturnShipmentLine_LT.Get("Return Shipment No.", "Return Shipment Line No.")
+        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Credit Memo") and (PurchaseLine_PT."Return Shipment No." <> '') and (PurchaseLine_PT."Return Shipment Line No." <> 0) and
+             ReturnShipmentLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.")
             then begin
-                if ReturnShipmentLine_LT.Quantity < 0 then begin
-                    if Quantity > 0 then
-                        FieldError(Quantity, MustBeNegativeErr);
-                    if (ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + Quantity)) > 0 then
-                        Error(YouCannotChargeLessThanErr,
-                          ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity));
-                end else begin
-                    if Quantity < 0 then
-                        FieldError(Quantity, MustBePositiveErr);
-                    if (ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + Quantity)) < 0 then
-                        Error(YouCannotChargeMoreThanErr,
-                          ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity));
-                end;
-                ReturnShipmentLine_LT.Validate("Quantity in Cr. Memo", ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + Quantity);
-                ReturnShipmentLine_LT.Modify();
+            if ReturnShipmentLine_LT.Quantity < 0 then begin
+                if PurchaseLine_PT.Quantity > 0 then
+                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBeNegativeErr);
+                if (ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) > 0 then
+                    Error(YouCannotChargeLessThanErr,
+                      ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity));
+            end else begin
+                if PurchaseLine_PT.Quantity < 0 then
+                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBePositiveErr);
+                if (ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) < 0 then
+                    Error(YouCannotChargeMoreThanErr,
+                      ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity));
             end;
+            ReturnShipmentLine_LT.Validate("Quantity in Cr. Memo", ReturnShipmentLine_LT."Quantity in Cr. Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity);
+            ReturnShipmentLine_LT.Modify();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -941,12 +923,11 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 01.10.2019
         // Set quantity to 1 for gl accounts and ressources
-        with PurchaseLine_PT do
-            if ((Type = Type::"G/L Account")
-              or (Type = Type::"Charge (Item)"))
+        if ((PurchaseLine_PT.Type = PurchaseLine_PT.Type::"G/L Account")
+              or (PurchaseLine_PT.Type = PurchaseLine_PT.Type::"Charge (Item)"))
               and (CurrFieldNo_P <> 0)
             then
-                Validate(Quantity, 1);
+            PurchaseLine_PT.Validate(PurchaseLine_PT.Quantity, 1);
     end;
 
     [Scope('OnPrem')]
@@ -954,18 +935,16 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 16.01.2020
         // Copy fields from header to line and perform fn checks
-        with PurchLine_PT do begin
-            "Purchaser Code" := PurchHeader_PT."Purchaser Code";
-            "Due Date" := PurchHeader_PT."Due Date";
-            Season := PurchHeader_PT."Order Season";
-            "Order Season" := PurchHeader_PT."Order Season";
-            "Order Type (fix)" := PurchHeader_PT."Order Type (fix)";
-            "Campaign No." := PurchHeader_PT."Campaign No.";
-            "Order Type (variable)" := PurchHeader_PT."Order Type (variable)";
-            "Agent No." := PurchHeader_PT."Agent No.";
-            Status := PurchHeader_PT.Status;
-            "Component Providing Date" := PurchHeader_PT."Component Providing Date";   // beterna MTH 25.07.18
-        end;
+        PurchLine_PT."Purchaser Code" := PurchHeader_PT."Purchaser Code";
+        PurchLine_PT."Due Date" := PurchHeader_PT."Due Date";
+        PurchLine_PT.Season := PurchHeader_PT."Order Season";
+        PurchLine_PT."Order Season" := PurchHeader_PT."Order Season";
+        PurchLine_PT."Order Type (fix)" := PurchHeader_PT."Order Type (fix)";
+        PurchLine_PT."Campaign No." := PurchHeader_PT."Campaign No.";
+        PurchLine_PT."Order Type (variable)" := PurchHeader_PT."Order Type (variable)";
+        PurchLine_PT."Agent No." := PurchHeader_PT."Agent No.";
+        PurchLine_PT.Status := PurchHeader_PT.Status;
+        PurchLine_PT."Component Providing Date" := PurchHeader_PT."Component Providing Date";   // beterna MTH 25.07.18
     end;
 
     procedure CheckItemNo(var PurchLine_PT: Record "Purchase Line"; var xPurchLine_PT: Record "Purchase Line"; CurrentFieldNo_P: Integer)
@@ -977,23 +956,22 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 16.01.2020
         // Perform FN checks
-        with PurchLine_PT do begin
-            if (Type = Type::Item) and CheckItemExists_FN(PurchLine_PT) then begin
-                PurchHeader_LT.get(PurchLine_PT."Document Type", PurchLine_PT."Document No.");
-                Item_LT.get("No.");
-                if Item_LT."Vendor No." <> '' then
-                    if CurrentFieldNo_P = FieldNo("No.") then
-                        if Item_LT."Vendor No." <> PurchHeader_LT."Buy-from Vendor No." then
-                            Message(ItemNoIsConnectedWithVendorMsg, "No.", Item_LT."Vendor No.", Item_LT."Vendor Item No.");
-            end;
-            if PurchHeader_LT."Document Type" = PurchHeader_LT."Document Type"::Order then begin
-                FashionSetup_LT.Get();
-                if FashionSetup_LT."Check PO Exp. Rec. Date" then
-                    PurchHeader_LT.TestField("Expected Receipt Date");
-                if FashionSetup_LT."Check PO Order Date" then
-                    PurchHeader_LT.TestField("Order Date");
-            end;
+        if (PurchLine_PT.Type = PurchLine_PT.Type::Item) and CheckItemExists_FN(PurchLine_PT) then begin
+            PurchHeader_LT.get(PurchLine_PT."Document Type", PurchLine_PT."Document No.");
+            Item_LT.get(PurchLine_PT."No.");
+            if Item_LT."Vendor No." <> '' then
+                if CurrentFieldNo_P = PurchLine_PT.FieldNo(PurchLine_PT."No.") then
+                    if Item_LT."Vendor No." <> PurchHeader_LT."Buy-from Vendor No." then
+                        Message(ItemNoIsConnectedWithVendorMsg, PurchLine_PT."No.", Item_LT."Vendor No.", Item_LT."Vendor Item No.");
         end;
+        if PurchHeader_LT."Document Type" = PurchHeader_LT."Document Type"::Order then begin
+            FashionSetup_LT.Get();
+            if FashionSetup_LT."Check PO Exp. Rec. Date" then
+                PurchHeader_LT.TestField("Expected Receipt Date");
+            if FashionSetup_LT."Check PO Order Date" then
+                PurchHeader_LT.TestField("Order Date");
+        end;
+
     end;
 
     procedure SetIsInnerCompanyTransfer(var PurchaseLine_PT: Record "Purchase Line")
@@ -1002,9 +980,8 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 17.01.2020
         // Set "Is Innercompany Posting"
-        with PurchaseLine_PT do
-            if Location_LT.Get("Location Code") then
-                "Is Innercompany Posting" := Location_LT."Transfer with Invoice/Cr. Memo";
+        if Location_LT.Get(PurchaseLine_PT."Location Code") then
+            PurchaseLine_PT."Is Innercompany Posting" := Location_LT."Transfer with Invoice/Cr. Memo";
     end;
 
     procedure CalcGrossSalesPriceForExpectedReceiptDate(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
@@ -1013,9 +990,8 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 17.01.2020
         // Get() Gross Sales Price for Expected Receipt Date
-        with PurchaseLine_PT do
-            if xPurchaseLine_PT."Expected Receipt Date" <> "Expected Receipt Date" then
-                Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date"));
+        if xPurchaseLine_PT."Expected Receipt Date" <> PurchaseLine_PT."Expected Receipt Date" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
     procedure CalcGrossSalesPrice(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
@@ -1024,8 +1000,7 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 17.01.2020
         // Get() Gross Sales Price
-        with PurchaseLine_PT do
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date"));
+        PurchaseLine_PT.Validate(PurchaseLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
     procedure CalcGrossSalesPriceForLocationCode(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
@@ -1035,49 +1010,48 @@ codeunit 5079403 "Purchase Line Functions"
         // beterna SKe 17.01.2020
         // Get() Gross Sales Price for Location
         //
-        with PurchaseLine_PT do
-            if xPurchaseLine_PT."Location Code" <> "Location Code" then
-                Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date"));
+        if xPurchaseLine_PT."Location Code" <> PurchaseLine_PT."Location Code" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
     procedure CopyFromItem_FN(var PurchLine: Record "Purchase Line"; Item: Record Item)
     begin
         // beterna SKe 17.01.2020
         // Copy FN Fields
-        with PurchLine do begin
-            "Season Type" := Item."Season Type";
-            "Vendor Item No." := Item."Vendor Item No.";
-            "Label Type" := Item."Label Type";
-            Season := Item.Season;
-            Brand := Item.Brand;
-            Division := Item.Division;
-            "Main Waregroup" := Item."Main Waregroup";
-            "Sales Zone" := Item."Sales Zone";
-            Validate("Ident Numbers Type", Item."Ident Numbers Type");
-            "No. 2" := Item."No. 2";
-            // if CurrFieldNo = FieldNo("No.") then
-            GetSingleFashionAttributes_FN(PurchLine);
+        PurchLine."Season Type" := Item."Season Type";
+        PurchLine."Vendor Item No." := Item."Vendor Item No.";
+        PurchLine."Label Type" := Item."Label Type";
+        PurchLine.Season := Item.Season;
+        PurchLine.Brand := Item.Brand;
+        PurchLine.Division := Item.Division;
+        PurchLine."Main Waregroup" := Item."Main Waregroup";
+        PurchLine."Sales Zone" := Item."Sales Zone";
+        PurchLine.Validate(PurchLine."Ident Numbers Type", Item."Ident Numbers Type");
+        PurchLine."No. 2" := Item."No. 2";
+        // if CurrFieldNo = FieldNo("No.") then
+        GetSingleFashionAttributes_FN(PurchLine);
 
-            if Item."Label Price (LCY)" <> 0 then
-                "Label Price (LCY)" := Item."Label Price (LCY)"
-            else
-                "Label Price (LCY)" := Item."Unit Price";
+        if Item."Label Price (LCY)" <> 0 then
+            PurchLine."Label Price (LCY)" := Item."Label Price (LCY)"
+        else
+            PurchLine."Label Price (LCY)" := Item."Unit Price";
 
-            FDim1 := Item.FDim1;
-            FDim2 := Item.FDim2;
-            FDim3 := Item.FDim3;
-            FDim4 := Item.FDim4;
-            FDim5 := Item.FDim5;
-            FDim6 := Item.FDim6;
-            FDim7 := Item.FDim7;
-            FDim8 := Item.FDim8;
-            FDim9 := Item.FDim9;
-            FDim10 := Item.FDim10;
-            if ("Document Type" = "Document Type"::Order) or ("Document Type" = "Document Type"::"Return Order") then begin
-                Item.TestField("Purchase Type", "Purchase Type"); // statt PurchHeader."Purchase Type"
-                "Purchase Type" := Item."Purchase Type";
-            end;
+        PurchLine.FDim1 := Item.FDim1;
+        PurchLine.FDim2 := Item.FDim2;
+        PurchLine.FDim3 := Item.FDim3;
+        PurchLine.FDim4 := Item.FDim4;
+        PurchLine.FDim5 := Item.FDim5;
+        PurchLine.FDim6 := Item.FDim6;
+        PurchLine.FDim7 := Item.FDim7;
+        PurchLine.FDim8 := Item.FDim8;
+        PurchLine.FDim9 := Item.FDim9;
+        PurchLine.FDim10 := Item.FDim10;
+        if (PurchLine."Document Type" = PurchLine."Document Type"::Order) or (PurchLine."Document Type" = PurchLine."Document Type"::"Return Order") then begin
+            Item.TestField("Purchase Type", PurchLine."Purchase Type");
+            // statt PurchHeader."Purchase Type"
+            PurchLine."Purchase Type" := Item."Purchase Type";
         end;
+
     end;
 
     procedure ValidateVariant_FN(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
@@ -1086,17 +1060,17 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 20.01.2020
         // Set FN fields after variant validation
-        with PurchaseLine_PT do begin
-            VerifyFashionAttributes_FN(PurchaseLine_PT, PurchHeader_LT, PurchaseLine_PT.FieldNo("Variant Code"));
-            if "Variant Code" = '' then begin
-                "Statistic Colour Code" := '';  // BEDAV USC 15.10.15
-                "Colour Description" := '';
-            end;
-
-            if "Variant Code" <> xPurchaseLine_PT."Variant Code" then
-                "EAN-Code" := '';
-            GetEAN_FN(PurchaseLine_PT);
+        VerifyFashionAttributes_FN(PurchaseLine_PT, PurchHeader_LT, PurchaseLine_PT.FieldNo("Variant Code"));
+        if PurchaseLine_PT."Variant Code" = '' then begin
+            PurchaseLine_PT."Statistic Colour Code" := '';
+            // BEDAV USC 15.10.15
+            PurchaseLine_PT."Colour Description" := '';
         end;
+
+        if PurchaseLine_PT."Variant Code" <> xPurchaseLine_PT."Variant Code" then
+            PurchaseLine_PT."EAN-Code" := '';
+        GetEAN_FN(PurchaseLine_PT);
+
     end;
 
     procedure ValidateItemCategoryCode_FN(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
@@ -1108,74 +1082,73 @@ codeunit 5079403 "Purchase Line Functions"
         SizesAssi_LT: Record "Sizes Assigned";
         PurchHeader_LT: Record "Purchase Header";
     begin
-        with PurchaseLine_PT do
-            if ItemCat_LT.Get("Item Category Code") then begin
-                if Description = '' then
-                    Description := CopyStr(ItemCat_LT.Description, 1, 30);
-                if (Type = Type::Item) then begin
-                    if not Item_LT.Get("No.") then begin
-                        GetPurchHeader();
-                        PurchHeader_LT.TestField("Buy-from Vendor No.");
-                        if Type = Type::" " then
-                            Type := Type::Item;
-                        "Buy-from Vendor No." := PurchHeader_LT."Buy-from Vendor No.";
-                        "Currency Code" := PurchHeader_LT."Currency Code";
-                        if "Expected Receipt Date" = 0D then
-                            "Expected Receipt Date" := PurchHeader_LT."Expected Receipt Date";
-                        "Shortcut Dimension 1 Code" := PurchHeader_LT."Shortcut Dimension 1 Code";
-                        "Shortcut Dimension 2 Code" := PurchHeader_LT."Shortcut Dimension 2 Code";
-                        "Dimension Set ID" := PurchHeader_LT."Dimension Set ID";
-                        if "Location Code" = '' then
-                            "Location Code" := PurchHeader_LT."Location Code";
-                        "Transaction Type" := PurchHeader_LT."Transaction Type";
-                        "Transport Method" := PurchHeader_LT."Transport Method";
-                        "Pay-to Vendor No." := PurchHeader_LT."Pay-to Vendor No.";
-                        "Gen. Bus. Posting Group" := PurchHeader_LT."Gen. Bus. Posting Group";
-                        "VAT Bus. Posting Group" := PurchHeader_LT."VAT Bus. Posting Group";
-                        "Entry Point" := PurchHeader_LT."Entry Point";
-                        Area := PurchHeader_LT.Area;
-                        "Transaction Specification" := PurchHeader_LT."Transaction Specification";
-                        "Tax Area Code" := PurchHeader_LT."Tax Area Code";
-                        "Tax Liable" := PurchHeader_LT."Tax Liable";
-                        "Label Type" := ItemCat_LT."Def. Label Type";
+        if ItemCat_LT.Get(PurchaseLine_PT."Item Category Code") then begin
+            if PurchaseLine_PT.Description = '' then
+                PurchaseLine_PT.Description := CopyStr(ItemCat_LT.Description, 1, 30);
+            if (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) then begin
+                if not Item_LT.Get(PurchaseLine_PT."No.") then begin
+                    PurchaseLine_PT.GetPurchHeader();
+                    PurchHeader_LT.TestField("Buy-from Vendor No.");
+                    if PurchaseLine_PT.Type = PurchaseLine_PT.Type::" " then
+                        PurchaseLine_PT.Type := PurchaseLine_PT.Type::Item;
+                    PurchaseLine_PT."Buy-from Vendor No." := PurchHeader_LT."Buy-from Vendor No.";
+                    PurchaseLine_PT."Currency Code" := PurchHeader_LT."Currency Code";
+                    if PurchaseLine_PT."Expected Receipt Date" = 0D then
+                        PurchaseLine_PT."Expected Receipt Date" := PurchHeader_LT."Expected Receipt Date";
+                    PurchaseLine_PT."Shortcut Dimension 1 Code" := PurchHeader_LT."Shortcut Dimension 1 Code";
+                    PurchaseLine_PT."Shortcut Dimension 2 Code" := PurchHeader_LT."Shortcut Dimension 2 Code";
+                    PurchaseLine_PT."Dimension Set ID" := PurchHeader_LT."Dimension Set ID";
+                    if PurchaseLine_PT."Location Code" = '' then
+                        PurchaseLine_PT."Location Code" := PurchHeader_LT."Location Code";
+                    PurchaseLine_PT."Transaction Type" := PurchHeader_LT."Transaction Type";
+                    PurchaseLine_PT."Transport Method" := PurchHeader_LT."Transport Method";
+                    PurchaseLine_PT."Pay-to Vendor No." := PurchHeader_LT."Pay-to Vendor No.";
+                    PurchaseLine_PT."Gen. Bus. Posting Group" := PurchHeader_LT."Gen. Bus. Posting Group";
+                    PurchaseLine_PT."VAT Bus. Posting Group" := PurchHeader_LT."VAT Bus. Posting Group";
+                    PurchaseLine_PT."Entry Point" := PurchHeader_LT."Entry Point";
+                    PurchaseLine_PT."Area" := PurchHeader_LT.Area;
+                    PurchaseLine_PT."Transaction Specification" := PurchHeader_LT."Transaction Specification";
+                    PurchaseLine_PT."Tax Area Code" := PurchHeader_LT."Tax Area Code";
+                    PurchaseLine_PT."Tax Liable" := PurchHeader_LT."Tax Liable";
+                    PurchaseLine_PT."Label Type" := ItemCat_LT."Def. Label Type";
 
-                        if "Item Category Code" <> '' then begin
-                            "Ident Numbers Type" := ItemCat_LT."Def. Ident No. Type";
-                            Division := ItemCat_LT.Division;
-                            "Main Waregroup" := ItemCat_LT."Main Waregroup";
-                            "Posting Group" := ItemCat_LT."Def. Inventory Posting Group";
-                            "Gen. Prod. Posting Group" := ItemCat_LT."Def. Gen. Prod. Posting Group";
-                            "VAT Prod. Posting Group" := ItemCat_LT."Def. VAT Prod. Posting Group";
-                            if ItemCat_LT."Def. Size Run" <> '' then begin
-                                Validate("Size Run", ItemCat_LT."Def. Size Run");
-                                SizesAssi_LT.Reset();
-                                SizesAssi_LT.SetRange(SizesAssi_LT."Size Run", ItemCat_LT."Def. Size Run");
-                                if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
-                                    Validate(Size, SizesAssi_LT.Size);
-                            end;
+                    if PurchaseLine_PT."Item Category Code" <> '' then begin
+                        PurchaseLine_PT."Ident Numbers Type" := ItemCat_LT."Def. Ident No. Type";
+                        PurchaseLine_PT.Division := ItemCat_LT.Division;
+                        PurchaseLine_PT."Main Waregroup" := ItemCat_LT."Main Waregroup";
+                        PurchaseLine_PT."Posting Group" := ItemCat_LT."Def. Inventory Posting Group";
+                        PurchaseLine_PT."Gen. Prod. Posting Group" := ItemCat_LT."Def. Gen. Prod. Posting Group";
+                        PurchaseLine_PT."VAT Prod. Posting Group" := ItemCat_LT."Def. VAT Prod. Posting Group";
+                        if ItemCat_LT."Def. Size Run" <> '' then begin
+                            PurchaseLine_PT.Validate(PurchaseLine_PT."Size Run", ItemCat_LT."Def. Size Run");
+                            SizesAssi_LT.Reset();
+                            SizesAssi_LT.SetRange(SizesAssi_LT."Size Run", ItemCat_LT."Def. Size Run");
+                            if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
+                                PurchaseLine_PT.Validate(PurchaseLine_PT.Size, SizesAssi_LT.Size);
                         end;
-                        Validate("VAT Prod. Posting Group");
-
-                    end else
-                        if CurrFieldNo_P = FieldNo("Item Category Code") then
-                            TestField("Item Category Code", Item_LT."Item Category Code");
-
-                    if not ItemCat_LT."Manage Colours" then begin
-                        FashSetup_LT.Get();
-                        FashSetup_LT.TestField(FashSetup_LT."Default Colour");
-                        Validate(Colour, FashSetup_LT."Default Colour");
                     end;
-                end;
+                    PurchaseLine_PT.Validate(PurchaseLine_PT."VAT Prod. Posting Group");
 
-                if CurrFieldNo_P = FieldNo("Item Category Code") then
-                    if ("Item Category Code" <> '') and ("Buy-from Vendor No." <> '') then
-                        if not FashItemCatVendor_LT.Get("Item Category Code", "Buy-from Vendor No.") then begin
-                            FashItemCatVendor_LT.Init();
-                            FashItemCatVendor_LT."Item Category Code" := "Item Category Code";
-                            FashItemCatVendor_LT."Vendor No." := "Buy-from Vendor No.";
-                            FashItemCatVendor_LT.Insert();
-                        end;
+                end else
+                    if CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT."Item Category Code") then
+                        PurchaseLine_PT.TestField(PurchaseLine_PT."Item Category Code", Item_LT."Item Category Code");
+
+                if not ItemCat_LT."Manage Colours" then begin
+                    FashSetup_LT.Get();
+                    FashSetup_LT.TestField(FashSetup_LT."Default Colour");
+                    PurchaseLine_PT.Validate(PurchaseLine_PT.Colour, FashSetup_LT."Default Colour");
+                end;
             end;
+
+            if CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT."Item Category Code") then
+                if (PurchaseLine_PT."Item Category Code" <> '') and (PurchaseLine_PT."Buy-from Vendor No." <> '') then
+                    if not FashItemCatVendor_LT.Get(PurchaseLine_PT."Item Category Code", PurchaseLine_PT."Buy-from Vendor No.") then begin
+                        FashItemCatVendor_LT.Init();
+                        FashItemCatVendor_LT."Item Category Code" := PurchaseLine_PT."Item Category Code";
+                        FashItemCatVendor_LT."Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";
+                        FashItemCatVendor_LT.Insert();
+                    end;
+        end;
     end;
 
     procedure SetGLQty(var PurchaseLine_PT: Record "Purchase Line")
@@ -1194,15 +1167,14 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 21.01.2020
         // Calc "Amount (LCY)"
-        with PurchaseLine_PT do begin
-            PurchHeader_LT.get("Document Type", "Document No.");
-            Currency_LT.InitRoundingPrecision();
-            if PurchHeader_LT."Currency Code" <> '' then
-                "Amount (LCY)" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(GetDate(), "Currency Code", Amount,
-                  PurchHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision")
-            else
-                "Amount (LCY)" := Round(Amount, Currency_LT."Amount Rounding Precision");
-        end;
+        PurchHeader_LT.get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
+        Currency_LT.InitRoundingPrecision();
+        if PurchHeader_LT."Currency Code" <> '' then
+            PurchaseLine_PT."Amount (LCY)" := Round(CurrExchRate_LT.ExchangeAmtFCYToLCY(PurchaseLine_PT.GetDate(), PurchaseLine_PT."Currency Code", PurchaseLine_PT.Amount,
+              PurchHeader_LT."Currency Factor"), Currency_LT."Amount Rounding Precision")
+        else
+            PurchaseLine_PT."Amount (LCY)" := Round(PurchaseLine_PT.Amount, Currency_LT."Amount Rounding Precision");
+
     end;
 
     [Scope('OnPrem')]
@@ -1212,46 +1184,45 @@ codeunit 5079403 "Purchase Line Functions"
         FashionCreateNewVariants_LC: Codeunit "Create Variants and more";
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        with OrderLine_PT do
-            if (OrderLine_PT."Ident Numbers Type" <> OrderLine_PT."Ident Numbers Type"::Default) then
-                if (OrderLine_PT.Type = OrderLine_PT.Type::Item) and (OrderLine_PT."No." <> '') then begin
-                    if (OrderLine_PT.Colour = '') or (OrderLine_PT."Size Run" = '') or (OrderLine_PT.Size = '') then begin
-                        if OrderLine_PT."Variant Code" <> '' then
-                            OrderLine_PT."Variant Code" := '';
-                    end else
-                        if OrderLine_PT."Variant Code" <> '' then begin
-                            Variant_LT.Get("No.", OrderLine_PT."Variant Code");
-                            OrderLine_PT.TestField(Colour, Variant_LT.Colour);
-                            OrderLine_PT.TestField("Size Run", Variant_LT."Size Run");
-                            OrderLine_PT.TestField(Size, Variant_LT.Size);
-                        end else begin
-                            Variant_LT.SetRange("Item No.", OrderLine_PT."No.");
-                            Variant_LT.SetRange(Colour, OrderLine_PT.Colour);
-                            Variant_LT.SetRange("Size Run", OrderLine_PT."Size Run");
-                            Variant_LT.SetRange(Size, OrderLine_PT.Size);
-                            if Variant_LT.FindFirst() then
-                                OrderLine_PT."Variant Code" := Variant_LT.Code
-                            else
-                                // beterna CLI 08.08.19...
-                                // IF NOT MatrixStopedCreateVariants_G THEN
-                                //if not PurchHeader."Stop Create Variants" then
-                                // ...beterna CLI 08.08.19
-                                OrderLine_PT."Variant Code" := FashionCreateNewVariants_LC.CreateNewVariant(OrderLine_PT."No.", OrderLine_PT.Colour, OrderLine_PT."Size Run", OrderLine_PT.Size);
-                        end;
-
-                    case CurrFieldNo_P of
-                        FieldNo(Size):
-                            begin
-                                UpdateDirectUnitCost(FieldNo(Size));
-                                PurchaseLineFunctions_LC.CalcGrossSalesPrice_FN(OrderLine_PT);
-                            end;
-                        FieldNo("EAN-Code"):
-                            begin
-                                UpdateDirectUnitCost(FieldNo("EAN-Code"));
-                                PurchaseLineFunctions_LC.CalcGrossSalesPrice_FN(OrderLine_PT);
-                            end;
+        if (OrderLine_PT."Ident Numbers Type" <> OrderLine_PT."Ident Numbers Type"::Default) then
+            if (OrderLine_PT.Type = OrderLine_PT.Type::Item) and (OrderLine_PT."No." <> '') then begin
+                if (OrderLine_PT.Colour = '') or (OrderLine_PT."Size Run" = '') or (OrderLine_PT.Size = '') then begin
+                    if OrderLine_PT."Variant Code" <> '' then
+                        OrderLine_PT."Variant Code" := '';
+                end else
+                    if OrderLine_PT."Variant Code" <> '' then begin
+                        Variant_LT.Get(OrderLine_PT."No.", OrderLine_PT."Variant Code");
+                        OrderLine_PT.TestField(Colour, Variant_LT.Colour);
+                        OrderLine_PT.TestField("Size Run", Variant_LT."Size Run");
+                        OrderLine_PT.TestField(Size, Variant_LT.Size);
+                    end else begin
+                        Variant_LT.SetRange("Item No.", OrderLine_PT."No.");
+                        Variant_LT.SetRange(Colour, OrderLine_PT.Colour);
+                        Variant_LT.SetRange("Size Run", OrderLine_PT."Size Run");
+                        Variant_LT.SetRange(Size, OrderLine_PT.Size);
+                        if Variant_LT.FindFirst() then
+                            OrderLine_PT."Variant Code" := Variant_LT.Code
+                        else
+                            // beterna CLI 08.08.19...
+                            // IF NOT MatrixStopedCreateVariants_G THEN
+                            //if not PurchHeader."Stop Create Variants" then
+                            // ...beterna CLI 08.08.19
+                            OrderLine_PT."Variant Code" := FashionCreateNewVariants_LC.CreateNewVariant(OrderLine_PT."No.", OrderLine_PT.Colour, OrderLine_PT."Size Run", OrderLine_PT.Size);
                     end;
+
+                case CurrFieldNo_P of
+                    OrderLine_PT.FieldNo(OrderLine_PT.Size):
+                        begin
+                            OrderLine_PT.UpdateDirectUnitCost(OrderLine_PT.FieldNo(OrderLine_PT.Size));
+                            PurchaseLineFunctions_LC.CalcGrossSalesPrice_FN(OrderLine_PT);
+                        end;
+                    OrderLine_PT.FieldNo(OrderLine_PT."EAN-Code"):
+                        begin
+                            OrderLine_PT.UpdateDirectUnitCost(OrderLine_PT.FieldNo(OrderLine_PT."EAN-Code"));
+                            PurchaseLineFunctions_LC.CalcGrossSalesPrice_FN(OrderLine_PT);
+                        end;
                 end;
+            end;
     end;
 
     [Scope('OnPrem')]
@@ -1309,29 +1280,28 @@ codeunit 5079403 "Purchase Line Functions"
     begin
         // beterna SKe 27.01.2020
         // Calc fn amount fields
-        with PurchLine_PT do
-            if Quantity = 0 then begin
-                "Net Outstanding Amount" := 0;
-                "Net Outstanding Amount (LCY)" := 0;
-                "Outstanding Gross Sales Amount" := 0;
-                "Outst. Gross Sales Amt. (LCY)" := 0;
-            end else begin
-                if PurchHeader_PT.Status = PurchHeader_PT.Status::Released then
-                    AmountExclVAT_L := Amount
-                else
-                    AmountExclVAT_L := ("Line Amount" - "Inv. Discount Amount");
-                Validate(
-                  "Net Outstanding Amount",
-                  Round(
-                    AmountExclVAT_L * "Outstanding Quantity" / Quantity,
-                    Currency_PT."Amount Rounding Precision"));
+        if PurchLine_PT.Quantity = 0 then begin
+            PurchLine_PT."Net Outstanding Amount" := 0;
+            PurchLine_PT."Net Outstanding Amount (LCY)" := 0;
+            PurchLine_PT."Outstanding Gross Sales Amount" := 0;
+            PurchLine_PT."Outst. Gross Sales Amt. (LCY)" := 0;
+        end else begin
+            if PurchHeader_PT.Status = PurchHeader_PT.Status::Released then
+                AmountExclVAT_L := PurchLine_PT.Amount
+            else
+                AmountExclVAT_L := (PurchLine_PT."Line Amount" - PurchLine_PT."Inv. Discount Amount");
+            PurchLine_PT.Validate(
+              PurchLine_PT."Net Outstanding Amount",
+              Round(
+                AmountExclVAT_L * PurchLine_PT."Outstanding Quantity" / PurchLine_PT.Quantity,
+                Currency_PT."Amount Rounding Precision"));
 
-                Validate(
-                  "Outst. Gross Sales Amt. (LCY)",
-                  Round(
-                    "Gross Sales Price (LCY)" * "Outstanding Quantity",
-                    Currency_PT."Amount Rounding Precision"));
-            end;
+            PurchLine_PT.Validate(
+              PurchLine_PT."Outst. Gross Sales Amt. (LCY)",
+              Round(
+                PurchLine_PT."Gross Sales Price (LCY)" * PurchLine_PT."Outstanding Quantity",
+                Currency_PT."Amount Rounding Precision"));
+        end;
     end;
 
     procedure UpdateDirectUnitCost_FN(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
@@ -1343,29 +1313,28 @@ codeunit 5079403 "Purchase Line Functions"
         // replaces t39 purchase line UpdateDirectUnitCost()
         IsHandled := true;
 
-        with PurchaseLine do begin
-            if (CallingFieldNo <> 0) and ("Prod. Order No." <> '') then
-                UpdateAmounts();
+        if (CallingFieldNo <> 0) and (PurchaseLine."Prod. Order No." <> '') then
+            PurchaseLine.UpdateAmounts();
 
-            if ((CalledByFieldNo <> CallingFieldNo) and (CallingFieldNo <> 0)) or
-               ("Prod. Order No." <> '')
-            then
-                exit;
+        if ((CalledByFieldNo <> CallingFieldNo) and (CallingFieldNo <> 0)) or
+           (PurchaseLine."Prod. Order No." <> '')
+        then
+            exit;
 
-            if Type = Type::Item then
-                // IF NOT FashNoPriceActualizing_G THEN BEGIN
-                if not PurchaseLineFlags_LC.GetFashNoPriceActualizing() then begin
-                    PurchPriceCalcMgt.FindPurchLinePrice(PurchaseHeader, PurchaseLine, CalledByFieldNo);
-                    if not ("Copied From Posted Doc." and IsCreditDocType()) then
-                        PurchPriceCalcMgt.FindPurchLineLineDisc(PurchaseHeader, PurchaseLine);
+        if PurchaseLine.Type = PurchaseLine.Type::Item then
+            // IF NOT FashNoPriceActualizing_G THEN BEGIN
+            if not PurchaseLineFlags_LC.GetFashNoPriceActualizing() then begin
+                PurchPriceCalcMgt.FindPurchLinePrice(PurchaseHeader, PurchaseLine, CalledByFieldNo);
+                if not (PurchaseLine."Copied From Posted Doc." and PurchaseLine.IsCreditDocType()) then
+                    PurchPriceCalcMgt.FindPurchLineLineDisc(PurchaseHeader, PurchaseLine);
 
-                    if PurchaseHeader."Total Discount %" <> 0 then
-                        "Line Discount %" := PurchaseHeader."Total Discount %";
-                    PurchaseLineFunctions_LC.VendorOversizeSurcharge_FN(PurchaseLine, PurchaseHeader);
+                if PurchaseHeader."Total Discount %" <> 0 then
+                    PurchaseLine."Line Discount %" := PurchaseHeader."Total Discount %";
+                PurchaseLineFunctions_LC.VendorOversizeSurcharge_FN(PurchaseLine, PurchaseHeader);
 
-                    Validate("Direct Unit Cost");
-                end;
-        end;
+                PurchaseLine.Validate(PurchaseLine."Direct Unit Cost");
+            end;
+
     end;
 
     [Scope('OnPrem')]
@@ -1375,18 +1344,17 @@ codeunit 5079403 "Purchase Line Functions"
         OverShipQty_L: Decimal;
         NowToShip_L: Decimal;
     begin
-        with PurchaseLine do
-            if PurchaseLineFlags_LC.GetWhseAllowOvership() then
-                if Abs("Qty. to Receive") > Abs("Outstanding Quantity") then begin
-                    OverShipQty_L := Abs("Qty. to Receive") - Abs("Outstanding Quantity");
-                    if "Qty. to Receive" < 0 then
-                        OverShipQty_L := -OverShipQty_L;
-                    NowToShip_L := "Qty. to Receive";
-                    Validate(Quantity, Quantity + OverShipQty_L);
-                    "Qty. to Receive" := NowToShip_L;
-                    "Qty. to overship" := "Qty. to overship" + OverShipQty_L;
-                    UpdateAmounts();
-                end;
+        if PurchaseLineFlags_LC.GetWhseAllowOvership() then
+            if Abs(PurchaseLine."Qty. to Receive") > Abs(PurchaseLine."Outstanding Quantity") then begin
+                OverShipQty_L := Abs(PurchaseLine."Qty. to Receive") - Abs(PurchaseLine."Outstanding Quantity");
+                if PurchaseLine."Qty. to Receive" < 0 then
+                    OverShipQty_L := -OverShipQty_L;
+                NowToShip_L := PurchaseLine."Qty. to Receive";
+                PurchaseLine.Validate(PurchaseLine.Quantity, PurchaseLine.Quantity + OverShipQty_L);
+                PurchaseLine."Qty. to Receive" := NowToShip_L;
+                PurchaseLine."Qty. to overship" := PurchaseLine."Qty. to overship" + OverShipQty_L;
+                PurchaseLine.UpdateAmounts();
+            end;
     end;
 
     [Scope('OnPrem')]

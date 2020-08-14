@@ -218,7 +218,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 3" <> xRec."Field 3" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 3" := xRec."Field 3";
                 end;
@@ -243,7 +243,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 4" <> xRec."Field 4" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 4" := xRec."Field 4";
                 end;
@@ -293,7 +293,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 6" <> xRec."Field 6" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 6" := xRec."Field 6";
                 end;
@@ -343,7 +343,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 8" <> xRec."Field 8" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 8" := xRec."Field 8";
                 end;
@@ -368,7 +368,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 9" <> xRec."Field 9" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 9" := xRec."Field 9";
                 end;
@@ -393,7 +393,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 10" <> xRec."Field 10" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 10" := xRec."Field 10";
                 end;
@@ -418,7 +418,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 11" <> xRec."Field 11" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 11" := xRec."Field 11";
                 end;
@@ -443,7 +443,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 12" <> xRec."Field 12" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 12" := xRec."Field 12";
                 end;
@@ -468,7 +468,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 13" <> xRec."Field 13" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 13" := xRec."Field 13";
                 end;
@@ -493,7 +493,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 14" <> xRec."Field 14" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 14" := xRec."Field 14";
                 end;
@@ -518,7 +518,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 15" <> xRec."Field 15" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 15" := xRec."Field 15";
                 end;
@@ -543,7 +543,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 16" <> xRec."Field 16" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 16" := xRec."Field 16";
                 end;
@@ -568,7 +568,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 17" <> xRec."Field 17" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 17" := xRec."Field 17";
                 end;
@@ -593,7 +593,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 18" <> xRec."Field 18" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 18" := xRec."Field 18";
                 end;
@@ -618,7 +618,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 19" <> xRec."Field 19" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 19" := xRec."Field 19";
                 end;
@@ -643,7 +643,7 @@ table 5138700 "Bundle Line"
                     "Line Type"::Size:
                         if "Field 20" <> xRec."Field 20" then
                             LotLineSizeRun.Modify();
-                    
+
                     else
                         "Field 20" := xRec."Field 20";
                 end;
@@ -660,7 +660,7 @@ table 5138700 "Bundle Line"
         field(61; "Quantity per Lot"; Decimal)
         {
 
-            CalcFormula = Sum ("Bundle Line"."Qty. per Lot Colour" WHERE("Bundle No." = FIELD("Bundle No."),
+            CalcFormula = Sum("Bundle Line"."Qty. per Lot Colour" WHERE("Bundle No." = FIELD("Bundle No."),
                                                                          "Line Type" = CONST(Colour)));
             Caption = 'Quantity per Lot';
             DecimalPlaces = 0 : 3;
@@ -681,7 +681,7 @@ table 5138700 "Bundle Line"
 
             AutoFormatType = 2;
             BlankZero = true;
-            CalcFormula = Sum ("Bundle Line"."Amount per Lot Colour" WHERE("Bundle No." = FIELD("Bundle No."),
+            CalcFormula = Sum("Bundle Line"."Amount per Lot Colour" WHERE("Bundle No." = FIELD("Bundle No."),
                                                                            "Line Type" = CONST(Colour)));
             Caption = 'Sales Amount per Lot';
             Description = 'Anzahl=1 FF';
@@ -838,38 +838,37 @@ table 5138700 "Bundle Line"
         Counter_L: Integer;
         SizeTab_L: array[20] of Code[10];
     begin
-        with BundleLine_PT do begin
-            SizesAssi_LT.SetCurrentKey("Size Run", Sequence, Size);
-            SizesAssi_LT.SetRange(SizesAssi_LT."Size Run", "Size Run");
-            Counter_L := 1;
-            if SizesAssi_LT.Find('-') then
-                repeat
-                    SizeTab_L[Counter_L] := SizesAssi_LT.Size;
-                    Counter_L := Counter_L + 1;
-                until SizesAssi_LT.Next() = 0;
+        SizesAssi_LT.SetCurrentKey("Size Run", Sequence, Size);
+        SizesAssi_LT.SetRange(SizesAssi_LT."Size Run", BundleLine_PT."Size Run");
+        Counter_L := 1;
+        if SizesAssi_LT.Find('-') then
+            repeat
+                SizeTab_L[Counter_L] := SizesAssi_LT.Size;
+                Counter_L := Counter_L + 1;
+            until SizesAssi_LT.Next() = 0;
 
-            "Lot Code" := '';
-            "Field 1" := SizeTab_L[1];
-            "Field 2" := SizeTab_L[2];
-            "Field 3" := SizeTab_L[3];
-            "Field 4" := SizeTab_L[4];
-            "Field 5" := SizeTab_L[5];
-            "Field 6" := SizeTab_L[6];
-            "Field 7" := SizeTab_L[7];
-            "Field 8" := SizeTab_L[8];
-            "Field 9" := SizeTab_L[9];
-            "Field 10" := SizeTab_L[10];
-            "Field 11" := SizeTab_L[11];
-            "Field 12" := SizeTab_L[12];
-            "Field 13" := SizeTab_L[13];
-            "Field 14" := SizeTab_L[14];
-            "Field 15" := SizeTab_L[15];
-            "Field 16" := SizeTab_L[16];
-            "Field 17" := SizeTab_L[17];
-            "Field 18" := SizeTab_L[18];
-            "Field 19" := SizeTab_L[19];
-            "Field 20" := SizeTab_L[20];
-        end;
+        BundleLine_PT."Lot Code" := '';
+        BundleLine_PT."Field 1" := SizeTab_L[1];
+        BundleLine_PT."Field 2" := SizeTab_L[2];
+        BundleLine_PT."Field 3" := SizeTab_L[3];
+        BundleLine_PT."Field 4" := SizeTab_L[4];
+        BundleLine_PT."Field 5" := SizeTab_L[5];
+        BundleLine_PT."Field 6" := SizeTab_L[6];
+        BundleLine_PT."Field 7" := SizeTab_L[7];
+        BundleLine_PT."Field 8" := SizeTab_L[8];
+        BundleLine_PT."Field 9" := SizeTab_L[9];
+        BundleLine_PT."Field 10" := SizeTab_L[10];
+        BundleLine_PT."Field 11" := SizeTab_L[11];
+        BundleLine_PT."Field 12" := SizeTab_L[12];
+        BundleLine_PT."Field 13" := SizeTab_L[13];
+        BundleLine_PT."Field 14" := SizeTab_L[14];
+        BundleLine_PT."Field 15" := SizeTab_L[15];
+        BundleLine_PT."Field 16" := SizeTab_L[16];
+        BundleLine_PT."Field 17" := SizeTab_L[17];
+        BundleLine_PT."Field 18" := SizeTab_L[18];
+        BundleLine_PT."Field 19" := SizeTab_L[19];
+        BundleLine_PT."Field 20" := SizeTab_L[20];
+
     end;
 
     [Scope('OnPrem')]

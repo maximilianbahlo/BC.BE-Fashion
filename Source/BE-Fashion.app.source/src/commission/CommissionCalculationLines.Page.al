@@ -1,5 +1,7 @@
 page 5232635 "Commission Calculation Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Commission Calculation Lines';
     DeleteAllowed = false;
     Editable = false;

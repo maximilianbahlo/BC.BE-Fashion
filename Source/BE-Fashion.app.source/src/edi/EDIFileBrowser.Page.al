@@ -1,5 +1,6 @@
 page 5079441 "EDI File Browser"
 {
+    ApplicationArea = All;
     Caption = 'EDI File Browser';
     InsertAllowed = false;
     ModifyAllowed = false;

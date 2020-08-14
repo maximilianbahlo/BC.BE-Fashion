@@ -1,5 +1,7 @@
 page 5079292 "Distribution Line Order List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Distribution Line Order List';
     PageType = List;
     SourceTable = "Distribution Line Sale";

@@ -158,7 +158,7 @@ table 5079291 "Distribution Header Sale"
         field(25; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -166,7 +166,7 @@ table 5079291 "Distribution Header Sale"
         field(26; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
@@ -256,7 +256,7 @@ table 5079291 "Distribution Header Sale"
         field(106; "Item No. 2"; Code[20])
         {
 
-            CalcFormula = Lookup (Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
             Caption = 'Item No. 2';
             Editable = false;
             FieldClass = FlowField;
@@ -264,7 +264,7 @@ table 5079291 "Distribution Header Sale"
         field(107; "Orders created"; Boolean)
         {
 
-            CalcFormula = Exist ("Distribution Line Sale" WHERE("Allocation Type" = FIELD("Allocation Type"),
+            CalcFormula = Exist("Distribution Line Sale" WHERE("Allocation Type" = FIELD("Allocation Type"),
                                                                 "Distribution No." = FIELD("No."),
                                                                 "Order Created" = FILTER(true)));
             Caption = 'Orders created';
@@ -274,7 +274,7 @@ table 5079291 "Distribution Header Sale"
         field(108; "Sell-to Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
+            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -367,24 +367,23 @@ table 5079291 "Distribution Header Sale"
         NextLineNo_G: Integer;
         AssignedTo_G: Integer;
         InventoryQty_G: array[3, 30] of Decimal;
-        
+
     [Scope('OnPrem')]
     procedure AssistEdit(OldDistributionHeader_PT: Record "Distribution Header Sale"): Boolean
     begin
-        with DistributionHeader_GT do begin
-            DistributionHeader_GT := Rec;
+        DistributionHeader_GT := Rec;
+        FashionSetup_GT.Get();
+        FashionSetup_GT.TestField(Distributions);
+        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series",
+           DistributionHeader_GT."No. Series")
+        then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Distributions);
-            if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series",
-               "No. Series")
-            then begin
-                FashionSetup_GT.Get();
-                FashionSetup_GT.TestField(Distributions);
-                NoSeriesMgmt_GC.SetSeries("No.");
-                Rec := DistributionHeader_GT;
-                exit(true);
-            end;
+            NoSeriesMgmt_GC.SetSeries(DistributionHeader_GT."No.");
+            Rec := DistributionHeader_GT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

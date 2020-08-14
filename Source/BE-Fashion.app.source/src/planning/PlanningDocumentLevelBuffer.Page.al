@@ -1,5 +1,7 @@
 page 5138646 "Planning Document Level Buffer"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Document Level';
     DeleteAllowed = false;
     InsertAllowed = false;

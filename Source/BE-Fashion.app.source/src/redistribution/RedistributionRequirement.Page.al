@@ -1,5 +1,7 @@
 page 5079274 "Redistribution Requirement"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Redistribution Requirement';
     DataCaptionFields = "Document No.", "Item No.";
     Editable = false;

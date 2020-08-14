@@ -1,5 +1,7 @@
 page 5407552 "Job Queue Entries Changecompan"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = false;
     Caption = 'Job Queue Entries';
     DataCaptionExpression = ThisCompany_G;

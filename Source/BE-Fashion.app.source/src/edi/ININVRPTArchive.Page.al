@@ -4,6 +4,8 @@ page 5407780 "IN INVRPT Archive"
     // BEDAV BL 02.02.2017 : Navigate Aktionen eingefügt
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN INVRPT Archive';
     DeleteAllowed = false;
     Editable = false;

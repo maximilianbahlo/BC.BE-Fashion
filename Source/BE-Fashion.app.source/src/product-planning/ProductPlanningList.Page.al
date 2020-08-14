@@ -2,6 +2,7 @@ page 5079306 "Product Planning List"
 {
     // beterna CLI 09.12.2018 Feld "Product Group Code" im Zuge Upgrade BC 130 CU1 auskommentiert
 
+    ApplicationArea = All;
     Caption = 'Product Planning List';
     CardPageID = "Product Planning";
     Editable = false;

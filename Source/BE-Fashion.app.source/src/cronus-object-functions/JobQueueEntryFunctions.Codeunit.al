@@ -12,12 +12,10 @@ codeunit 5232553 "Job Queue Entry Functions"
     begin
         // beterna KWE 15.08.2019
         // Übernommen aus TAB472 InsertLogEntry().
-        with JobQueueEntry_PT do begin
-            // beterna USC 10.11.17 #1025...
-            JobQueueLogEntry_PT."Success Notification" := "Success Notification";
-            JobQueueLogEntry_PT."Error Notification" := "Error Notification";
-            // ... beterna USC 10.11.17 #1025
-        end;
+        // beterna USC 10.11.17 #1025...
+        JobQueueLogEntry_PT."Success Notification" := JobQueueEntry_PT."Success Notification";
+        JobQueueLogEntry_PT."Error Notification" := JobQueueEntry_PT."Error Notification";
+
     end;
 }
 

@@ -53,28 +53,28 @@ codeunit 5138680 "Sales-Post + Print FN"
 
     procedure GetReport(var SalesHeader: Record "Sales Header")
     begin
-        with SalesHeader do
-            case "Document Type" of
-                "Document Type"::Order:
-                    begin
-                        if Ship then
-                            PrintShip(SalesHeader);
-                        if not "Transfer Customer" then   // beterna MTH 14.09.18
-                            if Invoice then
-                                PrintInvoice(SalesHeader);
-                    end;
-                "Document Type"::Invoice:
-                    PrintInvoice(SalesHeader);
-                "Document Type"::"Return Order":
-                    begin
-                        if Receive then
-                            PrintReceive(SalesHeader);
-                        if Invoice then
-                            PrintCrMemo(SalesHeader);
-                    end;
-                "Document Type"::"Credit Memo":
-                    PrintCrMemo(SalesHeader);
-            end;
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                begin
+                    if SalesHeader.Ship then
+                        PrintShip(SalesHeader);
+                    if not SalesHeader."Transfer Customer" then
+                        // beterna MTH 14.09.18
+                        if SalesHeader.Invoice then
+                            PrintInvoice(SalesHeader);
+                end;
+            SalesHeader."Document Type"::Invoice:
+                PrintInvoice(SalesHeader);
+            SalesHeader."Document Type"::"Return Order":
+                begin
+                    if SalesHeader.Receive then
+                        PrintReceive(SalesHeader);
+                    if SalesHeader.Invoice then
+                        PrintCrMemo(SalesHeader);
+                end;
+            SalesHeader."Document Type"::"Credit Memo":
+                PrintCrMemo(SalesHeader);
+        end;
     end;
 
     local procedure ConfirmPost(var SalesHeader: Record "Sales Header"; DefaultOption: Integer): Boolean
@@ -88,45 +88,47 @@ codeunit 5138680 "Sales-Post + Print FN"
         if DefaultOption <= 0 then
             DefaultOption := 1;
 
-        with SalesHeader do begin
-            case "Document Type" of
-                "Document Type"::Order:
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                // beterna MTH 14.09.18... #1206
+                if SalesHeader."Transfer Customer" then
+                    if not Confirm(PostTransferQst, false, SalesHeader."Location Code", SalesHeader."Transfer Cust. Location Code") then
+                        exit
+                    else begin
+                        // ...beterna MTH 14.09.18
+                        Selection := StrMenu(ShipInvoiceQst, DefaultOption);
+                        if Selection = 0 then
+                            exit(false);
+                        SalesHeader.Ship := Selection in [1, 3];
+                        SalesHeader.Invoice := Selection in [2, 3];
+                    end;
+            // beterna MTH 14.09.18
+            SalesHeader."Document Type"::"Return Order":
+                begin
                     // beterna MTH 14.09.18... #1206
-                    if "Transfer Customer" then
-                        if not Confirm(PostTransferQst, false, "Location Code", "Transfer Cust. Location Code") then
+                    SalesHeader.TestField(SalesHeader."IC Source Company", '');
+                    // IC
+                    if SalesHeader."Transfer Customer" then
+                        if not Confirm(PostTransferQst, false, SalesHeader."Transfer Cust. Location Code", SalesHeader."Location Code") then
                             exit
                         else begin
                             // ...beterna MTH 14.09.18
-                            Selection := StrMenu(ShipInvoiceQst, DefaultOption);
+                            Selection := StrMenu(ReceiveInvoiceQst, DefaultOption);
                             if Selection = 0 then
                                 exit(false);
-                            Ship := Selection in [1, 3];
-                            Invoice := Selection in [2, 3];
-                        end;  // beterna MTH 14.09.18
-                "Document Type"::"Return Order":
-                    begin
-                        // beterna MTH 14.09.18... #1206
-                        TestField("IC Source Company", '');  // IC
-                        if "Transfer Customer" then
-                            if not Confirm(PostTransferQst, false, "Transfer Cust. Location Code", "Location Code") then
-                                exit
-                            else begin
-                                // ...beterna MTH 14.09.18
-                                Selection := StrMenu(ReceiveInvoiceQst, DefaultOption);
-                                if Selection = 0 then
-                                    exit(false);
-                                Receive := Selection in [1, 3];
-                                Invoice := Selection in [2, 3];
-                            end;    // beterna MTH 14.09.18
-                    end
-                else
-                    if not ConfirmManagement.GetResponse(
-                         StrSubstNo(ConfirmationMessage(), "Document Type"), true)
-                    then
-                        exit(false);
-            end;
-            "Print Posted Documents" := true;
+                            SalesHeader.Receive := Selection in [1, 3];
+                            SalesHeader.Invoice := Selection in [2, 3];
+                        end;
+                    // beterna MTH 14.09.18
+                end
+            else
+                if not ConfirmManagement.GetResponse(
+                     StrSubstNo(ConfirmationMessage(), SalesHeader."Document Type"), true)
+                then
+                    exit(false);
         end;
+        SalesHeader."Print Posted Documents" := true;
+
         exit(true);
     end;
 

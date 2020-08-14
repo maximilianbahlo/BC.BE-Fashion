@@ -1,5 +1,7 @@
 report 5079271 "Redistribution Document"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/RedistributionDocument.rdlc';
     Caption = 'Redistribution Document';

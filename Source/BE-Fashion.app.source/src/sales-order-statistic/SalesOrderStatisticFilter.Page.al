@@ -2,6 +2,7 @@ page 5232540 "Sales Order Statistic Filter"
 {
     // beterna CLI 06.09.19 #1338 Filter CancelReasonFilter_G angepasst
 
+    ApplicationArea = All;
     Caption = 'Order Statistic Filter';
     PageType = Card;
     SourceTable = "Sales Order Statistic";

@@ -1,5 +1,7 @@
 page 5079434 "Ship. Ag. Label URL´s"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Shipment Agent Label URL´s';
     PageType = List;
     SourceTable = "Ship. Ag. Label URL";

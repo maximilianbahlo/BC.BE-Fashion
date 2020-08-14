@@ -1,5 +1,6 @@
 page 5232536 "Shipment Dates"
 {
+    ApplicationArea = All;
     Caption = 'Shipment Dates';
     PageType = List;
     SourceTable = "Shipment Date";

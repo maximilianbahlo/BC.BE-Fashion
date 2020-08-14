@@ -813,15 +813,11 @@ codeunit 5232724 "Fashion Document Mgt."
 
         case FashionDocument_PT."Source Table" of
             Database::Item:
-                begin
-                    // Update media field on Item table
-                    UpdateMediaOnItem(FashionDocument_PT);
-                end;
+                // Update media field on Item table
+                UpdateMediaOnItem(FashionDocument_PT);
             Database::"Colours Assigned":
-                begin
-                    // Update media field on Colours Assigned table
-                    UpdateMediaOnColoursAssigned(FashionDocument_PT);
-                end;
+                // Update media field on Colours Assigned table
+                UpdateMediaOnColoursAssigned(FashionDocument_PT);
         end;
     end;
 
@@ -855,16 +851,15 @@ codeunit 5232724 "Fashion Document Mgt."
         if FileName_L = '' then
             exit(false);
 
-        with FashionDocument_PT do begin
-            "File Name" := FileManagement_LC.GetFileName(FileName_L);
-            "Original File Name" := "File Name";
-            if FashionDocument_PT.Description = '' then
-                FashionDocument_PT.Description := "File Name";
-            "Storage Pointer" := '';
-            Clear(Media);
-            Media.ImportFile(FileName_L, ClientFileName_L);
-            Modify(true);
-        end;
+        FashionDocument_PT."File Name" := FileManagement_LC.GetFileName(FileName_L);
+        FashionDocument_PT."Original File Name" := FashionDocument_PT."File Name";
+        if FashionDocument_PT.Description = '' then
+            FashionDocument_PT.Description := FashionDocument_PT."File Name";
+        FashionDocument_PT."Storage Pointer" := '';
+        Clear(FashionDocument_PT.Media);
+        FashionDocument_PT.Media.ImportFile(FileName_L, ClientFileName_L);
+        FashionDocument_PT.Modify(true);
+
 
         if FileManagement_LC.DeleteServerFile(FileName_L) then;
         exit(true);

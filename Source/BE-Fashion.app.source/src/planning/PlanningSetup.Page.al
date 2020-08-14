@@ -1,5 +1,6 @@
 page 5138638 "Planning Setup"
 {
+    ApplicationArea = All;
     Caption = 'Planning Setup';
     DeleteAllowed = false;
     InsertAllowed = false;

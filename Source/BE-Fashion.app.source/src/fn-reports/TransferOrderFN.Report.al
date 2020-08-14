@@ -7,6 +7,9 @@ report 5079397 "Transfer Order FN"
     // BEDAV   SF  20.05.16 Barcode + EAN aus ADDIN generieren
     // BEDAV   HW  12.09.16 MediaSet-Picture Umstellung
     // beterna ROP 14.06.18 #1141, Anp. Transfer Header - OnAfterGetRecord()
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferOrderFN.rdlc';
 

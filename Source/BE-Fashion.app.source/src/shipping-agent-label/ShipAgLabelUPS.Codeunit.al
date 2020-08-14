@@ -1256,41 +1256,39 @@ codeunit 5232717 "Ship. Ag. Label UPS"
     begin
         Clear(URL_P);
 
-        with SalSetup_PT do begin
-            Get();
+        SalSetup_PT.Get();
 
-            if "UPS Test Mode" then begin
-                TestField("UPS Test Url");
-                TestField("UPS Test Access License No.");
-                TestField("UPS Test User ID");
-                TestField("UPS Test Password");
-                TestField("UPS Test Shipper No.");
+        if SalSetup_PT."UPS Test Mode" then begin
+            SalSetup_PT.TestField(SalSetup_PT."UPS Test Url");
+            SalSetup_PT.TestField(SalSetup_PT."UPS Test Access License No.");
+            SalSetup_PT.TestField(SalSetup_PT."UPS Test User ID");
+            SalSetup_PT.TestField(SalSetup_PT."UPS Test Password");
+            SalSetup_PT.TestField(SalSetup_PT."UPS Test Shipper No.");
 
-                "UPS Url" := "UPS Test Url";
-                "UPS Access License No." := "UPS Test Access License No.";
-                "UPS User ID" := "UPS Test User ID";
-                "UPS Password" := "UPS Test Password";
-                "UPS Shipper No." := "UPS Test Shipper No.";
-
-            end;
-
-            TestField("UPS Archive Request");
-            TestField("UPS Archive Response");
-            TestField("UPS Url");
-            TestField("UPS User ID");
-            TestField("UPS Password");
-            TestField("UPS Access License No.");
-            TestField("UPS Shipper No.");
-
-            if MsgType_P <> '' then begin
-                ShipAgLabelURL_LT.Get(SalSetup_PT."UPS Url");
-                URL_P := ShipAgLabelURL_LT.URL;
-                if URL_P[StrLen(URL_P)] <> '/' then
-                    URL_P := URL_P + '/';
-                URL_P := URL_P + MsgType_P;
-            end;
+            SalSetup_PT."UPS Url" := SalSetup_PT."UPS Test Url";
+            SalSetup_PT."UPS Access License No." := SalSetup_PT."UPS Test Access License No.";
+            SalSetup_PT."UPS User ID" := SalSetup_PT."UPS Test User ID";
+            SalSetup_PT."UPS Password" := SalSetup_PT."UPS Test Password";
+            SalSetup_PT."UPS Shipper No." := SalSetup_PT."UPS Test Shipper No.";
 
         end;
+
+        SalSetup_PT.TestField(SalSetup_PT."UPS Archive Request");
+        SalSetup_PT.TestField(SalSetup_PT."UPS Archive Response");
+        SalSetup_PT.TestField(SalSetup_PT."UPS Url");
+        SalSetup_PT.TestField(SalSetup_PT."UPS User ID");
+        SalSetup_PT.TestField(SalSetup_PT."UPS Password");
+        SalSetup_PT.TestField(SalSetup_PT."UPS Access License No.");
+        SalSetup_PT.TestField(SalSetup_PT."UPS Shipper No.");
+
+        if MsgType_P <> '' then begin
+            ShipAgLabelURL_LT.Get(SalSetup_PT."UPS Url");
+            URL_P := ShipAgLabelURL_LT.URL;
+            if URL_P[StrLen(URL_P)] <> '/' then
+                URL_P := URL_P + '/';
+            URL_P := URL_P + MsgType_P;
+        end;
+
     end;
 
     local procedure GetOwnAuthentication(var SalSetup_PT: Record "Ship. Ag. Label Setup"; var SalHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary)
@@ -1539,14 +1537,13 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
     local procedure GetFileExt(SalSetup_PT: Record "Ship. Ag. Label Setup"): Text
     begin
-        with SalSetup_PT do
-            exit('xml');
-            /*
-            CASE "UPS File Extension" OF
-             "UPS File Extension"::XML : EXIT('xml');
-             "UPS File Extension"::TXT : EXIT('txt');
-            END;
-            */
+        exit('xml');
+        /*
+        CASE "UPS File Extension" OF
+         "UPS File Extension"::XML : EXIT('xml');
+         "UPS File Extension"::TXT : EXIT('txt');
+        END;
+        */
 
     end;
 
@@ -1662,26 +1659,25 @@ codeunit 5232717 "Ship. Ag. Label UPS"
     var
         MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attribute %3', Comment = '%1 %2 %3';
     begin
-        with Buffer_PTT do begin
-            case "Attribute Count" of
-                0:
-                    "Attribute 1" := NewAttribute_P;
-                1:
-                    "Attribute 2" := NewAttribute_P;
-                2:
-                    "Attribute 3" := NewAttribute_P;
-                3:
-                    "Attribute 4" := NewAttribute_P;
-                4:
-                    "Attribute 5" := NewAttribute_P;
-                5:
-                    "Attribute 6" := NewAttribute_P;
-                else
-                    Error(MaxAttributesErr, "Attribute Count", "Node Name", NewAttribute_P);
-            end;
-            "Attribute Count" += 1;
-            Modify();
+        case Buffer_PTT."Attribute Count" of
+            0:
+                Buffer_PTT."Attribute 1" := NewAttribute_P;
+            1:
+                Buffer_PTT."Attribute 2" := NewAttribute_P;
+            2:
+                Buffer_PTT."Attribute 3" := NewAttribute_P;
+            3:
+                Buffer_PTT."Attribute 4" := NewAttribute_P;
+            4:
+                Buffer_PTT."Attribute 5" := NewAttribute_P;
+            5:
+                Buffer_PTT."Attribute 6" := NewAttribute_P;
+            else
+                Error(MaxAttributesErr, Buffer_PTT."Attribute Count", Buffer_PTT."Node Name", NewAttribute_P);
         end;
+        Buffer_PTT."Attribute Count" += 1;
+        Buffer_PTT.Modify();
+
     end;
 }
 

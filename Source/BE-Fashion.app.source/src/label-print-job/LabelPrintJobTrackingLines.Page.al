@@ -1,5 +1,7 @@
 page 5079323 "Label Print Job Tracking Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Label Print Job Tracking Lines';
     PageType = Worksheet;

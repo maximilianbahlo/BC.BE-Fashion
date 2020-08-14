@@ -1,5 +1,7 @@
 report 5079453 "ORDRSP Comparison"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ORDRSPComparison.rdlc';
     Caption = 'ORDRSP Comparison';

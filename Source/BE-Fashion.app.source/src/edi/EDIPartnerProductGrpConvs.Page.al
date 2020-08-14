@@ -2,6 +2,8 @@ page 5407775 "EDI Partner Product Grp Convs"
 {
     // BEDAV BL 10.03.2016 : erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'EDI Product Group Conversions';
     DelayedInsert = true;
     PageType = List;

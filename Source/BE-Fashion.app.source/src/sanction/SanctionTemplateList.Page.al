@@ -1,5 +1,6 @@
 page 5407671 "Sanction Template List"
 {
+    ApplicationArea = All;
     Caption = 'Sanct. Template List';
     CardPageID = "Sanction Template Card";
     Editable = false;

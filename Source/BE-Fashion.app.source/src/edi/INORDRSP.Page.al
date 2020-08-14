@@ -2,6 +2,8 @@ page 5079478 "IN ORDRSP"
 {
     // BEDAV BL 02.02.2017 : Layout angepasst
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN ORDRSP';
     DeleteAllowed = false;
     Editable = false;

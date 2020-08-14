@@ -13,20 +13,19 @@ codeunit 5079421 "Release Purch. Document Fcts."
     begin
         // beterna SKe 17.06.2019
         // BEDAV CZ 24.02.16 aus COD 415 Release Purchase Document
-        with PurchaseHeader_PT do begin
-            "Invoice Amount Difference" := 0;
-            "Released User" := '';
-            "Released Date" := 0D;
-            "Released Time" := 0T;
-            if ("Document Type" = "Document Type"::Invoice) or
-                ("Document Type" = "Document Type"::"Credit Memo")
-            then begin
-                CalcInvoiceDifference_FN(PurchaseHeader_PT);
-                "Released User" := UserId();
-                "Released Date" := Today();
-                "Released Time" := Time();
-            end;
+        PurchaseHeader_PT."Invoice Amount Difference" := 0;
+        PurchaseHeader_PT."Released User" := '';
+        PurchaseHeader_PT."Released Date" := 0D;
+        PurchaseHeader_PT."Released Time" := 0T;
+        if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) or
+            (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo")
+        then begin
+            CalcInvoiceDifference_FN(PurchaseHeader_PT);
+            PurchaseHeader_PT."Released User" := UserId();
+            PurchaseHeader_PT."Released Date" := Today();
+            PurchaseHeader_PT."Released Time" := Time();
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -200,20 +199,20 @@ codeunit 5079421 "Release Purch. Document Fcts."
     begin
         // beterna SKe 05.07.2019
         // Als EDI-Dokument versenden
-        with PurchHeader_PT do begin
-            if Status <> PurchHeader_PT.Status::Released then // Event wird mehrfach aufgerufen in COD415 Release Purchase Document
-                exit;
+        if PurchHeader_PT.Status <> PurchHeader_PT.Status::Released then
+            // Event wird mehrfach aufgerufen in COD415 Release Purchase Document
+            exit;
 
-            if PurchHeader_PT."Send as EDI" then
-                EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header",
-                                                            "Document Type".AsInteger(),
-                                                            "No.",
-                                                            EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS",
-                                                            EDIExportHandler_LT,
-                                                            EDIExportHandler_LT.Status::Create,
-                                                            false, // autom. Erstellung
-                                                            EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release"); // OUT Order Erstellung bei Release
-        end;
+        if PurchHeader_PT."Send as EDI" then
+            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header",
+                                                        PurchHeader_PT."Document Type".AsInteger(),
+                                                        PurchHeader_PT."No.",
+                                                        EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS",
+                                                        EDIExportHandler_LT,
+                                                        EDIExportHandler_LT.Status::Create,
+                                                        false,
+                                                        // autom. Erstellung
+                                                        EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release"); // OUT Order Erstellung bei Release
     end;
 }
 

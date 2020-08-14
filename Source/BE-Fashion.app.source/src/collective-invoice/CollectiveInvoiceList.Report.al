@@ -7,6 +7,9 @@ report 5407830 "Collective Invoice List"
     //                      - Layout angepasst
     // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
     // beterna CLI 02.10.19 OPP-Modul entfernt, globela Vraibale (CustOPPAssSortCode_G) eingefügt, DataSet angepasst
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CollectiveInvoiceList.rdlc';
 

@@ -1,5 +1,6 @@
 page 5232569 "Package Archive List"
 {
+    ApplicationArea = All;
     Caption = 'Package Archive List';
     CardPageID = "Package Archive";
     Editable = false;

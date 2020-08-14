@@ -4,6 +4,9 @@ report 5079233 "Whse. - Posted Receipt FN"
     // FN      SF  17.04.15 Artikelnr. 2 anhand von Einrichtung (nicht auf zeilen)
     // BEDAV   HW  12.09.16 Picture angepasst
     // beterna ROP 14.06.18 #1141, Anp. Posted Whse. Receipt Header - OnAfterGetRecord()
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhsePostedReceiptFN.rdlc';
 

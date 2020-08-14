@@ -637,51 +637,15 @@ codeunit 5079202 "Matrix Mgt."
 
     [Scope('OnPrem')]
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[40] of Code[30]; MatrixBuffer_PT: Record "Matrix Buffer")
+    var
+        I_L: Integer;
+        RecRef_L: RecordRef;
     begin
         Clear(SizeCaptions_P);
-        SizeCaptions_P[1] := MatrixBuffer_PT."Field 1";
-        SizeCaptions_P[2] := MatrixBuffer_PT."Field 2";
-        SizeCaptions_P[3] := MatrixBuffer_PT."Field 3";
-        SizeCaptions_P[4] := MatrixBuffer_PT."Field 4";
-        SizeCaptions_P[5] := MatrixBuffer_PT."Field 5";
-        SizeCaptions_P[6] := MatrixBuffer_PT."Field 6";
-        SizeCaptions_P[7] := MatrixBuffer_PT."Field 7";
-        SizeCaptions_P[8] := MatrixBuffer_PT."Field 8";
-        SizeCaptions_P[9] := MatrixBuffer_PT."Field 9";
-        SizeCaptions_P[10] := MatrixBuffer_PT."Field 10";
-        SizeCaptions_P[11] := MatrixBuffer_PT."Field 11";
-        SizeCaptions_P[12] := MatrixBuffer_PT."Field 12";
-        SizeCaptions_P[13] := MatrixBuffer_PT."Field 13";
-        SizeCaptions_P[14] := MatrixBuffer_PT."Field 14";
-        SizeCaptions_P[15] := MatrixBuffer_PT."Field 15";
-        SizeCaptions_P[16] := MatrixBuffer_PT."Field 16";
-        SizeCaptions_P[17] := MatrixBuffer_PT."Field 17";
-        SizeCaptions_P[18] := MatrixBuffer_PT."Field 18";
-        SizeCaptions_P[19] := MatrixBuffer_PT."Field 19";
-        SizeCaptions_P[20] := MatrixBuffer_PT."Field 20";
-
-        //FN ROP 12.06.18...
-        SizeCaptions_P[21] := MatrixBuffer_PT."Field 21";
-        SizeCaptions_P[22] := MatrixBuffer_PT."Field 22";
-        SizeCaptions_P[23] := MatrixBuffer_PT."Field 23";
-        SizeCaptions_P[24] := MatrixBuffer_PT."Field 24";
-        SizeCaptions_P[25] := MatrixBuffer_PT."Field 25";
-        SizeCaptions_P[26] := MatrixBuffer_PT."Field 26";
-        SizeCaptions_P[27] := MatrixBuffer_PT."Field 27";
-        SizeCaptions_P[28] := MatrixBuffer_PT."Field 28";
-        SizeCaptions_P[29] := MatrixBuffer_PT."Field 29";
-        SizeCaptions_P[30] := MatrixBuffer_PT."Field 30";
-        SizeCaptions_P[31] := MatrixBuffer_PT."Field 31";
-        SizeCaptions_P[32] := MatrixBuffer_PT."Field 32";
-        SizeCaptions_P[33] := MatrixBuffer_PT."Field 33";
-        SizeCaptions_P[34] := MatrixBuffer_PT."Field 34";
-        SizeCaptions_P[35] := MatrixBuffer_PT."Field 35";
-        SizeCaptions_P[36] := MatrixBuffer_PT."Field 36";
-        SizeCaptions_P[37] := MatrixBuffer_PT."Field 37";
-        SizeCaptions_P[38] := MatrixBuffer_PT."Field 38";
-        SizeCaptions_P[39] := MatrixBuffer_PT."Field 39";
-        SizeCaptions_P[40] := MatrixBuffer_PT."Field 40";
-        // ...FN ROP 12.06.18
+        RecRef_L.GETTABLE(MatrixBuffer_PT);
+        for I_L := 1 to 40 do begin
+            SizeCaptions_P[I_L] := '11,' + CONVERTSTR(MatrixBuffer_PT."Size Run", ',', '.') + ',' + FORMAT(I_L) + ',' + FORMAT(RecRef_L.FIELD(1000 + I_L));
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -8489,28 +8453,27 @@ codeunit 5079202 "Matrix Mgt."
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        with ItemCrossReference_PT do
-            if not ItemCrossReference_RPT.Get("Item No.",
-                                              "Variant Code",
-                                              "Unit of Measure",
-                                              "Cross-Reference Type",
-                                              "Cross-Reference Type No.",
-                                              "Cross-Reference No.")
+        if not ItemCrossReference_RPT.Get(ItemCrossReference_PT."Item No.",
+                                              ItemCrossReference_PT."Variant Code",
+                                              ItemCrossReference_PT."Unit of Measure",
+                                              ItemCrossReference_PT."Cross-Reference Type",
+                                              ItemCrossReference_PT."Cross-Reference Type No.",
+                                              ItemCrossReference_PT."Cross-Reference No.")
             then begin
-                ItemCrossReference_RPT.Init();
-                ItemCrossReference_RPT."Item No." := ItemCrossReference_PT."Item No.";
-                ItemCrossReference_RPT."Variant Code" := ItemCrossReference_PT."Variant Code";
-                ItemCrossReference_RPT."Unit of Measure" := ItemCrossReference_PT."Unit of Measure";
-                ItemCrossReference_RPT."Cross-Reference Type" := ItemCrossReference_PT."Cross-Reference Type";
-                ItemCrossReference_RPT."Cross-Reference Type No." := ItemCrossReference_PT."Cross-Reference Type No.";
-                ItemCrossReference_RPT."Cross-Reference No." := ItemCrossReference_PT."Cross-Reference No.";
-                if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                    ItemCrossReference_RPT."Size Run tmp." := ItemVariant_LT."Size Run";
-                    ItemCrossReference_RPT."Size tmp." := ItemVariant_LT.Size;
-                    ItemCrossReference_RPT."Colour tmp." := ItemVariant_LT.Colour;
-                end;
-                ItemCrossReference_RPT.Insert();
+            ItemCrossReference_RPT.Init();
+            ItemCrossReference_RPT."Item No." := ItemCrossReference_PT."Item No.";
+            ItemCrossReference_RPT."Variant Code" := ItemCrossReference_PT."Variant Code";
+            ItemCrossReference_RPT."Unit of Measure" := ItemCrossReference_PT."Unit of Measure";
+            ItemCrossReference_RPT."Cross-Reference Type" := ItemCrossReference_PT."Cross-Reference Type";
+            ItemCrossReference_RPT."Cross-Reference Type No." := ItemCrossReference_PT."Cross-Reference Type No.";
+            ItemCrossReference_RPT."Cross-Reference No." := ItemCrossReference_PT."Cross-Reference No.";
+            if ItemVariant_LT.Get(ItemCrossReference_PT."Item No.", ItemCrossReference_PT."Variant Code") then begin
+                ItemCrossReference_RPT."Size Run tmp." := ItemVariant_LT."Size Run";
+                ItemCrossReference_RPT."Size tmp." := ItemVariant_LT.Size;
+                ItemCrossReference_RPT."Colour tmp." := ItemVariant_LT.Colour;
             end;
+            ItemCrossReference_RPT.Insert();
+        end;
     end;
 
     [Scope('OnPrem')]

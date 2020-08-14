@@ -1,5 +1,7 @@
 report 5138644 "Cost of BOM"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CostofBOM.rdlc';
     Caption = 'Cost of BOM';

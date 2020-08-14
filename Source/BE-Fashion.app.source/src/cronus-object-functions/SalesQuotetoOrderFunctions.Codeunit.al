@@ -22,34 +22,33 @@ codeunit 5138671 "Sales-Quote to Order Functions"
         // Ersetzt COD83 "Sales-Quote to Order (Yes/No)" - Aufruf mit Fashion Sales Order
         IsHandled_P := true;
 
-        with SalesHeader_PT do begin
-            TestField("Document Type", "Document Type"::Quote);
-            if GuiAllowed() then
-                if not Confirm(ConfirmConvertToOrderQst, false) then
-                    exit;
-
-            if CheckCustomerCreated(true) then
-                Get("Document Type"::Quote, "No.")
-            else
+        SalesHeader_PT.TestField(SalesHeader_PT."Document Type", SalesHeader_PT."Document Type"::Quote);
+        if GuiAllowed() then
+            if not Confirm(ConfirmConvertToOrderQst, false) then
                 exit;
 
-            SalesQuoteToOrder_LC.Run(SalesHeader_PT);
-            SalesQuoteToOrder_LC.GetSalesOrderHeader(SalesHeader2_LT);
-            Commit();
+        if SalesHeader_PT.CheckCustomerCreated(true) then
+            SalesHeader_PT.Get(SalesHeader_PT."Document Type"::Quote, SalesHeader_PT."No.")
+        else
+            exit;
 
-            if GuiAllowed() then
-                if OfficeMgt_LC.AttachAvailable() then
-                    OpenPage_L := true
-                else
-                    OpenPage_L := Confirm(StrSubstNo(OpenNewInvoiceQst, SalesHeader2_LT."No."), true);
-            if OpenPage_L then begin
-                Clear(FashionSalesOrder_LP);
-                FashionSalesOrder_LP.CheckNotificationsOnce();
-                SalesHeader2_LT.SetRecFilter();
-                FashionSalesOrder_LP.SetTableView(SalesHeader2_LT);
-                FashionSalesOrder_LP.Run();
-            end;
+        SalesQuoteToOrder_LC.Run(SalesHeader_PT);
+        SalesQuoteToOrder_LC.GetSalesOrderHeader(SalesHeader2_LT);
+        Commit();
+
+        if GuiAllowed() then
+            if OfficeMgt_LC.AttachAvailable() then
+                OpenPage_L := true
+            else
+                OpenPage_L := Confirm(StrSubstNo(OpenNewInvoiceQst, SalesHeader2_LT."No."), true);
+        if OpenPage_L then begin
+            Clear(FashionSalesOrder_LP);
+            FashionSalesOrder_LP.CheckNotificationsOnce();
+            SalesHeader2_LT.SetRecFilter();
+            FashionSalesOrder_LP.SetTableView(SalesHeader2_LT);
+            FashionSalesOrder_LP.Run();
         end;
+
     end;
 }
 

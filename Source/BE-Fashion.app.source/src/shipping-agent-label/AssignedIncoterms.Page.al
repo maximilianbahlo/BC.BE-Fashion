@@ -2,6 +2,8 @@ page 5232695 "Assigned Incoterms"
 {
     // beterna bsf 29.10.2018 Objekte erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Assigned Incoterms';
     PageType = List;
     SourceTable = "Assigned Incoterm";

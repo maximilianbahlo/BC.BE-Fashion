@@ -1,5 +1,7 @@
 report 5138634 "Planning Fin. Year 12 Months"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PlanningFinYear12Months.rdlc';
     Caption = 'Planning Fin. Year 12 Monaths';

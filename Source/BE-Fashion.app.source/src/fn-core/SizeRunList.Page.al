@@ -5,6 +5,7 @@ page 5079205 "Size Run List"
     // beterna ROP 03.07.18 - #1139 Fkt. Ländergrößen
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
+    ApplicationArea = All;
     Caption = 'Size Runs List';
     CardPageID = "Size Run Card";
     PageType = List;

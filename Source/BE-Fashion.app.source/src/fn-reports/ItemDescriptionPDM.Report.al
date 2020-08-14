@@ -1,6 +1,9 @@
 report 5407806 "Item Description PDM"
 {
     // beterna KWE 25.04.19 - Code-Isolierung: Dateizugriff und .NET entfernt
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemDescriptionPDM.rdlc';
 

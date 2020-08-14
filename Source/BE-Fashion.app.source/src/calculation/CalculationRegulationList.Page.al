@@ -1,5 +1,6 @@
 page 5079396 "Calculation Regulation List"
 {
+    ApplicationArea = All;
     Caption = 'Calculation Regulation List';
     CardPageID = "Calculation Regulation";
     Editable = false;

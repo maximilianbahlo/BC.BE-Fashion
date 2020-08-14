@@ -665,7 +665,7 @@ pageextension 5079403 "Purchase Order Ext" extends "Purchase Order"
                     EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
                 begin
                     // BEDAV CZ 10.03.16
-                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header", "Document Type", "No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header", "Document Type".AsInteger(), "No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
                 end;
             }
 

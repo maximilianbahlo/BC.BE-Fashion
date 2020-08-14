@@ -1,5 +1,7 @@
 page 5407523 "Related Sales Orders"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Related Orders';
     DeleteAllowed = false;
     Editable = false;

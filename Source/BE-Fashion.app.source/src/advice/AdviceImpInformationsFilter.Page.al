@@ -2,6 +2,8 @@ page 5407740 "Advice Imp.Informations Filter"
 {
     // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Expected Whse. Receipts Filter';
     DeleteAllowed = false;
     InsertAllowed = false;

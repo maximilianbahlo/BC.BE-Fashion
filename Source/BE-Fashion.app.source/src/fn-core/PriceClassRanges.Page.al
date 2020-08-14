@@ -1,5 +1,7 @@
 page 5079241 "Price Class Ranges"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price Class Ranges';
     DataCaptionFields = "Price Class Code";
     PageType = List;

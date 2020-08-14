@@ -2,6 +2,8 @@ page 5232664 "RECADV Diff. in Qty. Reason"
 {
     // BEDAV USC 20.03.15 aus Pohland übernommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'RECADV Diff. in Qty. Reason';
     PageType = List;
     SourceTable = "RECADV Diff. in Qty. Reason";

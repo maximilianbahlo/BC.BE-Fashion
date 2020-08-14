@@ -1,5 +1,7 @@
 page 5138730 "Collection Delivery Terms"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Collection Delivery Terms';
     DelayedInsert = true;
     PageType = List;

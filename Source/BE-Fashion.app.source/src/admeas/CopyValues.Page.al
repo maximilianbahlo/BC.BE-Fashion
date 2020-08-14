@@ -1,5 +1,8 @@
+//#pragma implicitwith disable
 page 5138704 "Copy Values"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Coyp Values';
     PageType = Card;
 
@@ -76,4 +79,6 @@ page 5138704 "Copy Values"
         ToColumn_P := ToColumn;
     end;
 }
+
+//#pragma implicitwith restore
 

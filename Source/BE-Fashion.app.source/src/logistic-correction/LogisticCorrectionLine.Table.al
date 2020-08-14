@@ -137,7 +137,7 @@ table 5407654 "Logistic Correction Line"
         field(12; "Colour Text"; Text[50])
         {
 
-            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Text';
             Description = 'BEDAV USC 19.01.17 Text30=>Text50';
@@ -147,7 +147,7 @@ table 5407654 "Logistic Correction Line"
         field(13; "Vendor Item No."; Text[35])
         {
 
-            CalcFormula = Lookup (Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));
             Caption = 'Vendor Item No.';
             Editable = false;
             FieldClass = FlowField;
@@ -155,7 +155,7 @@ table 5407654 "Logistic Correction Line"
         field(14; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -193,7 +193,7 @@ table 5407654 "Logistic Correction Line"
         field(17; "Reason Description"; Text[100])
         {
 
-            CalcFormula = Lookup ("Reason Code".Description WHERE(Code = FIELD("Reason Code")));
+            CalcFormula = Lookup("Reason Code".Description WHERE(Code = FIELD("Reason Code")));
             Caption = 'Reason Description';
             Editable = false;
             FieldClass = FlowField;
@@ -440,29 +440,28 @@ table 5407654 "Logistic Correction Line"
         if LogisticCorrectionLine_PT."Item No." = '' then
             exit;
 
-        with LogisticCorrectionLine_PT do begin
-            ItemVariant_LT.Reset();
-            ItemVariant_LT.SetRange("Item No.", "Item No.");
-            if ItemVariant_LT.Find('-') and (ItemVariant_LT.Next() = 0) then
-                Validate("Variant Code", ItemVariant_LT.Code)
-            else begin
-                ColoursAssigned_LT.Reset();
-                ColoursAssigned_LT.SetRange("Item No.", "Item No.");
-                if ColoursAssigned_LT.Find('-') and (ColoursAssigned_LT.Next() = 0) then
-                    Validate(Colour, ColoursAssigned_LT."Colour Code");
+        ItemVariant_LT.Reset();
+        ItemVariant_LT.SetRange("Item No.", LogisticCorrectionLine_PT."Item No.");
+        if ItemVariant_LT.Find('-') and (ItemVariant_LT.Next() = 0) then
+            LogisticCorrectionLine_PT.Validate(LogisticCorrectionLine_PT."Variant Code", ItemVariant_LT.Code)
+        else begin
+            ColoursAssigned_LT.Reset();
+            ColoursAssigned_LT.SetRange("Item No.", LogisticCorrectionLine_PT."Item No.");
+            if ColoursAssigned_LT.Find('-') and (ColoursAssigned_LT.Next() = 0) then
+                LogisticCorrectionLine_PT.Validate(LogisticCorrectionLine_PT.Colour, ColoursAssigned_LT."Colour Code");
 
-                SizeRunsAssigned_LT.Reset();
-                SizeRunsAssigned_LT.SetRange("Item No.", "Item No.");
-                if SizeRunsAssigned_LT.Find('-') and (SizeRunsAssigned_LT.Next() = 0) then begin
-                    Validate("Size Run", SizeRunsAssigned_LT."Size Run");
+            SizeRunsAssigned_LT.Reset();
+            SizeRunsAssigned_LT.SetRange("Item No.", LogisticCorrectionLine_PT."Item No.");
+            if SizeRunsAssigned_LT.Find('-') and (SizeRunsAssigned_LT.Next() = 0) then begin
+                LogisticCorrectionLine_PT.Validate(LogisticCorrectionLine_PT."Size Run", SizeRunsAssigned_LT."Size Run");
 
-                    SizesAss_LT.Reset();
-                    SizesAss_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
-                    if SizesAss_LT.Find('-') and (SizesAss_LT.Next() = 0) then
-                        Validate(Size, SizesAss_LT.Size);
-                end;
+                SizesAss_LT.Reset();
+                SizesAss_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
+                if SizesAss_LT.Find('-') and (SizesAss_LT.Next() = 0) then
+                    LogisticCorrectionLine_PT.Validate(LogisticCorrectionLine_PT.Size, SizesAss_LT.Size);
             end;
         end;
+
     end;
 
     local procedure GetEAN(var LogisticCorrectionLine_PT: Record "Logistic Correction Line"): Boolean
@@ -471,15 +470,12 @@ table 5407654 "Logistic Correction Line"
     begin
 
 
-        with LogisticCorrectionLine_PT do begin
-            if ("Variant Code" = '') then
-                exit;
+        if (LogisticCorrectionLine_PT."Variant Code" = '') then
+            exit;
+        //BEDAV SF 22.02.16...
+        if EAN_LT.GetEAN_FN(LogisticCorrectionLine_PT."Item No.", LogisticCorrectionLine_PT."Variant Code", EAN_LT) then
+            LogisticCorrectionLine_PT."EAN-Code" := EAN_LT.Code
 
-            //BEDAV SF 22.02.16...
-            if EAN_LT.GetEAN_FN("Item No.", "Variant Code", EAN_LT) then
-                "EAN-Code" := EAN_LT.Code
-            //...BEDAV SF 22.02.16
-        end;
     end;
 
     local procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])

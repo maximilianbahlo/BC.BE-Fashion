@@ -24,20 +24,20 @@ codeunit 5138727 "Prod. Order Line Functions"
                 if (ProdLine_PT.Colour = '') or (ProdLine_PT."Size Run" = '') or (ProdLine_PT.Size = '') then
                     if ProdLine_PT."Variant Code" <> '' then
                         ProdLine_PT."Variant Code" := ''
-                else
-                    if ProdLine_PT."Variant Code" <> '' then begin
-                        ItemVariant_LT.Get(ProdLine_PT."Item No.", ProdLine_PT."Variant Code");
-                        ProdLine_PT.TestField(Colour, ItemVariant_LT.Colour);
-                        ProdLine_PT.TestField("Size Run", ItemVariant_LT."Size Run");
-                        ProdLine_PT.TestField(Size, ItemVariant_LT.Size);
-                    end else begin
-                        ItemVariant_LT.SetRange("Item No.", ProdLine_PT."Item No.");
-                        ItemVariant_LT.SetRange(Colour, ProdLine_PT.Colour);
-                        ItemVariant_LT.SetRange("Size Run", ProdLine_PT."Size Run");
-                        ItemVariant_LT.SetRange(Size, ProdLine_PT.Size);
-                        ItemVariant_LT.FindFirst();
-                        ProdLine_PT."Variant Code" := ItemVariant_LT.Code
-                    end;
+                    else
+                        if ProdLine_PT."Variant Code" <> '' then begin
+                            ItemVariant_LT.Get(ProdLine_PT."Item No.", ProdLine_PT."Variant Code");
+                            ProdLine_PT.TestField(Colour, ItemVariant_LT.Colour);
+                            ProdLine_PT.TestField("Size Run", ItemVariant_LT."Size Run");
+                            ProdLine_PT.TestField(Size, ItemVariant_LT.Size);
+                        end else begin
+                            ItemVariant_LT.SetRange("Item No.", ProdLine_PT."Item No.");
+                            ItemVariant_LT.SetRange(Colour, ProdLine_PT.Colour);
+                            ItemVariant_LT.SetRange("Size Run", ProdLine_PT."Size Run");
+                            ItemVariant_LT.SetRange(Size, ProdLine_PT.Size);
+                            ItemVariant_LT.FindFirst();
+                            ProdLine_PT."Variant Code" := ItemVariant_LT.Code
+                        end;
     end;
 
     [Scope('OnPrem')]
@@ -60,16 +60,16 @@ codeunit 5138727 "Prod. Order Line Functions"
         // beterna CLI 02.08.19 
         // aus TAB5406 Prod. Order Line
         if EAN_LT.Get(EANNoCode_P) then begin
-            with ProdLine_PT do begin
-                "Item No." := EAN_LT."Item No.";
-                Validate("Item No.");
-                "EAN-Code" := EANNoCode_P;
-                Colour := EAN_LT."Colour Code";  // BEDAV USC 15.10.15
-                "Size Run" := EAN_LT."Size Run";
-                Size := EAN_LT.Size;
-                "Unit Cost" := EAN_LT."Unit Cost (LCY)";
-                "Ident Numbers Type" := "Ident Numbers Type"::EAN;
-            end;
+            ProdLine_PT."Item No." := EAN_LT."Item No.";
+            ProdLine_PT.Validate(ProdLine_PT."Item No.");
+            ProdLine_PT."EAN-Code" := EANNoCode_P;
+            ProdLine_PT.Colour := EAN_LT."Colour Code";
+            // BEDAV USC 15.10.15
+            ProdLine_PT."Size Run" := EAN_LT."Size Run";
+            ProdLine_PT.Size := EAN_LT.Size;
+            ProdLine_PT."Unit Cost" := EAN_LT."Unit Cost (LCY)";
+            ProdLine_PT."Ident Numbers Type" := ProdLine_PT."Ident Numbers Type"::EAN;
+
             ProdLine_PT.Validate(Size);
         end;
     end;
@@ -79,8 +79,7 @@ codeunit 5138727 "Prod. Order Line Functions"
     begin
         // beterna KWE 16.08.2019
         // Übernommen aus TAB5406 Quantity - OnValidate().
-        with ProdOrderLine_PT do
-            Validate("Quantity to Produce", Quantity);
+        ProdOrderLine_PT.Validate(ProdOrderLine_PT."Quantity to Produce", ProdOrderLine_PT.Quantity);
     end;
 
     [Scope('OnPrem')]
@@ -90,12 +89,11 @@ codeunit 5138727 "Prod. Order Line Functions"
     begin
         // beterna KWE 16.08.2019
         // Übernommen aus TAB5406 Variant Code - OnValidate().
-        with ProdOrderLine_PT do begin
-            ItemVariant_LT.Get("Item No.", "Variant Code");
-            Validate(Colour, ItemVariant_LT.Colour);
-            Validate("Size Run", ItemVariant_LT."Size Run");
-            Validate(Size, ItemVariant_LT.Size);
-        end;
+        ItemVariant_LT.Get(ProdOrderLine_PT."Item No.", ProdOrderLine_PT."Variant Code");
+        ProdOrderLine_PT.Validate(ProdOrderLine_PT.Colour, ItemVariant_LT.Colour);
+        ProdOrderLine_PT.Validate(ProdOrderLine_PT."Size Run", ItemVariant_LT."Size Run");
+        ProdOrderLine_PT.Validate(ProdOrderLine_PT.Size, ItemVariant_LT.Size);
+
     end;
 
     [Scope('OnPrem')]
@@ -107,20 +105,19 @@ codeunit 5138727 "Prod. Order Line Functions"
     begin
         // beterna KWE 19.08.2019
         // Übernommen aus TAB5406 Item No. - OnValidate().
-        with ProdOrderLine_PT do begin
-            ProductionOrder_LT.Get(Status, "Prod. Order No.");
-            if ProductionOrder_LT."Source Type" <> ProductionOrder_LT."Source Type"::Family then begin
-                Validate("Ident Numbers Type", Item_PT."Ident Numbers Type");
-                SizeRunAssi_LT.Reset();
-                SizeRunAssi_LT.SetRange("Item No.", "Item No.");
-                if SizeRunAssi_LT.Find('-') and (SizeRunAssi_LT.Next() = 0) then
-                    Validate("Size Run", SizeRunAssi_LT."Size Run");
-                ColourAssi_LT.Reset();
-                ColourAssi_LT.SetRange("Item No.", "Item No.");
-                if ColourAssi_LT.Find('-') and (ColourAssi_LT.Next() = 0) then
-                    Validate(Colour, ColourAssi_LT."Colour Code");
-            end;
+        ProductionOrder_LT.Get(ProdOrderLine_PT.Status, ProdOrderLine_PT."Prod. Order No.");
+        if ProductionOrder_LT."Source Type" <> ProductionOrder_LT."Source Type"::Family then begin
+            ProdOrderLine_PT.Validate(ProdOrderLine_PT."Ident Numbers Type", Item_PT."Ident Numbers Type");
+            SizeRunAssi_LT.Reset();
+            SizeRunAssi_LT.SetRange("Item No.", ProdOrderLine_PT."Item No.");
+            if SizeRunAssi_LT.Find('-') and (SizeRunAssi_LT.Next() = 0) then
+                ProdOrderLine_PT.Validate(ProdOrderLine_PT."Size Run", SizeRunAssi_LT."Size Run");
+            ColourAssi_LT.Reset();
+            ColourAssi_LT.SetRange("Item No.", ProdOrderLine_PT."Item No.");
+            if ColourAssi_LT.Find('-') and (ColourAssi_LT.Next() = 0) then
+                ProdOrderLine_PT.Validate(ProdOrderLine_PT.Colour, ColourAssi_LT."Colour Code");
         end;
+
     end;
 }
 

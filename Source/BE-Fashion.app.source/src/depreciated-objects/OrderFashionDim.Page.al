@@ -1,5 +1,7 @@
 page 5079360 "Order Fashion Dim."
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Order Fashion Dim.';
     PageType = Card;
     SourceTable = "Purchase Line";

@@ -38,16 +38,15 @@ codeunit 5079412 "Whse.-Jnl.-Line Functions"
     begin
         // beterna CLI 20.03.19
         // Fashion WHS
-        with WarehouseJournalLine_PT do begin
-            EAN := ItemJnlLine_PT."EAN-Code";
-            "Vendor Item No." := ItemJnlLine_PT."Vendor Item No.";
-            "Size Run" := ItemJnlLine_PT."Size Run";
-            Size := ItemJnlLine_PT.Size;
-            Colour := ItemJnlLine_PT.Colour;
-            "Item Category Code" := ItemJnlLine_PT."Item Category Code";
-            "Item No. 2" := ItemJnlLine_PT."Item No. 2";
-            Description := ItemJnlLine_PT.Description;
-        end;
+        WarehouseJournalLine_PT.EAN := ItemJnlLine_PT."EAN-Code";
+        WarehouseJournalLine_PT."Vendor Item No." := ItemJnlLine_PT."Vendor Item No.";
+        WarehouseJournalLine_PT."Size Run" := ItemJnlLine_PT."Size Run";
+        WarehouseJournalLine_PT.Size := ItemJnlLine_PT.Size;
+        WarehouseJournalLine_PT.Colour := ItemJnlLine_PT.Colour;
+        WarehouseJournalLine_PT."Item Category Code" := ItemJnlLine_PT."Item Category Code";
+        WarehouseJournalLine_PT."Item No. 2" := ItemJnlLine_PT."Item No. 2";
+        WarehouseJournalLine_PT.Description := ItemJnlLine_PT.Description;
+
     end;
 
     [Scope('OnPrem')]
@@ -57,16 +56,15 @@ codeunit 5079412 "Whse.-Jnl.-Line Functions"
     begin
         // beterna CLI 26.04.19
         // Fashion WHS
-        with WarehouseActivityLine_PT do begin
-            Item_LT.Get(WarehouseJournalLine_PT."Item No.");
-            WarehouseJournalLine_PT."Item No. 2" := "Item No. 2";
-            WarehouseJournalLine_PT.Description := Description;
-            WarehouseJournalLine_PT."Vendor Item No." := Item_LT."Vendor Item No.";
-            WarehouseJournalLine_PT."Size Run" := "Size Run";
-            WarehouseJournalLine_PT.Size := Size;
-            WarehouseJournalLine_PT.Colour := Colour;
-            WarehouseJournalLine_PT."Item Category Code" := Item_LT."Item Category Code";
-        end;
+        Item_LT.Get(WarehouseJournalLine_PT."Item No.");
+        WarehouseJournalLine_PT."Item No. 2" := WarehouseActivityLine_PT."Item No. 2";
+        WarehouseJournalLine_PT.Description := WarehouseActivityLine_PT.Description;
+        WarehouseJournalLine_PT."Vendor Item No." := Item_LT."Vendor Item No.";
+        WarehouseJournalLine_PT."Size Run" := WarehouseActivityLine_PT."Size Run";
+        WarehouseJournalLine_PT.Size := WarehouseActivityLine_PT.Size;
+        WarehouseJournalLine_PT.Colour := WarehouseActivityLine_PT.Colour;
+        WarehouseJournalLine_PT."Item Category Code" := Item_LT."Item Category Code";
+
     end;
 
     [Scope('OnPrem')]
@@ -145,25 +143,24 @@ codeunit 5079412 "Whse.-Jnl.-Line Functions"
     begin
         // beterna KWE 27.08.2019
         // Übernommen aus TAB7311 "Warehouse Journal Line" Whse. Document Type - OnValidate().
-        with WarehouseJournalLine_PT do begin
-            // Fashion WHS
-            if (Location_LT.Get("Location Code")) and
-               (xWarehouseJournalLine_PT."Whse. Document Type" = "Whse. Document Type"::"Whse. Journal") and
-               ("Whse. Document Type" <> "Whse. Document Type"::"Whse. Journal") and
-               ("Whse. Document Type" <> "Whse. Document Type"::"Whse. Phys. Inventory") and
-               ("From Bin Code" = Location_LT."Adjustment Bin Code") then
-                Validate("From Zone Code", '');
+        // Fashion WHS
+        if (Location_LT.Get(WarehouseJournalLine_PT."Location Code")) and
+           (xWarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Journal") and
+           (WarehouseJournalLine_PT."Whse. Document Type" <> WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Journal") and
+           (WarehouseJournalLine_PT."Whse. Document Type" <> WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Phys. Inventory") and
+           (WarehouseJournalLine_PT."From Bin Code" = Location_LT."Adjustment Bin Code") then
+            WarehouseJournalLine_PT.Validate(WarehouseJournalLine_PT."From Zone Code", '');
 
-            if "Whse. Document Type" = "Whse. Document Type"::Receipt then
-                Validate("Entry Type", "Entry Type"::"Positive Adjmt.");
+        if WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::Receipt then
+            WarehouseJournalLine_PT.Validate(WarehouseJournalLine_PT."Entry Type", WarehouseJournalLine_PT."Entry Type"::"Positive Adjmt.");
 
-            if "Whse. Document Type" = "Whse. Document Type"::Shipment then
-                Validate("Entry Type", "Entry Type"::"Negative Adjmt.");
+        if WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::Shipment then
+            WarehouseJournalLine_PT.Validate(WarehouseJournalLine_PT."Entry Type", WarehouseJournalLine_PT."Entry Type"::"Negative Adjmt.");
 
-            if ("Whse. Document Type" <> xWarehouseJournalLine_PT."Whse. Document Type") and
-               ("Whse. Document Type" = "Whse. Document Type"::"Whse. Journal") then
-                Validate("Entry Type", "Entry Type"::Movement);
-        end;
+        if (WarehouseJournalLine_PT."Whse. Document Type" <> xWarehouseJournalLine_PT."Whse. Document Type") and
+           (WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Journal") then
+            WarehouseJournalLine_PT.Validate(WarehouseJournalLine_PT."Entry Type", WarehouseJournalLine_PT."Entry Type"::Movement);
+
     end;
 
     procedure OnAfterValidateItemNo_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var xWarehouseJournalLine_PT: Record "Warehouse Journal Line"; CurrFieldNo_P: Integer)
@@ -172,15 +169,14 @@ codeunit 5079412 "Whse.-Jnl.-Line Functions"
     begin
         // beterna KWE 28.01.2020
         // Übernommen aus TAB7311 "Warehouse Journal Line" - Item No. - OnValidate().
-        with WarehouseJournalLine_PT do
-            if "Item No." <> '' then begin
-                Item_LT.Get("Item No.");
-                "Item Category Code" := Item_LT."Item Category Code";
-                "Item No. 2" := Item_LT."No. 2";
-            end else begin
-                "Item Category Code" := '';
-                "Item No. 2" := '';
-            end;
+        if WarehouseJournalLine_PT."Item No." <> '' then begin
+            Item_LT.Get(WarehouseJournalLine_PT."Item No.");
+            WarehouseJournalLine_PT."Item Category Code" := Item_LT."Item Category Code";
+            WarehouseJournalLine_PT."Item No. 2" := Item_LT."No. 2";
+        end else begin
+            WarehouseJournalLine_PT."Item Category Code" := '';
+            WarehouseJournalLine_PT."Item No. 2" := '';
+        end;
     end;
 }
 

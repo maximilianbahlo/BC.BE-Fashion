@@ -1,5 +1,6 @@
 page 5079238 "Ring List"
 {
+    ApplicationArea = All;
     Caption = 'Ring List';
     PageType = List;
     SourceTable = Ring;

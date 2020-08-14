@@ -2,6 +2,7 @@ page 5079474 "IN INVRPT List"
 {
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
     Caption = 'IN INVRPT List';
     CardPageID = "IN INVRPT";
     DeleteAllowed = false;

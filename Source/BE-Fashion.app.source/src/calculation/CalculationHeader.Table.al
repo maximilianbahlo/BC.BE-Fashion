@@ -39,7 +39,7 @@ table 5138666 "Calculation Header"
         field(4; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -66,7 +66,7 @@ table 5138666 "Calculation Header"
         field(8; "Season Description"; Text[30])
         {
 
-            CalcFormula = Lookup (Season.Description WHERE(Code = FIELD(Season)));
+            CalcFormula = Lookup(Season.Description WHERE(Code = FIELD(Season)));
             Caption = 'Season Description';
             Editable = false;
             FieldClass = FlowField;
@@ -428,7 +428,7 @@ table 5138666 "Calculation Header"
         field(200; "Total BOM Amount (LCY) 1"; Decimal)
         {
 
-            CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 1" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Calculation BOM"."Amount (LCY) 1" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 1';
             Editable = false;
             FieldClass = FlowField;
@@ -436,7 +436,7 @@ table 5138666 "Calculation Header"
         field(201; "Total BOM Amount (LCY) 2"; Decimal)
         {
 
-            CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 2" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Calculation BOM"."Amount (LCY) 2" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 2';
             Editable = false;
             FieldClass = FlowField;
@@ -444,7 +444,7 @@ table 5138666 "Calculation Header"
         field(202; "Total BOM Amount (LCY) 3"; Decimal)
         {
 
-            CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 3" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Calculation BOM"."Amount (LCY) 3" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 3';
             Editable = false;
             FieldClass = FlowField;
@@ -452,7 +452,7 @@ table 5138666 "Calculation Header"
         field(203; "Total BOM Amount (LCY) 4"; Decimal)
         {
 
-            CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 4" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Calculation BOM"."Amount (LCY) 4" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 4';
             Editable = false;
             FieldClass = FlowField;
@@ -460,7 +460,7 @@ table 5138666 "Calculation Header"
         field(204; "Total BOM Amount (LCY) 5"; Decimal)
         {
 
-            CalcFormula = Sum ("Calculation BOM"."Amount (LCY) 5" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Calculation BOM"."Amount (LCY) 5" WHERE("No." = FIELD("No.")));
             Caption = 'Total BOM Amount (LCY) 5';
             Editable = false;
             FieldClass = FlowField;
@@ -468,7 +468,7 @@ table 5138666 "Calculation Header"
         field(500; "No. of Calc. per Item Season"; Integer)
         {
 
-            CalcFormula = Count ("Calculation Header" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Count("Calculation Header" WHERE("Item No." = FIELD("Item No."),
                                                             Season = FIELD(Season)));
             Caption = 'No. of Calc. per Item Season';
             Editable = false;
@@ -477,7 +477,7 @@ table 5138666 "Calculation Header"
         field(503; "Item Size Run"; Code[10])
         {
 
-            CalcFormula = Lookup ("Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No.")));
+            CalcFormula = Lookup("Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No.")));
             Caption = 'Item Size Run';
             Editable = false;
             FieldClass = FlowField;
@@ -492,7 +492,7 @@ table 5138666 "Calculation Header"
         field(505; "Vendor No."; Code[20])
         {
 
-            CalcFormula = Lookup (Item."Vendor No." WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item."Vendor No." WHERE("No." = FIELD("Item No.")));
             Caption = 'Vendor No.';
             Editable = false;
             FieldClass = FlowField;
@@ -543,7 +543,7 @@ table 5138666 "Calculation Header"
         {
 
             BlankZero = true;
-            CalcFormula = Lookup ("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
+            CalcFormula = Lookup("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
                                                                            "For Calc.List is Purch Price" = FILTER(true)));
             Caption = 'Purchase Price';
             Description = 'BEDAV SF 18.07.16';
@@ -554,7 +554,7 @@ table 5138666 "Calculation Header"
         {
 
             BlankZero = true;
-            CalcFormula = Lookup ("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
+            CalcFormula = Lookup("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
                                                                            "For Calc.List is Sales Price" = FILTER(true)));
             Caption = 'Sales Price';
             Description = 'BEDAV SF 18.07.16';
@@ -565,7 +565,7 @@ table 5138666 "Calculation Header"
         {
 
             BlankZero = true;
-            CalcFormula = Lookup ("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
+            CalcFormula = Lookup("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
                                                                            "For Calc.List is GrSales Price" = FILTER(true)));
             Caption = 'Gross Sales Price';
             Description = 'BEDAV SF 18.07.16';
@@ -576,7 +576,7 @@ table 5138666 "Calculation Header"
         {
 
             BlankZero = true;
-            CalcFormula = Lookup ("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
+            CalcFormula = Lookup("Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
                                                                            "For Calc.List is Margin" = FILTER(true)));
             Caption = 'Margin';
             Description = 'BEDAV SF 18.07.16';
@@ -653,24 +653,23 @@ table 5138666 "Calculation Header"
     var
         PDM_Prod_Setup_GT: Record "PDM Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
-        
+
     [Scope('OnPrem')]
     procedure AssistEdit(OldCalcHeader: Record "Calculation Header"): Boolean
     var
         CalcHeader_LT: Record "Calculation Header";
     begin
         PDM_Prod_Setup_GT.Get();
-        with CalcHeader_LT do begin
-            CalcHeader_LT := Rec;
-            PDM_Prod_Setup_GT.Get();
-            PDM_Prod_Setup_GT.TestField(Calculations);
-            if NoSeriesMgt_GC.SelectSeries(PDM_Prod_Setup_GT.Calculations, OldCalcHeader."No. Series", "No. Series")
-            then begin
-                NoSeriesMgt_GC.SetSeries("No.");
-                Rec := CalcHeader_LT;
-                exit(true);
-            end;
+        CalcHeader_LT := Rec;
+        PDM_Prod_Setup_GT.Get();
+        PDM_Prod_Setup_GT.TestField(Calculations);
+        if NoSeriesMgt_GC.SelectSeries(PDM_Prod_Setup_GT.Calculations, OldCalcHeader."No. Series", CalcHeader_LT."No. Series")
+        then begin
+            NoSeriesMgt_GC.SetSeries(CalcHeader_LT."No.");
+            Rec := CalcHeader_LT;
+            exit(true);
         end;
+
     end;
 }
 

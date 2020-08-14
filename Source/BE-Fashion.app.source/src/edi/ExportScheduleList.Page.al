@@ -2,6 +2,7 @@ page 5407764 "Export Schedule List"
 {
     // BEDAV AS FD 18.07.16 - Editierbarkeit in Übersicht OnAfterGetCurrRecord!
 
+    ApplicationArea = All;
     Caption = 'Export Schedule List';
     PageType = List;
     PopulateAllFields = true;

@@ -1,5 +1,6 @@
 page 5232538 "Purchase Order Statistic Filt."
 {
+    ApplicationArea = All;
     Caption = 'Purchase Order Statistic Filt.';
     PageType = Card;
     SourceTable = "Purchase Order Statistic";

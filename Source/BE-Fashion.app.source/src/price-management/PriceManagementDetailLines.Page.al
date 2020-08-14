@@ -3,6 +3,8 @@ page 5079254 "Price Management Detail Lines"
     // BEDAV CZ Mai 2013 komplett überarbeitet
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price Management Detail Lines';
     Editable = false;
     PageType = List;

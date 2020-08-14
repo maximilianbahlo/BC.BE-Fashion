@@ -1,5 +1,6 @@
 page 5079318 "Bundle List"
 {
+    ApplicationArea = All;
     Caption = 'Bundle List';
     CardPageID = "Bundle Card";
     Editable = false;

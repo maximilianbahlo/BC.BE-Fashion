@@ -1,5 +1,7 @@
 page 5407524 "Related Customers"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Related Customers';
     DeleteAllowed = false;
     Editable = false;

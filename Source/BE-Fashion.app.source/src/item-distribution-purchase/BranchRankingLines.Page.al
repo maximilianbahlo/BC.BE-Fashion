@@ -1,5 +1,7 @@
 page 5079278 "Branch Ranking Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Branch Ranking Lines';
     DataCaptionFields = "Code";
     PageType = List;

@@ -135,7 +135,7 @@ table 5407590 "Quality Check Header"
         field(22; "Pre Measured by Name"; Text[50])
         {
 
-            CalcFormula = Lookup ("Salesperson/Purchaser".Name WHERE(Code = FIELD("Pre Measured by Code")));
+            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Pre Measured by Code")));
             Caption = 'Pre Measured by Name';
             Editable = false;
             FieldClass = FlowField;
@@ -166,7 +166,7 @@ table 5407590 "Quality Check Header"
         field(30; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -181,7 +181,7 @@ table 5407590 "Quality Check Header"
         field(32; "First Sales Shipment Date"; Date)
         {
 
-            CalcFormula = Min ("Sales Line"."Shipment Date" WHERE("Document Type" = CONST(Order),
+            CalcFormula = Min("Sales Line"."Shipment Date" WHERE("Document Type" = CONST(Order),
                                                                   Type = CONST(Item),
                                                                   "No." = FIELD("Item No."),
                                                                   "Order Type (variable)" = FILTER('VORORDER' | 'SOFORT'),
@@ -211,7 +211,7 @@ table 5407590 "Quality Check Header"
         field(36; "Factory Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Factory No.")));
+            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Factory No.")));
             Caption = 'Factory Name';
             Editable = false;
             FieldClass = FlowField;
@@ -230,7 +230,7 @@ table 5407590 "Quality Check Header"
         field(39; "Quality Check Rating Descr."; Text[50])
         {
 
-            CalcFormula = Lookup ("Quality Check Rating".Description WHERE(Code = FIELD("Quality Check Rating")));
+            CalcFormula = Lookup("Quality Check Rating".Description WHERE(Code = FIELD("Quality Check Rating")));
             Caption = 'Quality Check Rating Descr.';
             Editable = false;
             FieldClass = FlowField;
@@ -275,7 +275,7 @@ table 5407590 "Quality Check Header"
         field(48; "Agency Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Agency No.")));
+            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Agency No.")));
             Caption = 'Agency Name';
             Description = 'beterna FD 09.03.17';
             Editable = false;
@@ -289,7 +289,7 @@ table 5407590 "Quality Check Header"
         field(80; FDim1; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim1 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim1 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,1,1';
             Caption = 'FDim1';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -299,7 +299,7 @@ table 5407590 "Quality Check Header"
         field(81; FDim2; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim2 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim2 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,2,1';
             Caption = 'FDim2';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -309,7 +309,7 @@ table 5407590 "Quality Check Header"
         field(82; FDim3; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim3 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim3 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,3,1';
             Caption = 'FDim3';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -319,7 +319,7 @@ table 5407590 "Quality Check Header"
         field(83; FDim4; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim4 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim4 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,4,1';
             Caption = 'FDim4';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -329,7 +329,7 @@ table 5407590 "Quality Check Header"
         field(84; FDim5; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim5 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim5 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,5,1';
             Caption = 'FDim5';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -339,7 +339,7 @@ table 5407590 "Quality Check Header"
         field(85; FDim6; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim6 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim6 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,6,1';
             Caption = 'FDim6';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -349,7 +349,7 @@ table 5407590 "Quality Check Header"
         field(86; FDim7; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim7 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim7 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,7,1';
             Caption = 'FDim7';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -359,7 +359,7 @@ table 5407590 "Quality Check Header"
         field(87; FDim8; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim8 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim8 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,8,1';
             Caption = 'FDim8';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -369,7 +369,7 @@ table 5407590 "Quality Check Header"
         field(88; FDim9; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim9 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim9 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,9,1';
             Caption = 'FDim9';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -379,7 +379,7 @@ table 5407590 "Quality Check Header"
         field(89; FDim10; Code[20])
         {
 
-            CalcFormula = Lookup (Item.FDim10 WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.FDim10 WHERE("No." = FIELD("Item No.")));
             CaptionClass = '12,10,1';
             Caption = 'FDim10';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -389,7 +389,7 @@ table 5407590 "Quality Check Header"
         field(100; "At least one piece is blocked"; Boolean)
         {
 
-            CalcFormula = Exist ("Quality Check Line" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Exist("Quality Check Line" WHERE("Document No." = FIELD("No."),
                                                             Released = CONST(false)));
             Caption = 'At least one piece is blocked';
             Editable = false;
@@ -398,7 +398,7 @@ table 5407590 "Quality Check Header"
         field(101; "Total Qty. Received"; Decimal)
         {
 
-            CalcFormula = Sum ("Quality Check Line"."Qty. Received" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Sum("Quality Check Line"."Qty. Received" WHERE("Document No." = FIELD("No.")));
             Caption = 'Total Qty. Received';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -407,7 +407,7 @@ table 5407590 "Quality Check Header"
         field(102; "Quality Check Qty."; Decimal)
         {
 
-            CalcFormula = Sum ("Quality Check Line".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Sum("Quality Check Line".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Quality Check Qty.';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -416,7 +416,7 @@ table 5407590 "Quality Check Header"
         field(103; "Short Comment"; Text[100])
         {
 
-            CalcFormula = Lookup ("Quality Check Line"."Short Comment" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Lookup("Quality Check Line"."Short Comment" WHERE("Document No." = FIELD("No."),
                                                                              "Short Comment" = FILTER(<> '')));
             Caption = 'Short Comment';
             Editable = false;
@@ -425,7 +425,7 @@ table 5407590 "Quality Check Header"
         field(104; "Release Reason"; Code[10])
         {
 
-            CalcFormula = Max ("Quality Check Line"."Release Reason" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Max("Quality Check Line"."Release Reason" WHERE("Document No." = FIELD("No.")));
             Caption = 'Release Reason';
             Editable = false;
             FieldClass = FlowField;
@@ -433,7 +433,7 @@ table 5407590 "Quality Check Header"
         field(105; "Withdrawal exists"; Boolean)
         {
 
-            CalcFormula = Exist ("Quality Check Line" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Exist("Quality Check Line" WHERE("Document No." = FIELD("No.")));
             Caption = 'Withdrawal exists';
             Editable = false;
             FieldClass = FlowField;
@@ -441,7 +441,7 @@ table 5407590 "Quality Check Header"
         field(106; "Comments Exists"; Boolean)
         {
 
-            CalcFormula = Exist ("Quality Check Comment Line" WHERE("No." = FIELD("No."),
+            CalcFormula = Exist("Quality Check Comment Line" WHERE("No." = FIELD("No."),
                                                                     "Document Line No." = CONST(0)));
             Caption = 'Comments Exists';
             Editable = false;
@@ -525,17 +525,16 @@ table 5407590 "Quality Check Header"
     var
         SalesLine_LT: Record "Sales Line";
     begin
-        with QualityCheckHeader_PT do
-            if ("First Shipment Date" = 0D) and ("Item No." <> '') then begin
-                SalesLine_LT.Reset();
-                SalesLine_LT.SetCurrentKey("Document Type", Type, "No.", "Size Run", Colour, "Shipment Date");
-                SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-                SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                SalesLine_LT.SetRange("No.", "Item No.");
-                SalesLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-                if SalesLine_LT.FindFirst() then
-                    "First Shipment Date" := SalesLine_LT."Shipment Date";
-            end;
+        if (QualityCheckHeader_PT."First Shipment Date" = 0D) and (QualityCheckHeader_PT."Item No." <> '') then begin
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetCurrentKey("Document Type", Type, "No.", "Size Run", Colour, "Shipment Date");
+            SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            SalesLine_LT.SetRange("No.", QualityCheckHeader_PT."Item No.");
+            SalesLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
+            if SalesLine_LT.FindFirst() then
+                QualityCheckHeader_PT."First Shipment Date" := SalesLine_LT."Shipment Date";
+        end;
     end;
 
     [Scope('OnPrem')]

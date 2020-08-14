@@ -24,59 +24,59 @@ codeunit 5138678 "TransfOrder-Post (Yes/No) Fun."
     begin
         // beterna CLI 02.07.19
         // ersetzt COD5706 TransferOrder-Post (Yes/No)
-        with TransHeader_PT do begin
-            if "In-Transit Code" = '' then
-                DefaultNumber_L := 3
-            else begin
-                CheckInventoryType_FN(TransHeader_PT);
-                TransLine_LT.SetRange("Document No.", "No.");
-                if TransLine_LT.Find('-') then
-                    repeat
-                        if (TransLine_LT."Quantity Shipped" < TransLine_LT.Quantity) and
-                           (DefaultNumber_L = 0)
-                        then
-                            DefaultNumber_L := 1;
-                        if (TransLine_LT."Quantity Received" < TransLine_LT.Quantity) and
-                           (DefaultNumber_L = 0)
-                        then
-                            DefaultNumber_L := 2;
-                    until (TransLine_LT.Next() = 0) or (DefaultNumber_L > 0);
-            end;
-            if "Direct Transfer" then begin
-                // beterna DAN 10.04.18..
-                FashionSetup_LT.Get();
-                if FashionSetup_LT."Post direct Transfer with FN" then begin
-                    if Confirm(PostDirectTransferWithoutTransitLocationQst, true) then
-                        TransfOrderWithoutTransfer_LC.Run(TransHeader_PT)
-                end else begin
-                    // ..beterna DAN 10.04.18
-                    TransferPostShipment_LC.SetSuppressCommit(true);
-                    TransferPostShipment_LC.Run(TransHeader_PT);
-                    TransferPostReceipt_LC.SetSuppressCommit(true);
-                    TransferPostReceipt_LC.Run(TransHeader_PT);
-                end;    // beterna DAN 10.04.18
+        if TransHeader_PT."In-Transit Code" = '' then
+            DefaultNumber_L := 3
+        else begin
+            CheckInventoryType_FN(TransHeader_PT);
+            TransLine_LT.SetRange("Document No.", TransHeader_PT."No.");
+            if TransLine_LT.Find('-') then
+                repeat
+                    if (TransLine_LT."Quantity Shipped" < TransLine_LT.Quantity) and
+                       (DefaultNumber_L = 0)
+                    then
+                        DefaultNumber_L := 1;
+                    if (TransLine_LT."Quantity Received" < TransLine_LT.Quantity) and
+                       (DefaultNumber_L = 0)
+                    then
+                        DefaultNumber_L := 2;
+                until (TransLine_LT.Next() = 0) or (DefaultNumber_L > 0);
+        end;
+        if TransHeader_PT."Direct Transfer" then begin
+            // beterna DAN 10.04.18..
+            FashionSetup_LT.Get();
+            if FashionSetup_LT."Post direct Transfer with FN" then begin
+                if Confirm(PostDirectTransferWithoutTransitLocationQst, true) then
+                    TransfOrderWithoutTransfer_LC.Run(TransHeader_PT)
             end else begin
-                if DefaultNumber_L = 0 then
-                    DefaultNumber_L := 1;
-                Selection_L := StrMenu(ShipReceiveWithoutTransitLbl, DefaultNumber_L);
-                case Selection_L of
-                    0:
-                        exit;
-                    Selection_L::Shipment:
-                        begin
-                            TransferPostShipment_LC.SetSuppressCommit(true);
-                            TransferPostShipment_LC.Run(TransHeader_PT);
-                        end;
-                    Selection_L::Receipt:
-                        begin
-                            TransferPostReceipt_LC.SetSuppressCommit(true);
-                            TransferPostReceipt_LC.Run(TransHeader_PT);
-                        end;
-                    3:
-                        TransfOrderWithoutTransfer_LC.Run(TransHeader_PT);
-                end;
+                // ..beterna DAN 10.04.18
+                TransferPostShipment_LC.SetSuppressCommit(true);
+                TransferPostShipment_LC.Run(TransHeader_PT);
+                TransferPostReceipt_LC.SetSuppressCommit(true);
+                TransferPostReceipt_LC.Run(TransHeader_PT);
+            end;
+            // beterna DAN 10.04.18
+        end else begin
+            if DefaultNumber_L = 0 then
+                DefaultNumber_L := 1;
+            Selection_L := StrMenu(ShipReceiveWithoutTransitLbl, DefaultNumber_L);
+            case Selection_L of
+                0:
+                    exit;
+                Selection_L::Shipment:
+                    begin
+                        TransferPostShipment_LC.SetSuppressCommit(true);
+                        TransferPostShipment_LC.Run(TransHeader_PT);
+                    end;
+                Selection_L::Receipt:
+                    begin
+                        TransferPostReceipt_LC.SetSuppressCommit(true);
+                        TransferPostReceipt_LC.Run(TransHeader_PT);
+                    end;
+                3:
+                    TransfOrderWithoutTransfer_LC.Run(TransHeader_PT);
             end;
         end;
+
         IsHandled_P := true;
     end;
 

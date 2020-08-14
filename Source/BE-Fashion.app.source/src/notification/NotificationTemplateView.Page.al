@@ -1,5 +1,6 @@
 page 5407544 "Notification Template View"
 {
+    ApplicationArea = All;
     Caption = 'Notification Template View';
     CardPageID = "Notification Template Card";
     DeleteAllowed = false;

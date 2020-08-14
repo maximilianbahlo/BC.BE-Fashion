@@ -1,5 +1,7 @@
 page 5232632 "Posted Doc. Commission Lines"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Posted Document Commission Lines';
     Editable = false;
     PageType = List;

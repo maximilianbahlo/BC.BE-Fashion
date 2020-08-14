@@ -1,5 +1,7 @@
 page 5232556 "Correction Entry Item"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Correction Entry Item';
     Editable = false;
     PageType = List;

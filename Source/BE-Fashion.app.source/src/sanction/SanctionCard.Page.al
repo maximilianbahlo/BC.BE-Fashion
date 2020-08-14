@@ -1,5 +1,7 @@
 page 5407665 "Sanction Card"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Sanction Card';
     PageType = Document;
     SourceTable = "Sanction Header";

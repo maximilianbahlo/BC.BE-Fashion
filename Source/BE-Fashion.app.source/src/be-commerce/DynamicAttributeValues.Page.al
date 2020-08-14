@@ -2,6 +2,8 @@ page 5407566 "Dynamic Attribute Values"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Dynamic Attribute Values';
     PageType = List;
     SourceTable = "Dynamic Attribute Value";

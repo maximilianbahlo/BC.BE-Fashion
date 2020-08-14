@@ -1,5 +1,6 @@
 page 5079387 "Fashion Dimensions"
 {
+    ApplicationArea = All;
     Caption = 'Fashion Dimensions';
     PageType = List;
     SourceTable = "Fashion Dimensions";

@@ -86,12 +86,11 @@ codeunit 5079250 "Item Update Analysis View"
     var
         TempDimBuf2_LT: Record "Dimension Buffer" temporary;
     begin
-        with TempDimBuf2_LT do begin
-            Init();
-            Insert();
-            SetFilter("Dimension Code", TheFilter_P);
-            exit(Find('-'));
-        end;
+        TempDimBuf2_LT.Init();
+        TempDimBuf2_LT.Insert();
+        TempDimBuf2_LT.SetFilter(TempDimBuf2_LT."Dimension Code", TheFilter_P);
+        exit(TempDimBuf2_LT.Find('-'));
+
     end;
 
     local procedure FindNextLedgerEntryNo(ActualEntryNo_P: Integer)

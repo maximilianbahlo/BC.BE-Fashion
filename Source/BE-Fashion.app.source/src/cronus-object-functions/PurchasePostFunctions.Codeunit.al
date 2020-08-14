@@ -27,21 +27,20 @@ codeunit 5079431 "PurchasePost Functions"
     procedure ConfirmPostICPurchase(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 15.03.19
-        with PurchaseHeader_PT do
-            case "Document Type" of
-                "Document Type"::"Return Order":
-                    // Fashion IC
-                    if "Buy-from IC Partner Code" <> '' then
-                        if not Confirm(PostConfirmQst, false, "Document Type") then begin
-                            IsHandled_P := true;
-                            exit;
-                        end else begin
-                            Ship := true;
-                            Invoice := false;
-                            HideDialog_P := true;
-                            "Print Posted Documents" := false;
-                        end;
-            end;
+        case PurchaseHeader_PT."Document Type" of
+            PurchaseHeader_PT."Document Type"::"Return Order":
+                // Fashion IC
+                if PurchaseHeader_PT."Buy-from IC Partner Code" <> '' then
+                    if not Confirm(PostConfirmQst, false, PurchaseHeader_PT."Document Type") then begin
+                        IsHandled_P := true;
+                        exit;
+                    end else begin
+                        PurchaseHeader_PT.Ship := true;
+                        PurchaseHeader_PT.Invoice := false;
+                        HideDialog_P := true;
+                        PurchaseHeader_PT."Print Posted Documents" := false;
+                    end;
+        end;
     end;
 }
 

@@ -221,7 +221,7 @@ table 5079220 EAN
         field(23; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -415,7 +415,7 @@ table 5079220 EAN
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
                                                                                 "Variant Code" = FIELD("Variant Code")));
@@ -428,7 +428,7 @@ table 5079220 EAN
         {
 
             BlankZero = true;
-            CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Sale),
+            CalcFormula = - Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Sale),
                                                                                  "Item No." = FIELD("Item No."),
                                                                                  "Posting Date" = FIELD("Date Filter"),
                                                                                  "Location Code" = FIELD("Location Filter"),
@@ -442,7 +442,7 @@ table 5079220 EAN
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Purchase),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Purchase),
                                                                                 "Item No." = FIELD("Item No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
@@ -455,7 +455,7 @@ table 5079220 EAN
         field(100; "Depository Item"; Boolean)
         {
 
-            CalcFormula = Lookup (Item."Depository Item" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item."Depository Item" WHERE("No." = FIELD("Item No.")));
             Caption = 'Depository Item';
             Editable = false;
             FieldClass = FlowField;
@@ -537,7 +537,7 @@ table 5079220 EAN
         SizeRunsAssigned_GT: Record "Size Runs Assigned";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
         CreateEAN_GC: Codeunit "Create Variants and more";
-        
+
     local procedure GetItem()
     begin
         if Item_GT."No." <> "Item No." then
@@ -575,19 +575,18 @@ table 5079220 EAN
     procedure AssistEdit(OldEAN_PT: Record EAN): Boolean
     begin
         EAN2_GT.Reset();
-        with EAN2_GT do begin
-            EAN2_GT := Rec;
+        EAN2_GT := Rec;
+        FashSetup_GT.Get();
+        FashSetup_GT.TestField("EAN Codes");
+        if NoSeriesMgmt_GC.SelectSeries(FashSetup_GT."EAN Codes", OldEAN_PT."Vendor Item No.", EAN2_GT."Vendor Item No.")
+        then begin
             FashSetup_GT.Get();
             FashSetup_GT.TestField("EAN Codes");
-            if NoSeriesMgmt_GC.SelectSeries(FashSetup_GT."EAN Codes", OldEAN_PT."Vendor Item No.", "Vendor Item No.")
-            then begin
-                FashSetup_GT.Get();
-                FashSetup_GT.TestField("EAN Codes");
-                NoSeriesMgmt_GC.SetSeries(Code);
-                Rec := EAN2_GT;
-                exit(true);
-            end;
+            NoSeriesMgmt_GC.SetSeries(EAN2_GT.Code);
+            Rec := EAN2_GT;
+            exit(true);
         end;
+
     end;
 
     [Scope('OnPrem')]

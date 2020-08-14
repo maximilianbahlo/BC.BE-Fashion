@@ -1,3 +1,4 @@
+//#pragma implicitwith disable
 table 5138694 "Admeas. Prod. Development Text"
 {
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
@@ -104,4 +105,6 @@ table 5138694 "Admeas. Prod. Development Text"
         end;
     end;
 }
+
+//#pragma implicitwith restore
 

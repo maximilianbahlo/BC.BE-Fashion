@@ -158,46 +158,45 @@ codeunit 5232650 "WHS Good Data Mgt."
         ItemVariant_LT: Record "Item Variant";
         ColoursAssigned_LT: Record "Colours Assigned";
     begin
-        with BinContent_PT do begin
-            if "Item No." = '' then
-                exit;
+        if BinContent_PT."Item No." = '' then
+            exit;
 
-            case true of
-                CalledByFieldNo_P in [FieldNo("Variant Code")]:
-                    if "Variant Code" <> '' then begin
-                        ItemVariant_LT.Get("Item No.", "Variant Code");
-                        "Size Run" := ItemVariant_LT."Size Run";
-                        Size := ItemVariant_LT.Size;
-                        Colour := ItemVariant_LT.Colour;
-                        Validate("Size Run");
-                        Validate(Size);
-                        Validate(Colour);
-                    end else begin
-                        Validate("Size Run", '');
-                        Validate(Size, '');
-                        Validate(Colour, '');
-                    end;
-                (CalledByFieldNo_P = FieldNo("Size Run")) or
-                (CalledByFieldNo_P = FieldNo(Size)) or
-                (CalledByFieldNo_P = FieldNo(Colour)):
-                    begin
-                        if ("Size Run" <> '') and (Size <> '') and (Colour <> '') then begin
-                            GetItemVariant_FN(ItemVariant_LT, "Item No.", "Size Run", Size, Colour, true);
-                            if ItemVariant_LT.Code <> "Variant Code" then
-                                Validate("Variant Code", ItemVariant_LT.Code);
+        case true of
+            CalledByFieldNo_P in [BinContent_PT.FieldNo(BinContent_PT."Variant Code")]:
+                if BinContent_PT."Variant Code" <> '' then begin
+                    ItemVariant_LT.Get(BinContent_PT."Item No.", BinContent_PT."Variant Code");
+                    BinContent_PT."Size Run" := ItemVariant_LT."Size Run";
+                    BinContent_PT.Size := ItemVariant_LT.Size;
+                    BinContent_PT.Colour := ItemVariant_LT.Colour;
+                    BinContent_PT.Validate(BinContent_PT."Size Run");
+                    BinContent_PT.Validate(BinContent_PT.Size);
+                    BinContent_PT.Validate(BinContent_PT.Colour);
+                end else begin
+                    BinContent_PT.Validate(BinContent_PT."Size Run", '');
+                    BinContent_PT.Validate(BinContent_PT.Size, '');
+                    BinContent_PT.Validate(BinContent_PT.Colour, '');
+                end;
+            (CalledByFieldNo_P = BinContent_PT.FieldNo(BinContent_PT."Size Run")) or
+            (CalledByFieldNo_P = BinContent_PT.FieldNo(BinContent_PT.Size)) or
+            (CalledByFieldNo_P = BinContent_PT.FieldNo(BinContent_PT.Colour)):
+                begin
+                    if (BinContent_PT."Size Run" <> '') and (BinContent_PT.Size <> '') and (BinContent_PT.Colour <> '') then begin
+                        GetItemVariant_FN(ItemVariant_LT, BinContent_PT."Item No.", BinContent_PT."Size Run", BinContent_PT.Size, BinContent_PT.Colour, true);
+                        if ItemVariant_LT.Code <> BinContent_PT."Variant Code" then
+                            BinContent_PT.Validate(BinContent_PT."Variant Code", ItemVariant_LT.Code);
+                    end else
+                        if BinContent_PT."Variant Code" <> '' then
+                            BinContent_PT.Validate(BinContent_PT."Variant Code", '');
+
+                    if CalledByFieldNo_P = BinContent_PT.FieldNo(BinContent_PT.Colour) then
+                        if BinContent_PT.Colour <> '' then begin
+                            ColoursAssigned_LT.Get(BinContent_PT."Item No.", BinContent_PT.Colour);
+                            BinContent_PT."Colour Description" := ColoursAssigned_LT."Colour Description";
                         end else
-                            if "Variant Code" <> '' then
-                                Validate("Variant Code", '');
-
-                        if CalledByFieldNo_P = FieldNo(Colour) then
-                            if Colour <> '' then begin
-                                ColoursAssigned_LT.Get("Item No.", Colour);
-                                "Colour Description" := ColoursAssigned_LT."Colour Description";
-                            end else
-                                "Colour Description" := '';
-                    end;
-            end;
+                            BinContent_PT."Colour Description" := '';
+                end;
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -206,26 +205,25 @@ codeunit 5232650 "WHS Good Data Mgt."
         YouCannotDeleteContainsItemsErr: Label 'You cannot delete this %1, because the %1 contains items.', Comment = '%1';
         YouCannotDeleteHasItemsAllocatedErr: Label 'You cannot delete this %1, because warehouse document lines have items allocated to this %1.', Comment = '%1';
     begin
-        with BinContent_PT do begin
-            CalcFields(
-              Quantity, "Pick Qty.", "Neg. Adjmt. Qty.",
-              "Put-away Qty.", "Pos. Adjmt. Qty.");
-            if (Quantity <> 0) then
-                if DontShowError_P then
-                    exit(false)
-                else
-                    Error(YouCannotDeleteContainsItemsErr, TableCaption());
+        BinContent_PT.CalcFields(
+            BinContent_PT.Quantity, BinContent_PT."Pick Qty.", BinContent_PT."Neg. Adjmt. Qty.",
+            BinContent_PT."Put-away Qty.", BinContent_PT."Pos. Adjmt. Qty.");
+        if (BinContent_PT.Quantity <> 0) then
+            if DontShowError_P then
+                exit(false)
+            else
+                Error(YouCannotDeleteContainsItemsErr, BinContent_PT.TableCaption());
 
-            if ("Pick Qty." <> 0) or ("Neg. Adjmt. Qty." <> 0) or
-               ("Put-away Qty." <> 0) or ("Pos. Adjmt. Qty." <> 0)
-            then
-                if DontShowError_P then
-                    exit(false)
-                else
-                    Error(YouCannotDeleteHasItemsAllocatedErr, TableCaption());
+        if (BinContent_PT."Pick Qty." <> 0) or (BinContent_PT."Neg. Adjmt. Qty." <> 0) or
+           (BinContent_PT."Put-away Qty." <> 0) or (BinContent_PT."Pos. Adjmt. Qty." <> 0)
+        then
+            if DontShowError_P then
+                exit(false)
+            else
+                Error(YouCannotDeleteHasItemsAllocatedErr, BinContent_PT.TableCaption());
 
-            exit(true);
-        end;
+        exit(true);
+
     end;
 
     [Scope('OnPrem')]
@@ -357,51 +355,50 @@ codeunit 5232650 "WHS Good Data Mgt."
         BinCheckingLineLbl: Label 'Bin checking Line #1######## @2@@@@@@@@@@@@@@@@@@';
     begin
         WarehouseJournalLine_LT.CopyFilters(WarehouseJournalLine_PT);
-        with WarehouseJournalLine_LT do begin
-            Window_L.Open(BinCheckingLineLbl);
-            Count1 := Count();
-            Count2 := Count1 div 100;
-            if Count2 = 0 then
-                Count2 := 1;
-            a := 0;
+        Window_L.Open(BinCheckingLineLbl);
+        Count1 := WarehouseJournalLine_LT.Count();
+        Count2 := Count1 div 100;
+        if Count2 = 0 then
+            Count2 := 1;
+        a := 0;
 
-            if Find('-') then
-                repeat
-                    a += 1;
-                    if a mod Count2 = 0 then begin
-                        Window_L.Update(1, "Line No.");
-                        Window_L.Update(2, Round(a / Count1 * 9999, 1));
-                    end;
+        if WarehouseJournalLine_LT.Find('-') then
+            repeat
+                a += 1;
+                if a mod Count2 = 0 then begin
+                    Window_L.Update(1, WarehouseJournalLine_LT."Line No.");
+                    Window_L.Update(2, Round(a / Count1 * 9999, 1));
+                end;
 
-                    if Location_LT.Get("Location Code") and Location_LT."Bin Mandatory" then begin
-                        if "Entry Type" <> "Entry Type"::Movement then
-                            if ("Bin Code" = '') then begin
-                                if ShowError_P then
-                                    Error(BinIsMissingErr, "Line No.", "Item No.", "Variant Code");
-                                Window_L.Close();
-                                exit(false);
-                            end;
+                if Location_LT.Get(WarehouseJournalLine_LT."Location Code") and Location_LT."Bin Mandatory" then begin
+                    if WarehouseJournalLine_LT."Entry Type" <> WarehouseJournalLine_LT."Entry Type"::Movement then
+                        if (WarehouseJournalLine_LT."Bin Code" = '') then begin
+                            if ShowError_P then
+                                Error(BinIsMissingErr, WarehouseJournalLine_LT."Line No.", WarehouseJournalLine_LT."Item No.", WarehouseJournalLine_LT."Variant Code");
+                            Window_L.Close();
+                            exit(false);
+                        end;
 
-                        if "Entry Type" = "Entry Type"::Movement then begin
-                            if ("To Bin Code" = '') then begin
-                                if ShowError_P then
-                                    Error(BinToIsMissingErr, "Line No.", "Item No.", "Variant Code", FieldCaption("To Bin Code"));
-                                Window_L.Close();
-                                exit(false);
-                            end;
+                    if WarehouseJournalLine_LT."Entry Type" = WarehouseJournalLine_LT."Entry Type"::Movement then begin
+                        if (WarehouseJournalLine_LT."To Bin Code" = '') then begin
+                            if ShowError_P then
+                                Error(BinToIsMissingErr, WarehouseJournalLine_LT."Line No.", WarehouseJournalLine_LT."Item No.", WarehouseJournalLine_LT."Variant Code", WarehouseJournalLine_LT.FieldCaption(WarehouseJournalLine_LT."To Bin Code"));
+                            Window_L.Close();
+                            exit(false);
+                        end;
 
-                            if ("From Bin Code" = '') then begin
-                                if ShowError_P then
-                                    Error(FromBinIsMissingErr, "Line No.", "Item No.", "Variant Code");
-                                Window_L.Close();
-                                exit(false);
-                            end;
+                        if (WarehouseJournalLine_LT."From Bin Code" = '') then begin
+                            if ShowError_P then
+                                Error(FromBinIsMissingErr, WarehouseJournalLine_LT."Line No.", WarehouseJournalLine_LT."Item No.", WarehouseJournalLine_LT."Variant Code");
+                            Window_L.Close();
+                            exit(false);
                         end;
                     end;
-                until Next() = 0;
-            Window_L.Close();
-            exit(true);
-        end;
+                end;
+            until WarehouseJournalLine_LT.Next() = 0;
+        Window_L.Close();
+        exit(true);
+
     end;
 
     [Scope('OnPrem')]
@@ -418,45 +415,44 @@ codeunit 5232650 "WHS Good Data Mgt."
     begin
         if (ItemJournalLine_PT."Value Entry Type" <> ItemJournalLine_PT."Value Entry Type"::Revaluation) and
          (not ItemJournalLine_PT."Phys. Inventory")
-        then
-            with ItemJournalLine_PT do begin
-                Window_L.Open(BinCheckingLineNoLbl);
-                Count1 := Count();
-                Count2 := Count1 div 100;
-                if Count2 = 0 then
-                    Count2 := 1;
-                a := 0;
+        then begin
+            Window_L.Open(BinCheckingLineNoLbl);
+            Count1 := ItemJournalLine_PT.Count();
+            Count2 := Count1 div 100;
+            if Count2 = 0 then
+                Count2 := 1;
+            a := 0;
 
-                if Find('-') then
-                    repeat
-                        a += 1;
-                        if a mod Count2 = 0 then begin
-                            Window_L.Update(1, "Line No.");
-                            Window_L.Update(2, Round(a / Count1 * 9999, 1));
-                        end;
+            if ItemJournalLine_PT.Find('-') then
+                repeat
+                    a += 1;
+                    if a mod Count2 = 0 then begin
+                        Window_L.Update(1, ItemJournalLine_PT."Line No.");
+                        Window_L.Update(2, Round(a / Count1 * 9999, 1));
+                    end;
 
-                        if Location_LT.Get("Location Code") and
+                    if Location_LT.Get(ItemJournalLine_PT."Location Code") and
+                     Location_LT."Bin Mandatory" and
+                     (ItemJournalLine_PT."Bin Code" = '') then begin
+                        if ShowError_P then
+                            Error(BinNotDefinedErr, ItemJournalLine_PT."Line No.", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
+                        Window_L.Close();
+                        exit(false);
+                    end;
+
+                    if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then
+                        if Location_LT.Get(ItemJournalLine_PT."New Location Code") and
                          Location_LT."Bin Mandatory" and
-                         ("Bin Code" = '') then begin
+                         (ItemJournalLine_PT."New Bin Code" = '') then begin
                             if ShowError_P then
-                                Error(BinNotDefinedErr, "Line No.", "Item No.", "Variant Code");
-                            Window_L.Close();
+                                Error(NotDefinedForLineErr, ItemJournalLine_PT."Line No.", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
                             exit(false);
+                            // Window_L.Close();
                         end;
-
-                        if "Entry Type" = "Entry Type"::Transfer then
-                            if Location_LT.Get("New Location Code") and
-                             Location_LT."Bin Mandatory" and
-                             ("New Bin Code" = '') then begin
-                                if ShowError_P then
-                                    Error(NotDefinedForLineErr, "Line No.", "Item No.", "Variant Code");
-                                exit(false);
-                                // Window_L.Close();
-                            end;
-                    until Next() = 0;
-                Window_L.Close();
-                exit(true);
-            end;
+                until ItemJournalLine_PT.Next() = 0;
+            Window_L.Close();
+            exit(true);
+        end;
     end;
 
     [Scope('OnPrem')]

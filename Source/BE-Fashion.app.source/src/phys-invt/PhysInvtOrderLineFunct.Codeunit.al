@@ -66,17 +66,16 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
         // beterna CLI 01.08.19 aus TAB5876 Phys. Invt. Order Line
         if EAN_P <> '' then begin
             EAN_LT.Get(EAN_P);
-            with PhysInvOrderLine_PT do begin
-                "Item No." := EAN_LT."Item No.";
-                Validate("Item No.");
-                "Ident Numbers Type" := "Ident Numbers Type"::EAN;
-                "EAN-Code" := EAN_P;
-                ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
-                Colour := ItemVariant_LT.Colour;
-                "Size Run" := EAN_LT."Size Run";
-                Validate(Size, EAN_LT.Size);
-                "Unit Cost" := EAN_LT."Unit Cost (LCY)";
-            end;
+            PhysInvOrderLine_PT."Item No." := EAN_LT."Item No.";
+            PhysInvOrderLine_PT.Validate(PhysInvOrderLine_PT."Item No.");
+            PhysInvOrderLine_PT."Ident Numbers Type" := PhysInvOrderLine_PT."Ident Numbers Type"::EAN;
+            PhysInvOrderLine_PT."EAN-Code" := EAN_P;
+            ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
+            PhysInvOrderLine_PT.Colour := ItemVariant_LT.Colour;
+            PhysInvOrderLine_PT."Size Run" := EAN_LT."Size Run";
+            PhysInvOrderLine_PT.Validate(PhysInvOrderLine_PT.Size, EAN_LT.Size);
+            PhysInvOrderLine_PT."Unit Cost" := EAN_LT."Unit Cost (LCY)";
+
             PhysInvOrderLine_PT.Validate(Size);
         end;
     end;
@@ -118,33 +117,31 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
         ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Item No. - OnValidate
-        with PhysInvtOrderLine_PT do begin
-            Item_LT.Get("Item No.");
-            PhysInvtOrderHeader_LT.Get("Document No.");
-            Season := Item_LT.Season;
-            Validate("Ident Numbers Type", Item_LT."Ident Numbers Type");
-            SizeRunAssi_LT.Reset();
-            SizeRunAssi_LT.SetRange("Item No.", "Item No.");
-            if SizeRunAssi_LT.FindFirst() and (SizeRunAssi_LT.Next() = 0) then
-                Validate("Size Run", SizeRunAssi_LT."Size Run");
-            ColourAssi_LT.Reset();
-            ColourAssi_LT.SetRange("Item No.", "Item No.");
-            if ColourAssi_LT.FindFirst() and (ColourAssi_LT.Next() = 0) then
-                Validate(Colour, ColourAssi_LT."Colour Code");
+        Item_LT.Get(PhysInvtOrderLine_PT."Item No.");
+        PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
+        PhysInvtOrderLine_PT.Season := Item_LT.Season;
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."Ident Numbers Type", Item_LT."Ident Numbers Type");
+        SizeRunAssi_LT.Reset();
+        SizeRunAssi_LT.SetRange("Item No.", PhysInvtOrderLine_PT."Item No.");
+        if SizeRunAssi_LT.FindFirst() and (SizeRunAssi_LT.Next() = 0) then
+            PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."Size Run", SizeRunAssi_LT."Size Run");
+        ColourAssi_LT.Reset();
+        ColourAssi_LT.SetRange("Item No.", PhysInvtOrderLine_PT."Item No.");
+        if ColourAssi_LT.FindFirst() and (ColourAssi_LT.Next() = 0) then
+            PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT.Colour, ColourAssi_LT."Colour Code");
 
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
-            "Label Price" := Item_LT."Label Price (LCY)";
-            Brand := Item_LT.Brand;
-            Division := Item_LT.Division;
-            "Main Waregroup" := Item_LT."Main Waregroup";
-            "Item Category Code" := Item_LT."Item Category Code";
-            "No. 2" := Item_LT."No. 2";
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
+        //--> für Standardartikel
+        PhysInvtOrderLine_PT."Label Price" := Item_LT."Label Price (LCY)";
+        PhysInvtOrderLine_PT.Brand := Item_LT.Brand;
+        PhysInvtOrderLine_PT.Division := Item_LT.Division;
+        PhysInvtOrderLine_PT."Main Waregroup" := Item_LT."Main Waregroup";
+        PhysInvtOrderLine_PT."Item Category Code" := Item_LT."Item Category Code";
+        PhysInvtOrderLine_PT."No. 2" := Item_LT."No. 2";
+        // KONSI BEDAV CZ 14.03.16...
+        // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
+        ConsignmentMgt_LC.SetConsignmentValuesOnPhyInventoryOrderLine(PhysInvtOrderLine_PT, PhysInvtOrderLine_PT.FieldNo(PhysInvtOrderLine_PT."Item No."));
 
-            // KONSI BEDAV CZ 14.03.16...
-            // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
-            ConsignmentMgt_LC.SetConsignmentValuesOnPhyInventoryOrderLine(PhysInvtOrderLine_PT, FieldNo("Item No."));
-            // ...BEDAV CZ 14.03.16
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -155,16 +152,16 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Variant Code - OnValidate
-        with PhysInvtOrderLine_PT do begin
-            ItemVariant_LT.Get("Item No.", "Variant Code");
-            PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
-            Validate(Colour, ItemVariant_LT.Colour);
-            Validate("Size Run", ItemVariant_LT."Size Run");
-            Validate(Size, ItemVariant_LT.Size);
+        ItemVariant_LT.Get(PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code");
+        PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT.Colour, ItemVariant_LT.Colour);
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."Size Run", ItemVariant_LT."Size Run");
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT.Size, ItemVariant_LT.Size);
 
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
-            GetEAN_FN(PhysInvtOrderLine_PT);
-        end;
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
+        //--> für Standardartikel
+        GetEAN_FN(PhysInvtOrderLine_PT);
+
     end;
 
     [Scope('OnPrem')]
@@ -174,13 +171,11 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Location Code - OnValidate
-        with PhysInvtOrderLine_PT do begin
-            PhysInvtOrderHeader_LT.Get("Document No.");
-            Validate("Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", "Item No.", "Variant Code", "Location Code", PhysInvtOrderHeader_LT."Order Date")); //--> für Standardartikel
-
-            // DIM vom Lagerort
-            CreateDim(Database::Location, "Location Code"); // beterna KWE 06.09.2019
-        end;
+        PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."Gross Sales Price (LCY)", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
+        //--> für Standardartikel
+        // DIM vom Lagerort
+        PhysInvtOrderLine_PT.CreateDim(Database::Location, PhysInvtOrderLine_PT."Location Code"); // beterna KWE 06.09.2019
     end;
 
     [Scope('OnPrem')]
@@ -210,23 +205,22 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
         // beterna KWE 05.09.2019
         // Übernommen aus TAB5876 "Phys. Invt. Order Line" CreateDim().
 
-        with PhysInvtOrderLine_PT do
-            case TableID_P[1] of
-                Database::Item:
-                    begin
-                        TableID_P[2] := Database::Location;
-                        No_P[2] := "Location Code";
-                        TableID_P[3] := 0;
-                        No_P[3] := '';
-                    end;
-                Database::Location:
-                    begin
-                        TableID_P[2] := Database::Item;
-                        No_P[2] := "Item No.";
-                        TableID_P[3] := 0;
-                        No_P[3] := '';
-                    end;
-            end;
+        case TableID_P[1] of
+            Database::Item:
+                begin
+                    TableID_P[2] := Database::Location;
+                    No_P[2] := PhysInvtOrderLine_PT."Location Code";
+                    TableID_P[3] := 0;
+                    No_P[3] := '';
+                end;
+            Database::Location:
+                begin
+                    TableID_P[2] := Database::Item;
+                    No_P[2] := PhysInvtOrderLine_PT."Item No.";
+                    TableID_P[3] := 0;
+                    No_P[3] := '';
+                end;
+        end;
     end;
 }
 

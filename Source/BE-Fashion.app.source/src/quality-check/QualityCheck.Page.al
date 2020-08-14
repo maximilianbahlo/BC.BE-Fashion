@@ -2,6 +2,8 @@ page 5232671 "Quality Check"
 {
     // beterna FD 09.03.17  - #867 Agenturverwaltung
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Quality Check';
     DeleteAllowed = false;
     InsertAllowed = false;

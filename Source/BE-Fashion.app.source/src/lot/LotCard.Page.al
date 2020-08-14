@@ -4,6 +4,8 @@ page 5079211 "Lot Card"
     // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
     // BEDAV DAN 21.10.16 Neue Farben zufügen in existierendes Lot
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Lot Card';
     DataCaptionFields = "Item No.", "Lot Code";
     InsertAllowed = false;

@@ -1,5 +1,7 @@
 page 5232580 "Cust. Block Changelog Entries"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Cust. Block Changelog Entries';
     DeleteAllowed = false;
     Editable = false;

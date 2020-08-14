@@ -1,5 +1,6 @@
 page 5138675 "Calculation List"
 {
+    ApplicationArea = All;
     Caption = 'Calculation List';
     CardPageID = Calculation;
     Editable = false;

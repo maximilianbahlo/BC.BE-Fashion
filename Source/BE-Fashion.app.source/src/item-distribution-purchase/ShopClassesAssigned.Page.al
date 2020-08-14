@@ -1,5 +1,7 @@
 page 5079317 "Shop Classes Assigned"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Shop Classes Assigned';
     PageType = List;
     SourceTable = "Shop Classes Assigned";

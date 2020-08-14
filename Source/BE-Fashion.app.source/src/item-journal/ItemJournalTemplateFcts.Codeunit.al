@@ -14,14 +14,13 @@ codeunit 5232570 "Item Journal Template Fcts."
         // beterna KWE 30.08.2019
         // Übernommen aus TAB82 "Item Journal Template" Type - OnValidate().
 
-        with ItemJournalTemplate_PT do
-            case Type of
-                Type::Item:
-                    begin
-                        "Source Code" := SourceCodeSetup_PT."Item Journal";
-                        "Page ID" := Page::"Item Journal Sale";
-                    end;
-            end;
+        case ItemJournalTemplate_PT.Type of
+            ItemJournalTemplate_PT.Type::Item:
+                begin
+                    ItemJournalTemplate_PT."Source Code" := SourceCodeSetup_PT."Item Journal";
+                    ItemJournalTemplate_PT."Page ID" := Page::"Item Journal Sale";
+                end;
+        end;
     end;
 }
 

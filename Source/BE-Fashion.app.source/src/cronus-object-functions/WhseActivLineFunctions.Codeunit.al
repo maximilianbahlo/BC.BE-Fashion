@@ -224,9 +224,8 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FIELDNO("Variant Code"));  // beterna THK 11.05.20
 
         if RunTrigger_P then  // beterna THK 11.05.20
-            with WarehouseActivityLine_PT do
-                if WarehouseActivityHeader_LT.Get("Activity Type", "No.") then
-                    "Process Type" := WarehouseActivityHeader_LT."Process Type";
+            if WarehouseActivityHeader_LT.Get(WarehouseActivityLine_PT."Activity Type", WarehouseActivityLine_PT."No.") then
+                WarehouseActivityLine_PT."Process Type" := WarehouseActivityHeader_LT."Process Type";
     end;
 
     [Scope('OnPrem')]
@@ -235,13 +234,11 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         // beterna KWE 27.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" Item No. - OnValidate().
         // Fashion WHS
+        WarehouseActivityLine_PT."Item No. 2" := Item_PT."No. 2";
 
-        with WarehouseActivityLine_PT do begin
-            "Item No. 2" := Item_PT."No. 2";
+        if CurrFieldNo_P = WarehouseActivityLine_PT.FieldNo(WarehouseActivityLine_PT."Item No.") then
+            GetSingleFashionAttributes_FN(WarehouseActivityLine_PT);
 
-            if CurrFieldNo_P = FieldNo("Item No.") then
-                GetSingleFashionAttributes_FN(WarehouseActivityLine_PT);
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -251,9 +248,7 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         // Übernommen aus TAB5767 "Warehouse Activity Line" Bin Code - OnValidate().
         // Fashion WHS
 
-        with WarehouseActivityLine_PT do
-            // Zone füllen, unabhängig davon, ob Location = "Directed Put-away and Pick" --> Ja ist
-            "Zone Code" := Bin_PT."Zone Code";
+        WarehouseActivityLine_PT."Zone Code" := Bin_PT."Zone Code";
     end;
 
     [Scope('OnPrem')]
@@ -262,8 +257,7 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         // beterna KWE 27.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" Variant Code - OnValidate().
         // Fashion WHS
-        with WarehouseActivityLine_PT do
-            VerifyFashionAttributes_FN(WarehouseActivityLine_PT, FieldNo("Variant Code"));
+        VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FieldNo(WarehouseActivityLine_PT."Variant Code"));
 
         IsHandled_P := true;
     end;

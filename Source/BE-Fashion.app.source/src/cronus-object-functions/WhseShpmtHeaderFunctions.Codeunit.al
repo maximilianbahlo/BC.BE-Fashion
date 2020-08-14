@@ -263,13 +263,10 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7320 "Warehouse Shipment Header" Shipping Agent Code - OnValidate().
+        // FASHION BEDAV FL 26.04.16...
+        PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentHeader_PT.FieldNo(WarehouseShipmentHeader_PT."Shipping Agent Code"));
+        PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentHeader_PT.FieldNo(WarehouseShipmentHeader_PT."Shipping Agent Service Code"));
 
-        with WarehouseShipmentHeader_PT do begin
-            // FASHION BEDAV FL 26.04.16...
-            PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, FieldNo("Shipping Agent Code"));
-            PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, FieldNo("Shipping Agent Service Code"));
-            // ... FASHION BEDAV FL 26.04.16
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -280,9 +277,7 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7320 "Warehouse Shipment Header" Shipping Agent Service Code - OnValidate().
 
-        with WarehouseShipmentHeader_PT do
-            // FASHION BEDAV FL 26.04.16...
-            PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, FieldNo("Shipping Agent Service Code"));
+        PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentHeader_PT.FieldNo(WarehouseShipmentHeader_PT."Shipping Agent Service Code"));
         // ... FASHION BEDAV FL 26.04.16
     end;
 
@@ -295,18 +290,15 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7320 "Warehouse Shipment Header" OnDelete().
+        WhseShpmtHeaderFunctions_LC.DeletePackages_FN(WarehouseShipmentHeader_PT);
+        WhseShpmtHeaderFunctions_LC.DeleteWhseShipFreightCost_FN(WarehouseShipmentHeader_PT);
+        // BEDAV SF 26.02.16
+        // BEDAV SF 15.03.16...
+        if not PrepaymentFNMgt_LC.CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_PT) then
+            Error(ExistingPrepaymentsErr, WarehouseShipmentHeader_PT."No.");
+        // ...BEDAV SF 15.03.16
+        DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT);
 
-        with WarehouseShipmentHeader_PT do begin
-            WhseShpmtHeaderFunctions_LC.DeletePackages_FN(WarehouseShipmentHeader_PT);
-            WhseShpmtHeaderFunctions_LC.DeleteWhseShipFreightCost_FN(WarehouseShipmentHeader_PT);  // BEDAV SF 26.02.16
-
-            // BEDAV SF 15.03.16...
-            if not PrepaymentFNMgt_LC.CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_PT) then
-                Error(ExistingPrepaymentsErr, "No.");
-            // ...BEDAV SF 15.03.16
-
-            DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT);
-        end;
     end;
 
     [Scope('OnPrem')]

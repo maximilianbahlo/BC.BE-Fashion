@@ -1,5 +1,7 @@
 report 5079392 "Price List creates Sales Price"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Price List creates Sales Price';
     ProcessingOnly = true;
 

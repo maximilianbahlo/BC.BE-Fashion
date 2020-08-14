@@ -1,5 +1,7 @@
 page 5232680 "Quality Check Comments"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Quality Check Comments';
     SourceTable = "Quality Check Comment Line";

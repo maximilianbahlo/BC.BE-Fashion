@@ -1,5 +1,6 @@
 page 5138643 "Planning Documents"
 {
+    ApplicationArea = All;
     Caption = 'Planning Documents';
     CardPageID = "Planning Document";
     DeleteAllowed = false;

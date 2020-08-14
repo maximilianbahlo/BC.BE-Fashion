@@ -5,6 +5,7 @@ page 5138670 "PDM Setup"
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel Maßtabellen
     // beterna FD 25.07.17  - Einrichtbarer Faktor bei Hervorhebung von Toleranzüberschreitung bei Maßtabellen
 
+    ApplicationArea = All;
     Caption = 'PDM Setup';
     PageType = Card;
     SourceTable = "PDM Setup";

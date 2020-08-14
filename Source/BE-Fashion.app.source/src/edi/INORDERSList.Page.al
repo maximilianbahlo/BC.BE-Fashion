@@ -3,6 +3,7 @@ page 5079460 "IN ORDERS List"
     // BEDAV BL 07.04.2016 : Aktionen bearbeitet
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
     Caption = 'IN ORDERS List';
     CardPageID = "IN ORDERS";
     DeleteAllowed = false;

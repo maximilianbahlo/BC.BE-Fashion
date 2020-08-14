@@ -104,6 +104,65 @@ codeunit 92017 "FN Warehouse"
         WarehouseEntry_LT.TestField(Colour, ItemVariant_LT.Colour);
     end;
 
+    [Test]
+    procedure CheckIfEntryIsClosed()
+    var
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        Location_LT: Record Location;
+        Bin_LT: Record Bin;
+        WarehouseEntry_LT: Record "Warehouse Entry";
+        WarehouseEntry2_LT: Record "Warehouse Entry";
+    begin
+        // beterna SKe 12.08.2020
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Post positive and negative adjustment for a bin and check if the warehouse entries are closed.
+
+        // [GIVEN] Create location with bin and post positive adjustment 
+        Initialize();
+        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse_GC.CreateBin(Bin_LT, Location_LT.Code, LibraryUtility_GC.GenerateGUID(), '', '');
+        LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
+        CreateAndPostItemJournalLine(2, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+
+        Bin_LT.Get(Location_LT.Code, Bin_LT.Code);
+        Bin_LT.TESTFIELD(Empty, FALSE);
+
+        WarehouseEntry_LT.Reset();
+        WarehouseEntry_LT.SetRange("Entry Type", WarehouseEntry_LT."Entry Type"::"Positive Adjmt.");
+        WarehouseEntry_LT.SetRange("Location Code", Location_LT.Code);
+        WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
+        WarehouseEntry_LT.SetRange("Item No.", Item_LT."No.");
+        WarehouseEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
+        WarehouseEntry_LT.FindLast();
+        WarehouseEntry_LT.TESTFIELD(Open, TRUE);
+
+        // [WHEN] Post negative adjustment 
+        CreateAndPostItemJournalLine(3, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+
+        // [THEN] The entry must be closed
+        WarehouseEntry_LT.Reset();
+        WarehouseEntry_LT.SetRange("Entry Type", WarehouseEntry_LT."Entry Type"::"Positive Adjmt.");
+        WarehouseEntry_LT.SetRange("Location Code", Location_LT.Code);
+        WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
+        WarehouseEntry_LT.SetRange("Item No.", Item_LT."No.");
+        WarehouseEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
+        WarehouseEntry_LT.FindLast();
+        WarehouseEntry_LT.TESTFIELD(Open, false);
+
+        // Find negative entry
+        WarehouseEntry2_LT.Reset();
+        WarehouseEntry2_LT.SetRange("Entry Type", WarehouseEntry_LT."Entry Type"::"Negative Adjmt.");
+        WarehouseEntry2_LT.SetRange("Location Code", Location_LT.Code);
+        WarehouseEntry2_LT.SetRange("Bin Code", Bin_LT.Code);
+        WarehouseEntry2_LT.SetRange("Item No.", Item_LT."No.");
+        WarehouseEntry2_LT.SetRange("Variant Code", ItemVariant_LT.Code);
+        WarehouseEntry2_LT.FindLast();
+
+        WarehouseEntry_LT.testfield("Closed by Entry No.", WarehouseEntry2_LT."Entry No.");
+
+    end;
+
     local procedure CreateAndPostItemJournalLine(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
     var
         ItemJournalLine: Record "Item Journal Line";

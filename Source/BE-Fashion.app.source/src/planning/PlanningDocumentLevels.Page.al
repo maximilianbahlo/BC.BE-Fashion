@@ -1,5 +1,7 @@
 page 5138644 "Planning Document Levels"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Planning Document Levels';
     DataCaptionExpression = "Planning Document No.";
     DeleteAllowed = false;

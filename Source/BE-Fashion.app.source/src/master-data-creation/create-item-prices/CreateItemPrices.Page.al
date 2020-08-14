@@ -4,6 +4,8 @@ page 5232573 "Create Item Prices"
 
     // beterna MTH 27.11.17 aus camano
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Create Item Prices';
     DeleteAllowed = false;
     InsertAllowed = false;

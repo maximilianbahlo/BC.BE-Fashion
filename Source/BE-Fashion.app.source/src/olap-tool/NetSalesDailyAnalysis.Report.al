@@ -1,6 +1,9 @@
 report 5407621 "Net Sales Daily Analysis"
 {
     // Fashion CLI 23.02.16 Objekt angelegt
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/NetSalesDailyAnalysis.rdlc';
 

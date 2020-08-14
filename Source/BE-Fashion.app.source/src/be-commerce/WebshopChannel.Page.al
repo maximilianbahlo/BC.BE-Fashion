@@ -4,6 +4,7 @@ page 5407559 "Webshop Channel"
     // BEDAV SF 16.02.16 Notification
     // beterna USC 03.07.17 Page Caption DEU korrigiert (#948)
 
+    ApplicationArea = All;
     Caption = 'Webshop Channel';
     PageType = List;
     SourceTable = "Webshop Channel";

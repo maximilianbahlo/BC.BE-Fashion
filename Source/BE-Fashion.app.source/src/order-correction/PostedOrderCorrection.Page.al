@@ -2,6 +2,8 @@ page 5232570 "Posted Order Correction"
 {
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Posted Order Correction';
     DeleteAllowed = true;
     Editable = false;

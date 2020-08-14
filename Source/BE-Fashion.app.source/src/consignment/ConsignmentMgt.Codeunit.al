@@ -187,7 +187,7 @@ codeunit 5407705 "Consignment Mgt."
         exit(false);
     end;
 
-    local procedure SetConsignmentValues(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; var RetailConsignmentType_P: Option; var GenProdPostingGroup_P: Code[10]; var InventoryPostingGroup_P: Code[10])
+    local procedure SetConsignmentValues(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; var RetailConsignmentType_P: Option; var GenProdPostingGroup_P: Code[20]; var InventoryPostingGroup_P: Code[20])
     var
         Item_LT: Record Item;
     begin
@@ -214,190 +214,170 @@ codeunit 5407705 "Consignment Mgt."
     procedure SetConsignmentValuesOnPurchLine(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
-        GenProdPostingGroup_L: Code[10];
-        InventoryPostingGroup_L: Code[10];
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
     begin
-        with PurchaseLine_PT do begin
-            if Type <> Type::Item then
-                exit;
+        if PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item then
+            exit;
 
-            if "No." = '' then
-                exit;
+        if PurchaseLine_PT."No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        if CurrFieldNo_P <> PurchaseLine_PT.FieldNo(PurchaseLine_PT."No.") then
+            exit;
 
-            // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
-            if CurrFieldNo_P <> FieldNo("No.") then
-                exit;
+        SetConsignmentValues(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
-            SetConsignmentValues("No.", "Variant Code", "Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        if RetailConsignmentType_L <> PurchaseLine_PT."Retail Consigment Type" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."Retail Consigment Type", RetailConsignmentType_L);
 
-            if RetailConsignmentType_L <> "Retail Consigment Type" then
-                Validate("Retail Consigment Type", RetailConsignmentType_L);
+        if GenProdPostingGroup_L <> PurchaseLine_PT."Gen. Prod. Posting Group" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
 
-            if GenProdPostingGroup_L <> "Gen. Prod. Posting Group" then
-                Validate("Gen. Prod. Posting Group", GenProdPostingGroup_L);
+        if InventoryPostingGroup_L <> PurchaseLine_PT."Posting Group" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."Posting Group", InventoryPostingGroup_L);
 
-            if InventoryPostingGroup_L <> "Posting Group" then
-                Validate("Posting Group", InventoryPostingGroup_L);
-
-        end;
     end;
 
     [Scope('OnPrem')]
     procedure SetConsignmentValuesOnSalesLine(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
-        GenProdPostingGroup_L: Code[10];
-        InventoryPostingGroup_L: Code[10];
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
     begin
-        with SalesLine_PT do begin
-            if Type <> Type::Item then
-                exit;
+        if SalesLine_PT.Type <> SalesLine_PT.Type::Item then
+            exit;
 
-            if "No." = '' then
-                exit;
+        if SalesLine_PT."No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        if CurrFieldNo_P <> SalesLine_PT.FieldNo(SalesLine_PT."No.") then
+            exit;
 
-            // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
-            if CurrFieldNo_P <> FieldNo("No.") then
-                exit;
+        SetConsignmentValues(SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
-            SetConsignmentValues("No.", "Variant Code", "Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        if RetailConsignmentType_L <> SalesLine_PT."Retail Consigment Type" then
+            SalesLine_PT.Validate(SalesLine_PT."Retail Consigment Type", RetailConsignmentType_L);
 
-            if RetailConsignmentType_L <> "Retail Consigment Type" then
-                Validate("Retail Consigment Type", RetailConsignmentType_L);
+        if GenProdPostingGroup_L <> SalesLine_PT."Gen. Prod. Posting Group" then
+            SalesLine_PT.Validate(SalesLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
 
-            if GenProdPostingGroup_L <> "Gen. Prod. Posting Group" then
-                Validate("Gen. Prod. Posting Group", GenProdPostingGroup_L);
+        if InventoryPostingGroup_L <> SalesLine_PT."Posting Group" then
+            SalesLine_PT.Validate(SalesLine_PT."Posting Group", InventoryPostingGroup_L);
 
-            if InventoryPostingGroup_L <> "Posting Group" then
-                Validate("Posting Group", InventoryPostingGroup_L);
-
-        end;
     end;
 
     [Scope('OnPrem')]
     procedure SetConsignmentValuesOnItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
-        GenProdPostingGroup_L: Code[10];
-        InventoryPostingGroup_L: Code[10];
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
     begin
-        with ItemJournalLine_PT do begin
-            if "Item No." = '' then
-                exit;
+        if ItemJournalLine_PT."Item No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        if CurrFieldNo_P <> ItemJournalLine_PT.FieldNo(ItemJournalLine_PT."Item No.") then
+            exit;
 
-            // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
-            if CurrFieldNo_P <> FieldNo("Item No.") then
-                exit;
+        SetConsignmentValues(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
-            SetConsignmentValues("Item No.", "Variant Code", "Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        if RetailConsignmentType_L <> ItemJournalLine_PT."Retail Consigment Type" then
+            ItemJournalLine_PT.Validate(ItemJournalLine_PT."Retail Consigment Type", RetailConsignmentType_L);
 
-            if RetailConsignmentType_L <> "Retail Consigment Type" then
-                Validate("Retail Consigment Type", RetailConsignmentType_L);
+        if GenProdPostingGroup_L <> ItemJournalLine_PT."Gen. Prod. Posting Group" then
+            ItemJournalLine_PT.Validate(ItemJournalLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
 
-            if GenProdPostingGroup_L <> "Gen. Prod. Posting Group" then
-                Validate("Gen. Prod. Posting Group", GenProdPostingGroup_L);
+        if InventoryPostingGroup_L <> ItemJournalLine_PT."Inventory Posting Group" then
+            ItemJournalLine_PT.Validate(ItemJournalLine_PT."Inventory Posting Group", InventoryPostingGroup_L);
 
-            if InventoryPostingGroup_L <> "Inventory Posting Group" then
-                Validate("Inventory Posting Group", InventoryPostingGroup_L);
-
-        end;
     end;
 
     [Scope('OnPrem')]
     procedure SetConsignmentValuesOnTransferLine(var TransferLine_PT: Record "Transfer Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
-        GenProdPostingGroup_L: Code[10];
-        InventoryPostingGroup_L: Code[10];
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
         LocationCode_L: Code[10];
     begin
-        with TransferLine_PT do begin
-            if "Item No." = '' then
-                exit;
+        if TransferLine_PT."Item No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
+        if CurrFieldNo_P <> TransferLine_PT.FieldNo(TransferLine_PT."Item No.") then
+            exit;
 
-            // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
-            // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
-            if CurrFieldNo_P <> FieldNo("Item No.") then
-                exit;
+        LocationCode_L := TransferLine_PT."Transfer-from Code";
+        SetConsignmentValues(TransferLine_PT."Item No.", TransferLine_PT."Variant Code", LocationCode_L, RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
 
-            LocationCode_L := TransferLine_PT."Transfer-from Code";
-            SetConsignmentValues("Item No.", "Variant Code", LocationCode_L, RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        if RetailConsignmentType_L <> TransferLine_PT."Retail Consigment Type" then
+            TransferLine_PT.Validate(TransferLine_PT."Retail Consigment Type", RetailConsignmentType_L);
 
-            if RetailConsignmentType_L <> "Retail Consigment Type" then
-                Validate("Retail Consigment Type", RetailConsignmentType_L);
+        if GenProdPostingGroup_L <> TransferLine_PT."Gen. Prod. Posting Group" then
+            TransferLine_PT.Validate(TransferLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
 
-            if GenProdPostingGroup_L <> "Gen. Prod. Posting Group" then
-                Validate("Gen. Prod. Posting Group", GenProdPostingGroup_L);
+        if InventoryPostingGroup_L <> TransferLine_PT."Inventory Posting Group" then
+            TransferLine_PT.Validate(TransferLine_PT."Inventory Posting Group", InventoryPostingGroup_L);
 
-            if InventoryPostingGroup_L <> "Inventory Posting Group" then
-                Validate("Inventory Posting Group", InventoryPostingGroup_L);
-
-        end;
     end;
 
     [Scope('OnPrem')]
     procedure SetConsignmentValuesOnPhyInventoryOrderLine(var PhysInventoryOrderLine_PT: Record "Phys. Invt. Order Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
-        GenProdPostingGroup_L: Code[10];
-        InventoryPostingGroup_L: Code[10];
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
         ItemWithConsignmentTypeNotAvailableErr: Label 'Item %1 with Consign type "%2" could not be use in inventory order.', Comment = '%1 %2';
     begin
-        with PhysInventoryOrderLine_PT do begin
-            if "Item No." = '' then
-                exit;
+        if PhysInventoryOrderLine_PT."Item No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
+        if CurrFieldNo_P <> PhysInventoryOrderLine_PT.FieldNo(PhysInventoryOrderLine_PT."Item No.") then
+            exit;
 
-            // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
-            // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
-            if CurrFieldNo_P <> FieldNo("Item No.") then
-                exit;
+        SetConsignmentValues(PhysInventoryOrderLine_PT."Item No.", PhysInventoryOrderLine_PT."Variant Code", PhysInventoryOrderLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
+        if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
+            Error(ItemWithConsignmentTypeNotAvailableErr, PhysInventoryOrderLine_PT."Item No.", Format(RetailConsignmentType_L));
 
-            SetConsignmentValues("Item No.", "Variant Code", "Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        if RetailConsignmentType_L <> PhysInventoryOrderLine_PT."Retail Consigment Type" then
+            PhysInventoryOrderLine_PT.Validate(PhysInventoryOrderLine_PT."Retail Consigment Type", RetailConsignmentType_L);
 
-            // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
-            if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
-                Error(ItemWithConsignmentTypeNotAvailableErr, "Item No.", Format(RetailConsignmentType_L));
+        if GenProdPostingGroup_L <> PhysInventoryOrderLine_PT."Gen. Prod. Posting Group" then
+            PhysInventoryOrderLine_PT.Validate(PhysInventoryOrderLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
 
-            if RetailConsignmentType_L <> "Retail Consigment Type" then
-                Validate("Retail Consigment Type", RetailConsignmentType_L);
+        if InventoryPostingGroup_L <> PhysInventoryOrderLine_PT."Inventory Posting Group" then
+            PhysInventoryOrderLine_PT.Validate(PhysInventoryOrderLine_PT."Inventory Posting Group", InventoryPostingGroup_L);
 
-            if GenProdPostingGroup_L <> "Gen. Prod. Posting Group" then
-                Validate("Gen. Prod. Posting Group", GenProdPostingGroup_L);
-
-            if InventoryPostingGroup_L <> "Inventory Posting Group" then
-                Validate("Inventory Posting Group", InventoryPostingGroup_L);
-
-        end;
     end;
 
     [Scope('OnPrem')]
     procedure SetConsignmentValuesOnPhyInventoryRecordingOrderLine(var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; CurrFieldNo_P: Integer)
     var
         RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
-        GenProdPostingGroup_L: Code[10];
-        InventoryPostingGroup_L: Code[10];
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
         CouldNotUseItemWithConsignmentTypeErr: Label 'Item %1 with consignment type "%2" could not be used in inventory order.', Comment = '%1 %2';
     begin
-        with PhysInvtRecordingLine_PT do begin
-            if "Item No." = '' then
-                exit;
-
-            // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
-            // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
-            if CurrFieldNo_P <> FieldNo("Item No.") then
-                exit;
+        if PhysInvtRecordingLine_PT."Item No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
+        if CurrFieldNo_P <> PhysInvtRecordingLine_PT.FieldNo(PhysInvtRecordingLine_PT."Item No.") then
+            exit;
 
 
-            SetConsignmentValues("Item No.", "Variant Code", "Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        SetConsignmentValues(PhysInvtRecordingLine_PT."Item No.", PhysInvtRecordingLine_PT."Variant Code", PhysInvtRecordingLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
+        if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
+            Error(CouldNotUseItemWithConsignmentTypeErr, PhysInvtRecordingLine_PT."Item No.", Format(RetailConsignmentType_L));
 
-            // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
-            if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
-                Error(CouldNotUseItemWithConsignmentTypeErr, "Item No.", Format(RetailConsignmentType_L));
+        if RetailConsignmentType_L <> PhysInvtRecordingLine_PT."Retail Consigment Type" then
+            PhysInvtRecordingLine_PT.Validate(PhysInvtRecordingLine_PT."Retail Consigment Type", RetailConsignmentType_L);
 
-            if RetailConsignmentType_L <> "Retail Consigment Type" then
-                Validate("Retail Consigment Type", RetailConsignmentType_L);
-
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -436,9 +416,8 @@ codeunit 5407705 "Consignment Mgt."
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         // Reset consigment entries
-        with PurchaseLine_PT do
-            if not (("Document Type" = "Document Type"::Invoice) and ("Purchase Type" = "Purchase Type"::"Consigned Goods")) then
-                exit;
+        if not ((PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Purchase Type" = PurchaseLine_PT."Purchase Type"::"Consigned Goods")) then
+            exit;
 
         ConsiInvEntries_LT.Reset();
         ConsiInvEntries_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");

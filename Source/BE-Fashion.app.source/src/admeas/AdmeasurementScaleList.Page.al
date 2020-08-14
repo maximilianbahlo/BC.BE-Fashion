@@ -3,6 +3,8 @@ page 5138700 "Admeasurement Scale List"
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Admeasurement Scale List';
     CardPageID = "Admeasurement Scale";
     Editable = false;

@@ -1,5 +1,7 @@
 page 5079320 "Label Print Jobs"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Label Print Jobs';
     CardPageID = "Label Print Job";
     Editable = false;

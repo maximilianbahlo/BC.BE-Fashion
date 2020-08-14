@@ -1,5 +1,7 @@
 page 5407614 "OLAP - Setup Card"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'OLAP Einrichtung Karte';
     PageType = Card;
     SourceTable = "OLAP - Setup";

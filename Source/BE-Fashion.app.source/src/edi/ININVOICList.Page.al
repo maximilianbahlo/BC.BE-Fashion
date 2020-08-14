@@ -4,6 +4,7 @@ page 5079491 "IN INVOIC List"
     // BEDAV OL CZ 15.01.15 anpassung actions
     // beterna BL 30.07.2018 : Layout
 
+    ApplicationArea = All;
     Caption = 'IN INVOIC List';
     CardPageID = "IN INVOIC";
     DeleteAllowed = false;

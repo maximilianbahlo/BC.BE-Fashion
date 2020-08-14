@@ -1,5 +1,7 @@
 report 5079200 "Clear Commission Code"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     ProcessingOnly = true;
 
     dataset

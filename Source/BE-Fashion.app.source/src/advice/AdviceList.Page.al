@@ -2,6 +2,7 @@ page 5232559 "Advice List"
 {
     // BEDAV LT 14.08.15 Menge/Restmenge
 
+    ApplicationArea = All;
     Caption = 'Advice List';
     CardPageID = Advice;
     Editable = false;

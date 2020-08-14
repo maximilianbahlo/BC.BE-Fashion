@@ -11,6 +11,7 @@ page 5079316 "Inventory Matrix"
     // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
     // beterna KWE 04.06.19 - Code-Isolierung: QuickEntry auf FALSE gesetzt (außer bei Scanfield)
 
+    ApplicationArea = All;
     Caption = 'Inventory Matrix';
     DeleteAllowed = false;
     PageType = ListPlus;

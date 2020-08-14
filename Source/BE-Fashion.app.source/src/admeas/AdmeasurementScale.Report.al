@@ -1,5 +1,7 @@
 report 5138645 "Admeasurement Scale"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/AdmeasurementScale.rdlc';
     Caption = 'Admeasurement Scale';
@@ -252,7 +254,7 @@ report 5138645 "Admeasurement Scale"
             var
                 FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                 RecRef_LT: RecordRef;
-                OutStream_L: OutStream; 
+                OutStream_L: OutStream;
                 InStream_L: InStream;
             begin
                 Clear(TempBlob_GC);

@@ -3,6 +3,7 @@ page 5079499 "EDI Event Journal"
     // BEDAV OL CZ 21.01.15 "Document Type" hinzugefügt
     // BEDAV BL 27.05.2016 "Open Archived Documents" IN ORDERS zugefügt
 
+    ApplicationArea = All;
     Caption = 'EDI Event Journal';
     DeleteAllowed = false;
     Editable = false;

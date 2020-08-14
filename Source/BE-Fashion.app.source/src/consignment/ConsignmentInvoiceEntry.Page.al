@@ -1,5 +1,7 @@
 page 5079390 "Consignment Invoice Entry"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Consignment Invoice Entry';
     Editable = false;
     PageType = List;

@@ -1,5 +1,7 @@
 page 5079218 "Bundle Line"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Bundle Line';
     PageType = Worksheet;

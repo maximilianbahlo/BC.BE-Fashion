@@ -4,6 +4,8 @@ page 5079336 "Prod. BOM Colour Matrix"
     // BEDAV LT 24.03.15 Fkt. Initialisieren (wenn nur eine Farbe pro Material)
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (xColour_G, IngredientColour_G, MATRIX_CellData, ... Code10 => Code35)
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Prod. BOM Colour Matrix';
     DeleteAllowed = false;
     InsertAllowed = false;

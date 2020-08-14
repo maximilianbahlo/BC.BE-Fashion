@@ -2,6 +2,7 @@ page 5407586 "Webshop Documents Archive"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
     Caption = 'Webshop Documents Archive';
     CardPageID = "Webshop Document Archive";
     DeleteAllowed = false;

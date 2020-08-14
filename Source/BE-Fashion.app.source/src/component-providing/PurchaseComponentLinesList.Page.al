@@ -1,5 +1,7 @@
 page 5407838 "Purchase Component Lines List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Purchase Component Lines';
     DeleteAllowed = false;
     Editable = false;

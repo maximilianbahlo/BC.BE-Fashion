@@ -2,6 +2,8 @@ page 5407840 "Collective Invoice List Card"
 {
     // beterna MTH 25.10.2018 Objekt erstellt
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Collective Invoice List Card';
     PageType = Document;
     RefreshOnActivate = true;

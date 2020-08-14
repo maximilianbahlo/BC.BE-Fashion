@@ -1,5 +1,7 @@
 page 5232633 "Agents Assigned List"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Agents Assigned';
     PageType = List;
     SourceTable = "Agents Assigned";

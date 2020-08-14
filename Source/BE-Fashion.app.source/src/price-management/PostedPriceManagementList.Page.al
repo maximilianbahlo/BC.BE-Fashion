@@ -3,6 +3,7 @@ page 5232621 "Posted Price Management List"
     // BEDAV CZ Mai 2013 komplett überarbeitet
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
+    ApplicationArea = All;
     Caption = 'Posted Price Management List';
     CardPageID = "Posted Price Management";
     Editable = false;

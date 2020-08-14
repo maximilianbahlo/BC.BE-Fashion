@@ -2,6 +2,7 @@ page 5407507 Scanpage
 {
     // beterna MTH 07.03.17 Anp. Caption
 
+    ApplicationArea = All;
     Caption = 'Scanpage';
     Editable = false;
     PageType = Worksheet;

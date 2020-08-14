@@ -1,5 +1,7 @@
 page 5407699 "Posted Whse. Additional Costs"
 {
+    ApplicationArea = All;
+    UsageCategory = Administration;
     AutoSplitKey = true;
     Caption = 'Posted Whse. Additional Costs';
     DeleteAllowed = false;

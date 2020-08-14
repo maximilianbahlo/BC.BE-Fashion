@@ -2,6 +2,8 @@ page 5407603 "Webshop Category Assigned"
 {
     // BE.Commerce
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'Webshop Category Assigned';
     Editable = false;
     PageType = List;

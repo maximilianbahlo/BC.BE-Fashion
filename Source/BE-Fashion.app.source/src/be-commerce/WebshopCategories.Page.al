@@ -3,6 +3,7 @@ page 5407563 "Webshop Categories"
     // BE.Commerce
     // BEDAV CLI 18.12.15 Action Export -> XMLport geändert
 
+    ApplicationArea = All;
     Caption = 'Webshop Categories';
     PageType = List;
     SourceTable = "Webshop Category";

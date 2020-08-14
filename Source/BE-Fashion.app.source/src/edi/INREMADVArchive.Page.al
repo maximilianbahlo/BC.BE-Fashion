@@ -3,6 +3,8 @@ page 5232596 "IN REMADV Archive"
     // BEDAV FLB 29.03.11 Objekt angelegt
     // BEDAV USC 27.05.13 in NAV 2013 eingebaut und im Nummernereich verschoben
 
+    ApplicationArea = All;
+    UsageCategory = Administration;
     Caption = 'IN REMADV Archive';
     DelayedInsert = true;
     DeleteAllowed = false;

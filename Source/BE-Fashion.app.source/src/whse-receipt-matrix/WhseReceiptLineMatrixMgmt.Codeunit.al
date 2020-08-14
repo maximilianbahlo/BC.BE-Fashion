@@ -20,7 +20,7 @@ codeunit 5079205 "Whse Receipt Line Matrix Mgmt."
         AcceptSurplusInReceiptQst: Label 'There are surpluses in receipt. Accept them?';
         ProcessingCancelledMsg: Label 'Processing was canceled.';
         NoVariantsFoundForItemErr: Label 'No Variants found to Item %1 Colour %2, Size Run %3, Size %4.', Comment = '%1 %2 %3 %4';
-    
+
     [Scope('OnPrem')]
     procedure GetSizesAndOrders(WhseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
@@ -42,190 +42,181 @@ codeunit 5079205 "Whse Receipt Line Matrix Mgmt."
         LineNo_L: Integer;
         DecTemp_L: Decimal;
     begin
-        with WhseReceiptLine_PT do begin
-            Clear(LineNo_L);
-            WhseReceiptLineMatrix_LT.Reset();
+        Clear(LineNo_L);
+        WhseReceiptLineMatrix_LT.Reset();
+        // Purchase Lines filtern
+        PurchaseLine2_LT.Reset();
+        PurchaseLine2_LT.SetCurrentKey("Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity");
+        PurchaseLine_LT.Reset();
+        PurchaseLine_LT.SetCurrentKey("Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity");
+        PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+        PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
+        PurchaseLine_LT.SetRange("No.", WhseReceiptLine_PT."Item No.");
+        PurchaseLine_LT.SetRange("Size Run", WhseReceiptLine_PT."Size Run");
+        PurchaseLine_LT.SetRange(Colour, WhseReceiptLine_PT.Colour);
+        //BEDAV CLI 05.08.16
+        // BEDAV CLI 27.01.16 ..
+        PurchaseLine_LT.SetRange("Location Code", WhseReceiptLine_PT."Location Code");
+        //.. BEDAV CLI 27.01.16
+        PurchaseLine_LT.SetRange("Buy-from Vendor No.", WhseReceiptLine_PT."Vendor No.");
+        // BEDAV TK  01.08.17 Ticket 980
+        PurchaseLine_LT.SetRange(Status, PurchaseLine_LT.Status::Released);
+        PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
+        if not PurchaseLine_LT.Find('-') then
+            exit;
+        // Receipt Lines filtern
+        WhseReceiptLine_LT.Reset();
+        WhseReceiptLine_LT.SetCurrentKey("No.", "Source Type", "Source Subtype", "Source No.");
+        WhseReceiptLine_LT.SetRange("No.", WhseReceiptLine_PT."No.");
+        WhseReceiptLine_LT.SetRange("Source Type", Database::"Purchase Line");
+        WhseReceiptLine_LT.SetRange("Source Subtype", PurchaseLine_LT."Document Type"::Order);
+        WhseReceiptLine_LT.SetRange("Item No.", WhseReceiptLine_PT."Item No.");
+        WhseReceiptLine_LT.SetRange("Size Run", WhseReceiptLine_PT."Size Run");
+        WhseReceiptLine_LT.SetRange(Colour, WhseReceiptLine_PT.Colour);
+        WhseReceiptLine_LT.SetRange("Location Code", WhseReceiptLine_PT."Location Code");
+        // BEDAV CLI 27.01.16
+        // Size Runs Assigned filtern
+        SizeRunsAssigned_LT.Reset();
+        SizeRunsAssigned_LT.SetRange("Item No.", WhseReceiptLine_PT."Item No.");
+        SizeRunsAssigned_LT.SetRange("Size Run", WhseReceiptLine_PT."Size Run");
+        if not SizeRunsAssigned_LT.IsEmpty() then begin
+            SizesAssigned_LT.SetCurrentKey("Size Run", SizesAssigned_LT.Sequence, SizesAssigned_LT.Size);
+            SizesAssigned_LT.SetRange("Size Run", WhseReceiptLine_PT."Size Run");
 
-            // Purchase Lines filtern
-            PurchaseLine2_LT.Reset();
-            PurchaseLine2_LT.SetCurrentKey("Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity");
-            PurchaseLine_LT.Reset();
-            PurchaseLine_LT.SetCurrentKey("Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity");
-            PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
-            PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
-            PurchaseLine_LT.SetRange("No.", "Item No.");
-            PurchaseLine_LT.SetRange("Size Run", "Size Run");
-            PurchaseLine_LT.SetRange(Colour, Colour);  //BEDAV CLI 05.08.16
-
-            // BEDAV CLI 27.01.16 ..
-            PurchaseLine_LT.SetRange("Location Code", "Location Code");
-            //.. BEDAV CLI 27.01.16
-
-            PurchaseLine_LT.SetRange("Buy-from Vendor No.", WhseReceiptLine_PT."Vendor No."); // BEDAV TK  01.08.17 Ticket 980
-
-            PurchaseLine_LT.SetRange(Status, PurchaseLine_LT.Status::Released);
-            PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-            if not PurchaseLine_LT.Find('-') then
-                exit;
-
-            // Receipt Lines filtern
-            WhseReceiptLine_LT.Reset();
-            WhseReceiptLine_LT.SetCurrentKey("No.", "Source Type", "Source Subtype", "Source No.");
-            WhseReceiptLine_LT.SetRange("No.", "No.");
-            WhseReceiptLine_LT.SetRange("Source Type", Database::"Purchase Line");
-            WhseReceiptLine_LT.SetRange("Source Subtype", PurchaseLine_LT."Document Type"::Order);
-            WhseReceiptLine_LT.SetRange("Item No.", "Item No.");
-            WhseReceiptLine_LT.SetRange("Size Run", "Size Run");
-            WhseReceiptLine_LT.SetRange(Colour, Colour);
-            WhseReceiptLine_LT.SetRange("Location Code", "Location Code");  // BEDAV CLI 27.01.16
-
-            // Size Runs Assigned filtern
-            SizeRunsAssigned_LT.Reset();
-            SizeRunsAssigned_LT.SetRange("Item No.", "Item No.");
-            SizeRunsAssigned_LT.SetRange("Size Run", "Size Run");
-            if not SizeRunsAssigned_LT.IsEmpty() then begin
-                SizesAssigned_LT.SetCurrentKey("Size Run", SizesAssigned_LT.Sequence, SizesAssigned_LT.Size);
-                SizesAssigned_LT.SetRange("Size Run", "Size Run");
-
+            Clear(Counter);
+            if SizesAssigned_LT.Find('-') then begin
+                // Matrix Size Line erzeugen
+                CreateMatrixLine(WhseReceiptLineMatrix_LT, WhseReceiptLine_PT, '', '', WhseReceiptLineMatrix_LT."Line Type"::Size, 0D, LineNo_L);
+                RRSize_L.GetTable(WhseReceiptLineMatrix_LT);
                 Clear(Counter);
-                if SizesAssigned_LT.Find('-') then begin
-                    // Matrix Size Line erzeugen
-                    CreateMatrixLine(WhseReceiptLineMatrix_LT, WhseReceiptLine_PT, '', '', WhseReceiptLineMatrix_LT."Line Type"::Size, 0D, LineNo_L);
-                    RRSize_L.GetTable(WhseReceiptLineMatrix_LT);
+                repeat
+                    Counter := Counter + 1;
+                    FRSize_L := RRSize_L.Field(199 + Counter);
+                    FRSize_L.Value := Format(SizesAssigned_LT.Size);
+                until SizesAssigned_LT.Next() = 0;
+
+                RRSize_L.Modify();
+            end else
+                exit;
+        end else
+            exit;
+        // Matrix Receipt Line erzeugen
+        CreateMatrixLine(WhseReceiptLineMatrix_LT, WhseReceiptLine_PT, '', '', WhseReceiptLineMatrix_LT."Line Type"::Receipt, 0D, LineNo_L);
+        RRReceipt_L.GetTable(WhseReceiptLineMatrix_LT);
+
+        repeat
+            // Schleife über Purchase Lines
+            if WarehouseRequest_LT.Get(WarehouseRequest_LT.Type::Inbound,
+                                       PurchaseLine_LT."Location Code", 39, 1, PurchaseLine_LT."Document No.")
+            then begin
+                PurchaseHeader_LT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.");
+                WhseReceiptLine_LT.SetRange("Source No.", PurchaseHeader_LT."No.");
+                WhseReceiptLineMatrix_LT.SetRange("Warehouse Receipt No.", WhseReceiptLine_PT."No.");
+                WhseReceiptLineMatrix_LT.SetRange("Document Type", PurchaseLine_LT."Document Type");
+                WhseReceiptLineMatrix_LT.SetRange("Document No.", PurchaseLine_LT."Document No.");
+                WhseReceiptLineMatrix_LT.SetRange("Item No.", PurchaseLine_LT."No.");
+                WhseReceiptLineMatrix_LT.SetRange("Size Run", PurchaseLine_LT."Size Run");
+                WhseReceiptLineMatrix_LT.SetRange(Colour, PurchaseLine_LT.Colour);
+                WhseReceiptLineMatrix_LT.SetRange("Line Type", WhseReceiptLineMatrix_LT."Line Type"::Ordered);
+                if not WhseReceiptLineMatrix_LT.Find('+') then begin
+                    WhseReceiptLineMatrix_LT.Reset();
+                    // Matrix Order Line erzeugen
+                    CreateMatrixLine(WhseReceiptLineMatrix_LT,
+                                     WhseReceiptLine_PT,
+                                     PurchaseLine_LT."Document No.",
+                                     PurchaseLine_LT."Location Code",
+                                     WhseReceiptLineMatrix_LT."Line Type"::Ordered,
+                                     PurchaseHeader_LT."Expected Receipt Date",
+                                     LineNo_L);
+
+                    RR_L.GetTable(WhseReceiptLineMatrix_LT);
+                    PurchaseLine2_LT.CopyFilters(PurchaseLine_LT);
+                    PurchaseLine2_LT.SetRange("Document No.", PurchaseLine_LT."Document No.");
+
+                    SizesAssigned_LT.Find('-');
+
                     Clear(Counter);
                     repeat
                         Counter := Counter + 1;
                         FRSize_L := RRSize_L.Field(199 + Counter);
-                        FRSize_L.Value := Format(SizesAssigned_LT.Size);
+
+                        PurchaseLine2_LT.SetRange(Size, Format(FRSize_L.Value()));
+                        PurchaseLine2_LT.CalcSums("Outstanding Quantity");
+
+                        FR_L := RR_L.Field(199 + Counter);
+
+                        if PurchaseLine2_LT."Outstanding Quantity" <> 0 then
+                            FR_L.Value := Format(PurchaseLine2_LT."Outstanding Quantity")
+                        else
+                            FR_L.Value := '';
                     until SizesAssigned_LT.Next() = 0;
 
-                    RRSize_L.Modify();
-                end else
-                    exit;
-            end else
-                exit;
+                    RR_L.Modify();
+                    // Matrix "To Receive" Line erzeugen
+                    CreateMatrixLine(WhseReceiptLineMatrix_LT,
+                                     WhseReceiptLine_PT,
+                                     PurchaseLine_LT."Document No.",
+                                     PurchaseLine_LT."Location Code",
+                                     WhseReceiptLineMatrix_LT."Line Type"::"To Receive",
+                                     PurchaseHeader_LT."Expected Receipt Date",
+                                     LineNo_L);
 
-            // Matrix Receipt Line erzeugen
-            CreateMatrixLine(WhseReceiptLineMatrix_LT, WhseReceiptLine_PT, '', '', WhseReceiptLineMatrix_LT."Line Type"::Receipt, 0D, LineNo_L);
-            RRReceipt_L.GetTable(WhseReceiptLineMatrix_LT);
+                    RR_L.GetTable(WhseReceiptLineMatrix_LT);
 
-            repeat
-                // Schleife über Purchase Lines
-                if WarehouseRequest_LT.Get(WarehouseRequest_LT.Type::Inbound,
-                                           PurchaseLine_LT."Location Code", 39, 1, PurchaseLine_LT."Document No.")
-                then begin
-                    PurchaseHeader_LT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.");
-                    WhseReceiptLine_LT.SetRange("Source No.", PurchaseHeader_LT."No.");
-                    WhseReceiptLineMatrix_LT.SetRange("Warehouse Receipt No.", "No.");
-                    WhseReceiptLineMatrix_LT.SetRange("Document Type", PurchaseLine_LT."Document Type");
-                    WhseReceiptLineMatrix_LT.SetRange("Document No.", PurchaseLine_LT."Document No.");
-                    WhseReceiptLineMatrix_LT.SetRange("Item No.", PurchaseLine_LT."No.");
-                    WhseReceiptLineMatrix_LT.SetRange("Size Run", PurchaseLine_LT."Size Run");
-                    WhseReceiptLineMatrix_LT.SetRange(Colour, PurchaseLine_LT.Colour);
-                    WhseReceiptLineMatrix_LT.SetRange("Line Type", WhseReceiptLineMatrix_LT."Line Type"::Ordered);
-                    if not WhseReceiptLineMatrix_LT.Find('+') then begin
-                        WhseReceiptLineMatrix_LT.Reset();
+                    SizesAssigned_LT.Find('-');
 
-                        // Matrix Order Line erzeugen
-                        CreateMatrixLine(WhseReceiptLineMatrix_LT,
-                                         WhseReceiptLine_PT,
-                                         PurchaseLine_LT."Document No.",
-                                         PurchaseLine_LT."Location Code",
-                                         WhseReceiptLineMatrix_LT."Line Type"::Ordered,
-                                         PurchaseHeader_LT."Expected Receipt Date",
-                                         LineNo_L);
+                    Clear(Counter);
+                    repeat
+                        Counter := Counter + 1;
+                        FRSize_L := RRSize_L.Field(199 + Counter);
 
-                        RR_L.GetTable(WhseReceiptLineMatrix_LT);
-                        PurchaseLine2_LT.CopyFilters(PurchaseLine_LT);
-                        PurchaseLine2_LT.SetRange("Document No.", PurchaseLine_LT."Document No.");
+                        WhseReceiptLine_LT.SetRange(Size, Format(FRSize_L.Value()));
+                        WhseReceiptLine_LT.CalcSums("Qty. to Receive");
 
-                        SizesAssigned_LT.Find('-');
+                        FR_L := RR_L.Field(199 + Counter);
+                        FRReceipt_L := RRReceipt_L.Field(199 + Counter);
 
-                        Clear(Counter);
-                        repeat
-                            Counter := Counter + 1;
-                            FRSize_L := RRSize_L.Field(199 + Counter);
+                        if WhseReceiptLine_LT."Qty. to Receive" <> 0 then
+                            FR_L.Value := Format(WhseReceiptLine_LT."Qty. to Receive")
+                        else
+                            FR_L.Value := '';
+                        // Increment Matrix Receipt Line
+                        if not Evaluate(DecTemp_L, Format(FRReceipt_L.Value())) then
+                            DecTemp_L := 0;
+                        if (DecTemp_L + WhseReceiptLine_LT."Qty. to Receive") <> 0 then
+                            FRReceipt_L.Value := Format(DecTemp_L + WhseReceiptLine_LT."Qty. to Receive")
+                        else
+                            FRReceipt_L.Value := '';
+                    until SizesAssigned_LT.Next() = 0;
 
-                            PurchaseLine2_LT.SetRange(Size, Format(FRSize_L.Value()));
-                            PurchaseLine2_LT.CalcSums("Outstanding Quantity");
-
-                            FR_L := RR_L.Field(199 + Counter);
-
-                            if PurchaseLine2_LT."Outstanding Quantity" <> 0 then
-                                FR_L.Value := Format(PurchaseLine2_LT."Outstanding Quantity")
-                            else
-                                FR_L.Value := '';
-                        until SizesAssigned_LT.Next() = 0;
-
-                        RR_L.Modify();
-
-                        // Matrix "To Receive" Line erzeugen
-                        CreateMatrixLine(WhseReceiptLineMatrix_LT,
-                                         WhseReceiptLine_PT,
-                                         PurchaseLine_LT."Document No.",
-                                         PurchaseLine_LT."Location Code",
-                                         WhseReceiptLineMatrix_LT."Line Type"::"To Receive",
-                                         PurchaseHeader_LT."Expected Receipt Date",
-                                         LineNo_L);
-
-                        RR_L.GetTable(WhseReceiptLineMatrix_LT);
-
-                        SizesAssigned_LT.Find('-');
-
-                        Clear(Counter);
-                        repeat
-                            Counter := Counter + 1;
-                            FRSize_L := RRSize_L.Field(199 + Counter);
-
-                            WhseReceiptLine_LT.SetRange(Size, Format(FRSize_L.Value()));
-                            WhseReceiptLine_LT.CalcSums("Qty. to Receive");
-
-                            FR_L := RR_L.Field(199 + Counter);
-                            FRReceipt_L := RRReceipt_L.Field(199 + Counter);
-
-                            if WhseReceiptLine_LT."Qty. to Receive" <> 0 then
-                                FR_L.Value := Format(WhseReceiptLine_LT."Qty. to Receive")
-                            else
-                                FR_L.Value := '';
-
-                            // Increment Matrix Receipt Line
-                            if not Evaluate(DecTemp_L, Format(FRReceipt_L.Value())) then
-                                DecTemp_L := 0;
-                            if (DecTemp_L + WhseReceiptLine_LT."Qty. to Receive") <> 0 then
-                                FRReceipt_L.Value := Format(DecTemp_L + WhseReceiptLine_LT."Qty. to Receive")
-                            else
-                                FRReceipt_L.Value := '';
-                        until SizesAssigned_LT.Next() = 0;
-
-                        RR_L.Modify();
-                    end;
+                    RR_L.Modify();
                 end;
-            until PurchaseLine_LT.Next() = 0;
+            end;
+        until PurchaseLine_LT.Next() = 0;
 
-            RRReceipt_L.Modify();
-            RRReceipt_L.Close();
-            RR_L.Close();
-            RRSize_L.Close();
-            PurchaseLine_LT.Reset();
+        RRReceipt_L.Modify();
+        RRReceipt_L.Close();
+        RR_L.Close();
+        RRSize_L.Close();
+        PurchaseLine_LT.Reset();
+        // Matrix Outstanding Line erzeugen
+        CreateMatrixLine(WhseReceiptLineMatrix_LT, WhseReceiptLine_PT, '', '',
+                         WhseReceiptLineMatrix_LT."Line Type"::Outstanding, 0D, LineNo_L);
 
-            // Matrix Outstanding Line erzeugen
-            CreateMatrixLine(WhseReceiptLineMatrix_LT, WhseReceiptLine_PT, '', '',
-                             WhseReceiptLineMatrix_LT."Line Type"::Outstanding, 0D, LineNo_L);
+        WhseReceiptLineMatrix_LT.Reset();
+        WhseReceiptLineMatrix_LT.SetRange("Warehouse Receipt No.", WhseReceiptLine_PT."No.");
+        WhseReceiptLineMatrix_LT.SetRange("Item No.", WhseReceiptLine_PT."Item No.");
+        WhseReceiptLineMatrix_LT.SetRange("Size Run", WhseReceiptLine_PT."Size Run");
+        WhseReceiptLineMatrix_LT.SetRange(Colour, WhseReceiptLine_PT.Colour);
+        WhseReceiptLineMatrix_LT.SetFilter("Line Type", '%1|%2',
+                                           WhseReceiptLineMatrix_LT."Line Type"::"To Receive",
+                                           WhseReceiptLineMatrix_LT."Line Type"::Receipt);
+        if WhseReceiptLineMatrix_LT.Find('-') then
+            repeat
+                WhseReceiptLineMatrix_LT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_LT);
+                WhseReceiptLineMatrix_LT.Modify();
+            until WhseReceiptLineMatrix_LT.Next() = 0;
 
-            WhseReceiptLineMatrix_LT.Reset();
-            WhseReceiptLineMatrix_LT.SetRange("Warehouse Receipt No.", "No.");
-            WhseReceiptLineMatrix_LT.SetRange("Item No.", "Item No.");
-            WhseReceiptLineMatrix_LT.SetRange("Size Run", "Size Run");
-            WhseReceiptLineMatrix_LT.SetRange(Colour, Colour);
-            WhseReceiptLineMatrix_LT.SetFilter("Line Type", '%1|%2',
-                                               WhseReceiptLineMatrix_LT."Line Type"::"To Receive",
-                                               WhseReceiptLineMatrix_LT."Line Type"::Receipt);
-            if WhseReceiptLineMatrix_LT.Find('-') then
-                repeat
-                    WhseReceiptLineMatrix_LT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_LT);
-                    WhseReceiptLineMatrix_LT.Modify();
-                until WhseReceiptLineMatrix_LT.Next() = 0;
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -1038,65 +1029,66 @@ codeunit 5079205 "Whse Receipt Line Matrix Mgmt."
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
         OldQtyDec_L: Decimal;
     begin
-        with WhseReceiptLine_LT do begin
-            // Prüfe, ob Receiptline bereits existiert
-            Reset();
-            SetRange("No.", WhseRecieptLineMatrix_PT."Warehouse Receipt No.");
-            SetRange("Item No.", PurchaseLine_PT."No.");
-            SetRange("Variant Code", PurchaseLine_PT."Variant Code");
-            SetRange("Source No.", PurchaseLine_PT."Document No.");
-            SetRange("Source Line No.", PurchaseLine_PT."Line No.");
-            if Find('-') then begin
-                // Trage Wareneingangsmenge neu ein
-                OldQtyDec_L := "Qty. to Receive";
-                Validate(Quantity, PurchaseLine_PT."Outstanding Quantity");
-                if Surplus_L then begin
-                    // beterna CLI 09.08.19...
-                    // WhseReceiptLine_LT.AllowingOverShip_FN(TRUE);
-                    WhseReceiptHeader_LT.Get("No.");
-                    WhseReceiptHeader_LT."Allow Overship" := true;
-                    WhseReceiptHeader_LT.Modify();
-                    // ...beterna CLI 09.08.19
-                    Validate("Qty. to Receive", OldQtyDec_L + DecQty_L);
-                end else
-                    Validate("Qty. to Receive", DecQty_L);
+        // Prüfe, ob Receiptline bereits existiert
+        WhseReceiptLine_LT.Reset();
+        WhseReceiptLine_LT.SetRange(WhseReceiptLine_LT."No.", WhseRecieptLineMatrix_PT."Warehouse Receipt No.");
+        WhseReceiptLine_LT.SetRange(WhseReceiptLine_LT."Item No.", PurchaseLine_PT."No.");
+        WhseReceiptLine_LT.SetRange(WhseReceiptLine_LT."Variant Code", PurchaseLine_PT."Variant Code");
+        WhseReceiptLine_LT.SetRange(WhseReceiptLine_LT."Source No.", PurchaseLine_PT."Document No.");
+        WhseReceiptLine_LT.SetRange(WhseReceiptLine_LT."Source Line No.", PurchaseLine_PT."Line No.");
+        if WhseReceiptLine_LT.Find('-') then begin
+            // Trage Wareneingangsmenge neu ein
+            OldQtyDec_L := WhseReceiptLine_LT."Qty. to Receive";
+            WhseReceiptLine_LT.Validate(WhseReceiptLine_LT.Quantity, PurchaseLine_PT."Outstanding Quantity");
+            if Surplus_L then begin
+                // beterna CLI 09.08.19...
+                // WhseReceiptLine_LT.AllowingOverShip_FN(TRUE);
+                WhseReceiptHeader_LT.Get(WhseReceiptLine_LT."No.");
+                WhseReceiptHeader_LT."Allow Overship" := true;
+                WhseReceiptHeader_LT.Modify();
+                // ...beterna CLI 09.08.19
+                WhseReceiptLine_LT.Validate(WhseReceiptLine_LT."Qty. to Receive", OldQtyDec_L + DecQty_L);
+            end else
+                WhseReceiptLine_LT.Validate(WhseReceiptLine_LT."Qty. to Receive", DecQty_L);
 
-                "Starting Date" := WorkDate();
-                Status := GetLineStatus();
-                WhseRcptLineFunctions_LC.FillWhseRcptLineFields_FN(WhseReceiptLine_LT, PurchaseLine_PT);  // beterna CLI 30.07.19
-                Modify();
-            end else begin
-                // Füge neue Receiptline ein
-                LineNo_L := LineNo_L + 10000;
-                Init();
-                "No." := WhseRecieptLineMatrix_PT."Warehouse Receipt No.";
-                "Line No." := LineNo_L;
-                "Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";
-                Validate("Item No.", PurchaseLine_PT."No.");
-                Validate("Variant Code", PurchaseLine_PT."Variant Code");
-                "Source Document" := "Source Document"::"Purchase Order";
-                "Source Type" := Database::"Purchase Line";
-                "Source No." := PurchaseLine_PT."Document No.";
-                "Source Line No." := PurchaseLine_PT."Line No.";
-                "Source Subtype" := 1;
-                "Unit of Measure Code" := PurchaseLine_PT."Unit of Measure Code";
-                "Qty. per Unit of Measure" := PurchaseLine_PT."Qty. per Unit of Measure";
-                Description := PurchaseLine_PT.Description;
-                "Description 2" := PurchaseLine_PT."Description 2";
-                "Location Code" := PurchaseLine_PT."Location Code";
-                Validate(Quantity, PurchaseLine_PT."Outstanding Quantity");
-                Validate("Qty. to Receive", DecQty_L);
-                "Starting Date" := WorkDate();
-                Status := GetLineStatus();
+            WhseReceiptLine_LT."Starting Date" := WorkDate();
+            WhseReceiptLine_LT.Status := WhseReceiptLine_LT.GetLineStatus();
+            WhseRcptLineFunctions_LC.FillWhseRcptLineFields_FN(WhseReceiptLine_LT, PurchaseLine_PT);
+            // beterna CLI 30.07.19
+            WhseReceiptLine_LT.Modify();
+        end else begin
+            // Füge neue Receiptline ein
+            LineNo_L := LineNo_L + 10000;
+            WhseReceiptLine_LT.Init();
+            WhseReceiptLine_LT."No." := WhseRecieptLineMatrix_PT."Warehouse Receipt No.";
+            WhseReceiptLine_LT."Line No." := LineNo_L;
+            WhseReceiptLine_LT."Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";
+            WhseReceiptLine_LT.Validate(WhseReceiptLine_LT."Item No.", PurchaseLine_PT."No.");
+            WhseReceiptLine_LT.Validate(WhseReceiptLine_LT."Variant Code", PurchaseLine_PT."Variant Code");
+            WhseReceiptLine_LT."Source Document" := WhseReceiptLine_LT."Source Document"::"Purchase Order";
+            WhseReceiptLine_LT."Source Type" := Database::"Purchase Line";
+            WhseReceiptLine_LT."Source No." := PurchaseLine_PT."Document No.";
+            WhseReceiptLine_LT."Source Line No." := PurchaseLine_PT."Line No.";
+            WhseReceiptLine_LT."Source Subtype" := 1;
+            WhseReceiptLine_LT."Unit of Measure Code" := PurchaseLine_PT."Unit of Measure Code";
+            WhseReceiptLine_LT."Qty. per Unit of Measure" := PurchaseLine_PT."Qty. per Unit of Measure";
+            WhseReceiptLine_LT.Description := PurchaseLine_PT.Description;
+            WhseReceiptLine_LT."Description 2" := PurchaseLine_PT."Description 2";
+            WhseReceiptLine_LT."Location Code" := PurchaseLine_PT."Location Code";
+            WhseReceiptLine_LT.Validate(WhseReceiptLine_LT.Quantity, PurchaseLine_PT."Outstanding Quantity");
+            WhseReceiptLine_LT.Validate(WhseReceiptLine_LT."Qty. to Receive", DecQty_L);
+            WhseReceiptLine_LT."Starting Date" := WorkDate();
+            WhseReceiptLine_LT.Status := WhseReceiptLine_LT.GetLineStatus();
 
-                WhseReceiptHeader_LT.Reset();
-                if WhseReceiptHeader_LT.Get(WhseReceiptLine_LT."No.") then
-                    UpdateReceiptLine(WhseReceiptLine_LT, WhseReceiptHeader_LT);
+            WhseReceiptHeader_LT.Reset();
+            if WhseReceiptHeader_LT.Get(WhseReceiptLine_LT."No.") then
+                UpdateReceiptLine(WhseReceiptLine_LT, WhseReceiptHeader_LT);
 
-                WhseRcptLineFunctions_LC.FillWhseRcptLineFields_FN(WhseReceiptLine_LT, PurchaseLine_PT);  // beterna CLI 30.07.19
-                Insert(true);
-            end;
+            WhseRcptLineFunctions_LC.FillWhseRcptLineFields_FN(WhseReceiptLine_LT, PurchaseLine_PT);
+            // beterna CLI 30.07.19
+            WhseReceiptLine_LT.Insert(true);
         end;
+
     end;
 
     [Scope('OnPrem')]
@@ -1117,64 +1109,61 @@ codeunit 5079205 "Whse Receipt Line Matrix Mgmt."
         then
             Error(NoVariantsFoundForItemErr, WarehouseReceiptLineMatrix_PT."Item No.", WarehouseReceiptLineMatrix_PT."Size Run", Size_P,
                    WarehouseReceiptLineMatrix_PT.Colour);
+        // Prüfe, ob Purchase Line bereits existiert
+        PurchaseLine_LT.Reset();
+        PurchaseLine_LT.SetRange(PurchaseLine_LT."Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLine_LT.SetRange(PurchaseLine_LT."Document No.", PurchaseHeader_PT."No.");
+        PurchaseLine_LT.LockTable();
+        if PurchaseLine_LT.Find('+') then
+            LastNo_L := PurchaseLine_LT."Line No."
+        else
+            LastNo_L := 0;
 
-        with PurchaseLine_LT do begin
-            // Prüfe, ob Purchase Line bereits existiert
-            Reset();
-            SetRange("Document Type", PurchaseHeader_PT."Document Type");
-            SetRange("Document No.", PurchaseHeader_PT."No.");
-            LockTable();
-            if Find('+') then
-                LastNo_L := "Line No."
-            else
-                LastNo_L := 0;
+        PurchaseLine_LT.SetCurrentKey(PurchaseLine_LT.Type, PurchaseLine_LT."No.", PurchaseLine_LT."Variant Code");
+        PurchaseLine_LT.SetRange(PurchaseLine_LT.Type, PurchaseLine_LT.Type::Item);
+        PurchaseLine_LT.SetRange(PurchaseLine_LT."No.", ItemVariant_LT."Item No.");
+        PurchaseLine_LT.SetRange(PurchaseLine_LT."Variant Code", ItemVariant_LT.Code);
+        if not PurchaseLine_LT.FindFirst() then begin
+            // beterna CLI 08.08.19...
+            // WareHouseAllowOvership_FN(TRUE);
+            // PurchaseHeader_PT."Whse. Allow Overship" := true;
+            // PurchaseHeader_PT.Modify();
+            PurchaseLineFlags_LC.SetWhseAllowOvership(true);
+            // ...beterna CLI 08.08.19
+            LastNo_L := LastNo_L + 10000;
+            PurchaseLine_LT.Init();
+            PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
+            PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
+            PurchaseLine_LT."Line No." := LastNo_L;
+            PurchaseLine_LT.Validate(PurchaseLine_LT."Buy-from Vendor No.", PurchaseHeader_PT."Buy-from Vendor No.");
+            PurchaseLine_LT.Validate(PurchaseLine_LT.Type, PurchaseLine_LT.Type::Item);
+            PurchaseLine_LT.Validate(PurchaseLine_LT."Location Code", PurchaseHeader_PT."Location Code");
+            PurchaseLine_LT.Validate(PurchaseLine_LT."No.", WarehouseReceiptLineMatrix_PT."Item No.");
+            PurchaseLine_LT.Validate(PurchaseLine_LT."Variant Code", ItemVariant_LT.Code);
+            PurchaseLine_LT.Validate(PurchaseLine_LT.Quantity, 0);
+            PurchaseLine_LT.Validate(PurchaseLine_LT."Qty. to Receive", DecQty_P);
+            PurchaseLine_LT.Insert(true);
 
-            SetCurrentKey(Type, "No.", "Variant Code");
-            SetRange(Type, Type::Item);
-            SetRange("No.", ItemVariant_LT."Item No.");
-            SetRange("Variant Code", ItemVariant_LT.Code);
-            if not FindFirst() then begin
-                // beterna CLI 08.08.19...
-                // WareHouseAllowOvership_FN(TRUE);
-                // PurchaseHeader_PT."Whse. Allow Overship" := true;
-                // PurchaseHeader_PT.Modify();
-                PurchaseLineFlags_LC.SetWhseAllowOvership(true);
-                // ...beterna CLI 08.08.19
-                LastNo_L := LastNo_L + 10000;
-                Init();
-                "Document Type" := PurchaseHeader_PT."Document Type";
-                "Document No." := PurchaseHeader_PT."No.";
-                "Line No." := LastNo_L;
-                Validate("Buy-from Vendor No.", PurchaseHeader_PT."Buy-from Vendor No.");
-                Validate(Type, Type::Item);
-                Validate("Location Code", PurchaseHeader_PT."Location Code");
-                Validate("No.", WarehouseReceiptLineMatrix_PT."Item No.");
-                Validate("Variant Code", ItemVariant_LT.Code);
-                Validate(Quantity, 0);
-                Validate("Qty. to Receive", DecQty_P);
-                Insert(true);
+            PurchaseLineFlags_LC.SetWhseAllowOvership(false);
 
-                PurchaseLineFlags_LC.SetWhseAllowOvership(false);
+            PurchaseLine_PT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.");
+            exit(true);
+        end else
+            exit(false);
 
-                PurchaseLine_PT.Get("Document Type", "Document No.", "Line No.");
-                exit(true);
-            end else
-                exit(false);
-        end;
     end;
 
     local procedure UpdateReceiptLine(var WhseReceiptLine: Record "Warehouse Receipt Line"; WhseReceiptHeader: Record "Warehouse Receipt Header")
     begin
-        with WhseReceiptLine do begin
-            if WhseReceiptHeader."Zone Code" <> '' then
-                Validate("Zone Code", WhseReceiptHeader."Zone Code");
-            if WhseReceiptHeader."Bin Code" <> '' then
-                Validate("Bin Code", WhseReceiptHeader."Bin Code");
-            if WhseReceiptHeader."Cross-Dock Zone Code" <> '' then
-                Validate("Cross-Dock Zone Code", WhseReceiptHeader."Cross-Dock Zone Code");
-            if WhseReceiptHeader."Cross-Dock Bin Code" <> '' then
-                Validate("Cross-Dock Bin Code", WhseReceiptHeader."Cross-Dock Bin Code");
-        end;
+        if WhseReceiptHeader."Zone Code" <> '' then
+            WhseReceiptLine.Validate(WhseReceiptLine."Zone Code", WhseReceiptHeader."Zone Code");
+        if WhseReceiptHeader."Bin Code" <> '' then
+            WhseReceiptLine.Validate(WhseReceiptLine."Bin Code", WhseReceiptHeader."Bin Code");
+        if WhseReceiptHeader."Cross-Dock Zone Code" <> '' then
+            WhseReceiptLine.Validate(WhseReceiptLine."Cross-Dock Zone Code", WhseReceiptHeader."Cross-Dock Zone Code");
+        if WhseReceiptHeader."Cross-Dock Bin Code" <> '' then
+            WhseReceiptLine.Validate(WhseReceiptLine."Cross-Dock Bin Code", WhseReceiptHeader."Cross-Dock Bin Code");
+
     end;
 }
 

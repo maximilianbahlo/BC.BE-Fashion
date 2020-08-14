@@ -2,6 +2,7 @@ page 5407833 "Component Providing List"
 {
     // beterna MTH 25.07.18 KBS
 
+    ApplicationArea = All;
     Caption = 'Component Providings';
     CardPageID = "Component Providing Card";
     DeleteAllowed = false;
