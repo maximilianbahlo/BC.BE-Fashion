@@ -19,7 +19,7 @@ codeunit 5079447 "Item Jnl. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnItemJnlLineAfterItemNetChange_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var ItemNetChange_P: Decimal; var IsHandled_P: Boolean)
+    procedure CheckAvailabilityAfterItemNetChange(var ItemJnlLine_PT: Record "Item Journal Line"; var ItemNetChange_P: Decimal; var IsHandled_P: Boolean)
     var
         SalesLine_LT: Record "Sales Line";
         FashionSetup_LT: Record "Fashion Setup";

@@ -11,7 +11,7 @@ codeunit 5079451 "Purch-PostYesNo Functions"
     procedure PurchPostYesNo_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 13.05.19
-        // FN Funktion zum Aufruf von COD 90 Sales-Post. Ersetzt COD 91 Code().
+        // FN Funktion zum Aufruf von COD 90 "Purch-Post" ohne commit. Ersetzt COD 91 Code().
         if IsHandled_P then
             exit;
 
@@ -34,7 +34,7 @@ codeunit 5079451 "Purch-PostYesNo Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CallPurchPostWithSupressedCommit_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean)
+    local procedure CallPurchPostWithSupressedCommit_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean)
     var
         PurchSetup_LT: Record "Purchases & Payables Setup";
         PurchasePostFunctions_LC: Codeunit "PurchasePost Functions";

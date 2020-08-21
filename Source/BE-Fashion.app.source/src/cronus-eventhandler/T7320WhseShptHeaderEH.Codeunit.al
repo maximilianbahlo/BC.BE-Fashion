@@ -1,22 +1,14 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7320 "Warehouse Shipment Header".
+/// </summary>
 codeunit 5407807 T_7320_WhseShptHeader_EH
 {
-    // beterna CLI 21.03.19 FN-Code aus TAB7320 in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-    // beterna CLI 23.08.19 Code-Isolierung: FN-Code aus TAB7320 "Warehouse Shipment Header" in COD5079426 "Whse. Shpmt. Header Functions" ausgelagert
-    // beterna KWE 26.08.2019 - "OnAfterValidateShippingAgentCode", "OnBeforeValidateShippingAgentServiceCode",
-    //                          "OnAfterDelete" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]
     local procedure OnAfterValidateWhseShptBlockReason_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
     begin
-        CustomerBlockReasonMgt_LC.OnAfterValidateWhseShptBlockReason_FN(Rec, xRec, CurrFieldNo);
+        CustomerBlockReasonMgt_LC.CreateChangeLogEntryForWhseShipHeader(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]

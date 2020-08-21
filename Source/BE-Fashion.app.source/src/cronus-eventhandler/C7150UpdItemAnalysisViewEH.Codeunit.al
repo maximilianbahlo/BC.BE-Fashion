@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7150 "Update Item Analysis View".
+/// </summary>
 codeunit 5407791 C_7150_UpdItemAnalysisView_EH
 {
-    // beterna CLI 20.03.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD7150 ausgelagert
-    // beterna CLI 17.05.19 Subscriber auf Standard-Events aus zukünftigem Release umgestellt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Update Item Analysis View", 'OnBeforeUpdateAll', '', false, false)]
     local procedure OnBeforeUpdateAll(var IsHandled: Boolean)
     var

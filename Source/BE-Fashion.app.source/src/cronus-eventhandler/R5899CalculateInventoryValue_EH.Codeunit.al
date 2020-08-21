@@ -1,9 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for report 5899 "Calculate Inventory Value".
+/// </summary>
 codeunit 5232616 R_5899_CalculateInvtValue_EH
 {
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Report, Report::"Calculate Inventory Value", 'OnAfterInitItemJnlLine', '', false, false)]
     local procedure OnInsertItemJnlLineOnBeforeInsertVariantCode_FN(var ItemJournalLine: Record "Item Journal Line");
     var

@@ -1,18 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5767 "Warehouse Activity Line".
+/// </summary>
 codeunit 5232646 T_5767_WhseActivityLine_EH
 {
-    // beterna KWE 20.08.2019 - angelegt
-    // beterna KWE 22.08.2019 - "OnBeforeInsert", "OnBeforeDelete" angelegt
-    // beterna KWE 27.08.2019 - "OnValidateItemNoOnAfterValidateUoMCode_FN", "OnValidateBinCodeOnAfterGetBin_FN",
-    //                          "OnValidateVariantCodeOnAfterGetItemVariant_FN" angelegt
-    // beterna KWE 28.08.2019 - "OnDeleteRelatedWhseActivLinesOnBeforeConfirm_FN", "OnDeleteRelatedWhseActivLinesOnBeforeConfirmDeleteLine_FN"
-    //                          "OnDeleteRelatedWhseActivLinesOnBeforeMessage_FN" angelegt
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Warehouse Activity Line"; RunTrigger: Boolean)
     var

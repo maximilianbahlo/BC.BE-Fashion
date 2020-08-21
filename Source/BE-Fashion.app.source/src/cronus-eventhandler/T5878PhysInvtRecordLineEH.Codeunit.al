@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5878 "Phys. Invt. Record Line".
+/// </summary>
 codeunit 5232614 T_5878_PhysInvtRecordLine_EH
 {
-    // beterna CLI 23.08.19 Objekt angelegt, Code-Isolierung: FN-Code aus TAB5878 "Phys. Invt. Record Line" in COD5138721 "Phys. Invt. Record Line Func." ausgelagert
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert_FN(var Rec: Record "Phys. Invt. Record Line"; RunTrigger: Boolean)
     var

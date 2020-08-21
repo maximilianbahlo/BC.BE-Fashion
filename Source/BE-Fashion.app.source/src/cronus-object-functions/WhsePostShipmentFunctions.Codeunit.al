@@ -26,7 +26,7 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
             WhseShptHeader_LT.TestField("Shipping Agent Code");
 
         // WA-Sperre für Debitor prüfen
-        CustomerBlockReasonMgt_LC.OnBeforePostWhseShpt_FN(WhseShptHeader_LT);
+        CustomerBlockReasonMgt_LC.CheckCustomerBlockedOnBeforePostWhseShpt(WhseShptHeader_LT);
 
         // Restmenge vs. Paketmenge prüfen
         CheckQty_FN(WhseShptHeader_LT);

@@ -1,25 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 27 "Item".
+/// </summary>
 codeunit 5407812 T_27_Item_EH
 {
-    // beterna OST 12.01.18 OnAfterModifyEvent für BE.Commerce
-    // beterna MTH 27.07.18 #1158 Gewichte von Artikelvariante
-    // beterna CLI 19.10.2018 - EventSubscriber-Funktionen angepasst
-    //                        - Funktionen "WebshopCallUpdateItem" und "UpdateWeights" in Codeunit 5079410 Item Functions ausgelagert
-    //                        - Funktion OnAfterValidateItemCategory hinzugefügt
-    // beterna KWE 09.08.2019 - "OnAfterValidateNo2", "OnAfterValidateDescription", "OnAfterValidateVendorItemNo",
-    //                          "OnAfterValidateSeason", "OnAfterValidateBrand", "OnAfterValidateDivision",
-    //                          "OnAfterValidateNOSStartingDate", "OnAfterValidateNOSEndingDate", "OnAfterValidateNOS",
-    //                          "OnAfterValidateFDim1", "OnAfterValidateFDim2", "OnAfterValidateFDim3", "OnAfterValidateFDim4",
-    //                          "OnAfterValidateFDim5", "OnAfterValidateFDim6", "OnAfterValidateFDim7", "OnAfterValidateFDim8",
-    //                          "OnAfterValidateFDim9", "OnAfterValidateFDim10", "OnAfterValidatePurchaseType",
-    //                          "OnAfterValidateIngredient", "OnAfterValidateDepositoryItem", "OnAfterValidateNoCheckUnitCostNecessary",
-    //                          "OnAfterValidateWebshopItem", "OnAfterValidateRetailConsigmentType", "OnAfterValidateItemCategoryCode",
-    //                          "OnBeforeValidateBaseUnitOfMeasure" hinzugefügt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
     var

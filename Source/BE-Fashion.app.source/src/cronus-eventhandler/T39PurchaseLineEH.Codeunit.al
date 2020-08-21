@@ -1,16 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 39 "Purchase Line".
+/// </summary>
 codeunit 5407830 T_39_PurchaseLine_EH
 {
-    // beterna USC 01.02.18 Objekt angelegt
-    // beterna USC 01.02.18 Auslagerung aus T39
-    // beterna MTH 12.03.18 Provisionsfunktionen
-    // beterna MTH 15.05.18 #1134
-    // beterna MTH 25.07.18 KBS
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var

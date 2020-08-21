@@ -1,20 +1,15 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 63 "Sales-Explode BOM".
+/// Modules: [cronus-object-functions]
+/// </summary>
 codeunit 5407640 C_63_SalesExplodeBOM
 {
-    // beterna SKe 08.08.2019 - erstellt.
-    // beterna CLI 24.09.2019 Subscriber für Fkt. OnAfterFromBOMCompSetfilter_FN und OnBeforeCopyFromBOM_FN auf Standard-Event geändert
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnBeforeOnRun', '', false, false)]
     local procedure OnBeforeRun_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesExplodeBOMFunctions_LC: Codeunit "Sales-Explode BOM Functions";
     begin
-        // beterna SKe 08.08.2019
-        // BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist
+        // [cronus-object-functions] Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
         SalesExplodeBOMFunctions_LC.CheckVariantCodeInSalesLine(SalesLine);
     end;
 
@@ -23,8 +18,7 @@ codeunit 5407640 C_63_SalesExplodeBOM
     var
         SalesExplodeBOMFunctions_LC: Codeunit "Sales-Explode BOM Functions";
     begin
-        // beterna SKe 08.08.2019
-        // Artikelvariantenpflicht in Stückliste/BOM
+        // [cronus-object-functions] BOM filtern bei Artikelvariantenpflicht in Stückliste/BOM.
         SalesExplodeBOMFunctions_LC.SetBOMFilters(BOMComponent, SalesLine);
     end;
 
@@ -33,8 +27,7 @@ codeunit 5407640 C_63_SalesExplodeBOM
     var
         SalesExplodeBOMFunctions_LC: Codeunit "Sales-Explode BOM Functions";
     begin
-        // beterna SKe 08.08.2019
-        // BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist
+        // [cronus-object-functions] Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
         SalesExplodeBOMFunctions_LC.CheckVariantCodeInBOM(BOMComponent);
     end;
 
@@ -43,7 +36,7 @@ codeunit 5407640 C_63_SalesExplodeBOM
     var
         SalesExplodeBOMFunctions_LC: Codeunit "Sales-Explode BOM Functions";
     begin
-        // beterna SKe 08.08.2019
+        // [cronus-object-functions] Copy "Line Discount %" from source sales line to target sales line.
         SalesExplodeBOMFunctions_LC.SetSalesLineDiscount(ToSalesLine, SalesLine);
     end;
 }

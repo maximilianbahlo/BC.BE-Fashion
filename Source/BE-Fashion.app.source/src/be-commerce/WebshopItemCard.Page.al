@@ -1482,25 +1482,17 @@ page 5407558 "Webshop Item Card"
                         TemplateMgt.UpdateFromTemplateSelection(RecRef);
                     end;
                 }
-                action("C&opy Item")
+                action(CopyItem)
                 {
-                    ApplicationArea = All;
-                    Caption = 'C&opy Item';
-                    Tooltip = 'Copy Item';
-                    Image = ItemSubstitution;
-                    Promoted = true;
-                    PromotedCategory = Process;
+                    AccessByPermission = TableData Item = I;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Copy Item';
+                    Image = Copy;
+                    ToolTip = 'Create a copy of the current item.';
 
                     trigger OnAction()
-                    var
-                        ReturnItem: Record Item;
-                        CopyItem: Report "Item Copy";
                     begin
-                        CopyItem.ItemDef(Rec);
-                        CopyItem.RunModal();
-                        if CopyItem.ItemReturn(ReturnItem) then
-                            if Confirm(EditNewItemQst, true) then
-                                Rec := ReturnItem;
+                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
                     end;
                 }
                 action("Create &Variants")

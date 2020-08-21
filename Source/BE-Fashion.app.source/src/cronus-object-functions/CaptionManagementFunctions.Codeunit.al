@@ -1,15 +1,133 @@
 codeunit 5079429 "CaptionManagement Functions"
 {
-    // beterna CLI 21.03.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD42 ausgelagert
-    // beterna KWE 20.08.2019 "DimCaptionClassTranslate_FN", "CodeCaption", "FilterCaption" aus COD343 übernommen
 
+    // Codeunit contains functions from COD42, COD343 (C/AL)
 
     trigger OnRun()
     begin
     end;
 
+    /// <summary>
+    /// Get shortcut/ global dimension as caption
+    /// </summary>
+    /// <param name="CaptionArea"></param>
+    /// <param name="CaptionExpr"></param>
+    /// <param name="Language"></param>
+    /// <param name="Caption"></param>
+    /// <param name="Resolved"></param>
+    procedure CallDimCaptionClassTranslate(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
+    begin
+        if CaptionArea = '5079200' then begin
+            Caption := DimCaptionClassTranslate(Language, CaptionExpr);
+            Resolved := true;
+        end;
+    end;
+
+    /// <summary>
+    /// Get FN dimension description as caption
+    /// </summary>
+    /// <param name="CaptionArea"></param>
+    /// <param name="CaptionExpr"></param>
+    /// <param name="Language"></param>
+    /// <param name="Caption"></param>
+    /// <param name="Resolved"></param>
+    procedure CallDimTranslate(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
+    begin
+        if CaptionArea = '12' then begin
+            Caption := DimTranslate(CaptionExpr);
+            Resolved := true;
+        end;
+    end;
+
+    /// <summary>
+    /// Get planning document caption
+    /// </summary>
+    /// <param name="CaptionArea"></param>
+    /// <param name="CaptionExpr"></param>
+    /// <param name="Language"></param>
+    /// <param name="Caption"></param>
+    /// <param name="Resolved"></param>
+    procedure CallGetPlanningIndexAndTran(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
+    begin
+        // beterna CLI 16.05.19
+        if CaptionArea = '13' then begin
+            Caption := GetPlanningIndexAndTran(CaptionExpr);
+            Resolved := true;
+        end;
+    end;
+
+    /// <summary>
+    /// Get sizes of size run as caption.
+    /// </summary>
+    /// <param name="CaptionArea"></param>
+    /// <param name="CaptionExpr"></param>
+    /// <param name="Language"></param>
+    /// <param name="Caption"></param>
+    /// <param name="Resolved"></param>
+    procedure CallGetSizeAndTranslate(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
+    begin
+        if CaptionArea = '10' then begin
+            Caption := GetSizeAndTranslate(CaptionExpr);
+            Resolved := true;
+        end;
+    end;
+
+    /// <summary>
+    /// Get size as caption
+    /// </summary>
+    /// <param name="CaptionArea"></param>
+    /// <param name="CaptionExpr"></param>
+    /// <param name="Language"></param>
+    /// <param name="Caption"></param>
+    /// <param name="Resolved"></param>
+    procedure CallSizeTranslate(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
+    begin
+        if CaptionArea = '11' then begin
+            Caption := SizeTranslate_FN(CaptionExpr);
+            Resolved := true;
+        end;
+    end;
+
     [Scope('OnPrem')]
-    procedure GetSizeAndTranslate_FN(CaptionExpr_P: Text[80]): Text[30]
+    procedure FDimCodeCaption_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
+    var
+        Dim: Record "Fashion Dimensions";
+    begin
+        if Dim.Get(DimCode) then
+            exit(Dim."Code Caption");
+        exit(DimFieldCaption);
+    end;
+
+    [Scope('OnPrem')]
+    procedure FDimDescription_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
+    var
+        Dim: Record "Fashion Dimensions";
+    begin
+        if Dim.Get(DimCode) then
+            exit(Dim.Name);
+        exit(DimFieldCaption);
+    end;
+
+    [Scope('OnPrem')]
+    procedure FDimFilterCaption_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
+    var
+        Dim: Record "Fashion Dimensions";
+    begin
+        if Dim.Get(DimCode) then
+            exit(Dim."Filter Caption");
+        exit(DimFieldCaption);
+    end;
+
+    local procedure OnResolveCaptionClassGetPlanningIndexAndTran_FN(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
+    begin
+        if CaptionArea = '13' then begin
+            Caption := GetPlanningIndexAndTran(CaptionExpr);
+            Resolved := true;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    local procedure GetSizeAndTranslate(CaptionExpr_P: Text[80]): Text[30]
     var
         Size_LT: Record "Sizes Assigned";
         SizeRunType_L: Text[80];
@@ -18,7 +136,6 @@ codeunit 5079429 "CaptionManagement Functions"
         k_L: Integer;
         i_L: Integer;
     begin
-        // beterna CLI 21.03.19
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
             SizeRunType_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
@@ -41,14 +158,13 @@ codeunit 5079429 "CaptionManagement Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure SizeTranslate_FN(CaptionExpr_P: Text[80]): Text[30]
+    local procedure SizeTranslate_FN(CaptionExpr_P: Text[80]): Text[30]
     var
         SizeRunType_L: Text[80];
         SizeFieldRef_L: Text[80];
         SizeText_L: Text[80];
         CommaPosition_L: Integer;
     begin
-        // beterna CLI 21.03.19
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
             SizeRunType_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
@@ -65,14 +181,13 @@ codeunit 5079429 "CaptionManagement Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure DimTranslate_FN(CaptionExpr_P: Text[80]): Text[30]
+    local procedure DimTranslate(CaptionExpr_P: Text[80]): Text[30]
     var
         FashionSetup_LT: Record "Fashion Setup";
         DimFieldRef_L: Text[80];
         DimText_L: Text[80];
         CommaPosition_L: Integer;
     begin
-        // beterna CLI 21.03.19
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
             DimText_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
@@ -253,7 +368,7 @@ codeunit 5079429 "CaptionManagement Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure GetPlanningIndexAndTran_FN(CaptionExpr_P: Text[80]): Text[30]
+    local procedure GetPlanningIndexAndTran(CaptionExpr_P: Text[80]): Text[30]
     var
         PlanningDocumentLevel_LT: Record "Planning Document Level";
         RR_L: RecordRef;
@@ -265,7 +380,6 @@ codeunit 5079429 "CaptionManagement Functions"
         PlanningDocumentIndexNo_L: Integer;
         CommaPosition_L: Integer;
     begin
-        // beterna CLI 21.03.19
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
             PlanningDocumentNo_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
@@ -299,40 +413,7 @@ codeunit 5079429 "CaptionManagement Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure FDimCodeCaption_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
-    var
-        Dim: Record "Fashion Dimensions";
-    begin
-        // beterna CLI 21.03.19
-        if Dim.Get(DimCode) then
-            exit(Dim."Code Caption");
-        exit(DimFieldCaption);
-    end;
-
-    [Scope('OnPrem')]
-    procedure FDimFilterCaption_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
-    var
-        Dim: Record "Fashion Dimensions";
-    begin
-        // beterna CLI 21.03.19
-        if Dim.Get(DimCode) then
-            exit(Dim."Filter Caption");
-        exit(DimFieldCaption);
-    end;
-
-    [Scope('OnPrem')]
-    procedure FDimDescription_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
-    var
-        Dim: Record "Fashion Dimensions";
-    begin
-        // beterna CLI 21.03.19
-        if Dim.Get(DimCode) then
-            exit(Dim.Name);
-        exit(DimFieldCaption);
-    end;
-
-    [Scope('OnPrem')]
-    procedure DimCaptionClassTranslate_FN(Language: Integer; CaptionExpr: Text): Text
+    local procedure DimCaptionClassTranslate(Language: Integer; CaptionExpr: Text): Text
     var
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
         DimCaptionType: Text[80];
@@ -341,9 +422,6 @@ codeunit 5079429 "CaptionManagement Functions"
         DimOptionalParam2: Text[80];
         CommaPosition: Integer;
     begin
-        // beterna KWE 20.08.2019
-        // Übernommen aus COD343 "Dimension CaptionClass Mgmt"
-
         // DIMCAPTIONTYPE
         // <DataType>   := [SubString]
         // <Length>     <= 10
@@ -440,8 +518,6 @@ codeunit 5079429 "CaptionManagement Functions"
     var
         Dim: Record Dimension;
     begin
-        // beterna KWE 20.08.2019
-        // Übernommen aus COD343 "Dimension CaptionClass Mgmt"
         if Dim.Get(DimCode) then
             exit(DimOptionalParam1 + Dim.GetMLCodeCaption(Language) + DimOptionalParam2);
         exit(
@@ -454,8 +530,6 @@ codeunit 5079429 "CaptionManagement Functions"
     var
         Dim: Record Dimension;
     begin
-        // beterna KWE 20.08.2019
-        // Übernommen aus COD343 "Dimension CaptionClass Mgmt"
         if Dim.Get(DimCode) then
             exit(DimOptionalParam1 + Dim.GetMLFilterCaption(Language) + DimOptionalParam2);
         exit(
@@ -469,8 +543,6 @@ codeunit 5079429 "CaptionManagement Functions"
         NewTxt: Label 'New ';
         TransitTxt: Label 'Transit ';
     begin
-        // beterna KWE 20.08.2019
-        // Holt die Übersetzung des optionalen Parameters
         case DimOptionalParam_P of
             'New':
                 DimOptionalParam_P := NewTxt;

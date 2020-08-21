@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7302 "WMS Management".
+/// </summary>
 codeunit 5407790 C_7302_WMSManagement_EH
 {
-    // beterna CLI 21.03.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD7302 ausgelagert
-    // beterna CLI 15.05.19 - Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", 'OnBeforeCheckItemJnlLineFieldChange', '', false, false)]
     local procedure OnBeforeCheckItemJnlLineFieldChange(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line"; CurrentFieldCaption: Text[30]; var IsHandled: Boolean)
     var

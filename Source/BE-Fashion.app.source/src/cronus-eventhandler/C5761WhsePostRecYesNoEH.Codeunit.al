@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5761 "Whse.-Post Receipt (Yes/No)".
+/// </summary>
 codeunit 5407864 C_5761_WhsePostRecYesNo_EH
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt (Yes/No)", 'OnBeforeConfirmWhseReceiptPost', '', false, false)]
     local procedure OnBeforeConfirmWhseReceiptPost(var WhseReceiptLine: Record "Warehouse Receipt Line"; var HideDialog: Boolean; var IsPosted: Boolean)
     var

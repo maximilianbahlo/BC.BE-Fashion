@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 83 "Item Journal Line".
+/// </summary>
 codeunit 5407850 T_83_ItemJournalLine_EH
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromSalesLine', '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromSalesLine(var ItemJnlLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
     var

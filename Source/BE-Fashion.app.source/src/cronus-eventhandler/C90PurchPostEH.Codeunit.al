@@ -1,30 +1,22 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 90 "Purch.-Post".
+/// Modules: [cronus-object-functions] [edi] [component-providing] [commission] [consignment] [intercompany]
+/// </summary>
 codeunit 5407796 C_90_PurchPost_EH
 {
-    // beterna USC 02.02.2018 - diverse Auslagerungen aus C90
-    // beterna MTH 08.03.17 Provisionsfunktionen
-    // beterna MTH 23.07.18 KBS
-    // beterna CLI 15.10.2018 - Auslagerung aus C90
-    // beterna CLI 17.10.2018 - #1225 Auslagerung Fkt. CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN aus T38 in C5079402
-    // beterna SKe 08.04.2019 - OnBeforePurchRcptLineInsert_FN() angelegt (EPIC #12679).
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostPurchaseDoc', '', false, false)]
     local procedure OnBeforePostPurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header")
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // Überlieferte Menge auf Einkaufsbestellung aktualisieren
+        // [cronus-object-functions] Überlieferte Menge auf Einkaufsbestellung aktualisieren.
         PurchPostFunctions_LC.OvershipQtyCorrection_FN(PurchaseHeader);
 
-        // Pflichtfeldprüfung Reklamationsgrund für Einkaufsreklamation, Einkaufsgutschrift
+        // [cronus-object-functions] Pflichtfeldprüfung Reklamationsgrund für Einkaufsreklamation, Einkaufsgutschrift.
         PurchPostFunctions_LC.CheckReturnReason_FN(PurchaseHeader);
 
-        // Prüfen ob alle Artikelzeilen zu einer Lieferung/Rücklieferung gehören
-        PurchPostFunctions_LC.CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader); // BEDAV FL 23.02.16
+        // [cronus-object-functions] Prüfen ob alle Artikelzeilen zu einer Lieferung/Rücklieferung gehören.
+        PurchPostFunctions_LC.CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterPostPurchaseDoc', '', false, false)]
@@ -32,17 +24,18 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PostComponentProviding_LC: Codeunit "Post Component Providing Mgt.";
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
     begin
-        // EDI Export OUT DESADV
-        PurchPostFunctions_LC.EDIExportReturnShipment_FN(PurchaseHeader, RetShptHdrNo);
+        // [edi] EDI Export OUT DESADV.
+        EDIExportMgt_LC.EDIExportReturnShipment(PurchaseHeader, RetShptHdrNo);
 
-        // Komponentenbeistellung (KBS)
-        PostComponentProviding_LC.OnAfterPurchRcptLineInsert(PurchaseHeader, PurchRcpHdrNo, RetShptHdrNo, PurchInvHdrNo, PurchCrMemoHdrNo); // beterna MTH 23.07.18
+        // [component-providing] Komponentenbeistellung.
+        PostComponentProviding_LC.OnAfterPurchRcptLineInsert(PurchaseHeader, PurchRcpHdrNo, RetShptHdrNo, PurchInvHdrNo, PurchCrMemoHdrNo);
 
-        // Einkaufsgutschrift bei Buchung einer Einkaufsrechnung errichten, falls "Errichte Gutschrift" am Sachkonto definiert ist
+        // [cronus-object-functions] Einkaufsgutschrift bei Buchung einer Einkaufsrechnung errichten, falls "Errichte Gutschrift" am Sachkonto definiert ist.
         PurchPostFunctions_LC.CreateAndPostCrMemo_FN(PurchInvHdrNo);
 
-        // "Received Not Invoiced" auf Einkaufslieferung setzen
+        // [cronus-object-functions] "Received Not Invoiced" auf Einkaufslieferung setzen.
         PurchPostFunctions_LC.SetReceivedtNotInvoicedOnPurchRcptHeader(PurchInvHdrNo);
     end;
 
@@ -51,8 +44,8 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // FN PROV Provisionsabrechnung
-        CommissionMgt_LC.SetPurchaseCommissionHeaderPosted(PurchInvHeader, PurchHeader); // beterna MTH 12.03.18
+        // [commission] Provisionsabrechnung.
+        CommissionMgt_LC.SetPurchaseCommissionHeaderPosted(PurchInvHeader, PurchHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterPurchInvLineInsert', '', false, false)]
@@ -60,8 +53,8 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // FN PROV Provisionsabrechnung
-        CommissionMgt_LC.CreateCommissionEntryPurchaseInv(PurchInvLine, PurchInvHeader, PurchLine); // beterna MTH 12.03.18
+        // [commission] Provisionsabrechnung.
+        CommissionMgt_LC.CreateCommissionEntryPurchaseInv(PurchInvLine, PurchInvHeader, PurchLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterPurchCrMemoLineInsert', '', false, false)]
@@ -69,17 +62,17 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // FN PROV Provisionsabrechnung
-        CommissionMgt_LC.CreateCommissionEntryPurchaseCrMemo(PurchCrMemoLine, PurchCrMemoHdr, PurchLine); // beterna MTH 12.03.18
+        // [commission] Provisionsabrechnung.
+        CommissionMgt_LC.CreateCommissionEntryPurchaseCrMemo(PurchCrMemoLine, PurchCrMemoHdr, PurchLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterFinalizePosting', '', false, false)]
     local procedure OnAfterFinalizePosting_FN(var PurchHeader: Record "Purchase Header"; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var ReturnShptHeader: Record "Return Shipment Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line")
     var
-        PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
+        PurchPostICPostingFunct_LC: Codeunit "Purch.-Post IC Posting Funct.";
     begin
-        // IC Rücksendung für Einkaufsreklamation erstellen
-        PurchPostFunctions_LC.CreateICReturnShipmentForReturnOrder(PurchHeader, ReturnShptHeader);
+        // [intercompany] IC Rücksendung für Einkaufsreklamation erstellen.
+        PurchPostICPostingFunct_LC.CreateICReturnShipmentForReturnOrder(PurchHeader, ReturnShptHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchRcptHeaderInsert', '', false, false)]
@@ -87,7 +80,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // FN-Felder füllen in InsertReceiptHeader().
+        // [cronus-object-functions] FN-Felder füllen in InsertReceiptHeader().
         PurchPostFunctions_LC.FillFNFieldsInInsertReceiptHeader(PurchRcptHeader, PurchaseHeader);
     end;
 
@@ -96,8 +89,8 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // FN-Felder füllen in Return Shipment Line InsertReturnShipmentLine()
-        PurchPostFunctions_LC.FillFNFieldsInInsertReturnShipmentLine(ReturnShptLine, ReturnShptHeader);  // beterna USC 02.02.2018
+        // [cronus-object-functions] FN-Felder füllen in Return Shipment Line InsertReturnShipmentLine().
+        PurchPostFunctions_LC.FillFNFieldsInInsertReturnShipmentLine(ReturnShptLine, ReturnShptHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeReturnShptHeaderInsert', '', false, false)]
@@ -105,8 +98,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beterna CLI 15.10.2018
-        // FN Felder füllen in Return Shipment Header InsertReturnShipmentHeader()
+        // [cronus-object-functions] FN Felder füllen in Return Shipment Header InsertReturnShipmentHeader().
         PurchPostFunctions_LC.FillFNFieldsInInsertReturnShipmentHeader(ReturnShptHeader, PurchHeader);
     end;
 
@@ -116,11 +108,10 @@ codeunit 5407796 C_90_PurchPost_EH
         ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beterna SKe 08.04.2019
-        // FN Felder füllen in Purchase Receipt Line (InsertReceiptLine)
+        // [cronus-object-functions] FN Felder füllen in Purchase Receipt Line (InsertReceiptLine).
         PurchPostFunctions_LC.FillFNFieldsInInsertReceiptLine(PurchRcptLine, PurchRcptHeader, PurchLine, PostedWhseRcptLine);
 
-        // EDI Export Posten als verarbeitet markieren bei Buchung der EK-Lieferung
+        // [consignment] EDI Export Posten als verarbeitet markieren bei Buchung der EK-Lieferung.
         ConsignmentMgt_LC.SetProcessedOnEDIExportEntry(PurchRcptLine);
     end;
 
@@ -129,8 +120,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beterna SKe 06.05.2019
-        // Zeilen ohne "Menge akt. Lieferung" ausschließen
+        // [cronus-object-functions] Zeilen ohne "Menge akt. Lieferung" ausschließen.
         PurchPostFunctions_LC.FilterEmptyPurchaseLines(PurchLine, PurchHeader);
     end;
 
@@ -139,8 +129,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beterna SKe 06.05.2019
-        // Prüfung Einkaufsart
+        // [cronus-object-functions] Prüfung Einkaufsart bei Einkaufsrechnungen.
         PurchPostFunctions_LC.CheckPurchaseType(PurchHeader);
     end;
 
@@ -149,8 +138,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beterna SKe 06.05.2019
-        // Archivieren von Einkaufsbestellung/Einkaufsreklamation beim Löschen der Belege
+        // [cronus-object-functions] Archivieren von Einkaufsbestellung/Einkaufsreklamation beim Löschen der Belege.
         PurchPostFunctions_LC.ArchivePurchaseDocumentOnDelete(PurchaseHeader, SkipDelete);
     end;
 
@@ -159,11 +147,10 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beterna SKe 08.05.2019
-        // FN Felder füllen in Purchase Invoice Line
+        // [cronus-object-functions] FN Felder füllen in Purchase Invoice Line.
         PurchPostFunctions_LC.FillFNPurchInvLineFieldsInPostPurchLine(PurchInvLine, PurchaseLine);
 
-        // EDI Exportposten aktualisieren bei Buchung der Einkaufsrechnung
+        // [edi] EDI Exportposten aktualisieren bei Buchung der Einkaufsrechnung.
         PurchPostFunctions_LC.UpdateEDIExportEntryForInvoice(PurchInvLine);
     end;
 
@@ -171,13 +158,13 @@ codeunit 5407796 C_90_PurchPost_EH
     local procedure OnBeforePurchCrMemoLineInsert_FN(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line"; CommitIsSupressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
     begin
-        // beterna SKe 08.05.2019
-        // FN Felder füllen in Purchase Cr. Memo Line
+        // [cronus-object-functions] FN Felder füllen in Purchase Cr. Memo Line.
         PurchPostFunctions_LC.FillFNPurchCrMemoLineFieldsInPostPurchLine(PurchCrMemoLine, PurchLine);
 
-        // EDI Exportposten aktualisieren bei Buchung der Einkaufsgutschrift
-        PurchPostFunctions_LC.UpdateEDIExportEntryForCrMemo(PurchCrMemoLine);
+        // [edi] EDI Exportposten aktualisieren bei Buchung der Einkaufsgutschrift.
+        EDIExportMgt_LC.UpdateEDIExportEntryForCrMemo(PurchCrMemoLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnAfterInitAssocItemJnlLine', '', false, false)]
@@ -185,8 +172,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beterna SKe 08.05.2019
-        // FN Felder füllen in Assoc. Item Jnl Line (Direktlieferung/Drop Shipment)
+        // [cronus-object-functions] FN Felder füllen in Assoc. Item Jnl Line (Direktlieferung/Drop Shipment).
         PurchPostFunctions_LC.FillFNFieldsInInitAssocItemJnlLine(ItemJournalLine, SalesHeader, SalesLine, PurchaseHeader);
     end;
 
@@ -195,8 +181,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beterna SKe 09.05.2019
-        // Löschen der (Drop Shipment) Verknüpfung zur Sales Line
+        // [cronus-object-functions] Löschen der (Drop Shipment) Verknüpfung zur Sales Line.
         PurchPostFunctions_LC.DeleteDropShipmentLinksOnAssocSalesLine(PurchaseLine);
     end;
 
@@ -204,8 +189,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // betrna SKe 09.05.2019
-        // FN Felder füllen in Sales Shipment Header InsertSalesShptHeader()
+        // [cronus-object-functions] FN Felder füllen in Sales Shipment Header InsertSalesShptHeader().
         PurchPostFunctions_LC.FillFNFieldsInInsertSalesShptHeader(SalesShptHeader_PT, SalesOrderHeader_PT);
     end;
 
@@ -213,8 +197,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // betrna SKe 09.05.2019
-        // FN Felder füllen in Sales Shipment Line InsertSalesShptLine()
+        // [cronus-object-functions] FN Felder füllen in Sales Shipment Line InsertSalesShptLine().
         PurchPostFunctions_LC.FillFNFieldsInsertSalesShptLine(SalesShptLine_PT, SalesShptHeader_PT, SalesLine_PT);
     end;
 
@@ -223,8 +206,7 @@ codeunit 5407796 C_90_PurchPost_EH
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
-        // beternaSKe 09.05.2019
-        // FN Felder füllen in Purchase Line Update bei Buchung
+        // [cronus-object-functions] FN Felder füllen in Purchase Line Update bei Buchung.
         PurchPostFunctions_LC.FillFNFieldsInPostUpdateOrderLine(TempPurchaseLine, WhseShip, WhseReceive, PurchHeader);
     end;
 
@@ -232,29 +214,30 @@ codeunit 5407796 C_90_PurchPost_EH
     local procedure OnBeforeSendICDocument_FN(var PurchHeader: Record "Purchase Header"; var ModifyHeader: Boolean; var IsHandled: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
+        PurchPostICPostingFunct_LC: Codeunit "Purch.-Post IC Posting Funct.";
     begin
-        // beterna SKe 01.07.2019
-        // Cronus-Standard deaktivieren
-        PurchPostFunctions_LC.DeactivateSendICDocument(PurchHeader, ModifyHeader, IsHandled);
+        // [intercompany] Cronus-Standard deaktivieren.
+        PurchPostICPostingFunct_LC.DeactivateSendICDocument(PurchHeader, ModifyHeader, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeUpdateHandledICInboxTransaction', '', false, false)]
     local procedure OnBeforeUpdateHandledICInboxTransaction_FN(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
+        PurchPostICPostingFunct_LC: Codeunit "Purch.-Post IC Posting Funct.";
     begin
-        // beterna SKe 01.07.2019
-        // Cronus-Standard deaktivieren
-        PurchPostFunctions_LC.DeactivateUpdateHandledICInboxTransaction(PurchaseHeader, IsHandled);
+        // [intercompany] Cronus-Standard deaktivieren.
+        PurchPostICPostingFunct_LC.DeactivateUpdateHandledICInboxTransaction(PurchaseHeader, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnCheckAndUpdateOnBeforeCalcInvDiscount', '', false, false)]
     local procedure OnCheckAndUpdateOnBeforeCalcInvDiscount_FN(var PurchaseHeader: Record "Purchase Header"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WhseReceive: Boolean; WhseShip: Boolean; var RefreshNeeded: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
+        PurchPostICPostingFunct_LC: Codeunit "Purch.-Post IC Posting Funct.";
     begin
-        // beterna SKe 01.07.2019
-        PurchPostFunctions_LC.CheckICPartnerCode(PurchaseHeader, WarehouseReceiptHeader);
+        // [intercompany] IC Prüfungen vor Buchung.
+        PurchPostICPostingFunct_LC.CheckICPartnerCode(PurchaseHeader, WarehouseReceiptHeader);
     end;
 }
 

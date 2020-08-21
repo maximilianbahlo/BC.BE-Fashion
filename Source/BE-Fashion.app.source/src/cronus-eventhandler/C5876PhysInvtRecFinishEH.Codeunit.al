@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5876 "Phys. Invt. Rec.-Finish".
+/// </summary>
 codeunit 5407896 C_5876_PhysInvtRecFinish_EH
 {
-    // beterna SKe 19.07.2019 - erstellt.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", 'OnAfterOnRun', '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
     var

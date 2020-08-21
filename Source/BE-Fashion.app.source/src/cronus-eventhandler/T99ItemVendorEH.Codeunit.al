@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 99 "Item Vendor".
+/// </summary>
 codeunit 5407647 T_99_ItemVendor_EH
 {
-    // beterna KWE 09.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Item Vendor", 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Item Vendor"; var xRec: Record "Item Vendor"; CurrFieldNo: Integer)
     var

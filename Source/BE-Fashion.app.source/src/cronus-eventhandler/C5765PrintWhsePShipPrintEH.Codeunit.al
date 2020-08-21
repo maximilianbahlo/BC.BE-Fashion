@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5765 "Whse.-Post Shipment + Print".
+/// </summary>
 codeunit 5407863 C_5765_PrintWhsePShipPrint_EH
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment + Print", 'OnBeforeCode', '', false, false)]
     local procedure OnBeforeCode(var WhseShptLine: Record "Warehouse Shipment Line"; var HideDialog: Boolean; var Invoice: Boolean; var IsPosted: Boolean)
     var

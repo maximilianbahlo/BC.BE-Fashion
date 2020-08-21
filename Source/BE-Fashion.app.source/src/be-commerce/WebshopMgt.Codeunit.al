@@ -2382,6 +2382,38 @@ codeunit 5407541 "Webshop Mgt."
 
     end;
 
+    procedure CreateHistoricalDocuments(SalesHeader_PT: Record "Sales Header"; SalesInvHdrNo_P: Code[20]; RetRcpHdrNo_P: Code[20]; SalesCrMemoHdrNo_P: Code[20])
+    var
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        ReturnReceiptHeader_LT: Record "Return Receipt Header";
+        WebshopMgt_LC: Codeunit "Webshop Mgt.";
+    begin
+        // beterna SKe 07.05.2019
+        // Webshopbelege (Historie) nach Sales Post erstellen.
+        // BEDAV BC SF 11.09.15...
+        Clear(WebshopMgt_LC);
+        if SalesInvHdrNo_P <> '' then begin
+            SalesInvoiceHeader_LT.Get(SalesInvHdrNo_P);
+            WebshopMgt_LC.InsertHistoricalSalesInvoiceHeader(SalesInvoiceHeader_LT);
+        end;
+        // ...BEDAV BC SF 11.09.15
+
+        // BEDAV BC SF 17.04.15...
+        Clear(WebshopMgt_LC);
+        if RetRcpHdrNo_P <> '' then begin
+            ReturnReceiptHeader_LT.Get(RetRcpHdrNo_P);
+            WebshopMgt_LC.InsertHistoricalReturnReceiptHeader(ReturnReceiptHeader_LT);
+        end;
+
+        Clear(WebshopMgt_LC);
+        if SalesCrMemoHdrNo_P <> '' then begin
+            SalesCrMemoHeader_LT.Get(SalesCrMemoHdrNo_P);
+            WebshopMgt_LC.InsertHistoricalCreditMemoHeader(SalesCrMemoHeader_LT);
+        end;
+        // ...BEDAV BC SF 17.04.15
+    end;
+
     local procedure CreateRequestForInternalSalesOrder()
     var
         SalesHeader_LT: Record "Sales Header";
@@ -2393,7 +2425,7 @@ codeunit 5407541 "Webshop Mgt."
         ReadStream_LRS: InStream;
     begin
         TempBlob_LC.CreateOutStream(WriteStream_LOS);
-        
+
         SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, '1369');
         SalesHeader_LT.SetRecFilter();
 

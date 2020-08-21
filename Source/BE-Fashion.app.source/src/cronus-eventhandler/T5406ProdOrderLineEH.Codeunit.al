@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5406 "Prod. Order Line".
+/// </summary>
 codeunit 5407652 "T_5406_Prod.Order.Line_EH"
 {
-    // beterna KWE 16.08.2019 - angelegt
-    // beterna KWE 19.08.2019 - "OnAfterCopyFromItem" aus TAB5406 ausgelagert
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Prod. Order Line", 'OnAfterValidateEvent', 'Quantity', false, false)]
     local procedure OnAfterValidateQuantity(var Rec: Record "Prod. Order Line"; var xRec: Record "Prod. Order Line"; CurrFieldNo: Integer)
     var

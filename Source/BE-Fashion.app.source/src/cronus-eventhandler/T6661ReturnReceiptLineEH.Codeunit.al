@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 6661 "Return Receipt Line".
+/// </summary>
 codeunit 5232638 T_6661_ReturnReceiptLine_EH
 {
-    // beterna KWE 02.09.2019 - angelegt
-    // beterna KWE 06.01.2020 - Events aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnAfterCopyFieldsFromReturnReceiptLine', '', false, false)]
     local procedure OnAfterCopyFieldsFromReturnReceiptLine(var ReturnReceiptLine: Record "Return Receipt Line"; var SalesLine: Record "Sales Line")
     var

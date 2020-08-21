@@ -1,36 +1,35 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 414 "Release Sales Document".
+/// Modules: [cronus-object-functions] [customer-block] [commission] [edi] [intercompany]
+/// </summary>
+
 codeunit 5407804 C_414_ReleaseSalesDoc_EH
 {
-    // beterna MTH 12.03.18 Provisionsfunktionen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeReleaseSalesDoc', '', false, false)]
     local procedure OnBeforeReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
+        SalesPostICPostingFunct_LC: Codeunit "Sales-Post IC-Posting Funct.";
     begin
-        // Allgemeine FN Prüfungen
+        // [cronus-object-functions] Allgemeine FN Prüfungen.
         ReleaseSalesDocumentFcts_LC.GeneralFNChecks(SalesHeader);
 
-        // Prüfen, ob Debitor für Aufträge gesperrt ist
-        CustomerBlockReasonMgt_LC.OnBeforeReleaseSalesDoc_FN(SalesHeader, PreviewMode);
+        // [customer-block] Prüfen, ob Debitor für Aufträge gesperrt ist.
+        CustomerBlockReasonMgt_LC.CheckCustomerBlockedOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode);
 
-        // Prüfung auf nicht aufgelöste Kombiartikel
+        // [cronus-object-functions] Prüfung auf nicht aufgelöste Kombiartikel.
         ReleaseSalesDocumentFcts_LC.CheckExistsNotExplodeCombiItems_FN(SalesHeader);
 
-        // Prüfen ob alle Verkaufszeilen einen Verkaufspreis enthalten
+        // [cronus-object-functions] Prüfen ob alle Verkaufszeilen einen Verkaufspreis enthalten.
         ReleaseSalesDocumentFcts_LC.CheckPriceExists_FN(SalesHeader);
 
-        // Reklamation, Gutschrift: prüfen ob alle Verkaufszeilen einen Reklagrund enthalten
+        // [cronus-object-functions] Reklamation, Gutschrift: prüfen ob alle Verkaufszeilen einen Reklagrund enthalten.
         SalesPostFunctions_LC.CheckReturnReason_FN(SalesHeader);
 
-        // IC - Prüfungen
-        ReleaseSalesDocumentFcts_LC.CheckICDoc_FN(SalesHeader);
+        // [intercompany] Prüfungen.
+        SalesPostICPostingFunct_LC.CheckICDocument(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterReleaseSalesDoc', '', false, false)]
@@ -38,19 +37,20 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
     begin
         if not PreviewMode then begin
-            // Provisionszeilen erstellen
-            CommissionMgt_LC.CalculateSalesCommissionLines(SalesHeader); // beterna MTH 12.03.18
+            // [commission] Provisionszeilen erstellen.
+            CommissionMgt_LC.CalculateSalesCommissionLines(SalesHeader);
 
-            // EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP)
-            ReleaseSalesDocumentFcts_LC.SendEdiOUTDocuments_FN(SalesHeader);
+            // [edi] EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP).
+            EDIExportMgt_LC.SendSalesHeaderAsEDI(SalesHeader);
         end;
 
-        // Status auf Sales Lines setzen
+        // [cronus-object-functions] Status auf Sales Lines setzen.
         ReleaseSalesDocumentFcts_LC.SetStatusOnSalesLinesOnRelease(SalesHeader, LinesWereModified);
 
-        // IC Source Company füllen
+        // [cronus-object-functions] IC Source Company füllen.
         ReleaseSalesDocumentFcts_LC.SetICSourceCompanyInSalesDoc(SalesHeader);
     end;
 
@@ -59,26 +59,26 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";
+        ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // Provisionszeilen zurücksetzen
-        CommissionMgt_LC.ResetSalesCommissionLines(SalesHeader); // beterna MTH 12.03.18
+        // [commission] Provisionszeilen zurücksetzen.
+        CommissionMgt_LC.ResetSalesCommissionLines(SalesHeader);
 
-        // Status auf Sales Lines setzen
+        // [cronus-object-functions] Status auf Sales Lines setzen.
         ReleaseSalesDocumentFcts_LC.SetStatusOnSalesLinesOnReopen(SalesHeader);
 
-        // IC Source Company zurücksetzen
-        ReleaseSalesDocumentFcts_LC.ResetICSourceCompanyInSalesDoc(SalesHeader);
+        // [intercompany] IC Source Company zurücksetzen.
+        ICPostingMgt_LC.ResetICSourceCompanyInSalesDoc(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterManualReleaseSalesDoc', '', false, false)]
     local procedure OnAfterManualReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
-        ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";
+        ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // beterna SKe 19.06.2019
-        // IC: Verkaufsauftrag per IC senden bei Freigabe
+        // [intercompany] Verkaufsauftrag per IC senden bei Freigabe.
         if not PreviewMode then
-            ReleaseSalesDocumentFcts_LC.SendICSalesOrder(SalesHeader);
+            ICPostingMgt_LC.SendICSalesOrderOnRelease(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeManualReOpenSalesDoc', '', false, false)]
@@ -86,9 +86,8 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // beterna SKe 25.06.2019
-        // IC: Prüfen, ob Inbox verarbeitet ist.
-        ICPostingMgt_LC.CheckBeforeSalesHeaderReopen(SalesHeader);
+        // [intercompany] Prüfen, ob Inbox verarbeitet ist.
+        ICPostingMgt_LC.CheckIfInboxIsProcessedBeforeReopen(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnBeforeManualReleaseSalesDoc', '', false, false)]
@@ -96,9 +95,8 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
     var
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";
     begin
-        // beterna SKe 08.07.2019
-        // FN Prüfungen für Prepayment
-        ReleaseSalesDocumentFcts_LC.CheckFNPrepayment(SalesHeader);
+        // [cronus-object-functions] FN Prüfungen für Prepayment.
+        ReleaseSalesDocumentFcts_LC.CheckIfUnpostedPrepaymentExists(SalesHeader);
     end;
 }
 

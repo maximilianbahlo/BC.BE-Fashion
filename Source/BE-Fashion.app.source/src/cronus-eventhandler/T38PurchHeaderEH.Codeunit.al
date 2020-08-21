@@ -1,21 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 38 "Purchase Header".
+/// </summary>
 codeunit 5407811 T_38_PurchHeader_EH
 {
-    // beterna USC 28.04.2017 Datensätze in Purchase Header Extended-Tabelle mit anlegen und löschen (#901)
-    // beterna FD 23.05.2017  Eventsubscriber OnAfterValidateAgencyCity_FN und OnAfterValidateAgencyPostCode_FN in COD5407821 ausgelagert (Purchase Header Extended)
-    // beterna USC 01.02.2018 - Auslagerungen aus T36 im Rahmen des Upgrades auf NAV 2018
-    // beterna MTH 12.03.18 Provisionsfunktionen
-    // beterna KWE 23.08.2019 - "OnBeforeValidateEmptySellToCustomerAndLocation_FN", "OnAfterValidateExpectedReceiptDate",
-    //                          "OnAfterValidateLeadTimeCalculation", "OnBeforeValidateDocumentDate", "OnUpdatePurchLinesByChangedFieldName",
-    //                          "OnBeforeValidateDueDate", "OnBeforeValidateVendorOrderNo", "OnAfterUpdateInboundWhseHandlingTime_FN",
-    //                          "OnValidatePaymentTermsCodeBeforeValidateDueDate_FN", "OnValidatePaymentTermsCodeOnBeforeCalcDueDate",
-    //                          "OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate", "OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenEmpty_FN" angelegt
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
     var

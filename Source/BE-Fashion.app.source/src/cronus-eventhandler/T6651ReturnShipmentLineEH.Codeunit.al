@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 6651 "Return Shipment Line".
+/// </summary>
 codeunit 5407646 T_6651_ReturnShipmentLine_EH
 {
-    // beterna KWE 02.09.2019 - angelegt
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
     local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Return Shipment Line"; var xRec: Record "Return Shipment Line"; CurrFieldNo: Integer)
     var

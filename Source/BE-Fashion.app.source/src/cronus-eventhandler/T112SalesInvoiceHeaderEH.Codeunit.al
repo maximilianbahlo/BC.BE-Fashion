@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 112 "Sales Invoice Header".
+/// </summary>
 codeunit 5407814 T_112_SalesInvoiceHeader_EH
 {
-    // beterna USC 26.04.2017 Objekt angelegt
-    // beterna USC 26.04.2017 Datensätze in Sales Invoice Header Extended-Tabelle mit anlegen und löschen (#901)
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Invoice Header"; RunTrigger: Boolean)
     var

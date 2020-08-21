@@ -1,15 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 900 "Assembly Header".
+/// </summary>
 codeunit 5232643 T_900_AssemblyHeader_EH
 {
-    // beterna KWE 23.08.2019 - angelegt
-    // beterna KWE 02.09.2019 - "OnBeforeReplaceLinesFromBOM_FN", "OnValidateLocationCodeOnBeforeValidateDates_FN",
-    //                          "OnValidateVariantCodeOnBeforeValidateDates_FN", "OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN" angelegt
-    // beterna KWE 03.09.2019 - "OnValidateItemNoOnBeforeValidateDates_FN", "OnValidateItemNoOnAfterGetDefaultBin_FN" angelegt
-    // beterna KWE 06.01.2020 - Events aus BC15CU2 angepasst
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Assembly Header", 'OnAfterValidateEvent', 'Quantity', false, false)]
     local procedure OnAfterValidateQuantity(var Rec: Record "Assembly Header"; var xRec: Record "Assembly Header"; CurrFieldNo: Integer)
     var

@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5063 "ArchiveManagement".
+/// </summary>
 codeunit 5407882 C_5063_ArchiveManagement_EH
 {
-    // beterna SKe 16.07.2019 - erstellt.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ArchiveManagement, 'OnAfterStoreSalesLineArchive', '', false, false)]
     local procedure OnAfterStoreSalesLineArchive_FN(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SalesHeaderArchive: Record "Sales Header Archive"; var SalesLineArchive: Record "Sales Line Archive")
     var

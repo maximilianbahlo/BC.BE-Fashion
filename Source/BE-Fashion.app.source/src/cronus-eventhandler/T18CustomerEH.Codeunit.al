@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 18 "Customer".
+/// </summary>
 codeunit 5407802 T_18_Customer_EH
 {
-    // beterna SFI 13.08.18 Modify nach AfterInsertEvent
-    // beterna KWE 16.08.2019 - Fkt. "OnAfterDelete" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertCustomer_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var
@@ -15,7 +10,7 @@ codeunit 5407802 T_18_Customer_EH
     begin
         if RunTrigger then begin
             // Set Default Customer Block Reason
-            CustomerBlockReasonMgt_LC.OnAfterInsertCustomerSetDefaultBlockReason_FN(Rec, RunTrigger);
+            CustomerBlockReasonMgt_LC.SetDefaultCustomerBlockReasonOnCustomer(Rec, RunTrigger);
             Rec.Modify(); // beterna SFI 13.08.18
         end;
     end;
@@ -25,7 +20,7 @@ codeunit 5407802 T_18_Customer_EH
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
     begin
-        CustomerBlockReasonMgt_LC.OnAfterValidateCustomerBlockReason_FN(Rec, xRec, CurrFieldNo);
+        CustomerBlockReasonMgt_LC.OnAfterValidateCustomerBlockReasonOnCustomer(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Customer, 'OnBeforeDeleteEvent', '', false, false)]

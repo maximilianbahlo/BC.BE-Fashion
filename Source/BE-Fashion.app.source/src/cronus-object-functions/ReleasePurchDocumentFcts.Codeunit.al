@@ -9,50 +9,6 @@ codeunit 5079421 "Release Purch. Document Fcts."
     end;
 
     [Scope('OnPrem')]
-    procedure UpdateInvoiceDifference(var PurchaseHeader_PT: Record "Purchase Header")
-    begin
-        // beterna SKe 17.06.2019
-        // BEDAV CZ 24.02.16 aus COD 415 Release Purchase Document
-        PurchaseHeader_PT."Invoice Amount Difference" := 0;
-        PurchaseHeader_PT."Released User" := '';
-        PurchaseHeader_PT."Released Date" := 0D;
-        PurchaseHeader_PT."Released Time" := 0T;
-        if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) or
-            (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo")
-        then begin
-            CalcInvoiceDifference_FN(PurchaseHeader_PT);
-            PurchaseHeader_PT."Released User" := UserId();
-            PurchaseHeader_PT."Released Date" := Today();
-            PurchaseHeader_PT."Released Time" := Time();
-        end;
-
-    end;
-
-    [Scope('OnPrem')]
-    procedure CalcInvoiceDifference_FN(var PurchaseHeader_PT: Record "Purchase Header")
-    var
-        ININVOICHeader_LT: Record "IN INVOIC Header";
-        ININVOICMgt_LC: Codeunit "IN INVOIC Mgt.";
-    begin
-        // Fashion BEDAV CZ 24.02.16
-        // Rechnungsbetrag Differenz berechnen und EDI IN INVOIC aktualisieren
-        if PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"] then begin
-            PurchaseHeader_PT.TestField(Status, PurchaseHeader_PT.Status::Released);
-            PurchaseHeader_PT.CalcFields("Amount Including VAT");
-            PurchaseHeader_PT."Invoice Amount Difference" := PurchaseHeader_PT."Check Total (Document)" - PurchaseHeader_PT."Amount Including VAT";
-
-            if PurchaseHeader_PT."Source Type" in [Database::"IN INVOIC Header"] then begin
-                ININVOICHeader_LT.LockTable();
-                if ININVOICHeader_LT.Get(PurchaseHeader_PT."Source No.") then begin
-                    Clear(ININVOICMgt_LC);
-                    ININVOICMgt_LC.UpdateInInvoicAmount(PurchaseHeader_PT, ININVOICHeader_LT);
-                    ININVOICHeader_LT.Modify();
-                end;
-            end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
     procedure CreateFreightChargeLine_FN(var PurchaseHeader_PT: Record "Purchase Header"; ItemChargeAmount_P: Decimal; ChargeType_P: Option ,"&Zu gleichen Teilen","&Betrag")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -118,32 +74,6 @@ codeunit 5079421 "Release Purch. Document Fcts."
     end;
 
     [Scope('OnPrem')]
-    procedure CheckICDoc_FN(PurchHeader_PT: Record "Purchase Header")
-    var
-        PurchLine_LT: Record "Purchase Line";
-        OnlyItemsCanBeTransferredIcErr: Label 'Only items can be transferred intercompany.';
-        OnlyDocumentTypesCanBeTransferredIcErr: Label 'Only document types %1 or %2 can be transferred intercompany.', Comment = '%1 %2';
-    begin
-        // beterna SKe 01.07.2019
-        // IC - Prüfungen. Aus COD 415 Release Purchase Document.
-        if (PurchHeader_PT."Pay-to IC Partner Code" = '') or PurchHeader_PT."Created from IC Inbox Trans." then
-            exit;
-
-        if not (PurchHeader_PT."Document Type" in [PurchHeader_PT."Document Type"::Order,
-                                                  PurchHeader_PT."Document Type"::"Return Order"])
-           then
-            Error(OnlyDocumentTypesCanBeTransferredIcErr, Format(PurchHeader_PT."Document Type"::Order), Format(PurchHeader_PT."Document Type"::"Return Order"));
-
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
-        PurchLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
-        PurchLine_LT.SetFilter(Type, '<>%1', PurchLine_LT.Type::Item);
-        if not PurchLine_LT.IsEmpty() then
-            Error(OnlyItemsCanBeTransferredIcErr);
-    end;
-
-    [Scope('OnPrem')]
     procedure SetStatusOnPurchLinesOnReopen_FN(PurchHeader_PT: Record "Purchase Header")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -172,47 +102,6 @@ codeunit 5079421 "Release Purch. Document Fcts."
         LinesWereModified_P := true;
     end;
 
-    [Scope('OnPrem')]
-    procedure CheckOpenItemDistribution_FN(PurchHeader_PT: Record "Purchase Header")
-    var
-        DistributionHeaderPurchase_LT: Record "Distribution Header Purchase";
-        PurchaseOrderCannotBeReopenedErr: Label 'Item Distribution existing for purchase order ''%1'' %2. Purchase order cannot be reopened.', Comment = '%1 %2';
-    begin
-        // Fashion BEDAV MTH 13.07.15
-        // Prüfen, ob Einkaufsverteiler existiert bei Reopen
-        if PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order then
-            exit;
 
-        DistributionHeaderPurchase_LT.Reset();
-        DistributionHeaderPurchase_LT.SetRange("Allocation Type", DistributionHeaderPurchase_LT."Allocation Type"::Purchase);
-        DistributionHeaderPurchase_LT.SetRange("Source Document No.", PurchHeader_PT."No.");
-        if not DistributionHeaderPurchase_LT.IsEmpty() then
-            Error(PurchaseOrderCannotBeReopenedErr, PurchHeader_PT."No.", DistributionHeaderPurchase_LT.TableCaption());
-    end;
-
-    [Scope('OnPrem')]
-    procedure SendAsEDI(var PurchHeader_PT: Record "Purchase Header")
-    var
-        EDIExportHandler_LT: Record "EDI Export Handler";
-        EDIPartnerOrderType_LT: Record "EDI Partner Order Type";
-        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
-    begin
-        // beterna SKe 05.07.2019
-        // Als EDI-Dokument versenden
-        if PurchHeader_PT.Status <> PurchHeader_PT.Status::Released then
-            // Event wird mehrfach aufgerufen in COD415 Release Purchase Document
-            exit;
-
-        if PurchHeader_PT."Send as EDI" then
-            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header",
-                                                        PurchHeader_PT."Document Type".AsInteger(),
-                                                        PurchHeader_PT."No.",
-                                                        EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS",
-                                                        EDIExportHandler_LT,
-                                                        EDIExportHandler_LT.Status::Create,
-                                                        false,
-                                                        // autom. Erstellung
-                                                        EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release"); // OUT Order Erstellung bei Release
-    end;
 }
 

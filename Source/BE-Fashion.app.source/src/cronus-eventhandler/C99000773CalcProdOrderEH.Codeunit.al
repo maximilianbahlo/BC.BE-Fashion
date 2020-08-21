@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 99000773 "Calculate Prod. Order".
+/// </summary>
 codeunit 5407905 C_99000773_CalcProdOrder_EH
 {
-    // beterna CLI 25.07.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD99000773 ausgelagert
-    // beterna CLI 09.08.19 Subscriber auf Standard-Event aus zukünftigem Release angepasst
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Calculate Prod. Order", 'OnTransferBOMOnAfterSetFiltersProdBOMLine', '', false, false)]
     local procedure OnTransferBOMOnAfterSetFiltersProdBOMLine_FN(var ProdBOMLine: Record "Production BOM Line"; ProdOrderLine: Record "Prod. Order Line")
     var

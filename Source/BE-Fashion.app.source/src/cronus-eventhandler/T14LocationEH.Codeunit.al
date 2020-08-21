@@ -1,14 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 14 "Location".
+/// </summary>
 codeunit 5407827 T_14_Location_EH
 {
-    // beterna OST 12.01.18 Objekt angelegt
-    // beterna KWE 16.08.2019 - "OnAfterModifyEvent_FN" LocationFunctions_LC verwendet
-    //                        - "OnAfterDelete" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Location, 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record Location; var xRec: Record Location; RunTrigger: Boolean)
     var

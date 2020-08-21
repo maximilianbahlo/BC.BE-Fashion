@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 6660 "Return Receipt Header".
+/// </summary>
 codeunit 5407745 T_6660_ReturnReceiptHeader_EH
 {
-    // beterna CLI 15.05.19 Objekt angelegt, #1309 Datensätze in Return Rcpt. Header Extended-Tabelle mit anlegen und löschen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Header", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsertEvent_FN(var Rec: Record "Return Receipt Header"; RunTrigger: Boolean)
     begin

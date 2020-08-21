@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5745 "Transfer Shipment Line".
+/// </summary>
 codeunit 5407834 T_5745_TransferShipmLine_EH
 {
-    // beterna USC 01.02.18 Objekt angelegt
-    // beterna USC 01.02.18 Auslagerung aus T5745
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Transfer Shipment Line", 'OnAfterCopyFromTransferLine', '', false, false)]
     local procedure OnAfterCopyFromTransferLine_FN(var TransferShipmentLine: Record "Transfer Shipment Line"; TransferLine: Record "Transfer Line")
     var

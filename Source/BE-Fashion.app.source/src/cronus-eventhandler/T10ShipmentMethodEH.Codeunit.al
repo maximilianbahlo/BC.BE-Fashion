@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 10 "Shipment Method".
+/// </summary>
 codeunit 5407635 "T_10_Shipment Method_EH"
 {
-    // beterna KWE 07.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Shipment Method", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Shipment Method"; RunTrigger: Boolean)
     var

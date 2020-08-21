@@ -1158,21 +1158,15 @@ page 5407557 "Webshop Item List"
                 }
                 action(CopyItem)
                 {
-                    ApplicationArea = All;
-                    Caption = 'C&opy Item';
-                    Tooltip = 'Copy Item';
-                    Image = ItemSubstitution;
+                    AccessByPermission = TableData Item = I;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Copy Item';
+                    Image = Copy;
+                    ToolTip = 'Create a copy of the current item.';
 
                     trigger OnAction()
-                    var
-                        ReturnItem: Record Item;
-                        CopyItem: Report "Item Copy";
                     begin
-                        CopyItem.ItemDef(Rec);
-                        CopyItem.RunModal();
-                        if CopyItem.ItemReturn(ReturnItem) then
-                            if Confirm(EditNewItemQst, true) then
-                                Rec := ReturnItem;
+                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
                     end;
                 }
             }

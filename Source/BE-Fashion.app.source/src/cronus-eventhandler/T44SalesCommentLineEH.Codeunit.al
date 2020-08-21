@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 44 "Sales Comment Line".
+/// </summary>
 codeunit 5407636 T_44_SalesCommentLine_EH
 {
-    // beterna KWE 08.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Comment Line", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Sales Comment Line"; RunTrigger: Boolean)
     var

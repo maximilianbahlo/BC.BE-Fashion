@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5722 "Item Category".
+/// </summary>
 codeunit 5407851 T_5722_ItemCategory_EH
 {
-    // beterna CLI 02.11.18 Object created
-    // beterna KWE 19.08.2019 - "OnBeforeRename", "OnBeforeDelete", "OnAfterDelete" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Item Category", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteItemCategory(var Rec: Record "Item Category"; RunTrigger: Boolean)
     var

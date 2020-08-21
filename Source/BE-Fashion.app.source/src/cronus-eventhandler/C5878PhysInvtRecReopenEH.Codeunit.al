@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5878 "Phys. Invt. Rec.-Reopen".
+/// </summary>
 codeunit 5407897 C_5878_PhysInvtRecReopen_EH
 {
-    // beterna SKe 19.07.2019 - erstellt.
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 angepasst
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Reopen", 'OnAfterOnRun', '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
     var

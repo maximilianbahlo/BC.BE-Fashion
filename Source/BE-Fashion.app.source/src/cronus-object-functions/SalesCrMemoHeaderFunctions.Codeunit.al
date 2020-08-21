@@ -8,7 +8,7 @@ codeunit 5079420 "Sales Cr.Memo Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeModifySalesCrMemoHeader(var SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
+    procedure SetPrintedOnSalesCrMemoHeader(var SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     begin
         // beterna CLI 27.02.19
         // Fashion BEDAV SF 29.03.16

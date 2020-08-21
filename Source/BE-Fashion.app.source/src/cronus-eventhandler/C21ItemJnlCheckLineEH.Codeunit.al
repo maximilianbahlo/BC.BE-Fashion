@@ -1,19 +1,15 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 21 "Item Jnl.-Check Line".
+/// Modules: [cronus-object-functions]
+/// </summary>
 codeunit 5407737 C_21_ItemJnlCheckLine_EH
 {
-    // beterna SKe 03.04.2019 #11588 #11587 Objekt angelegt.
-    // beterna SKe 15.04.2019 OnBeforeCheckDimensions_FN.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", 'OnAfterCheckItemJnlLine', '', false, false)]
     local procedure OnAfterCheckItemJnlLine_FN(var ItemJnlLine: Record "Item Journal Line")
     var
         ItemJnlCheckLineFunctions_LC: Codeunit "Item Jnl.-Check Line Functions";
     begin
-        // Fashion Prüfungen ausführen
+        // [cronus-object-functions] Call FN checks before posting
         ItemJnlCheckLineFunctions_LC.CallFashionCheckMgt(ItemJnlLine);
     end;
 
@@ -22,7 +18,7 @@ codeunit 5407737 C_21_ItemJnlCheckLine_EH
     var
         ItemJnlCheckLineFunctions_LC: Codeunit "Item Jnl.-Check Line Functions";
     begin
-        // Fashion Dimensionsprüfung
+        // [cronus-object-functions] Check dimensions for item journal line
         ItemJnlCheckLineFunctions_LC.CheckDimensions_FN(ItemJournalLine, CalledFromAdjustment, IsHandled);
     end;
 }

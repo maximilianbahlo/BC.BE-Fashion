@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7354 "Bin".
+/// </summary>
 codeunit 5232642 T_7354_Bin_EH
 {
-    // beterna KWE 26.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Bin, 'OnBeforeValidateEvent', 'Code', false, false)]
     local procedure OnBeforeValidateCode(var Rec: Record Bin; var xRec: Record Bin; CurrFieldNo: Integer)
     var

@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for page 7002 "Sales Prices".
+/// </summary>
 codeunit 5407825 P_7002_SalesPrices_EH
 {
-    // beterna OST 12.01.18 Objekt angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Page, Page::"Sales Prices", 'OnClosePageEvent', '', false, false)]
     local procedure OnClosePageEvent_FN(var Rec: Record "Sales Price")
     begin

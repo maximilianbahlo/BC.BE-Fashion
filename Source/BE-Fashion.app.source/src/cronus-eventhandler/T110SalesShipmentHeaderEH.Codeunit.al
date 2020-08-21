@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 110 "Sales Shipment Header".
+/// </summary>
 codeunit 5407813 T_110_SalesShipmentHeader_EH
 {
-    // beterna USC 26.04.2017 Objekt angelegt
-    // beterna USC 26.04.2017 Datensätze in Sales Shipment Header Extended-Tabelle mit anlegen und löschen (#901)
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Shipment Header"; RunTrigger: Boolean)
     var

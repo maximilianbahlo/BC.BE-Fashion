@@ -360,28 +360,6 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
     {
         addlast(Functions)
         {
-            action("C&opy Item")
-            {
-                ApplicationArea = All;
-                Caption = 'C&opy Item';
-                Tooltip = 'C&opy Item';
-                Image = ItemSubstitution;
-                Promoted = true;
-                PromotedCategory = Process;
-
-                trigger OnAction()
-                var
-                    ReturnItem: Record Item;
-                    CopyItem: Report "Item Copy";
-                    CopyItemQst: Label 'Do you want to copy the item?';
-                begin
-                    CopyItem.ItemDef(Rec);
-                    CopyItem.RunModal();
-                    if CopyItem.ItemReturn(ReturnItem) then
-                        if Confirm(CopyItemQst, true) then
-                            Rec := ReturnItem;
-                end;
-            }
             action("Create &Variants")
             {
                 ApplicationArea = All;

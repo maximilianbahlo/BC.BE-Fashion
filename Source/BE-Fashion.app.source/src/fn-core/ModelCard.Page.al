@@ -1840,26 +1840,17 @@ page 5138671 "Model Card"
             {
                 Caption = 'F&unctions';
                 Image = "Action";
-                action("C&opy Item")
+                action(CopyItem)
                 {
-                    ApplicationArea = All;
-                    Caption = 'C&opy Item';
-                    Tooltip = 'Copy Item';
-                    Image = ItemSubstitution;
-                    Promoted = true;
-                    PromotedCategory = Category5;
+                    AccessByPermission = TableData Item = I;
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Copy Item';
+                    Image = Copy;
+                    ToolTip = 'Create a copy of the current item.';
 
                     trigger OnAction()
-                    var
-                        ReturnItem: Record Item;
-                        CopyItem: Report "Item Copy";
-                        EditNewItemQst: Label 'Do you want to edit the new item?';
                     begin
-                        CopyItem.ItemDef(Rec);
-                        CopyItem.RunModal();
-                        if CopyItem.ItemReturn(ReturnItem) then
-                            if Confirm(EditNewItemQst, true) then
-                                Rec := ReturnItem;
+                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
                     end;
                 }
                 separator(Action1140088)

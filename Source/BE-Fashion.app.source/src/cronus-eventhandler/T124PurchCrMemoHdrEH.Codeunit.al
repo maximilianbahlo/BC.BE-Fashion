@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 124 "Purch. Cr. Memo Hdr.".
+/// </summary>
 codeunit 5407819 T_124_PurchCrMemoHdr_EH
 {
-    // beterna USC 04.05.2017 Objekt angelegt
-    // beterna USC 04.05.2017 Datensätze in Purch. Cr. Memo Hdr. Extended-Tabelle mit anlegen und löschen (#901)
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purch. Cr. Memo Hdr.", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purch. Cr. Memo Hdr."; RunTrigger: Boolean)
     var

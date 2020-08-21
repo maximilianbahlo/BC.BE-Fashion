@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5510 "Production Journal Mgt".
+/// </summary>
 codeunit 5407885 C_5510_ProdJnlMgt_EH
 {
-    // beterna KWE 15.07.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Production Journal Mgt", 'OnBeforeInsertConsumptionJnlLine', '', false, false)]
     local procedure OnBeforeInsertConsumptionJnlLine(var ItemJournalLine: Record "Item Journal Line"; ProdOrderComp: Record "Prod. Order Component"; ProdOrderLine: Record "Prod. Order Line"; Level: Integer)
     var

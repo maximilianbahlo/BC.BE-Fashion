@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7010 "Purch. Price Calc. Mgt.".
+/// </summary>
 codeunit 5079220 C_7010_PurchPriceCalcMgt_EH
 {
-    trigger OnRun()
-    begin
-
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch. Price Calc. Mgt.", 'OnFindItemJnlLinePriceOnBeforeCalcBestDirectUnitCost', '', false, false)]
     local procedure OnFindItemJnlLinePriceOnBeforeCalcBestDirectUnitCost(var ItemJournalLine: Record "Item Journal Line"; var TempPurchasePrice: Record "Purchase Price" temporary)
     var

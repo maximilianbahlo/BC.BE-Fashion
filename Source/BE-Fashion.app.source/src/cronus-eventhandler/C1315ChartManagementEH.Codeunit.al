@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 1315 "Chart Management".
+/// </summary>
 codeunit 5407742 C_1315_ChartManagement_EH
 {
-    // beterna CLI 20.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD1315 ausgelagert
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Chart Management", 'OnBeforeChartDescription', '', false, false)]
     local procedure OnBeforeChartDescription_FN(ChartDefinition: Record "Chart Definition"; var ChartDescription: Text; var IsHandled: Boolean)
     var

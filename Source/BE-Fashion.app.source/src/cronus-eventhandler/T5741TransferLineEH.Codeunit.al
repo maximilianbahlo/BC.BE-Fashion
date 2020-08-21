@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5741 "Transfer Line".
+/// </summary>
 codeunit 5407872 T_5741_TransferLine_EH
 {
-    // beterna CLI 18.06.19 Objekt angelegt
-    // beterna KWE 22.08.2019 - "OnAfterGetTransHeader" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterGetTransHeader', '', false, false)]
     local procedure OnAfterGetTransHeader(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
     var

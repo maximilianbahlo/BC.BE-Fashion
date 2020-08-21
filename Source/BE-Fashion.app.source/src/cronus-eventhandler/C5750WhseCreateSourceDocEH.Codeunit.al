@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5750 "Whse.-Create Source Document".
+/// </summary>
 codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
 {
-    // beterna CLI 24.07.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD5750 ausgelagert
-    // beterna CLI 25.07.19 Code-Isolierung
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnAfterInitNewWhseShptLine', '', false, false)]
     local procedure OnAfterInitNewWhseShptLine_FN(var WhseShptLine: Record "Warehouse Shipment Line"; WhseShptHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line")
     var

@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 901 "Assembly Line".
+/// </summary>
 codeunit 5232644 T_901_AssemblyLine_EH
 {
-    // beterna KWE 22.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Assembly Line", 'OnAfterCopyFromItem', '', false, false)]
     local procedure OnAfterCopyFromItem(var AssemblyLine: Record "Assembly Line"; Item: Record Item; AssemblyHeader: Record "Assembly Header")
     var

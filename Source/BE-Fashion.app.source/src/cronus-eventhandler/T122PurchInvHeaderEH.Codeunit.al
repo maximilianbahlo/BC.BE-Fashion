@@ -1,14 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 122 "Purch. Inv. Header".
+/// </summary>
 codeunit 5407818 T_122_PurchInvHeader_EH
 {
-    // beterna USC 04.05.2017 Objekt angelegt
-    // beterna USC 04.05.2017 Datensätze in Purch. Inv. Header Extended-Tabelle mit anlegen und löschen (#901)
-    // beterna KWE 15.08.2019 - "OnAfterDelete_FN" erweitert
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purch. Inv. Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purch. Inv. Header"; RunTrigger: Boolean)
     var

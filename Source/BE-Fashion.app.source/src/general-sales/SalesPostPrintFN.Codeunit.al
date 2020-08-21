@@ -25,13 +25,14 @@ codeunit 5138680 "Sales-Post + Print FN"
         SalesPostViaJobQueue_LC: Codeunit "Sales Post via Job Queue";
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";
         SalesPost_LC: Codeunit "Sales-Post";
+        SalesPostICPostingFunct_LC: Codeunit "Sales-Post IC-Posting Funct.";
         JobQueuePostingNotAllowedErr: Label 'Posting via job queue is not allowed for transfer customers.';
     begin
         // beterna SKe 12.07.2019
         // Ersetzt Cronus COD82 Sales-Post + Print
         IsHandled_P := true;
 
-        ReleaseSalesDocumentFcts_LC.CheckICDoc_FN(SalesHeader_PT);  // Fashion IC  // beterna USC 02.02.2018
+        SalesPostICPostingFunct_LC.CheckICDocument(SalesHeader_PT); // [intercompany]
 
         if not HideDialog_P then
             if not ConfirmPost(SalesHeader_PT, DefaultOption_P) then

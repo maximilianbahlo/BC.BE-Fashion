@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 120 "Purch. Rcpt. Header".
+/// </summary>
 codeunit 5407817 T_120_PurchRcptHeader_EH
 {
-    // beterna USC 04.05.2017 Objekt angelegt
-    // beterna USC 04.05.2017 Datensätze in Purch. Rcpt. Header Extended-Tabelle mit anlegen und löschen (#901)
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purch. Rcpt. Header"; RunTrigger: Boolean)
     var

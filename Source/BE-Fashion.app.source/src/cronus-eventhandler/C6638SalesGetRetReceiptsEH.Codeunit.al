@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 6638 "Sales-Get Return Receipts".
+/// </summary>
 codeunit 5407884 C_6638_SalesGetRetReceipts_EH
 {
-    // beterna SKe 18.07.2019 - erstellt.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Get Return Receipts", 'OnRunOnAfterSetReturnRcptLineFilters', '', false, false)]
     local procedure OnRunOnAfterSetReturnRcptLineFilters_FN(var ReturnReceiptLine: Record "Return Receipt Line"; SalesHeader: Record "Sales Header")
     var

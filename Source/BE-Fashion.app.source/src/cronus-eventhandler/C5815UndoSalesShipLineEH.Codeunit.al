@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5815 "Undo Sales Shipment Line".
+/// </summary>
 codeunit 5407739 C_5815_UndoSalesShipLine_EH
 {
-    // beterna SKe 16.04.2019 - erstellt.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", 'OnAfterCode', '', false, false)]
     local procedure OnAfterCode_FN(var SalesShipmentLine: Record "Sales Shipment Line")
     var

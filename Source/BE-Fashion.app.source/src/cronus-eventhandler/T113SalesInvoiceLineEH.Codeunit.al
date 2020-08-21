@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 113 "Sales Invoice Line".
+/// </summary>
 codeunit 5407629 T_113_SalesInvoiceLine_EH
 {
-    // beterna KWE 05.08.2019 - angelegt
-    // beterna KWE 15.08.2019 - Fkt. "OnBeforeDelete" aus TAB113 ausgelagert
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Line", 'OnAfterInitFromSalesLine', '', false, false)]
     local procedure OnAfterInitFromSalesLine(var SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line")
     var

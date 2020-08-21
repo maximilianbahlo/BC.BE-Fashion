@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5740 "Transfer Header".
+/// </summary>
 codeunit 5407844 T_5740_TransferHeader_EH
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", 'OnAfterValidateEvent', 'Transfer-from Code', false, false)]
     local procedure OnAfterValidateTransferFromCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
     var

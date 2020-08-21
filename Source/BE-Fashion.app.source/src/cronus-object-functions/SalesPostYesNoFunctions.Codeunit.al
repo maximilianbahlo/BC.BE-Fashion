@@ -1,10 +1,5 @@
 codeunit 5079430 "Sales-PostYesNo Functions"
 {
-    // beterna CLI 14.03.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD81 ausgelagert
-    // beterna SKe 17.04.2019 - PostSalesHeaderAsTransfer(), AskConfirm().
-    // beterna SKe 24.04.2019 - CallSalesPostWithSupressedCommit()
-
-
     trigger OnRun()
     begin
     end;
@@ -14,7 +9,7 @@ codeunit 5079430 "Sales-PostYesNo Functions"
     var
     begin
         // beterna SKe 24.04.2019
-        // FN Funktion zum Aufruf von CU 80 Sales-Post. Ersetzt CU 81 Code().
+        // FN Funktion zum Aufruf von Cod 80 Sales-Post. Ersetzt CU 81 Code().
         if IsHandled_P then
             exit;
 

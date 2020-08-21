@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for report 511 "Complete IC Inbox Action".
+/// </summary>
 codeunit 5407879 R_511_CompleteICInboxAction_EH
 {
-    // beterna SKe 05.07.2019 - erstellt.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Report, Report::"Complete IC Inbox Action", 'OnBeforeHandledInboxTransactionInsert', '', false, false)]
     local procedure OnBeforeHandledInboxTransactionInsert_FN(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
     var

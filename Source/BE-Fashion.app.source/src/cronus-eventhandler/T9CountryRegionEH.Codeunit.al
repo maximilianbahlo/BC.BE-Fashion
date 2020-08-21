@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 9 "Country/Region".
+/// </summary>
 codeunit 5407634 "T_9_Country/Region_EH"
 {
-    // beterna KWE 07.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Country/Region", 'OnAfterValidateEvent', 'ISO Code', false, false)]
     local procedure OnAfterValidate_ISOCode(var Rec: Record "Country/Region"; var xRec: Record "Country/Region"; CurrFieldNo: Integer)
     var

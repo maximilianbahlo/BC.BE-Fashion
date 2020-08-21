@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 90 "BOM Component".
+/// </summary>
 codeunit 5407637 T_90_BOMComponent_EH
 {
-    // beterna KWE 08.08.2019 - angelegt
-    // beterna KWE 30.08.2019 - "OnAfterValidateVariantCode" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"BOM Component", 'OnBeforeCopyFromItem', '', false, false)]
     local procedure OnBeforeCopyFromItem(var BOMComponent: Record "BOM Component"; xBOMComponent: Record "BOM Component"; Item: Record Item; CallingFieldNo: Integer)
     var

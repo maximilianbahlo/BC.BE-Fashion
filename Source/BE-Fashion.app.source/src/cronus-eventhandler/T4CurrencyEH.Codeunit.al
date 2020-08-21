@@ -1,11 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 4 "Currency".
+/// </summary>
 codeunit 5407632 "T_4_Currency_EH"
 {
-    // beterna KWE 07.08.2019 - angelegt
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Currency, 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record Currency; RunTrigger: Boolean)
     var

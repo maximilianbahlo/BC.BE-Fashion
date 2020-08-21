@@ -444,11 +444,14 @@ codeunit 5079443 "Item Jnl.-Post Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// FN-Felder füllen in InitItemLedgEntry().
+    /// </summary>
+    /// <param name="NewItemLedgEntry_PT"></param>
+    /// <param name="ItemJournalLine_PT"></param>
     [Scope('OnPrem')]
     procedure FillFNFieldsInInitItemLedgEntry(var NewItemLedgEntry_PT: Record "Item Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 02.05.2019
-        // FN-Felder füllen in InitItemLedgEntry().
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer) then
             if (NewItemLedgEntry_PT."Location Code" <> ItemJournalLine_PT."New Location Code") then
                 NewItemLedgEntry_PT."Equation Location Code" := ItemJournalLine_PT."New Location Code"
@@ -529,13 +532,15 @@ codeunit 5079443 "Item Jnl.-Post Line Functions"
         NewItemLedgEntry_PT."Is Innercompany Posting" := ItemJournalLine_PT."Is Innercompany Posting"; //FN BEDAV 08.02.17
     end;
 
+    /// <summary>
+    /// FN-Prüfungen vor Buchung einer Item Journal Line
+    /// </summary>
+    /// <param name="ItemJournalLine_PT"></param>
     [Scope('OnPrem')]
     procedure CheckBeforePostItemJnlLine_FN(ItemJournalLine_PT: Record "Item Journal Line")
     var
         LocationFunctions_LC: Codeunit "Location Functions";
     begin
-        // beterna SKe 03.05.2019
-        // FN-Prüfungen vor Buchung einer Item Journal Line
         LocationFunctions_LC.CheckPostingNotAllowed(ItemJournalLine_PT."Location Code");
         LocationFunctions_LC.CheckPostingNotAllowed(ItemJournalLine_PT."New Location Code");
         // Prüfen, ob Lagerort zum Mandanten gehört

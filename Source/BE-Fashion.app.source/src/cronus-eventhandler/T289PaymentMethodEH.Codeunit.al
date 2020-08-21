@@ -1,11 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 289 "Payment Method".
+/// </summary>
 codeunit 5407648 "T_289_PaymentMethod_EH"
 {
-    // beterna KWE 14.08.2019 - angelegt
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Payment Method", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Payment Method"; RunTrigger: Boolean)
     var

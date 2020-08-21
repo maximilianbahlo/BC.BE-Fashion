@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7317 "Warehouse Receipt Line".
+/// </summary>
 codeunit 5232640 T_7317_WhseReceiptLine_EH
 {
-    // beterna KWE 27.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", 'OnBeforeValidateEvent', 'Variant Code', false, false)]
     local procedure OnBeforeValidateVariantCode(var Rec: Record "Warehouse Receipt Line"; var xRec: Record "Warehouse Receipt Line"; CurrFieldNo: Integer)
     var

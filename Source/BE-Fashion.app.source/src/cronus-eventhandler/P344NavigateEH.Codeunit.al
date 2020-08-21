@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for page 344 "Navigate".
+/// </summary>
 codeunit 5407799 P_344_Navigate_EH
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Page, Page::Navigate, 'OnAfterNavigateFindRecords', '', false, false)]
     local procedure OnAfterNavigateFindRecords(var DocumentEntry: Record "Document Entry"; DocNoFilter: Text; PostingDateFilter: Text)
     begin

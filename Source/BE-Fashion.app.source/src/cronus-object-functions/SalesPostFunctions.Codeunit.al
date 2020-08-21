@@ -399,60 +399,6 @@ codeunit 5079437 "Sales-Post Functions"
         end;
     end;
 
-    procedure EDIExportAfterSalesPost_FN(var SalesHeader_PT: Record "Sales Header"; SalesShptHdrNo_P: Code[20]; SalesInvHdrNo_P: Code[20]; SalesCrMemoHdrNo_P: Code[20])
-    var
-        EDIExportHandler_LT: Record "EDI Export Handler";
-        EDIExportMgt_LT: Codeunit "EDI Export Mgt.";
-    begin
-        // beterna SKe 07.05.2019
-        // EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
-        // BEDAV CZ 20.04.16 ...
-        if (SalesShptHdrNo_P <> '') and not SalesHeader_PT.Invoice then    // Nicht bei Buchung VK-Rechnung/VK-Gutschrift
-            EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
-        // ... BEDAV CZ 20.04.16
-
-        // BEDAV BL 20.05.2016 ...
-        if not SalesHeader_PT."Transfer Customer" then begin
-            if SalesHeader_PT.Invoice and (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Order, SalesHeader_PT."Document Type"::Invoice]) then
-                EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Invoice Header", 0, SalesInvHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
-            if SalesHeader_PT.Invoice and (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::"Return Order", SalesHeader_PT."Document Type"::"Credit Memo"]) then
-                EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Cr.Memo Header", 0, SalesCrMemoHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
-        end;
-        // ...BEDAV BL 20.05.2016
-    end;
-
-    procedure WebshopOnAfterSalesPost_FN(SalesHeader_PT: Record "Sales Header"; SalesInvHdrNo_P: Code[20]; RetRcpHdrNo_P: Code[20]; SalesCrMemoHdrNo_P: Code[20])
-    var
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        ReturnReceiptHeader_LT: Record "Return Receipt Header";
-        WebshopMgt_LC: Codeunit "Webshop Mgt.";
-    begin
-        // beterna SKe 07.05.2019
-        // Webshopbelege (Historie) nach Sales Post erstellen.
-        // BEDAV BC SF 11.09.15...
-        Clear(WebshopMgt_LC);
-        if SalesInvHdrNo_P <> '' then begin
-            SalesInvoiceHeader_LT.Get(SalesInvHdrNo_P);
-            WebshopMgt_LC.InsertHistoricalSalesInvoiceHeader(SalesInvoiceHeader_LT);
-        end;
-        // ...BEDAV BC SF 11.09.15
-
-        // BEDAV BC SF 17.04.15...
-        Clear(WebshopMgt_LC);
-        if RetRcpHdrNo_P <> '' then begin
-            ReturnReceiptHeader_LT.Get(RetRcpHdrNo_P);
-            WebshopMgt_LC.InsertHistoricalReturnReceiptHeader(ReturnReceiptHeader_LT);
-        end;
-
-        Clear(WebshopMgt_LC);
-        if SalesCrMemoHdrNo_P <> '' then begin
-            SalesCrMemoHeader_LT.Get(SalesCrMemoHdrNo_P);
-            WebshopMgt_LC.InsertHistoricalCreditMemoHeader(SalesCrMemoHeader_LT);
-        end;
-        // ...BEDAV BC SF 17.04.15
-    end;
-
     procedure CheckBeforeSalesPost_FN(SalesHeader_PT: Record "Sales Header")
     var
         SalesHeaderFunctions_LC: Codeunit "Sales Header Functions";
@@ -627,73 +573,6 @@ codeunit 5079437 "Sales-Post Functions"
                     end;
                 end;
             until SalesShipmentHeader_PTT.Next() = 0;
-    end;
-
-    procedure CreateICOutboxTransaction(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; WhseShip: Boolean)
-    var
-        ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
-        NotSupportedForDirectlyPostedOrdersErr: Label 'Intercompany posting is not supported for directly posted orders (ship/invoice). Please use a warehouse shipment document for posting.';
-    begin
-        // beterna SKe 26.06.2019
-        // IC Outbox Transactions erstellen
-        if SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::Invoice] then begin
-            // IC für direkte Verkaufsauftragsbuchung (lief./fakt.) wird nicht unterstützt.
-            if SalesHeader."Sell-to IC Partner Code" <> '' then
-                if SalesHeader.Ship and SalesHeader.Invoice and (not WhseShip) and (SalesHeader."Document Type" = SalesHeader."Document Type"::Order) then
-                    Error(NotSupportedForDirectlyPostedOrdersErr);
-
-            if SalesHeader.Ship and not WhseShip then
-                // VK-Lieferung ohne WA
-                ICPostingMgt_LC.CreateSalesShpmtTrans(SalesShipmentHeader);
-            if SalesHeader.Invoice then
-                ICPostingMgt_LC.CreateSalesInvoiceTrans(SalesInvoiceHeader);
-        end;
-        if SalesHeader."Document Type" = SalesHeader."Document Type"::"Credit Memo" then
-            if SalesHeader.Invoice then
-                ICPostingMgt_LC.CreateSalesCrMemoTrans(SalesCrMemoHeader);
-
-    end;
-
-    procedure CheckICSourceNo(var SalesHeader_PT: Record "Sales Header")
-    var
-        ICPartner_LT: Record "IC Partner";
-        CannotBeEmptyInErr: Label '''%1'' cannot be empty in ''%2'' ''%3''. Please check if the IC inbox transaction for document no. ''%4'' has been processed in the attached IC company ''%5''.', Comment = '%1 %2 %3 %4 %5';
-    begin
-        // beterna SKe 26.06.2019
-        // IC: Prüfung auf "IC Source No."/Verarbeitung der IC Inbox
-        if (SalesHeader_PT."Sell-to IC Partner Code" <> '') and (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order) then
-            if SalesHeader_PT."IC Source No." = '' then begin
-                ICPartner_LT.Get(SalesHeader_PT."Sell-to IC Partner Code");
-                Error(CannotBeEmptyInErr, SalesHeader_PT.FieldCaption("IC Source No."),
-                                SalesHeader_PT.TableCaption(),
-                                SalesHeader_PT."No.",
-                                SalesHeader_PT."No.",
-                                ICPartner_LT."Inbox Details");
-            end;
-    end;
-
-    procedure DeactivateSendICDocument(var SalesHeader: Record "Sales Header"; var ModifyHeader: Boolean; var IsHandled: Boolean)
-    var
-        ICSetup_LT: Record "IC Setup";
-    begin
-        // beterna SKe 26.06.2019
-        // Cronus-Standard deaktivieren wenn Fashion IC genutzt wird
-        if ICSetup_LT.Get() then
-            IsHandled := ICSetup_LT."Use Fashion IC"
-        else
-            IsHandled := false;
-    end;
-
-    procedure DeactivateUpdateHandledICInboxTransaction(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
-    var
-        ICSetup_LT: Record "IC Setup";
-    begin
-        // beterna SKe 26.06.2019
-        // Cronus-Standard deaktivieren wenn Fashion IC genutzt wird
-        if ICSetup_LT.Get() then
-            IsHandled := ICSetup_LT."Use Fashion IC"
-        else
-            IsHandled := false;
     end;
 }
 

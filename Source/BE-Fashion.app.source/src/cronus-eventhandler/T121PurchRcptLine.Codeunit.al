@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 121 "Purch. Rcpt. Line".
+/// </summary>
 codeunit 5407847 T_121_PurchRcptLine
 {
-    // beterna MTH 25.07.18 KBS
-    // beterna KWE 09.09.2019 "OnBeforeValidateVendorItemNo" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", 'OnAfterInsertInvLineFromRcptLine', '', false, false)]
     local procedure OnAfterInsertInvLineFromRcptLine_FN(var PurchLine: Record "Purchase Line")
     var

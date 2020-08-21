@@ -1,14 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7316 "Warehouse Receipt Header".
+/// </summary>
 codeunit 5407785 T_7316_WhseReceiptHeader_EH
 {
-    // beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB7316 in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-    // beterna KWE 27.08.2019 - "OnBeforeDelete", "OnAfterValidateLocationCode" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
     var

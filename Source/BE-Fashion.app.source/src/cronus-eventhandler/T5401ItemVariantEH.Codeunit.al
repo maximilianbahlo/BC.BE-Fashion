@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5401 "Item Variant".
+/// </summary>
 codeunit 5407824 T_5401_ItemVariant_EH
 {
-    // beterna OST 12.01.18 Objekt erstellt
-    // beterna KWE 16.08.2019 - Fkt. "OnBeforeInsert", "OnBeforeModify", "OnBeforeDelete", "OnAfterDelete", "OnBeforeRename" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; RunTrigger: Boolean)
     var

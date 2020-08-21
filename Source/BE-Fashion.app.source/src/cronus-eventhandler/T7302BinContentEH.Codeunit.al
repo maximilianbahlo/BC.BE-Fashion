@@ -1,17 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7302 "Bin Content".
+/// </summary>
 codeunit 5407787 T_7302_BinContent_EH
 {
-    // beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB7302 in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-    // beterna KWE 26.08.2019 - "OnBeforeInsert", "OnBeforeDelete", "OnBeforeRename", "OnAfterValidateVariantCode",
-    //                          "OnAfterValidateZoneCode", "OnBeforeCheckManualChange_FN", "OnValidateItemNoOnAfterValidateUoMCode_FN",
-    //                          "OnValidateItemNoOnBeforeValidateVariantCode_FN" angelegt
-    // beterna KWE 06.01.2020 - Events angepasst
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeGetWhseLocation', '', false, false)]
     local procedure OnBeforeGetWhseLocation(LocationCode: Code[10]; ZoneCode: Code[10]; var IsHandled: Boolean)
     var
@@ -28,7 +19,7 @@ codeunit 5407787 T_7302_BinContent_EH
     begin
         // beterna KWE 26.08.2019
         // if RunTrigger then  // beterna THK 11.05.20 auskommentiert
-        BinContentFunctions_LC.OnBeforeInsert_FN(Rec,RunTrigger);
+        BinContentFunctions_LC.OnBeforeInsert_FN(Rec, RunTrigger);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeDeleteEvent', '', false, false)]

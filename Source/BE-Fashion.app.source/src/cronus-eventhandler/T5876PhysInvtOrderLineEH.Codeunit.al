@@ -1,16 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5876 "Phys. Invt. Order Line".
+/// </summary>
 codeunit 5232613 T_5876_PhysInvtOrderLine_EH
 {
-    // beterna CLI 19.08.19 Objekt angelegt, FN-Code aus TAB5876 "Phys. Invt. Order Line" in COD5138723 "Phys. Invt. Order Line Funct" ausgelagert
-    // beterna CLI 21.08.19 FN-Code aus TAB5876 "Phys. Invt. Order Line" in COD5138723 "Phys. Invt. Order Line Funct" ausgelagert
-    // beterna KWE 05.09.2019 "OnCreateDim_FN" angelegt
-    // beterna KWE 24.09.2019 "OnCreateDim_FN" Event-Subscriber angepasst
-    // beterna KWE 06.01.2020 - Events aus bc15cu2 angepasst
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Item No.', false, false)]
     local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Order Line"; var xRec: Record "Phys. Invt. Order Line"; CurrFieldNo: Integer)
     var

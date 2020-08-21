@@ -7,10 +7,14 @@ codeunit 5138674 "Purch.-Get Receipt Functions"
     begin
     end;
 
+    /// <summary>
+    /// Set filter on "Purch. Rcpt. Line" for field "Complete in Invoice".
+    /// </summary>
+    /// <param name="PurchRcptLine_PT"></param>
+    /// <param name="Value_P"></param>
     [Scope('OnPrem')]
     procedure SetCompleteinInvoice(PurchRcptLine_PT: Record "Purch. Rcpt. Line"; Value_P: Boolean)
     begin
-        // beterna SKe 17.07.2019
         PurchRcptLine_PT.SetRange("Complete in Invoice", Value_P);
     end;
 }

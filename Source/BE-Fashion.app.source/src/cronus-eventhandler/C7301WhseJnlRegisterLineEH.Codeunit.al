@@ -1,19 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7301 "Whse. Jnl.-Register Line".
+/// </summary>
 codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
 {
-    // Fashion WHS
-    // 
-    // BEDAV YB 25.11.16 Erstellung und Verwendung von Schlüssel("Location Code","Bin Code","Item No.","Variant Code",Open) in Tabelle 7312 (Ticket ID - 756)
-    // beterna MTH 13.03.18 Anp. Kennzeichen "Open"
-    // beterna CLI 07.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7301 ausgelagert
-    // beterna CLI 07.05.19 Code-Isolierung COD7301: nicht genutzte Fkt. "UpdateToBinContent" und "SetDontCheckNegativeInventory" gelöscht
-    // beterna CLI 13.09.2019 - EventFunction in Subscriber OnBeforeModifyBin_FN nach Upgrade auf BC140CU3 angepasst
-    // beterna KWE 07.01.2020 - Event aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", 'OnInitWhseEntryCopyFromWhseJnlLine', '', false, false)]
     local procedure OnInitWhseEntryCopyFromWhseJnlLine(var WarehouseEntry: Record "Warehouse Entry"; WarehouseJournalLine: Record "Warehouse Journal Line"; OnMovement: Boolean)
     var

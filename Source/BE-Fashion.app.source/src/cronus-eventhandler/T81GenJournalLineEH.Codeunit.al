@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 81 "Gen. Journal Line".
+/// </summary>
 codeunit 5407630 "T_81_Gen.JournalLine_EH"
 {
-    // beterna KWE 05.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", 'OnAfterCopyGenJnlLineFromPurchHeader', '', false, false)]
     local procedure OnAfterCopyGenJnlLineFromPurchHeader(PurchaseHeader: Record "Purchase Header"; var GenJournalLine: Record "Gen. Journal Line")
     var

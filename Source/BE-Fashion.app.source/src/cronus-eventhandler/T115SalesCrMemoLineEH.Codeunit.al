@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 115 "Sales Cr.Memo Line".
+/// </summary>
 codeunit 5407649 "T_115_SalesCr.MemoLine_EH"
 {
-    // beterna KWE 15.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Line", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Sales Cr.Memo Line"; RunTrigger: Boolean)
     var

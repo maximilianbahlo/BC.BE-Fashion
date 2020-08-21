@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 114 "Sales Cr.Memo Header".
+/// </summary>
 codeunit 5407815 T_114_SalesCrMemoHeader_EH
 {
-    // beterna USC 26.04.2017 Objekt angelegt
-    // beterna USC 26.04.2017 Datensätze in Sales Cr.Memo Header Extended-Tabelle mit anlegen und löschen (#901)
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Cr.Memo Header"; RunTrigger: Boolean)
     var

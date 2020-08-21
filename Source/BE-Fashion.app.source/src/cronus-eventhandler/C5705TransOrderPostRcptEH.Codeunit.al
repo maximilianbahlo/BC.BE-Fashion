@@ -1,16 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5705 "TransferOrder-Post Receipt".
+/// </summary>
 codeunit 5407871 C_5705_TransOrderPostRcpt_EH
 {
-    // beterna CLI 18.06.19 Objekt angelegt
-    // beterna CLI 28.06.19 Code-Isolierung: FN-Code aus COD5705 ausgelagert
-    // beterna CLI 17.07.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-    // beterna CLI 24.07.19 Code-Isolierung: FN-Code aus COD5704 ausgelagert
-    // beterna CLI 09.08.19  Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", 'OnBeforePostItemJournalLine', '', false, false)]
     local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptHeader: Record "Transfer Receipt Header"; TransferReceiptLine: Record "Transfer Receipt Line"; CommitIsSuppressed: Boolean)
     var

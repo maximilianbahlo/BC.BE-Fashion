@@ -294,28 +294,6 @@ codeunit 5079444 "Purch-Post Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure UpdateEDIExportEntryForCrMemo(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line")
-    var
-        EDIExportEntry_LT: Record "EDI Export Entry";
-        ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
-    begin
-        // beterna SKe 08.05.2019
-        // EDI Exportposten aktualisieren bei Buchung der Einkaufsgutschrift
-        if PurchCrMemoLine_PT."Source Type" = Database::"EDI Export Entry" then begin
-            EDIExportEntry_LT.LockTable();
-            if EDIExportEntry_LT.Get(PurchCrMemoLine_PT."Source Entry No.") then begin
-                EDIExportEntry_LT.Invoiced := true;
-                // beterna CLI 12.05.2020 #1254...
-                // statt: EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchCrMemoLine_PT."Line Amount";
-                EDIExportEntry_LT."Cost Amount (Actual)" := PurchCrMemoLine_PT."Line Amount";
-                // ...beterna CLI 12.05.2020
-                ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
-                EDIExportEntry_LT.Modify();
-            end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInitAssocItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 08.05.2019
@@ -568,32 +546,6 @@ codeunit 5079444 "Purch-Post Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure EDIExportReturnShipment_FN(PurchaseHeader_PT: Record "Purchase Header"; RetShptHdrNo_P: Code[20])
-    var
-        EDIExportHandler_LT: Record "EDI Export Handler";
-        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
-    begin
-        // beterna SKe 10.05.2019 - aus COD90 BEDAV CZ 21.04.16
-        // EDI Export OUT DESADV
-        if (RetShptHdrNo_P <> '') and
-           not PurchaseHeader_PT.Invoice
-        then
-            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Return Shipment Header", 0, RetShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
-    end;
-
-    [Scope('OnPrem')]
-    procedure CreateICReturnShipmentForReturnOrder(var PurchHeader: Record "Purchase Header"; var ReturnShptHeader: Record "Return Shipment Header")
-    var
-        ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
-    begin
-        // beterna SKe 10.05.2019
-        // IC Rücksendung für Einkaufsreklamation erstellen
-        if (PurchHeader."Document Type" = PurchHeader."Document Type"::"Return Order") then
-            if PurchHeader.Ship then
-                ICPostingMgt_LC.CreateReturnShpmtTrans(ReturnShptHeader);
-    end;
-
-    [Scope('OnPrem')]
     procedure FillFNFieldsInInsertReturnShipmentHeader(var ReturnShptHeader_PT: Record "Return Shipment Header"; PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna CLI 15.10.2018 - aus C90
@@ -658,42 +610,5 @@ codeunit 5079444 "Purch-Post Functions"
         ReturnShptLine_PT."Currency Code Normal" := ReturnShptHeader_PT."Currency Code";  // beterna USC 02.02.2018
     end;
 
-    [Scope('OnPrem')]
-    procedure DeactivateSendICDocument(var PurchaseHeader_PT: Record "Purchase Header"; var ModifyHeader_PT: Boolean; var IsHandled_P: Boolean)
-    var
-        ICSetup_LT: Record "IC Setup";
-    begin
-        // beterna SKe 01.07.2019
-        // Cronus-Standard deaktivieren wenn Fashion IC genutzt wird
-        if ICSetup_LT.Get() then
-            IsHandled_P := ICSetup_LT."Use Fashion IC"
-        else
-            IsHandled_P := false;
-    end;
-
-    [Scope('OnPrem')]
-    procedure DeactivateUpdateHandledICInboxTransaction(var PurchaseHeader_PT: Record "Purchase Header"; var IsHandled_P: Boolean)
-    var
-        ICSetup_LT: Record "IC Setup";
-    begin
-        // beterna SKe 01.07.2019
-        // Cronus-Standard deaktivieren wenn Fashion IC genutzt wird
-        if ICSetup_LT.Get() then
-            IsHandled_P := ICSetup_LT."Use Fashion IC"
-        else
-            IsHandled_P := false;
-    end;
-
-    [Scope('OnPrem')]
-    procedure CheckICPartnerCode(var PurchaseHeader_PT: Record "Purchase Header"; WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
-    begin
-        // beterna SKe 01.07.2019
-        // IC Prüfungen vor Buchung
-        if (PurchaseHeader_PT."Buy-from IC Partner Code" <> '') and (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) then
-            if WarehouseReceiptHeader_PT.IsEmpty() then
-                PurchaseHeader_PT.TestField(PurchaseHeader_PT."Buy-from IC Partner Code", '')
-            else
-                WarehouseReceiptHeader_PT.TestField("Created from IC Inbox Trans.");
-    end;
 }
 

@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5232722 "Fashion Document".
+/// </summary>
 codeunit 5407829 T_5232722_FashionDocument_EH
 {
-    // beterna OST 12.01.18 Objekt angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Fashion Document", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Fashion Document"; RunTrigger: Boolean)
     var

@@ -9,7 +9,7 @@ codeunit 5079453 "SalesPost Prepayment Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnFillInvLineBuffer_FN(var PrepmtInvLineBuf_PT: Record "Prepayment Inv. Line Buffer"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line")
+    procedure FillFNFieldsInLineBuffer(var PrepmtInvLineBuf_PT: Record "Prepayment Inv. Line Buffer"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 16.05.19
         // Fashion BEDAV SF 15.03.16
@@ -20,7 +20,7 @@ codeunit 5079453 "SalesPost Prepayment Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInvoice_FN(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
+    procedure CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
     begin
@@ -31,7 +31,7 @@ codeunit 5079453 "SalesPost Prepayment Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeCreditMemo_FN(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
+    procedure CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
         SalesPostPrepayments_LC: Codeunit "Sales-Post Prepayments";
     begin
@@ -42,7 +42,7 @@ codeunit 5079453 "SalesPost Prepayment Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure BeforeInsertInvLineFromPrepayment_FN(var SalesInvLine_PT: Record "Sales Invoice Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")
+    procedure FillFNFieldsInSalesInvLine(var SalesInvLine_PT: Record "Sales Invoice Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")
     var
         SalesLine_LT: Record "Sales Line";
     begin
@@ -68,7 +68,7 @@ codeunit 5079453 "SalesPost Prepayment Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure BeforeInsertCrMemoLineFromPrepayment_FN(var SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")
+    procedure FillFNFieldsInSalesCrMemoLine(var SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")
     var
         SalesLine_LT: Record "Sales Line";
     begin

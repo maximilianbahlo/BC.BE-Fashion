@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7324 "Whse.-Activity-Post".
+/// </summary>
 codeunit 5407852 C_7324_WhseActivityPost_EH
 {
-    // beterna CLI 24.02.19 Code-Isolierung: Fkt. OnAfterCreateWhseJnlLine_FN erstellt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Post", 'OnAfterCreateWhseJnlLine', '', false, false)]
     local procedure OnAfterCreateWhseJnlLine_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
     var

@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5071 "Campaign".
+/// </summary>
 codeunit 5407848 T_5071_Campaign_EH
 {
-    // beterna FD 05.09.18  - New Object
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Campaign, 'OnAfterValidateEvent', 'Action Reduction %', false, false)]
     local procedure OnAfterValidateActionReduction_FN(var Rec: Record Campaign; var xRec: Record Campaign; CurrFieldNo: Integer)
     var

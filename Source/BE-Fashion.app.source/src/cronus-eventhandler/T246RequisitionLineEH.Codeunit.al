@@ -1,14 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 246 "Requisition Line".
+/// </summary>
 codeunit 5407628 T_246_RequisitionLine_EH
 {
-    // beterna KWE 05.08.2019 - angelegt
-    // beterna KWE 09.08.2019 - "OnAfterCopyFromItem": Parameter korrigiert
-    // beterna KWE 22.08.2019 - "OnAfterValidateVariantCode" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", 'OnAfterCopyFromItem', '', false, false)]
     local procedure OnAfterCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item)
     var

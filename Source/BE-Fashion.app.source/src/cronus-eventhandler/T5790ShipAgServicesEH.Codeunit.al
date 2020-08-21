@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5790 "Shipping Agent Services".
+/// </summary>
 codeunit 5232645 T_5790_ShipAgServices_EH
 {
-    // beterna KWE 20.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Shipping Agent Services", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Shipping Agent Services"; RunTrigger: Boolean)
     var

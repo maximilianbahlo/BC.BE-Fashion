@@ -1,34 +1,15 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 22 "Item Jnl.-Post Line".
+/// Modules: [cronus-object-functions] [stock-value] [edi] [replenishment] [be-commerce] [advice] [LDIFF] [in-season-controlling]
+/// </summary>
 codeunit 5407798 C_22_ItemJnlPostLine_EH
 {
-    // BEDAV USC 01.07.14 - Übertragung Kennzeichen "Phys. Inventory" korrigiert
-    // BEDAV USC 09.10.14 - BruttoLagerwert bei Umlagerung
-    // BEDAV FL 15.10.14 - Is IC Sale --> Abgrenzung IC Innenumsätze
-    // BEDAV SF 17.04.15 - BC
-    // BEDAV FL 20.04.16 - Zugangsbuchungen nur mit Einstandspreis größer 0, außer wenn das entspr. Kennzeichen gesetzt ist
-    // BEDAV CZ 26.05.16 Konsignation Retail --> VAT Bus. Posting Group + VAT Prod. Posting Group (Price) für Kalkulation mit merken
-    // BEPOS LL 150629 - neue Felder 5053250..5053252, 5053254 durchbuchen
-    // BEDAV USC 16.10.15- Anpassungen an neues Farbdatenmodell
-    // BEDAV CZ 12.02.16 - Konsignationskennzeichen
-    // BEDAV CZ 08.03.16 - EDI Export Posten für OUT SLSRPT mitschreiben
-    // BEDAV CZ 11.03.16 - Konsignation Retail
-    // BEDAV SF 10.03.16 - LDIFF
-    // FN BEDAV TJ 08.02.17 Anp. Fkt. FillItemLedgerEntryFromItemJournalLine_FN,FillValueEntry_FN
-    // beterna TSC 21.08.2017 - Anp. Fkt. EDIExportFromItemLedgerEntry_FN
-    // beterna USC 01.02.2018 - OnBeforeInsertPhysInvtLedgEntry_FN
-    // beterna DAN 06.04.18 - Ändern Subscription OnBeforeInsertValueEntry auf FN-Event und Zuweisung Artikelpostenfelder statt Buchblatt
-    // beterna NL 24.08.2018 Erweiterung um Felder von BE-POS
-    // beterna FD 05.09.18  - Reintegration In-Season (bisher über eigenen EH realisiert)
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-    // beterna SKe 03.05.2019 - Grundlegende Renovierung und Auslagerung
-    // beterna CLI 13.08.2019 - Funktionsname (alt: OnBeforeInsertItemApplnEntry), Event und Parameter angepasst
-
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforePostItemJnlLine', '', false, false)]
     local procedure OnBeforePostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line")
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // FN-Prüfungen vor Buchung einer Item Journal Line.
+        // [cronus-object-functions] FN-Prüfungen vor Buchung einer Item Journal Line.
         ItemJnlPostLineFunctions_LC.CheckBeforePostItemJnlLine_FN(ItemJournalLine);
     end;
 
@@ -37,7 +18,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // FN-Felder füllen in InitItemLedgEntry().
+        // [cronus-object-functions] FN-Felder füllen in InitItemLedgEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInitItemLedgEntry(NewItemLedgEntry, ItemJournalLine);
     end;
 
@@ -52,23 +33,23 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
         AdviceMgt_LC: Codeunit "Advice Mgt.";
     begin
-        // VK Lagerwertposten errichten
+        // [stock-value] VK Lagerwertposten errichten
         StockValueEntriesMgt_LC.InsertEntriesFromItemLedgerEntry(ItemLedgerEntry);
 
-        // EDI Export Posten errichten
+        // [edi] EDI Export Posten errichten
         ItemJnlPostLineFunctions_LC.CreateEDIExportEntriesFromItemLedgerEntry(ItemLedgerEntry, ItemJournalLine);
 
-        // NOS Abverkaufsposten zum Nachsortieren errichten
+        // [replenishment] NOS Abverkaufsposten zum Nachsortieren errichten
         ReplenishmentMgt_LC.InsertSalesQtyToReplenish(true, ItemLedgerEntry, ReplenishmentLineDummy_LT);
 
-        // Webshop Verfügbarkeitsänderung
+        // [be-commerce] Webshop Verfügbarkeitsänderung
         WebshopMgt_LC.SetUpdateStock(ItemLedgerEntry);
 
-        // LDIFF Lieferdifferenzen errichten
-        AdviceMgt_LC.UpdateStatisticTables(ItemLedgerEntry);  // BEDAV SF 10.03.16 LDIFF
+        // [advice] [LDIFF] Lieferdifferenzen errichten
+        AdviceMgt_LC.UpdateStatisticTables(ItemLedgerEntry);
 
-        // In-Season Artikelverfolgung
-        InSeasonControllingMgt_LC.InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry);  // beterna FD 05.09.18
+        // [in-season-controlling] In-Season Artikelverfolgung
+        InSeasonControllingMgt_LC.InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeInsertTransferEntry', '', false, false)]
@@ -76,7 +57,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // FN-Felder füllen in InsertTransferEntry().
+        // [cronus-object-functions] FN-Felder füllen in InsertTransferEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertTransferEntry(NewItemLedgerEntry, OldItemLedgerEntry, ItemJournalLine);
     end;
 
@@ -85,7 +66,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // FN-Felder füllen in InsertValueEntry().
+        // [cronus-object-functions] FN-Felder füllen in InsertValueEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertValueEntry(ValueEntry, ItemJournalLine, ItemLedgerEntry);
     end;
 
@@ -94,7 +75,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         StockValueEntriesMgt_LC: Codeunit "Stock Value Entries Mgt.";
     begin
-        //VK Lagerwertposten errichten.
+        // [stock-value] VK Lagerwertposten errichten.
         StockValueEntriesMgt_LC.InsertEntriesFromItemLedgerEntry(NewItemLedgerEntry);
     end;
 
@@ -103,7 +84,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // FN-Felder füllen in InsertCorrValueEntry().
+        // [cronus-object-functions] FN-Felder füllen in InsertCorrValueEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertCorrValueEntry(NewValueEntry, OldValueEntry);
     end;
 
@@ -113,11 +94,11 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
         OUTINVRPTMgt_LC: Codeunit "OUT INVRPT Mgt.";
     begin
-        // FN-Felder füllen in InsertPhysInventoryEntry().
+        // [cronus-object-functions] FN-Felder füllen in InsertPhysInventoryEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertPhysInventoryEntry(PhysInventoryLedgerEntry, ItemJournalLine);
 
-        // EDI Export Posten für Out INVRPT erstellen.
-        OUTINVRPTMgt_LC.CreateOutInvrptEntryPhysInventoryFromPhysEntry(PhysInventoryLedgerEntry);  // BEDAV CZ 22.02.16
+        // [edi] EDI Export Posten für Out INVRPT erstellen.
+        OUTINVRPTMgt_LC.CreateOutInvrptEntryPhysInventoryFromPhysEntry(PhysInventoryLedgerEntry);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", 'OnBeforeInsertCapValueEntry', '', false, false)]
@@ -125,8 +106,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // beterna SKe 02.05.2019
-        // FN-Felder füllen in InsertCapValueEntry().
+        // [cronus-object-functions] FN-Felder füllen in InsertCapValueEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertCapValueEntry(ValueEntry, ItemJnlLine);
     end;
 
@@ -135,8 +115,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // beterna SKe 02.05.2019
-        // FN-Felder füllen in FillFNFieldsOnApplyItemLedgEntry().
+        // [cronus-object-functions] FN-Felder füllen in FillFNFieldsOnApplyItemLedgEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInApplyItemLedgEntry(ItemLedgerEntry, OldItemLedgerEntry);
     end;
 
@@ -145,8 +124,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // beterna SKe 02.05.2019
-        // Prüfung neg. Bestand bei Item Tracking Code.
+        // [cronus-object-functions] Prüfung auf negativen Bestand bei Item Tracking Code.
         ItemJnlPostLineFunctions_LC.CheckIfNegativInventoryallowed(ItemLedgerEntry, ItemJournalLine);
     end;
 
@@ -155,8 +133,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // beterna SKe 03.05.2019
-        // FN-Felder füllen in InitValueEntry().
+        // [cronus-object-functions] FN-Felder füllen in InitValueEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInitValueEntry(ValueEntry, ItemJournalLine);
     end;
 
@@ -164,8 +141,7 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // beterna SKe 03.05.2019
-        // zusätzliche FN-Prüfungen in CheckItemTrackingInfo().
+        // [cronus-object-functions] zusätzliche FN-Prüfungen in CheckItemTrackingInfo().
         ItemJnlPostLineFunctions_LC.CheckItemTrackingInfo_FN(ItemJnlLine_PT, TrackingSpecification_PT, SNInfoRequired_P, LotInfoRequired_P);
     end;
 
@@ -174,12 +150,8 @@ codeunit 5407798 C_22_ItemJnlPostLine_EH
     var
         ItemJnlPostLineFunctions_LC: Codeunit "Item Jnl.-Post Line Functions";
     begin
-        // beterna SKe 03.05.2019
-        // FN-Felder füllen in ItemApplnEntry().
-        // beterna CLI 13.08.2019...
-        // ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertApplEntry(ItemApplnEntry,ItemLedgEntry,OldItemLedgEntry);
+        // [cronus-object-functions] FN-Felder füllen in ItemApplnEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertApplEntry(ItemApplicationEntry, GlobalItemLedgerEntry, OldItemLedgerEntry);
-        // ...beterna CLI 13.08.2019
     end;
 }
 

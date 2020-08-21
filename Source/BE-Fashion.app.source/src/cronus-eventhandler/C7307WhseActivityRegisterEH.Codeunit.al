@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7307 "Whse.-Activity-Register".
+/// </summary>
 codeunit 5407754 C_7307_WhseActivityRegister_EH
 {
-    // beterna CLI 26.04.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD7307 ausgelagert
-    // beterna CLI 17.07.19 Subscriber durch Standard aus zukünftigem Release ersetzt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Activity-Register", 'OnBeforeWhseJnlRegisterLine', '', false, false)]
     local procedure OnBeforeWhseJnlRegisterLine_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; WarehouseActivityLine: Record "Warehouse Activity Line")
     var

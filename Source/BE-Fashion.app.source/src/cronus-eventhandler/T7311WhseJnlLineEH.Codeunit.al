@@ -1,16 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7311 "Warehouse Journal Line".
+/// </summary>
 codeunit 5407786 T_7311_WhseJnlLine_EH
 {
-    // beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB7311 in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-    // beterna KWE 26.08.2019 - "OnBeforeGetLocation_FN" angelegt
-    // beterna KWE 27.08.2019 - "OnBeforeValidateWhseDocumentType" angelegt
-    // beterna KWE 07.01.2020 - Event aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", 'OnBeforeCheckTemplateName', '', false, false)]
     local procedure OnBeforeCheckTemplateName(var JnlTemplateName: Code[10]; var JnlBatchName: Code[10]; var LocationCode: Code[10]; var IsHandled: Boolean)
     var

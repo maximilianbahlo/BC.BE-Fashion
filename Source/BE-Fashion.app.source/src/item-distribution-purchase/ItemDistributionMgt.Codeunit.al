@@ -2552,6 +2552,25 @@ codeunit 5079320 "Item Distribution Mgt."
         DistributionHeader_PT.Modify();
     end;
 
+
+    [Scope('OnPrem')]
+    procedure CheckOpenItemDistribution(PurchHeader_PT: Record "Purchase Header")
+    var
+        DistributionHeaderPurchase_LT: Record "Distribution Header Purchase";
+        PurchaseOrderCannotBeReopenedErr: Label 'Item Distribution existing for purchase order ''%1'' %2. Purchase order cannot be reopened.', Comment = '%1 %2';
+    begin
+        // Fashion BEDAV MTH 13.07.15
+        // Prüfen, ob Einkaufsverteiler existiert bei Reopen
+        if PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order then
+            exit;
+
+        DistributionHeaderPurchase_LT.Reset();
+        DistributionHeaderPurchase_LT.SetRange("Allocation Type", DistributionHeaderPurchase_LT."Allocation Type"::Purchase);
+        DistributionHeaderPurchase_LT.SetRange("Source Document No.", PurchHeader_PT."No.");
+        if not DistributionHeaderPurchase_LT.IsEmpty() then
+            Error(PurchaseOrderCannotBeReopenedErr, PurchHeader_PT."No.", DistributionHeaderPurchase_LT.TableCaption());
+    end;
+
     local procedure CreateOrderLines_OLD(DistribHeadPurch_PT: Record "Distribution Header Purchase")
     // var
     //     LocatioN_LT: Record Location;

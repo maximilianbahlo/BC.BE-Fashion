@@ -1,19 +1,15 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 427 "ICInboxOutboxMgt".
+/// Modules: [intercompany]
+/// </summary>
 codeunit 5407793 C_427_ICInboxOutboxMgt_EH
 {
-    // beterna SKe 27.06.2019 - erstellt.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::ICInboxOutboxMgt, 'OnBeforeCreateOutboxSalesInvTrans', '', false, false)]
     local procedure OnBeforeCreateOutboxSalesInvTrans_FN(SalesInvoiceHeader: Record "Sales Invoice Header"; var IsHandled: Boolean)
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "ICInboxOutboxMgt Functions";
     begin
-        // beterna SKe 27.06.2019
-        // CRONUS-IC deaktivieren
+        // [intercompany] CRONUS-IC deaktivieren
         ICInboxOutboxMgtFunctions_LC.DisableCreateOutboxSalesInvTrans(SalesInvoiceHeader, IsHandled);
     end;
 
@@ -22,8 +18,7 @@ codeunit 5407793 C_427_ICInboxOutboxMgt_EH
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "ICInboxOutboxMgt Functions";
     begin
-        // beterna SKe 27.06.2019
-        // CRONUS-IC deaktivieren
+        // [intercompany] CRONUS-IC deaktivieren
         ICInboxOutboxMgtFunctions_LC.DisableCreateOutboxSalesCrMemoTrans(SalesCrMemoHeader, IsHandled);
     end;
 
@@ -32,8 +27,7 @@ codeunit 5407793 C_427_ICInboxOutboxMgt_EH
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "ICInboxOutboxMgt Functions";
     begin
-        // beterna SKe 27.06.2019
-        // FN-Felder in OutboxTransToInbox() füllen
+        // [intercompany] FN-Felder in OutboxTransToInbox() füllen
         ICInboxOutboxMgtFunctions_LC.FillFNFieldsInOutboxTransToInbox(ICOutboxTransaction, ICInboxTransaction);
     end;
 
@@ -42,8 +36,7 @@ codeunit 5407793 C_427_ICInboxOutboxMgt_EH
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "ICInboxOutboxMgt Functions";
     begin
-        // beterna SKe 27.06.2019
-        // IC-Eingang Artikel Zu-/Abschl.-Zuweisung aus IC Ausgang kopieren
+        // [intercompany] IC-Eingang Artikel Zu-/Abschl.-Zuweisung aus IC Ausgang kopieren
         ICInboxOutboxMgtFunctions_LC.MoveItemChargeOutboxToInbox(ICOutboxTransaction);
     end;
 }

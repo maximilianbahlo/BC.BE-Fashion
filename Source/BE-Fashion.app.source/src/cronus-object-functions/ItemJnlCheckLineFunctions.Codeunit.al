@@ -8,17 +8,25 @@ codeunit 5079435 "Item Jnl.-Check Line Functions"
     begin
     end;
 
+    /// <summary>
+    /// Fashion Prüfungen ausführen.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT"></param>
     [Scope('OnPrem')]
     procedure CallFashionCheckMgt(var ItemJnlLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 03.04.19 #11588 #11587
-        // Fashion Prüfungen ausführen
         if not ItemJnlLine_PT.EmptyLine() then
             if (ItemJnlLine_PT."Value Entry Type" <> ItemJnlLine_PT."Value Entry Type"::Revaluation) then
                 // Revaluation = Neubewertung (des EK)
                 Codeunit.Run(Codeunit::"Fashion Check Mgt.", ItemJnlLine_PT);
     end;
 
+    /// <summary>
+    /// Fashion Dimensionsprüfung. Ersetzt CheckDimensions() in CU 22.
+    /// </summary>
+    /// <param name="ItemJnlLine"></param>
+    /// <param name="CalledFromAdjustment"></param>
+    /// <param name="IsHandled_P">true</param>
     [Scope('OnPrem')]
     procedure CheckDimensions_FN(ItemJnlLine: Record "Item Journal Line"; CalledFromAdjustment: Boolean; var IsHandled_P: Boolean)
     var
@@ -28,9 +36,6 @@ codeunit 5079435 "Item Jnl.-Check Line Functions"
         DimCombBlockedErr: Label 'The combination of dimensions used in item journal line %1, %2, %3 is blocked. %4.', Comment = '%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.';
         DimCausedErr: Label 'A dimension used in item journal line %1, %2, %3 has caused an error. %4.', Comment = '%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.';
     begin
-        // beterna SKe 15.04.2019
-        // Ersetzt CheckDimensions() in CU 22.
-        // Handled
         IsHandled_P := true;
 
         if not ItemJnlLine.IsValueEntryForDeletedItem() and not ItemJnlLine.Correction and not CalledFromAdjustment then begin

@@ -1,22 +1,16 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 311 "Item-Check Avail.".
+/// Modules: [cronus-object-functions]
+/// </summary>
 codeunit 5407749 C_311_ItemCheckAvail_EH
 {
-    // beterna CLI 09.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD311 ausgelagert
-    // beterna CLI 13.08.19 Funktionsname (alt: OnItemJnlLineAfterItemNetChange_FN), Parameter und Event angepasst
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", 'OnAfterItemJnlLineShowWarning', '', false, false)]
     local procedure OnAfterItemJnlLineShowWarning_FN(var ItemJournalLine: Record "Item Journal Line"; var ItemNetChange: Decimal; var IsHandled: Boolean)
     var
         ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
     begin
-        // beterna CLI 13.08.19...
-        // ItemJnlLineFunctions_LC.OnItemJnlLineAfterItemNetChange_FN(ItemJnlLine,ItemNetChange,IsHandled);
-        ItemJnlLineFunctions_LC.OnItemJnlLineAfterItemNetChange_FN(ItemJournalLine, ItemNetChange, IsHandled);
-        // ...beterna CLI 13.08.19
+        // [cronus-object-functions] Check availability after quantity is changed.
+        ItemJnlLineFunctions_LC.CheckAvailabilityAfterItemNetChange(ItemJournalLine, ItemNetChange, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item-Check Avail.", 'OnBeforeSalesLineShowWarning', '', false, false)]
@@ -24,6 +18,7 @@ codeunit 5407749 C_311_ItemCheckAvail_EH
     var
         ItemCheckAvailFN_LC: Codeunit "Item-Check Avail. FN";
     begin
+        // [cronus-object-functions] Replaces SalesLineShowWarning() from cod 311 "Item-Check Avail."
         ItemCheckAvailFN_LC.SalesLineShowWarning(SalesLine, IsWarning, IsHandled);
     end;
 }

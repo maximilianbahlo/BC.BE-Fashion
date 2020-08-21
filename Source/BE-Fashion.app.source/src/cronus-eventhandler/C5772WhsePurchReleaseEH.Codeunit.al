@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5772 "Whse.-Purch. Release".
+/// </summary>
 codeunit 5407854 C_5772_WhsePurchRelease_EH
 {
-    // beterna CLI 25.02.19 Objekt erstellt, Code-Isolierung: Code aus COD5772 in Fkt. OnBeforeCreateWhseRequest_FN ausgelagert
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Purch. Release", 'OnBeforeCreateWhseRequest', '', false, false)]
     local procedure OnBeforeCreateWhseRequest_FN(var WhseRqst: Record "Warehouse Request"; PurchHeader: Record "Purchase Header"; PurchLine: Record "Purchase Line")
     var

@@ -14,7 +14,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterInsertCustomerSetDefaultBlockReason_FN(var Rec: Record Customer; RunTrigger: Boolean)
+    procedure SetDefaultCustomerBlockReasonOnCustomer(var Rec: Record Customer; RunTrigger: Boolean)
     begin
         //Aufruf über CU 5407802 T_18_Customer_EH
         if Rec.IsTemporary() then
@@ -24,7 +24,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateCustomerBlockReason_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
+    procedure OnAfterValidateCustomerBlockReasonOnCustomer(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
     begin
         //Aufruf über CU 5407802 T_18_Customer_EH
         if Rec.IsTemporary() then
@@ -36,7 +36,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateSalesHeaderBlockReason_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    procedure CreateChangeLogEntryForSalesHeader(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     begin
         //Aufruf über CU 5407803 T_36_SalesHeader_EH
         // Create change log entry
@@ -47,7 +47,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateWhseShptBlockReason_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    procedure CreateChangeLogEntryForWhseShipHeader(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     begin
         //Aufruf über CU 5407807 T_7320_WhseShptHeader_EH
         if Rec.IsTemporary() then
@@ -57,7 +57,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
+    procedure CheckCustomerBlockedOnBeforeReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     begin
         //Aufruf über CU5407804 C_414_ReleaseSalesDoc_EH
         if SalesHeader.IsTemporary() then
@@ -67,7 +67,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforePostSalesDoc_FN(var SalesHeader: Record "Sales Header")
+    procedure CheckCustomerBlockedOnBeforePostSalesDoc(var SalesHeader: Record "Sales Header")
     begin
         //Aufruf über CU 5407797 C_80_SalesPost_EH
         if SalesHeader.IsTemporary() then
@@ -77,7 +77,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeReleaseWhseShpt_FN(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
+    procedure CheckCustomerBlockedOnBeforeReleaseWhseShpt(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     begin
         //Aufruf über CU 5407806 C_7310_WhseShptRelease_EH
         if WhseShptHeader_PT.IsTemporary() then
@@ -87,7 +87,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforePostWhseShpt_FN(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
+    procedure CheckCustomerBlockedOnBeforePostWhseShpt(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     begin
         //Aufruf über CU 5407805 C_5763_WhsePostShpt_EH
         if WhseShptHeader_PT.IsTemporary() then
@@ -97,7 +97,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnSalesHeaderChangeBlockReason_FN(var Rec: Record "Sales Header")
+    procedure CallChangeCustomerBlockOnSalesHeader(var Rec: Record "Sales Header")
     begin
         //Aufruf über CU 5407809 P_5079400_FNSalesOrder_EH
         if Rec.IsTemporary() then
@@ -107,7 +107,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnWhseShptChangeBlockReason_FN(var Rec: Record "Warehouse Shipment Header")
+    procedure CallChangeCustomerBlockOnWhseShpt(var Rec: Record "Warehouse Shipment Header")
     begin
         //Aufruf über CU 5407808 P_7335_WhseShpt_EH
         if Rec.IsTemporary() then

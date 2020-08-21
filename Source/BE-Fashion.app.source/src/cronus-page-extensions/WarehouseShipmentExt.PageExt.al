@@ -556,7 +556,7 @@ pageextension 5079235 "Warehouse Shipment Ext" extends "Warehouse Shipment"
                 var
                     CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
                 begin
-                    CustomerBlockReasonMgt_LC.OnWhseShptChangeBlockReason_FN(Rec);
+                    CustomerBlockReasonMgt_LC.CallChangeCustomerBlockOnWhseShpt(Rec);
                 end;
             }
         }

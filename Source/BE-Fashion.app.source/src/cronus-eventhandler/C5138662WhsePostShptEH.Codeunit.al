@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5138662 "Whse.-Post Shipment FN".
+/// </summary>
 codeunit 5407805 C_5138662_WhsePostShpt_EH
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment FN", 'OnBeforeRun', '', false, false)]
     local procedure OnBeforeRun_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var

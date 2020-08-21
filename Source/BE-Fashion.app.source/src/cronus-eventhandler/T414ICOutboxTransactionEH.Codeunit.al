@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 414 "IC Outbox Transaction".
+/// </summary>
 codeunit 5079216 "IC Outbox Transaction EH"
 {
-    trigger OnRun()
-    begin
-
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"IC Outbox Transaction", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsertEvent_FN(var Rec: Record "IC Outbox Transaction"; RunTrigger: Boolean)
     var

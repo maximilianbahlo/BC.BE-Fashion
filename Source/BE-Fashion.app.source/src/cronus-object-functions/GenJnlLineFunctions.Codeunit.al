@@ -11,7 +11,7 @@ codeunit 5079434 "Gen. Jnl. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnPostAllocationsOnBeforeCopyFromGenJnlAlloc_FN(var GenJnlLine_PT: Record "Gen. Journal Line"; var AllocateGenJnlLine_PT: Record "Gen. Journal Line")
+    procedure FillExtDocNo(var GenJnlLine_PT: Record "Gen. Journal Line"; var AllocateGenJnlLine_PT: Record "Gen. Journal Line")
     begin
         GenJnlLine_PT."External Document No." := AllocateGenJnlLine_PT."External Document No.";
     end;

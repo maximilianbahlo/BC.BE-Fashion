@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5802 "Value Entry".
+/// </summary>
 codeunit 5407837 T_5802_ValueEntry_EH
 {
-    // beterna USC 01.02.2018 - Objekt angelegt (OnBeforeInsertValueEntryTab_FN und OnBeforeModifyValueEntryTab_FN aus C_22_..._EH ausgelagert)
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Value Entry", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsertValueEntryTab_FN(var Rec: Record "Value Entry"; RunTrigger: Boolean)
     begin

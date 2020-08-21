@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 222 "Ship-to Address".
+/// </summary>
 codeunit 5407644 T_222_ShiptoAddress_EH
 {
-    // beterna KWE 22.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Ship-to Address", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Ship-to Address"; RunTrigger: Boolean)
     var

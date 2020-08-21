@@ -1,11 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for report 5753 "Get Source Documents".
+/// </summary>
 codeunit 5232615 R_5753_GetSourceDocumentsEH
 {
-    // beterna CLI 25.10.2019 - erstellt.
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnSalesLineOnAfterCreateRcptHeader', '', false, false)]
     local procedure OnSalesLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request")
     var

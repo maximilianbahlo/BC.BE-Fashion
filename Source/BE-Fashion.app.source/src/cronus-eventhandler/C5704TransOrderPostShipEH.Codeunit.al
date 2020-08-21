@@ -1,16 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5704 "TransferOrder-Post Shipment".
+/// </summary>
 codeunit 5407870 C_5704_TransOrderPostShip_EH
 {
-    // beterna CLI 18.06.19 Objekt angelegt
-    // beterna CLI 28.06.19 Code-Isolierung: FN-Code aus COD5704 ausgelagert
-    // beterna CLI 17.07.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-    // beterna CLI 24.07.19 Code-Isolierung: FN-Code aus COD5704 ausgelagert
-    // beterna CLI 13.09.2019 - EventFunction in Subscriber OnBeforePostItem_FN nach Upgrade auf BC140CU3 angepasst
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforePostItemJournalLine', '', false, false)]
     local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line"; CommitIsSuppressed: Boolean)
     var

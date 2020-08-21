@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5706 "TransferOrder-Post (Yes/No)".
+/// </summary>
 codeunit 5407877 C_5706_TransfOrderPostYesNo_EH
 {
-    // beterna CLI 02.07.19 Objekt erstellt
-    // beterna CLI 17.07.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post (Yes/No)", 'OnBeforePost', '', false, false)]
     local procedure OnBeforePost_FN(var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
     var

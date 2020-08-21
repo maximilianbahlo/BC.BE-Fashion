@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 337 "Reservation Entry".
+/// </summary>
 codeunit 5407823 "T_337_ReservationEntry EH"
 {
-    // beterna DAN 08.11.17 erstellt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Reservation Entry", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertReservationEntry(var Rec: Record "Reservation Entry"; RunTrigger: Boolean)
     var

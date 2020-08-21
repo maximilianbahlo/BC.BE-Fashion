@@ -1,17 +1,10 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 111 "Sales Shipment Line".
+/// </summary>
 codeunit 5407831 T_111_SalesShipmentLine_EH
 {
-    // beterna USC 01.02.18 Objekt angelegt
-    // beterna USC 01.02.18 Auslagerung aus T111
-    // beterna KWE 05.08.2019 - "OnAfterInitFromSalesLine" aus TAB111 ausgelagert
-    // beterna KWE 20.08.2019 - "OnAfterInitFromSalesLine" Codeunit-Referenz angepasst
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnBeforeInsertInvLineFromShptLine', '', false, false)]
-    local procedure OnBeforeInsertInvLineFromShptLine_FN(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line" ;var IsHandled: Boolean)
+    local procedure OnBeforeInsertInvLineFromShptLine_FN(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
     begin

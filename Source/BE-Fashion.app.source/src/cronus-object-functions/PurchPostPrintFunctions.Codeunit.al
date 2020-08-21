@@ -13,7 +13,7 @@ codeunit 5079449 "Purch-Post Print Functions"
     procedure PurchPostPrint_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 13.05.19
-        // FN Funktion zum Aufruf von COD 90 Sales-Post. Ersetzt COD 92 Code().
+        // FN Funktion zum Aufruf von COD 90 ohne commit Sales-Post. Ersetzt COD 92 Code().
         if IsHandled_P then
             exit;
 

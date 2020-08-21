@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5813 "Undo Purchase Receipt Line".
+/// </summary>
 codeunit 5407880 C_5813_UndoPurchRecLine_EH
 {
-    // beterna SKe 12.07.2019 - erstellt.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", 'OnAfterCopyItemJnlLineFromPurchRcpt', '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromPurchRcpt_FN(var ItemJournalLine: Record "Item Journal Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchRcptLine: Record "Purch. Rcpt. Line")
     var

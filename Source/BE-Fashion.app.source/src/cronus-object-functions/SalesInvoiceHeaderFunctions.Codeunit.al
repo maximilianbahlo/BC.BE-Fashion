@@ -8,7 +8,7 @@ codeunit 5079422 "Sales Invoice Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeModifySalesInvoiceHeader(var SalesInvoiceHeader_PT: Record "Sales Invoice Header")
+    procedure SetPrintedOnSalesInvoiceHeader(var SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     begin
         // Fashion BEDAV SF 29.03.16
         if SalesInvoiceHeader_PT."To Print" then

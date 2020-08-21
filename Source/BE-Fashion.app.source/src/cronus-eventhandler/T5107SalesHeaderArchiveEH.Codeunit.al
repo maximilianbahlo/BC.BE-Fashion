@@ -1,14 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5107 "Sales Header Archive".
+/// </summary>
 codeunit 5407816 T_5107_SalesHeaderArchive_EH
 {
-    // beterna USC 26.04.2017 Objekt angelegt
-    // beterna USC 26.04.2017 Datensätze in Sales Header Archive Extended-Tabelle mit anlegen und löschen (#901)
-    // beterna KWE 16.08.2019 - "OnAfterDeleteEvent", "OnAfterInsert" erweitert
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Header Archive", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsert(var Rec: Record "Sales Header Archive"; RunTrigger: Boolean)
     var

@@ -1,15 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 37 "Sales Line".
+/// </summary>
 codeunit 5407826 T_37_SalesLine_EH
 {
-    // beterna OST 12.01.18 Objekt angelegt
-    // beterna USC 01.02.18 Auslagerung aus T37
-    // beterna MTH 12.03.18 Provisionsfunktionen
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; RunTrigger: Boolean)
     var

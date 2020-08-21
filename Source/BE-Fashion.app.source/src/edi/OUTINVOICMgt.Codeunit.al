@@ -191,8 +191,8 @@ codeunit 5079461 "OUT INVOIC Mgt."
         else
             //Keine Zeilen vorhanden
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(NoLinesInErr, SalesInvoiceLine_LT.TableCaption(), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        ErrorText_L := StrSubstNo(NoLinesInErr, SalesInvoiceLine_LT.TableCaption(), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
 
         EDIExportHandler_PT.Modify();
         exit(not EDIExportHandler_PT."Has Error");
@@ -1828,12 +1828,12 @@ codeunit 5079461 "OUT INVOIC Mgt."
                                 if SalesShipmentLine_LT.Get(SalesInvoiceLine_LT."Shipment No.", SalesInvoiceLine_LT."Shipment Line No.") then
                                     ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesShipmentLine_LT."Posting Date");
                             end;
-                            /*statt:
-                            PostedWhseShipmentLine_LT.GET(SalesInvoiceLine_LT."Posted Whs. Shipm. No.",SalesInvoiceLine_LT."Posted Whs. Shipm. Line No.");
-                            ShipmentNo_P := PostedWhseShipmentLine_LT."No.";
-                            ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(PostedWhseShipmentLine_LT."Posting Date");
-                            */
-                            //...BEDAV BL 03.01.2017
+                    /*statt:
+                    PostedWhseShipmentLine_LT.GET(SalesInvoiceLine_LT."Posted Whs. Shipm. No.",SalesInvoiceLine_LT."Posted Whs. Shipm. Line No.");
+                    ShipmentNo_P := PostedWhseShipmentLine_LT."No.";
+                    ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(PostedWhseShipmentLine_LT."Posting Date");
+                    */
+                    //...BEDAV BL 03.01.2017
                     /*BEDAV BL 03.01.2017 auskomm.
                     ELSE BEGIN
                       ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
@@ -1862,6 +1862,50 @@ codeunit 5079461 "OUT INVOIC Mgt."
 
         exit;
 
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateInvoiceDifference(var PurchaseHeader_PT: Record "Purchase Header")
+    begin
+        // beterna SKe 17.06.2019
+        // BEDAV CZ 24.02.16 aus COD 415 Release Purchase Document
+        PurchaseHeader_PT."Invoice Amount Difference" := 0;
+        PurchaseHeader_PT."Released User" := '';
+        PurchaseHeader_PT."Released Date" := 0D;
+        PurchaseHeader_PT."Released Time" := 0T;
+        if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) or
+            (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo")
+        then begin
+            CalcInvoiceDifference_FN(PurchaseHeader_PT);
+            PurchaseHeader_PT."Released User" := UserId();
+            PurchaseHeader_PT."Released Date" := Today();
+            PurchaseHeader_PT."Released Time" := Time();
+        end;
+
+    end;
+
+    [Scope('OnPrem')]
+    local procedure CalcInvoiceDifference_FN(var PurchaseHeader_PT: Record "Purchase Header")
+    var
+        ININVOICHeader_LT: Record "IN INVOIC Header";
+        ININVOICMgt_LC: Codeunit "IN INVOIC Mgt.";
+    begin
+        // Fashion BEDAV CZ 24.02.16
+        // Rechnungsbetrag Differenz berechnen und EDI IN INVOIC aktualisieren
+        if PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"] then begin
+            PurchaseHeader_PT.TestField(Status, PurchaseHeader_PT.Status::Released);
+            PurchaseHeader_PT.CalcFields("Amount Including VAT");
+            PurchaseHeader_PT."Invoice Amount Difference" := PurchaseHeader_PT."Check Total (Document)" - PurchaseHeader_PT."Amount Including VAT";
+
+            if PurchaseHeader_PT."Source Type" in [Database::"IN INVOIC Header"] then begin
+                ININVOICHeader_LT.LockTable();
+                if ININVOICHeader_LT.Get(PurchaseHeader_PT."Source No.") then begin
+                    Clear(ININVOICMgt_LC);
+                    ININVOICMgt_LC.UpdateInInvoicAmount(PurchaseHeader_PT, ININVOICHeader_LT);
+                    ININVOICHeader_LT.Modify();
+                end;
+            end;
+        end;
     end;
 
     local procedure CalcDateDifference(Date1_P: Date; Date2_P: Date): Integer

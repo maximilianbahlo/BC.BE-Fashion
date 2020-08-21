@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 23 "Vendor".
+/// </summary>
 codeunit 5407810 T_23_Vendor_EH
 {
-    // beterna KWE 15.08.2019 - Fkt. "OnBeforeDelete" angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnAfterValidateEvent', 'Vendor Type', false, false)]
     local procedure OnAfterValidateVendorType_FN(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
     var

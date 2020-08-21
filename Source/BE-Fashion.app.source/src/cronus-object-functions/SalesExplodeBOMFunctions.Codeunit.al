@@ -7,50 +7,61 @@ codeunit 5232576 "Sales-Explode BOM Functions"
     begin
     end;
 
+    /// <summary>
+    /// Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
+    /// </summary>
+    /// <param name="SalesLine_PT"></param>
     [Scope('OnPrem')]
     procedure CheckVariantCodeInSalesLine(SalesLine_PT: Record "Sales Line")
     var
         FashionSetup_LT: Record "Fashion Setup";
         ItemVariantNotDefinedErr: Label 'BOM cannot be exploded because item variant is not defined on sales line.';
     begin
-        // beterna SKe 08.08.2019
-        // BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist
         FashionSetup_LT.Get();
         if FashionSetup_LT."Item Variant mandatory for BOM" then
             if SalesLine_PT."Variant Code" = '' then
                 Error(ItemVariantNotDefinedErr);
     end;
 
+    /// <summary>
+    /// BOM filtern bei Artikelvariantenpflicht in Stückliste/BOM.
+    /// </summary>
+    /// <param name="BOMComponent_PT"></param>
+    /// <param name="SalesLine_PT"></param>
     [Scope('OnPrem')]
     procedure SetBOMFilters(var BOMComponent_PT: Record "BOM Component"; SalesLine_PT: Record "Sales Line")
     var
         FashionSetup_LT: Record "Fashion Setup";
     begin
-        // beterna SKe 08.08.2019
-        // Artikelvariantenpflicht in Stückliste/BOM
         FashionSetup_LT.Get();
         if FashionSetup_LT."Item Variant mandatory for BOM" then
             BOMComponent_PT.SetRange("Parent Variant Code", SalesLine_PT."Variant Code");
     end;
 
+    /// <summary>
+    /// Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
+    /// </summary>
+    /// <param name="BOMComponent_PT"></param>
     [Scope('OnPrem')]
     procedure CheckVariantCodeInBOM(BOMComponent_PT: Record "BOM Component")
     var
         FashionSetup_LT: Record "Fashion Setup";
         ItemVariantNotDefinedErr: Label 'BOM cannot be exploded because item variant is not defined on BOM.';
     begin
-        // beterna SKe 08.08.2019
-        // BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist
         FashionSetup_LT.Get();
         if FashionSetup_LT."Item Variant mandatory for BOM" then
             if BOMComponent_PT."Variant Code" = '' then
                 Error(ItemVariantNotDefinedErr);
     end;
 
+    /// <summary>
+    /// Copy "Line Discount %" from source sales line to target sales line.
+    /// </summary>
+    /// <param name="ToSalesLine_PT"></param>
+    /// <param name="SalesLine_PT"></param>
     [Scope('OnPrem')]
     procedure SetSalesLineDiscount(var ToSalesLine_PT: Record "Sales Line"; SalesLine_PT: Record "Sales Line")
     begin
-        // beterna SKe 08.08.2019
         if SalesLine_PT."Line Discount %" <> 0 then
             ToSalesLine_PT.Validate("Line Discount %", SalesLine_PT."Line Discount %");
     end;

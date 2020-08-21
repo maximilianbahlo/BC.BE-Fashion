@@ -1,36 +1,20 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 80 "Sales-Post".
+/// Modules: [customer-block] [edi] [be-commerce] [transfer-customer] [general-whs] [freight-costs] [commission] [intercompany]
+/// </summary>
 codeunit 5407797 C_80_SalesPost_EH
 {
-    // beterna USC 01.02.2018 - OnAfterCheckSalesDoc_FN angelegt
-    // beterna USC 01.02.2018 - OnBeforeSalesInvLineInsert_FN angelegt
-    //   BEDAV SF 26.02.16 Frachtkosten
-    // beterna USC 01.02.2018 - OnAfterSalesCrMemoLineInsert_FN angelegt
-    //                        - OnBeforeSalesShptHeaderInsert_FN angelegt
-    // beterna MTH 08.03.18 - OnAfterSalesInvLineInsert_FN angelegt
-    //                      - OnAfterSalesCrMemoHeaderInsert_FN angelegt
-    //                      -> Provisionsfunktionen hinzugefügt
-    // beterna SFI 13.08.18 Modify nach AfterInsertEvent
-    // beterna SKe 15.04.2019 - OnBeforePostLines_FN(), OnInvoiceSalesShptLine_FN().
-    // beterna SKe 17.04.2019 - Anp. OnBeforePostSalesDoc_FN(): Verkaufsaufträge für Umlagerungsdebitoren dürfen nicht mit CU 80 gebucht werden.
-    // beterna SKe 24.04.2019 - OnPostItemJnlLineOnBeforeTransferReservToItemJnlLine_FN().
-    // beterna SKe 25.04.2019 - OnBeforeTempPrepmtSalesLineInsert_FN().
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforePostSalesDoc', '', false, false)]
     local procedure OnBeforePostSalesDoc_FN(var Sender: Codeunit "Sales-Post"; var SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; PreviewMode: Boolean)
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // Allgemeine FN Prüfungen
+        // [cronus-object-functions] Allgemeine FN Prüfungen.
         SalesPostFunctions_LC.CheckBeforeSalesPost_FN(SalesHeader);
 
-        // Prüfen, ob Debitor geblockt ist
-        CustomerBlockReasonMgt_LC.OnBeforePostSalesDoc_FN(SalesHeader);  // beterna FD 24.03.17
+        // [customer-block] Prüfen, ob Debitor geblockt ist.
+        CustomerBlockReasonMgt_LC.CheckCustomerBlockedOnBeforePostSalesDoc(SalesHeader);
 
     end;
 
@@ -39,17 +23,19 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
+        WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
-        // EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
-        SalesPostFunctions_LC.EDIExportAfterSalesPost_FN(SalesHeader, SalesShptHdrNo, SalesInvHdrNo, SalesCrMemoHdrNo);
+        // [edi] EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
+        EDIExportMgt_LC.EDIExportAfterSalesPost_FN(SalesHeader, SalesShptHdrNo, SalesInvHdrNo, SalesCrMemoHdrNo);
 
-        // Webshopbelege (Historie) nach Sales Post erstellen.
-        SalesPostFunctions_LC.WebshopOnAfterSalesPost_FN(SalesHeader, SalesInvHdrNo, RetRcpHdrNo, SalesCrMemoHdrNo);
+        // [be-commerce] Webshopbelege (Historie) nach Sales Post erstellen.
+        WebshopMgt_LC.CreateHistoricalDocuments(SalesHeader, SalesInvHdrNo, RetRcpHdrNo, SalesCrMemoHdrNo);
 
-        // "Shipped Not Invoiced" auf Verkaufslieferung setzen
+        // [cronus-object-functions] "Shipped Not Invoiced" auf Verkaufslieferung setzen.
         SalesPostFunctions_LC.SetShippedNotInvoicedOnSalesShptHeader(SalesInvHdrNo);
 
-        // Innercompanybelege für Umlagerungsdebitoren buchen
+        // [transfer-customer] Innercompanybelege für Umlagerungsdebitoren buchen.
         TransferCustomerMgt_LC.PostInnerCompanyDocuments(SalesHeader);
     end;
 
@@ -58,8 +44,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         WHSPostWhseJnlLineBatch_LC: Codeunit "WHS Post Mgt.";
     begin
-        // beterna USC 01.02.2018
-        // WHS PSB Lagerplatzprüfung
+        // [general-whs] WHS PSB Lagerplatzprüfung.
         WHSPostWhseJnlLineBatch_LC.SalesHeaderCheckBinMandantoryLocation(SalesHeader);
     end;
 
@@ -69,12 +54,11 @@ codeunit 5407797 C_80_SalesPost_EH
         WhseFreightCostMgt_LC: Codeunit "Whse. Freight Cost Mgt.";
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna USC 01.02.2018
-        // FN-Felder füllen auf Sales Invoice Line
+        // [transfer-customer] FN-Felder füllen auf Sales Invoice Line
         SalesPostFunctions_LC.BeforeInsertInvLineFromSalesLine_FN(SalesInvLine, SalesInvHeader, SalesLine);
 
-        // Geb. WA Nebenkosten anlegen/addieren
-        WhseFreightCostMgt_LC.UpdateInvQtyInPostedWhseAdditionalCosts(SalesInvLine);  // BEDAV SF 26.02.16
+        // [freight-costs] Geb. WA Nebenkosten anlegen/addieren.
+        WhseFreightCostMgt_LC.UpdateInvQtyInPostedWhseAdditionalCosts(SalesInvLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnAfterSalesInvLineInsert', '', false, false)]
@@ -82,8 +66,8 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // Provisionsposten errichten für Verkaufsrechnung
-        CommissionMgt_LC.CreateCommissionEntrySalesInv(SalesInvLine, SalesInvHeader, SalesLine); // beterna MTH 12.03.18
+        // [commission] Provisionsposten errichten für Verkaufsrechnung.
+        CommissionMgt_LC.CreateCommissionEntrySalesInv(SalesInvLine, SalesInvHeader, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnAfterSalesCrMemoHeaderInsert', '', false, false)]
@@ -91,8 +75,8 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // Bei Buchung einer Provisionsgutschrift Provisionsposten als gebucht markieren
-        CommissionMgt_LC.SetSalesCommissionHeaderPosted(SalesCrMemoHeader, SalesHeader); // beterna MTH 12.03.18
+        // [commission] Bei Buchung einer Provisionsgutschrift Provisionsposten als gebucht markieren.
+        CommissionMgt_LC.SetSalesCommissionHeaderPosted(SalesCrMemoHeader, SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeSalesCrMemoLineInsert', '', false, false)]
@@ -100,8 +84,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 07.05.2019
-        // FN Felder füllen in Sales Invoice Line
+        // [cronus-object-functions] FN Felder füllen in Sales Invoice Line.
         SalesPostFunctions_LC.BeforeInsertCrMemoLineFromSalesLine_FN(SalesCrMemoLine, SalesCrMemoHeader, SalesLine);
     end;
 
@@ -110,9 +93,8 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // beterna USC 01.02.2018
-        // Provisionsposten errichten für Verkaufsgutschrift
-        CommissionMgt_LC.CreateCommissionEntrySalesCrMemo(SalesCrMemoLine, SalesCrMemoHeader, SalesLine); // beterna MTH 12.03.18
+        // [commission] Provisionsposten errichten für Verkaufsgutschrift.
+        CommissionMgt_LC.CreateCommissionEntrySalesCrMemo(SalesCrMemoLine, SalesCrMemoHeader, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeSalesShptHeaderInsert', '', false, false)]
@@ -120,8 +102,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna USC 01.02.2018
-        // Fashion Felder auf Verkauslieferkopf füllen
+        // [cronus-object-functions] Fashion Felder auf Verkauslieferkopf füllen.
         SalesPostFunctions_LC.BeforeInsertShptHeaderFromSalesHeader_FN(SalesShptHeader, SalesHeader);
     end;
 
@@ -130,8 +111,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 15.04.2019
-        // Leere Zeilen abfiltern im Verkauf
+        // [cronus-object-functions] Leere Zeilen abfiltern im Verkauf.
         SalesPostFunctions_LC.FilterEmptySalesLines(SalesLine, SalesHeader);
     end;
 
@@ -140,8 +120,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 24.04.2019
-        // FN-Felder füllen vor Buchung der ItemJnlLine
+        // [cronus-object-functions] FN-Felder füllen vor Buchung der ItemJnlLine.
         SalesPostFunctions_LC.FillFNFieldsInPostItemJnlLine_FN(ItemJnlLine, SalesLine);
     end;
 
@@ -150,8 +129,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 24.04.2019
-        // FN-Felder füllen auf Purchase Receipt Line
+        // [cronus-object-functions] FN-Felder füllen auf Purchase Receipt Line.
         SalesPostFunctions_LC.FillFNFieldsInInsertPurchRcptLine_FN(PurchRcptHeader, PurchOrderLine, PurchRcptLine);
     end;
 
@@ -160,8 +138,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 24.04.2019
-        // FN-Felder füllen auf Purchase Receipt Header
+        // [cronus-object-functions] FN-Felder füllen auf Purchase Receipt Header.
         SalesPostFunctions_LC.FillFNFieldsInInsertPurchRcptHeader_FN(PurchaseHeader, SalesHeader, PurchRcptHeader);
     end;
 
@@ -170,8 +147,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 24.04.2019
-        // FN-Felder füllen auf Return Receipt Line
+        // [cronus-object-functions] FN-Felder füllen auf Return Receipt Line.
         SalesPostFunctions_LC.FillFNFieldsInInsertReturnReceiptLine_FN(ReturnRcptLine, ReturnRcptHeader, SalesLine);
     end;
 
@@ -180,8 +156,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 24.04.2019
-        // FN-Felder füllen auf Sales Shipment Line
+        // [cronus-object-functions] FN-Felder füllen auf Sales Shipment Line.
         SalesPostFunctions_LC.FillFNFieldsInInsertShipmentLine_FN(SalesShptLine, SalesShptHeader, SalesLine, PostedWhseShipmentLine);
     end;
 
@@ -190,8 +165,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 25.04.2019
-        // FN-Felder füllen auf Prepayment Sales Line
+        // [cronus-object-functions] FN-Felder füllen auf Prepayment Sales Line.
         SalesPostFunctions_LC.FillFNFieldsInCreatePrepaymentLines_FN(TempPrepmtSalesLine, TempSalesLine, SalesHeader);
     end;
 
@@ -200,8 +174,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 25.04.2019
-        // FN-Felder füllen auf Item Journal Line
+        // [cronus-object-functions] FN-Felder füllen auf Item Journal Line.
         SalesPostFunctions_LC.FillFNFieldsInInitAssocItemJnlLine_FN(ItemJournalLine, PurchaseHeader, PurchaseLine);
     end;
 
@@ -210,19 +183,8 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 25.04.2019
-        // Erstellung einer Verkaufsgutschrift aus Rücksendung.
+        // [cronus-object-functions] Erstellung einer Verkaufsgutschrift aus Rücksendung.
         SalesPostFunctions_LC.CheckSalesCrMemoCreation(SalesHeader, ReturnReceiptHeader);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeDeleteAfterPosting', '', false, false)]
-    local procedure OnBeforeDeleteAfterPosting_FN(var SalesHeader: Record "Sales Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var SkipDelete: Boolean; CommitIsSuppressed: Boolean)
-    // var
-    //     SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
-    begin
-        // beterna SKe 29.04.2019
-        // Archivieren von Verkaufsauftrag/Verkaufsreklamation beim Löschen der Belege
-        // SalesPostFunctions_LC.ArchiveSalesDocumentOnDelete(SalesHeader, SkipDelete); wird durch CRONUS Standard abgebildet.
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeFinalizePosting', '', false, false)]
@@ -230,52 +192,46 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
     begin
-        // beterna SKe 29.04.2019
-        // FN: EverythingInvoiced = false
+        // [cronus-object-functions] FN: EverythingInvoiced = false.
         SalesPostFunctions_LC.SetEverythingInvoicedBeforeFinalizePosting(EverythingInvoiced);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnAfterFinalizePostingOnBeforeCommit', '', false, false)]
     local procedure OnAfterFinalizePostingOnBeforeCommit_FN(var SalesHeader: Record "Sales Header"; var SalesShipmentHeader: Record "Sales Shipment Header"; var SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var ReturnReceiptHeader: Record "Return Receipt Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; CommitIsSuppressed: Boolean; PreviewMode: Boolean; WhseShip: Boolean; WhseReceive: Boolean)
     var
-        SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
+        SalesPostICPostingFunct_LC: Codeunit "Sales-Post IC-Posting Funct.";
     begin
-        // beterna SKe 26.06.2019
-        // PARAM WhseShip aus GlobalVarAccess
         if not PreviewMode then
-            // IC Outbox Transactions erstellen
-            SalesPostFunctions_LC.CreateICOutboxTransaction(SalesHeader, SalesShipmentHeader, SalesInvoiceHeader, SalesCrMemoHeader, WhseShip);
+            // [intercompany] IC Outbox Transactions erstellen.
+            SalesPostICPostingFunct_LC.CreateICOutboxTransaction(SalesHeader, SalesShipmentHeader, SalesInvoiceHeader, SalesCrMemoHeader, WhseShip);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnAfterCheckAndUpdate', '', false, false)]
     local procedure OnAfterCheckAndUpdate_FN(var SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; PreviewMode: Boolean)
     var
-        SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
+        SalesPostICPostingFunct_LC: Codeunit "Sales-Post IC-Posting Funct.";
     begin
-        // beterna SKe 26.06.2019
-        // IC: Prüfung auf "IC Source No."/Verarbeitung der IC Inbox
         if not PreviewMode then
-            SalesPostFunctions_LC.CheckICSourceNo(SalesHeader);
+            // [intercompany] IC: Prüfung auf "IC Source No."/Verarbeitung der IC Inbox.
+            SalesPostICPostingFunct_LC.CheckICSourceNo(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeSendICDocument', '', false, false)]
     local procedure OnBeforeSendICDocument_FN(var SalesHeader: Record "Sales Header"; var ModifyHeader: Boolean; var IsHandled: Boolean)
     var
-        SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
+        SalesPostICPostingFunct_LC: Codeunit "Sales-Post IC-Posting Funct.";
     begin
-        // beterna SKe 26.06.2019
-        // Cronus-Standard deaktivieren
-        SalesPostFunctions_LC.DeactivateSendICDocument(SalesHeader, ModifyHeader, IsHandled);
+        // [intercompany] Cronus-Standard deaktivieren.
+        SalesPostICPostingFunct_LC.DeactivateSendICDocument(SalesHeader, ModifyHeader, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeUpdateHandledICInboxTransaction', '', false, false)]
     local procedure OnBeforeUpdateHandledICInboxTransaction_FN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
-        SalesPostFunctions_LC: Codeunit "Sales-Post Functions";
+        SalesPostICPostingFunct_LC: Codeunit "Sales-Post IC-Posting Funct.";
     begin
-        // beterna SKe 26.06.2019
-        // Cronus-Standard deaktivieren
-        SalesPostFunctions_LC.DeactivateUpdateHandledICInboxTransaction(SalesHeader, IsHandled);
+        // [intercompany] Cronus-Standard deaktivieren.
+        SalesPostICPostingFunct_LC.DeactivateUpdateHandledICInboxTransaction(SalesHeader, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforePostItemJnlLine', '', false, false)]
@@ -283,7 +239,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
-        // Buchungsfunktion Umlagerungsdebitor
+        // [transfer-customer] Buchungsfunktion Umlagerungsdebitor.
         TransferCustomerMgt_LC.PostTransfer(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, IsATO, CommitIsSuppressed, IsHandled);
     end;
 
@@ -292,7 +248,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
-        // Abeichende posting flags für Auftrag für Umlagerungsdebitor setzen
+        // [transfer-customer] Abeichende posting flags für Auftrag für Umlagerungsdebitor setzen.
         TransferCustomerMgt_LC.SetPostingFlags(SalesHeader);
     end;
 
@@ -301,7 +257,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
-        // Buchung für Umlagerungsdebitor deaktivieren
+        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -310,7 +266,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
-        // Buchung für Umlagerungsdebitor deaktivieren
+        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -319,7 +275,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
-        // Buchung für Umlagerungsdebitor deaktivieren
+        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -328,7 +284,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
-        // Buchung für Umlagerungsdebitor deaktivieren
+        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -337,7 +293,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
-        // Buchung für Umlagerungsdebitor deaktivieren
+        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -346,6 +302,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
+        // [transfer-customer] Set "Qty. to Invoice" on SalesLine.
         TransferCustomerMgt_LC.SetQtyToInvoice(SalesHeader, SalesLine, EverythingInvoiced);
     end;
 
@@ -354,6 +311,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
+        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -362,6 +320,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
+        // [transfer-customer] Set "Quantity Invoiced" on SalesLine.
         TransferCustomerMgt_LC.SetInvoicedQty(SalesHeader, TempSalesLine);
     end;
 
@@ -370,6 +329,7 @@ codeunit 5407797 C_80_SalesPost_EH
     var
         TransferCustomerMgt_LC: Codeunit "Transfer Customer Mgt.";
     begin
+        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 }

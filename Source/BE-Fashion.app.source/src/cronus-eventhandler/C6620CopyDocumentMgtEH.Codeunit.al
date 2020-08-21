@@ -1,17 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 6620 "Copy Document Mgt.".
+/// </summary>
 codeunit 5407887 C_6620_CopyDocumentMgt_EH
 {
-    // beterna CLI 18.07.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD6620 ausgelagert
-    // beterna CLI 22.07.19 FN-Code aus COD6620 ausgelagert
-    // beterna CLI 23.07.19 FN-Code aus COD6620 ausgelagert
-    // beterna CLI 09.08.19 Subscriber auf Event aus zukünftigem Release angepasst
-    // beterna CLI 13.08.19 Parameter an Event angepasst
-    // beterna CLI 13.09.2019 Parameter für EventFunctions nach Upgrade auf BC140CU3 angepasst
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterInitSalesLineFields', '', false, false)]
     local procedure OnAfterInitSalesLineFields_FN(var SalesLine: Record "Sales Line")
     var

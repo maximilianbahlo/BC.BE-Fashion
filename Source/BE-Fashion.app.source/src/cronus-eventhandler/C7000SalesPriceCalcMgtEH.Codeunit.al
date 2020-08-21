@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7000 "Sales Price Calc. Mgt.".
+/// </summary>
 codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
 {
-    // beterna SKe 05.08.2019 - erstellt.
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Price Calc. Mgt.", 'OnAfterFindSalesLinePrice', '', false, false)]
     local procedure OnAfterFindSalesLinePrice_FN(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var SalesPrice: Record "Sales Price"; var ResourcePrice: Record "Resource Price"; CalledByFieldNo: Integer)
     var
@@ -80,8 +76,8 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     // var
     //     SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     // begin
-        // Use FN Retail Price Group as default.
-        // SalesPriceCalcFunctions_LC.SetRetailCustPriceGroupAsDefault(CustPriceGrCode);
+    // Use FN Retail Price Group as default.
+    // SalesPriceCalcFunctions_LC.SetRetailCustPriceGroupAsDefault(CustPriceGrCode);
     // end;
 }
 

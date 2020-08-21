@@ -2179,7 +2179,7 @@ codeunit 5232605 "IC Posting Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CheckBeforeSalesHeaderReopen(SalesHeader_PT: Record "Sales Header")
+    procedure CheckIfInboxIsProcessedBeforeReopen(SalesHeader_PT: Record "Sales Header")
     var
         InboxTransaction_LT: Record "IC Inbox Transaction";
         WaitWhileProcessingFinishesErr: Label '%1 found. Please wait while the processing finishes.', Comment = '%1';
@@ -2722,6 +2722,47 @@ codeunit 5232605 "IC Posting Mgt."
         // beterna SKe 10.02.2020
         if ICOutboxTransaction_PT."Document Type FN" = ICOutboxTransaction_PT."Document Type FN"::" " then
             ICOutboxTransaction_PT."Document Type FN" := ICOutboxTransaction_PT."Document Type"
+    end;
+
+    [Scope('OnPrem')]
+    procedure ResetICSourceCompanyInSalesDoc(var SalesHeader_PT: Record "Sales Header")
+    begin
+        // beterna SKe 25.06.2019
+        // IC Source Company zurücksetzen
+        if (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) and
+    (SalesHeader_PT."Sell-to IC Partner Code" <> '') then
+            SalesHeader_PT."IC Source Company" := '';
+        SalesHeader_PT.Modify();
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SendICSalesOrderOnRelease(var SalesHeader_PT: Record "Sales Header")
+    begin
+        // beterna SKe 20.06.2019
+        // Verkaufsauftrag per IC senden bei Freigabe
+        SendICSalesOrder(SalesHeader_PT, false);
+        CheckItemChargeForIC(SalesHeader_PT, true); // BEDAV THK 17.02.17
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckItemChargeForIC(SalesHeader_PT: Record "Sales Header"; Release_P: Boolean)
+    var
+        ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
+    begin
+        // BEDAV THK 17.02.17
+        // IC Artikel Zu-/Abschl.-Zuweisung
+        if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) then
+            exit;
+
+        if SalesHeader_PT."Sell-to IC Partner Code" = '' then
+            exit;
+
+        Clear(ICPostingMgt_LC);
+        if Release_P then
+            ICPostingMgt_LC.CreateICInboxOutboxItemChargeAss(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", 0)
+        else
+            ICPostingMgt_LC.DeleteICItemChargeAssignment(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", 0);
     end;
 }
 

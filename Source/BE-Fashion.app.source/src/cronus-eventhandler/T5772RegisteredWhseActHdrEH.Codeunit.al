@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5772 "Registered Whse. Activity Hdr.".
+/// </summary>
 codeunit 5407753 T_5772_RegisteredWhseActHdr_EH
 {
-    // beterna CLI 26.04.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7307 ausgelagert
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Registered Whse. Activity Hdr.", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsertEvent_FN(var Rec: Record "Registered Whse. Activity Hdr."; RunTrigger: Boolean)
     var

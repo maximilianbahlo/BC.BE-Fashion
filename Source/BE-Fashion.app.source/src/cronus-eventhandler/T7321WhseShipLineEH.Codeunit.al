@@ -1,12 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7321 "Warehouse Shipment Line".
+/// </summary>
 codeunit 5232641 T_7321_WhseShipLine_EH
 {
-    // beterna KWE 26.08.2019 - angelegt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Warehouse Shipment Line"; RunTrigger: Boolean)
     var

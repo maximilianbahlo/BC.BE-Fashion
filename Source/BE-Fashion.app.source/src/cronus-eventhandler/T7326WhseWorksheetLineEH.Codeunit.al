@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7326 "Whse. Worksheet Line".
+/// </summary>
 codeunit 5407782 T_7326_WhseWorksheetLine_EH
 {
-    // beterna CLI 21.03.19 Objekt erstellt, FN-Code aus TAB7326 in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Whse. Worksheet Line", 'OnBeforeCheckTemplateName', '', false, false)]
     local procedure OnBeforeCheckTemplateName(var WkshTemplateName: Code[10]; var WkshName: Code[10]; var LocationCode: Code[10]; var IsHandled: Boolean)
     var

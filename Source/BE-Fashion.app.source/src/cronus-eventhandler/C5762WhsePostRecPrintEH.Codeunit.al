@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5762 "Whse.-Post Receipt + Print".
+/// </summary>
 codeunit 5407865 C_5762_WhsePostRecPrint_EH
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt + Print", 'OnBeforeCode', '', false, false)]
     local procedure OnBeforeCode(var WhseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
     var

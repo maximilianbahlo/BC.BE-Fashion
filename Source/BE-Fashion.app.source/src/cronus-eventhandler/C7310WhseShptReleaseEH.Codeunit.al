@@ -1,10 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7310 "Whse.-Shipment Release".
+/// </summary>
 codeunit 5407806 C_7310_WhseShptRelease_EH
 {
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnBeforeRelease', '', false, false)]
     local procedure OnBeforeRelease_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
@@ -13,7 +11,7 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
     begin
         // beterna SKe 11.07.2019
         // Prüfung ob Debitor für Lieferung gesperrt ist
-        CustomerBlockReasonMgt_LC.OnBeforeReleaseWhseShpt_FN(WarehouseShipmentHeader);
+        CustomerBlockReasonMgt_LC.CheckCustomerBlockedOnBeforeReleaseWhseShpt(WarehouseShipmentHeader);
 
         // Prüfung Kreditlimit
         WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(WarehouseShipmentHeader);

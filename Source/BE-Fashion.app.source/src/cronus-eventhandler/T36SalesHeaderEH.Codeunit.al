@@ -1,21 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 36 "Sales Header".
+/// </summary>
 codeunit 5407803 T_36_SalesHeader_EH
 {
-    // beterna USC 25.04.2017 Datensätze in Sales Header Extended-Tabelle mit anlegen und löschen (#901)
-    // beterna USC 01.02.2018 - Auslagerungen aus T36 im Rahmen des Upgrades auf NAV 2018
-    // beterna SFI 13.08.18 new OnBeforeModifyEvent_FN
-    // beterna CLI 02.11.2018 #1183 Fct. OnAfterModifyEvent_FN deleted
-    // beterna KWE 20.08.2019 - "OnBeforeDelete", "OnAfterValidatePromisedDeliveryDate", "OnAfterValidateShiptoCountryRegionCode",
-    //                          "OnAfterValidateDocumentDate", "OnAfterValidateShipmentMethodCode", "OnAfterValidateOrderDate",
-    //                          "OnAfterValidateShiptoCode", "OnAfterValidateDueDate", "OnAfterValidateShipmentDate",
-    //                          "OnValidatePaymentTermsCodeOnBeforeCalcDueDate", "OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate",
-    //                          "OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN", "OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenEmpty_FN" angelegt
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
@@ -65,7 +52,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
     begin
         // Create change log entry
-        CustomerBlockReasonMgt_LC.OnAfterValidateSalesHeaderBlockReason_FN(Rec, xRec, CurrFieldNo);
+        CustomerBlockReasonMgt_LC.CreateChangeLogEntryForSalesHeader(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInitRecord', '', false, false)]

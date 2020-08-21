@@ -1,11 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5708 "Release Transfer Document".
+/// </summary>
 codeunit 5407874 C_5708_ReleaseTransferDocum_EH
 {
-    // beterna CLI 26.06.19 Objekt angelegt
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", 'OnBeforeReleaseTransferDoc', '', true, true)]
     local procedure OnBeforeReleaseTransferDoc_FN(var TransferHeader: Record "Transfer Header")
     var

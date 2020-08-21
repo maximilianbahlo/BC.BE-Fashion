@@ -1,13 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7002 "Sales Price".
+/// </summary>
 codeunit 5232639 T_7002_SalesPrice_EH
 {
-    // beterna KWE 30.08.2019 - angelegt
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 übernommen
-
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Price", 'OnBeforeValidateEvent', 'Currency Code', false, false)]
     local procedure OnBeforeValidateCurrencyCode(var Rec: Record "Sales Price"; var xRec: Record "Sales Price"; CurrFieldNo: Integer)
     var

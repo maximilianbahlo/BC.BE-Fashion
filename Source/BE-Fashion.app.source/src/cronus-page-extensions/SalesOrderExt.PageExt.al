@@ -622,7 +622,7 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
                 var
                     CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
                 begin
-                    CustomerBlockReasonMgt_LC.OnSalesHeaderChangeBlockReason_FN(Rec);
+                    CustomerBlockReasonMgt_LC.CallChangeCustomerBlockOnSalesHeader(Rec);
                 end;
             }
         }

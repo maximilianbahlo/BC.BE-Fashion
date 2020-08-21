@@ -25,67 +25,123 @@ codeunit 5407707 "EDI Export Mgt."
         HideDialog_G: Boolean;
 
     [Scope('OnPrem')]
-    procedure CreateEdiExportHandlerEntry(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "EDI Export Handler"; Status_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post"): Boolean
+    procedure SendPurchHeaderAsEDI(var PurchHeader_PT: Record "Purchase Header")
     var
         EDIExportHandler_LT: Record "EDI Export Handler";
-        ErrorText_L: Text;
-        NoExportEntryCreatedErr: Label 'No Export Entry created. \ %1', Comment = '%1';
+        EDIPartnerOrderType_LT: Record "EDI Partner Order Type";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
     begin
-        //Erstellt Entry für Export Handler ...
-        if not CheckSendEdiDocument(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_L) then begin
-            if IsManualCall_P then
-                Error(NoExportEntryCreatedErr, ErrorText_L);
+        // beterna SKe 05.07.2019
+        // Als EDI-Dokument versenden
+        if PurchHeader_PT.Status <> PurchHeader_PT.Status::Released then
+            // Event wird mehrfach aufgerufen in COD415 Release Purchase Document
+            exit;
 
-            exit(false);
-        end;
+        if PurchHeader_PT."Send as EDI" then
+            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header",
+                                                        PurchHeader_PT."Document Type".AsInteger(),
+                                                        PurchHeader_PT."No.",
+                                                        EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS",
+                                                        EDIExportHandler_LT,
+                                                        EDIExportHandler_LT.Status::Create,
+                                                        false,
+                                                        // autom. Erstellung
+                                                        EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release"); // OUT Order Erstellung bei Release
+    end;
 
-        if not CheckIfExportEntryExist(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, EDIExportHandler_LT) then begin
-            if not IsManualCall_P then
+    [Scope('OnPrem')]
+    procedure SendSalesHeaderAsEDI(SalesHeader_LT: Record "Sales Header")
+    var
+        EDIExportHandler_LT: Record "EDI Export Handler";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
+    begin
+        // BEDAV BL 18.03.2016
+        // EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP)
+        // OUT PRICAT
+        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header",
+                                                    SalesHeader_LT."Document Type".AsInteger(),
+                                                    SalesHeader_LT."No.",
+                                                    EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT",
+                                                    EDIExportHandler_LT,
+                                                    EDIExportHandler_LT.Status::Create,
+                                                    false,
+                                                    0);
+
+        // OUT ORDRSP
+        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header",
+                                                    SalesHeader_LT."Document Type".AsInteger(),
+                                                    SalesHeader_LT."No.",
+                                                    EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP",
+                                                    EDIExportHandler_LT,
+                                                    EDIExportHandler_LT.Status::Create,
+                                                    false,
+                                                    1);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CancelExportEntry(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    var
+        CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1';
+    begin
+        // Fehlerhafte Einträge notfalls löschen...
+        // !! EDIExportHandler_PT.SETRANGE("Has Error",TRUE);
+        if not EDIExportHandler_PT.IsEmpty() then begin
+            if not Confirm(StrSubstNo(CancelExportEntriesQst, EDIExportHandler_PT.Count()), false) then
                 exit(false);
 
-            if not CancelExportEntry(EDIExportHandler_LT) then
-                Error('');
+            EDIExportHandler_PT.FindSet();
+            repeat
+                EDIExportHandler_PT.Validate(Status, EDIExportHandler_PT.Status::Canceled);
+                EDIExportHandler_PT.Validate("Cancel User", UserId());
+                EDIExportHandler_PT.Modify();
+            until EDIExportHandler_PT.Next() = 0;
         end;
-
-        EDIExportHandler_PT.Init();
-        EDIExportHandler_PT.Status := Status_P;
-        EDIExportHandler_PT."EDI Document Type" := EDIDocumentType_P;
-        EDIExportHandler_PT."Source Type" := SourceType_P;
-        EDIExportHandler_PT."Source Subtype" := SourceSubtype_P;
-        EDIExportHandler_PT."Source No." := SourceNo_P;
-        EDIExportHandler_PT.Insert(true);
 
         exit(true);
     end;
 
     [Scope('OnPrem')]
+    procedure CheckIfExportEntryExist(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    begin
+        //Prüfen, ob bereits ein Export Entry existiert....
+        EDIExportHandler_PT.Reset();
+        EDIExportHandler_PT.SetCurrentKey("Source No.", "Source Type", "Source Subtype");
+        EDIExportHandler_PT.SetRange("Source Type", SourceType_P);
+        EDIExportHandler_PT.SetRange("Source Subtype", SourceSubtype_P);
+        EDIExportHandler_PT.SetRange("Source No.", SourceNo_P);
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIDocumentType_P);
+        EDIExportHandler_PT.SetFilter(Status, '<>%1', EDIExportHandler_PT.Status::Canceled);
+        exit(EDIExportHandler_PT.IsEmpty());
+    end;
+
+    [Scope('OnPrem')]
     procedure CheckSendEdiDocument(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ",Release,"Whse. Shipment Creation","Whse. Shipment Post"; var ErrorText_P: Text): Boolean
     var
-        EDISetup_LT: Record "EDI Setup";
         EDIExportHandler_LT: Record "EDI Export Handler";
         EDIExportHeader_LT: Record "EDI Export Header";
-        PurchaseHeader_LT: Record "Purchase Header";
         EDIPartner_LT: Record "EDI Partner";
-        SalesHeader_LT: Record "Sales Header";
         EDIPartnerOrderTypes_LT: Record "EDI Partner Order Type";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesHeader_LTT: Record "Sales Header" temporary;
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        EDISetup_LT: Record "EDI Setup";
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        PurchaseHeader_LT: Record "Purchase Header";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
+        SalesHeader_LT: Record "Sales Header";
+        SalesHeader_LTT: Record "Sales Header" temporary;
+        SalesHeaderArchive_LT: Record "Sales Header Archive";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         EDIExportMgt: Codeunit "EDI Export Mgt.";
+        EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
         OUTPRICATMgt_LT: Codeunit "OUT PRICAT Mgt.";
         RecRef_L: RecordRef;
         EDIPartnerCode_L: Code[10];
-        TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 %2 %3';
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
         DoesNotExistForErr: Label '%1 does not exist for %2.', Comment = '%1 %2';
-        ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 %2 %3 %4 %5';
         DoesNotExist2Err: Label '%1 does not exist.', Comment = '%1';
+        TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 %2 %3';
+        ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 %2 %3 %4 %5';
     begin
         if not EDISetup_LT.Get() then begin
             ErrorText_P := StrSubstNo(DoesNotExist2Err, EDISetup_LT.TableCaption());
@@ -539,181 +595,151 @@ codeunit 5407707 "EDI Export Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CheckIfExportEntryExist(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
-    begin
-        //Prüfen, ob bereits ein Export Entry existiert....
-        EDIExportHandler_PT.Reset();
-        EDIExportHandler_PT.SetCurrentKey("Source No.", "Source Type", "Source Subtype");
-        EDIExportHandler_PT.SetRange("Source Type", SourceType_P);
-        EDIExportHandler_PT.SetRange("Source Subtype", SourceSubtype_P);
-        EDIExportHandler_PT.SetRange("Source No.", SourceNo_P);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIDocumentType_P);
-        EDIExportHandler_PT.SetFilter(Status, '<>%1', EDIExportHandler_PT.Status::Canceled);
-        exit(EDIExportHandler_PT.IsEmpty());
-    end;
-
-    [Scope('OnPrem')]
-    procedure CancelExportEntry(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    procedure CreateEdiExportHandlerEntry(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer; var EDIExportHandler_PT: Record "EDI Export Handler"; Status_P: Integer; IsManualCall_P: Boolean; CalledBy_P: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post"): Boolean
     var
-        CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1';
+        EDIExportHandler_LT: Record "EDI Export Handler";
+        NoExportEntryCreatedErr: Label 'No Export Entry created. \ %1', Comment = '%1';
+        ErrorText_L: Text;
     begin
-        // Fehlerhafte Einträge notfalls löschen...
-        // !! EDIExportHandler_PT.SETRANGE("Has Error",TRUE);
-        if not EDIExportHandler_PT.IsEmpty() then begin
-            if not Confirm(StrSubstNo(CancelExportEntriesQst, EDIExportHandler_PT.Count()), false) then
+        //Erstellt Entry für Export Handler ...
+        if not CheckSendEdiDocument(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_L) then begin
+            if IsManualCall_P then
+                Error(NoExportEntryCreatedErr, ErrorText_L);
+
+            exit(false);
+        end;
+
+        if not CheckIfExportEntryExist(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, EDIExportHandler_LT) then begin
+            if not IsManualCall_P then
                 exit(false);
 
-            EDIExportHandler_PT.FindSet();
-            repeat
-                EDIExportHandler_PT.Validate(Status, EDIExportHandler_PT.Status::Canceled);
-                EDIExportHandler_PT.Validate("Cancel User", UserId());
-                EDIExportHandler_PT.Modify();
-            until EDIExportHandler_PT.Next() = 0;
+            if not CancelExportEntry(EDIExportHandler_LT) then
+                Error('');
         end;
+
+        EDIExportHandler_PT.Init();
+        EDIExportHandler_PT.Status := Status_P;
+        EDIExportHandler_PT."EDI Document Type" := EDIDocumentType_P;
+        EDIExportHandler_PT."Source Type" := SourceType_P;
+        EDIExportHandler_PT."Source Subtype" := SourceSubtype_P;
+        EDIExportHandler_PT."Source No." := SourceNo_P;
+        EDIExportHandler_PT.Insert(true);
 
         exit(true);
     end;
 
     [Scope('OnPrem')]
-    procedure StartCalcEntriesForCreate(var EDIExportHandler_PT: Record "EDI Export Handler")
+    procedure CreateExportDocumentForOutDesadv(var EDIExportHandler_PT: Record "EDI Export Handler")
     var
-        EDIExportHandler_LT: Record "EDI Export Handler";
-    begin
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_LT.Status::Create);
-        StartCalcEntries(EDIExportHandler_PT);
-    end;
-
-    [Scope('OnPrem')]
-    procedure StartCalcEntriesForExport()
-    var
-        EDISetup_LT: Record "EDI Setup";
-        EDIEventJournal_LT: Record "EDI Event Journal";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-    begin
-        // Funktion für NAS-Aufruf CU
-
-        EDISetup_LT.Get();
-
-        // 0. OUT ORDERS
-        if EDISetup_LT."OUT ORDERS Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT ORDERS Header", '', 0, false, HideDialog_G) then begin
-                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT ORDERS");
-            end;
-        end;
-
-        // 1. OUT SLSRPT
-        if EDISetup_LT."OUT SLSRPT Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT SLSRPT Header", '', 0, false, HideDialog_G) then begin
-                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT SLSRPT");
-            end;
-        end;
-
-        // 2. OUT INVRPT
-        if EDISetup_LT."OUT INVRPT Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT INVRPT Header", '', 0, false, HideDialog_G) then begin
-                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT INVRPT");
-            end;
-        end;
-
-        // 3. OUT PRICAT
-        if EDISetup_LT."OUT PRICAT Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT PRICAT Header", '', 0, false, HideDialog_G) then begin
-                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT PRICAT");
-            end;
-        end;
-
-        // 4. OUT ORDRSP
-        if EDISetup_LT."OUT ORDRSP Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT ORDRSP Header", '', 0, false, HideDialog_G) then begin
-                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT ORDRSP");
-            end;
-        end;
-
-        // 5. OUT DESADV
-        if EDISetup_LT."OUT DESADV Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT DESADV Header", '', 0, false, HideDialog_G) then begin
-                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT DESADV");
-            end;
-        end;
-
-        // 6. OUT INVOIC
-        if EDISetup_LT."OUT INVOIC Immediately Export" then begin
-            Clear(EDIMgt_LC);
-            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT INVOIC Header", '', 0, false, HideDialog_G) then begin
-                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT INVOIC");
-            end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure StartCalcEntries(var EDIExportHandler_PT: Record "EDI Export Handler")
-    var
-        EDIExportHandler_LT: Record "EDI Export Handler";
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        ReturnShipmentHeader_LT: Record "Return Shipment Header";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
         EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTDESADVMgt_LC: Codeunit "OUT DESADV Mgt.";
+        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1';
     begin
-        //Erstellt für alle Datensätze, die Status = Status::Create haben, die Export-Container....
-
-        if EDIExportHandler_PT.FindSet(true, false) then
-            repeat
-                // Verarbeitung enthält ein Commit!
-                Clear(EDIMgt_LC);
-                if not EDIMgt_LC.StartEdiProcessMgt(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.", false, true) then begin
-                    EDIErrorCodesSetup_LT.Get();
-
-
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                      EDIErrorCodesSetup_LT."Default Error Code", GetLastErrorText(), '');
-
-                    EDIExportHandler_LT.Get(EDIExportHandler_PT."Entry No.");
-                    EDIExportHandler_LT."Has Error" := true;
-                    EDIExportHandler_LT.Modify();
-                end;
-            until EDIExportHandler_PT.Next() = 0;
+        case EDIExportHandler_PT."Source Type" of
+            Database::"Posted Whse. Shipment Header":
+                if PostedWhseShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then
+                    if OUTDESADVMgt_LC.CheckEdiInformationForPostWhseShip(EDIExportHandler_PT, PostedWhseShipmentHeader_LT) then begin
+                        OUTDESADVMgt_LC.CreateDESADVFromPstdWhseShpmt(PostedWhseShipmentHeader_LT, EDIExportHandler_PT);
+                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                    end
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
+            Database::"Sales Shipment Header":
+                if SalesShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then
+                    if OUTDESADVMgt_LC.CheckEdiInformationForSalesShipment(EDIExportHandler_PT, SalesShipmentHeader_LT) then begin
+                        OUTDESADVMgt_LC.CreateDESADVFromSalesShipment(SalesShipmentHeader_LT, EDIExportHandler_PT);
+                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                    end
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
+            Database::"Return Shipment Header":
+                if ReturnShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then
+                    if OUTDESADVMgt_LC.CheckEdiInformationForReturnShipment(EDIExportHandler_PT, ReturnShipmentHeader_LT) then begin
+                        OUTDESADVMgt_LC.CreateDESADVFromReturnShipment(ReturnShipmentHeader_LT, EDIExportHandler_PT);
+                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                    end
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
+        end;
     end;
 
     [Scope('OnPrem')]
-    procedure ProcessEntryForCreation(var EDIExportHandler_PT: Record "EDI Export Handler")
+    procedure CreateExportDocumentForOutInvoic(var EDIExportHandler_PT: Record "EDI Export Handler")
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTINVOICMgt_LC: Codeunit "OUT INVOIC Mgt.";
+        DoesNotExistErr: Label '%1 ''%2'' does not exist.', Comment = '%1 %2';
     begin
-        case EDIExportHandler_PT."EDI Document Type" of
-            EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS":
-                CreateExportDocumentForOutOrders(EDIExportHandler_PT);
-            EDIExportHandler_PT."EDI Document Type"::"OUT SLSRPT":
-                CreateExportDocumentForOutSlsrpt(EDIExportHandler_PT);
-            EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT":
-                CreateExportDocumentForOutInvrpt(EDIExportHandler_PT);
-            EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT":
-                CreateExportDocumentForOutPricat(EDIExportHandler_PT);
-            EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
-                CreateExportDocumentForOutOrdrsp(EDIExportHandler_PT);
-            EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
-                CreateExportDocumentForOutDesadv(EDIExportHandler_PT);
-            EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC":
-                CreateExportDocumentForOutInvoic(EDIExportHandler_PT);
+        // BL 09.05.16
+        case EDIExportHandler_PT."Source Type" of
+            Database::"Sales Invoice Header":
+                if SalesInvoiceHeader_LT.Get(EDIExportHandler_PT."Source No.") then
+                    if OUTINVOICMgt_LC.CheckEDIInfoOnSlsInvoice(EDIExportHandler_PT, SalesInvoiceHeader_LT) then begin
+                        OUTINVOICMgt_LC.CreateOUTINVOICFromSlsInvoice(EDIExportHandler_PT, SalesInvoiceHeader_LT);
+                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                    end
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
+            Database::"Sales Cr.Memo Header":
+                if SalesCrMemoHeader_LT.Get(EDIExportHandler_PT."Source No.") then
+                    if OUTINVOICMgt_LC.CheckEDIInfoOnSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_LT) then begin
+                        OUTINVOICMgt_LC.CreateOUTINVOICFromSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_LT);
+                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                    end
+                    else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
         end;
     end;
 
     [Scope('OnPrem')]
     procedure CreateExportDocumentForOutOrders(var EDIExportHandler_PT: Record "EDI Export Handler")
     var
-        PurchaseHeader_LT: Record "Purchase Header";
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        OUTORDERSMgt_LC: Codeunit "OUT ORDERS Mgt.";
+        PurchaseHeader_LT: Record "Purchase Header";
         EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTORDERSMgt_LC: Codeunit "OUT ORDERS Mgt.";
         PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1';
     begin
         //Erstellt die Export-Container für T 38 (OUT ORDERS)
@@ -741,78 +767,49 @@ codeunit 5407707 "EDI Export Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreateExportDocumentForOutSlsrpt(var EDIExportHandler_PT: Record "EDI Export Handler")
+    procedure CreateExportDocumentForOutOrdrsp(var EDIExportHandler_PT: Record "EDI Export Handler")
     var
-        EDIExportHeader_LT: Record "EDI Export Header";
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        SalesHeader_LT: Record "Sales Header";
         EDIMgt_LC: Codeunit "EDI Mgt.";
-        OUTSLSRPTMgt_LC: Codeunit "OUT SLSRPT Mgt.";
-        EDIExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1';
+        OUTORDRSPMgt_LC: Codeunit "OUT ORDRSP Mgt.";
+        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1';
     begin
-        // Erstellt die Export-Container für T EDI Export Entry (OUT SLSRPT)
 
         case EDIExportHandler_PT."Source Type" of
-            Database::"EDI Export Header":
-                if EDIExportHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
-                    Clear(OUTSLSRPTMgt_LC);
-                    if OUTSLSRPTMgt_LC.CheckEDIInformation(EDIExportHandler_PT, EDIExportHeader_LT) then begin
-                        OUTSLSRPTMgt_LC.CreateSLSRPTFromEDISlsrptExport(EDIExportHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end;
-                end else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(EDIExportDocDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
-        end;
-    end;
-
-    local procedure CreateExportDocumentForOutInvrpt(var EDIExportHandler_PT: Record "EDI Export Handler")
-    var
-        EDIExportHeader_LT: Record "EDI Export Header";
-        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-        OUTINVRPTMgt_LC: Codeunit "OUT INVRPT Mgt.";
-        EdiExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1';
-    begin
-        // Erstellt die Export-Container für T 71574
-
-        case EDIExportHandler_PT."Source Type" of
-            Database::"EDI Export Header":
-                if EDIExportHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
-                    Clear(OUTINVRPTMgt_LC);
-                    if OUTINVRPTMgt_LC.CheckEDIInformation(EDIExportHandler_PT, EDIExportHeader_LT) then begin
-                        OUTINVRPTMgt_LC.CreateINVRPTFromEDIExport(EDIExportHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end;
-                end else begin
-                    Clear(EDIMgt_LC);
-                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                    EDIErrorCodesSetup_LT.Get();
-                    EDIExportHandler_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(EdiExportDocDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                    EDIExportHandler_PT.Modify();
-                end;
+            Database::"Sales Header":
+                if EDIExportHandler_PT."Source Subtype" = SalesHeader_LT."Document Type"::Order.AsInteger() then
+                    // Errichtung Beleg für VK-Auftrag....
+                    // nur wenn dieser in Status "Freigegeben" ist, wird auch OUT ORDRSP Beleg erstellt....
+                    if SalesHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then
+                        if OUTORDRSPMgt_LC.CheckEDIInfoInSalesOrder(EDIExportHandler_PT, SalesHeader_LT) then begin
+                            OUTORDRSPMgt_LC.CreateORDRSPFromSalesOrder(SalesHeader_LT, EDIExportHandler_PT);
+                            UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                        end
+                        else begin
+                            Clear(EDIMgt_LC);
+                            EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                            EDIErrorCodesSetup_LT.Get();
+                            EDIExportHandler_PT."Has Error" := true;
+                            EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                            EDIExportHandler_PT.Modify();
+                        end;
         end;
     end;
 
     [Scope('OnPrem')]
     procedure CreateExportDocumentForOutPricat(var EDIExportHandler_PT: Record "EDI Export Handler")
     var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         SalesHeader_LT: Record "Sales Header";
         SalesHeaderArchive_LT: Record "Sales Header Archive";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        OUTPRICATMgt_LC: Codeunit "OUT PRICAT Mgt.";
         EDIMgt_LC: Codeunit "EDI Mgt.";
-        SalesQuoteDoesNotExistErr: Label 'Sales Quote %1 does not exist.', Comment = '%1';
+        OUTPRICATMgt_LC: Codeunit "OUT PRICAT Mgt.";
         ArchivedSalesQuoteDoesNotExistErr: Label 'Archived Sales Quote %1 does not exist.', Comment = '%1';
+        SalesQuoteDoesNotExistErr: Label 'Sales Quote %1 does not exist.', Comment = '%1';
     begin
         // BL 09.03.16
         case EDIExportHandler_PT."Source Type" of
@@ -892,360 +889,96 @@ codeunit 5407707 "EDI Export Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreateExportDocumentForOutOrdrsp(var EDIExportHandler_PT: Record "EDI Export Handler")
-    var
-        SalesHeader_LT: Record "Sales Header";
-        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-        OUTORDRSPMgt_LC: Codeunit "OUT ORDRSP Mgt.";
-        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1';
-    begin
-
-        case EDIExportHandler_PT."Source Type" of
-            Database::"Sales Header":
-                if EDIExportHandler_PT."Source Subtype" = SalesHeader_LT."Document Type"::Order.AsInteger() then
-                    // Errichtung Beleg für VK-Auftrag....
-                    // nur wenn dieser in Status "Freigegeben" ist, wird auch OUT ORDRSP Beleg erstellt....
-                    if SalesHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then
-                        if OUTORDRSPMgt_LC.CheckEDIInfoInSalesOrder(EDIExportHandler_PT, SalesHeader_LT) then begin
-                            OUTORDRSPMgt_LC.CreateORDRSPFromSalesOrder(SalesHeader_LT, EDIExportHandler_PT);
-                            UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                        end
-                        else begin
-                            Clear(EDIMgt_LC);
-                            EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                            EDIErrorCodesSetup_LT.Get();
-                            EDIExportHandler_PT."Has Error" := true;
-                            EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                            EDIExportHandler_PT.Modify();
-                        end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure CreateExportDocumentForOutDesadv(var EDIExportHandler_PT: Record "EDI Export Handler")
+    procedure CreateExportDocumentForOutSlsrpt(var EDIExportHandler_PT: Record "EDI Export Handler")
     var
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        ReturnShipmentHeader_LT: Record "Return Shipment Header";
-        OUTDESADVMgt_LC: Codeunit "OUT DESADV Mgt.";
+        EDIExportHeader_LT: Record "EDI Export Header";
         EDIMgt_LC: Codeunit "EDI Mgt.";
-        PurchaseOrderDoesNotExistErr: Label 'Purchase Order %1 does not exist.', Comment = '%1';
-    begin
-        case EDIExportHandler_PT."Source Type" of
-            Database::"Posted Whse. Shipment Header":
-                if PostedWhseShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then
-                    if OUTDESADVMgt_LC.CheckEdiInformationForPostWhseShip(EDIExportHandler_PT, PostedWhseShipmentHeader_LT) then begin
-                        OUTDESADVMgt_LC.CreateDESADVFromPstdWhseShpmt(PostedWhseShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end
-                    else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
-            Database::"Sales Shipment Header":
-                if SalesShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then
-                    if OUTDESADVMgt_LC.CheckEdiInformationForSalesShipment(EDIExportHandler_PT, SalesShipmentHeader_LT) then begin
-                        OUTDESADVMgt_LC.CreateDESADVFromSalesShipment(SalesShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end
-                    else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
-            Database::"Return Shipment Header":
-                if ReturnShipmentHeader_LT.Get(EDIExportHandler_PT."Source No.") then
-                    if OUTDESADVMgt_LC.CheckEdiInformationForReturnShipment(EDIExportHandler_PT, ReturnShipmentHeader_LT) then begin
-                        OUTDESADVMgt_LC.CreateDESADVFromReturnShipment(ReturnShipmentHeader_LT, EDIExportHandler_PT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end
-                    else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure CreateExportDocumentForOutInvoic(var EDIExportHandler_PT: Record "EDI Export Handler")
-    var
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        OUTINVOICMgt_LC: Codeunit "OUT INVOIC Mgt.";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-        DoesNotExistErr: Label '%1 ''%2'' does not exist.', Comment = '%1 %2';
-    begin
-        // BL 09.05.16
-        case EDIExportHandler_PT."Source Type" of
-            Database::"Sales Invoice Header":
-                if SalesInvoiceHeader_LT.Get(EDIExportHandler_PT."Source No.") then
-                    if OUTINVOICMgt_LC.CheckEDIInfoOnSlsInvoice(EDIExportHandler_PT, SalesInvoiceHeader_LT) then begin
-                        OUTINVOICMgt_LC.CreateOUTINVOICFromSlsInvoice(EDIExportHandler_PT, SalesInvoiceHeader_LT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end
-                    else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
-            Database::"Sales Cr.Memo Header":
-                if SalesCrMemoHeader_LT.Get(EDIExportHandler_PT."Source No.") then
-                    if OUTINVOICMgt_LC.CheckEDIInfoOnSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_LT) then begin
-                        OUTINVOICMgt_LC.CreateOUTINVOICFromSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_LT);
-                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
-                    end
-                    else begin
-                        Clear(EDIMgt_LC);
-                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                        EDIErrorCodesSetup_LT.Get();
-                        EDIExportHandler_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(DoesNotExistErr, SalesInvoiceHeader_LT.TableCaption(), EDIExportHandler_PT."Source No."), '');
-                        EDIExportHandler_PT.Modify();
-                    end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure ProcessEntryForExport(var EDIExportHandler_PT: Record "EDI Export Handler")
-    begin
-        // Exportiert für alle Datensätze, die Status = Status::Export haben die Export-Container....
-        // Manueller Aufruf aus der Liste heraus
-
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        // 0. OUT ORDERS
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutOrders(EDIExportHandler_PT);
-
-        // 1. OUT SLSRPT
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT SLSRPT");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutSlsrpt(EDIExportHandler_PT);
-
-        // 2. OUT INVRPT
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutInvrpt(EDIExportHandler_PT);
-
-        // 3. OUT PRICAT
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutPricat(EDIExportHandler_PT);
-
-        // 4. OUT ORDRSP
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutOrdrsp(EDIExportHandler_PT);
-
-        // 5. OUT DESADV
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT DESADV");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutDesadv(EDIExportHandler_PT);
-
-        // 6. OUT INVOIC
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC");
-        if not EDIExportHandler_PT.IsEmpty() then
-            ExportOutInvoic(EDIExportHandler_PT);
-
-        EDIExportHandler_PT.Reset();
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        EDIExportHandler_PT.SetRange("EDI Document Type");
-    end;
-
-    [Scope('OnPrem')]
-    procedure ExportOutOrders(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
-    var
-        OUTORDERSHeader_LT: Record "OUT ORDERS Header";
-        OUTORDERSMgt_LC: Codeunit "OUT ORDERS Mgt.";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-        ExportOutOrdersLbl: Label 'Export OUT ORDERS: ';
-    begin
-        //Exportiert alle Out Orders die zum Export Posten gehören...
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
-            Clear(DialogMgt_GC);
-            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutOrdersLbl);
-            repeat
-                DialogMgt_GC.UpdateDialog(0);
-                OUTORDERSHeader_LT.Reset();
-                OUTORDERSHeader_LT.SetCurrentKey("Export Entry No.");
-                OUTORDERSHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                OUTORDERSHeader_LT.SetRange("File created", false);
-                if OUTORDERSHeader_LT.FindSet() then
-                    repeat
-                        OUTORDERSMgt_LC.AddORDERSToGlobalTempRec(OUTORDERSHeader_LT);
-                    until OUTORDERSHeader_LT.Next() = 0;
-            until EDIExportHandler_PT.Next() = 0;
-            DialogMgt_GC.CloseDialog();
-        end;
-
-        OUTORDERSMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT ORDERS Header"));
-
-        exit(true);
-    end;
-
-    [Scope('OnPrem')]
-    procedure ExportOutSlsrpt(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
-    var
-        OUTSLSRPTHeader_LT: Record "OUT SLSRPT Header";
         OUTSLSRPTMgt_LC: Codeunit "OUT SLSRPT Mgt.";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-        ExportOutSlsrptLbl: Label 'Export OUT SLSRPT: ';
+        EDIExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1';
     begin
-        // Exportiert alle Out Slsrpts, die zum Export Posten gehören...
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT SLSRPT");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
-            Clear(DialogMgt_GC);
-            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutSlsrptLbl);
-            repeat
-                DialogMgt_GC.UpdateDialog(0);
-                OUTSLSRPTHeader_LT.Reset();
-                OUTSLSRPTHeader_LT.SetCurrentKey("Export Entry No.");
-                OUTSLSRPTHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                OUTSLSRPTHeader_LT.SetRange("File created", false);
-                if OUTSLSRPTHeader_LT.FindSet() then
-                    repeat
-                        OUTSLSRPTMgt_LC.AddSLSRPTToGlobalTempRec(OUTSLSRPTHeader_LT);
-                    until OUTSLSRPTHeader_LT.Next() = 0;
-            until EDIExportHandler_PT.Next() = 0;
+        // Erstellt die Export-Container für T EDI Export Entry (OUT SLSRPT)
+
+        case EDIExportHandler_PT."Source Type" of
+            Database::"EDI Export Header":
+                if EDIExportHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
+                    Clear(OUTSLSRPTMgt_LC);
+                    if OUTSLSRPTMgt_LC.CheckEDIInformation(EDIExportHandler_PT, EDIExportHeader_LT) then begin
+                        OUTSLSRPTMgt_LC.CreateSLSRPTFromEDISlsrptExport(EDIExportHeader_LT, EDIExportHandler_PT);
+                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                    end;
+                end else begin
+                    Clear(EDIMgt_LC);
+                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                    EDIErrorCodesSetup_LT.Get();
+                    EDIExportHandler_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(EDIExportDocDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                    EDIExportHandler_PT.Modify();
+                end;
         end;
-
-        OUTSLSRPTMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT SLSRPT Header"));
-
-        exit(true);
     end;
 
     [Scope('OnPrem')]
-    procedure ExportOutInvrpt(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    procedure DeleteEntriesStatusCreate(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer)
     var
-        OUTINVRPTHeader_LT: Record "OUT INVRPT Header";
-        OUTINVRPTMgt_LC: Codeunit "OUT INVRPT Mgt.";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-        ExportOutInvrptLbl: Label 'Export OUT INVRPT: ';
+        EDIExportHandler_LT: Record "EDI Export Handler";
     begin
-        // Exportiert alle Out Invrpts, die zum Export Posten gehören...
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
-            Clear(DialogMgt_GC);
-            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutInvrptLbl);
-            repeat
-                DialogMgt_GC.UpdateDialog(0);
-                OUTINVRPTHeader_LT.Reset();
-                OUTINVRPTHeader_LT.SetCurrentKey("Export Entry No.");
-                OUTINVRPTHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                OUTINVRPTHeader_LT.SetRange("File created", false);
-                if OUTINVRPTHeader_LT.FindSet() then
-                    repeat
-                        OUTINVRPTMgt_LC.AddINVRPTToGlobalTempRec(OUTINVRPTHeader_LT);
-                    until OUTINVRPTHeader_LT.Next() = 0;
-            until EDIExportHandler_PT.Next() = 0;
-            DialogMgt_GC.CloseDialog();
+        // Alle Export Einträge vom Status erstellen löschen lassen für input parameter...
+
+        EDIExportHandler_LT.Reset();
+        EDIExportHandler_LT.SetCurrentKey("Source No.", "Source Type", "Source Subtype");
+        EDIExportHandler_LT.SetRange("EDI Document Type", EDIDocumentType_P);
+        EDIExportHandler_LT.SetRange("Source Type", SourceType_P);
+        EDIExportHandler_LT.SetRange("Source Subtype", SourceSubtype_P);
+        EDIExportHandler_LT.SetRange("Source No.", SourceNo_P);
+        EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
+        if not EDIExportHandler_LT.IsEmpty() then
+            EDIExportHandler_LT.DeleteAll();
+    end;
+
+
+    procedure EDIExportAfterSalesPost_FN(var SalesHeader_PT: Record "Sales Header"; SalesShptHdrNo_P: Code[20]; SalesInvHdrNo_P: Code[20]; SalesCrMemoHdrNo_P: Code[20])
+    var
+        EDIExportHandler_LT: Record "EDI Export Handler";
+        EDIExportMgt_LT: Codeunit "EDI Export Mgt.";
+    begin
+        // beterna SKe 07.05.2019
+        // EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
+        // BEDAV CZ 20.04.16 ...
+        if (SalesShptHdrNo_P <> '') and not SalesHeader_PT.Invoice then    // Nicht bei Buchung VK-Rechnung/VK-Gutschrift
+            EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
+        // ... BEDAV CZ 20.04.16
+
+        // BEDAV BL 20.05.2016 ...
+        if not SalesHeader_PT."Transfer Customer" then begin
+            if SalesHeader_PT.Invoice and (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Order, SalesHeader_PT."Document Type"::Invoice]) then
+                EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Invoice Header", 0, SalesInvHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
+            if SalesHeader_PT.Invoice and (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::"Return Order", SalesHeader_PT."Document Type"::"Credit Memo"]) then
+                EDIExportMgt_LT.CreateEdiExportHandlerEntry(Database::"Sales Cr.Memo Header", 0, SalesCrMemoHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
         end;
-
-        OUTINVRPTMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT INVRPT Header"));
-
-        exit(true);
+        // ...BEDAV BL 20.05.2016
     end;
 
     [Scope('OnPrem')]
-    procedure ExportOutPricat(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    procedure EDIExportReturnShipment(PurchaseHeader_PT: Record "Purchase Header"; RetShptHdrNo_P: Code[20])
     var
-        OUTPRICATHeader_LT: Record "OUT PRICAT Header";
-        OUTPRICATMgt_LC: Codeunit "OUT PRICAT Mgt.";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-        ExportOutPricatLbl: Label 'Export OUT PRICAT: ';
+        EDIExportHandler_LT: Record "EDI Export Handler";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
     begin
-        //Exportiert alle Out Pricat die zum Export Posten gehören...
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
-            Clear(DialogMgt_GC);
-            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutPricatLbl);
-            repeat
-                DialogMgt_GC.UpdateDialog(0);
-                OUTPRICATHeader_LT.Reset();
-                OUTPRICATHeader_LT.SetCurrentKey("Export Entry No.");
-                OUTPRICATHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                OUTPRICATHeader_LT.SetRange("File created", false);
-                if OUTPRICATHeader_LT.FindSet() then
-                    repeat
-                        OUTPRICATMgt_LC.AddPRICATToGlobalTempRec(OUTPRICATHeader_LT);
-                    until OUTPRICATHeader_LT.Next() = 0;
-
-            until EDIExportHandler_PT.Next() = 0;
-            DialogMgt_GC.CloseDialog();
-        end;
-
-        OUTPRICATMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT PRICAT Header"));
-
-        exit(true);
-    end;
-
-    [Scope('OnPrem')]
-    procedure ExportOutOrdrsp(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
-    var
-        OUTORDRSPHeader_LT: Record "OUT ORDRSP Header";
-        OUTORDRSPMgt_LC: Codeunit "OUT ORDRSP Mgt.";
-        EDIMgt_LC: Codeunit "EDI Mgt.";
-        ExportOutOrdrspLbl: Label 'Export OUT ORDRSP: ';
-    begin
-        //Exportiert alle Out ORDRSP die zum Export Posten gehören...
-        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
-        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
-        if EDIExportHandler_PT.FindSet(true, false) then begin
-            Clear(DialogMgt_GC);
-            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutOrdrspLbl);
-            repeat
-                DialogMgt_GC.UpdateDialog(0);
-                OUTORDRSPHeader_LT.Reset();
-                OUTORDRSPHeader_LT.SetCurrentKey("Export Entry No.");
-                OUTORDRSPHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
-                OUTORDRSPHeader_LT.SetRange("File created", false);
-                if OUTORDRSPHeader_LT.FindSet() then
-                    repeat
-                        OUTORDRSPMgt_LC.AddORDRSPToGlobalTempRec(OUTORDRSPHeader_LT);
-                    until OUTORDRSPHeader_LT.Next() = 0;
-            until EDIExportHandler_PT.Next() = 0;
-            DialogMgt_GC.CloseDialog();
-        end;
-
-        OUTORDRSPMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT ORDRSP Header"));
-
-        exit(true);
+        // EDI Export OUT DESADV
+        if (RetShptHdrNo_P <> '') and
+           not PurchaseHeader_PT.Invoice
+        then
+            EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Return Shipment Header", 0, RetShptHdrNo_P, EDIExportHandler_LT."EDI Document Type"::"OUT DESADV", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, false, 0);
     end;
 
     [Scope('OnPrem')]
     procedure ExportOutDesadv(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
     var
         OUTDESADVHeader_LT: Record "OUT DESADV Header";
-        OUTDESADVMgt_LC: Codeunit "OUT DESADV Mgt.";
         EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTDESADVMgt_LC: Codeunit "OUT DESADV Mgt.";
         ExportOutDesadvLbl: Label 'Export OUT DESADV: ';
     begin
         //Exportiert alle Out DESADV die zum Export Posten gehören...
@@ -1277,8 +1010,8 @@ codeunit 5407707 "EDI Export Mgt."
     procedure ExportOutInvoic(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
     var
         OUTINVOICHeader_LT: Record "OUT INVOIC Header";
-        OUTINVOICMgt_LC: Codeunit "OUT INVOIC Mgt.";
         EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTINVOICMgt_LC: Codeunit "OUT INVOIC Mgt.";
         ExportOutInvoicLbl: Label 'Export OUT INVOIC: ';
     begin
         //Exportiert alle Out Invoic die zum Export Posten gehören...
@@ -1307,50 +1040,180 @@ codeunit 5407707 "EDI Export Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure DeleteEntriesStatusCreate(SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; EDIDocumentType_P: Integer)
+    procedure ExportOutInvrpt(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
     var
-        EDIExportHandler_LT: Record "EDI Export Handler";
+        OUTINVRPTHeader_LT: Record "OUT INVRPT Header";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTINVRPTMgt_LC: Codeunit "OUT INVRPT Mgt.";
+        ExportOutInvrptLbl: Label 'Export OUT INVRPT: ';
     begin
-        // Alle Export Einträge vom Status erstellen löschen lassen für input parameter...
-
-        EDIExportHandler_LT.Reset();
-        EDIExportHandler_LT.SetCurrentKey("Source No.", "Source Type", "Source Subtype");
-        EDIExportHandler_LT.SetRange("EDI Document Type", EDIDocumentType_P);
-        EDIExportHandler_LT.SetRange("Source Type", SourceType_P);
-        EDIExportHandler_LT.SetRange("Source Subtype", SourceSubtype_P);
-        EDIExportHandler_LT.SetRange("Source No.", SourceNo_P);
-        EDIExportHandler_LT.SetRange(Status, EDIExportHandler_LT.Status::Create);
-        if not EDIExportHandler_LT.IsEmpty() then
-            EDIExportHandler_LT.DeleteAll();
-    end;
-
-    [Scope('OnPrem')]
-    procedure UpdateStatusEdiExportHandler(EntryNo_P: Integer; Status_P: Option " ",Create,Export,Processed)
-    var
-        EDIExportHandler_LT: Record "EDI Export Handler";
-    begin
-        if EDIExportHandler_LT.Get(EntryNo_P) then begin
-            EDIExportHandler_LT.Status := Status_P;
-            EDIExportHandler_LT.Modify();
+        // Exportiert alle Out Invrpts, die zum Export Posten gehören...
+        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT");
+        if EDIExportHandler_PT.FindSet(true, false) then begin
+            Clear(DialogMgt_GC);
+            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutInvrptLbl);
+            repeat
+                DialogMgt_GC.UpdateDialog(0);
+                OUTINVRPTHeader_LT.Reset();
+                OUTINVRPTHeader_LT.SetCurrentKey("Export Entry No.");
+                OUTINVRPTHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
+                OUTINVRPTHeader_LT.SetRange("File created", false);
+                if OUTINVRPTHeader_LT.FindSet() then
+                    repeat
+                        OUTINVRPTMgt_LC.AddINVRPTToGlobalTempRec(OUTINVRPTHeader_LT);
+                    until OUTINVRPTHeader_LT.Next() = 0;
+            until EDIExportHandler_PT.Next() = 0;
+            DialogMgt_GC.CloseDialog();
         end;
+
+        OUTINVRPTMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT INVRPT Header"));
+
+        exit(true);
     end;
 
     [Scope('OnPrem')]
-    procedure SetHideDialog(HideDialog_P: Boolean)
+    procedure ExportOutOrders(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    var
+        OUTORDERSHeader_LT: Record "OUT ORDERS Header";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTORDERSMgt_LC: Codeunit "OUT ORDERS Mgt.";
+        ExportOutOrdersLbl: Label 'Export OUT ORDERS: ';
     begin
-        HideDialog_G := HideDialog_P;
+        //Exportiert alle Out Orders die zum Export Posten gehören...
+        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS");
+        if EDIExportHandler_PT.FindSet(true, false) then begin
+            Clear(DialogMgt_GC);
+            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutOrdersLbl);
+            repeat
+                DialogMgt_GC.UpdateDialog(0);
+                OUTORDERSHeader_LT.Reset();
+                OUTORDERSHeader_LT.SetCurrentKey("Export Entry No.");
+                OUTORDERSHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
+                OUTORDERSHeader_LT.SetRange("File created", false);
+                if OUTORDERSHeader_LT.FindSet() then
+                    repeat
+                        OUTORDERSMgt_LC.AddORDERSToGlobalTempRec(OUTORDERSHeader_LT);
+                    until OUTORDERSHeader_LT.Next() = 0;
+            until EDIExportHandler_PT.Next() = 0;
+            DialogMgt_GC.CloseDialog();
+        end;
+
+        OUTORDERSMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT ORDERS Header"));
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ExportOutOrdrsp(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    var
+        OUTORDRSPHeader_LT: Record "OUT ORDRSP Header";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTORDRSPMgt_LC: Codeunit "OUT ORDRSP Mgt.";
+        ExportOutOrdrspLbl: Label 'Export OUT ORDRSP: ';
+    begin
+        //Exportiert alle Out ORDRSP die zum Export Posten gehören...
+        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
+        if EDIExportHandler_PT.FindSet(true, false) then begin
+            Clear(DialogMgt_GC);
+            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutOrdrspLbl);
+            repeat
+                DialogMgt_GC.UpdateDialog(0);
+                OUTORDRSPHeader_LT.Reset();
+                OUTORDRSPHeader_LT.SetCurrentKey("Export Entry No.");
+                OUTORDRSPHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
+                OUTORDRSPHeader_LT.SetRange("File created", false);
+                if OUTORDRSPHeader_LT.FindSet() then
+                    repeat
+                        OUTORDRSPMgt_LC.AddORDRSPToGlobalTempRec(OUTORDRSPHeader_LT);
+                    until OUTORDRSPHeader_LT.Next() = 0;
+            until EDIExportHandler_PT.Next() = 0;
+            DialogMgt_GC.CloseDialog();
+        end;
+
+        OUTORDRSPMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT ORDRSP Header"));
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ExportOutPricat(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    var
+        OUTPRICATHeader_LT: Record "OUT PRICAT Header";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTPRICATMgt_LC: Codeunit "OUT PRICAT Mgt.";
+        ExportOutPricatLbl: Label 'Export OUT PRICAT: ';
+    begin
+        //Exportiert alle Out Pricat die zum Export Posten gehören...
+        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
+        if EDIExportHandler_PT.FindSet(true, false) then begin
+            Clear(DialogMgt_GC);
+            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutPricatLbl);
+            repeat
+                DialogMgt_GC.UpdateDialog(0);
+                OUTPRICATHeader_LT.Reset();
+                OUTPRICATHeader_LT.SetCurrentKey("Export Entry No.");
+                OUTPRICATHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
+                OUTPRICATHeader_LT.SetRange("File created", false);
+                if OUTPRICATHeader_LT.FindSet() then
+                    repeat
+                        OUTPRICATMgt_LC.AddPRICATToGlobalTempRec(OUTPRICATHeader_LT);
+                    until OUTPRICATHeader_LT.Next() = 0;
+
+            until EDIExportHandler_PT.Next() = 0;
+            DialogMgt_GC.CloseDialog();
+        end;
+
+        OUTPRICATMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT PRICAT Header"));
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ExportOutSlsrpt(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
+    var
+        OUTSLSRPTHeader_LT: Record "OUT SLSRPT Header";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTSLSRPTMgt_LC: Codeunit "OUT SLSRPT Mgt.";
+        ExportOutSlsrptLbl: Label 'Export OUT SLSRPT: ';
+    begin
+        // Exportiert alle Out Slsrpts, die zum Export Posten gehören...
+        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT SLSRPT");
+        if EDIExportHandler_PT.FindSet(true, false) then begin
+            Clear(DialogMgt_GC);
+            DialogMgt_GC.OpenDialog(EDIExportHandler_PT.Count(), ExportOutSlsrptLbl);
+            repeat
+                DialogMgt_GC.UpdateDialog(0);
+                OUTSLSRPTHeader_LT.Reset();
+                OUTSLSRPTHeader_LT.SetCurrentKey("Export Entry No.");
+                OUTSLSRPTHeader_LT.SetRange("Export Entry No.", EDIExportHandler_PT."Entry No.");
+                OUTSLSRPTHeader_LT.SetRange("File created", false);
+                if OUTSLSRPTHeader_LT.FindSet() then
+                    repeat
+                        OUTSLSRPTMgt_LC.AddSLSRPTToGlobalTempRec(OUTSLSRPTHeader_LT);
+                    until OUTSLSRPTHeader_LT.Next() = 0;
+            until EDIExportHandler_PT.Next() = 0;
+        end;
+
+        OUTSLSRPTMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"OUT SLSRPT Header"));
+
+        exit(true);
     end;
 
     [Scope('OnPrem')]
     procedure OpenDocuments(EDIExportHandler_PT: Record "EDI Export Handler")
     var
-        OUTORDERSHeader_LT: Record "OUT ORDERS Header";
-        OUTSLSRPTHeader_LT: Record "OUT SLSRPT Header";
-        OUTINVRPTHeader_LT: Record "OUT INVRPT Header";
-        OUTPRICATHeader_LT: Record "OUT PRICAT Header";
-        OUTORDRSPHeader_LT: Record "OUT ORDRSP Header";
         OUTDESADVHeader_LT: Record "OUT DESADV Header";
         OUTINVOICHeader_LT: Record "OUT INVOIC Header";
+        OUTINVRPTHeader_LT: Record "OUT INVRPT Header";
+        OUTORDERSHeader_LT: Record "OUT ORDERS Header";
+        OUTORDRSPHeader_LT: Record "OUT ORDRSP Header";
+        OUTPRICATHeader_LT: Record "OUT PRICAT Header";
+        OUTSLSRPTHeader_LT: Record "OUT SLSRPT Header";
         NoDocumentsMsg: Label 'No Documents.';
     begin
         if EDIExportHandler_PT.Status = EDIExportHandler_PT.Status::Create then
@@ -1412,17 +1275,17 @@ codeunit 5407707 "EDI Export Mgt."
     [Scope('OnPrem')]
     procedure OpenSourceDocument(EDIExportHandler_PT: Record "EDI Export Handler")
     var
-        PurchaseHeader_LT: Record "Purchase Header";
         EDIExportHeader_LT: Record "EDI Export Header";
-        SalesHeader_LT: Record "Sales Header";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        PurchaseHeader_LT: Record "Purchase Header";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesHeader_LT: Record "Sales Header";
         SalesHeaderArchive_LT: Record "Sales Header Archive";
-        FashionPurchaseOrder_LP: Page "Purchase Order";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
         EDIExport_LP: Page "EDI Export";
+        FashionPurchaseOrder_LP: Page "Purchase Order";
     begin
         case EDIExportHandler_PT."EDI Document Type" of
             EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS":
@@ -1525,6 +1388,255 @@ codeunit 5407707 "EDI Export Mgt."
                             if not SalesCrMemoHeader_LT.IsEmpty() then
                                 Page.Run(0, SalesCrMemoHeader_LT);
                         end;
+                end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ProcessEntryForCreation(var EDIExportHandler_PT: Record "EDI Export Handler")
+    begin
+        case EDIExportHandler_PT."EDI Document Type" of
+            EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS":
+                CreateExportDocumentForOutOrders(EDIExportHandler_PT);
+            EDIExportHandler_PT."EDI Document Type"::"OUT SLSRPT":
+                CreateExportDocumentForOutSlsrpt(EDIExportHandler_PT);
+            EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT":
+                CreateExportDocumentForOutInvrpt(EDIExportHandler_PT);
+            EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT":
+                CreateExportDocumentForOutPricat(EDIExportHandler_PT);
+            EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP":
+                CreateExportDocumentForOutOrdrsp(EDIExportHandler_PT);
+            EDIExportHandler_PT."EDI Document Type"::"OUT DESADV":
+                CreateExportDocumentForOutDesadv(EDIExportHandler_PT);
+            EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC":
+                CreateExportDocumentForOutInvoic(EDIExportHandler_PT);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ProcessEntryForExport(var EDIExportHandler_PT: Record "EDI Export Handler")
+    begin
+        // Exportiert für alle Datensätze, die Status = Status::Export haben die Export-Container....
+        // Manueller Aufruf aus der Liste heraus
+
+        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
+        // 0. OUT ORDERS
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDERS");
+        if not EDIExportHandler_PT.IsEmpty() then
+            ExportOutOrders(EDIExportHandler_PT);
+
+        // 1. OUT SLSRPT
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT SLSRPT");
+        if not EDIExportHandler_PT.IsEmpty() then
+            ExportOutSlsrpt(EDIExportHandler_PT);
+
+        // 2. OUT INVRPT
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVRPT");
+        if not EDIExportHandler_PT.IsEmpty() then
+            ExportOutInvrpt(EDIExportHandler_PT);
+
+        // 3. OUT PRICAT
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT PRICAT");
+        if not EDIExportHandler_PT.IsEmpty() then
+            ExportOutPricat(EDIExportHandler_PT);
+
+        // 4. OUT ORDRSP
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT ORDRSP");
+        if not EDIExportHandler_PT.IsEmpty() then
+            ExportOutOrdrsp(EDIExportHandler_PT);
+
+        // 5. OUT DESADV
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT DESADV");
+        if not EDIExportHandler_PT.IsEmpty() then
+            ExportOutDesadv(EDIExportHandler_PT);
+
+        // 6. OUT INVOIC
+        EDIExportHandler_PT.SetRange("EDI Document Type", EDIExportHandler_PT."EDI Document Type"::"OUT INVOIC");
+        if not EDIExportHandler_PT.IsEmpty() then
+            ExportOutInvoic(EDIExportHandler_PT);
+
+        EDIExportHandler_PT.Reset();
+        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
+        EDIExportHandler_PT.SetRange("EDI Document Type");
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetHideDialog(HideDialog_P: Boolean)
+    begin
+        HideDialog_G := HideDialog_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartCalcEntries(var EDIExportHandler_PT: Record "EDI Export Handler")
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        EDIExportHandler_LT: Record "EDI Export Handler";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        //Erstellt für alle Datensätze, die Status = Status::Create haben, die Export-Container....
+
+        if EDIExportHandler_PT.FindSet(true, false) then
+            repeat
+                // Verarbeitung enthält ein Commit!
+                Clear(EDIMgt_LC);
+                if not EDIMgt_LC.StartEdiProcessMgt(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.", false, true) then begin
+                    EDIErrorCodesSetup_LT.Get();
+
+
+                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                      EDIErrorCodesSetup_LT."Default Error Code", GetLastErrorText(), '');
+
+                    EDIExportHandler_LT.Get(EDIExportHandler_PT."Entry No.");
+                    EDIExportHandler_LT."Has Error" := true;
+                    EDIExportHandler_LT.Modify();
+                end;
+            until EDIExportHandler_PT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartCalcEntriesForCreate(var EDIExportHandler_PT: Record "EDI Export Handler")
+    var
+        EDIExportHandler_LT: Record "EDI Export Handler";
+    begin
+        EDIExportHandler_PT.SetRange(Status, EDIExportHandler_LT.Status::Create);
+        StartCalcEntries(EDIExportHandler_PT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartCalcEntriesForExport()
+    var
+        EDIEventJournal_LT: Record "EDI Event Journal";
+        EDISetup_LT: Record "EDI Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        // Funktion für NAS-Aufruf CU
+
+        EDISetup_LT.Get();
+
+        // 0. OUT ORDERS
+        if EDISetup_LT."OUT ORDERS Immediately Export" then begin
+            Clear(EDIMgt_LC);
+            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT ORDERS Header", '', 0, false, HideDialog_G) then begin
+                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT ORDERS");
+            end;
+        end;
+
+        // 1. OUT SLSRPT
+        if EDISetup_LT."OUT SLSRPT Immediately Export" then begin
+            Clear(EDIMgt_LC);
+            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT SLSRPT Header", '', 0, false, HideDialog_G) then begin
+                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT SLSRPT");
+            end;
+        end;
+
+        // 2. OUT INVRPT
+        if EDISetup_LT."OUT INVRPT Immediately Export" then begin
+            Clear(EDIMgt_LC);
+            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT INVRPT Header", '', 0, false, HideDialog_G) then begin
+                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT INVRPT");
+            end;
+        end;
+
+        // 3. OUT PRICAT
+        if EDISetup_LT."OUT PRICAT Immediately Export" then begin
+            Clear(EDIMgt_LC);
+            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT PRICAT Header", '', 0, false, HideDialog_G) then begin
+                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT PRICAT");
+            end;
+        end;
+
+        // 4. OUT ORDRSP
+        if EDISetup_LT."OUT ORDRSP Immediately Export" then begin
+            Clear(EDIMgt_LC);
+            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT ORDRSP Header", '', 0, false, HideDialog_G) then begin
+                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT ORDRSP");
+            end;
+        end;
+
+        // 5. OUT DESADV
+        if EDISetup_LT."OUT DESADV Immediately Export" then begin
+            Clear(EDIMgt_LC);
+            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT DESADV Header", '', 0, false, HideDialog_G) then begin
+                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT DESADV");
+            end;
+        end;
+
+        // 6. OUT INVOIC
+        if EDISetup_LT."OUT INVOIC Immediately Export" then begin
+            Clear(EDIMgt_LC);
+            if not EDIMgt_LC.StartEdiProcessMgt(Database::"OUT INVOIC Header", '', 0, false, HideDialog_G) then begin
+                EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT INVOIC");
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateEDIExportEntryForCrMemo(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line")
+    var
+        EDIExportEntry_LT: Record "EDI Export Entry";
+        ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
+    begin
+        // beterna SKe 08.05.2019
+        // EDI Exportposten aktualisieren bei Buchung der Einkaufsgutschrift
+        if PurchCrMemoLine_PT."Source Type" = Database::"EDI Export Entry" then begin
+            EDIExportEntry_LT.LockTable();
+            if EDIExportEntry_LT.Get(PurchCrMemoLine_PT."Source Entry No.") then begin
+                EDIExportEntry_LT.Invoiced := true;
+                // beterna CLI 12.05.2020 #1254...
+                // statt: EDIExportEntry_LT."Cost Amount (Actual)" := EDIExportEntry_LT.Quantity * PurchCrMemoLine_PT."Line Amount";
+                EDIExportEntry_LT."Cost Amount (Actual)" := PurchCrMemoLine_PT."Line Amount";
+                // ...beterna CLI 12.05.2020
+                ConsignmentMgt_LC.UpdateCostAmountActual(EDIExportEntry_LT);
+                EDIExportEntry_LT.Modify();
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateStatusEdiExportHandler(EntryNo_P: Integer; Status_P: Option " ",Create,Export,Processed)
+    var
+        EDIExportHandler_LT: Record "EDI Export Handler";
+    begin
+        if EDIExportHandler_LT.Get(EntryNo_P) then begin
+            EDIExportHandler_LT.Status := Status_P;
+            EDIExportHandler_LT.Modify();
+        end;
+    end;
+
+    local procedure CreateExportDocumentForOutInvrpt(var EDIExportHandler_PT: Record "EDI Export Handler")
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        EDIExportHeader_LT: Record "EDI Export Header";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        OUTINVRPTMgt_LC: Codeunit "OUT INVRPT Mgt.";
+        EdiExportDocDoesNotExistErr: Label 'EDI Export-Doc. %1 does not exist.', Comment = '%1';
+    begin
+        // Erstellt die Export-Container für T 71574
+
+        case EDIExportHandler_PT."Source Type" of
+            Database::"EDI Export Header":
+                if EDIExportHeader_LT.Get(EDIExportHandler_PT."Source No.") then begin
+                    Clear(OUTINVRPTMgt_LC);
+                    if OUTINVRPTMgt_LC.CheckEDIInformation(EDIExportHandler_PT, EDIExportHeader_LT) then begin
+                        OUTINVRPTMgt_LC.CreateINVRPTFromEDIExport(EDIExportHeader_LT, EDIExportHandler_PT);
+                        UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
+                    end;
+                end else begin
+                    Clear(EDIMgt_LC);
+                    EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                    EDIErrorCodesSetup_LT.Get();
+                    EDIExportHandler_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(EdiExportDocDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                    EDIExportHandler_PT.Modify();
                 end;
         end;
     end;

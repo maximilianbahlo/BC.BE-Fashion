@@ -1,11 +1,8 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 99000772 "Production BOM Line".
+/// </summary>
 codeunit 5079219 T_99000772_ProdBOMLine_EH
 {
-    // beterna KWE 03.01.2020 - angelegt
-
-    trigger OnRun()
-    begin
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
