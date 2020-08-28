@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5876 "Phys. Invt. Order Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232613 T_5876_PhysInvtOrderLine_EH
 {
@@ -8,8 +9,8 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
     begin
-        // beterna CLI 19.08.19
-        PhysInvtOrderLineFunct_LC.OnAfterValidateItemNo_FN(Rec);
+        // [cronus-object-functions]
+        PhysInvtOrderLineFunct_LC.OnAfterValidateItemNo(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
@@ -17,8 +18,8 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
     begin
-        // beterna CLI 19.08.19
-        PhysInvtOrderLineFunct_LC.OnAfterValidateVariantCode_FN(Rec);
+        // [cronus-object-functions]
+        PhysInvtOrderLineFunct_LC.OnAfterValidateVariantCode(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Location Code', false, false)]
@@ -26,8 +27,8 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
     begin
-        // beterna CLI 19.08.19
-        PhysInvtOrderLineFunct_LC.OnAfterValidateLocationCode_FN(Rec);
+        // [cronus-object-functions]
+        PhysInvtOrderLineFunct_LC.OnAfterValidateLocationCode(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Unit Cost', false, false)]
@@ -35,8 +36,8 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
     begin
-        // beterna CLI 19.08.19
-        PhysInvtOrderLineFunct_LC.OnAfterValidateUnitCost_FN(Rec);
+        // [cronus-object-functions] Calculate "Cost Amount".
+        PhysInvtOrderLineFunct_LC.CalcCostAmount_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Pos. Qty. (Base)', false, false)]
@@ -44,8 +45,8 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
     begin
-        // beterna CLI 21.08.19
-        PhysInvtOrderLineFunct_LC.OnAfterValidatePosQtyBase_FN(Rec);
+        // [cronus-object-functions] Calculate "Cost Amount".
+        PhysInvtOrderLineFunct_LC.CalcCostAmount_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterValidateEvent', 'Neg. Qty. (Base)', false, false)]
@@ -53,8 +54,8 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
     begin
-        // beterna CLI 21.08.19
-        PhysInvtOrderLineFunct_LC.OnAfterValidatePosQtyBase_FN(Rec);
+        // [cronus-object-functions] Calculate "Cost Amount".
+        PhysInvtOrderLineFunct_LC.CalcCostAmount_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", 'OnAfterCreateDimTableIDs', '', false, false)]
@@ -62,7 +63,7 @@ codeunit 5232613 T_5876_PhysInvtOrderLine_EH
     var
         PhysInvtOrderLineFunct_LC: Codeunit "Phys. Invt. Order Line Funct.";
     begin
-        // beterna KWE 05.09.2019
+        // [cronus-object-functions]
         PhysInvtOrderLineFunct_LC.OnAfterCreateDimTableIDs(PhysInvtOrderLine, CurrentFieldID, TableID, No);
     end;
 }

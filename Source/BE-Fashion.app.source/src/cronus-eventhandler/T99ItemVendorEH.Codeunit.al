@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 99 "Item Vendor".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407647 T_99_ItemVendor_EH
 {
@@ -8,9 +9,8 @@ codeunit 5407647 T_99_ItemVendor_EH
     var
         ItemVendorFunctions_LC: Codeunit "Item Vendor Functions";
     begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB99 Vendor Item No. - OnValidate().
-        ItemVendorFunctions_LC.SetItemVendor_FN(Rec);
+        // [cronus-object-functions] Convert item vendor no. to uppercase.
+        ItemVendorFunctions_LC.SetItemVendorToUpperCase(Rec);
     end;
 }
 

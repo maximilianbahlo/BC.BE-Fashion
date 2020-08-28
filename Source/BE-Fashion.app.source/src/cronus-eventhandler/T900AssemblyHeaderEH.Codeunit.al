@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 900 "Assembly Header".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232643 T_900_AssemblyHeader_EH
 {
@@ -8,8 +9,8 @@ codeunit 5232643 T_900_AssemblyHeader_EH
     var
         AssemblyHeaderFunctions_LC: Codeunit "Assembly Header Functions";
     begin
-        // beterna KWE 23.08.2019
-        AssemblyHeaderFunctions_LC.OnAfterValidateQuantity_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        AssemblyHeaderFunctions_LC.CallUpdateUnitCost(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Assembly Header", 'OnAfterValidateEvent', 'Variant Code', false, false)]
@@ -17,8 +18,11 @@ codeunit 5232643 T_900_AssemblyHeader_EH
     var
         AssemblyHeaderFunctions_LC: Codeunit "Assembly Header Functions";
     begin
-        // beterna KWE 23.08.2019
-        AssemblyHeaderFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        AssemblyHeaderFunctions_LC.VerifyFashionAttributes_FN(Rec, Rec.FieldNo(Rec."Variant Code"));
+
+        // [cronus-object-functions]
+        AssemblyHeaderFunctions_LC.CallUpdateUnitCost(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Assembly Header", 'OnBeforeReplaceLinesFromBOM', '', false, false)]
@@ -26,7 +30,7 @@ codeunit 5232643 T_900_AssemblyHeader_EH
     var
         AssemblyHeaderFunctions_LC: Codeunit "Assembly Header Functions";
     begin
-        // beterna KWE 02.09.2019
+        // [cronus-object-functions] Replaces ReplaceLinesFromBOM.
         AssemblyHeaderFunctions_LC.OnBeforeReplaceLinesFromBOM_FN(AssemblyHeader, xAssemblyHeader, ReturnValue, IsHandled);
     end;
 
@@ -35,7 +39,7 @@ codeunit 5232643 T_900_AssemblyHeader_EH
     var
         AssemblyHeaderFunctions_LC: Codeunit "Assembly Header Functions";
     begin
-        // beterna KWE 02.09.2019
+        // [cronus-object-functions] 
         AssemblyHeaderFunctions_LC.OnValidateVariantCodeOnBeforeValidateDates_FN(AssemblyHeader, IsHandled);
     end;
 
@@ -44,7 +48,7 @@ codeunit 5232643 T_900_AssemblyHeader_EH
     var
         AssemblyHeaderFunctions_LC: Codeunit "Assembly Header Functions";
     begin
-        // beterna KWE 02.09.2019
+        // [cronus-object-functions]
         AssemblyHeaderFunctions_LC.OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN(AssemblyHeader, xAssemblyHeader, CurrentFieldNo, CurrentFieldNum, IsHandled);
     end;
 
@@ -53,7 +57,7 @@ codeunit 5232643 T_900_AssemblyHeader_EH
     var
         AssemblyHeaderFunctions_LC: Codeunit "Assembly Header Functions";
     begin
-        // beterna KWE 03.09.2019
+        // [cronus-object-functions]
         AssemblyHeaderFunctions_LC.OnValidateItemNoOnBeforeValidateDates_FN(AssemblyHeader, IsHandled);
     end;
 
@@ -62,7 +66,7 @@ codeunit 5232643 T_900_AssemblyHeader_EH
     var
         AssemblyHeaderFunctions_LC: Codeunit "Assembly Header Functions";
     begin
-        // beterna KWE 03.09.2019
+        // [cronus-object-functions]
         AssemblyHeaderFunctions_LC.OnValidateItemNoOnAfterGetDefaultBin_FN(AssemblyHeader, Item);
     end;
 }

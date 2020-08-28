@@ -8,7 +8,7 @@ codeunit 5232559 "Warranty Ledger Entry Function"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeValidateVendorItemNo_FN(var WarrantyLedgerEntry_PT: Record "Warranty Ledger Entry")
+    procedure SetVendorItemNoToUppercase(var WarrantyLedgerEntry_PT: Record "Warranty Ledger Entry")
     begin
         // beterna CLI 16.08.19 aus TAB5908 "Warranty Ledger Entry" Fkt. "Vendor Item No. - OnValidate"
         WarrantyLedgerEntry_PT."Vendor Item No." := UpperCase(WarrantyLedgerEntry_PT."Vendor Item No.");

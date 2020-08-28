@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5908 "Warranty Ledger Entry".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232607 T_5908_WarrantyLedgerEntry_EH
 {
@@ -8,8 +9,8 @@ codeunit 5232607 T_5908_WarrantyLedgerEntry_EH
     var
         WarrantyLedgerEntryFunction_LC: Codeunit "Warranty Ledger Entry Function";
     begin
-        // beterna CLI 16.08.19
-        WarrantyLedgerEntryFunction_LC.OnBeforeValidateVendorItemNo_FN(Rec);
+        // [cronus-object-functions]
+        WarrantyLedgerEntryFunction_LC.SetVendorItemNoToUppercase(Rec);
     end;
 }
 

@@ -88,7 +88,7 @@ codeunit 5138707 "Requisition Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopyFromItem(var RequisitionLine_PT: Record "Requisition Line"; Item_PT: Record Item)
+    procedure FillFNFieldsOnRequLineFromItem(var RequisitionLine_PT: Record "Requisition Line"; Item_PT: Record Item)
     var
         SizeRunsAssigned_LT: Record "Size Runs Assigned";
         ColoursAssigned_LT: Record "Colours Assigned";
@@ -109,7 +109,7 @@ codeunit 5138707 "Requisition Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure SetRequisitionLine_FN(var RequisitionLine_PT: Record "Requisition Line")
+    procedure SetVendorItemNoToUppercase(var RequisitionLine_PT: Record "Requisition Line")
     begin
         // beterna KWE 08.08.2019
         // Übernommen aus TAB246 Vendor Item No. - OnValidate().
@@ -117,7 +117,7 @@ codeunit 5138707 "Requisition Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateVariantCode_FN(var RequisitionLine_PT: Record "Requisition Line"; var xRequisitionLine_PT: Record "Requisition Line"; CurrFieldNo_P: Integer)
+    procedure SetFNAttributesFromItemVariant(var RequisitionLine_PT: Record "Requisition Line"; var xRequisitionLine_PT: Record "Requisition Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
         RequisitionLineFunctions_LC: Codeunit "Requisition Line Functions";

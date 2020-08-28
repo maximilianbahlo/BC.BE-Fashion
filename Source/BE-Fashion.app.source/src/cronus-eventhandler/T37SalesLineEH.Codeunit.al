@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 37 "Sales Line".
+/// Modules: [cronus-object-functions] [commission] [adv-text] [intercompany] [general-sales] [lot] [freight-costs] [be-commerce] [consignment]
 /// </summary>
 codeunit 5407826 T_37_SalesLine_EH
 {
@@ -8,10 +9,9 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 06.09.2019
         if not Rec.IsTemporary() then
             if RunTrigger then
-                // Set last modification fields
+                // [cronus-object-functions] Set last modification fields.
                 SalesLineFunctions_LC.SetModificationFieldsOnSalesLine_FN(Rec);
     end;
 
@@ -23,10 +23,10 @@ codeunit 5407826 T_37_SalesLine_EH
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
-                // [PROV] Create sales commission lines for sales line
+                // [commission] Create sales commission lines for sales line.
                 CommissionMgt_LC.CreateSalesCommissionLines(Rec);
 
-                // [TB] Adv Text Mgt insert
+                // [adv-text] Adv Text Mgt insert.
                 FashionExtendedTextMgt_LC.TraceSalesLineOnInsert(Rec);
             end;
     end;
@@ -39,16 +39,16 @@ codeunit 5407826 T_37_SalesLine_EH
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
-                // Set block order quantity if sales order is a block order
+                // [cronus-object-functions] Set block order quantity if sales order is a block order.
                 SalesLineFunctions_LC.SetBlockOrderQuantity(Rec);
 
-                // Reset "Quantity in Cr. Memo" on return receipt line
+                // [cronus-object-functions] Reset "Quantity in Cr. Memo" on return receipt line.
                 SalesLineFunctions_LC.ResetQuantityInCrMemo(Rec);
 
-                // Reset "Quantity in Invoice" on sales shipment line
+                // [cronus-object-functions] Reset "Quantity in Invoice" on sales shipment line.
                 SalesLineFunctions_LC.ResetQuantityInInvoice(Rec);
 
-                // [IC] Check if action is allowed for linked IC document
+                // [intercompany] Check if action is allowed for linked IC document.
                 ICPostingMgt_LC.SalesLineCheckChange(Rec, 0);
             end;
     end;
@@ -64,20 +64,20 @@ codeunit 5407826 T_37_SalesLine_EH
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
-                // [PROV] Delete sales commission lines for sales line
+                // [commission] Delete sales commission lines for sales line.
                 CommissionMgt_LC.DeleteSalesDocCommissionLines(Rec);
 
-                // Substitute orders: clear linked sales line
+                // [general-sales] Substitute orders: clear linked sales line.
                 SubstituteOrderMgt_LC.DeleteLinksForOrderSalesLines(Rec);
                 SubstituteOrderMgt_LC.DeleteLinksForReturnOrderSalesLines(Rec);
 
-                // [FK] BEDAV SF 26.02.16 Menge in Rechnung auf Frachtkosten setzen
+                // [freight-costs] Menge in Rechnung auf Frachtkosten setzen.
                 WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsDelete(Rec);
 
-                // Delete all sales lines with same lot code
+                // [lot] Delete all sales lines with same lot code.
                 LotMgt_LC.DeleteLotFromSalesLine_FN(Rec);
 
-                // [TB] Adv Text Mgt delete
+                // [adv-text] Adv Text Mgt delete.
                 FashionExtendedTextMgt_LC.TraceSalesLineOnDelete(Rec);
             end;
     end;
@@ -89,18 +89,17 @@ codeunit 5407826 T_37_SalesLine_EH
         WhseFreightCostMgt_LC: Codeunit "Whse. Freight Cost Mgt.";
         WebshopAvailabilityMgt_LC: Codeunit "Webshop Availability Mgt.";
     begin
-        // beterna OST 12.01.18
         if not Rec.IsTemporary() then begin
-            // Update "Quantity in Invoice" on sales shipment
+            // [cronus-object-functions] Update "Quantity in Invoice" on sales shipment.
             SalesLineFunctions_LC.UpdateQuantityInInvoice(Rec, xRec);
 
-            // Update "Quantity in Cr. Memo" on return receipt
+            // [cronus-object-functions] Update "Quantity in Cr. Memo" on return receipt.
             SalesLineFunctions_LC.UpdateQuantityInCrMemo(Rec, xRec);
 
-            // [FK] BEDAV SF 26.02.16 Prüfung Frachtkostenmenge (Menge in Rechnung ändern)
+            // [freight-costs] Prüfung Frachtkostenmenge (Menge in Rechnung ändern).
             WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsChange(Rec, xRec);
 
-            // [BC] Check if webshop availability needs to be updated
+            // [be-commerce] Check if webshop availability needs to be updated.
             WebshopAvailabilityMgt_LC.UpdateWebshopAvailability(Rec);
         end;
     end;
@@ -110,8 +109,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 10.09.2019
-        // Skip shipment date calculation using calendar
+        // [cronus-object-functions] Skip shipment date calculation using calendar.
         SalesLineFunctions_LC.CalcShipmentDate(SalesHeader, SalesLine, IsHandled);
     end;
 
@@ -120,8 +118,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna USC 01.02.18
-        // Copy FN fields from header to line
+        // [cronus-object-functions] Copy FN fields from header to line.
         SalesLineFunctions_LC.AssignHeaderValues_FN(SalesLine, SalesHeader);
     end;
 
@@ -131,11 +128,10 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 06.08.2019
-        // Execute price finding in sales order using shipment date
+        // [cronus-object-functions] Execute price finding in sales order using shipment date.
         SalesLineFunctions_LC.CalcUnitPriceOnChangedShipmentDate(Rec, xRec, CurrFieldNo);
 
-        // Calc. "Gross Sale Price" using shipment date
+        // [cronus-object-functions] Calc. "Gross Sale Price" using shipment date.
         SalesLineFunctions_LC.CalcGrossSalesPriceForShipmentDate(Rec, xRec);
     end;
 
@@ -146,10 +142,10 @@ codeunit 5407826 T_37_SalesLine_EH
         FashionExtendedTextMgt_LC: Codeunit "Advanced Text Mgt.";
     begin
         if not Rec.IsTemporary() then begin
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
 
-            // [TB] Adv Text Mgt
+            // [adv-text] Adv Text Mgt.
             FashionExtendedTextMgt_LC.TraceSalesLineValidates(Rec, xRec, Rec.FieldNo(Type));
         end;
     end;
@@ -161,17 +157,17 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
         FashionExtendedTextMgt_LC: Codeunit "Advanced Text Mgt.";
     begin
-        // Get() item variant, size run, size or colour if only one of them exists for the item
+        // [cronus-object-functions]  Get() item variant, size run, size or colour if only one of them exists for the item.
         SalesLineFunctions_LC.CallGetSingleFashionAttributesForItemNo(Rec, CurrFieldNo);
 
-        // Calc. Gross Sale Price for item no.
+        // [cronus-object-functions]  Calc. Gross Sale Price for item no.
         SalesLineFunctions_LC.CalcGrossSalesPriceForItemNo(Rec, xRec);
 
         if not Rec.IsTemporary() then begin
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
 
-            // [TB] Adv Text Mgt
+            // [adv-text] Adv Text Mgt.
             FashionExtendedTextMgt_LC.TraceSalesLineValidates(Rec, xRec, Rec.FieldNo("No."));
         end;
     end;
@@ -182,14 +178,14 @@ codeunit 5407826 T_37_SalesLine_EH
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // Gross Sale Price
+        // [cronus-object-functions] Gross Sale Price.
         SalesLineFunctions_LC.CalcGrossSalesPriceForLocationCode(Rec, xRec);
 
         if not Rec.IsTemporary() then begin
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
 
-            // DIM of Location
+            // [cronus-object-functions]  DIM of Location.
             SalesLineFunctions_LC.CreateDIMOfLocation(Rec);
         end;
     end;
@@ -201,14 +197,14 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
         if not Rec.IsTemporary() then begin
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
 
-            // Check item availability
+            // [cronus-object-functions]  Check item availability.
             SalesLineFunctions_LC.CheckAvailabilityInSalesOrderLine_FN(Rec, CurrFieldNo);
         end;
 
-        // Set "Amount (LCY)" to zero if amount/quantity is zero
+        // [cronus-object-functions]  Set "Amount (LCY)" to zero if amount/quantity is zero.
         SalesLineFunctions_LC.ResetAmountLCY(Rec);
     end;
 
@@ -218,17 +214,17 @@ codeunit 5407826 T_37_SalesLine_EH
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // FN Masterdata
+        // [cronus-object-functions] FN Masterdata.
         SalesLineFunctions_LC.VerifyFashionAttributes_FN(Rec, Rec.FieldNo("Variant Code"));
 
-        // Set EAN code for item variant
+        // [cronus-object-functions]  Set EAN code for item variant.
         SalesLineFunctions_LC.SetEANCode(Rec, xRec);
 
-        // Calc. Gross Sale Price
+        // [cronus-object-functions]  Calc. Gross Sale Price.
         SalesLineFunctions_LC.CalcGrossSalesPriceForVariantCode(Rec, xRec);
 
         if not Rec.IsTemporary() then
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
     end;
 
@@ -238,7 +234,7 @@ codeunit 5407826 T_37_SalesLine_EH
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
         if not Rec.IsTemporary() then
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
     end;
 
@@ -247,13 +243,13 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // Calculate "Amount (LCY)"
+        // [cronus-object-functions] Calculate "Amount (LCY)".
         SalesLineFunctions_LC.CalcAmountLCY(SalesLine);
 
-        // Calculate "Canceled Amount (LCY)"
+        // [cronus-object-functions] Calculate "Canceled Amount (LCY)".
         SalesLineFunctions_LC.UpdCanceledAmountLCY_FN(SalesLine);
 
-        // Calculate "Discount Amount Gross (LCY)"
+        // [cronus-object-functions]  Calculate "Discount Amount Gross (LCY)".
         SalesLineFunctions_LC.CalcRealizedGrossSalesPrice_FN(SalesLine);
     end;
 
@@ -262,7 +258,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // Calculate "Amount (LCY)"
+        // [cronus-object-functions]  Calculate "Amount (LCY)".
         SalesLineFunctions_LC.CalcAmountLCY(SalesLine);
     end;
 
@@ -271,8 +267,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 18.09.2019
-        // Set weight fields for item/item variant
+        // [cronus-object-functions]  Set weight fields for item/item variant.
         SalesLineFunctions_LC.GetWeights_FN(SalesLine, Item);
     end;
 
@@ -281,8 +276,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 18.09.2019
-        // Calc FN outstanding amount fields
+        // [cronus-object-functions] Calc FN outstanding amount fields.
         SalesLineFunctions_LC.InitOutstandingAmount_FN(SalesLine, Currency);
     end;
 
@@ -292,14 +286,13 @@ codeunit 5407826 T_37_SalesLine_EH
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
         ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
     begin
-        // beterna SKe 18.09.2019
-        // Copy attributes from item
+        // [cronus-object-functions] Copy attributes from item to salesline.
         SalesLineFunctions_LC.CopyFromItem_FN(SalesLine, Item);
 
-        // KONSI BEDAV CZ 14.03.16 Konsignationstyp & ggf. abweichende Buchungsgruppen holen
+        // [consignment] Konsignationstyp & ggf. abweichende Buchungsgruppen holen.
         ConsignmentMgt_LC.SetConsignmentValuesOnSalesLine(SalesLine, SalesLine.FieldNo("No."));
 
-        // Set innercompany fields
+        // [cronus-object-functions] Set innercompany fields.
         SalesLineFunctions_LC.CallSetIsInnerCompanyPosting(SalesLine);
     end;
 
@@ -308,8 +301,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 18.09.2019
-        // Get() unit price for sales return order from last posted invoice
+        // [cronus-object-functions] Get() unit price for sales return order from last posted invoice.
         SalesLineFunctions_LC.GetUnitPriceForReturnOrder(SalesLine, IsHandled);
     end;
 
@@ -318,8 +310,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 19.09.2019
-        // Set correct unit cost on return order
+        // [cronus-object-functions] Set correct unit cost on return order.
         SalesLineFunctions_LC.GetUnitCost_FN(SalesLine, 0, IsHandled);
     end;
 
@@ -328,8 +319,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 19.09.2019
-        // Skip date updates in sales order
+        // [cronus-object-functions] Skip date updates in sales order.
         SalesLineFunctions_LC.SkipUpdateDates(IsHandled);
     end;
 
@@ -338,7 +328,7 @@ codeunit 5407826 T_37_SalesLine_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna KWE 24.01.2020
+        // [cronus-object-functions]
         SalesLineFunctions_LC.OnAfterCreateDimTableIDs_FN(SalesLine, CallingFieldNo, TableID, No);
     end;
 }

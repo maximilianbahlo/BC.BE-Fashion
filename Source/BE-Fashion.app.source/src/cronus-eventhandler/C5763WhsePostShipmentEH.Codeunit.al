@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5763 "Whse.-Post Shipment".
+/// Modules: [cronus-object-functions] [general-whs] [fn-core] [fashion-documents]
 /// </summary>
 codeunit 5407868 C_5763_WhsePostShipment_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407868 C_5763_WhsePostShipment_EH
     var
         WarehouseJournalLineBuffer_LC: Codeunit "Warehouse Journal Line Buffer";
     begin
-        // beterna SKe 13.06.2019
-        // Nachgelagerte Lagerplatzpostenbuchung
+        // [general-whs] Nachgelagerte Lagerplatzpostenbuchung
         WarehouseJournalLineBuffer_LC.FashionWhsePostingForWhseShipment_FN(PostedWhseShipmentLine, TempTrackingSpecification, IsHandled);
     end;
 
@@ -18,7 +18,7 @@ codeunit 5407868 C_5763_WhsePostShipment_EH
     var
         WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
     begin
-        // beterna SKe 11.05.2020
+        // [fn-core] Delete warehouse shipment line after posting.
         WhsePostShipmentFN_LC.SetDeleteWhseShptLine(WhseShptLine, DeleteWhseShptLine);
     end;
 
@@ -27,7 +27,7 @@ codeunit 5407868 C_5763_WhsePostShipment_EH
     var
         WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
     begin
-        // beterna SKe 11.05.2020
+        // [fn-core] Fill FN fields from sales line.
         WhsePostShipmentFN_LC.FillWhseShpmtLineFields(WarehouseShipmentLine);
     end;
 
@@ -36,8 +36,7 @@ codeunit 5407868 C_5763_WhsePostShipment_EH
     var
         WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
     begin
-        // beterna SKe 11.05.2020
-        // Delete warehouse shipment lines (optional keine WE-Teillieferungen)
+        // [fn-core] Delete warehouse shipment lines (optional keine WE-Teillieferungen).
         WhsePostShipmentFN_LC.DeleteWhseShptLines(WhseShptHeaderParam);
     end;
 
@@ -46,7 +45,7 @@ codeunit 5407868 C_5763_WhsePostShipment_EH
     var
         WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
     begin
-        // beterna SKe 12.05.2020
+        // [fn-core] Fill FN fields.
         WhsePostShipmentFN_LC.FillFNFieldsInPostedWhseShptLine(PostedWhseShptLine, WhseShptLine);
     end;
 
@@ -55,8 +54,7 @@ codeunit 5407868 C_5763_WhsePostShipment_EH
     var
         WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
     begin
-        // beterna SKe 12.05.2020
-        // Fashion WHS
+        // [fn-core] Fill FN fields.
         WhsePostShipmentFN_LC.FillFNFieldsOnWarehouseJournalLine(WarehouseJournalLine, PostedWhseShipmentLine);
     end;
 
@@ -66,11 +64,10 @@ codeunit 5407868 C_5763_WhsePostShipment_EH
         WhsePostShipmentFunctions_LC: Codeunit "Whse.-Post Shipment Functions";
         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
     begin
-        // beterna SKe 10.05.2019
-        // FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
+        // [cronus-object-functions] FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
         WhsePostShipmentFunctions_LC.FillFNFieldsInCreatePostedShptHeader(PostedWhseShipmentHeader, WarehouseShipmentHeader);
 
-        // Ext.Dokumente kopieren
+        // [fashion-documents] Externe Dokumente kopieren.
         FashionDocumentMgt_LC.CopyFashionDocuments(Database::"Warehouse Shipment Header",
                                                    WarehouseShipmentHeader."No.",
                                                    '',

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for report 5753 "Get Source Documents".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232615 R_5753_GetSourceDocumentsEH
 {
@@ -8,7 +9,7 @@ codeunit 5232615 R_5753_GetSourceDocumentsEH
     var
         GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // Fill FN fields on warehouse receipt header with values from sales line
+        // [cronus-object-functions] Fill FN fields on warehouse receipt header with values from sales line.
         GetSourceDocumentsMgt_LC.FillFNFieldsForSalesLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
@@ -17,7 +18,7 @@ codeunit 5232615 R_5753_GetSourceDocumentsEH
     var
         GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // Fill FN fields from whse request
+        // [cronus-object-functions] Fill FN fields from whse request.
         GetSourceDocumentsMgt_LC.FillFNFieldsFromWhseRequest(WarehouseRequest, WhseShptHeader);
     end;
 
@@ -26,7 +27,7 @@ codeunit 5232615 R_5753_GetSourceDocumentsEH
     var
         GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // Fill FN fields on warehouse receipt header with values from purchase line
+        // [cronus-object-functions] Fill FN fields on warehouse receipt header with values from purchase line.
         GetSourceDocumentsMgt_LC.FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
@@ -35,7 +36,7 @@ codeunit 5232615 R_5753_GetSourceDocumentsEH
     var
         GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // Fill FN fields on warehouse receipt header with values from transfer line
+        // [cronus-object-functions] Fill FN fields on warehouse receipt header with values from transfer line.
         GetSourceDocumentsMgt_LC.FillFNFieldsForTransferLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
     end;
 
@@ -44,7 +45,7 @@ codeunit 5232615 R_5753_GetSourceDocumentsEH
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
     begin
-        // Fill FN fields in Warehouse Shipment Header
+        // [cronus-object-functions] Fill FN fields in Warehouse Shipment Header.
         WhseShpmtHeaderFunctions_LC.FillFNFieldsInWhseShptHeader(WarehouseShipmentHeader, WarehouseRequest, SalesLine, TransferLine);
     end;
 
@@ -53,7 +54,7 @@ codeunit 5232615 R_5753_GetSourceDocumentsEH
     var
         GetSourceDocumentsMgt_LC: Codeunit "Get Source Documents Mgt.";
     begin
-        // Sort warehouse document
+        // [cronus-object-functions] Sort warehouse document.
         GetSourceDocumentsMgt_LC.SortWhseDoc(WarehouseShipmentHeader, WarehouseRequest);
     end;
 

@@ -182,12 +182,6 @@ tableextension 5407865 "Item Variant Ext" extends "Item Variant"
                 // ...beterna MTH 27.07.18
             end;
         }
-        field(5079400; Selected; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Selected';
-            Description = 'FN Report 11511';
-        }
         field(5232650; "Colour Description"; Text[50])
         {
 

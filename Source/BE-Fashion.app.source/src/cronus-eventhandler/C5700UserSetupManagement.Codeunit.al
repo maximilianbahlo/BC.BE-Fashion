@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5700 "User Setup Management".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407741 C_5700_UserSetupManagement_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407741 C_5700_UserSetupManagement_EH
     var
         UserSetupMgtFunctions_LC: Codeunit "User Setup Mgt. Functions";
     begin
-        // beterna CLI 16.07.19
+        // [cronus-object-functions]
         UserSetupMgtFunctions_LC.CheckUserLocationCentralWhseWholeSale_FN(UserCode, UserLocation, UserRespCenter, IsHandled);
     end;
 }

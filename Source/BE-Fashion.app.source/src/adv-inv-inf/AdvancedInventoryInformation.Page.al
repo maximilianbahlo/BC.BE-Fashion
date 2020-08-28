@@ -587,10 +587,10 @@ page 5232691 "Advanced InventoryInformation"
     var
         AdvancedInvInformationMgt_GC: Codeunit "Advanced Inv.Information Mgt.";
         SizeCaption_G: array[40] of Code[30];
-        ItemNoFilter_G: Text[100];
-        ColourFilter_G: Text[100];
-        SizeFilter_G: Text[100];
-        LocationFilter_G: Text[100];
+        ItemNoFilter_G: Text[1024];
+        ColourFilter_G: Text[1024];
+        SizeFilter_G: Text[1024];
+        LocationFilter_G: Text[1024];
         CurrDateTime_G: DateTime;
         AdvancedInventoryInformationLbl: Label 'Advanced Inventory Information';
         Style_G: Text;
@@ -598,7 +598,7 @@ page 5232691 "Advanced InventoryInformation"
         FilterSet_G: Boolean;
         GroupLocations_G: Boolean;
         LocGroupFilter_G: Code[10];
-        ItemNo2Filter_G: Text[100];
+        ItemNo2Filter_G: Text[1024];
 
     [Scope('OnPrem')]
     procedure CallCreation()

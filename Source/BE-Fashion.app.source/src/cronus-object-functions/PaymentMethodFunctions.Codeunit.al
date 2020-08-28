@@ -7,7 +7,7 @@ codeunit 5232549 "Payment Method Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CheckDelete_FN(var PaymentMethod_PT: Record "Payment Method"; RunTrigger_P: Boolean)
+    procedure CheckIfDeletionIsAllowed(var PaymentMethod_PT: Record "Payment Method"; RunTrigger_P: Boolean)
     var
         FashionCheckMgt_LC: Codeunit "Fashion Check Mgt.";
         RecRefToCheck_LTR: RecordRef;

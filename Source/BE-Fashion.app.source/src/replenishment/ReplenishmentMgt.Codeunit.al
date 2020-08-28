@@ -557,6 +557,17 @@ codeunit 5079327 "Replenishment Mgt."
     end;
 
     [Scope('OnPrem')]
+    procedure DeleteNOSCorrectionFactors(var ItemCategory_PT: Record "Item Category")
+    var
+        NOSCorrectionFactor_LT: Record "NOS Correction Factor";
+    begin
+        NOSCorrectionFactor_LT.Reset();
+        NOSCorrectionFactor_LT.SetRange("Item Category Code", ItemCategory_PT.Code);
+        if not NOSCorrectionFactor_LT.IsEmpty() then
+            NOSCorrectionFactor_LT.DeleteAll();
+    end;
+
+    [Scope('OnPrem')]
     procedure GetQtyNotReplLastDoc(var ReplenishmentLine_PT: Record "Replenishment Line" temporary; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
     var
         NOSSalesEntryToReplenish_LT: Record "NOS Sales Entry to Replenish";
@@ -958,6 +969,28 @@ codeunit 5079327 "Replenishment Mgt."
         ReplenishmentLine_LT.CalcSums(Quantity, "Quantity not possible to repl.");
         QtyNotToReplenish_P := ReplenishmentLine_LT."Quantity not possible to repl.";
         QtyToReplenish_P := ReplenishmentLine_LT.Quantity;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteReplenishmentLocations(var Location_PT: Record Location)
+    var
+        ReplenishmentLocations_LT: Record "Replenishment Locations";
+    begin
+        // Delete Replenishment Locations
+        ReplenishmentLocations_LT.Reset();
+        ReplenishmentLocations_LT.SetRange("Location Code", Location_PT.Code);
+        ReplenishmentLocations_LT.DeleteAll(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteNOSCorrectionFactors(var Location_PT: Record Location)
+    var
+        NOSCorrectionFactor_LT: Record "NOS Correction Factor";
+    begin
+        // Delete NOS Correction Factors
+        NOSCorrectionFactor_LT.Reset();
+        NOSCorrectionFactor_LT.SetRange("Location Code", Location_PT.Code);
+        NOSCorrectionFactor_LT.DeleteAll();
     end;
 }
 

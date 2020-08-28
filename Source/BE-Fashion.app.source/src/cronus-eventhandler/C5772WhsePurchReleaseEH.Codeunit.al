@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5772 "Whse.-Purch. Release".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407854 C_5772_WhsePurchRelease_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407854 C_5772_WhsePurchRelease_EH
     var
         WarehouseRequestFunctions_LC: Codeunit "Warehouse Request Functions";
     begin
-        // beterna CLI 25.02.19
+        // [cronus-object-functions] Fill "Currency Code" in WhseRqst.
         WarehouseRequestFunctions_LC.InsertCurrencyCodeFromPurchHeader(WhseRqst, PurchHeader);
     end;
 }

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 99000792 "Create Prod. Order from Sale".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407626 C_99000792_CreateProdOrderF_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407626 C_99000792_CreateProdOrderF_EH
     var
         CreateProdOrderfromFunc_LC: Codeunit "Create Prod. Order from Func.";
     begin
-        // beterna CLI 29.07.19
-        CreateProdOrderfromFunc_LC.OnAfterInitProdOrder_FN(ProductionOrder);
+        // [cronus-object-functions] Fill "Starting Time"/ "Ending Time".
+        CreateProdOrderfromFunc_LC.FillTimeStampsOnProductionOrder(ProductionOrder);
     end;
 }
 

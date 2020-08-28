@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5071 "Campaign".
+/// Modules: [retail-action]
 /// </summary>
 codeunit 5407848 T_5071_Campaign_EH
 {
@@ -8,6 +9,7 @@ codeunit 5407848 T_5071_Campaign_EH
     var
         RetailActionMgt_LC: Codeunit "Retail Action Mgt.";
     begin
+        // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
         RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("Action Reduction %"));
     end;
@@ -17,6 +19,7 @@ codeunit 5407848 T_5071_Campaign_EH
     var
         RetailActionMgt_LC: Codeunit "Retail Action Mgt.";
     begin
+        // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
         RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("Rounded Prices"));
     end;
@@ -26,6 +29,7 @@ codeunit 5407848 T_5071_Campaign_EH
     var
         RetailActionMgt_LC: Codeunit "Retail Action Mgt.";
     begin
+        // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
         RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("Action Price Type"));
     end;
@@ -35,6 +39,7 @@ codeunit 5407848 T_5071_Campaign_EH
     var
         RetailActionMgt_LC: Codeunit "Retail Action Mgt.";
     begin
+        // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
         RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("Starting Date"));
         RetailActionMgt_LC.UpdateCampaignLocSchedFromCampaign(Rec, Rec.FieldCaption("Starting Date"));
@@ -45,6 +50,7 @@ codeunit 5407848 T_5071_Campaign_EH
     var
         RetailActionMgt_LC: Codeunit "Retail Action Mgt.";
     begin
+        // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
         RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("Ending Date"));
         RetailActionMgt_LC.UpdateCampaignLocSchedFromCampaign(Rec, Rec.FieldCaption("Ending Date"));
@@ -56,6 +62,7 @@ codeunit 5407848 T_5071_Campaign_EH
         RetailActionMgt_LC: Codeunit "Retail Action Mgt.";
     begin
         if RunTrigger then
+            // [retail-action]
             RetailActionMgt_LC.TestStatusOpen_CA(Rec);
     end;
 
@@ -65,6 +72,7 @@ codeunit 5407848 T_5071_Campaign_EH
         RetailActionMgt_LC: Codeunit "Retail Action Mgt.";
     begin
         if RunTrigger then
+            // [retail-action]
             RetailActionMgt_LC.DeleteRetailActionFromCampaign(Rec);
     end;
 
@@ -73,6 +81,7 @@ codeunit 5407848 T_5071_Campaign_EH
     var
         RetailActionMgt_LC: Codeunit "Retail Action Mgt.";
     begin
+        // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
     end;
 }

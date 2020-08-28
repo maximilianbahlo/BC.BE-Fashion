@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7317 "Warehouse Receipt Line".
+/// Modules: [cronus-object-functions] 
 /// </summary>
 codeunit 5232640 T_7317_WhseReceiptLine_EH
 {
@@ -8,7 +9,7 @@ codeunit 5232640 T_7317_WhseReceiptLine_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna KWE 27.08.2019
+        // [cronus-object-functions] 
         WhseRcptLineFunctions_LC.OnBeforeValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -17,7 +18,7 @@ codeunit 5232640 T_7317_WhseReceiptLine_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna KWE 27.08.2019
+        // [cronus-object-functions] 
         WhseRcptLineFunctions_LC.OnBeforeValidateItemNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -26,7 +27,7 @@ codeunit 5232640 T_7317_WhseReceiptLine_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna KWE 27.08.2019
+        // [cronus-object-functions] 
         WhseRcptLineFunctions_LC.OnBeforeValidateQtytoReceive_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -35,7 +36,7 @@ codeunit 5232640 T_7317_WhseReceiptLine_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna KWE 27.08.2019
+        // [cronus-object-functions] 
         WhseRcptLineFunctions_LC.OnAfterValidateQtytoReceive_FN(Rec, xRec, CurrFieldNo);
     end;
 }

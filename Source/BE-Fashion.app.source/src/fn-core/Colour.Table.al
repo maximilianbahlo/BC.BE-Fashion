@@ -17,13 +17,13 @@ table 5079215 Colour
 
     fields
     {
-        field(1; "Code"; Code[10])
+        field(1; "Code"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
-        field(2; Description; Text[30])
+        field(2; Description; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

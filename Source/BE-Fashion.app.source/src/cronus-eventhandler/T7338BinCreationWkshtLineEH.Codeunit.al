@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7338 "Bin Creation Worksheet Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407781 T_7338_BinCreationWkshtLine_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407781 T_7338_BinCreationWkshtLine_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 }

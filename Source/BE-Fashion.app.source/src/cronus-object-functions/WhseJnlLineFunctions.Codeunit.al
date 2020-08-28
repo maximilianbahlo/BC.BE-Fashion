@@ -34,7 +34,7 @@ codeunit 5079412 "Whse.-Jnl.-Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure InsertFashionFieldsFromItemJnlLine_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ItemJnlLine_PT: Record "Item Journal Line")
+    procedure InsertFNFieldsFromItemJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
         // beterna CLI 20.03.19
         // Fashion WHS

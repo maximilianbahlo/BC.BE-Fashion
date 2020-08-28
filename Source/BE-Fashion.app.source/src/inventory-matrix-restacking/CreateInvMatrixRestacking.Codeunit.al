@@ -283,7 +283,7 @@ codeunit 5407726 "Create Inv Matrix Restacking"
     end;
 
     [Scope('OnPrem')]
-    procedure GetVariantCode(ItemNo_P: Code[20]; ColourCode_P: Code[10]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]): Code[10]
+    procedure GetVariantCode(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]): Code[10]
     var
         ItemVariant_LT: Record "Item Variant";
     begin

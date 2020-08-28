@@ -235,41 +235,6 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateLocationCode_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
-    var
-        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
-    begin
-        // beterna CLI 23.08.19 aus TAB7320 "Warehouse Shipment Header" Location Code OnValidate
-        // Fashion WHS 14.03.16...
-        WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(WarehouseShipmentHeader_PT);
-        // ...Fashion WHS 14.03.16
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateAssignedUserID_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; CurrFieldNo_P: Integer)
-    var
-        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
-    begin
-        // beterna CLI 23.08.19 aus TAB7320 "Warehouse Shipment Header" Assignde User ID OnValidate
-        // Fashion WHS...
-        WhseShpmtHeaderFunctions_LC.UpdateWhsShptLines_FN(WarehouseShipmentHeader_PT, CurrFieldNo_P);
-        // ...Fashion WHS
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateShippingAgentCode_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var xWarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; CurrFieldNo_P: Integer)
-    var
-        PackageHeader_LT: Record "Package Header";
-    begin
-        // beterna KWE 26.08.2019
-        // Übernommen aus TAB7320 "Warehouse Shipment Header" Shipping Agent Code - OnValidate().
-        // FASHION BEDAV FL 26.04.16...
-        PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentHeader_PT.FieldNo(WarehouseShipmentHeader_PT."Shipping Agent Code"));
-        PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentHeader_PT.FieldNo(WarehouseShipmentHeader_PT."Shipping Agent Service Code"));
-
-    end;
-
-    [Scope('OnPrem')]
     procedure OnBeforeValidateShippingAgentServiceCode_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var xWarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; CurrFieldNo_P: Integer)
     var
         PackageHeader_LT: Record "Package Header";
@@ -279,26 +244,6 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
 
         PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentHeader_PT.FieldNo(WarehouseShipmentHeader_PT."Shipping Agent Service Code"));
         // ... FASHION BEDAV FL 26.04.16
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterDelete_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
-    var
-        PrepaymentFNMgt_LC: Codeunit "Prepayment FN Mgt.";
-        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
-        ExistingPrepaymentsErr: Label 'Whse. Shipment %1 cannot be deleted, because there are exists Prepayments.', Comment = '%1';
-    begin
-        // beterna KWE 26.08.2019
-        // Übernommen aus TAB7320 "Warehouse Shipment Header" OnDelete().
-        WhseShpmtHeaderFunctions_LC.DeletePackages_FN(WarehouseShipmentHeader_PT);
-        WhseShpmtHeaderFunctions_LC.DeleteWhseShipFreightCost_FN(WarehouseShipmentHeader_PT);
-        // BEDAV SF 26.02.16
-        // BEDAV SF 15.03.16...
-        if not PrepaymentFNMgt_LC.CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_PT) then
-            Error(ExistingPrepaymentsErr, WarehouseShipmentHeader_PT."No.");
-        // ...BEDAV SF 15.03.16
-        DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT);
-
     end;
 
     [Scope('OnPrem')]

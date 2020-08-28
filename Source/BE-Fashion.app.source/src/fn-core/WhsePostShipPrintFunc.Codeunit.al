@@ -6,7 +6,7 @@ codeunit 5138661 "Whse.-Post Ship. + Print Func."
     end;
 
     [Scope('OnPrem')]
-    procedure WhsePostShipmentPrint_FN(WhseShptLine_PT: Record "Warehouse Shipment Line"; HideDialog_P: Boolean; Invoice_P: Boolean; IsPosted_P: Boolean)
+    procedure WhsePostShipmentPrint_FN(WhseShptLine_PT: Record "Warehouse Shipment Line"; HideDialog_P: Boolean; Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
         WhsePostShipYesNoFun_LC: Codeunit "Whse.-Post Ship. (Yes/No) Fun.";
         WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";

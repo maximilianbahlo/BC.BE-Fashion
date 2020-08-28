@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5406 "Prod. Order Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407652 "T_5406_Prod.Order.Line_EH"
 {
@@ -8,7 +9,7 @@ codeunit 5407652 "T_5406_Prod.Order.Line_EH"
     var
         ProdOrderLineFunctions_LC: Codeunit "Prod. Order Line Functions";
     begin
-        // beterna KWE 16.08.2019
+        // [cronus-object-functions]
         ProdOrderLineFunctions_LC.OnAfterValidateQuantity_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -17,8 +18,8 @@ codeunit 5407652 "T_5406_Prod.Order.Line_EH"
     var
         ProdOrderLineFunctions_LC: Codeunit "Prod. Order Line Functions";
     begin
-        // beterna KWE 16.08.2019
-        ProdOrderLineFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions] Fill size run, size, colour.
+        ProdOrderLineFunctions_LC.SetFNItemVariantAttributes(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Prod. Order Line", 'OnAfterCopyFromItem', '', false, false)]
@@ -26,7 +27,7 @@ codeunit 5407652 "T_5406_Prod.Order.Line_EH"
     var
         ProdOrderLineFunctions_LC: Codeunit "Prod. Order Line Functions";
     begin
-        // beterna KWE 19.08.2019
+        // [cronus-object-functions] 
         ProdOrderLineFunctions_LC.OnAfterCopyFromItem_FN(ProdOrderLine, Item, xProdOrderLine);
     end;
 }

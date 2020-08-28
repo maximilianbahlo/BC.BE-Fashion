@@ -105,6 +105,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Season Code';
             Description = 'FN';
             TableRelation = Season;
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateSeason(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079231; "Sales Zone"; Code[10])
         {
@@ -128,6 +133,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Brand';
             Description = 'FN BEDAV USC 30.11.11 Text => Code';
             TableRelation = Brand;
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateBrand(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079266; "Replenishment by"; Option)
         {
@@ -136,6 +146,11 @@ tableextension 5407857 "Item Ext" extends Item
             Description = 'FN NOS';
             OptionCaption = ' ,Keep on Stock Quantities,Sales';
             OptionMembers = " ","Keep on Stock Quantities",Sales;
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateReplenishmentBy(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079267; "Brand Description"; Text[30])
         {
@@ -162,6 +177,11 @@ tableextension 5407857 "Item Ext" extends Item
             Description = 'FN';
             Editable = false;
             TableRelation = Division;
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateDivision(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079281; "Main Waregroup"; Code[10])
         {
@@ -170,6 +190,11 @@ tableextension 5407857 "Item Ext" extends Item
             Description = 'FN';
             Editable = false;
             TableRelation = "Main Waregroup";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateMainWaregroup(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079283; "Division Description"; Text[50])
         {
@@ -233,18 +258,33 @@ tableextension 5407857 "Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'NOS Starting Date';
             Description = 'FN NOS';
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateNOSStartingDate(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079342; "NOS Ending Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'NOS Ending Date';
             Description = 'FN NOS';
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateNOSEndingDate(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079343; NOS; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'NOS';
             Description = 'FN NOS';
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateNOS(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079344; "Set Item"; Boolean)
         {
@@ -259,6 +299,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 1 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 1";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim1(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079352; FDim2; Code[20])
         {
@@ -267,6 +312,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 2 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 2";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim2(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079353; FDim3; Code[20])
         {
@@ -275,6 +325,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 3 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 3";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim3(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079354; FDim4; Code[20])
         {
@@ -283,6 +338,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 4 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 4";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim4(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079355; FDim5; Code[20])
         {
@@ -291,6 +351,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 5 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 5";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim5(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079356; FDim6; Code[20])
         {
@@ -299,6 +364,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 6 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 6";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim6(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079357; FDim7; Code[20])
         {
@@ -307,6 +377,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 7 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 7";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim7(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079358; FDim8; Code[20])
         {
@@ -315,6 +390,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 8 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 8";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim8(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079359; FDim9; Code[20])
         {
@@ -323,6 +403,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 9 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 9";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim9(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079360; FDim10; Code[20])
         {
@@ -331,6 +416,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'Fashion Dimension 10 Code';
             Description = 'FN';
             TableRelation = "Fashion Dimension 10";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateFDim10(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079370; "No. of Size Runs"; Integer)
         {
@@ -484,6 +574,11 @@ tableextension 5407857 "Item Ext" extends Item
             Description = 'FN';
             OptionCaption = 'Default,Consigned Goods';
             OptionMembers = Default,"Consigned Goods";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidatePurchaseType(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079390; "Colour Filter"; Code[35])
         {
@@ -559,6 +654,11 @@ tableextension 5407857 "Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Ingredient';
             Description = 'FN Manufacturing';
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateIngredient(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079403; Collection; Code[20])
         {
@@ -620,6 +720,11 @@ tableextension 5407857 "Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Depository Item';
             Description = 'FN';
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateDepositoryItem(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5079451; "FDim1 Description"; Text[50])
         {
@@ -840,6 +945,11 @@ tableextension 5407857 "Item Ext" extends Item
             Caption = 'No Check Unit Cost necessary';
             DataClassification = CustomerContent;
             Description = 'FN beterna SFI 08.06.18';
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateNoCheckUnitCostNecessary(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5138680; "In-Season Item Tracking Active"; Boolean)
         {
@@ -862,6 +972,11 @@ tableextension 5407857 "Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Webshop Item';
             Description = 'FN BE.Commerce';
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateWebshopItem(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5407700; "Retail Consigment Type"; Option)
         {
@@ -870,6 +985,11 @@ tableextension 5407857 "Item Ext" extends Item
             Description = 'FN KONSI BEDAV CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+
+            trigger OnValidate()
+            begin
+                OnAfterValidateRetailConsigmentType(Rec, xRec, CurrFieldNo);
+            end;
         }
         field(5407830; "Providing Unit of Measure"; Code[10])
         {
@@ -881,4 +1001,198 @@ tableextension 5407857 "Item Ext" extends Item
             "Unit of Measure";
         }
     }
+
+    local procedure OnAfterValidateBrand(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
+    begin
+        // [item-correction] Create item correction entry for modified brand.
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForBrand(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateSeason(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
+    begin
+        // [item-correction] Create item correction entry for modified season.
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForSeason(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateReplenishmentBy(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
+    begin
+        // [replenishment] 
+        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo("Replenishment by"));
+    end;
+
+    local procedure OnAfterValidateDivision(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
+    begin
+        // [item-correction]
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForDivision(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateMainWaregroup(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
+    begin
+        // [item-correction]
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForMainWaregroup(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateNOSStartingDate(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
+    begin
+        // [replenishment]
+        ReplenishmentMgt_LC.CheckStartEndDate(Rec."NOS Starting Date", Rec."NOS Ending Date");
+
+        // [replenishment]
+        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo("NOS Starting Date"));
+    end;
+
+    local procedure OnAfterValidateNOSEndingDate(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
+    begin
+        // [replenishment]
+        ReplenishmentMgt_LC.CheckStartEndDate(Rec."NOS Starting Date", Rec."NOS Ending Date");
+
+        // [replenishment]
+        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo("NOS Ending Date"));
+    end;
+
+    local procedure OnAfterValidateNOS(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
+    begin
+        // [replenishment]
+        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo(NOS));
+    end;
+
+    local procedure OnAfterValidateFDim1(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim1(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim2_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim3(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim3_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim4(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim4_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim5(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim5_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim6(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim6_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim7(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim7_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim8(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim8_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim9(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim9_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateFDim10(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [item-correction]
+        ItemFunctions_LC.OnAfterValidateFDim10_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidatePurchaseType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [cronus-object-functions] Check if change of purchase type is allowed
+        ItemFunctions_LC.CheckIfChangeOfPurchTypeIsAllowed(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateIngredient(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        // [cronus-object-functions]
+        ItemFunctions_LC.SetProvidingUnitOfMeasure(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateDepositoryItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        ItemFunctions_LC.OnAfterValidateDepositoryItem_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateNoCheckUnitCostNecessary(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        ItemFunctions_LC.OnAfterValidateNoCheckUnitCostNecessary_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateWebshopItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        ItemFunctions_LC.OnAfterValidateWebshopItem_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure OnAfterValidateRetailConsigmentType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    var
+        ItemFunctions_LC: Codeunit "Item Functions";
+    begin
+        ItemFunctions_LC.OnAfterValidateRetailConsigmentType_FN(Rec, xRec, CurrFieldNo);
+    end;
 }

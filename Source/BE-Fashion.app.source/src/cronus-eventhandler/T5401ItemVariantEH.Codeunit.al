@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5401 "Item Variant".
+/// Modules: [cronus-object-functions] [be-commerce] [nos]
 /// </summary>
 codeunit 5407824 T_5401_ItemVariant_EH
 {
@@ -8,9 +9,8 @@ codeunit 5407824 T_5401_ItemVariant_EH
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
-        // beterna OST 12.01.18
-        // FN BE.Commerce Create Webshop Change Queue Entry for modified item variant
         if RunTrigger then
+            // [be-commerce] Create Webshop Change Queue Entry for modified item variant.
             WebshopMgt_LC.WebshopCallUpdateItemVariant(Rec, xRec);
     end;
 
@@ -19,9 +19,8 @@ codeunit 5407824 T_5401_ItemVariant_EH
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
     begin
-        // beterna KWE 16.08.2019
-        // Check if variant for size run, size and colour is already existing.
         if RunTrigger then
+            // [cronus-object-functions] Check if variant for size run, size and colour is already existing.
             ItemVariantFunctions_LC.CheckAttributHasVariant_FN(Rec);
     end;
 
@@ -30,9 +29,8 @@ codeunit 5407824 T_5401_ItemVariant_EH
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
     begin
-        // beterna KWE 16.08.2019
-        // Check if variant for size run, size and colour is already existing.
         if RunTrigger then
+            // [cronus-object-functions] Check if variant for size run, size and colour is already existing.
             ItemVariantFunctions_LC.CheckAttributHasVariant_FN(Rec);
     end;
 
@@ -41,9 +39,9 @@ codeunit 5407824 T_5401_ItemVariant_EH
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
     begin
-        // beterna KWE 16.08.2019        
+
+        // [cronus-object-functions] Check if variant deletion is allowed.
         if RunTrigger then begin
-            // Check if variant deletion is allowed
             ItemVariantFunctions_LC.CheckIfDeletionIsAllowed(Rec);
             ItemVariantFunctions_LC.CheckIfProdBomLineExists_FN(Rec);
         end;
@@ -52,12 +50,11 @@ codeunit 5407824 T_5401_ItemVariant_EH
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Item Variant"; RunTrigger: Boolean)
     var
-        ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
+        KeepInStockMgt_LC: Codeunit "Keep In Stock Mgt.";
     begin
-        // beterna KWE 16.08.2019
-        // Delete keep in stock quantities for item variant
         if RunTrigger then
-            ItemVariantFunctions_LC.DeleteKeepInStockQuantities(Rec);
+            // [nos] Delete keep in stock quantities for item variant
+            KeepInStockMgt_LC.DeleteKeepInStockQuantities(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", 'OnBeforeRenameEvent', '', false, false)]
@@ -65,9 +62,9 @@ codeunit 5407824 T_5401_ItemVariant_EH
     var
         ItemVariantFunctions_LC: Codeunit "Item Variant Functions";
     begin
-        // beterna KWE 16.08.2019
-        // Rename not allowed
+        // [cronus-object-functions] Rename not allowed
         if RunTrigger then
+            // Rename not allowed
             ItemVariantFunctions_LC.RenameIsNotAllowed(Rec);
     end;
 }

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7311 "Warehouse Journal Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407786 T_7311_WhseJnlLine_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407786 T_7311_WhseJnlLine_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -17,7 +18,7 @@ codeunit 5407786 T_7311_WhseJnlLine_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -26,7 +27,7 @@ codeunit 5407786 T_7311_WhseJnlLine_EH
     var
         WhseJnlLineFunctions_LC: Codeunit "Whse.-Jnl.-Line Functions";
     begin
-        // beterna KWE 27.08.2019
+        // [cronus-object-functions]
         WhseJnlLineFunctions_LC.OnBeforeValidateWhseDocumentType_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -35,7 +36,7 @@ codeunit 5407786 T_7311_WhseJnlLine_EH
     var
         WhseJnlLineFunctions_LC: Codeunit "Whse.-Jnl.-Line Functions";
     begin
-        // beterna KWE 28.01.2020
+        // [cronus-object-functions]
         WhseJnlLineFunctions_LC.OnAfterValidateItemNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -44,7 +45,7 @@ codeunit 5407786 T_7311_WhseJnlLine_EH
     var
         WhseJnlLineFunctions_LC: Codeunit "Whse.-Jnl.-Line Functions";
     begin
-        // beterna KWE 28.01.2020
+        // [cronus-object-functions]
         WhseJnlLineFunctions_LC.VerifyFashionAttributes_FN(Rec, CurrFieldNo);
     end;
 }

@@ -11,7 +11,7 @@ codeunit 5407718 "Vendor Type Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateVendorType(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
+    procedure CheckIfChangeOfVendorTypeIsAllowed(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
     var
         AgenciesAssigned_LT: Record "Agencies Assigned";
         FactoriesAssigned_LT: Record "Factories Assigned";
@@ -45,7 +45,7 @@ codeunit 5407718 "Vendor Type Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateFactoryCertified(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
+    procedure SetFactoryCertified(var Rec: Record Vendor; var xRec: Record Vendor; CurrFieldNo: Integer)
     var
         FactoriesAssigned_LT: Record "Factories Assigned";
         OnlyFactoryVendorsCanBeCertifiedErr: Label 'Only vendors of type factory can be certified.';
@@ -90,10 +90,10 @@ codeunit 5407718 "Vendor Type Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateAgencyNo(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
+    procedure GetAgencyFieldsFromVendor(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         Vendor_LT: Record Vendor;
-        PurchHeaderExt_LT: Record "Purchase Header Extended";
+        PurchHeader_LT: Record "Purchase Header";
     begin
         //Aufruf über CU 5407811 T_38_PurchHeader_EH
         if Rec.IsTemporary() then
@@ -102,37 +102,37 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec."Agency No." <> xRec."Agency No." then
             Rec.TestStatusOpen();
 
-        PurchHeaderExt_LT.LockTable();
-        if PurchHeaderExt_LT.Get(Rec."Document Type", Rec."No.") then begin
+        PurchHeader_LT.LockTable();
+        if PurchHeader_LT.Get(Rec."Document Type", Rec."No.") then begin
             //beterna DAN 16.10.17 IF
             if Vendor_LT.Get(Rec."Agency No.") then begin
                 Vendor_LT.TestField("Vendor Type", Vendor_LT."Vendor Type"::Agency);
 
-                PurchHeaderExt_LT."Agency Name" := Vendor_LT.Name;
-                PurchHeaderExt_LT."Agency Name 2" := Vendor_LT."Name 2";
-                PurchHeaderExt_LT."Agency Address" := Vendor_LT.Address;
-                PurchHeaderExt_LT."Agency Address 2" := Vendor_LT."Address 2";
-                PurchHeaderExt_LT."Agency City" := Vendor_LT.City;
-                PurchHeaderExt_LT."Agency Post Code" := Vendor_LT."Post Code";
-                PurchHeaderExt_LT."Agency County" := Vendor_LT.County;
-                PurchHeaderExt_LT."Agency Country/Region Code" := Vendor_LT."Country/Region Code";
+                PurchHeader_LT."Agency Name" := Vendor_LT.Name;
+                PurchHeader_LT."Agency Name 2" := Vendor_LT."Name 2";
+                PurchHeader_LT."Agency Address" := Vendor_LT.Address;
+                PurchHeader_LT."Agency Address 2" := Vendor_LT."Address 2";
+                PurchHeader_LT."Agency City" := Vendor_LT.City;
+                PurchHeader_LT."Agency Post Code" := Vendor_LT."Post Code";
+                PurchHeader_LT."Agency County" := Vendor_LT.County;
+                PurchHeader_LT."Agency Country/Region Code" := Vendor_LT."Country/Region Code";
             end else begin
-                PurchHeaderExt_LT."Agency Name" := '';
-                PurchHeaderExt_LT."Agency Name 2" := '';
-                PurchHeaderExt_LT."Agency Address" := '';
-                PurchHeaderExt_LT."Agency Address 2" := '';
-                PurchHeaderExt_LT."Agency City" := '';
-                PurchHeaderExt_LT."Agency Post Code" := '';
-                PurchHeaderExt_LT."Agency County" := '';
-                PurchHeaderExt_LT."Agency Country/Region Code" := '';
+                PurchHeader_LT."Agency Name" := '';
+                PurchHeader_LT."Agency Name 2" := '';
+                PurchHeader_LT."Agency Address" := '';
+                PurchHeader_LT."Agency Address 2" := '';
+                PurchHeader_LT."Agency City" := '';
+                PurchHeader_LT."Agency Post Code" := '';
+                PurchHeader_LT."Agency County" := '';
+                PurchHeader_LT."Agency Country/Region Code" := '';
             end;
 
-            PurchHeaderExt_LT.Modify();
+            PurchHeader_LT.Modify();
         end;                                                           //beterna DAN 16.10.17 Ende IF
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateAgencyCity(var Rec: Record "Purchase Header Extended"; var xRec: Record "Purchase Header Extended"; CurrFieldNo: Integer)
+    procedure OnAfterValidateAgencyCity(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PostCode_LT: Record "Post Code";
     begin
@@ -144,7 +144,7 @@ codeunit 5407718 "Vendor Type Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateAgencyPostCode(var Rec: Record "Purchase Header Extended"; var xRec: Record "Purchase Header Extended"; CurrFieldNo: Integer)
+    procedure OnAfterValidateAgencyPostCode(Rec: Record "Purchase Header"; xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PostCode_LT: Record "Post Code";
     begin
@@ -156,10 +156,10 @@ codeunit 5407718 "Vendor Type Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateFactoryNo(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
+    procedure GetFactoryFieldsFromVendor(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         Vendor_LT: Record Vendor;
-        PurchHeaderExt_LT: Record "Purchase Header Extended";
+        PurchHeader_LT: Record "Purchase Header";
     begin
         //Aufruf über CU 5407811 T_38_PurchHeader_EH
         if Rec.IsTemporary() then
@@ -168,17 +168,17 @@ codeunit 5407718 "Vendor Type Mgt."
         if Rec."Factory No." <> xRec."Factory No." then
             Rec.TestStatusOpen();
 
-        PurchHeaderExt_LT.LockTable();
-        if PurchHeaderExt_LT.Get(Rec."Document Type", Rec."No.") then begin
+        PurchHeader_LT.LockTable();
+        if PurchHeader_LT.Get(Rec."Document Type", Rec."No.") then begin
             //beterna DAN 16.10.17 IF
             if Vendor_LT.Get(Rec."Factory No.") then begin
                 Vendor_LT.TestField("Vendor Type", Vendor_LT."Vendor Type"::Factory);
 
-                PurchHeaderExt_LT."Factory Name" := Vendor_LT.Name;
+                PurchHeader_LT."Factory Name" := Vendor_LT.Name;
             end else
-                PurchHeaderExt_LT."Factory Name" := '';
+                PurchHeader_LT."Factory Name" := '';
 
-            PurchHeaderExt_LT.Modify();
+            PurchHeader_LT.Modify();
         end;                                                                    //beterna DAN 16.10.17 Ende IF
     end;
 
@@ -206,28 +206,6 @@ codeunit 5407718 "Vendor Type Mgt."
             FactoriesAssigned_LT.SetRange(Default);
         if FactoriesAssigned_LT.FindFirst() then
             exit(FactoriesAssigned_LT."Factory No.");
-    end;
-
-    [Scope('OnPrem')]
-    procedure FromPurchHeaderExt2PurchRcptHeaderExt(var PurchRcptHeaderExt_PT: Record "Purch. Rcpt. Header Extended"; PurchRcptHeader_PT: Record "Purch. Rcpt. Header")
-    var
-        PurchHeaderExt_LT: Record "Purchase Header Extended";
-    begin
-        // beterna FD 23.05.17
-        if PurchHeaderExt_LT.Get(PurchHeaderExt_LT."Document Type"::Order, PurchRcptHeader_PT."Order No.") then begin
-            PurchRcptHeaderExt_PT.TransferFields(PurchHeaderExt_LT, FALSE);
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure FromPurchHeaderExt2PurchHeaderArchiveExt(var PurchHeaderArchiveExt_PT: Record "Purch. Header Archive Extended"; PurchHeaderArchive_PT: Record "Purchase Header Archive")
-    var
-        PurchHeaderExt_LT: Record "Purchase Header Extended";
-    begin
-        // beterna FD 23.05.17
-        if PurchHeaderExt_LT.Get(PurchHeaderArchive_PT."Document Type", PurchHeaderArchive_PT."No.") then begin
-            PurchHeaderArchiveExt_PT.TransferFields(PurchHeaderExt_LT, FALSE);
-        end;
     end;
 }
 

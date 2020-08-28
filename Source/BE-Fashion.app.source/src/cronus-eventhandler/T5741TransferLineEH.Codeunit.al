@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5741 "Transfer Line".
+/// Modules: [cronus-object-functions] [innercompany]
 /// </summary>
 codeunit 5407872 T_5741_TransferLine_EH
 {
@@ -7,9 +8,14 @@ codeunit 5407872 T_5741_TransferLine_EH
     local procedure OnAfterGetTransHeader(var TransferLine: Record "Transfer Line"; TransferHeader: Record "Transfer Header")
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
+        InnercompanyPostigMgt_LC: Codeunit "Innercompany Posting Mgt.";
     begin
-        // beterna KWE 22.08.2019
-        TransferLineFunctions_LC.OnAfterGetTransHeader_FN(TransferLine, TransferHeader);
+        // [cronus-object-functions] Fill "Gen. Bus. Posting Group".
+        TransferLineFunctions_LC.FillGenBusPostGroupOnTransLine(TransferLine, TransferHeader);
+
+        // [innercompany] Set "Is Innercompany Posting" flag.
+        InnercompanyPostigMgt_LC.SetIsInnerCompanyPostingOnTransferLine(TransferLine, TransferLine."Transfer-from Code");
+        InnercompanyPostigMgt_LC.SetIsInnerCompanyPostingOnTransferLine(TransferLine, TransferLine."Transfer-to Code");
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnValidateItemNoOnAfterInitLine', '', false, false)]
@@ -17,8 +23,8 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
     begin
-        // beterna KWE 02.01.2020
-        TransferLineFunctions_LC.OnValidateItemNoOnAfterInitLine_FN(TransferLine, TempTransferLine);
+        // [cronus-object-functions] Fill item no. 2 on transfer line.
+        TransferLineFunctions_LC.FillItemNo2(TransferLine, TempTransferLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnAfterValidateEvent', 'Item No.', false, false)]
@@ -26,7 +32,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
     begin
-        // beterna KWE 02.01.2020
+        // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateItemNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -35,7 +41,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
     begin
-        // beterna KWE 02.01.2020
+        // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec);
     end;
 
@@ -44,7 +50,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
     begin
-        // beterna KWE 02.01.2020
+        // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateInTransitCode_FN(Rec);
     end;
 
@@ -53,7 +59,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
     begin
-        // beterna KWE 02.01.2020
+        // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateTransferFromCode_FN(Rec);
     end;
 
@@ -62,7 +68,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
     begin
-        // beterna KWE 02.01.2020
+        // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateTransferToCode_FN(Rec);
     end;
 
@@ -71,7 +77,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
     begin
-        // beterna KWE 02.01.2020
+        // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateTransferFromBinCode_FN(Rec, xRec);
     end;
 
@@ -80,7 +86,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         TransferLineFunctions_LC: Codeunit "Transfer Line Functions";
     begin
-        // beterna KWE 03.01.2020
+        // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateTransferToBinCode_FN(Rec, xRec);
     end;
 
@@ -89,7 +95,7 @@ codeunit 5407872 T_5741_TransferLine_EH
     var
         DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";
     begin
-        // Create FN dimensions
+        // [cronus-object-functions] Create FN dimensions.
         DimensionMgtFunctions_LC.CreateTransferLineDim(TransferLine, FieldNo, TableID, No);
     end;
 }

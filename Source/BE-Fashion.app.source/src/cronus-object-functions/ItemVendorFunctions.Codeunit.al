@@ -8,7 +8,7 @@ codeunit 5232548 "Item Vendor Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure SetItemVendor_FN(var ItemVendor_PT: Record "Item Vendor")
+    procedure SetItemVendorToUpperCase(var ItemVendor_PT: Record "Item Vendor")
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB99 Vendor Item No. - OnValidate().

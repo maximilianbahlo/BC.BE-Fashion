@@ -2764,5 +2764,10 @@ codeunit 5232605 "IC Posting Mgt."
         else
             ICPostingMgt_LC.DeleteICItemChargeAssignment(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", 0);
     end;
+
+    procedure CopyICFieldsToGLEntry(var GLEntry: Record "G/L Entry"; var GenJournalLine: Record "Gen. Journal Line")
+    begin
+        GLEntry."IC Transaction No." := GenJournalLine."IC Transaction No.";
+    end;
 }
 

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 6648 "Purch.-Get Return Shipments".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407895 C_6648_PurchGetRetShipment_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407895 C_6648_PurchGetRetShipment_EH
     var
         PurchGetRetShipFunction_LC: Codeunit "Purch.-Get Ret. Ship. Function";
     begin
-        // beterna SKe 18.07.2019
-        // FN-Währungsfeld filtern
+        // [cronus-object-functions] FN-Währungsfeld filtern
         PurchGetRetShipFunction_LC.SetFNFilters(ReturnShipmentLine, PurchaseHeader);
     end;
 }

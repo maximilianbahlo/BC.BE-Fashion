@@ -1258,11 +1258,22 @@ codeunit 5079203 "Advice Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CheckUncanceledAdviceExists(PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"): Boolean
+    procedure CheckIfUncanceledAdviceExists(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
+    var
+        AdviceMgt_LC: Codeunit "Advice Mgt.";
+        ReceiptBelongsToAdviceErr: Label 'For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.', Comment = '%1';
+    begin
+        // Prüfen, ob nicht stornierte Avise existieren
+        if PostedWhseRcptLineFound_P then
+            if CheckUncanceledAdviceExists(PostedWhseReceiptLine_PT) then
+                Error(ReceiptBelongsToAdviceErr, PurchRcptLine_PT."Document No.");
+    end;
+
+    [Scope('OnPrem')]
+    local procedure CheckUncanceledAdviceExists(PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"): Boolean
     var
         AdviceLine_LT: Record "Advice Line";
     begin
-        // beterna SKe 15.07.2019
         // Prüfen, ob unstornierte Aviszeile existiert
         AdviceLine_LT.Reset();
         AdviceLine_LT.SetRange("Posted Whse. Receipt No.", PostedWhseReceiptLine_PT."No.");
@@ -1273,6 +1284,36 @@ codeunit 5079203 "Advice Mgt."
             exit(true);
 
         exit(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure RunAdviceLinesLookup(SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; SourceLineNo_P: Integer; SourceSubLineNo_P: Integer)
+    var
+        AdviceLine_LT: Record "Advice Line";
+        AdviceLinesLookup_LP: Page "Advice Lines";
+    begin
+        case SourceType_P of
+            Database::"Advice Line":
+                begin
+                    AdviceLine_LT.Reset();
+                    AdviceLine_LT.SetRange("Document No.", SourceNo_P);
+                    AdviceLine_LT.SetRange("Line No.", SourceLineNo_P);
+                    AdviceLinesLookup_LP.SetTableView(AdviceLine_LT);
+                    AdviceLinesLookup_LP.RunModal();
+                end;
+        end;
+    end;
+
+    procedure SetCreateAdviceFlag(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var xWarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; CurrFieldNo_P: Integer)
+    var
+        Location_LT: Record Location;
+    begin
+        // beterna KWE 27.08.2019
+        // Übernommen aus TAB7316 "Warehouse Receipt Header" Location Code - OnValidate().
+        Location_LT.Get(WarehouseReceiptHeader_PT."Location Code");
+
+        if Location_LT."Advice Default Target Location" <> '' then
+            WarehouseReceiptHeader_PT."Create Advice" := true;
     end;
 
     local procedure FindWarehouseRequestForAdvice_FN(var WhseRqst_PT: Record "Warehouse Request"; AdviceHeader_PT: Record "Advice Header")

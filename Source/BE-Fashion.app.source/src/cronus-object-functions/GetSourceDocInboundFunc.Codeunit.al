@@ -56,6 +56,8 @@ codeunit 5138703 "Get Source Doc. Inbound Func."
 
         WhseRqst_LT.FilterGroup(0);
 
+        IsHandled_P := true;
+
         SourceDocSelection_LP.LookupMode(true);
         SourceDocSelection_LP.SetTableView(WhseRqst_LT);
         if SourceDocSelection_LP.RunModal() <> Action::LookupOK then

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7302 "Bin Content".
+/// Modules: [cronus-object-functions] [general-whs]
 /// </summary>
 codeunit 5407787 T_7302_BinContent_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407787 T_7302_BinContent_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -16,20 +17,23 @@ codeunit 5407787 T_7302_BinContent_EH
     local procedure OnBeforeInsert(var Rec: Record "Bin Content"; RunTrigger: Boolean)
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
+        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
-        // beterna KWE 26.08.2019
-        // if RunTrigger then  // beterna THK 11.05.20 auskommentiert
-        BinContentFunctions_LC.OnBeforeInsert_FN(Rec, RunTrigger);
+        // [general-whs]
+        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec, Rec.FIELDNO("Variant Code"));
+
+        // [cronus-object-functions]
+        BinContentFunctions_LC.SetRegisteringDate(Rec, RunTrigger);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Bin Content"; RunTrigger: Boolean)
     var
-        BinContentFunctions_LC: Codeunit "Bin Content Functions";
+        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
-        // beterna KWE 26.08.2019
         if RunTrigger then
-            BinContentFunctions_LC.OnBeforeDelete_FN(Rec);
+            // [general-whs] Check if deletion is allowed.
+            WHSGoodDataMgt_LC.DeleteTriggerBin(Rec, false);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeRenameEvent', '', false, false)]
@@ -37,17 +41,17 @@ codeunit 5407787 T_7302_BinContent_EH
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
     begin
-        // beterna KWE 26.08.2019
-        BinContentFunctions_LC.OnBeforeRename_FN(Rec);
+        // [cronus-object-functions] Forbid rename.
+        BinContentFunctions_LC.ForbidRename(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnAfterValidateEvent', 'Variant Code', false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "Bin Content"; var xRec: Record "Bin Content"; CurrFieldNo: Integer)
     var
-        BinContentFunctions_LC: Codeunit "Bin Content Functions";
+        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
-        // beterna KWE 26.08.2019
-        BinContentFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec, Rec.FieldNo(Rec."Variant Code"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnAfterValidateEvent', 'Zone Code', false, false)]
@@ -55,8 +59,8 @@ codeunit 5407787 T_7302_BinContent_EH
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
     begin
-        // beterna KWE 26.08.2019
-        BinContentFunctions_LC.OnAfterValidateZoneCode_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions] Set Fixed flag on Rec.
+        BinContentFunctions_LC.SetBinCodeFixed(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnBeforeCheckManualChange', '', false, false)]
@@ -64,7 +68,7 @@ codeunit 5407787 T_7302_BinContent_EH
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
     begin
-        // beterna KWE 26.08.2019
+        // [cronus-object-functions] Disable CheckManualChange().
         BinContentFunctions_LC.OnBeforeCheckManualChange_FN(CaptionField, IsHandled);
     end;
 
@@ -73,8 +77,8 @@ codeunit 5407787 T_7302_BinContent_EH
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
     begin
-        // beterna KWE 26.08.2019
-        BinContentFunctions_LC.OnValidateItemNoOnAfterValidateUoMCode_FN(BinContent, Item);
+        // [cronus-object-functions] Fill FN Fields on BinContent from Item.
+        BinContentFunctions_LC.FillFNFieldsOnBinContentFromItem(BinContent, Item);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", 'OnValidateItemNoOnBeforeValidateVariantCode', '', false, false)]
@@ -82,8 +86,8 @@ codeunit 5407787 T_7302_BinContent_EH
     var
         BinContentFunctions_LC: Codeunit "Bin Content Functions";
     begin
-        // beterna KWE 26.08.2019
-        BinContentFunctions_LC.OnValidateItemNoOnBeforeValidateVariantCode_FN(BinContent, IsHandled);
+        // [cronus-object-functions]
+        BinContentFunctions_LC.ValidateVariantCode(BinContent, IsHandled);
     end;
 }
 

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5766 "Whse.-Post Receipt + Pr. Pos.".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407867 C_5766_WhsePostRecPrPos_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407867 C_5766_WhsePostRecPrPos_EH
     var
         WhsePostRecPPFunctions_LC: Codeunit "Whse.-Post Rec. PP Functions";
     begin
-        // beterna SKe 21.05.2019
-        // Ersetzt COD5766 Whse.-Post Receipt + Pr. Pos.
+        // [cronus-object-functions] Wareneingang buchen und drucken mit SuppressCommit. Ersetzt codeunit 5766 "Whse.-Post Receipt + Pr. Pos.".
         WhsePostRecPPFunctions_LC.WhsePostReceiptPrPos_FN(WarehouseReceiptLine, IsHandled);
     end;
 }

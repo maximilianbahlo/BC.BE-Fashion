@@ -8,10 +8,9 @@ codeunit 5232558 "Ship-to Address Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeDelete_FN(var ShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
+    procedure CheckIfDeletionIsAllowed(var ShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
     var
         FashionCheckMgt_LC: Codeunit "Fashion Check Mgt.";
-        CustomerStructureMgt_LC: Codeunit "Customer Structure Mgt.";
         RecRefToCheck_LTR: RecordRef;
     begin
         // beterna KWE 22.08.2019
@@ -20,45 +19,16 @@ codeunit 5232558 "Ship-to Address Functions"
         RecRefToCheck_LTR.GetTable(ShiptoAddress_PT);
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
         // ...BEDAV SF 16.02.16
-
-        CustomerStructureMgt_LC.DeleteDCAdress(ShiptoAddress_PT);  // BEDAV SF 14.03.16
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeRename_FN(var ShiptoAddress_PT: Record "Ship-to Address"; var xShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
+    procedure ThrowErrorOnRename(var ShiptoAddress_PT: Record "Ship-to Address"; var xShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
     begin
         // beterna KWE 22.08.2019
         // Übernommen aus TAB222 "Ship-to Address" - OnRename().
         Error(RenameNotAllowedErr);
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnBeforeModify_FN(var ShiptoAddress_PT: Record "Ship-to Address"; var xShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
-    var
-        CustomerStructureMgt_LC: Codeunit "Customer Structure Mgt.";
-        CannotModifyAddressErr: Label 'You can´t modify the Address at this Customer. \ For modifying the Address you have to use Customer %1.', Comment = '%1';
-    begin
-        // beterna KWE 22.08.2019
-        // Übernommen aus TAB222 "Ship-to Address" - OnModify().
-        // Fashion BEDAV SF 14.03.16
-        if ShiptoAddress_PT."Source Ship-to-Addr. Cust. No." <> '' then
-            Error(CannotModifyAddressErr, ShiptoAddress_PT."Source Ship-to-Addr. Cust. No.");
-
-        if ShiptoAddress_PT."Distribution Center" then
-            CustomerStructureMgt_LC.UpdateDCAddress(ShiptoAddress_PT);
-
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnBeforeInsert_FN(var ShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
-    var
-        CustomerStructureMgt_LC: Codeunit "Customer Structure Mgt.";
-    begin
-        // beterna KWE 22.08.2019
-        // Übernommen aus TAB 222 "Ship-to Address" - OnInsert().
-        CustomerStructureMgt_LC.InsertNewShipToAddress(ShiptoAddress_PT);  // Fashion BEDAV SF 14.03.16
     end;
 }
 

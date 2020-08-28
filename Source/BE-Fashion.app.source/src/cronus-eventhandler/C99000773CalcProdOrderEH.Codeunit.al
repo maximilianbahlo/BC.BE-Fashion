@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 99000773 "Calculate Prod. Order".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407905 C_99000773_CalcProdOrder_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407905 C_99000773_CalcProdOrder_EH
     var
         CalculateProdOrderFunction_LC: Codeunit "Calculate Prod. Order Function";
     begin
-        // beterna CLI 25.07.19
-        CalculateProdOrderFunction_LC.OnTransferBOMOnAfterSetFiltersProdBOMLine_FN(ProdBOMLine, ProdOrderLine);
+        // [cronus-object-functions] Set additional FN filters.
+        CalculateProdOrderFunction_LC.SetFiltersOnProdBOMLine(ProdBOMLine, ProdOrderLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Calculate Prod. Order", 'OnTransferBOMProcessItemOnBeforeGetPlanningParameters', '', false, false)]
@@ -17,8 +18,8 @@ codeunit 5407905 C_99000773_CalcProdOrder_EH
     var
         CalculateProdOrderFunction_LC: Codeunit "Calculate Prod. Order Function";
     begin
-        // beterna CLI 09.08.19
-        CalculateProdOrderFunction_LC.OnInitProdOrderComp_FN(ProdOrderComponent, ProductionBOMLine);
+        // [cronus-object-functions] Fill FN fields in ProdOrderComponent.
+        CalculateProdOrderFunction_LC.FillFNFieldsInProdOrderComp(ProdOrderComponent, ProductionBOMLine);
     end;
 }
 

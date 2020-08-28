@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 9 "Country/Region".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407634 "T_9_Country/Region_EH"
 {
@@ -8,9 +9,7 @@ codeunit 5407634 "T_9_Country/Region_EH"
     var
         CountryRegionFunctions_LC: Codeunit "Country/Region Functions";
     begin
-        // beterna KWE 07.08.2019
-        // Validiert den ISO Code
-        // Übernommen aus TAB9 ISO Code - OnValidate().
+        // [cronus-object-functions] Check if iso code is already in use.
         CountryRegionFunctions_LC.ValidateISOCode_FN(Rec);
     end;
 
@@ -19,9 +18,7 @@ codeunit 5407634 "T_9_Country/Region_EH"
     var
         CountryRegionFunctions_LC: Codeunit "Country/Region Functions";
     begin
-        // beterna KWE 07.08.2019
-        // Validiert die Referenzgröße
-        // Übernommen aus TAB9 Reference Size - OnValidate().
+        // [cronus-object-functions]
         CountryRegionFunctions_LC.ValidateReferenceSize_FN(Rec);
     end;
 }

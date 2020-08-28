@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5876 "Phys. Invt. Rec.-Finish".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407896 C_5876_PhysInvtRecFinish_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407896 C_5876_PhysInvtRecFinish_EH
     var
         PhysInvtRecFinishFunct_LC: Codeunit "Phys. Invt. Rec.-Finish Funct.";
     begin
-        // beterna SKe 19.07.2019
-        // Inventurterminverwaltung aktualisieren, wenn alle Inventurerfassungen abgeschlossen sind
+        // [cronus-object-functions] Inventurterminverwaltung aktualisieren, wenn alle Inventurerfassungen abgeschlossen sind.
         PhysInvtRecFinishFunct_LC.UpdatePhysInventoryManagement(PhysInvtRecordHeader);
     end;
 
@@ -18,8 +18,7 @@ codeunit 5407896 C_5876_PhysInvtRecFinish_EH
     var
         PhysInvtRecFinishFunct_LC: Codeunit "Phys. Invt. Rec.-Finish Funct.";
     begin
-        // beterna SKe 19.07.2019
-        // Neuberechnung der Sollmenge in den Zeilen
+        // [cronus-object-functions] Neuberechnung der Sollmenge in den Zeilen.
         PhysInvtRecFinishFunct_LC.FillFNFieldsInPhysInvtOrderLine(PhysInvtOrderLine);
     end;
 }

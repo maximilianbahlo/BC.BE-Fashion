@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5510 "Production Journal Mgt".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407885 C_5510_ProdJnlMgt_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407885 C_5510_ProdJnlMgt_EH
     var
         ProductionJournalMgtFcts_LC: Codeunit "Production Journal Mgt. Fcts";
     begin
-        // beterna KWE 15.07.2019
-        // FN-Felder füllen in COD5510 Production Journal Mgt InsertConsumptionJnlLine()
+        // [cronus-object-functions] FN-Felder füllen in COD5510 Production Journal Mgt InsertConsumptionJnlLine().
         ProductionJournalMgtFcts_LC.FillFNFieldsInInsertConsumptionJnlLine(ItemJournalLine, ProdOrderComp, ProdOrderLine, Level);
     end;
 }

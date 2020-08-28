@@ -8,7 +8,7 @@ codeunit 5232644 T_901_AssemblyLine_EH
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
     begin
-        // beterna KWE 22.08.2019
+        // [cronus-object-functions] 
         AssemblyLineFunctions_LC.OnAfterCopyFromItem_FN(AssemblyLine, Item, AssemblyHeader);
     end;
 
@@ -17,7 +17,7 @@ codeunit 5232644 T_901_AssemblyLine_EH
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
     begin
-        // beterna KWE 22.08.2019
+        // [cronus-object-functions] 
         AssemblyLineFunctions_LC.OnAfterValidateLocationCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -26,7 +26,7 @@ codeunit 5232644 T_901_AssemblyLine_EH
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
     begin
-        // beterna KWE 22.08.2019
+        // [cronus-object-functions] 
         AssemblyLineFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
     end;
 }

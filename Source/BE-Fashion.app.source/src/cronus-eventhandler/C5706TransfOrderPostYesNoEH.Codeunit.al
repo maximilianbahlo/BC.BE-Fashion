@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5706 "TransferOrder-Post (Yes/No)".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407877 C_5706_TransfOrderPostYesNo_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407877 C_5706_TransfOrderPostYesNo_EH
     var
         TransfOrderPostYesNoFun_LC: Codeunit "TransfOrder-Post (Yes/No) Fun.";
     begin
-        // beterna CLI 17.07.2019
-        // ersetzt COD5706 TransferOrder-Post (Yes/No)
+        // [cronus-object-functions] Buchung mit SuppressCommit. Ersetzt codeunit 5706 "TransferOrder-Post (Yes/No).
         TransfOrderPostYesNoFun_LC.TransferOrderPostYesNo_FN(TransHeader, IsHandled);
     end;
 }

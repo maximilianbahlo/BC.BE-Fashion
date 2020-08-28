@@ -6,7 +6,7 @@ codeunit 5232585 "Production BOM Line Functions"
     begin
     end;
 
-    procedure OnBeforeDelete_FN(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    procedure DeleteAssignedData(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProdBOMSize_LT: Record "Production BOM Size Matrix";
         ProdBOMColour_LT: Record "Production BOM Colour Matrix";
@@ -47,7 +47,7 @@ codeunit 5232585 "Production BOM Line Functions"
 
     end;
 
-    procedure OnBeforeInsert_FN(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    procedure CheckProductionBOMNo(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - OnInsert().

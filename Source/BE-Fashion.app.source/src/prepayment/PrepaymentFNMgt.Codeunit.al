@@ -8,6 +8,21 @@ codeunit 5407527 "Prepayment FN Mgt."
     end;
 
     [Scope('OnPrem')]
+    procedure CheckPrepaymentNecessary(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
+    var
+        MyNotification_L: Notification;
+        WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released.\Prepayment was not advanced.', Comment = '%1';
+    begin
+        // Prüfung Vorauskasse notwendig
+        if WhseShptHeader_PT."Prepayment Necessary" then
+            if not WhseShptHeader_PT."Advance Prepayments" then begin
+                MyNotification_L.Message := StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.");
+                MyNotification_L.Scope := NotificationScope::LocalScope;
+                MyNotification_L.Send();
+            end;
+    end;
+
+    [Scope('OnPrem')]
     procedure CalculateandPostPrepaymentsSO(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskQuestion_P: Boolean)
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -242,6 +257,15 @@ codeunit 5407527 "Prepayment FN Mgt."
             exit(false);
 
         exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CallCheckAllowDeleteWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    var
+        ExistingPrepaymentsErr: Label 'Whse. Shipment %1 cannot be deleted, because there are exists Prepayments.', Comment = '%1';
+    begin
+        if not CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_PT) then
+            Error(ExistingPrepaymentsErr, WarehouseShipmentHeader_PT."No.");
     end;
 
     [Scope('OnPrem')]

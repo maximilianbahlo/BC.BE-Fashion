@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 246 "Requisition Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407628 T_246_RequisitionLine_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407628 T_246_RequisitionLine_EH
     var
         RequisitionLineFunctions_LC: Codeunit "Requisition Line Functions";
     begin
-        // beterna KWE 05.08.2019
-        RequisitionLineFunctions_LC.OnAfterCopyFromItem(RequisitionLine, Item);
+        // [cronus-object-functions] Fill FN Fields on RequisitionLine.
+        RequisitionLineFunctions_LC.FillFNFieldsOnRequLineFromItem(RequisitionLine, Item);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", 'OnBeforeValidateEvent', 'Vendor Item No.', false, false)]
@@ -17,8 +18,8 @@ codeunit 5407628 T_246_RequisitionLine_EH
     var
         RequisitionLineFunctions_LC: Codeunit "Requisition Line Functions";
     begin
-        // beterna KWE 08.08.2019
-        RequisitionLineFunctions_LC.SetRequisitionLine_FN(Rec);
+        // [cronus-object-functions]
+        RequisitionLineFunctions_LC.SetVendorItemNoToUppercase(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Requisition Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
@@ -26,8 +27,8 @@ codeunit 5407628 T_246_RequisitionLine_EH
     var
         RequisitionLineFunctions_LC: Codeunit "Requisition Line Functions";
     begin
-        // beterna KWE 22.08.2019
-        RequisitionLineFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions] Set colour, size run, size, ean.
+        RequisitionLineFunctions_LC.SetFNAttributesFromItemVariant(Rec, xRec, CurrFieldNo);
     end;
 }
 

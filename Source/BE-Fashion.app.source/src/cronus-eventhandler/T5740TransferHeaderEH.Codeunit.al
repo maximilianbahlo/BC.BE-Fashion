@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5740 "Transfer Header".
+/// Modules: [cronus-object-functions] [general-whs] 
 /// </summary>
 codeunit 5407844 T_5740_TransferHeader_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
     begin
-        // "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist
+        // [cronus-object-functions] "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist-
         TransferHeaderFunctions_LC.CheckDirectTransfer(Rec);
     end;
 
@@ -17,7 +18,7 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
     begin
-        // "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist
+        // [cronus-object-functions] "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist-
         TransferHeaderFunctions_LC.CheckDirectTransfer(Rec);
     end;
 
@@ -26,8 +27,7 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
     begin
-        // beterna SKe 25.07.2019
-        // "Direkte Umlagerung" deaktivieren, wenn ein Transitlagerort angegeben ist
+        // [cronus-object-functions] "Direkte Umlagerung" deaktivieren, wenn ein Transitlagerort angegeben ist-
         TransferHeaderFunctions_LC.DisableDirectTransfer(Rec);
     end;
 
@@ -36,8 +36,7 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
-        // beterna SKe 26.07.2019
-        // Fashion WHS Wenn bereits Zeilen erfasst wurden ist keine Änderun mehr erlaubt.
+        // [general-whs] Wenn bereits Zeilen erfasst wurden ist keine Änderung mehr erlaubt.
         WHSGoodDataMgt_LC.TransferHeaderCheckLinesExist(Rec);
     end;
 
@@ -46,8 +45,7 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
-        // beterna SKe 26.07.2019
-        // Fashion WHS Wenn bereits Zeilen erfasst wurden ist keine Änderun mehr erlaubt.
+        // [general-whs] Wenn bereits Zeilen erfasst wurden ist keine Änderung mehr erlaubt.
         WHSGoodDataMgt_LC.TransferHeaderCheckLinesExist(Rec);
     end;
 
@@ -56,8 +54,7 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
-        // beterna SKe 26.07.2019
-        // Fashion WHS Wenn bereits Zeilen erfasst wurden ist keine Änderun mehr erlaubt.
+        // [general-whs] Wenn bereits Zeilen erfasst wurden ist keine Änderung mehr erlaubt.
         WHSGoodDataMgt_LC.TransferHeaderCheckLinesExist(Rec);
     end;
 
@@ -66,8 +63,7 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
     begin
-        // beterna SKe 26.07.2019
-        // FN Felder füllen bei InitRecord()
+        // [cronus-object-functions] FN Felder füllen bei InitRecord().
         TransferHeaderFunctions_LC.FillFNFieldsOnInitRecord(TransferHeader);
     end;
 
@@ -76,8 +72,7 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
     begin
-        // beterna SKe 26.07.2019
-        // Geschäftsbuchungsgruppe auf Zeilen aktualisieren
+        // [cronus-object-functions] Geschäftsbuchungsgruppe auf Zeilen aktualisieren.
         TransferHeaderFunctions_LC.UpdateGenBusPostingGroupInLines(TransferLine, TransferHeader, FieldID);
     end;
 
@@ -86,8 +81,8 @@ codeunit 5407844 T_5740_TransferHeader_EH
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
     begin
-        // beterna KWE 28.01.2020
-        TransferHeaderFunctions_LC.OnBeforeShouldDeleteOneTransferOrder_FN(TransferLine, ShouldDelete, IsHandled);
+        // [cronus-object-functions] Check if transfer header should be deleted.
+        TransferHeaderFunctions_LC.CheckIfShouldDeleteTransferOrder(TransferLine, ShouldDelete, IsHandled);
     end;
 }
 

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 6620 "Copy Document Mgt.".
+/// Modules: [cronus-object-functions] [commission] 
 /// </summary>
 codeunit 5407887 C_6620_CopyDocumentMgt_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 18.07.19
-        CopyDocumentMgtFunctions_LC.OnAfterInitSalesLineFields_FN(SalesLine);
+        // [cronus-object-functions] Fill FN Fields.
+        CopyDocumentMgtFunctions_LC.FillFNFieldsOnAfterInitSalesLine(SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterSetDefaultValuesToSalesLine', '', false, false)]
@@ -17,7 +18,7 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 18.07.19
+        // [cronus-object-functions] Clear FN Fields.
         CopyDocumentMgtFunctions_LC.ClearSalesLineFashionFields_FN(ToSalesLine);
     end;
 
@@ -26,7 +27,7 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 18.07.19
+        // [cronus-object-functions] Clear FN Fields.
         CopyDocumentMgtFunctions_LC.ClearPurchLineFashionFields_FN(ToPurchaseLine);
     end;
 
@@ -35,8 +36,8 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 18.07.19
-        CopyDocumentMgtFunctions_LC.OnBeforeCopySalesInvLinesToBuffer_FN(FromSalesLine, FromSalesInvLine);
+        // [cronus-object-functions] Fill "Returned Sales Order No.".
+        CopyDocumentMgtFunctions_LC.FillReturnedSalesOrderNoFromSalesInvLine(FromSalesLine, FromSalesInvLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnBeforeCopySalesShptLinesToBuffer', '', false, false)]
@@ -44,26 +45,34 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 18.07.19
-        CopyDocumentMgtFunctions_LC.OnBeforeCopySalesShptLinesToBuffer_FN(FromSalesLine, FromSalesShptLine);
+        // [cronus-object-functions] Fill "Returned Sales Order No.".
+        CopyDocumentMgtFunctions_LC.FillReturnedSalesOrderNoFromSalesShptLine(FromSalesLine, FromSalesShptLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterUpdateSalesLine', '', false, false)]
     local procedure OnAfterUpdateSalesLine_FN(var ToSalesHeader: Record "Sales Header"; var ToSalesLine: Record "Sales Line"; var FromSalesHeader: Record "Sales Header"; var FromSalesLine: Record "Sales Line"; var CopyThisLine: Boolean; RecalculateAmount: Boolean; FromSalesDocType: Option; var CopyPostedDeferral: Boolean)
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // beterna CLI 22.07.19
-        CopyDocumentMgtFunctions_LC.OnUpdateSalesLineOnAfterSetDefaultValuesToSalesLine_FN(ToSalesLine, FromSalesLine, FromSalesDocType);
+        // [commission] Copy commission.
+        CommissionMgt_LC.CopySalesDocCommToDocComm(FromSalesLine, ToSalesLine);
+
+        // [cronus-object-functions] Copy Sales Comment Line.
+        CopyDocumentMgtFunctions_LC.CopySalesLineComment_FN(FromSalesLine."Document No.", FromSalesLine."Line No.", FromSalesDocType, ToSalesLine."Document No.", ToSalesLine."Line No.", ToSalesLine."Document Type");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry', '', false, false)]
     local procedure OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry_FN(var ToSalesHeader: Record "Sales Header"; FromDocType: Option; FromDocNo: Code[20])
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
+        CopyDocumentMgt_LC: Codeunit "Copy Document Mgt.";
     begin
-        // beterna CLI 09.08.19
-        CopyDocumentMgtFunctions_LC.OnAfterCopyFieldsFromOldSalesHeaderOnBeforeUpdateCustLedgerEntry_FN(ToSalesHeader, FromDocNo, FromDocType);
+        // [cronus-object-functions] Clear FN Fields.
+        CopyDocumentMgtFunctions_LC.ClearSalesHeadFashionFields_FN(ToSalesHeader);
+
+        // [cronus-object-functions] Copy Sales Comment Line.
+        CopyDocumentMgtFunctions_LC.CopySalesHeaderComment_FN(FromDocNo, "Sales Comment Document Type".FromInteger(CopyDocumentMgt_LC.DeferralTypeForSalesDoc(FromDocType)), ToSalesHeader."No.", ToSalesHeader."Document Type");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnCopyPurchDocUpdateHeaderOnBeforeUpdateVendLedgerEntry', '', false, false)]
@@ -71,17 +80,17 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 09.08.19
-        CopyDocumentMgtFunctions_LC.OnAfterCopyFieldsFromOldPurchHeaderOnBeforeUpdateCustLedgerEntry_FN(ToPurchaseHeader);
+        // [cronus-object-functions] Clear FN Fields.
+        CopyDocumentMgtFunctions_LC.ClearPurchHeadFashionFields_FN(ToPurchaseHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterUpdatePurchLine', '', false, false)]
     local procedure OnAfterCopyPurchLines_FN(var ToPurchHeader: Record "Purchase Header"; var ToPurchLine: Record "Purchase Line"; var FromPurchHeader: Record "Purchase Header"; var FromPurchLine: Record "Purchase Line"; var CopyThisLine: Boolean; RecalculateAmount: Boolean; FromPurchDocType: Option; var CopyPostedDeferral: Boolean)
     var
-        CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // beterna CLI 22.07.19
-        CopyDocumentMgtFunctions_LC.OnAfterCopyPurchLines_FN(FromPurchLine, ToPurchLine);
+        // [commission] Copy commission.
+        CommissionMgt_LC.CopyPurchDocCommToDocComm(FromPurchLine, ToPurchLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterRecalculateSalesLine', '', false, false)]
@@ -89,8 +98,8 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 22.07.19
-        CopyDocumentMgtFunctions_LC.OnAfterRecalculateSalesLine_FN(ToSalesLine);
+        // [cronus-object-functions] Validate "Agent No.".
+        CopyDocumentMgtFunctions_LC.ValidateAgentNoOnSalesLine(ToSalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterRecalculatePurchLine', '', false, false)]
@@ -98,8 +107,8 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 09.08.19
-        CopyDocumentMgtFunctions_LC.OnAfterRecalculatePurchLine_FN(PurchaseLine);
+        // [cronus-object-functions] Validate "Agent No.".
+        CopyDocumentMgtFunctions_LC.ValidateAgentNoOnPurchLine(PurchaseLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterCopySalesLineFromSalesShptLineBuffer', '', false, false)]
@@ -107,8 +116,11 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 22.07.19
-        CopyDocumentMgtFunctions_LC.OnCopySalesShptLinesToBuffer_FN(FromSalesShipmentLine, ToSalesLine, RecalculateLines);
+        // [commission] Copy commission if not RecalculateLines.
+        CopyDocumentMgtFunctions_LC.CopySalesPstdDocCommToDocCommForBuffer(FromSalesShipmentLine, ToSalesLine, RecalculateLines);
+
+        // [cronus-object-functions] Copy Sales Comment Line.
+        CopyDocumentMgtFunctions_LC.CopySalesLineComment_FN(FromSalesShipmentLine."Document No.", FromSalesShipmentLine."Line No.", "Sales Comment Document Type"::Shipment, ToSalesLine."Document No.", ToSalesLine."Line No.", ToSalesLine."Document Type");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterCopySalesLineFromSalesLineBuffer', '', false, false)]
@@ -116,8 +128,11 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 22.07.19
-        CopyDocumentMgtFunctions_LC.OnAfterCopySalesLineFromSalesLineBuffer_FN(ToSalesLine, FromSalesInvLine, RecalculateLines, ToSalesHeader, FromSalesLineBuf);
+        // [commission] Copy commission.
+        CopyDocumentMgtFunctions_LC.CopySalesPstdDocCommToDocCommForSalesLineBuffer(ToSalesLine, FromSalesInvLine, RecalculateLines, ToSalesHeader, FromSalesLineBuf);
+
+        // [cronus-object-functions] Copy Sales Comment Line.
+        CopyDocumentMgtFunctions_LC.CopySalesCommentLineForSalesLineBuffer(ToSalesLine, FromSalesInvLine, RecalculateLines, ToSalesHeader, FromSalesLineBuf);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterCopySalesLineFromSalesCrMemoLineBuffer', '', false, false)]
@@ -125,8 +140,11 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 22.07.19
-        CopyDocumentMgtFunctions_LC.OnAfterCopySalesLineFromSalesCrMemoLineBuffer_FN(ToSalesLine, FromSalesCrMemoLine, RecalculateLines, ToSalesHeader, FromSalesLineBuf);
+        // [commission] Copy commission.
+        CopyDocumentMgtFunctions_LC.CopySalesPstdDocCommToDocCommForSalesCrMemoLineBuffer(ToSalesLine, FromSalesCrMemoLine, RecalculateLines, ToSalesHeader, FromSalesLineBuf);
+
+        // [cronus-object-functions] Copy Sales Comment Line.
+        CopyDocumentMgtFunctions_LC.CopySalesLineCommentForSalesCrMemoLineBuffer(ToSalesLine, FromSalesCrMemoLine, ToSalesHeader, FromSalesLineBuf);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterCopySalesLineFromReturnRcptLineBuffer', '', false, false)]
@@ -134,11 +152,11 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 23.07.19
-        // beterna CLI 13.08.19...
-        // CopyDocumentMgtFunctions_LC.OnAfterCopySalesLineFromReturnRcptLineBuffer_FN(ToSalesLine,FromReturnReceiptLine,RecalculateLines,ToSalesHeader,CopyItemTrkg);
-        CopyDocumentMgtFunctions_LC.OnAfterCopySalesLineFromReturnRcptLineBuffer_FN(ToSalesLine, FromReturnReceiptLine, RecalculateLines, ToSalesHeader, CopyItemTrkg);
-        // ...beterna CLI 13.08.19
+        // [commission] Copy commission.
+        CopyDocumentMgtFunctions_LC.CopySalesPstdDocCommToDocCommForReturnRcptLineBuffer(ToSalesLine, FromReturnReceiptLine, RecalculateLines, ToSalesHeader, CopyItemTrkg);
+
+        // [cronus-object-functions] Copy Sales Comment Line.
+        CopyDocumentMgtFunctions_LC.CopySalesLineCommentForReturnRcptLineBuffer(ToSalesLine, FromReturnReceiptLine, ToSalesHeader, CopyItemTrkg);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterCopyPurchLineFromPurchRcptLineBuffer', '', false, false)]
@@ -146,11 +164,8 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 23.07.19
-        // beterna CLI 13.08.19...
-        // CopyDocumentMgtFunctions_LC.OnAfterCopyPurchLineFromPurchRcptLineBuffer_FN(ToPurchaseLine,FromPurchRcptLine,RecalculateLines,CopyItemTrkg);
-        CopyDocumentMgtFunctions_LC.OnAfterCopyPurchLineFromPurchRcptLineBuffer_FN(ToPurchaseLine, FromPurchRcptLine, RecalculateLines, CopyItemTrkg);
-        // ...beterna CLI 13.08.19
+        // [commission] Copy commission.
+        CopyDocumentMgtFunctions_LC.CopyPurchPstdDocCommToDocCommFromPurchRcptLineBuffer(ToPurchaseLine, FromPurchRcptLine, RecalculateLines, CopyItemTrkg);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterCopyPurchLineFromPurchLineBuffer', '', false, false)]
@@ -158,8 +173,8 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 23.07.19
-        CopyDocumentMgtFunctions_LC.OnAfterCopyPurchLineFromPurchLineBuffer_FN(ToPurchLine, FromPurchInvLine, RecalculateLines, ToPurchHeader, FromPurchLineBuf);
+        // [commission] Copy commission.
+        CopyDocumentMgtFunctions_LC.CopyPurchPstdDocCommToDocCommFromPurchLineBuffer(ToPurchLine, FromPurchInvLine, RecalculateLines, ToPurchHeader, FromPurchLineBuf);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterCopyPurchLineFromPurchCrMemoLineBuffer', '', false, false)]
@@ -167,8 +182,8 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 23.07.19
-        CopyDocumentMgtFunctions_LC.OnAfterCopyPurchLineFromPurchCrMemoLineBuffer_FN(ToPurchaseLine, FromPurchCrMemoLine, RecalculateLines, FromPurchLineBuf);
+        // [commission] Copy commission.
+        CopyDocumentMgtFunctions_LC.CopyPurchPstdDocCommToDocCommFromPurchCrMemoLineBuffer(ToPurchaseLine, FromPurchCrMemoLine, RecalculateLines, FromPurchLineBuf);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", 'OnAfterCopyPurchLineFromReturnShptLineBuffer', '', false, false)]
@@ -176,11 +191,8 @@ codeunit 5407887 C_6620_CopyDocumentMgt_EH
     var
         CopyDocumentMgtFunctions_LC: Codeunit "Copy Document Mgt. Functions";
     begin
-        // beterna CLI 23.07.19
-        // beterna CLI 13.08.19...
-        // CopyDocumentMgtFunctions_LC.OnAfterCopyPurchLineFromReturnShptLineBuffer_FN(ToPurchaseLine,FromReturnShipmentLine,RecalculateLines,CopyItemTrkg);
-        CopyDocumentMgtFunctions_LC.OnAfterCopyPurchLineFromReturnShptLineBuffer_FN(ToPurchaseLine, FromReturnShipmentLine, RecalculateLines, CopyItemTrkg);
-        // ...beterna CLI 13.08.19
+        // [commission] Copy commission.
+        CopyDocumentMgtFunctions_LC.CopyPurchPstdDocCommToDocCommFromReturnShptLineBuffer(ToPurchaseLine, FromReturnShipmentLine, RecalculateLines, CopyItemTrkg);
     end;
 }
 

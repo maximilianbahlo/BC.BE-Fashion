@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5878 "Phys. Invt. Record Line".
+/// Modules: [cronus-object-functions] [consignment]
 /// </summary>
 codeunit 5232614 T_5878_PhysInvtRecordLine_EH
 {
@@ -8,9 +9,9 @@ codeunit 5232614 T_5878_PhysInvtRecordLine_EH
     var
         PhysInvtRecordLineFunc_LC: Codeunit "Phys. Invt. Record Line Func.";
     begin
-        // beterna CLI 23.08.19
         if RunTrigger then
-            PhysInvtRecordLineFunc_LC.OnBeforeInsert_FN(Rec);
+            // [cronus-object-functions]
+            PhysInvtRecordLineFunc_LC.FillFNFielsOnPhysInvtRecordLine(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", 'OnValidateItemNoOnAfterInitFromTempRecord', '', false, false)]
@@ -18,17 +19,21 @@ codeunit 5232614 T_5878_PhysInvtRecordLine_EH
     var
         PhysInvtRecordLineFunc_LC: Codeunit "Phys. Invt. Record Line Func.";
     begin
-        // beterna CLI 23.08.19
-        PhysInvtRecordLineFunc_LC.OnValidateItemNoOnAfterInitFromTempRecord_FN(PhysInvtRecordLine, TempPhysInvtRecordLine);
+        // [cronus-object-functions] Copy values from TempPhysInvtRecordLine.
+        PhysInvtRecordLineFunc_LC.FillFNFielsOnPhysInvtRecordLineFromTempRec(PhysInvtRecordLine, TempPhysInvtRecordLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", 'OnAfterValidateEvent', 'Item No.', false, false)]
     local procedure OnAfterValidateItemNo_FN(var Rec: Record "Phys. Invt. Record Line"; var xRec: Record "Phys. Invt. Record Line"; CurrFieldNo: Integer)
     var
         PhysInvtRecordLineFunc_LC: Codeunit "Phys. Invt. Record Line Func.";
+        ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
     begin
-        // beterna CLI 23.08.19
+        // [cronus-object-functions]
         PhysInvtRecordLineFunc_LC.OnAfterValidateItemNo_FN(Rec);
+
+        // [consignment] Konsignationstyp & ggf. abweichende Buchungsgruppen holen.
+        ConsignmentMgt_LC.SetConsignmentValuesOnPhyInventoryRecordingOrderLine(Rec, Rec.FieldNo("Item No."));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Record Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
@@ -36,7 +41,7 @@ codeunit 5232614 T_5878_PhysInvtRecordLine_EH
     var
         PhysInvtRecordLineFunc_LC: Codeunit "Phys. Invt. Record Line Func.";
     begin
-        // beterna CLI 23.08.19
+        // [cronus-object-functions] Fill colour, size run, size, ean.
         PhysInvtRecordLineFunc_LC.OnAfterValidateVariantCode_FN(Rec);
     end;
 }

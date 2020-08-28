@@ -21,7 +21,7 @@ codeunit 5079408 "Res. Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopyFromResJnlLineToResLedgEntry_FN(var ResLedgerEntry_PT: Record "Res. Ledger Entry"; ResJournalLine_PT: Record "Res. Journal Line")
+    procedure FillFNFieldsInResLedgEntryFromResJnlLine(var ResLedgerEntry_PT: Record "Res. Ledger Entry"; ResJournalLine_PT: Record "Res. Journal Line")
     begin
         // beterna USC 02.02.2018 
         // aus C212

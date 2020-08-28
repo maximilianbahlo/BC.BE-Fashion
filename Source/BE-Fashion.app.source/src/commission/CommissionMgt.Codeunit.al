@@ -264,6 +264,16 @@ codeunit 5079326 "Commission Mgt."
     end;
 
     [Scope('OnPrem')]
+    procedure CallResetCommissionHeaderClosed(var PurchaseHeader_PT: Record "Purchase Header")
+    var
+        CommissionHeader_LT: Record "Commission Calculation Header";
+    begin
+        if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) then begin
+            ResetCommissionHeaderClosed(1, PurchaseHeader_PT."No.");
+        end;
+    end;
+
+    [Scope('OnPrem')]
     procedure ResetCommissionHeaderClosed(AppltoDocType_P: Integer; DocNo_P: Code[20])
     var
         CommissionHeader_LT: Record "Commission Calculation Header";
@@ -710,6 +720,36 @@ codeunit 5079326 "Commission Mgt."
                 DocCommissionLineArchiv_LT."Doc. No. Occurrence" := SalesHeader_PT."Doc. No. Occurrence";
                 DocCommissionLineArchiv_LT.Insert();
             until DocumentCommissionLine_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteArchivedSalesCommissionLines(var SalesHeaderArchive_PT: Record "Sales Header Archive")
+    var
+        DocCommissionLineArchiv_LT: Record "Doc. Commission Line Archiv";
+    begin
+        DocCommissionLineArchiv_LT.Reset();
+        DocCommissionLineArchiv_LT.SetRange(Type, DocCommissionLineArchiv_LT.Type::Sale);
+        DocCommissionLineArchiv_LT.SetRange("Document Type", SalesHeaderArchive_PT."Document Type");
+        DocCommissionLineArchiv_LT.SetRange("Document No.", SalesHeaderArchive_PT."No.");
+        DocCommissionLineArchiv_LT.SetRange("Version No.", SalesHeaderArchive_PT."Version No.");
+        DocCommissionLineArchiv_LT.SetRange("Doc. No. Occurrence", SalesHeaderArchive_PT."Doc. No. Occurrence");
+        if not DocCommissionLineArchiv_LT.IsEmpty() then
+            DocCommissionLineArchiv_LT.DeleteAll();
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteArchivedSalesCommissionLinesForSalesLine(var SalesLineArchive_PT: Record "Sales Line Archive")
+    var
+        DocCommissionLineArchiv_LT: Record "Doc. Commission Line Archiv";
+    begin
+        DocCommissionLineArchiv_LT.Reset();
+        DocCommissionLineArchiv_LT.SetRange("Document Type", SalesLineArchive_PT."Document Type");
+        DocCommissionLineArchiv_LT.SetRange("Document No.", SalesLineArchive_PT."Document No.");
+        DocCommissionLineArchiv_LT.SetRange("Document Line No.", SalesLineArchive_PT."Line No.");
+        DocCommissionLineArchiv_LT.SetRange("Version No.", SalesLineArchive_PT."Version No.");
+        DocCommissionLineArchiv_LT.SetRange("Doc. No. Occurrence", SalesLineArchive_PT."Doc. No. Occurrence");
+        if not DocCommissionLineArchiv_LT.IsEmpty() then
+            DocCommissionLineArchiv_LT.DeleteAll();
     end;
 
     [Scope('OnPrem')]

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5722 "Item Category".
+/// Modules: [cronus-object-functions] [replenishment]
 /// </summary>
 codeunit 5407851 T_5722_ItemCategory_EH
 {
@@ -9,6 +10,7 @@ codeunit 5407851 T_5722_ItemCategory_EH
         ItemCategoryFunctions_LC: Codeunit "Item Category Functions";
     begin
         if RunTrigger then
+            // [cronus-object-functions] Delete "Fashion Default Dimension" for Rec.
             ItemCategoryFunctions_LC.DeleteFashionDefaultDimFromItemCategory(Rec);
     end;
 
@@ -17,9 +19,9 @@ codeunit 5407851 T_5722_ItemCategory_EH
     var
         ItemCategoryFunctions_LC: Codeunit "Item Category Functions";
     begin
-        // beterna KWE 19.08.2019
         if RunTrigger then
-            ItemCategoryFunctions_LC.OnBeforeRename_FN(Rec, xRec);
+            // [cronus-object-functions] Forbid rename
+            ItemCategoryFunctions_LC.ForbidRename(Rec, xRec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Category", 'OnBeforeDeleteEvent', '', false, false)]
@@ -27,7 +29,7 @@ codeunit 5407851 T_5722_ItemCategory_EH
     var
         ItemCategoryFunctions_LC: Codeunit "Item Category Functions";
     begin
-        // beterna KWE 19.08.2019
+        // [cronus-object-functions] Check if deletion is allowed.
         if RunTrigger then
             ItemCategoryFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
@@ -36,10 +38,16 @@ codeunit 5407851 T_5722_ItemCategory_EH
     local procedure OnAfterDelete(var Rec: Record "Item Category"; RunTrigger: Boolean)
     var
         ItemCategoryFunctions_LC: Codeunit "Item Category Functions";
+        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
     begin
         // beterna KWE 19.08.2019
-        if RunTrigger then
-            ItemCategoryFunctions_LC.OnAfterDelete_FN(Rec);
+        if RunTrigger then begin
+            // [cronus-object-functions] Delete assigned data.
+            ItemCategoryFunctions_LC.DeleteAssignedData(Rec);
+
+            // [replenishment] Delete nos correction factors.
+            ReplenishmentMgt_LC.DeleteNOSCorrectionFactors(Rec);
+        end;
     end;
 }
 

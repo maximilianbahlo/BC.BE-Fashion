@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 203 "Res. Ledger Entry".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407840 T_203_ResLedgerEntry_EH
 {
@@ -8,7 +9,8 @@ codeunit 5407840 T_203_ResLedgerEntry_EH
     var
         ResJournalLineFunctions_LC: Codeunit "Res. Journal Line Functions";
     begin
-        ResJournalLineFunctions_LC.CopyFromResJnlLineToResLedgEntry_FN(ResLedgerEntry, ResJournalLine);  // beterna USC 02.02.2018
+        // [cronus-object-functions] Fill FN fields.
+        ResJournalLineFunctions_LC.FillFNFieldsInResLedgEntryFromResJnlLine(ResLedgerEntry, ResJournalLine);
     end;
 }
 

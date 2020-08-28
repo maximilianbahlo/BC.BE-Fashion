@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7318 "Posted Whse. Receipt Header".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407784 T_7318_PostedWhseRcptHeader_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407784 T_7318_PostedWhseRcptHeader_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions] 
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -17,8 +18,8 @@ codeunit 5407784 T_7318_PostedWhseRcptHeader_EH
     var
         PostedWhseRcptHeaderFcts_LC: Codeunit "Posted Whse Rcpt Header Fcts.";
     begin
-        // beterna KWE 27.08.2019
-        PostedWhseRcptHeaderFcts_LC.OnInsertOnBeforeTestWhseReceiptNos_FN(WarehouseSetup, IsHandled);
+        // [cronus-object-functions] 
+        PostedWhseRcptHeaderFcts_LC.TestPostedWhseReceiptNos(WarehouseSetup, IsHandled);
     end;
 }
 

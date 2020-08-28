@@ -1,28 +1,27 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 4 "Currency".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407632 "T_4_Currency_EH"
 {
     [EventSubscriber(ObjectType::Table, Database::Currency, 'OnBeforeInsertEvent', '', false, false)]
-    local procedure OnBeforeInsert(var Rec: Record Currency; RunTrigger: Boolean)
+    local procedure OnBeforeInsert_FN(var Rec: Record Currency; RunTrigger: Boolean)
     var
         CurrencyFunctions_LC: Codeunit "Currency Functions";
     begin
-        // beterna KWE 07.08.2019
-        // Übernommen aus TAB4 OnInsert()
+        // [cronus-object-functions] Check if currency is company currency.
         IF RunTrigger THEN
-            CurrencyFunctions_LC.CheckCurrency_FN(Rec); // BEDAV LT 20.04.15
+            CurrencyFunctions_LC.CheckCurrency_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Currency, 'OnBeforeModifyEvent', '', false, false)]
-    local procedure OnBeforeModify(var Rec: Record Currency; var xRec: Record Currency; RunTrigger: Boolean)
+    local procedure OnBeforeModify_FN(var Rec: Record Currency; var xRec: Record Currency; RunTrigger: Boolean)
     var
         CurrencyFunctions_LC: Codeunit "Currency Functions";
     begin
-        // beterna KWE 07.08.2019
-        // Übernommen aus TAB4 OnModify()
+        // [cronus-object-functions] Check if currency is company currency.
         IF RunTrigger THEN
-            CurrencyFunctions_LC.CheckCurrency_FN(Rec);  // BEDAV LT 20.04.15
+            CurrencyFunctions_LC.CheckCurrency_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Currency, 'OnAfterValidateEvent', 'ISO Code', false, false)]
@@ -30,8 +29,7 @@ codeunit 5407632 "T_4_Currency_EH"
     var
         CurrencyFunctions_LC: Codeunit "Currency Functions";
     begin
-        // beterna KWE 07.08.2019
-        // Übernommen aus TAB4 ISO Code - OnValidate()
+        // [cronus-object-functions] Check if ISO code is already in use.
         CurrencyFunctions_LC.ValidateISOCode_FN(Rec, CurrFieldNo);
     end;
 }

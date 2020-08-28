@@ -8,7 +8,7 @@ codeunit 5232557 "Item Ledger Entry Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeVerifyOnInventory_FN(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; IsHandled_P: Boolean)
+    procedure CheckIfItemVariantHasInventory(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; IsHandled_P: Boolean)
     var
         Item_LT: Record Item;
         IsNotOnInventoryErr: Label 'Item %1 Variant %2 Size %3 %4 Colour %5 Lot No. %6 Serial No. %7 is not on inventory.', Comment = '%1 %2 %3 %4 %5 %6 %7';

@@ -1,7 +1,5 @@
 codeunit 5138677 "Whse.-Shipment Rele. Functions"
 {
-    // beterna SKe 11.07.2019 - erstellt.
-
 
     trigger OnRun()
     begin
@@ -105,22 +103,6 @@ codeunit 5138677 "Whse.-Shipment Rele. Functions"
             MyNotification_L.Scope := NotificationScope::LocalScope;
             MyNotification_L.Send();
         end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure CheckPrepaymentNecessary(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
-    var
-        MyNotification_L: Notification;
-        WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released.\Prepayment was not advanced.', Comment = '%1';
-    begin
-        // beterna SKe 11.07.2019
-        // Prüfung Vorauskasse notwendig
-        if WhseShptHeader_PT."Prepayment Necessary" then
-            if not WhseShptHeader_PT."Advance Prepayments" then begin
-                MyNotification_L.Message := StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.");
-                MyNotification_L.Scope := NotificationScope::LocalScope;
-                MyNotification_L.Send();
-            end;
     end;
 
     [Scope('OnPrem')]

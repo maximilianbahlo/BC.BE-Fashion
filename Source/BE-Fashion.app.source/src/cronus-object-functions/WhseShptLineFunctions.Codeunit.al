@@ -15,7 +15,7 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterInitNewWhseShptLine_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
+    procedure FillFNFieldsFromSalesLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", SalesLine_PT."No.");
@@ -25,7 +25,7 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeCreateShptLineFromSalesLine_FN(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
+    procedure FillFNFieldsFromSalesLine2(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     var
         FashionSetup_LT: Record "Fashion Setup";
     begin
@@ -38,7 +38,7 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnFromPurchLine2ShptLineOnAfterInitNewLine_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; PurchLine_PT: Record "Purchase Line")
+    procedure FillFNFieldsInPurchLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; PurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. FromPurchLine2ShptLine
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", PurchLine_PT."No.");
@@ -48,7 +48,7 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnFromTransLine2ShptLineOnAfterInitNewLine_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; TransLine_PT: Record "Transfer Line")
+    procedure FillFNFieldsInTransLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; TransLine_PT: Record "Transfer Line")
     begin
         // beterna CLI 25.07.19 aus COD5750 Fkt. FromTransLine2ShptLine
         WhseShptLine_PT.Validate(WhseShptLine_PT."Item No.", TransLine_PT."Item No.");
@@ -58,29 +58,7 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterDelete_FN(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; RunTrigger_P: Boolean)
-    var
-        WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
-    begin
-        // beterna KWE 26.08.2019
-        // Übernommen aus TAB7321 "Warehouse Shipment Line" OnDelete().
-
-        WhseShptLineFunctions_LC.DeletePackageLines_FN(WarehouseShipmentLine_PT);
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateQtytoShip_FN(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
-    var
-        WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
-    begin
-        // beterna KWE 26.08.2019
-        // Übernommen aus TAB7321 "Warehouse Shipment Line" Qty. to Ship - OnValidate().
-
-        WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(WarehouseShipmentLine_PT);
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnBeforeValidateQtytoShipBase_FN(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
+    procedure CheckQtyPerUnitOfMeasure(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB 7321 "Warehouse Shipment Line" Qty. to Ship (Base) - OnValidate().
@@ -89,7 +67,7 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeValidateVariantCode_FN(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
+    procedure FillFNAttributesOnWhseShipLine(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
     begin

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7326 "Whse. Worksheet Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407782 T_7326_WhseWorksheetLine_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407782 T_7326_WhseWorksheetLine_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -17,7 +18,7 @@ codeunit 5407782 T_7326_WhseWorksheetLine_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -26,7 +27,7 @@ codeunit 5407782 T_7326_WhseWorksheetLine_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 }

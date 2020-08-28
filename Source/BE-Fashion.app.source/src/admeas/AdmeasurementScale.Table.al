@@ -224,7 +224,7 @@ table 5138689 "Admeasurement Scale"
             "Version No." := 1;
 
         "Creation Date/Time" := CurrentDateTime();
-        "Created by User" := UserId();
+        "Created by User" := CopyStr(UserId(), 1, 50);
         // ...beterna FD 21.06.17
     end;
 
@@ -232,7 +232,7 @@ table 5138689 "Admeasurement Scale"
     begin
         // beterna FD 21.06.17...
         "Last Date/Time Modified" := CurrentDateTime();
-        "Last Modified by User" := UserId();
+        "Last Modified by User" := CopyStr(UserId(), 1, 50);
         // ...beterna FD 21.06.17
     end;
 

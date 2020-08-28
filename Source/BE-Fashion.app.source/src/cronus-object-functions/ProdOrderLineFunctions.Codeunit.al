@@ -83,7 +83,7 @@ codeunit 5138727 "Prod. Order Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateVariantCode_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line"; CurrFieldNo_P: Integer)
+    procedure SetFNItemVariantAttributes(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
     begin

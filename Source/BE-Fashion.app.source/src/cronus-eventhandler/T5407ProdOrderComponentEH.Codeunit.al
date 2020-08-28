@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5407 "Prod. Order Component".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232648 T_5407_ProdOrderComponent_EH
 {
@@ -8,7 +9,7 @@ codeunit 5232648 T_5407_ProdOrderComponent_EH
     var
         ProdOrderComponentFunction_LC: Codeunit "Prod. Order Component Function";
     begin
-        // beterna KWE 19.08.2019
+        // [cronus-object-functions]
         ProdOrderComponentFunction_LC.GetVariant_FN(Rec);
     end;
 }

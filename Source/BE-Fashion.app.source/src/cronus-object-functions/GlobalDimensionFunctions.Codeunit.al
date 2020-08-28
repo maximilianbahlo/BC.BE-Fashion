@@ -26,5 +26,16 @@ codeunit 5079404 "Global Dimension Functions"
             Location_LT.Modify();
         end;
     end;
+
+    procedure CallUpdateLocationGlobalDimCode(GlobalDimCodeNo: Integer; TableID: Integer; AccNo: Code[20]; NewDimValue: Code[20])
+    begin
+        // beterna USC 01.02.2018
+        case TableID of
+            // Fashion BEDAV CLI 05.10.15 ..
+            Database::Location:
+                UpdateLocationGlobalDimCode_FN(GlobalDimCodeNo, AccNo, NewDimValue);
+        // ..Fashion BEDAV CLI 05.10.15
+        end;
+    end;
 }
 

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for report 511 "Complete IC Inbox Action".
+/// Modules: [intercompany]
 /// </summary>
 codeunit 5407879 R_511_CompleteICInboxAction_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407879 R_511_CompleteICInboxAction_EH
     var
         CompleteICInboxAFunctions_LC: Codeunit "Complete IC Inbox A. Functions";
     begin
-        // beterna SKe 05.07.2019
+        // [intercompany] Process IC inbox transaction (replaces cronus IC).
         CompleteICInboxAFunctions_LC.ProcessICInboxTransaction(InboxTransaction);
     end;
 }

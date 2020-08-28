@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 121 "Purch. Rcpt. Line".
+/// Modules: [cronus-object-functions] [component-providing]
 /// </summary>
 codeunit 5407847 T_121_PurchRcptLine
 {
@@ -8,7 +9,7 @@ codeunit 5407847 T_121_PurchRcptLine
     var
         ProductionMgt_LC: Codeunit "Purchase Component Mgt.";
     begin
-        // beterna MTH 25.07.18
+        // [component-providing]
         ProductionMgt_LC.UpdatePurchLineComponentCost(PurchLine);
     end;
 
@@ -17,8 +18,8 @@ codeunit 5407847 T_121_PurchRcptLine
     var
         PurchRcptLineFunctions_LC: Codeunit "Purch. Rcpt. Line Functions";
     begin
-        // beterna KWE 09.09.2019
-        PurchRcptLineFunctions_LC.OnBeforeValidateVendorItemNo_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        PurchRcptLineFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", 'OnBeforeInsertInvLineFromRcptLineBeforeInsertTextLine', '', false, false)]
@@ -26,6 +27,7 @@ codeunit 5407847 T_121_PurchRcptLine
     var
         PurchRcptLineFunctions_LC: Codeunit "Purch. Rcpt. Line Functions";
     begin
+        // [cronus-object-functions] Insert description line with order no. and warehouse receipt no.
         PurchRcptLineFunctions_LC.InsertDescLineForSourceDocs(PurchRcptLine, PurchLine, NextLineNo, Handled)
     end;
 
@@ -34,10 +36,10 @@ codeunit 5407847 T_121_PurchRcptLine
     var
         PurchRcptLineFunctions_LC: Codeunit "Purch. Rcpt. Line Functions";
     begin
-        // use direct unit cost and line discount from pst. whse receipt instead of purch. order
+        // [cronus-object-functions] Use direct unit cost and line discount from pst. whse receipt instead of purch. order.
         PurchRcptLineFunctions_LC.CalcDirectUnitCostAndLineDiscount(PurchRcptLine, PurchLine, PurchOrderLine);
 
-        // Validate only quantity that is not in another invoice
+        // [cronus-object-functions] Validate only quantity that is not in another invoice.
         PurchRcptLineFunctions_LC.CheckIfInsertPurchLine(PurchRcptLine, PurchLine, IsHandled);
     end;
 
@@ -46,7 +48,7 @@ codeunit 5407847 T_121_PurchRcptLine
     var
         PurchRcptLineFunctions_LC: Codeunit "Purch. Rcpt. Line Functions";
     begin
-        // copy status from header to new line
+        // [cronus-object-functions] Copy status from header to new line.
         PurchRcptLineFunctions_LC.SetStatusFromHeader(PurchaseLine);
     end;
 
@@ -56,7 +58,7 @@ codeunit 5407847 T_121_PurchRcptLine
     var
         PurchRcptLineFunctions_LC: Codeunit "Purch. Rcpt. Line Functions";
     begin
-        // Validate only quantity that is not in another invoice
+        // [cronus-object-functions] Validate only quantity that is not in another invoice.
         PurchRcptLineFunctions_LC.SetPurchLineQty(PurchRcptLine, PurchaseLine, IsHandled);
     end;
 

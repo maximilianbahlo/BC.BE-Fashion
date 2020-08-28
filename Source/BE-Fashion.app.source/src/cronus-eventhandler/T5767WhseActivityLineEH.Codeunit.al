@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5767 "Warehouse Activity Line".
+/// Modules: [cronus-object-functions] 
 /// </summary>
 codeunit 5232646 T_5767_WhseActivityLine_EH
 {
@@ -8,9 +9,12 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
     begin
-        // beterna KWE 22.08.2019
-        // if RunTrigger then  // beterna THK 11.05.20
-        WhseActivLineFunctions_LC.OnBeforeInsert_FN(Rec, RunTrigger);
+        // [cronus-object-functions] Set colour, size run, size.
+        WhseActivLineFunctions_LC.VerifyFashionAttributesOnBeforeInsert(Rec);
+
+        if RunTrigger then
+            // [cronus-object-functions] 
+            WhseActivLineFunctions_LC.SetProcessType(Rec)
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnValidateItemNoOnAfterValidateUoMCode', '', false, false)]
@@ -18,7 +22,7 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
     begin
-        // beterna KWE 27.08.2019
+        // [cronus-object-functions] 
         WhseActivLineFunctions_LC.OnValidateItemNoOnAfterValidateUoMCode_FN(WarehouseActivityLine, Item, CurrentFieldNo);
     end;
 
@@ -27,8 +31,8 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
     begin
-        // beterna KWE 27.08.2019
-        WhseActivLineFunctions_LC.OnValidateBinCodeOnAfterGetBin_FN(WarehouseActivityLine, Bin);
+        // [cronus-object-functions] 
+        WhseActivLineFunctions_LC.FillZoneCode(WarehouseActivityLine, Bin);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnValidateVariantCodeOnAfterGetItemVariant', '', false, false)]
@@ -36,8 +40,8 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
     begin
-        // beterna KWE 27.08.2019
-        WhseActivLineFunctions_LC.OnValidateVariantCodeOnAfterGetItemVariant_FN(WarehouseActivityLine, ItemVariant, IsHandled);
+        // [cronus-object-functions]
+        WhseActivLineFunctions_LC.VerifyFashionAttributesOnAfterGetItemVariant(WarehouseActivityLine, ItemVariant, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Line", 'OnBeforeShowDeletedMessage', '', false, false)]
@@ -45,7 +49,7 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
     begin
-        // Hide Message when Warehouse Activity Line has been deleted.
+        // [cronus-object-functions] Hide Message when Warehouse Activity Line has been deleted.
         WhseActivLineFunctions_LC.HideMessage(IsHandled);
     end;
 }

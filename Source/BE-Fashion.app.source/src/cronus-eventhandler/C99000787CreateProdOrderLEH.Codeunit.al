@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 99000787 "Create Prod. Order Lines".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407625 C_99000787_CreateProdOrderL_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407625 C_99000787_CreateProdOrderL_EH
     var
         CreateProdOrderLinesFunc_LC: Codeunit "Create Prod. Order Lines Func.";
     begin
-        // beterna CLI 09.08.19
+        // [cronus-object-functions] Replace Copy().
         CreateProdOrderLinesFunc_LC.Copy(ProductionOrder, Direction, VariantCode, LetDueDateDecrease, ErrorOccured, IsHandled);
     end;
 }

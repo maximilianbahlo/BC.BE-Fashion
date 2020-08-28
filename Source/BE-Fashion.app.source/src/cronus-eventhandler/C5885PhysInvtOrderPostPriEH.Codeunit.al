@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5885 "Phys. Invt. Order-Post + Print".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407623 C_5885_PhysInvtOrderPostPri_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407623 C_5885_PhysInvtOrderPostPri_EH
     var
         PhysInvtOrderPPFunctions_LC: Codeunit "Phys. Invt. Order PP Functions";
     begin
-        // beterna SKe 23.07.2019
-        // Commit nach Buchung setzen
+        // [cronus-object-functions] Commit nach Buchung setzen.
         PhysInvtOrderPPFunctions_LC.SetCommit_FN();
     end;
 }

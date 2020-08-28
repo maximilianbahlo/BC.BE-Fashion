@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7307 "Whse.-Activity-Register".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407754 C_7307_WhseActivityRegister_EH
 {
@@ -16,8 +17,8 @@ codeunit 5407754 C_7307_WhseActivityRegister_EH
     var
         RegWhseActReqFunctions_LC: Codeunit "Reg. Whse. Act. Req. Functions";
     begin
-        // beterna CLI 17.07.19
-        RegWhseActReqFunctions_LC.OnAfterCreateRegActivHeader_FN(WarehouseActivityHeader);
+        // [cronus-object-functions] Insert Regist. Whse. Activity Request.
+        RegWhseActReqFunctions_LC.InsertRegistWhseActivityRequest(WarehouseActivityHeader);
     end;
 }
 

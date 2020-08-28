@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7316 "Warehouse Receipt Header".
+/// Modules: [cronus-object-functions] [edi] [advice]
 /// </summary>
 codeunit 5407785 T_7316_WhseReceiptHeader_EH
 {
@@ -8,27 +9,27 @@ codeunit 5407785 T_7316_WhseReceiptHeader_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Warehouse Receipt Header"; RunTrigger: Boolean)
     var
-        WarehouseReceiptHeaderFunc_LC: Codeunit "Warehouse Receipt Header Func.";
+        INDESADVMgt_LC: Codeunit "IN DESADV Mgt.";
     begin
-        // beterna KWE 27.08.2019
         if RunTrigger then
-            WarehouseReceiptHeaderFunc_LC.OnBeforeDelete_FN(Rec);
+            // [edi] Clear link to whse receipt header on in desadv.
+            INDESADVMgt_LC.ClearAssignedINDESADV(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", 'OnAfterValidateEvent', 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode(var Rec: Record "Warehouse Receipt Header"; var xRec: Record "Warehouse Receipt Header"; CurrFieldNo: Integer)
     var
-        WarehouseReceiptHeaderFunc_LC: Codeunit "Warehouse Receipt Header Func.";
+        AdviceMgt_LC: Codeunit "Advice Mgt.";
     begin
-        // beterna KWE 27.08.2019
-        WarehouseReceiptHeaderFunc_LC.OnAfterValidateLocationCode_FN(Rec, xRec, CurrFieldNo);
+        // [advice]
+        AdviceMgt_LC.SetCreateAdviceFlag(Rec, xRec, CurrFieldNo);
     end;
 }
 

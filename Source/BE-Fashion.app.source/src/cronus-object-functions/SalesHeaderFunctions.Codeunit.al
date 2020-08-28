@@ -416,7 +416,7 @@ codeunit 5079400 "Sales Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateShiptoCountryRegionCode_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
+    procedure UpdateShiptoCountryRegionCodeOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
         SalesLine_LT: Record "Sales Line";
     begin
@@ -434,7 +434,7 @@ codeunit 5079400 "Sales Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateDocumentDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
+    procedure ValidateValutaDays(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
         // validate "Valuta Days"
@@ -444,7 +444,7 @@ codeunit 5079400 "Sales Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateShipmentMethodCode_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
+    procedure ValidateValutaDays2(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
         // validate "Valuta Days"
@@ -453,7 +453,7 @@ codeunit 5079400 "Sales Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateOrderDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
+    procedure UpdateOrderDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
         // update "Order Date" on sales line
@@ -462,7 +462,7 @@ codeunit 5079400 "Sales Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateShiptoCode_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
+    procedure UpdateShipToCodeOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
         SalesLine_LT: Record "Sales Line";
     begin
@@ -474,13 +474,14 @@ codeunit 5079400 "Sales Header Functions"
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        SalesLine_LT.LockTable();
         if not SalesLine_LT.IsEmpty() then
             SalesLine_LT.ModifyAll("Ship-to Code", SalesHeader_PT."Ship-to Code");
 
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateDueDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
+    procedure UpdateDueDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
         // update "Due Date"" on sales line
@@ -497,10 +498,11 @@ codeunit 5079400 "Sales Header Functions"
         // Übernommen aus TAB36 "Sales Header" Shipment Date - OnValidate().
         if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
             SalesHeader_PT.Validate(SalesHeader_PT."Valuta Days");
+
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidatePaymentTermsCodeOnBeforeCalcDueDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
+    procedure CalcDueDate2_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         PaymentTerms_LT: Record "Payment Terms";
         DueDateCalcStartingDate_L: Date;
@@ -519,7 +521,7 @@ codeunit 5079400 "Sales Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
+    procedure CalcPmtDiscDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         PaymentTerms_LT: Record "Payment Terms";
         DueDateCalcStartingDate_L: Date;
@@ -540,7 +542,7 @@ codeunit 5079400 "Sales Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN(var SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
+    procedure CalcDueDate_FN(var SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         DueDateCalcStartingDate_L: Date;
     begin
@@ -562,33 +564,6 @@ codeunit 5079400 "Sales Header Functions"
         // Set "Deleted manually"
         if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
             SalesHeader_PT."Deleted manually" := true;
-    end;
-
-    [Scope('OnPrem')]
-    procedure SetTransferCustomerFields(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
-    begin
-        // beterna SKe 02.09.2019
-        // Set transfer customer fields
-        case SalesHeader_PT."Document Type" of
-            SalesHeader_PT."Document Type"::Order,
-            SalesHeader_PT."Document Type"::"Return Order":
-                begin
-                    SalesHeader_PT."Transfer Customer" := Customer_PT."Transfer Customer";
-                    SalesHeader_PT."Transfer Cust. Location Code" := Customer_PT."Transfer Cust. Location Code";
-                end;
-            SalesHeader_PT."Document Type"::Invoice,
-                SalesHeader_PT."Document Type"::"Credit Memo":
-                if Customer_PT."Transfer Customer" and (Customer_PT."Transfer Cust. Location Code" <> '') then
-                    SalesHeader_PT.Validate(SalesHeader_PT."Location Code", Customer_PT."Transfer Cust. Location Code");
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure SetBlockReasonFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
-    begin
-        // beterna SKe 02.09.2019
-        // Set "Customer Block Reason Code"
-        SalesHeader_PT."Customer Block Reason Code" := Customer_PT."Customer Block Reason Code"; // BEDAV FD 26.01.17
     end;
 
     [Scope('OnPrem')]

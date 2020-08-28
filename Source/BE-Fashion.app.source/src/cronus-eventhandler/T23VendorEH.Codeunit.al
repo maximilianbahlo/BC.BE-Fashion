@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 23 "Vendor".
+/// Modules: [vendor-type] [cronus-object-functions]
 /// </summary>
 codeunit 5407810 T_23_Vendor_EH
 {
@@ -8,7 +9,8 @@ codeunit 5407810 T_23_Vendor_EH
     var
         VendorTypeMgt_LC: Codeunit "Vendor Type Mgt.";
     begin
-        VendorTypeMgt_LC.OnAfterValidateVendorType(Rec, xRec, CurrFieldNo);
+        // [vendor-type] Check if change of vendor type is allowed.
+        VendorTypeMgt_LC.CheckIfChangeOfVendorTypeIsAllowed(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnAfterValidateEvent', 'Factory Certified', false, false)]
@@ -16,7 +18,8 @@ codeunit 5407810 T_23_Vendor_EH
     var
         VendorTypeMgt_LC: Codeunit "Vendor Type Mgt.";
     begin
-        VendorTypeMgt_LC.OnAfterValidateFactoryCertified(Rec, xRec, CurrFieldNo);
+        // [vendor-type] Set "Factory Certified" on assigned factories.
+        VendorTypeMgt_LC.SetFactoryCertified(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnBeforeDeleteEvent', '', false, false)]
@@ -24,8 +27,7 @@ codeunit 5407810 T_23_Vendor_EH
     var
         VendorFunctions_LC: Codeunit "Vendor Functions";
     begin
-        // beterna KWE 15.08.2019
-        // Check Delete
+        // [cronus-object-functions] Check if deletion of vendor is allowed.
         If RunTrigger then
             VendorFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
@@ -35,10 +37,25 @@ codeunit 5407810 T_23_Vendor_EH
     var
         VendorFunctions_LC: Codeunit "Vendor Functions";
     begin
-        // beterna KWE 15.08.2019
-        // Delete assigned data
-        If RunTrigger then
-            VendorFunctions_LC.OnAfterDelete_FN(Rec);
+        If RunTrigger then begin
+            // [cronus-object-functions] Delete assigned vendor oversizes.
+            VendorFunctions_LC.DeleteAssignedOverSizes(Rec);
+
+            // [cronus-object-functions] Delete assigned supplier conditions.
+            VendorFunctions_LC.DeleteAssignedConditions(Rec);
+
+            // [cronus-object-functions] Delete assigned brands.
+            VendorFunctions_LC.DeleteAssignedBrands(Rec);
+
+            // [cronus-object-functions] Delete assigned vendor colours.
+            VendorFunctions_LC.DeleteAssignedVendorColours(Rec);
+
+            // [cronus-object-functions] Delete assigned gratifications.
+            VendorFunctions_LC.DeleteAssignedGratifications(Rec);
+
+            // [cronus-object-functions] Delete assigned item categories.
+            VendorFunctions_LC.DeleteAssignedItemCatVendor(Rec);
+        end;
     end;
 }
 

@@ -8,7 +8,7 @@ codeunit 5138714 "Create Prod. Order from Func."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterInitProdOrder_FN(var ProductionOrder_PT: Record "Production Order")
+    procedure FillTimeStampsOnProductionOrder(var ProductionOrder_PT: Record "Production Order")
     begin
         // beterna CLI 29.07.19 aus COD 99000792 Fkt. CreateProdOrder
         ProductionOrder_PT."Starting Time" := Time();

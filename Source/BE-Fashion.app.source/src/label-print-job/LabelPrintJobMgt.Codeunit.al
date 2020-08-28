@@ -28,16 +28,16 @@ codeunit 5079245 "Label Print Job Mgt."
         Print_L: Boolean;
         OpenCard_L: Boolean;
         IsHandled_L: Boolean;
-        Text001_L: Label 'Purchase Order';
-        Text002_L: Label 'Create label print jobs:';
-        Text003_L: Label 'There is nothing to create.';
+        PurchOrdLbl: Label 'Purchase Order';
+        CreatePrintJobLbl: Label 'Create label print jobs:';
+        NothingToCreateMsg: Label 'There is nothing to create.';
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromPurchaseOrder(PurchaseHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
         if IsHandled_L then
             exit;
 
-        if not ConfirmDialog(HideDialog_L, Text001_L, PurchaseHeader_PT."No.") then
+        if not ConfirmDialog(HideDialog_L, PurchOrdLbl, PurchaseHeader_PT."No.") then
             exit;
 
         LabelPrintJobHeader_LTT.Reset();
@@ -52,7 +52,7 @@ codeunit 5079245 "Label Print Job Mgt."
         if PurchaseLine_LT.FindSet(true, false) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(PurchaseLine_LT.Count, Text002_L);
+                DialogMgt_LC.OpenDialog(PurchaseLine_LT.Count, CreatePrintJobLbl);
             end;
             SetLocationCode(LocationCode_L, PurchaseHeader_PT."Location Code");
 
@@ -89,7 +89,7 @@ codeunit 5079245 "Label Print Job Mgt."
                 DialogMgt_LC.CloseDialog();
         end else begin
             if not HideDialog_L then
-                Message(Text003_L);
+                Message(NothingToCreateMsg);
             exit;
         end;
 
@@ -123,16 +123,16 @@ codeunit 5079245 "Label Print Job Mgt."
         Print_L: Boolean;
         OpenCard_L: Boolean;
         IsHandled_L: Boolean;
-        Text001_L: Label 'Warehouse Receipt';
-        Text002_L: Label 'Create label print jobs:';
-        Text003_L: Label 'There is nothing to create.';
+        WhseRecLbl: Label 'Warehouse Receipt';
+        CreatePrintjobLbl: Label 'Create label print jobs:';
+        NothingToCreateLbl: Label 'There is nothing to create.';
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromWarehouseReceipt(WarehouseReceiptHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
         if IsHandled_L then
             exit;
 
-        if not ConfirmDialog(HideDialog_L, Text001_L, WarehouseReceiptHeader_PT."No.") then
+        if not ConfirmDialog(HideDialog_L, WhseRecLbl, WarehouseReceiptHeader_PT."No.") then
             exit;
 
         LabelPrintJobHeader_LTT.Reset();
@@ -143,7 +143,7 @@ codeunit 5079245 "Label Print Job Mgt."
         if WarehouseReceiptLine_LT.FindSet(true, false) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(WarehouseReceiptLine_LT.Count, Text002_L);
+                DialogMgt_LC.OpenDialog(WarehouseReceiptLine_LT.Count, CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, WarehouseReceiptHeader_PT."Location Code");
 
@@ -188,7 +188,7 @@ codeunit 5079245 "Label Print Job Mgt."
                 DialogMgt_LC.CloseDialog();
         end else begin
             if not HideDialog_L then
-                Message(Text003_L);
+                Message(NothingToCreateLbl);
             exit;
         end;
 
@@ -222,16 +222,16 @@ codeunit 5079245 "Label Print Job Mgt."
         Print_L: Boolean;
         OpenCard_L: Boolean;
         IsHandled_L: Boolean;
-        Text001_L: Label 'Posted Warehouse Receipt';
-        Text002_L: Label 'Create label print jobs:';
-        Text003_L: Label 'There is nothing to create.';
+        PstWhseRecLbl: Label 'Posted Warehouse Receipt';
+        CreatePrintjobLbl: Label 'Create label print jobs:';
+        NothingToCreateLbl: Label 'There is nothing to create.';
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromPostedWarehouseReceipt(PostedWhseReceiptHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
         if IsHandled_L then
             exit;
 
-        if not ConfirmDialog(HideDialog_L, Text001_L, PostedWhseReceiptHeader_PT."No.") then
+        if not ConfirmDialog(HideDialog_L, PstWhseRecLbl, PostedWhseReceiptHeader_PT."No.") then
             exit;
 
         LabelPrintJobHeader_LTT.Reset();
@@ -242,7 +242,7 @@ codeunit 5079245 "Label Print Job Mgt."
         if PostedWhseReceiptLine_LT.FindSet(true, false) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(PostedWhseReceiptLine_LT.Count, Text002_L);
+                DialogMgt_LC.OpenDialog(PostedWhseReceiptLine_LT.Count, CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, PostedWhseReceiptHeader_PT."Location Code");
 
@@ -295,7 +295,7 @@ codeunit 5079245 "Label Print Job Mgt."
                 DialogMgt_LC.CloseDialog();
         end else begin
             if not HideDialog_L then
-                Message(Text003_L);
+                Message(NothingToCreateLbl);
             exit;
         end;
 
@@ -326,16 +326,16 @@ codeunit 5079245 "Label Print Job Mgt."
         Print_L: Boolean;
         OpenCard_L: Boolean;
         IsHandled_L: Boolean;
-        Text001_L: Label 'Sales Order';
-        Text002_L: Label 'Create label print jobs:';
-        Text003_L: Label 'There is nothing to create.';
+        SalesOrderLbl: Label 'Sales Order';
+        CreatePrintjobLbl: Label 'Create label print jobs:';
+        NothingToCreateLbl: Label 'There is nothing to create.';
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromSalesOrder(SalesHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
         if IsHandled_L then
             exit;
 
-        if not ConfirmDialog(HideDialog_L, Text001_L, SalesHeader_PT."No.") then
+        if not ConfirmDialog(HideDialog_L, SalesOrderLbl, SalesHeader_PT."No.") then
             exit;
 
         LabelPrintJobHeader_LTT.Reset();
@@ -350,7 +350,7 @@ codeunit 5079245 "Label Print Job Mgt."
         if SalesLine_LT.FindSet(true, false) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(SalesLine_LT.Count, Text002_L);
+                DialogMgt_LC.OpenDialog(SalesLine_LT.Count, CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, SalesHeader_PT."Location Code");
 
@@ -388,7 +388,7 @@ codeunit 5079245 "Label Print Job Mgt."
                 DialogMgt_LC.CloseDialog();
         end else begin
             if not HideDialog_L then
-                Message(Text003_L);
+                Message(NothingToCreateLbl);
             exit;
         end;
 
@@ -422,16 +422,16 @@ codeunit 5079245 "Label Print Job Mgt."
         Print_L: Boolean;
         OpenCard_L: Boolean;
         IsHandled_L: Boolean;
-        Text001_L: Label 'Warehouse Shipment';
-        Text002_L: Label 'Create label print jobs:';
-        Text003_L: Label 'There is nothing to create.';
+        WhseShipLabelLbl: Label 'Warehouse Shipment:';
+        CreatePrintjobLbl: Label 'Create label print jobs:';
+        NothingToCreateLbl: Label 'There is nothing to create.';
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromWarehouseShipment(WarehouseShipmentHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
         if IsHandled_L then
             exit;
 
-        if not ConfirmDialog(HideDialog_L, Text001_L, WarehouseShipmentHeader_PT."No.") then
+        if not ConfirmDialog(HideDialog_L, WhseShipLabelLbl, WarehouseShipmentHeader_PT."No.") then
             exit;
 
         LabelPrintJobHeader_LTT.Reset();
@@ -442,7 +442,7 @@ codeunit 5079245 "Label Print Job Mgt."
         if WarehouseShipmentLine_LT.FindSet(true, false) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(WarehouseShipmentLine_LT.Count, Text002_L);
+                DialogMgt_LC.OpenDialog(WarehouseShipmentLine_LT.Count, CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, WarehouseShipmentHeader_PT."Location Code");
 
@@ -487,7 +487,7 @@ codeunit 5079245 "Label Print Job Mgt."
                 DialogMgt_LC.CloseDialog();
         end else begin
             if not HideDialog_L then
-                Message(Text003_L);
+                Message(NothingToCreateLbl);
             exit;
         end;
 
@@ -522,16 +522,16 @@ codeunit 5079245 "Label Print Job Mgt."
         Print_L: Boolean;
         OpenCard_L: Boolean;
         IsHandled_L: Boolean;
-        Text001_L: Label 'Price Management';
-        Text002_L: Label 'Create label print jobs:';
-        Text003_L: Label 'There is nothing to create.';
+        PriceMgtLbl: Label 'Price Management';
+        CreatePrintjobLbl: Label 'Create label print jobs:';
+        NothingToCreateLbl: Label 'There is nothing to create.';
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromPriceManagement(PriceManagement_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
         if IsHandled_L then
             exit;
 
-        if not ConfirmDialog(HideDialog_L, Text001_L, PriceManagement_PT."No.") then
+        if not ConfirmDialog(HideDialog_L, PriceMgtLbl, PriceManagement_PT."No.") then
             exit;
 
         LabelPrintJobHeader_LTT.Reset();
@@ -542,7 +542,7 @@ codeunit 5079245 "Label Print Job Mgt."
         if PriceManagementDetailLine_LT.FindSet(true, false) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(PriceManagementDetailLine_LT.Count, Text002_L);
+                DialogMgt_LC.OpenDialog(PriceManagementDetailLine_LT.Count, CreatePrintjobLbl);
             end;
             Clear(LocationCode_L);
 
@@ -635,7 +635,7 @@ codeunit 5079245 "Label Print Job Mgt."
                 DialogMgt_LC.CloseDialog();
         end else begin
             if not HideDialog_L then
-                Message(Text003_L);
+                Message(NothingToCreateLbl);
             exit;
         end;
 
@@ -662,10 +662,10 @@ codeunit 5079245 "Label Print Job Mgt."
     var
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
-        Text001_L: Label 'The document has already the status %1.';
-        Text002_L: Label 'The item tracking quantity for document line %1 must be equal to the document line quantity.';
+        AlreadyReleasedMsg: Label 'The document has already the status %1.';
+        QtyNotEquallErr: Label 'The item tracking quantity for document line %1 must be equal to the document line quantity.';
         IsHandled_L: Boolean;
-        Text003_L: Label 'There is nothing to release.';
+        NothingToReleaseMsg: Label 'There is nothing to release.';
     begin
         IsHandled_L := false;
         OnBeforeReleaseLabelPrintJob(LabelPrintJobHeader_PT, IsHandled_L, HideDialog_P);
@@ -674,7 +674,7 @@ codeunit 5079245 "Label Print Job Mgt."
 
         if LabelPrintJobHeader_PT.Status <> LabelPrintJobHeader_PT.Status::Open then begin
             if not HideDialog_P then
-                Message(Text001_L, Format(LabelPrintJobHeader_PT.Status));
+                Message(AlreadyReleasedMsg, Format(LabelPrintJobHeader_PT.Status));
             exit;
         end;
 
@@ -696,7 +696,7 @@ codeunit 5079245 "Label Print Job Mgt."
                     LabelPrintJobTrackingLine_LT.Reset();
                     LabelPrintJobTrackingLine_LT.SetRange("Document No.", LabelPrintJobLine_LT."Document No.");
                     LabelPrintJobTrackingLine_LT.SetRange("Document Line No.", LabelPrintJobLine_LT."Line No.");
-                    if LabelPrintJobTrackingLine_LT.FindSet(true, false) then begin  // Auch wenn der Artikel f´Š¢r Verfolgung eingerichtet ist, muss Tracking hierbei keine Pflicht sein
+                    if LabelPrintJobTrackingLine_LT.FindSet(true, false) then begin  // Auch wenn der Artikel für Verfolgung eingerichtet ist, muss Tracking hierbei keine Pflicht sein
                         repeat
                             LabelPrintJobTrackingLine_LT.TestField("Item No.");
                             LabelPrintJobTrackingLine_LT.TestField("Variant Code");
@@ -705,7 +705,7 @@ codeunit 5079245 "Label Print Job Mgt."
 
                         LabelPrintJobTrackingLine_LT.CalcSums(Quantity);
                         if LabelPrintJobTrackingLine_LT.Quantity <> LabelPrintJobLine_LT.Quantity then
-                            Error(Text002_L, LabelPrintJobLine_LT."Line No.");
+                            Error(QtyNotEquallErr, LabelPrintJobLine_LT."Line No.");
                     end;
                 end;
 
@@ -715,7 +715,7 @@ codeunit 5079245 "Label Print Job Mgt."
             until LabelPrintJobLine_LT.Next() = 0;
         end else begin
             if not HideDialog_P then
-                Message(Text003_L);
+                Message(NothingToReleaseMsg);
             exit;
         end;
 
@@ -729,8 +729,8 @@ codeunit 5079245 "Label Print Job Mgt."
     procedure ReOpen(var LabelPrintJobHeader_PT: Record "Label Print Job Header"; HideDialog_P: Boolean)
     var
         LabelPrintJobLine_LT: Record "Label Print Job Line";
-        Text001_L: Label 'The document has already the status %1.';
-        Text002_L: Label 'The document can not be reopened. It is already printed.';
+        AlreadyOpenMsg: Label 'The document has already the status %1.';
+        AlreadyPrintedMsg: Label 'The document can not be reopened. It is already printed.';
         IsHandled_L: Boolean;
     begin
         IsHandled_L := false;
@@ -742,13 +742,13 @@ codeunit 5079245 "Label Print Job Mgt."
             LabelPrintJobHeader_PT.Status::Open:
                 begin
                     if not HideDialog_P then
-                        Message(Text001_L, Format(LabelPrintJobHeader_PT.Status::Open));
+                        Message(AlreadyOpenMsg, Format(LabelPrintJobHeader_PT.Status::Open));
                     exit;
                 end;
             LabelPrintJobHeader_PT.Status::Printed:
                 begin
                     if not HideDialog_P then
-                        Message(Text002_L, Format(LabelPrintJobHeader_PT.Status::Printed));
+                        Message(AlreadyPrintedMsg, Format(LabelPrintJobHeader_PT.Status::Printed));
                     exit;
                 end;
         end;
@@ -775,11 +775,11 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         LabelType_LT: Record "Label Type";
         IsHandled_L: Boolean;
-        Text001_L: Label 'The document must be released.';
-        Text002_L: Label 'Do you really want to print the labels for label print job %1?';
-        Text003_L: Label 'The label print job %1 is already printed. Do you really want to print the labels again?';
-        Text004_L: Label 'Process unknown.';
-        Text005_L: Label 'Here you can realize an interface e. g. to a label printer.';
+        DocNotReleasedMsg: Label 'The document must be released.';
+        PrintLabelsQst: Label 'Do you really want to print the labels for label print job %1?';
+        ReprintLabelsQst: Label 'The label print job %1 is already printed. Do you really want to print the labels again?';
+        ProcessUnknownErr: Label 'Process unknown.';
+        InterfaceMsg: Label 'Here you can realize an interface e. g. to a label printer.';
     begin
         IsHandled_L := false;
         OnBeforePrintLabelPrintJob(LabelPrintJobHeader_PT, IsHandled_L, HideDialog_P);
@@ -790,28 +790,24 @@ codeunit 5079245 "Label Print Job Mgt."
             LabelPrintJobHeader_PT.Status::Open:
                 begin
                     if not HideDialog_P then
-                        Message(Text001_L);
+                        Message(DocNotReleasedMsg);
                     exit;
                 end;
             LabelPrintJobHeader_PT.Status::Released:
-                begin
-                    if not HideDialog_P then
-                        if not Confirm(Text002_L, false, LabelPrintJobHeader_PT."No.") then
-                            exit;
-                end;
+                if not HideDialog_P then
+                    if not Confirm(PrintLabelsQst, false, LabelPrintJobHeader_PT."No.") then
+                        exit;
             LabelPrintJobHeader_PT.Status::Printed:
-                begin
-                    if not HideDialog_P then
-                        if not Confirm(Text003_L, false, LabelPrintJobHeader_PT."No.") then
-                            exit;
-                end;
+                if not HideDialog_P then
+                    if not Confirm(ReprintLabelsQst, false, LabelPrintJobHeader_PT."No.") then
+                        exit;
         end;
 
         LabelType_LT.Get(LabelPrintJobHeader_PT."Label Type");
         case LabelType_LT.Process of
             LabelType_LT.Process::"Self printing":
                 begin
-                    // Ausdruck ´Š¢ber Report
+                    // Ausdruck über Report
                     IsHandled_L := false;
                     OnPrintSelfPrinting(LabelPrintJobHeader_PT, LabelType_LT, HideDialog_P, IsHandled_L);
                     if not IsHandled_L then
@@ -819,14 +815,14 @@ codeunit 5079245 "Label Print Job Mgt."
                 end;
             LabelType_LT.Process::"Text output":
                 begin
-                    // Datei erstellen f´Š¢r Schnittstelle zu Etikettendrucker
+                    // Datei erstellen für Schnittstelle zu Etikettendrucker
                     IsHandled_L := false;
                     OnPrintTextExport(LabelPrintJobHeader_PT, LabelType_LT, HideDialog_P, IsHandled_L);
                     if not IsHandled_L then
-                        Message(Text005_L);
+                        Message(InterfaceMsg);
                 end;
             else
-                Error(Text004_L)
+                Error(ProcessUnknownErr)
         end;
 
         LabelPrintJobLine_LT.Reset();
@@ -846,9 +842,9 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelType_LT: Record "Label Type";
         ItemLabel_LR: Report "Item Label";
         IsHandled_L: Boolean;
-        Text001_L: Label 'The document must be released.';
-        Text002_L: Label 'Process unknown.';
-        Text003_L: Label 'Preview not possible for text export.';
+        DocMustBeReleasedMsg: Label 'The document must be released.';
+        ProcessUnkownErr: Label 'Process unknown.';
+        PreviewNotPossibleMsg: Label 'Preview not possible for text export.';
     begin
         IsHandled_L := false;
         OnBeforePreviewLabelPrintJob(LabelPrintJobHeader_PT, IsHandled_L);
@@ -856,7 +852,7 @@ codeunit 5079245 "Label Print Job Mgt."
             exit;
 
         if LabelPrintJobHeader_PT.Status = LabelPrintJobHeader_PT.Status::Open then begin
-            Message(Text001_L);
+            Message(DocMustBeReleasedMsg);
             exit;
         end;
 
@@ -871,9 +867,9 @@ codeunit 5079245 "Label Print Job Mgt."
                     ItemLabel_LR.RunModal();
                 end;
             LabelType_LT.Process::"Text output":
-                Message(Text003_L);
+                Message(PreviewNotPossibleMsg);
             else
-                Error(Text002_L)
+                Error(ProcessUnkownErr)
         end;
     end;
 
@@ -888,11 +884,11 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelPrintJobInventory_LQ: Query "Label Print Job Inventory";
         LabelPrintJobBinContent_LQ: Query "Label Print Job Bin Content";
         FilterPageBuilder_L: FilterPageBuilder;
-        Text001_L: Label 'Filter';
+        FilterLbl: Label 'Filter';
         NextLineNo_L: Integer;
         UnitPrice_L: Decimal;
         LabelPrice_L: Decimal;
-        Text002_L: Label 'Calculate inventory:';
+        CalvInvLbl: Label 'Calculate inventory:';
         IsHandled_L: Boolean;
     begin
         IsHandled_L := false;
@@ -905,19 +901,19 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelPrintJobHeader_PT.TestField("Sales Price Date");
 
         Clear(FilterPageBuilder_L);
-        FilterPageBuilder_L.AddRecord(Text001_L, LabelPrintJobItemFilter_LT);
-        FilterPageBuilder_L.ADdField(Text001_L, LabelPrintJobItemFilter_LT."Item No.");
-        FilterPageBuilder_L.ADdField(Text001_L, LabelPrintJobItemFilter_LT."Location Code", LabelPrintJobHeader_PT."Location Code");
-        FilterPageBuilder_L.ADdField(Text001_L, LabelPrintJobItemFilter_LT."Bin Code");
-        FilterPageBuilder_L.ADdField(Text001_L, LabelPrintJobItemFilter_LT."Serial No.");
-        FilterPageBuilder_L.ADdField(Text001_L, LabelPrintJobItemFilter_LT."Lot No.");
+        FilterPageBuilder_L.AddRecord(FilterLbl, LabelPrintJobItemFilter_LT);
+        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Item No.");
+        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Location Code", LabelPrintJobHeader_PT."Location Code");
+        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Bin Code");
+        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Serial No.");
+        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Lot No.");
         if FilterPageBuilder_L.RunModal() then begin
             LabelPrintJobItemFilter_LT.Reset();
-            LabelPrintJobItemFilter_LT.SetView(FilterPageBuilder_L.GetView(Text001_L));
+            LabelPrintJobItemFilter_LT.SetView(FilterPageBuilder_L.GetView(FilterLbl));
             NextLineNo_L := GetLastLabelPrintJobLineNo(LabelPrintJobHeader_PT);
 
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenQueryDialog(Text002_L);
+            DialogMgt_LC.OpenQueryDialog(CalvInvLbl);
 
             Clear(LabelPrintJobInventory_LQ);
             LabelPrintJobInventory_LQ.SetFilter(Location_Code, LabelPrintJobItemFilter_LT.GetFilter("Location Code"));
@@ -1009,7 +1005,7 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelPrice_L: Decimal;
         NextLineNo_L: Integer;
         IsHandled_L: Boolean;
-        Text001_L: Label 'Barcode unknown.';
+        BarcodeUnknownMsg: Label 'Barcode unknown.';
     begin
         IsHandled_L := false;
         OnBeforeScanBarcode(LabelPrintJobHeader_PT, Barcode_P, IsHandled_L);
@@ -1039,7 +1035,7 @@ codeunit 5079245 "Label Print Job Mgt."
                                         UnitPrice_L, LabelPrice_L, LabelPrintJobHeader_PT."Currency Code");
             end;
         end else
-            Message(Text001_L);
+            Message(BarcodeUnknownMsg);
         Clear(Barcode_P);
     end;
 
@@ -1168,7 +1164,7 @@ codeunit 5079245 "Label Print Job Mgt."
 
     local procedure CreateXMLRequest(LabelPrintJobNo_P: Code[20]): Text
     begin
-        // BE-terna THK - ersetzt den Aufruf der Requestpage f´Š¢r Report 5079340
+        // BE-terna THK - ersetzt den Aufruf der Requestpage für Report 5079340
         exit('<?xml version="1.0" standalone="yes"?><ReportParameters name="Item Label" id="5079340"><DataItems><DataItem name="Label Print Job Line">VERSION(1) SORTING(Field1,Field2) WHERE(Field1=1(' +
              LabelPrintJobNo_P +
              '))</DataItem></DataItems></ReportParameters>');
@@ -1279,10 +1275,10 @@ codeunit 5079245 "Label Print Job Mgt."
 
     local procedure ConfirmDialog(HideDialog_P: Boolean; Text001_P: Text; DocumentNo_P: Code[20]): Boolean
     var
-        Text001_L: Label 'Do you really want to create label print jobs for %1 %2?';
+        CreatePrintJobLbl: Label 'Do you really want to create label print jobs for %1 %2?', Comment = '%1';
     begin
         if not HideDialog_P then
-            if not Confirm(StrSubstNo(Text001_L, Text001_P, DocumentNo_P)) then
+            if not Confirm(StrSubstNo(CreatePrintJobLbl, Text001_P, DocumentNo_P)) then
                 exit(false);
         exit(true);
     end;

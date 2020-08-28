@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 113 "Sales Invoice Line".
+/// Modules: [cronus-object-functions] [commission] 
 /// </summary>
 codeunit 5407629 T_113_SalesInvoiceLine_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407629 T_113_SalesInvoiceLine_EH
     var
         SalesInvoiceLineFunctions_LC: Codeunit "Sales Invoice Line Functions";
     begin
-        // beterna KWE 05.08.2019
-        SalesInvoiceLineFunctions_LC.OnAfterInitFromSalesLine(SalesInvLine, SalesInvHeader, SalesLine);
+        // [cronus-object-functions] [intercompany]
+        SalesInvoiceLineFunctions_LC.FillShipmentNo(SalesInvLine, SalesInvHeader, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Line", 'OnBeforeDeleteEvent', '', false, false)]
@@ -17,9 +18,8 @@ codeunit 5407629 T_113_SalesInvoiceLine_EH
     var
         SalesInvoiceLineFunctions_LC: Codeunit "Sales Invoice Line Functions";
     begin
-        // beterna KWE 15.08.2019
         if RunTrigger then
-            // [PROV] Delete Posted Document Commission Line
+            // [commission] Delete Posted Document Commission Line.
             SalesInvoiceLineFunctions_LC.DeletePstdDocCommissionLines_FN(Rec);
     end;
 }

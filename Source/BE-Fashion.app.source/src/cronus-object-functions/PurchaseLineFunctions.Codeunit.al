@@ -463,8 +463,8 @@ codeunit 5079403 "Purchase Line Functions"
                     PurchLine_PT."Statistic Colour Code" := Colours_LT."Statistic Colour Code";
                     PurchLine_PT."Colour Description" := Colours_LT.Description;
                 end;
-                // beterna DAN 15.11.17 Kreditorfarbe
-                // neue zugeordnete Farbe eintragen
+            // beterna DAN 15.11.17 Kreditorfarbe
+            // neue zugeordnete Farbe eintragen
             if PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order then begin
                 if PurchaseLineFunctions_LC.CheckItemExists_FN(PurchLine_PT) and (not ColourAss_LT.Get(PurchLine_PT."No.", PurchLine_PT.Colour)) then begin
                     // beterna DAN 15.11.17..
@@ -575,7 +575,7 @@ codeunit 5079403 "Purchase Line Functions"
                                 PurchLine_PT.Colour := VendorColour_LT."Colour Code";
                                 PurchLine_PT."Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
                             end;
-                            // beterna DAN 15.11.17
+                        // beterna DAN 15.11.17
                     end else begin
                         // beterna DAN 15.11.17 Kreditorfarbe..
                         FashionSetup_LT.Get();
@@ -972,16 +972,6 @@ codeunit 5079403 "Purchase Line Functions"
                 PurchHeader_LT.TestField("Order Date");
         end;
 
-    end;
-
-    procedure SetIsInnerCompanyTransfer(var PurchaseLine_PT: Record "Purchase Line")
-    var
-        Location_LT: Record Location;
-    begin
-        // beterna SKe 17.01.2020
-        // Set "Is Innercompany Posting"
-        if Location_LT.Get(PurchaseLine_PT."Location Code") then
-            PurchaseLine_PT."Is Innercompany Posting" := Location_LT."Transfer with Invoice/Cr. Memo";
     end;
 
     procedure CalcGrossSalesPriceForExpectedReceiptDate(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")

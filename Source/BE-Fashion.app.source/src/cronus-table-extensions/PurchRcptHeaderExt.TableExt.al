@@ -354,93 +354,12 @@ tableextension 5232566 "Purch. Rcpt. Header Ext" extends "Purch. Rcpt. Header"
             Description = 'FN beterna FD 09.03.17';
             TableRelation = "Agencies Assigned"."Agency No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
         }
-        field(5407711; "Agency Name"; Text[50])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Agency Name" WHERE("No." = FIELD("No.")));
-            Caption = 'Agency Name';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(5407712; "Agency Name 2"; Text[50])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Agency Name 2" WHERE("No." = FIELD("No.")));
-            Caption = 'Agency Name 2';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(5407713; "Agency Address"; Text[50])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Agency Address" WHERE("No." = FIELD("No.")));
-            Caption = 'Agency Address';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(5407714; "Agency Address 2"; Text[50])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Agency Address 2" WHERE("No." = FIELD("No.")));
-            Caption = 'Agency Address 2';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(5407715; "Agency City"; Text[30])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Agency City" WHERE("No." = FIELD("No.")));
-            Caption = 'Agency City';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(5407716; "Agency Post Code"; Code[20])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Agency Post Code" WHERE("No." = FIELD("No.")));
-            Caption = 'Agency Post Code';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(5407717; "Agency County"; Text[30])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Agency County" WHERE("No." = FIELD("No.")));
-            Caption = 'Agency County';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
-        }
-        field(5407718; "Agency Country/Region Code"; Code[10])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Agency Country/Region Code" WHERE("No." = FIELD("No.")));
-            Caption = 'Agentur Länder-/Regionscode';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
-        }
         field(5407719; "Factory No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
             Description = 'FN beterna FD 09.03.17';
             TableRelation = "Factories Assigned"."Factory No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
-        }
-        field(5407720; "Factory Name"; Text[50])
-        {
-
-            CalcFormula = Lookup ("Purch. Rcpt. Header Extended"."Factory Name" WHERE("No." = FIELD("No.")));
-            Caption = 'Factory Name';
-            Description = 'FN beterna FD 23.05.17 FlowField';
-            Editable = false;
-            FieldClass = FlowField;
         }
         field(5407832; "Comp. Prov. Document No."; Code[20])
         {
@@ -450,6 +369,65 @@ tableextension 5232566 "Purch. Rcpt. Header Ext" extends "Purch. Rcpt. Header"
             Description = 'FN KBS beterna MTH 25.07.18';
             TableRelation = "Component Providing Header"."No.";
         }
+        // #region purch_rcpt_header_extended
+        field(5407711; "Agency Name"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agency Name';
+        }
+        field(5407712; "Agency Name 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agency Name 2';
+        }
+        field(5407713; "Agency Address"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agency Address';
+        }
+        field(5407714; "Agency Address 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agency Address 2';
+        }
+        field(5407715; "Agency City"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agency City';
+            TableRelation = IF ("Agency Country/Region Code" = CONST('')) "Post Code".City
+            ELSE
+            IF ("Agency Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Agency Country/Region Code"));
+            //This property is currently not supported
+            //TestTableRelation = false;
+            ValidateTableRelation = false;
+        }
+        field(5407716; "Agency Post Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agency Post Code';
+            TableRelation = IF ("Agency Country/Region Code" = CONST('')) "Post Code"
+            ELSE
+            IF ("Agency Country/Region Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("Agency Country/Region Code"));
+            //This property is currently not supported
+            //TestTableRelation = false;
+            ValidateTableRelation = false;
+        }
+        field(5407717; "Agency County"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agency County';
+        }
+        field(5407718; "Agency Country/Region Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agentur Länder-/Regionscode';
+        }
+        field(5407720; "Factory Name"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Factory Name';
+        }
+        // #endregion
     }
 
     trigger OnBeforeDelete()

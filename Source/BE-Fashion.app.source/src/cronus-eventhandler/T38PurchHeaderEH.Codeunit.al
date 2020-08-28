@@ -1,62 +1,45 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 38 "Purchase Header".
+/// Modules: [cronus-object-functions] [purch-header-split] [consignment] [edi] [vendory-type]
 /// </summary>
 codeunit 5407811 T_38_PurchHeader_EH
 {
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterInsertEvent', '', false, false)]
-    local procedure OnAfterInsertEvent_FN(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
-    var
-        PurchaseHeaderExtended_LT: Record "Purchase Header Extended";
-    begin
-        // beterna USC 28.04.2017 (#901)...
-        if not Rec.IsTemporary() then
-            PurchaseHeaderExtended_LT.InsertPurchHeaderExtFromPurchHeader(Rec);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
         PurchOrderSplitMgt_LC: Codeunit "Purch. Order Split Mgt.";
+        ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
     begin
-        // beterna SKe 04.09.2019
         if not Rec.IsTemporary() then
             if RunTrigger then begin
-                // Set "Deleted Manually" on record
+                // [cronus-object-functions] Set "Deleted Manually" on record.
                 PurchaseHeaderFunctions_LC.SetDeletedManually(Rec);
 
-                // Split Order Verarbeitung nach Löschen einer EK-Bestellung
+                // [purch-header-split] Split Order Verarbeitung nach Löschen einer EK-Bestellung.
                 PurchOrderSplitMgt_LC.ProcessSplitHeaderOnPurchHeaderDelete(Rec);
 
-                // Reset consignment invoice entries
-                PurchaseHeaderFunctions_LC.ResetConsignmentInvoice_FN(Rec);
+                // [consignment] Reset consignment invoice entries.
+                ConsignmentMgt_LC.ResetConsignmentInvoice_FN(Rec);
             end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDeleteEvent_FN(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
     var
-        PurchaseHeaderExtended_LT: Record "Purchase Header Extended";
         CommissionMgt_LC: Codeunit "Commission Mgt.";
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
         ININVOICMgt_LC: Codeunit "IN INVOIC Mgt.";
     begin
-        // beterna USC 28.04.2017 (#901)...
         if not Rec.IsTemporary() then begin
-            PurchaseHeaderExtended_LT.DeletePurchHeaderExtFromPurchHeader(Rec);
-
             if RunTrigger then begin
-                // beterna MTH 12.03.18...
-                if (Rec."Document Type" = Rec."Document Type"::Invoice) then begin
-                    Clear(CommissionMgt_LC);
-                    CommissionMgt_LC.ResetCommissionHeaderClosed(1, Rec."No.");
-                end;
-                // ...beterna MTH 12.03.18
+                // [commission] 
+                CommissionMgt_LC.CallResetCommissionHeaderClosed(Rec);
 
-                // [IC] Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird
+                // [intercompany] Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird.
                 ICPostingMgt_LC.SendICPurchOrderOnPurchHeaderDelete(Rec);
 
-                // [EDI] Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
+                // [edi] Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
                 ININVOICMgt_LC.UpdateINVOICOnPurchHeaderDelete(Rec);
             end;
         end;
@@ -67,6 +50,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         VendorTypeMgt_LC: Codeunit "Vendor Type Mgt.";
     begin
+        // [vendory-type] Fill factory and agency.
         VendorTypeMgt_LC.OnAfterValidateBuyFromVendor(Rec, xRec, CurrFieldNo);
     end;
 
@@ -75,7 +59,8 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         VendorTypeMgt_LC: Codeunit "Vendor Type Mgt.";
     begin
-        VendorTypeMgt_LC.OnAfterValidateAgencyNo(Rec, xRec, CurrFieldNo);
+        // [vendory-type] Fill agency fields from assigned agency vendor.
+        VendorTypeMgt_LC.GetAgencyFieldsFromVendor(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Factory No.', false, false)]
@@ -83,7 +68,8 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         VendorTypeMgt_LC: Codeunit "Vendor Type Mgt.";
     begin
-        VendorTypeMgt_LC.OnAfterValidateFactoryNo(Rec, xRec, CurrFieldNo);
+        // [vendory-type] Fill factory fields from assigned agency vendor.
+        VendorTypeMgt_LC.GetFactoryFieldsFromVendor(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterInitRecord', '', false, false)]
@@ -91,7 +77,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna USC 01.02.2018
+        // [cronus-object-functions] Initialize FN fields.
         PurchaseHeaderFunctions_LC.InitPurchaseHeader_FN(PurchHeader);
     end;
 
@@ -100,7 +86,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Date calculations.
         PurchaseHeaderFunctions_LC.OnAfterValidateExpectedReceiptDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -109,7 +95,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Date calculations.
         PurchaseHeaderFunctions_LC.OnAfterValidateLeadTimeCalculation_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -118,7 +104,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Date calculations.
         PurchaseHeaderFunctions_LC.OnBeforeValidateDocumentDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -127,7 +113,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Extend UpdatePurchLinesByChangedFieldName() for FN fields.
         PurchaseHeaderFunctions_LC.OnUpdatePurchLinesByChangedFieldName_FN(PurchHeader, PurchLine, ChangedFieldName, ChangedFieldNo);
     end;
 
@@ -136,7 +122,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Date calculations.
         PurchaseHeaderFunctions_LC.OnBeforeValidateDueDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -145,7 +131,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Check if Status = Open and update purchase lines.
         PurchaseHeaderFunctions_LC.OnBeforeValidateVendorOrderNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -154,7 +140,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Update purchase lines.
         PurchaseHeaderFunctions_LC.OnAfterUpdateInboundWhseHandlingTime_FN(PurchaseHeader, CurrentFieldNo);
     end;
 
@@ -163,7 +149,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Calc Due Date.
         PurchaseHeaderFunctions_LC.OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN(PurchaseHeader, xPurchaseHeader, CurrentFieldNo, IsHandled);
     end;
 
@@ -172,7 +158,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Calc Due Date.
         PurchaseHeaderFunctions_LC.OnValidatePaymentTermsCodeOnBeforeCalcDueDate_FN(PurchaseHeader, xPurchaseHeader, CalledByFieldNo, CallingFieldNo, IsHandled);
     end;
 
@@ -181,7 +167,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Calc Due Date.
         PurchaseHeaderFunctions_LC.OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate_FN(PurchaseHeader, xPurchaseHeader, CalledByFieldNo, CallingFieldNo, IsHandled);
     end;
 
@@ -190,7 +176,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna KWE 23.08.2019
+        // [cronus-object-functions] Calc Due Date.
         PurchaseHeaderFunctions_LC.OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank_FN(PurchaseHeader, xPurchaseHeader, CurrentFieldNo, IsHandled);
     end;
 
@@ -199,9 +185,8 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna SKe 20.09.2019
-        // Set "Supplier Condition"
-        PurchaseHeaderFunctions_LC.SetSupplierCondition(PurchaseHeader, Vendor);
+        // [cronus-object-functions] Set "Supplier Condition".
+        PurchaseHeaderFunctions_LC.SetSupplierConditionOnPurchHeader(PurchaseHeader, Vendor);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnBeforeUpdateLocationCode', '', false, false)]
@@ -209,8 +194,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna SKe 20.09.2019
-        // Update Location Code to default return location
+        // [cronus-object-functions] Update Location Code to default return location
         PurchaseHeaderFunctions_LC.SetDefaultReturnLocation(PurchaseHeader, IsHandled);
     end;
 
@@ -219,8 +203,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna SKe 30.09.2019
-        // Update Location Code to default return location
+        // [cronus-object-functions] Update Location Code to default return location
         PurchaseHeaderFunctions_LC.SetDefaultReturnLocation(PurchaseHeader, IsHandled);
     end;
 
@@ -229,8 +212,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         PurchaseHeaderFunctions_LC: Codeunit "Purchase Header Functions";
     begin
-        // beterna SKe 30.09.2019
-        // Skip update amounts on purchase line for performance reasons
+        //[cronus-object-functions] Skip update amounts on purchase line for performance reasons.
         // #todo wird zu OnValidateVATBaseAmountPercOnBeforeUpdatePurchAmountLines() in BC16
         PurchaseHeaderFunctions_LC.SkipUpdateAmounts(PurchaseHeader, xPurchaseHeader, CurrentFieldNo, IsHandled);
     end;
@@ -240,8 +222,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // beterna SKe 06.02.2020
-        // copy commission lines for Purchase line to single instance codeunit with global buffer
+        // [commission] Copy commission lines for Purchase line to single instance codeunit with global buffer.
         CommissionMgt_LC.SavePurchLineCommissionLinesInBuffer(TempPurchaseLine);
     end;
 
@@ -250,8 +231,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // beterna SKe 06.02.2020
-        // rewrite commission lines for purchase line from single instance codeunit with global buffer
+        // [commission] Rewrite commission lines for purchase line from single instance codeunit with global buffer.
         CommissionMgt_LC.RewritePurchLineCommissionLinesFromBuffer(TempPurchLine, PurchLine);
     end;
 
@@ -260,8 +240,7 @@ codeunit 5407811 T_38_PurchHeader_EH
     var
         DocCommissionLineBuffer_LC: Codeunit "Doc. Commission Line Buffer";
     begin
-        // beterna SKe 06.02.2020
-        // clear single instance buffer before RecreatePurchLines()
+        // [commission] Clear single instance buffer before RecreatePurchLines().
         DocCommissionLineBuffer_LC.ClearBuffer();
     end;
 

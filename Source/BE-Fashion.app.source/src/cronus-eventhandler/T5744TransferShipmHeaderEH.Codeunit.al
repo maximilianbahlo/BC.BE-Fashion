@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5744 "Transfer Shipment Header".
+/// Modules: [cronus-object-functions] 
 /// </summary>
 codeunit 5407833 T_5744_TransferShipmHeader_EH
 {
@@ -8,7 +9,8 @@ codeunit 5407833 T_5744_TransferShipmHeader_EH
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
     begin
-        TransferHeaderFunctions_LC.CopyFromTransHeaderToTransShipHeader(TransferShipmentHeader, TransferHeader);  // beterna USC 01.02.2018
+        // [cronus-object-functions] FN Feldübertragungen auf Geb. Umlag.-Ausgang.
+        TransferHeaderFunctions_LC.CopyFromTransHeaderToTransShipHeader(TransferShipmentHeader, TransferHeader);
     end;
 }
 

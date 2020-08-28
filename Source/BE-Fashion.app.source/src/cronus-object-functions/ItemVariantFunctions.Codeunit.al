@@ -131,22 +131,6 @@ codeunit 5138731 "Item Variant Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure DeleteKeepInStockQuantities(var ItemVariant_PT: Record "Item Variant")
-    var
-        KeepInStockQuantities_LT: Record "Keep in Stock Quantities";
-    begin
-        // beterna KWE 16.08.2019
-        // Delete keep in stock quantities for item variant
-        KeepInStockQuantities_LT.Reset();
-        KeepInStockQuantities_LT.SetCurrentKey("Variant Code", "Item No.");
-        KeepInStockQuantities_LT.SetRange("Variant Code", ItemVariant_PT.Code);
-        KeepInStockQuantities_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
-        if not KeepInStockQuantities_LT.IsEmpty() then
-            KeepInStockQuantities_LT.DeleteAll();
-
-    end;
-
-    [Scope('OnPrem')]
     procedure RenameIsNotAllowed(var ItemVariant_PT: Record "Item Variant")
     var
         RenameNotAllowedErr: Label 'Rename is not allowed.';

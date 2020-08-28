@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5760 "Whse.-Post Receipt".
+/// Modules: [fn-core] [general-whs] [edi]
 /// </summary>
 codeunit 5407869 C_5760_WhsePostReceipt_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407869 C_5760_WhsePostReceipt_EH
     var
         WarehouseJournalLineBuffer_LC: Codeunit "Warehouse Journal Line Buffer";
     begin
-        // beterna SKe 14.06.2019
-        // Nachgelagerte Lagerplatzpostenbuchung
+        // [general-whs] Nachgelagerte Lagerplatzpostenbuchung.
         WarehouseJournalLineBuffer_LC.FashionWhsePostingForWhseReceive_FN(PostedWhseReceiptHeader, PostedWhseReceiptLine, WhseReceiptLine, TempTrackingSpecification, IsHandled);
     end;
 
@@ -18,8 +18,7 @@ codeunit 5407869 C_5760_WhsePostReceipt_EH
     var
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
     begin
-        // beterna SKe 21.04.2020
-        // Fill fashion attributes on Warehouse Journal Line
+        // [fn-core] Fill fashion attributes on Warehouse Journal Line.
         WhsePostReceiptFN_LC.FillFNFieldsOnWarehouseJournalLine(TempWarehouseJournalLine, PostedWhseReceiptLine);
     end;
 
@@ -28,8 +27,7 @@ codeunit 5407869 C_5760_WhsePostReceipt_EH
     var
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
     begin
-        // beterna SKe 22.04.2020
-        // Set DeleteWhseRcptLine (optional keine WE-Teillieferungen)
+        // [fn-core] Set DeleteWhseRcptLine (optional keine WE-Teillieferungen).
         WhsePostReceiptFN_LC.SetDeleteWhseRcptLine(DeleteWhseRcptLine);
     end;
 
@@ -38,8 +36,7 @@ codeunit 5407869 C_5760_WhsePostReceipt_EH
     var
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
     begin
-        // beterna SKe 22.04.2020
-        // Delete warehouse receipt lines (optional keine WE-Teillieferungen)
+        // [fn-core] Delete warehouse receipt lines (optional keine WE-Teillieferungen).
         WhsePostReceiptFN_LC.DeleteWhseRcptLines(WhseReceiptHeader);
     end;
 
@@ -48,18 +45,20 @@ codeunit 5407869 C_5760_WhsePostReceipt_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna SKe 22.04.2020
+        // [cronus-object-functions] Calculate "Amount (LCY)".
         WhseRcptLineFunctions_LC.UpdateAmount_FN(WarehouseReceiptLine);
+
+        // [cronus-object-functions] Set "Qty. to Receive Part QM" = 0.
         WhseRcptLineFunctions_LC.ClearQtyToRecPartQM(WarehouseReceiptLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnAfterPostUpdateWhseDocuments', '', false, false)]
     local procedure OnAfterPostUpdateWhseDocuments_FN(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WhsePutAwayRequest: Record "Whse. Put-away Request")
     var
-        WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
+        INDESADVMgt_LC: Codeunit "IN DESADV Mgt.";
     begin
-        // beterna SKe 22.04.2020
-        WhsePostReceiptFN_LC.UpdateDESADV_FN(WarehouseReceiptHeader);
+        // [edi] Update assigned DESADV.
+        INDESADVMgt_LC.UpdateDESADV_FN(WarehouseReceiptHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", 'OnBeforePostedWhseRcptLineInsert', '', false, false)]
@@ -67,8 +66,7 @@ codeunit 5407869 C_5760_WhsePostReceipt_EH
     var
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
     begin
-        // beterna SKe 08.05.2020
-        // Fill fn fields in COD5760 CreatePostedRcptLine()
+        // [fn-core] Fill fn fields in codeunit 5760 CreatePostedRcptLine().
         WhsePostReceiptFN_LC.FillFNFieldsInPostedWhseRcptLine(PostedWhseReceiptLine, WarehouseReceiptLine);
     end;
 }

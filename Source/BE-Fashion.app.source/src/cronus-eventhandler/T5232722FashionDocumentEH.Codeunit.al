@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5232722 "Fashion Document".
+/// Modules: [be-commerce]
 /// </summary>
 codeunit 5407829 T_5232722_FashionDocument_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407829 T_5232722_FashionDocument_EH
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
-        // beterna OST 12.01.18
+        // [be-commerce]
         if RunTrigger then
             WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec, Rec, '');
     end;
@@ -18,7 +19,7 @@ codeunit 5407829 T_5232722_FashionDocument_EH
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
-        // beterna OST 12.01.18
+        // [be-commerce]
         if RunTrigger then
             WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec, xRec, '');
     end;
@@ -28,7 +29,7 @@ codeunit 5407829 T_5232722_FashionDocument_EH
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
-        // beterna OST 12.01.18
+        // [be-commerce]
         if RunTrigger and not Rec.IsTemporary() then
             WebshopMgt_LC.CallUpdateItemFromFashionDocument(Rec, Rec, '');
     end;

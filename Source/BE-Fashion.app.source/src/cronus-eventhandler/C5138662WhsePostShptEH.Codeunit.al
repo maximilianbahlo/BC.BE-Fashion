@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5138662 "Whse.-Post Shipment FN".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407805 C_5138662_WhsePostShpt_EH
 {
@@ -8,11 +9,10 @@ codeunit 5407805 C_5138662_WhsePostShpt_EH
     var
         WhsePostShipmentFunctions_LC: Codeunit "Whse.-Post Shipment Functions";
     begin
-        // beterna SKe 10.05.2019
-        // FN-Prüfungen vor WA-Buchung
+        // [cronus-object-functions] FN-Prüfungen vor WA-Buchung
         WhsePostShipmentFunctions_LC.CheckBeforePosting(WarehouseShipmentLine);
 
-        // "Zu liefern" initialisieren, Frachtkosten berechnen
+        // [cronus-object-functions] "Zu liefern" initialisieren, Frachtkosten berechnen
         WhsePostShipmentFunctions_LC.PreparePosting_FN(WarehouseShipmentLine);
     end;
 
@@ -21,8 +21,7 @@ codeunit 5407805 C_5138662_WhsePostShpt_EH
     var
         WhsePostShipmentFunctions_LC: Codeunit "Whse.-Post Shipment Functions";
     begin
-        // beterna SKe 10.05.2019
-        // FN-Funktionalität nach WA-Buchung
+        // [cronus-object-functions] FN-Funktionalität nach WA-Buchung.
         WhsePostShipmentFunctions_LC.AfterPostWhseShipment_FN(WarehouseShipmentHeader);
     end;
 }

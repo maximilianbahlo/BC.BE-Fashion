@@ -696,15 +696,14 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
 
                 trigger OnAction()
                 var
-                    FNPurchaseMgt_LC: Codeunit "FN Purchase Mgt.";
+                    KeepInStockMgt_LC: Codeunit "Keep In Stock Mgt.";
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
                 begin
                     // Fashion BEDAV YB 29.11.2016 ...
                     if not Confirm(CreateKeepInStockQtyQst) then
                         exit;
 
-                    Clear(FNPurchaseMgt_LC);
-                    FNPurchaseMgt_LC.CreateKeepInStockQtyFromSalesOrder(Rec, true);
+                    KeepInStockMgt_LC.CreateKeepInStockQtyFromSalesOrder(Rec, true);
                     // ... Fashion BEDAV YB 29.11.2016
                 end;
             }

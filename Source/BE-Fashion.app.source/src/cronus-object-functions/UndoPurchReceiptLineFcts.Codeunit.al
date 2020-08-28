@@ -66,19 +66,6 @@ codeunit 5138681 "Undo Purch. Receipt Line Fcts."
     end;
 
     [Scope('OnPrem')]
-    procedure CheckIfUncanceledAdviceExists(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
-    var
-        AdviceMgt_LC: Codeunit "Advice Mgt.";
-        ReceiptBelongsToAdviceErr: Label 'For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.', Comment = '%1';
-    begin
-        // beterna SKe 15.07.2019
-        // Prüfen, ob nicht stornierte Avise existieren
-        if PostedWhseRcptLineFound_P then
-            if AdviceMgt_LC.CheckUncanceledAdviceExists(PostedWhseReceiptLine_PT) then
-                Error(ReceiptBelongsToAdviceErr, PurchRcptLine_PT."Document No.");
-    end;
-
-    [Scope('OnPrem')]
     procedure UpdateReceivedNotInvoicedOnWhseRecHeader(var PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         PurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;

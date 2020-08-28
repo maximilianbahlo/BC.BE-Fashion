@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 32 "Item Ledger Entry".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407845 T_32_ItemLedgerEntry_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407845 T_32_ItemLedgerEntry_EH
     var
         ItemLedgerEntryFunctions_LC: Codeunit "Item Ledger Entry Functions";
     begin
-        // beterna KWE 20.08.2019
-        ItemLedgerEntryFunctions_LC.OnBeforeVerifyOnInventory_FN(ItemLedgerEntry, IsHandled);
+        // [cronus-object-functions] Check if item variant has inventory.
+        ItemLedgerEntryFunctions_LC.CheckIfItemVariantHasInventory(ItemLedgerEntry, IsHandled);
     end;
 }
 

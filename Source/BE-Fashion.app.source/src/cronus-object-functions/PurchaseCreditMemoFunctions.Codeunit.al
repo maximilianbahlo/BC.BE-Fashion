@@ -27,7 +27,7 @@ codeunit 5138689 "Purchase Credit Memo Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateVendorItemNo_FN(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; var xPurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; CurrFieldNo_P: Integer)
+    procedure SetVendorItemNoToUppercase(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; var xPurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 16.08.2019
         // Übernommen aus TAB125

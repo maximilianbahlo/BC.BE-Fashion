@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5050 "Contact".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407801 T_5050_Contact_EH
 {
@@ -8,6 +9,7 @@ codeunit 5407801 T_5050_Contact_EH
     var
         ContactFunctions_LC: Codeunit "Contact Functions";
     begin
+        // [cronus-object-functions] Set customer no. on contact.
         ContactFunctions_LC.SetCustNoOnContact(Customer, Contact)
     end;
 }

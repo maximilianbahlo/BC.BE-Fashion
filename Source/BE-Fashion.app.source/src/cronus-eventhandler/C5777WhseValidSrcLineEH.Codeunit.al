@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5777 "Whse. Validate Source Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232636 C_5777_WhseValidSrcLine_EH
 {
@@ -8,8 +9,7 @@ codeunit 5232636 C_5777_WhseValidSrcLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 27.01.2020
-        // Skip verification
+        // [cronus-object-functions] Skip quantity verification.
         PurchaseLineFunctions_LC.SkipQtyVerification(NewRecRef, OldRecRef, FieldNumber, IsHandled);
     end;
 }

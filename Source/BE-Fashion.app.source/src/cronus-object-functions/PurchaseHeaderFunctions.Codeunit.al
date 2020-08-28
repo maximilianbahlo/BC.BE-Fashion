@@ -102,37 +102,6 @@ codeunit 5079402 "Purchase Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure ResetConsignmentInvoice_FN(var PurchaseHeader_PT: Record "Purchase Header")
-    var
-        ConsiInvEntries_LT: Record "Consignment Invoice Entry";
-        ItemLedgEntries_LT: Record "Item Ledger Entry";
-    begin
-        // beterna KWE 06.08.2019
-        // Reset consignment invoice entries
-        // Orig: TAB38 Purchase Header
-        if not ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (PurchaseHeader_PT."Purchase Type" = PurchaseHeader_PT."Purchase Type"::"Consigned Goods")) then
-            exit;
-
-        ConsiInvEntries_LT.Reset();
-        ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document Type", PurchaseHeader_PT."Document Type");
-        ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document No.", PurchaseHeader_PT."No.");
-        if ConsiInvEntries_LT.Find('-') then
-            repeat
-                ItemLedgEntries_LT.Get(ConsiInvEntries_LT."Item Ledger Entry No.");
-                if ItemLedgEntries_LT."Consign. Invoice Qty." <= ConsiInvEntries_LT."Consigm. Invoice Qty." then
-                    ItemLedgEntries_LT."Consign. Invoice Qty." :=
-                      ItemLedgEntries_LT."Consign. Invoice Qty." - ConsiInvEntries_LT."Consigm. Invoice Qty."
-                else
-                    ItemLedgEntries_LT."Consign. Invoice Qty." := 0;
-                if (ItemLedgEntries_LT.Quantity + ItemLedgEntries_LT."Consign. Invoice Qty." <> 0) then
-                    ItemLedgEntries_LT."Consignment Done" := false;
-                ItemLedgEntries_LT.Modify();
-                ConsiInvEntries_LT.Delete();
-            until ConsiInvEntries_LT.Next() = 0;
-
-    end;
-
-    [Scope('OnPrem')]
     procedure CalcLeadTime_FN(var PurchaseHeader_PT: Record "Purchase Header"; FieldNo_P: Integer)
     var
         LeadTimeCalc_L: Text;
@@ -324,7 +293,6 @@ codeunit 5079402 "Purchase Header Functions"
         // Übernommen aus TAB38 "Purchase Header" Vendor Order No. - OnValidate().
         PurchaseHeader_PT.TestField(PurchaseHeader_PT.Status, PurchaseHeader_PT.Status::Open);
         PurchaseHeader_PT.UpdatePurchLines(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Vendor Order No."), CurrFieldNo_P <> 0);
-
     end;
 
     [Scope('OnPrem')]
@@ -411,7 +379,7 @@ codeunit 5079402 "Purchase Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure SetSupplierCondition(var PurchaseHeader_PT: Record "Purchase Header"; Vendor_PT: Record Vendor)
+    procedure SetSupplierConditionOnPurchHeader(var PurchaseHeader_PT: Record "Purchase Header"; Vendor_PT: Record Vendor)
     begin
         // beterna SKe 20.09.2019
         // Set "Supplier Condition"

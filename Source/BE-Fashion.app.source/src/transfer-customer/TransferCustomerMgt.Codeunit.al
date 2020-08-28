@@ -5,22 +5,39 @@ codeunit 5232621 "Transfer Customer Mgt."
     begin
     end;
 
+    /// <summary>
+    /// Clears the Buffer in the single instance codeunit that ist used to store global values from cod80.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
     procedure ClearBuffer(SalesHeader: Record "Sales Header")
     var
         TransferCustomerBuffer_LC: Codeunit "Transfer Customer Buffer";
     begin
-        // Clears the Buffer in the single instance codeunit that ist used to store global values from cod80.
         if not IsTransferCustomerWorkingDoc(SalesHeader) then
             exit;
 
         TransferCustomerBuffer_LC.ClearBuffer();
     end;
 
+    /// <summary>
+    /// Post transfer between the current location and the transfer customer locaton code.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="QtyToBeShipped"></param>
+    /// <param name="QtyToBeShippedBase"></param>
+    /// <param name="QtyToBeInvoiced"></param>
+    /// <param name="QtyToBeInvoicedBase"></param>
+    /// <param name="ItemLedgShptEntryNo"></param>
+    /// <param name="ItemChargeNo"></param>
+    /// <param name="TrackingSpecification"></param>
+    /// <param name="IsATO"></param>
+    /// <param name="CommitIsSuppressed"></param>
+    /// <param name="IsHandled"></param>
     procedure PostTransfer(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var QtyToBeShipped: Decimal; var QtyToBeShippedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal; var ItemLedgShptEntryNo: Integer; var ItemChargeNo: Code[20]; var TrackingSpecification: Record "Tracking Specification"; var IsATO: Boolean; CommitIsSuppressed: Boolean; var IsHandled: Boolean)
     var
         Location_LT: Record Location;
     begin
-        // Post transfer between the current location and the transfer customer locaton code
         if not IsTransferCustomerWorkingDoc(SalesHeader) then
             exit;
 
@@ -495,7 +512,7 @@ codeunit 5232621 "Transfer Customer Mgt."
         TableID[3] := Type3;
         No[3] := No3;
 
-        // F´Š¢r DIM vom Lagerort
+        // Für DIM vom Lagerort
         TableID[4] := Type4;
         No[4] := No4;
 
@@ -646,9 +663,34 @@ codeunit 5232621 "Transfer Customer Mgt."
         ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
     end;
 
+    /// <summary>
+    /// Set transfer customer fields.
+    /// </summary>
+    /// <param name="SalesHeader_PT"></param>
+    /// <param name="Customer_PT"></param>
+    procedure SetTransferCustomerFields(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
+    begin
+        case SalesHeader_PT."Document Type" of
+            SalesHeader_PT."Document Type"::Order,
+            SalesHeader_PT."Document Type"::"Return Order":
+                begin
+                    SalesHeader_PT."Transfer Customer" := Customer_PT."Transfer Customer";
+                    SalesHeader_PT."Transfer Cust. Location Code" := Customer_PT."Transfer Cust. Location Code";
+                end;
+            SalesHeader_PT."Document Type"::Invoice,
+                SalesHeader_PT."Document Type"::"Credit Memo":
+                if Customer_PT."Transfer Customer" and (Customer_PT."Transfer Cust. Location Code" <> '') then
+                    SalesHeader_PT.Validate(SalesHeader_PT."Location Code", Customer_PT."Transfer Cust. Location Code");
+        end;
+    end;
+
+    /// <summary>
+    /// Check if document ist a sales order or sales return order of a transfer customer.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    /// <returns></returns>
     local procedure IsTransferCustomerWorkingDoc(SalesHeader: Record "Sales Header"): Boolean
     begin
-        // Check if document ist a sales order or sales return order of a transfer customer.
         if not SalesHeader."Transfer Customer" then
             exit(false);
 
@@ -658,11 +700,16 @@ codeunit 5232621 "Transfer Customer Mgt."
         exit(true);
     end;
 
+    /// <summary>
+    /// Get inventory of item to calculate the quantity that can be shipped from the transfer customer location code.
+    /// </summary>
+    /// <param name="SalesLine_PT"></param>
+    /// <param name="SalesHeader_PT"></param>
+    /// <returns></returns>
     local procedure GetInventory(SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
     begin
-        // Get inventory of item to calculate the quantity that can be shipped from the transfer customer location code
         ValueEntry_LT.Reset();
         ValueEntry_LT.SetCurrentKey("Item No.", "Valuation Date", "Location Code", "Variant Code");
         ValueEntry_LT.SetRange("Item No.", SalesLine_PT."No.");

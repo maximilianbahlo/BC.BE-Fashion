@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 111 "Sales Shipment Line".
+/// Modules: [cronus-object-functions] [commission] 
 /// </summary>
 codeunit 5407831 T_111_SalesShipmentLine_EH
 {
@@ -8,11 +9,11 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
     var
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
     begin
-        // beterna USC 01.02.2018
+        // [cronus-object-functions] Fill FN fields.
         if not SalesShptLine.IsTemporary() then
-            SalesShipmentLineFunctions_LC.BeforeInsertInvLineFromShptLine_FN(SalesShptLine, SalesLine, SalesOrderLine);
+            SalesShipmentLineFunctions_LC.FillFNFieldsInSalesLineFromSalesShipmentLine(SalesShptLine, SalesLine, SalesOrderLine);
 
-        // Only add sales line if rem. quantity to invoice is enough  
+        // [cronus-object-functions] Only add sales line if rem. quantity to invoice is enough.
         SalesShipmentLineFunctions_LC.CheckIfInsertSalesLine(SalesShptLine, SalesLine, IsHandled);
     end;
 
@@ -21,17 +22,23 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
     var
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
     begin
-        // beterna KWE 05.08.2019
-        SalesShipmentLineFunctions_LC.OnAfterInitFromSalesLine(SalesShptLine, SalesLine);
+        // [cronus-object-functions] Set "Quantity in Invoice".
+        SalesShipmentLineFunctions_LC.SetQtyInInvoiceFields(SalesShptLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnAfterInsertInvLineFromShptLine', '', false, false)]
     local procedure OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; NextLineNo: Integer; SalesShipmentLine: Record "Sales Shipment Line")
     var
-        SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
+        SalesCommentLineFunctions_LC: Codeunit "Sales Comment Line Functions";
+        SalesCommentLine_LT: Record "Sales Comment Line";
     begin
-        // beterna KWE 20.08.2019
-        SalesShipmentLineFunctions_LC.OnAfterInsertInvLineFromShptLine_FN(SalesLine, SalesOrderLine, NextLineNo, SalesShipmentLine);
+        // [commission] Copy commission.
+        CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine, SalesLine);
+
+        // [cronus-object-functions] Copy sales comment lines.
+        SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::Order, SalesLine."Document Type", SalesShipmentLine."Order No.",
+                                        SalesLine."Document No.", SalesShipmentLine."Order Line No.", SalesLine."Line No.");
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnBeforeInitSalesLine_FN', '', false, false)]
@@ -41,18 +48,17 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
         SalesCommentLineFunctions_LC: Codeunit "Sales Comment Line Functions";
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
     begin
-        // beterna SKe 03.01.2020
-        // Copy Sales Comment Lines        
+        // [cronus-object-functions] Copy Sales Comment Lines.
         SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::Order, SalesLine."Document Type",
              SalesShipmentLine."Order No.", SalesLine."Document No.");
 
-        // Insert Description Line With Shipment No./ Whse. Shipment No. to invoice.        
+        // [cronus-object-functions] Insert Description Line With Shipment No./ Whse. Shipment No. to invoice.        
         SalesShipmentLineFunctions_LC.InsertDescriptionLineWithShipmentNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
 
-        // Insert Description line With External Document No. from Sales Order
+        // [cronus-object-functions] Insert Description line With External Document No. from Sales Order.
         SalesShipmentLineFunctions_LC.InsertDescriptionLineWithExternalDocNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
 
-        // Insert Description line with Ship-to infos
+        // [cronus-object-functions] Insert Description line with Ship-to infos.
         SalesShipmentLineFunctions_LC.InsertDescriptionLineWithShipToAddr(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
     end;
 
@@ -61,8 +67,7 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
     var
         SalesShipmentLineFunctions_LC: Codeunit "Sales Shipment Line Functions";
     begin
-        // beterna SKe 03.01.2020
-        // Only add sales line if rem. quantity to invoice is enough 
+        // [cronus-object-functions] Only add sales line if rem. quantity to invoice is enough.
         SalesShipmentLineFunctions_LC.SetQuantityOnSalesLine(SalesShipmentLine, SalesLine, IsHandled);
     end;
 }

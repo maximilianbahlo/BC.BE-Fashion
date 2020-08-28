@@ -365,11 +365,9 @@ page 5079310 "Item Distribution"
 
                     trigger OnAction()
                     var
-                        FNPurchaseMgt_LC: Codeunit "FN Purchase Mgt.";
+                        KeepInStockMgt_LC: Codeunit "Keep In Stock Mgt.";
                     begin
-                        // BEDAV YB 29.11.16 ...
-                        FNPurchaseMgt_LC.CreateKeepInStockQtyFromDistribPurchaseFromDocument(Rec, true);
-                        // ... BEDAV YB 29.11.16
+                        KeepInStockMgt_LC.CreateKeepInStockQtyFromDistribPurchaseFromDocument(Rec, true);
                     end;
                 }
             }

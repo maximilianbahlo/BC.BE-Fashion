@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5764 "Whse.-Post Shipment (Yes/No)".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407862 C_5764_WhsePostShipYesNo_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407862 C_5764_WhsePostShipYesNo_EH
     var
         WhsePostShipYesNoFun_LC: Codeunit "Whse.-Post Ship. (Yes/No) Fun.";
     begin
-        // beterna SKe 17.05.2019
-        // Warenausgang buchen. Ersetzt COD5764 Whse.-Post Shipment (Yes/No)
+        // [cronus-object-functions] Warenausgang buchen mit SuppressCommit. Ersetzt codeunit 5764 "Whse.-Post Shipment (Yes/No)".
         WhsePostShipYesNoFun_LC.WhsePostShipmentYesNo_FN(WhseShptLine, HideDialog, Invoice, IsPosted);
     end;
 }

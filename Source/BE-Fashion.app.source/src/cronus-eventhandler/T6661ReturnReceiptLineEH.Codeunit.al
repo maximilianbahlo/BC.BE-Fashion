@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 6661 "Return Receipt Line".
+/// Modules: [cronus-object-functions] [commission]
 /// </summary>
 codeunit 5232638 T_6661_ReturnReceiptLine_EH
 {
@@ -8,8 +9,8 @@ codeunit 5232638 T_6661_ReturnReceiptLine_EH
     var
         ReturnReceiptLineFunctions_LC: Codeunit "Return Receipt Line Functions";
     begin
-        // beterna KWE 02.09.2019
-        ReturnReceiptLineFunctions_LC.OnAfterCopyFieldsFromReturnReceiptLine_FN(ReturnReceiptLine, SalesLine);
+        // [cronus-object-functions] Copy FN fields from ReturnReceiptLine to SalesLine.
+        ReturnReceiptLineFunctions_LC.CopyFNFieldsOnInvLineFromRetRcptLine(ReturnReceiptLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnInsertInvLineFromRetRcptLineOnBeforeValidateSalesLineQuantity', '', false, false)]
@@ -17,8 +18,8 @@ codeunit 5232638 T_6661_ReturnReceiptLine_EH
     var
         ReturnReceiptLineFunctions_LC: Codeunit "Return Receipt Line Functions";
     begin
-        // beterna KWE 02.09.2019
-        ReturnReceiptLineFunctions_LC.OnInsertInvLineFromRetRcptLineOnBeforeValidateSalesLineQuantity_FN(ReturnReceiptLine, SalesLine, IsHandled);
+        // [cronus-object-functions] Calc outstanding quantitiy for invoice line.
+        ReturnReceiptLineFunctions_LC.CalcQtyForInvoiceLince(ReturnReceiptLine, SalesLine, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnBeforeInsertInvLineFromRetRcptLine', '', false, false)]
@@ -26,26 +27,34 @@ codeunit 5232638 T_6661_ReturnReceiptLine_EH
     var
         ReturnReceiptLineFunctions_LC: Codeunit "Return Receipt Line Functions";
     begin
-        // beterna KWE 02.09.2019
-        ReturnReceiptLineFunctions_LC.OnBeforeInsertInvLineFromRetRcptLine_FN(SalesLine, SalesOrderLine, ReturnReceiptLine, IsHandled);
+        // [cronus-object-functions] Check if invoice line should be inserted.
+        ReturnReceiptLineFunctions_LC.CheckIfInvoiceLineShouldBeInserted(SalesLine, SalesOrderLine, ReturnReceiptLine, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnAftertInsertInvLineFromRetRcptLine', '', false, false)]
     local procedure OnAftertInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; var SalesOrderLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line")
     var
-        ReturnReceiptLineFunctions_LC: Codeunit "Return Receipt Line Functions";
+        SalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLineFunctions_LC: Codeunit "Sales Comment Line Functions";
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // beterna KWE 02.09.2019
-        ReturnReceiptLineFunctions_LC.OnAftertInsertInvLineFromRetRcptLine_FN(SalesLine, SalesOrderLine, ReturnReceiptLine);
+        // [cronus-object-functions] Copy SalesCommentLine.
+        SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine."Document Type",
+        ReturnReceiptLine."Return Order No.", SalesLine."Document No.", ReturnReceiptLine."Return Order Line No.", SalesLine."Line No.");
+
+        // [commission] Copy commission.
+        CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Table, 6661, 'OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine', '', false, false)]
     local procedure OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine(var ReturnReceiptLine: Record "Return Receipt Line"; SalesLine: Record "Sales Line")
     var
-        ReturnReceiptLineFunctions_LC: Codeunit "Return Receipt Line Functions";
+        SalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLineFunctions_LC: Codeunit "Sales Comment Line Functions";
     begin
-        // beterna KWE 02.09.2019
-        ReturnReceiptLineFunctions_LC.OnBeforeInitSalesLine_FN(ReturnReceiptLine, SalesLine);
+        // [cronus-object-functions]
+        SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine."Document Type",
+             ReturnReceiptLine."Return Order No.", SalesLine."Document No.");
     end;
 }
 

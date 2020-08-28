@@ -9,26 +9,12 @@ table 5079323 "Label Print Job Item Filter"
             Caption = 'Item No.';
             DataClassification = CustomerContent;
             TableRelation = Item;
-
-            trigger OnValidate()
-            var
-                Item_LT: Record Item;
-            begin
-            end;
         }
         field(2; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
-
-            trigger OnValidate()
-            var
-                ItemVariant_LT: Record "Item Variant";
-                SizesAssigned_LT: Record "Sizes Assigned";
-                ColoursAssigned_LT: Record "Colours Assigned";
-            begin
-            end;
         }
         field(3; Colour; Code[35])
         {

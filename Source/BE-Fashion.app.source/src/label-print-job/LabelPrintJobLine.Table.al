@@ -74,7 +74,7 @@ table 5079321 "Label Print Job Line"
                 ColoursAssigned_LT: Record "Colours Assigned";
             begin
                 CheckItemTrackingLinesExist(Rec, FieldCaption("Variant Code"));
-                if "Variant Code" <> xRec."Variant Code" then begin
+                if "Variant Code" <> xRec."Variant Code" then
                     if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
                         Colour := ItemVariant_LT.Colour;
                         ColoursAssigned_LT.Get("Item No.", Colour);
@@ -102,7 +102,6 @@ table 5079321 "Label Print Job Line"
                         "Unit Price" := 0;
                         "Label Price (LCY)" := 0;
                     end;
-                end;
             end;
         }
         field(10; Colour; Code[35])
@@ -216,7 +215,7 @@ table 5079321 "Label Print Job Line"
                 EAN_LT: Record EAN;
             begin
                 CalledFromEANValidation_G := true;
-                if EAN <> xRec.EAN then begin
+                if EAN <> xRec.EAN then
                     if EAN = '' then
                         Validate("Item No.", '')
                     else begin
@@ -224,7 +223,7 @@ table 5079321 "Label Print Job Line"
                         Validate("Item No.", EAN_LT."Item No.");
                         Validate("Variant Code", EAN_LT."Variant Code");
                     end;
-                end;
+
                 CalledFromEANValidation_G := false;
             end;
         }
@@ -283,19 +282,19 @@ table 5079321 "Label Print Job Line"
     local procedure CheckItemTrackingLinesExist(LabelPrintJobLine_PT: Record "Label Print Job Line"; FieldCaption_P: Text)
     var
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
-        Text001_L: Label 'You can not modify the %1 in these label print job line. There are already tracking lines.';
+        CantModifyErr: Label 'You can not modify the %1 in these label print job line. There are already tracking lines.', Comment = '%1';
     begin
         LabelPrintJobTrackingLine_LT.Reset();
         LabelPrintJobTrackingLine_LT.SetRange("Document No.", LabelPrintJobLine_PT."Document No.");
         LabelPrintJobTrackingLine_LT.SetRange("Document Line No.", LabelPrintJobLine_PT."Line No.");
         if not LabelPrintJobTrackingLine_LT.IsEmpty then
-            Error(Text001_L, FieldCaption_P);
+            Error(CantModifyErr, FieldCaption_P);
     end;
 
     local procedure CheckItemTrackingLinesQuantity(LabelPrintJobLine_PT: Record "Label Print Job Line")
     var
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
-        Text001_L: Label 'The quantity of the assigned tracking lines must not be more than the quantity of the label print job line.';
+        QuantityErr: Label 'The quantity of the assigned tracking lines must not be more than the quantity of the label print job line.';
     begin
         LabelPrintJobTrackingLine_LT.Reset();
         LabelPrintJobTrackingLine_LT.SetRange("Document No.", LabelPrintJobLine_PT."Document No.");
@@ -303,7 +302,7 @@ table 5079321 "Label Print Job Line"
         if not LabelPrintJobTrackingLine_LT.IsEmpty then begin
             LabelPrintJobTrackingLine_LT.CalcSums(Quantity);
             if LabelPrintJobLine_PT.Quantity < LabelPrintJobTrackingLine_LT.Quantity then
-                Error(Text001_L);
+                Error(QuantityErr);
         end;
     end;
 
@@ -325,10 +324,6 @@ table 5079321 "Label Print Job Line"
     begin
         if CurrFieldNo <> 0 then
             LabelPrintJobMgt_LC.GetSalesPriceForLabelPrintJobLine(LabelPrintJobLine_PT);
-    end;
-
-    local procedure "#####Publisher Events#####"()
-    begin
     end;
 
     [IntegrationEvent(false, false)]

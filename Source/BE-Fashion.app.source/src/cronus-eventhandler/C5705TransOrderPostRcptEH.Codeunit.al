@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5705 "TransferOrder-Post Receipt".
+/// Modules: [cronus-object-functions] [innercompany]
 /// </summary>
 codeunit 5407871 C_5705_TransOrderPostRcpt_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407871 C_5705_TransOrderPostRcpt_EH
     var
         ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
     begin
-        // beterna CLI 28.06.19
-        // FN Felder auf Item Jnl Line übertragen
+        // [cronus-object-functions] FN Felder auf Item Jnl Line übertragen
         ItemJnlLineFunctions_LC.InsertFashionFieldsForTransferRcpt_FN(ItemJournalLine, TransferLine, TransferReceiptLine);
     end;
 
@@ -18,8 +18,7 @@ codeunit 5407871 C_5705_TransOrderPostRcpt_EH
     var
         DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";
     begin
-        // beterna CLI 17.07.19
-        // FN Dimensionsbehandlung
+        // [cronus-object-functions] FN Dimensionsbehandlung
         DimensionMgtFunctions_LC.CheckDimValuePostingForTransferOrderPost_FN(TransferHeader, TransferLine, IsHandled);
     end;
 
@@ -27,23 +26,22 @@ codeunit 5407871 C_5705_TransOrderPostRcpt_EH
     local procedure OnBeforeTransferOrderPostReceipt_FN(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean)
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
+        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
     begin
-        // beterna CLI 24.07.19
-        // Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten.
-        TransferHeaderFunctions_LC.CheckAndPostAsSalesShipment(TransferHeader);
+        // [innercompany] Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten.
+        InnercompanyPostingMgt_LC.CheckAndPostAsSalesShipment(TransferHeader);
 
-        // Direkte Umlagerung darf nicht über COD 5704/5705 gebucht werden, wenn über FN-Funktionalität gebucht werden soll
+        // [cronus-object-functions] Direkte Umlagerung darf nicht über COD 5704/5705 gebucht werden, wenn über FN-Funktionalität gebucht werden soll
         TransferHeaderFunctions_LC.CheckDirectTransferWithFN(TransferHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", 'OnBeforePostItemJnlLine', '', false, false)]
     local procedure OnBeforePostItemJnlLine_FN(var TransferReceiptHeader: Record "Transfer Receipt Header"; var IsHandled: Boolean)
     var
-        TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
+        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
     begin
-        // beterna CLI 09.08.19
-        // Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
-        TransferHeaderFunctions_LC.CheckPostItemReceipt(TransferReceiptHeader, IsHandled);
+        // [innercompany] Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
+        InnercompanyPostingMgt_LC.CheckPostItemReceipt(TransferReceiptHeader, IsHandled);
     end;
 }
 

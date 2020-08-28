@@ -51,10 +51,10 @@ codeunit 5138710 "BOM Component Functions"
                     if CalledByFieldNo_P = BOMComponent_PT.FieldNo("Comp. Colour") then
                         if BOMComponent_PT."Comp. Colour" <> '' then
                             ColoursAssigned_LT.Get(BOMComponent_PT."No.", BOMComponent_PT."Comp. Colour");
-                            // BOMComponent_PT."Colour Description" := ColoursAssigned_LT."Colour Text";
-                        // end else begin
-                        //     // BOMComponent_PT."Colour Description" := '';
-                        // end;
+                    // BOMComponent_PT."Colour Description" := ColoursAssigned_LT."Colour Text";
+                    // end else begin
+                    //     // BOMComponent_PT."Colour Description" := '';
+                    // end;
                 end;
 
             // Source Item
@@ -89,10 +89,10 @@ codeunit 5138710 "BOM Component Functions"
                     if CalledByFieldNo_P = BOMComponent_PT.FieldNo("Parent Colour") then
                         if BOMComponent_PT."Parent Colour" <> '' then
                             ColoursAssigned_LT.Get(BOMComponent_PT."Parent Item No.", BOMComponent_PT."Parent Colour");
-                        //     // BOMComponent_PT."Parent Colour Description" := ColoursAssigned_LT."Colour Text";
-                        // end else begin
-                        //     // BOMComponent_PT."Parent Colour Description" := '';
-                        // end;
+                    //     // BOMComponent_PT."Parent Colour Description" := ColoursAssigned_LT."Colour Text";
+                    // end else begin
+                    //     // BOMComponent_PT."Parent Colour Description" := '';
+                    // end;
                 end;
         end;
     end;
@@ -133,15 +133,6 @@ codeunit 5138710 "BOM Component Functions"
         // Übernommen aus TAB90 CopyFromItem().
         // Fashion BEDAV USC 27.07.15
         BOMComponent_PT."No. 2" := Item_PT."No. 2";
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateVariantCode_FN(var BOMComponent_PT: Record "BOM Component"; var xBOMComponent_PT: Record "BOM Component"; CurrFieldNo_P: Integer)
-    begin
-        // beterna KWE 30.08.2019
-        // Übernommen aus TAB90 "BOM Component" Variant Code - OnValidate().
-        // Fashion BEDAV USC 27.07.15
-        VerifyFashionAttributes_FN(BOMComponent_PT, BOMComponent_PT.FieldNo(BOMComponent_PT."Variant Code"));
     end;
 }
 

@@ -16,7 +16,7 @@ codeunit 5079407 "Item Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopyFromSalesLineToItemJrnlLine_FN(var ItemJournalLine_PT: Record "Item Journal Line"; SalesLine_PT: Record "Sales Line")
+    procedure FillFNFieldsInItemJrnlLineFromSalesLine(var ItemJournalLine_PT: Record "Item Journal Line"; SalesLine_PT: Record "Sales Line")
     var
         BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
         Item_LT: Record Item;
@@ -87,7 +87,7 @@ codeunit 5079407 "Item Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopyFromPurchLineToItemJrnlLine_FN(var ItemJournalLine_PT: Record "Item Journal Line"; PurchLine_PT: Record "Purchase Line")
+    procedure FillFNFieldsInItemJrnlLineFromPurchLine(var ItemJournalLine_PT: Record "Item Journal Line"; PurchLine_PT: Record "Purchase Line")
     var
         BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
     begin
@@ -201,7 +201,7 @@ codeunit 5079407 "Item Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopyItemJnlLineFromSalesHeader_FN(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header")
+    procedure FillFNFieldsInItemJnlLineFromSalesHeader(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header")
     begin
         // beterna SKe 24.04.2019
         // FN-Felder füllen in CopyFromSalesLine().
@@ -222,7 +222,7 @@ codeunit 5079407 "Item Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CopyItemJnlLineFromPurchHeader_FN(var ItemJournalLine_PT: Record "Item Journal Line"; PurchHeader_PT: Record "Purchase Header")
+    procedure FillFNFieldsInItemJnlLineFromPurchHeader(var ItemJournalLine_PT: Record "Item Journal Line"; PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB83
@@ -335,239 +335,6 @@ codeunit 5079407 "Item Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure GetSalesBonus_FN(var ItemJournalLine_PT: Record "Item Journal Line")
-    var
-        SalesBonusItem_LT: Record "Sales Bonus Item";
-    begin
-        // beterna KWE 05.08.2019
-        // Übernommen aus TAB83
-        if ItemJournalLine_PT."Entry Type" <> ItemJournalLine_PT."Entry Type"::Sale then
-            exit;
-
-        // 1. Item
-        SalesBonusItem_LT.Reset();
-        SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Item);
-        SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Item No.");
-        SalesBonusItem_LT.SetFilter("Item Variant", '%1|%2', ItemJournalLine_PT."Variant Code", '');
-        SalesBonusItem_LT.SetFilter(Colour, '%1|%2', ItemJournalLine_PT.Colour, '');
-        SalesBonusItem_LT.SetFilter("Size Run", '%1|%2', ItemJournalLine_PT."Size Run", '');
-        SalesBonusItem_LT.SetFilter(Size, '%1|%2', ItemJournalLine_PT.Size, '');
-        SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-        SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-        SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-        if SalesBonusItem_LT.FindLast() then
-            ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-
-        // 2. Brand
-        // 2.1. without Subtype
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT.Brand <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Brand);
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT.Brand);
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::" ");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', '');
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 2.2. with Subtype::Division
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT.Brand <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Brand);
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT.Brand);
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::Division);
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT.Division);
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 2.3. with Subtype::"Main Waregroup"
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT.Brand <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Brand);
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT.Brand);
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::"Main Waregroup");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT."Main Waregroup");
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 2.4. with Subtype::"Item Category"
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT.Brand <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Brand);
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT.Brand);
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::"Item Category");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT."Item Category Code");
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-
-        // 3. Vendor
-        // 3.1. without Subtype
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT."Vendor No." <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Vendor);
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Vendor No.");
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::" ");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', '');
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 3.2. with Subtype::Division
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT."Vendor No." <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Vendor);
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Vendor No.");
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::Division);
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT.Division);
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 3.3. with Subtype::"Main Waregroup"
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT."Vendor No." <> '') then begin
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Vendor);
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Vendor No.");
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::"Main Waregroup");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT."Main Waregroup");
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 3.4. with Subtype::"Item Category"
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT."Vendor No." <> '') then begin
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::Vendor);
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Vendor No.");
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::"Item Category");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT."Item Category Code");
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.Find('+') then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-
-        // 4. Sales Person
-        // 4.1. without Subtype
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT."Salespers./Purch. Code" <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::"Sales Person");
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Salespers./Purch. Code");
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::" ");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', '');
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 4.2. with Subtype::Division
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT."Salespers./Purch. Code" <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::"Sales Person");
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Salespers./Purch. Code");
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::Division);
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT.Division);
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 4.3. with Subtype::"Main Waregroup"
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT."Salespers./Purch. Code" <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::"Sales Person");
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Salespers./Purch. Code");
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::"Main Waregroup");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT."Main Waregroup");
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-        // 4.4. with Subtype::"Item Category"
-        if (ItemJournalLine_PT."Sales Bonus" = '') and (ItemJournalLine_PT."Salespers./Purch. Code" <> '') then begin
-            SalesBonusItem_LT.Reset();
-            SalesBonusItem_LT.SetRange(Type, SalesBonusItem_LT.Type::"Sales Person");
-            SalesBonusItem_LT.SetRange(Code, ItemJournalLine_PT."Salespers./Purch. Code");
-            SalesBonusItem_LT.SetRange(Subtype, SalesBonusItem_LT.Subtype::"Item Category");
-            SalesBonusItem_LT.SetFilter("Sub Code", '%1', ItemJournalLine_PT."Item Category Code");
-            SalesBonusItem_LT.SetFilter("Item Variant", '%1', '');
-            SalesBonusItem_LT.SetFilter(Colour, '%1', '');
-            SalesBonusItem_LT.SetFilter("Size Run", '%1', '');
-            SalesBonusItem_LT.SetFilter(Size, '%1', '');
-            SalesBonusItem_LT.SetFilter("Location Code", '%1|%2', ItemJournalLine_PT."Location Code", '');
-            SalesBonusItem_LT.SetFilter("Start Date", '<=%1', ItemJournalLine_PT."Posting Date");
-            SalesBonusItem_LT.SetFilter("End Date", '>%1|%2', ItemJournalLine_PT."Posting Date", 0D);
-            if SalesBonusItem_LT.FindLast() then
-                ItemJournalLine_PT."Sales Bonus" := SalesBonusItem_LT."Bonus Code";
-        end;
-    end;
-
-    [Scope('OnPrem')]
     procedure GetEAN_FN(var ItemJournalLine_PT: Record "Item Journal Line"): Boolean
     var
         EAN_LT: Record EAN;
@@ -654,7 +421,7 @@ codeunit 5079407 "Item Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure FillFNFieldsForItemNo(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item);
+    procedure FillFNFieldsInItemJnlLineFromItem(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item);
     var
         SalesReceivablesSetup_LT: Record "Sales & Receivables Setup";
     begin
@@ -697,7 +464,7 @@ codeunit 5079407 "Item Journal Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure FillFNFieldsForVariantCode(var ItemJournalLine_PT: Record "Item Journal Line"; var xItemJournalLine_PT: Record "Item Journal Line");
+    procedure FillFNFieldsInItemJnlLineFromItemVariant(var ItemJournalLine_PT: Record "Item Journal Line"; var xItemJournalLine_PT: Record "Item Journal Line");
     var
         ItemVariant_LT: Record "Item Variant";
         ColourAssi_LT: Record "Colours Assigned";

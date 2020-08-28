@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 81 "Gen. Journal Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407630 "T_81_Gen.JournalLine_EH"
 {
@@ -8,8 +9,8 @@ codeunit 5407630 "T_81_Gen.JournalLine_EH"
     var
         GenJnlLineFunctions_LC: Codeunit "Gen. Jnl. Line Functions";
     begin
-        // beterna KWE 05.08.2019
-        GenJnlLineFunctions_LC.OnAfterCopyGenJnlLineFromPurchHeader(PurchaseHeader, GenJournalLine);
+        // [cronus-object-functions] Copy FN fields from purchase header.
+        GenJnlLineFunctions_LC.CopyFNFieldsFromPurchHeader(PurchaseHeader, GenJournalLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", 'OnAfterCopyGenJnlLineFromSalesHeader', '', false, false)]
@@ -17,8 +18,8 @@ codeunit 5407630 "T_81_Gen.JournalLine_EH"
     var
         GenJnlLineFunctions_LC: Codeunit "Gen. Jnl. Line Functions";
     begin
-        // beterna KWE 05.08.2019
-        GenJnlLineFunctions_LC.OnAfterCopyGenJnlLineFromSalesHeader(SalesHeader, GenJournalLine);
+        // [cronus-object-functions] Copy FN fields from sales header.
+        GenJnlLineFunctions_LC.CopyFNFieldsFromSalesHeader(SalesHeader, GenJournalLine);
     end;
 }
 

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7000 "Sales Price Calc. Mgt.".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
-        // beterna SKe 05.08.2019
-        // "Suggested Retail Price" auf Sales Line füllen
+        // [cronus-object-functions] "Suggested Retail Price" auf Sales Line füllen.
         SalesPriceCalcFunctions_LC.SetSuggestedRetailPrice(SalesLine, SalesPrice, CalledByFieldNo);
     end;
 
@@ -18,8 +18,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
-        // beterna SKe 07.08.2019
-        // Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums
+        // [cronus-object-functions] Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums.
         SalesPriceCalcFunctions_LC.FindSalesPriceWithShipmentDate(SalesLine, SalesHeader, TempSalesPrice, Currency, CurrencyFactor, StartingDate, Qty, QtyPerUOM, ShowAll, InHandled);
     end;
 
@@ -28,8 +27,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
-        // beterna SKe 07.08.2019
-        // Zeilenrabattfindung im Verkaufsauftrag anhand des Warenausgangsdatums
+        // [cronus-object-functions] Zeilenrabattfindung im Verkaufsauftrag anhand des Warenausgangsdatums.
         SalesPriceCalcFunctions_LC.FindSalesLineDiscWithShipmentDate(SalesLine, SalesHeader, TempSalesLineDisc, StartingDate, Qty, QtyPerUOM, ShowAll, IsHandled);
     end;
 
@@ -38,8 +36,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
-        // beterna SKe 07.08.2019
-        // Preisauswahl im Verkaufsauftrag anhand des Warenausgangsdatums
+        // [cronus-object-functions] Preisauswahl im Verkaufsauftrag anhand des Warenausgangsdatums.
         SalesPriceCalcFunctions_LC.CheckIfPriceIsValidForShipmentDate(SalesHeader, SalesLine, TempSalesPrice);
     end;
 
@@ -48,8 +45,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
-        // beterna SKe 07.08.2019
-        // Rabattauswahl im Verkaufsauftrag anhand des Warenausgangsdatums
+        // [cronus-object-functions] Rabattauswahl im Verkaufsauftrag anhand des Warenausgangsdatums.
         SalesPriceCalcFunctions_LC.CheckIfDiscountIsValidForShipmentDate(SalesLine, SalesLineDiscount);
     end;
 
@@ -58,8 +54,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     var
         SalesLineFunctions_LC: Codeunit "Sales Line Functions";
     begin
-        // beterna SKe 19.09.2019
-        // Set "whole discount" from header as line discount
+        // [cronus-object-functions] Set "whole discount" from header as line discount.
         SalesLineFunctions_LC.SetWholeDiscountOnSalesLine(SalesLine, SalesHeader, IsHandled);
     end;
 
@@ -68,6 +63,7 @@ codeunit 5407639 C_7000_SalesPriceCalcMgt_EH
     var
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
+        // [cronus-object-functions] 
         SalesPriceCalcFunctions_LC.FindItemJnlLinePrice_FN(ItemJournalLine, CalledByFieldNo, IsHandled);
     end;
 

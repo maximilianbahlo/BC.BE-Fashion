@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7150 "Update Item Analysis View".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407791 C_7150_UpdItemAnalysisView_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407791 C_7150_UpdItemAnalysisView_EH
     var
         ItemAnalysisFunctions_LC: Codeunit "Item Analysis Functions";
     begin
-        // beterna CLI 17.05.19
+        // [cronus-object-functions]
         ItemAnalysisFunctions_LC.CheckItemAnalysisViewDisabled_FN(IsHandled);
     end;
 }

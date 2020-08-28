@@ -21,7 +21,7 @@ codeunit 5079411 "Item Category Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeRename_FN(var ItemCategory_PT: Record "Item Category"; var xItemCategory_PT: Record "Item Category")
+    procedure ForbidRename(var ItemCategory_PT: Record "Item Category"; var xItemCategory_PT: Record "Item Category")
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
     begin
@@ -44,32 +44,29 @@ codeunit 5079411 "Item Category Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterDelete_FN(var ItemCategory_PT: Record "Item Category")
+    procedure DeleteAssignedData(var ItemCategory_PT: Record "Item Category")
     var
         ItemCatSizeRun_LT: Record "Item Category Size Run";
         ItemCatVendor_LT: Record "Item Category Vendor";
         ItemCatDim_LT: Record "Default Dimension";
-        NOSCorrectionFactor_LT: Record "NOS Correction Factor";
     begin
         // beterna KWE 19.08.2019
         // Übernommen aus TAB5722 OnDelete().
         ItemCatSizeRun_LT.Reset();
         ItemCatSizeRun_LT.SetRange("Item Category Code", ItemCategory_PT.Code);
-        ItemCatSizeRun_LT.DeleteAll();
+        if not ItemCatSizeRun_LT.IsEmpty() then
+            ItemCatSizeRun_LT.DeleteAll();
 
         ItemCatVendor_LT.Reset();
         ItemCatVendor_LT.SetRange("Item Category Code", ItemCategory_PT.Code);
-        ItemCatVendor_LT.DeleteAll();
+        if not ItemCatVendor_LT.IsEmpty() then
+            ItemCatVendor_LT.DeleteAll();
 
         ItemCatDim_LT.Reset();
         ItemCatDim_LT.SetRange("Table ID", 5722);
         ItemCatDim_LT.SetRange("No.", ItemCategory_PT.Code);
-        ItemCatDim_LT.DeleteAll();
-        // Fashion NOS...
-        NOSCorrectionFactor_LT.Reset();
-        NOSCorrectionFactor_LT.SetRange("Item Category Code", ItemCategory_PT.Code);
-        NOSCorrectionFactor_LT.DeleteAll();
-
+        if not ItemCatDim_LT.IsEmpty() then
+            ItemCatDim_LT.DeleteAll();
     end;
 }
 

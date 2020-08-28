@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5875 "Phys. Invt. Order Header".
+/// Modules: [phys-invt] 
 /// </summary>
 codeunit 5407779 T_5875_PhysInvtOrderHeader_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407779 T_5875_PhysInvtOrderHeader_EH
     var
         PhysInventoryMgt_LC: Codeunit "Phys. Inventory Mgt.";
     begin
-        // beterna CLI 21.08.19
         if RunTrigger then
+            // [phys-invt] 
             PhysInventoryMgt_LC.DeletePhysInvtMgtByInvtOrder(Rec);
     end;
 }

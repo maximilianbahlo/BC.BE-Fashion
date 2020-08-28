@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5750 "Whse.-Create Source Document".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // beterna CLI 24.07.19
-        WhseShptLineFunctions_LC.OnAfterInitNewWhseShptLine_FN(WhseShptLine, SalesLine);
+        // [cronus-object-functions] Fill FN fields from Sales Line.
+        WhseShptLineFunctions_LC.FillFNFieldsFromSalesLine(WhseShptLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnBeforeCreateShptLineFromSalesLine', '', false, false)]
@@ -17,8 +18,8 @@ codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // beterna CLI 24.07.19
-        WhseShptLineFunctions_LC.OnBeforeCreateShptLineFromSalesLine_FN(WarehouseShipmentLine, SalesLine);
+        // [cronus-object-functions] Fill FN fields from Sales Line.
+        WhseShptLineFunctions_LC.FillFNFieldsFromSalesLine2(WarehouseShipmentLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnSalesLine2ReceiptLineOnAfterInitNewLine', '', false, false)]
@@ -26,8 +27,8 @@ codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna CLI 24.07.19
-        WhseRcptLineFunctions_LC.OnSalesLine2ReceiptLineOnAfterInitNewLine_FN(WhseReceiptLine, SalesLine);
+        // [cronus-object-functions] Fill FN fields from Sales Line.
+        WhseRcptLineFunctions_LC.FillFNFieldsInSalesLine2ReceiptLine(WhseReceiptLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnFromPurchLine2ShptLineOnAfterInitNewLine', '', false, false)]
@@ -35,8 +36,8 @@ codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // beterna CLI 24.07.19
-        WhseShptLineFunctions_LC.OnFromPurchLine2ShptLineOnAfterInitNewLine_FN(WhseShptLine, PurchLine);
+        // [cronus-object-functions] Fill FN fields from Sales Line.
+        WhseShptLineFunctions_LC.FillFNFieldsInPurchLine2ShptLine(WhseShptLine, PurchLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnPurchLine2ReceiptLineOnAfterInitNewLine', '', false, false)]
@@ -44,8 +45,8 @@ codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna CLI 24.07.19
-        WhseRcptLineFunctions_LC.OnPurchLine2ReceiptLineOnAfterInitNewLine_FN(WhseReceiptLine, PurchaseLine);
+        // [cronus-object-functions] Fill FN fields from Sales Line.
+        WhseRcptLineFunctions_LC.FillFNFieldsInPurchLine2Receipt(WhseReceiptLine, PurchaseLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine', '', false, false)]
@@ -53,8 +54,8 @@ codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna CLI 24.07.19
-        WhseRcptLineFunctions_LC.OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine_FN(WarehouseReceiptLine, PurchaseLine);
+        // [cronus-object-functions] Fill FN fields from Sales Line.
+        WhseRcptLineFunctions_LC.FillFNFieldsInPurchLine2ReceiptLine(WarehouseReceiptLine, PurchaseLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnFromTransLine2ShptLineOnAfterInitNewLine', '', false, false)]
@@ -62,8 +63,8 @@ codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // beterna CLI 25.07.19
-        WhseShptLineFunctions_LC.OnFromTransLine2ShptLineOnAfterInitNewLine_FN(WhseShptLine, TransferLine);
+        // [cronus-object-functions] Fill FN fields from Sales Line.
+        WhseShptLineFunctions_LC.FillFNFieldsInTransLine2ShptLine(WhseShptLine, TransferLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Create Source Document", 'OnTransLine2ReceiptLineOnAfterInitNewLine', '', false, false)]
@@ -71,8 +72,8 @@ codeunit 5407901 C_5750_WhseCreateSourceDoc_EH
     var
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
-        // beterna CLI 25.07.19
-        WhseRcptLineFunctions_LC.OnTransLine2ReceiptLineOnAfterInitNewLine_FN(WhseReceiptLine, TransferLine);
+        // [cronus-object-functions] Fill FN fields from Sales Line.
+        WhseRcptLineFunctions_LC.FillFNFieldsInTransLine2Receipt(WhseReceiptLine, TransferLine);
     end;
 }
 

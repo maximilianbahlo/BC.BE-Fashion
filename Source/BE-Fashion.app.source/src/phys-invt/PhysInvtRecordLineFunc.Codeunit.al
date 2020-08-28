@@ -95,17 +95,16 @@ codeunit 5138721 "Phys. Invt. Record Line Func."
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInsert_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
+    procedure FillFNFielsOnPhysInvtRecordLine(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
     begin
         // beterna CLI 23.08.19 aus TAB5878 "Phys. Invt. Record Line" OnInsert
         PhysInvtRecordLine_PT."Created from User" := UserId();
         PhysInvtRecordLine_PT."Date Recorded" := WorkDate();
         PhysInvtRecordLine_PT."Time Recorded" := Time();
-
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidateItemNoOnAfterInitFromTempRecord_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line"; TempPhysInvtRecordLine_PT: Record "Phys. Invt. Record Line" temporary)
+    procedure FillFNFielsOnPhysInvtRecordLineFromTempRec(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line"; TempPhysInvtRecordLine_PT: Record "Phys. Invt. Record Line" temporary)
     begin
         // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Item No. OnValidate
         PhysInvtRecordLine_PT."Loc. Code (Phys. Invt. File)" := TempPhysInvtRecordLine_PT."Loc. Code (Phys. Invt. File)";
@@ -118,23 +117,17 @@ codeunit 5138721 "Phys. Invt. Record Line Func."
         PhysInvtRecordLine_PT."Source No." := TempPhysInvtRecordLine_PT."Source No.";
         PhysInvtRecordLine_PT."Source Line No." := TempPhysInvtRecordLine_PT."Source Line No.";
         PhysInvtRecordLine_PT."Source Subline No." := TempPhysInvtRecordLine_PT."Source Subline No.";
-
     end;
 
     [Scope('OnPrem')]
     procedure OnAfterValidateItemNo_FN(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
     var
         Item_LT: Record Item;
-        ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
     begin
         // beterna CLI 23.08.19 aus TAB 5878 "Phys. Invt. Record Line" Item No. OnValidate
         Item_LT.Get(PhysInvtRecordLine_PT."Item No.");
         PhysInvtRecordLine_PT."Item Category Code" := Item_LT."Item Category Code";
         PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."Ident Numbers Type", Item_LT."Ident Numbers Type");
-        // KONSI BEDAV CZ 14.03.16...
-        // Konsignationstyp & ggf. abweichende Buchungsgruppen holen...
-        ConsignmentMgt_LC.SetConsignmentValuesOnPhyInventoryRecordingOrderLine(PhysInvtRecordLine_PT, PhysInvtRecordLine_PT.FieldNo("Item No."));
-
     end;
 
     [Scope('OnPrem')]
@@ -148,7 +141,6 @@ codeunit 5138721 "Phys. Invt. Record Line Func."
         PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT."Size Run", ItemVariant_LT."Size Run");
         PhysInvtRecordLine_PT.Validate(PhysInvtRecordLine_PT.Size, ItemVariant_LT.Size);
         GetEAN_FN(PhysInvtRecordLine_PT);
-
     end;
 }
 

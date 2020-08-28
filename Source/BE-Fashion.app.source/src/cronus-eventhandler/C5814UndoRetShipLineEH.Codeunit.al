@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5814 "Undo Return Shipment Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407748 C_5814_UndoRetShipLine_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407748 C_5814_UndoRetShipLine_EH
     var
         UndoRetShipLineFunctions_LC: Codeunit "Undo Ret. Ship. Line Functions";
     begin
-        // beterna SKe 21.06.2019
-        // FN-Felder füllen in PostItemJnlLine_PT().
+        // [cronus-object-functions] FN-Felder füllen in PostItemJnlLine_PT().
         UndoRetShipLineFunctions_LC.FillFNFieldsInPostItemJnlLine(ReturnShipmentLine, ItemJournalLine);
     end;
 }

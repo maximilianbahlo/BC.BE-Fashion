@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 6638 "Sales-Get Return Receipts".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407884 C_6638_SalesGetRetReceipts_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407884 C_6638_SalesGetRetReceipts_EH
     var
         SalesGetRetRecFunctions_LC: Codeunit "Sales-Get Ret. Rec. Functions";
     begin
-        // beterna SKe 18.07.2019
-        // FN-Währungsfeld filtern
+        // [cronus-object-functions] FN-Währungsfeld filtern.
         SalesGetRetRecFunctions_LC.SetFNFilters(ReturnReceiptLine, SalesHeader);
     end;
 }

@@ -25,7 +25,7 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure InsertFashionAttributes_FN(WhseActivLine_PT: Record "Warehouse Activity Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
+    procedure FillFNFieldsInWhseActivLine(WhseActivLine_PT: Record "Warehouse Activity Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     begin
         // beterna CLI 24.02.19
         // beterna MTH 31.05.18...
@@ -42,7 +42,7 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnCreateTempActivityLine_FN(var TempWarehouseActivityLine_PT: Record "Warehouse Activity Line" temporary)
+    procedure FillFNFieldsInTempActivityLine(var TempWarehouseActivityLine_PT: Record "Warehouse Activity Line" temporary)
     var
         Zone_LT: Record Zone;
         Bin_LT: Record Bin;
@@ -214,7 +214,7 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInsert_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; RunTrigger_P: Boolean)
+    procedure VerifyFashionAttributesOnBeforeInsert(var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
     begin
@@ -222,10 +222,18 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         // Übernommen aus TAB5767 "Warehouse Activity Line" - OnInsert().
         // Fashion WHS
         VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FIELDNO("Variant Code"));  // beterna THK 11.05.20
+    end;
 
-        if RunTrigger_P then  // beterna THK 11.05.20
-            if WarehouseActivityHeader_LT.Get(WarehouseActivityLine_PT."Activity Type", WarehouseActivityLine_PT."No.") then
-                WarehouseActivityLine_PT."Process Type" := WarehouseActivityHeader_LT."Process Type";
+    [Scope('OnPrem')]
+    procedure SetProcessType(var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
+    var
+        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
+    begin
+        // beterna KWE 22.08.2019
+        // Übernommen aus TAB5767 "Warehouse Activity Line" - OnInsert().
+        // Fashion WHS
+        if WarehouseActivityHeader_LT.Get(WarehouseActivityLine_PT."Activity Type", WarehouseActivityLine_PT."No.") then
+            WarehouseActivityLine_PT."Process Type" := WarehouseActivityHeader_LT."Process Type";
     end;
 
     [Scope('OnPrem')]
@@ -242,7 +250,7 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidateBinCodeOnAfterGetBin_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var Bin_PT: Record Bin)
+    procedure FillZoneCode(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var Bin_PT: Record Bin)
     begin
         // beterna KWE 27.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" Bin Code - OnValidate().
@@ -252,7 +260,7 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidateVariantCodeOnAfterGetItemVariant_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var ItemVariant_PT: Record "Item Variant"; var IsHandled_P: Boolean)
+    procedure VerifyFashionAttributesOnAfterGetItemVariant(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var ItemVariant_PT: Record "Item Variant"; var IsHandled_P: Boolean)
     begin
         // beterna KWE 27.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" Variant Code - OnValidate().

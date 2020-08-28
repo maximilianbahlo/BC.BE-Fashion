@@ -39,25 +39,6 @@ codeunit 5079433 "WMS Management Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure RunAdviceLinesLookup_FN(SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; SourceLineNo_P: Integer; SourceSubLineNo_P: Integer)
-    var
-        AdviceLine_LT: Record "Advice Line";
-        AdviceLinesLookup_LP: Page "Advice Lines";
-    begin
-        // beterna CLI 15.05.19
-        case SourceType_P of
-            Database::"Advice Line":
-                begin
-                    AdviceLine_LT.Reset();
-                    AdviceLine_LT.SetRange("Document No.", SourceNo_P);
-                    AdviceLine_LT.SetRange("Line No.", SourceLineNo_P);
-                    AdviceLinesLookup_LP.SetTableView(AdviceLine_LT);
-                    AdviceLinesLookup_LP.RunModal();
-                end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
     procedure DeleteWhseActivRequest_FN(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         WarehouseActivityRequest_LT: Record "Warehouse Activity Request";
@@ -69,18 +50,16 @@ codeunit 5079433 "WMS Management Functions"
         WarehouseActivityRequest_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityRequest_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
         WarehouseActivityRequest_LT.DeleteAll();
-
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInsert_FN(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
+    procedure FillCreatedFields(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     begin
         // beterna KWE 20.08.2019
         // Übernommen aus TAB5766 "Warehouse Activity Header" OnInsert().
         WarehouseActivityHeader_PT."Created Date" := WorkDate();
         WarehouseActivityHeader_PT."Created Time" := Time();
         WarehouseActivityHeader_PT."Created by user" := UserId();
-
     end;
 }
 

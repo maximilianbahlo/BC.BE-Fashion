@@ -10,11 +10,11 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
     var
         AdvancedInventoryInformation_GTT: Record "Advanced Inventory Information" temporary;
-        ItemNoFilter_G: Text[100];
-        ColourFilter_G: Text[100];
-        LocationFilter_G: Text[100];
-        SizeFilter_G: Text[100];
-        ItemNo2Filter_G: Text[100];
+        ItemNoFilter_G: Text[1024];
+        ColourFilter_G: Text[1024];
+        LocationFilter_G: Text[1024];
+        SizeFilter_G: Text[1024];
+        ItemNo2Filter_G: Text[1024];
 
     [Scope('OnPrem')]
     procedure SetTextIndentation(Indentation_P: Integer): Text
@@ -44,7 +44,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure SetGlobalFilters(ItemNoFilter_P: Text[100]; ColourFilter_P: Text[100]; LocationFilter_P: Text[100]; SizeFilter_P: Text[100]; ItemNo2Filter_P: Text[100])
+    procedure SetGlobalFilters(ItemNoFilter_P: Text[1024]; ColourFilter_P: Text[1024]; LocationFilter_P: Text[1024]; SizeFilter_P: Text[1024]; ItemNo2Filter_P: Text[1024])
     begin
         ItemNoFilter_G := ItemNoFilter_P;
         ColourFilter_G := ColourFilter_P;

@@ -150,7 +150,7 @@ codeunit 5138722 "Phys. Invt. Record Header Func"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInsertEvent_FN(var PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header")
+    procedure FillFNFieldsOnPhysInvtRecordHeader(var PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header")
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
     begin

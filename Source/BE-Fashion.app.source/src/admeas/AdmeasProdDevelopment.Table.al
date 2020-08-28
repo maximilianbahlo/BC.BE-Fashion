@@ -243,7 +243,7 @@ table 5138692 "Admeas. Prod. Development"
             NoSeriesMgt_GC.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
 
         "Creation Date/Time" := CurrentDateTime();
-        "Created by User" := UserId();
+        "Created by User" := CopyStr(UserId(), 1, 50);
         // ...beterna FD 21.06.17
     end;
 
@@ -251,7 +251,7 @@ table 5138692 "Admeas. Prod. Development"
     begin
         // beterna FD 21.06.17...
         "Last Date/Time Modified" := CurrentDateTime();
-        "Last Modified by User" := UserId();
+        "Last Modified by User" := CopyStr(UserId(), 1, 50);
         // ...beterna FD 21.06.17
     end;
 
@@ -296,9 +296,9 @@ table 5138692 "Admeas. Prod. Development"
     procedure CreateAdmeasurement(Item_LP: Record Item)
     var
         AdmeasProdDev_LT: Record "Admeas. Prod. Development";
-        SizeRunsAssi_LT: Record "Size Runs Assigned";
         AdmScale_LT: Record "Admeasurement Scale";
         AdmTempl_LT: Record "Admeasurement Template";
+        SizeRunsAssi_LT: Record "Size Runs Assigned";
     // AdmTemplColumnHead_LT: Record "Admeas. Column Template";
     begin
         Item_LP.TestField("No.");

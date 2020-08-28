@@ -107,7 +107,7 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateItemNo_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
+    procedure OnAfterValidateItemNo(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         Item_LT: Record Item;
         SizeRunAssi_LT: Record "Size Runs Assigned";
@@ -145,7 +145,7 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateVariantCode_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
+    procedure OnAfterValidateVariantCode(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
         ItemVariant_LT: Record "Item Variant";
@@ -165,7 +165,7 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateLocationCode_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
+    procedure OnAfterValidateLocationCode(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -179,24 +179,24 @@ codeunit 5138723 "Phys. Invt. Order Line Funct."
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateUnitCost_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
+    procedure OnAfterValidateUnitCost(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" UnitCost - OnValidate
         CalcCostAmount_FN(PhysInvtOrderLine_PT);
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidatePosQtyBase_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
+    procedure OnAfterValidatePosQtyBase(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         // beterna CLI 21.08.19 aus TAB5876 "Phys Invt.Order Line" Pos. Qty. (Base) - OnValidate
-        OnAfterValidateUnitCost_FN(PhysInvtOrderLine_PT);
+        OnAfterValidateUnitCost(PhysInvtOrderLine_PT);
     end;
 
     [Scope('OnPrem')]
     procedure OnAfterValidateNegQtyBase_FN(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     begin
         // beterna CLI 21.08.19 aus TAB5876 "Phys Invt.Order Line" Neg. Qty. (Base) - OnValidate
-        OnAfterValidateUnitCost_FN(PhysInvtOrderLine_PT);
+        OnAfterValidateUnitCost(PhysInvtOrderLine_PT);
     end;
 
     [Scope('OnPrem')]

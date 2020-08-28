@@ -733,15 +733,14 @@ pageextension 5079403 "Purchase Order Ext" extends "Purchase Order"
 
                 trigger OnAction()
                 var
-                    FNPurchaseMgt_LC: Codeunit "FN Purchase Mgt.";
+                    KeepInStockMgt_LC: Codeunit "Keep In Stock Mgt.";
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
                 begin
                     // Fashion BEDAV YB 29.11.16 ...
                     if not Confirm(CreateKeepInStockQtyQst) then
                         exit;
 
-                    Clear(FNPurchaseMgt_LC);
-                    FNPurchaseMgt_LC.CreateKeepInStockQtyFromPurchOrder(Rec, true);
+                    KeepInStockMgt_LC.CreateKeepInStockQtyFromPurchOrder(Rec, true);
                     // ... Fashion BEDAV YB 29.11.16
                 end;
             }

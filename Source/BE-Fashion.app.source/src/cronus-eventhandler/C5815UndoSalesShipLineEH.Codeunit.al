@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5815 "Undo Sales Shipment Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407739 C_5815_UndoSalesShipLine_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407739 C_5815_UndoSalesShipLine_EH
     var
         UndoSalesShipLineFunction_LC: Codeunit "Undo Sales Ship. Line Function";
     begin
-        // beterna SKe 16.04.2019
-        // "Shipped Not Invoiced" bei Storno der Verkaufslieferzeile setzen
+        // [cronus-object-functions] "Shipped Not Invoiced" bei Storno der Verkaufslieferzeile setzen.
         UndoSalesShipLineFunction_LC.UpdateShippedNotInvoicedOnSalesShptHeader(SalesShipmentLine);
     end;
 
@@ -18,8 +18,7 @@ codeunit 5407739 C_5815_UndoSalesShipLine_EH
     var
         UndoSalesShipLineFunction_LC: Codeunit "Undo Sales Ship. Line Function";
     begin
-        // beterna SKe 16.04.2019
-        // Fashion Checks
+        // [cronus-object-functions] Fashion Checks.
         UndoSalesShipLineFunction_LC.CheckSalesShptLine_FN(SalesShipmentLine);
     end;
 
@@ -28,8 +27,7 @@ codeunit 5407739 C_5815_UndoSalesShipLine_EH
     var
         UndoSalesShipLineFunction_LC: Codeunit "Undo Sales Ship. Line Function";
     begin
-        // beterna SKe 16.04.2019
-        // Fashion Felder auf Item Journal Line füllen
+        // [cronus-object-functions] Fashion Felder auf Item Journal Line füllen.
         UndoSalesShipLineFunction_LC.FillFashionFieldsOnItemJnlLine(ItemJournalLine, SalesShipmentHeader, SalesShipmentLine);
     end;
 
@@ -38,8 +36,7 @@ codeunit 5407739 C_5815_UndoSalesShipLine_EH
     var
         UndoSalesShipLineFunction_LC: Codeunit "Undo Sales Ship. Line Function";
     begin
-        // beterna SKe 16.04.2019
-        // Fashion Felder auf neuer (Storno-) Verkaufslieferzeile füllen
+        // [cronus-object-functions] Fashion Felder auf neuer (Storno-) Verkaufslieferzeile füllen.
         UndoSalesShipLineFunction_LC.FillFashionFieldsOnNewSalesShptLine(NewSalesShipmentLine, OldSalesShipmentLine);
     end;
 }

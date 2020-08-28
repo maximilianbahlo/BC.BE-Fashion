@@ -9,7 +9,7 @@ codeunit 5138705 "Calculate Prod. Order Function"
     end;
 
     [Scope('OnPrem')]
-    procedure OnTransferBOMOnAfterSetFiltersProdBOMLine_FN(var ProdBOMLine: Record "Production BOM Line"; ProdOrderLine: Record "Prod. Order Line")
+    procedure SetFiltersOnProdBOMLine(var ProdBOMLine: Record "Production BOM Line"; ProdOrderLine: Record "Prod. Order Line")
     begin
         // beterna CLI 25.07.19 aus COD99000773 Fkt. TransferBOM
         ProdBOMLine.SetRange("Model No.", ProdOrderLine."Item No.");
@@ -20,7 +20,7 @@ codeunit 5138705 "Calculate Prod. Order Function"
     end;
 
     [Scope('OnPrem')]
-    procedure OnInitProdOrderComp_FN(var ProdOrderComp_PT: Record "Prod. Order Component"; ProdBOMLine_PT: Record "Production BOM Line")
+    procedure FillFNFieldsInProdOrderComp(var ProdOrderComp_PT: Record "Prod. Order Component"; ProdBOMLine_PT: Record "Production BOM Line")
     begin
         // beterna CLI 26.07.19 aus COD99000773 Fkt. TransferBOMProcessItem
         ProdOrderComp_PT."Variant Code" := ProdBOMLine_PT."Variant Code";

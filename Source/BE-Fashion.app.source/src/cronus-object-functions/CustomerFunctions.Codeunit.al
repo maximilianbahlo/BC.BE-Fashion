@@ -7,7 +7,10 @@ codeunit 5232554 "Customer Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Check if deletion is allowed (Customer hierarchy).
+    /// </summary>
+    /// <param name="Customer_PT">the customer that will be checked.</param>
     procedure CheckIfDeletionIsAllowed(var Customer_PT: Record Customer)
     var
         Customer_LT: Record Customer;
@@ -39,23 +42,31 @@ codeunit 5232554 "Customer Functions"
 
     end;
 
-    [Scope('OnPrem')]
-    procedure OnAfterDelete_FN(var Customer_PT: Record Customer)
+    /// <summary>
+    /// Reset "Customer No." on linked contacts.
+    /// </summary>
+    /// <param name="Customer_PT">source customer</param>
+    procedure DeleteCustomerNoOnContacts(var Customer_PT: Record Customer)
     var
         Contact_LT: Record Contact;
-        SupplierCondition_LT: Record "Supplier Condition";
     begin
-        // beterna KWE 16.08.2019
-        // Übernommen aus TAB18 OnDelete().
         Contact_LT.SetCurrentKey("Customer No.");
         Contact_LT.SetRange("Customer No.", Customer_PT."No.");
         Contact_LT.ModifyAll("Customer No.", '');
+    end;
 
+    /// <summary>
+    /// Delete supplier conditions for customer.
+    /// </summary>
+    /// <param name="Customer_PT">source customer</param>
+    procedure DeleteSupplierConditions(var Customer_PT: Record Customer)
+    var
+        SupplierCondition_LT: Record "Supplier Condition";
+    begin
         SupplierCondition_LT.Reset();
         SupplierCondition_LT.SetRange(Type, SupplierCondition_LT.Type::Customer);
         SupplierCondition_LT.SetRange("Source No.", Customer_PT."No.");
         SupplierCondition_LT.DeleteAll(true);
-
     end;
 }
 

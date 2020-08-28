@@ -79,7 +79,7 @@ codeunit 5079410 "Item Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateItemCategory(var Item_PT: Record Item; var xItem_PT: Record Item)
+    procedure CopyDefaultValuesFromItemCategory(var Item_PT: Record Item; var xItem_PT: Record Item)
     var
         ItemCategory_LT: Record "Item Category";
     begin
@@ -356,7 +356,7 @@ codeunit 5079410 "Item Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CheckItemNo2_FN(Item_PT: Record Item)
+    procedure CheckIfItemNo2IsUnique(Item_PT: Record Item)
     var
         Item_LT: Record Item;
         IsUsedForErr: Label '%1 is used for %2 %3.', Comment = '%1 %2 %3';
@@ -377,42 +377,7 @@ codeunit 5079410 "Item Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CreateCorrectionEntryLineForDescription_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Description - OnValidate().
-
-        // Fashion Correction..
-        if CurrFieldNo_P <> 0 then
-            if Item_PT.Description <> xItem_PT.Description then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description)
-            else
-                if (Item_PT.Description <> xItem_PT.Description) and (xItem_PT.Description <> '') then
-                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description);
-    end;
-
-    [Scope('OnPrem')]
-    procedure CreateCorrectionEntryLineForVendorItemNo_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Vendor Item No. - OnValidate().
-
-        // Fashion Correction..
-        Item_PT."Vendor Item No." := UpperCase(Item_PT."Vendor Item No.");
-        if CurrFieldNo_P <> 0 then
-            if Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No." then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.")
-            else
-                if (Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No.") and (xItem_PT."Vendor Item No." <> '') then
-                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.");
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateIdentNumbersType_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
+    procedure CheckIfChangedIdentNoTypeIsAllowed(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         FashSetup_LT: Record "Fashion Setup";
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -465,36 +430,6 @@ codeunit 5079410 "Item Functions"
                 end;
         end;
 
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateSeason_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Season - OnValidate().
-
-        // Fashion Correction..
-        if Item_PT.Season <> xItem_PT.Season then
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Season), xItem_PT.Season, Item_PT.Season);
-    end;
-
-    [Scope('OnPrem')]
-    procedure CreateCorrectionEntryLineForBrand_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Brand - OnValidate().
-
-        // Fashion Correction..
-        if CurrFieldNo_P <> 0 then
-            if Item_PT.Brand <> xItem_PT.Brand then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand)
-            else
-                if (Item_PT.Brand <> xItem_PT.Brand) and (xItem_PT.Brand <> '') then
-                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand);
     end;
 
     [Scope('OnPrem')]
@@ -609,87 +544,7 @@ codeunit 5079410 "Item Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateReplenishmentBy_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Replenishment By - OnValidate().
-
-        // Fashion NOS...
-        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item_PT, Item_PT.FieldNo("Replenishment by"));
-        // ...Fashion NOS
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateDivision_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Division - OnValidate().
-
-        // Fashion Correction..
-        if (Item_PT.Division <> xItem_PT.Division) and (xItem_PT.Division <> '') then
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Division), xItem_PT.Division, Item_PT.Division);
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateMainWaregroup_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Main Waregroup - OnValidate().
-
-        // Fashion Correction..
-        if (Item_PT."Main Waregroup" <> xItem_PT."Main Waregroup") and (xItem_PT."Main Waregroup" <> '') then
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Main Waregroup"), xItem_PT."Main Waregroup", Item_PT."Main Waregroup");
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateNOSStartingDate_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 NOS Starting Date - OnValidate().
-
-        // Fashion NOS...
-        ReplenishmentMgt_LC.CheckStartEndDate(Item_PT."NOS Starting Date", Item_PT."NOS Ending Date");
-        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item_PT, Item_PT.FieldNo("NOS Starting Date"));
-        // ...Fashion NOS
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateNOSEndingDate_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 NOS Ending Date - OnValidate().
-
-        // Fashion NOS...
-        ReplenishmentMgt_LC.CheckStartEndDate(Item_PT."NOS Starting Date", Item_PT."NOS Ending Date");
-        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item_PT, Item_PT.FieldNo("NOS Ending Date"));
-        // ...Fashion NOS
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateNOS_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
-    begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 NOS - OnValidate().
-
-        // Fashion NOS...
-        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item_PT, Item_PT.FieldNo(NOS));
-        // ...Fashion NOS
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateFDim1_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
+    procedure OnAfterValidateFDim1(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemFunctions_LC: Codeunit "Item Functions";
         CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
@@ -700,7 +555,7 @@ codeunit 5079410 "Item Functions"
         if Item_PT.FDim1 <> xItem_PT.FDim1 then
             ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
 
-        // Correction
+        // [item-correction]
         if Item_PT.FDim1 <> xItem_PT.FDim1 then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(FDim1), xItem_PT.FDim1, Item_PT.FDim1);
     end;
@@ -716,7 +571,8 @@ codeunit 5079410 "Item Functions"
 
         if Item_PT.FDim2 <> xItem_PT.FDim2 then
             ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
-        // Correction
+
+        // [item-correction]
         if Item_PT.FDim2 <> xItem_PT.FDim2 then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(FDim2), xItem_PT.FDim2, Item_PT.FDim2);
     end;
@@ -732,7 +588,8 @@ codeunit 5079410 "Item Functions"
 
         if Item_PT.FDim3 <> xItem_PT.FDim3 then
             ItemFunctions_LC.CheckValidateFDim_FN(Item_PT."No.");
-        // Correction
+
+        // [item-correction]
         if Item_PT.FDim3 <> xItem_PT.FDim3 then
             CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(FDim3), xItem_PT.FDim3, Item_PT.FDim3);
     end;
@@ -850,7 +707,7 @@ codeunit 5079410 "Item Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidatePurchaseType_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
+    procedure CheckIfChangeOfPurchTypeIsAllowed(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         PurchReceiptLine_LT: Record "Purch. Rcpt. Line";
         ChangePurchaseTypeNotAllowedErr: Label 'Change purchase type is not allowed, because not invoiced shipments exist.';
@@ -870,7 +727,7 @@ codeunit 5079410 "Item Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateIngredient_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
+    procedure SetProvidingUnitOfMeasure(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Ingredient - OnValidate().

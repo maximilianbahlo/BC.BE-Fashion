@@ -174,5 +174,20 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
 
         exit(UpdatePrize_L);
     end;
+
+    procedure WebshopCalculateSingleItem(var Rec: Record "Sales Price")
+    var
+        Item_LT: Record Item;
+        WebshopDailySalesPriceMgt_LC: Codeunit "Webshop Daily Sales Price Mgt.";
+    begin
+        // beterna OST 12.01.18
+        if Rec.IsTemporary() or (Rec."Item No." = '') then
+            exit;
+
+        Clear(WebshopDailySalesPriceMgt_LC);
+
+        if Item_LT.Get(Rec."Item No.") then
+            WebshopDailySalesPriceMgt_LC.CalculateSingleItem(Item_LT);
+    end;
 }
 

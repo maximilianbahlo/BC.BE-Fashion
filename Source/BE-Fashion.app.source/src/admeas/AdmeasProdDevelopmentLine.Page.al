@@ -269,7 +269,7 @@ page 5138696 "Admeas. Prod. Development Line"
         SizeLine_LFR: FieldRef;
         i: Integer;
         k: Integer;
-        Text_L: Text[30];
+        Text_L: Text[50];
         Code_L: Code[20];
     begin
         Clear(SizeCaption);

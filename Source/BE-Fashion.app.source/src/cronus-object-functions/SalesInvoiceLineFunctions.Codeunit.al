@@ -23,7 +23,7 @@ codeunit 5232542 "Sales Invoice Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterInitFromSalesLine(SalesInvoiceLine_PT: Record "Sales Invoice Line"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesLine_PT: Record "Sales Line")
+    procedure FillShipmentNo(SalesInvoiceLine_PT: Record "Sales Invoice Line"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB113 InitFromSalesLine()

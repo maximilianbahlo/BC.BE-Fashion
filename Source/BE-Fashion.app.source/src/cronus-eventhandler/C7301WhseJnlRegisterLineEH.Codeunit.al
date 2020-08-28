@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7301 "Whse. Jnl.-Register Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
 {
@@ -8,7 +9,10 @@ codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
     var
         WarehouseEntryFunctions_LC: Codeunit "Warehouse Entry Functions";
     begin
-        WarehouseEntryFunctions_LC.OnInitWhseEntryCopyFromWhseJnlLine(WarehouseEntry, WarehouseJournalLine);
+        // [cronus-object-functions] Fill FN fields on WarehouseEntry.
+        WarehouseEntryFunctions_LC.FillFNFieldsOnWhseEntry(WarehouseEntry, WarehouseJournalLine);
+
+        // [cronus-object-functions] Set Open = false if entry is closed.
         WarehouseEntryFunctions_LC.CloseEntry(WarehouseEntry);
     end;
 
@@ -17,8 +21,7 @@ codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
     var
         WarehouseEntryFunctions_LC: Codeunit "Warehouse Entry Functions";
     begin
-        // beterna SKe 24.07.2019
-        // FN Felder füllen in InsertToBinContent()
+        // [cronus-object-functions] FN Felder füllen in InsertToBinContent().
         WarehouseEntryFunctions_LC.FillFNFieldsInInsertToBinContent(BinContent, WarehouseEntry);
     end;
 
@@ -27,8 +30,7 @@ codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
     var
         WarehouseEntryFunctions_LC: Codeunit "Warehouse Entry Functions";
     begin
-        // beterna SKe 30.07.2019
-        // FN Bin Update per FN Postenausgleich
+        // [cronus-object-functions] FN Bin Update per FN Postenausgleich.
         WarehouseEntryFunctions_LC.UpdateBinIsEmpty(WarehouseEntry, Bin, IsHandled);
     end;
 }

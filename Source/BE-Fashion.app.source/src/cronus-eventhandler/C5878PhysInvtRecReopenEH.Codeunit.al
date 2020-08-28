@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5878 "Phys. Invt. Rec.-Reopen".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407897 C_5878_PhysInvtRecReopen_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407897 C_5878_PhysInvtRecReopen_EH
     var
         PhysInvtRecReopenFct_LC: Codeunit "Phys. Invt. Rec.-Reopen Fct.";
     begin
-        // beterna SKe 19.07.2019
-        // Inventurterminverwaltung aktualisieren, wenn alle Inventurerfassungen abgeschlossen sind
+        // [cronus-object-functions] Inventurterminverwaltung aktualisieren, wenn alle Inventurerfassungen abgeschlossen sind.
         PhysInvtRecReopenFct_LC.UpdatePhysInventoryManagement(PhysInvtRecordHeader);
     end;
 
@@ -18,8 +18,7 @@ codeunit 5407897 C_5878_PhysInvtRecReopen_EH
     var
         PhysInvtRecReopenFct_LC: Codeunit "Phys. Invt. Rec.-Reopen Fct.";
     begin
-        // beterna SKe 19.07.2019
-        // Neuberechnung der Inventurdifferenzen
+        // [cronus-object-functions] Neuberechnung der Inventurdifferenzen.
         PhysInvtRecReopenFct_LC.FillFNFieldsInPhysInvtOrderLine(PhysInvtOrderLine);
     end;
 }

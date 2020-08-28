@@ -8,7 +8,7 @@ codeunit 5407789 T_5766_WhseActivityHeader_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -17,7 +17,7 @@ codeunit 5407789 T_5766_WhseActivityHeader_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -26,7 +26,7 @@ codeunit 5407789 T_5766_WhseActivityHeader_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna KWE 20.08.2019
+        // [cronus-object-functions] Delete whse requests.
         WMSManagementFunctions_LC.DeleteWhseActivRequest_FN(WarehouseActivityHeader);
     end;
 
@@ -35,9 +35,9 @@ codeunit 5407789 T_5766_WhseActivityHeader_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna KWE 20.08.2019
         if RunTrigger then
-            WMSManagementFunctions_LC.OnBeforeInsert_FN(Rec);
+            // [cronus-object-functions] Fill creation fields.
+            WMSManagementFunctions_LC.FillCreatedFields(Rec);
     end;
 }
 

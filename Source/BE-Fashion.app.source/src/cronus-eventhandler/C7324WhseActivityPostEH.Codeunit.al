@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7324 "Whse.-Activity-Post".
+/// Modules: [cronus-object-functions] 
 /// </summary>
 codeunit 5407852 C_7324_WhseActivityPost_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407852 C_7324_WhseActivityPost_EH
     var
         WhseJnlLineFunctions_LC: Codeunit "Whse.-Jnl.-Line Functions";
     begin
-        // beterna CLI 24.02.19
+        // [cronus-object-functions]  Fill FN fields.
         WhseJnlLineFunctions_LC.InsertFashionAttributes_FN(WarehouseJournalLine, WarehouseActivityLine);
     end;
 }

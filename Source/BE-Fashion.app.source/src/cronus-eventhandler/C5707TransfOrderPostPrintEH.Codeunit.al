@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5707 "TransferOrder-Post + Print".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407878 C_5707_TransfOrderPostPrint_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407878 C_5707_TransfOrderPostPrint_EH
     var
         TransfOrderPostPrintFun_LC: Codeunit "TransfOrder-Post + Print Fun.";
     begin
-        // beterna CLI 17.07.19
-        // ersetzt COD5707 TransferOrder-Post + Print
+        // [cronus-object-functions] Buchung mit SuppressCommit. Ersetzt codeunit 5707 "TransferOrder-Post + Print".
         TransfOrderPostPrintFun_LC.TransferOrderPostPrint_FN(TransHeader, IsHandled);
     end;
 }

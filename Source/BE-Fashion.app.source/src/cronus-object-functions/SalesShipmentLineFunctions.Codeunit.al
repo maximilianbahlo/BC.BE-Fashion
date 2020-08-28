@@ -49,7 +49,7 @@ codeunit 5232561 "Sales Shipment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterInitFromSalesLine(var SalesShipmentLine_PT: Record "Sales Shipment Line"; SalesLine_PT: Record "Sales Line")
+    procedure SetQtyInInvoiceFields(var SalesShipmentLine_PT: Record "Sales Shipment Line"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna KWE 05.08.2019
         // Bei direkter Rechnungsbuchung ohne Lieferbezug auch Quantity in Invoice füllen
@@ -64,24 +64,7 @@ codeunit 5232561 "Sales Shipment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterInsertInvLineFromShptLine_FN(var SalesLine_PT: Record "Sales Line"; SalesOrderLine_PT: Record "Sales Line"; NextLineNo_P: Integer; SalesShipmentLine_PT: Record "Sales Shipment Line")
-    var
-        SalesCommentLine_LT: Record "Sales Comment Line";
-        CommissionMgt_LC: Codeunit "Commission Mgt.";
-        SalesCommentLineFunctions_LC: Codeunit "Sales Comment Line Functions";
-    begin
-        // beterna KWE 20.08.2019
-        // [PROV]
-        // Übernommen aus TAB111 "Sales Shipment Line" - InsertInvLineFromShptLine().
-        CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine_PT, SalesLine_PT);
-        // ...PROV
-        SalesCommentLineFunctions_LC.CopyExtCommentLines_FN(SalesCommentLine_LT."Document Type"::Order, SalesLine_PT."Document Type", SalesShipmentLine_PT."Order No.",
-                                                SalesLine_PT."Document No.", SalesShipmentLine_PT."Order Line No.", SalesLine_PT."Line No.");
-
-    end;
-
-    [Scope('OnPrem')]
-    procedure BeforeInsertInvLineFromShptLine_FN(SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesLine_PT: Record "Sales Line"; SalesOrderLine_PT: Record "Sales Line")
+    procedure FillFNFieldsInSalesLineFromSalesShipmentLine(SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesLine_PT: Record "Sales Line"; SalesOrderLine_PT: Record "Sales Line")
     var
         SalesInvHeader: Record "Sales Header";
     begin

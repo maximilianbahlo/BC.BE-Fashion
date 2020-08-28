@@ -8,7 +8,7 @@ codeunit 5079441 "Reg. Whse. Act. Hdr. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInsertEvent_FN(var RegisteredWhseActivityHdr_PT: Record "Registered Whse. Activity Hdr.")
+    procedure FillRegisteredFields(var RegisteredWhseActivityHdr_PT: Record "Registered Whse. Activity Hdr.")
     begin
         RegisteredWhseActivityHdr_PT."Registering Time" := Time();
         RegisteredWhseActivityHdr_PT."Registering by User" := UserId();

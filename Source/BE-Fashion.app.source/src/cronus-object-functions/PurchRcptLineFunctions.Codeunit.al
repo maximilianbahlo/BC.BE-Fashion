@@ -8,7 +8,7 @@ codeunit 5232586 "Purch. Rcpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeValidateVendorItemNo_FN(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var xPurchRcptLine_PT: Record "Purch. Rcpt. Line"; CurrFieldNo_P: Integer)
+    procedure SetVendorItemNoToUppercase(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var xPurchRcptLine_PT: Record "Purch. Rcpt. Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.09.2019
         // Übernommen aus TAB121 "Purch. Rcpt. Line" Vendor Item No. - OnValidate().

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 123 "Purch. Inv. Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407650 "T_123_Purch.Inv.Line_EH"
 {
@@ -8,8 +9,8 @@ codeunit 5407650 "T_123_Purch.Inv.Line_EH"
     var
         PurchInvLineFunctions_LC: Codeunit "Purch. Inv. Line Functions";
     begin
-        // beterna KWE 15.08.2019
-        PurchInvLineFunctions_LC.ValidateVendorItemNo_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        PurchInvLineFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
     end;
 }
 

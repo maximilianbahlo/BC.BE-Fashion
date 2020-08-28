@@ -34,20 +34,14 @@ codeunit 5079406 "Transfer Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterGetTransHeader_FN(var TransferLine_PT: Record "Transfer Line"; TransferHeader_PT: Record "Transfer Header")
-    var
-        InnercompanyPostigMgt_LC: Codeunit "Innercompany Posting Mgt.";
+    procedure FillGenBusPostGroupOnTransLine(var TransferLine_PT: Record "Transfer Line"; TransferHeader_PT: Record "Transfer Header")
     begin
         // beterna KWE 22.08.2019
         // Übernommen aus TAB5741 "Transfer Line" GetTransHeader().
         TransferLine_PT."Gen. Bus. Posting Group" := TransferHeader_PT."Gen. Bus. Posting Group";
-        // BEDAV CZ 22.04.15                                                                                       
-        InnercompanyPostigMgt_LC.SetIsInnerCompanyPostingOnTransferLine(TransferLine_PT, TransferLine_PT."Transfer-from Code");
-        InnercompanyPostigMgt_LC.SetIsInnerCompanyPostingOnTransferLine(TransferLine_PT, TransferLine_PT."Transfer-to Code");
-
     end;
 
-    procedure OnValidateItemNoOnAfterInitLine_FN(var TransferLine: Record "Transfer Line"; TempTransferLine: Record "Transfer Line" temporary)
+    procedure FillItemNo2(var TransferLine: Record "Transfer Line"; TempTransferLine: Record "Transfer Line" temporary)
     var
         Item_LT: Record Item;
     begin

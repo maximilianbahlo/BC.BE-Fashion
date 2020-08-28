@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 291 "Shipping Agent".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407638 T_291_ShippingAgent_EH
 {
@@ -8,9 +9,8 @@ codeunit 5407638 T_291_ShippingAgent_EH
     var
         ShippingAgentFunctions_LC: Codeunit "Shipping Agent Functions";
     begin
-        // beterna KWE 08.08.2019
-        // Übernommen aus TAB291 OnDelete().
         if RunTrigger then
+            // [cronus-object-functions] Check if deletion is allowed.
             ShippingAgentFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
 }

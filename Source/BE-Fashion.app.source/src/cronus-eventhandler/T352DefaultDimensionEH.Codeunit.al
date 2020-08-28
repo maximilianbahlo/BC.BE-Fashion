@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 352 "Default Dimension".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407832 T_352_DefaultDimension_EH
 {
@@ -8,13 +9,8 @@ codeunit 5407832 T_352_DefaultDimension_EH
     var
         GlobalDimensionFunctions_LC: Codeunit "Global Dimension Functions";
     begin
-        // beterna USC 01.02.2018
-        case TableID of
-            // Fashion BEDAV CLI 05.10.15 ..
-            Database::Location:
-                GlobalDimensionFunctions_LC.UpdateLocationGlobalDimCode_FN(GlobalDimCodeNo, AccNo, NewDimValue);
-        // ..Fashion BEDAV CLI 05.10.15
-        end;
+        // [cronus-object-functions]
+        GlobalDimensionFunctions_LC.CallUpdateLocationGlobalDimCode(GlobalDimCodeNo, TableID, AccNo, NewDimValue);
     end;
 }
 

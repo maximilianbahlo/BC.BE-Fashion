@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7301 "Warehouse Employee".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407788 T_7301_WarehouseEmployee_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407788 T_7301_WarehouseEmployee_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 }

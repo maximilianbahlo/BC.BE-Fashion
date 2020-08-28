@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 99000772 "Production BOM Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5079219 T_99000772_ProdBOMLine_EH
 {
@@ -8,8 +9,8 @@ codeunit 5079219 T_99000772_ProdBOMLine_EH
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
     begin
-        // beterna KWE 03.01.2020
-        ProductionBOMLineFunctions_LC.OnBeforeDelete_FN(Rec, RunTrigger);
+        // [cronus-object-functions]
+        ProductionBOMLineFunctions_LC.DeleteAssignedData(Rec, RunTrigger);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnBeforeInsertEvent', '', false, false)]
@@ -17,8 +18,8 @@ codeunit 5079219 T_99000772_ProdBOMLine_EH
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
     begin
-        // beterna KWE 03.01.2020
-        ProductionBOMLineFunctions_LC.OnBeforeInsert_FN(Rec, RunTrigger);
+        // [cronus-object-functions]
+        ProductionBOMLineFunctions_LC.CheckProductionBOMNo(Rec, RunTrigger);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", 'OnAfterInsertEvent', '', false, false)]
@@ -26,7 +27,7 @@ codeunit 5079219 T_99000772_ProdBOMLine_EH
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
     begin
-        // beterna KWE 03.01.2020
+        // [cronus-object-functions]
         ProductionBOMLineFunctions_LC.OnAfterInsert_FN(Rec, RunTrigger);
     end;
 
@@ -35,7 +36,7 @@ codeunit 5079219 T_99000772_ProdBOMLine_EH
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
     begin
-        // beterna KWE 03.01.2020
+        // [cronus-object-functions]
         ProductionBOMLineFunctions_LC.OnBeforeValidateNo_FN(Rec);
     end;
 
@@ -44,7 +45,7 @@ codeunit 5079219 T_99000772_ProdBOMLine_EH
     var
         ProductionBOMLineFunctions_LC: Codeunit "Production BOM Line Functions";
     begin
-        // beterna KWE 03.01.2020
+        // [cronus-object-functions]
         ProductionBOMLineFunctions_LC.OnValidateNoOnAfterAssignItemFields_FN(ProductionBOMLine, Item);
     end;
 }

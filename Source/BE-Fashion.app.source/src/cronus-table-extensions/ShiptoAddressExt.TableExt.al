@@ -45,7 +45,7 @@ tableextension 5232677 "Ship-to Address Ext" extends "Ship-to Address"
                                 CustomerStructureMgt_LC.SetDCAddress(DestinationCustomer_LT);
                         until DestinationCustomer_LT.Next() = 0;
                 end else
-                    CustomerStructureMgt_LC.DeleteDCAdress(Rec);
+                    CustomerStructureMgt_LC.DeleteDCAddress(Rec);
             end;
         }
         field(5079201; "Source Ship-to-Addr. Cust. No."; Code[20])

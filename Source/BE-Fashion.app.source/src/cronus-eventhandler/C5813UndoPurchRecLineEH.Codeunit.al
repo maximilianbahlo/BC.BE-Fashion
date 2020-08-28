@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5813 "Undo Purchase Receipt Line".
+/// Modules: [cronus-object-functions] [advice]
 /// </summary>
 codeunit 5407880 C_5813_UndoPurchRecLine_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407880 C_5813_UndoPurchRecLine_EH
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
     begin
-        // beterna SKe 12.07.2019
-        // FN-Felder füllen in COD5813 Undo Purchase Receipt Line PostItemJournalLine_PT()
+        // [cronus-object-functions] FN-Felder füllen in COD5813 Undo Purchase Receipt Line PostItemJournalLine_PT().
         UndoPurchReceiptLineFcts_LC.FillFNFieldsInPostItemJnlLine(ItemJournalLine, PurchRcptHeader, PurchRcptLine);
     end;
 
@@ -18,8 +18,7 @@ codeunit 5407880 C_5813_UndoPurchRecLine_EH
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
     begin
-        // beterna SKe 12.07.2019
-        // FN-Felder füllen in COD5813 Undo Purchase Receipt Line InsertNewReceiptLine()
+        // [cronus-object-functions] FN-Felder füllen in COD5813 Undo Purchase Receipt Line InsertNewReceiptLine().
         UndoPurchReceiptLineFcts_LC.FillFNFieldsInInsertNewReceiptLine(NewPurchRcptLine, OldPurchRcptLine);
     end;
 
@@ -27,10 +26,10 @@ codeunit 5407880 C_5813_UndoPurchRecLine_EH
     local procedure OnAfterInsertNewReceiptLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound: Boolean; DocLineNo: Integer)
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
+        AdviceMgt_LC: Codeunit "Advice Mgt.";
     begin
-        // beterna SKe 15.07.2019
-        // Prüfen, ob nicht storniertes Avis existiert
-        UndoPurchReceiptLineFcts_LC.CheckIfUncanceledAdviceExists(PurchRcptLine, PostedWhseReceiptLine, PostedWhseRcptLineFound, DocLineNo);
+        // [advice] Prüfen, ob nicht storniertes Avis existiert.
+        AdviceMgt_LC.CheckIfUncanceledAdviceExists(PurchRcptLine, PostedWhseReceiptLine, PostedWhseRcptLineFound, DocLineNo);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", 'OnAfterCode', '', false, false)]
@@ -38,8 +37,7 @@ codeunit 5407880 C_5813_UndoPurchRecLine_EH
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
     begin
-        // beterna SKe 15.07.2019
-        // Setzt "Received Not Invoiced" bei Storno der Einkauslieferzeile
+        // [cronus-object-functions] Setzt "Received Not Invoiced" bei Storno der Einkauslieferzeile.
         UndoPurchReceiptLineFcts_LC.UpdateReceivedNotInvoicedOnWhseRecHeader(PurchRcptLine);
     end;
 
@@ -48,8 +46,7 @@ codeunit 5407880 C_5813_UndoPurchRecLine_EH
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
     begin
-        // beterna SKe 15.07.2019
-        // Fashion Checks
+        // [cronus-object-functions] Fashion checks.
         UndoPurchReceiptLineFcts_LC.CheckPurchRcptLine_FN(PurchRcptLine);
     end;
 }

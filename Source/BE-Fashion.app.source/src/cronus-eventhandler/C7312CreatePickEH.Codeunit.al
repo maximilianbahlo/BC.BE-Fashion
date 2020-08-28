@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7312 "Create Pick".
+/// Modules: [cronus-object-functions] 
 /// </summary>
 codeunit 5407755 C_7312_CreatePick_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407755 C_7312_CreatePick_EH
     var
         WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
     begin
-        // beterna CLI 17.07.19
-        WhseActivLineFunctions_LC.OnCreateTempActivityLine_FN(TempWarehouseActivityLine);
+        // [cronus-object-functions] Fill FN fields.
+        WhseActivLineFunctions_LC.FillFNFieldsInTempActivityLine(TempWarehouseActivityLine);
     end;
 }
 

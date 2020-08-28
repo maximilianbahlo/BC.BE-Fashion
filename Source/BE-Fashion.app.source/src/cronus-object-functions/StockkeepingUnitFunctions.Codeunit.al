@@ -8,7 +8,7 @@ codeunit 5232577 "Stockkeeping Unit Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateVendorItemNo_FN(var StockkeepingUnit_PT: Record "Stockkeeping Unit"; var xStockkeepingUnit_PT: Record "Stockkeeping Unit"; CurrFieldNo_P: Integer)
+    procedure SetVendorItemNoToUppercase(var StockkeepingUnit_PT: Record "Stockkeeping Unit"; var xStockkeepingUnit_PT: Record "Stockkeeping Unit"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 19.08.2019
         // Übernommen aus TAB5700 Vendor Item No. - OnValidate().

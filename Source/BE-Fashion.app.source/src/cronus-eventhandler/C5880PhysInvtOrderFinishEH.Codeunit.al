@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5880 "Phys. Invt. Order-Finish".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407898 C_5880_PhysInvtOrderFinish_EH
 {
@@ -8,8 +9,7 @@ codeunit 5407898 C_5880_PhysInvtOrderFinish_EH
     var
         PhysInvtOrderFinishFcts_LC: Codeunit "Phys. Invt. Order-Finish Fcts.";
     begin
-        // beterna SKe 19.07.2019
-        // Inventurterminverwaltung aktualisieren
+        // [cronus-object-functions] Inventurterminverwaltung aktualisieren.
         PhysInvtOrderFinishFcts_LC.UpdatePhysInventoryManagement(PhysInvtOrderHeader);
     end;
 }

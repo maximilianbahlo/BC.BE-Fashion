@@ -337,7 +337,7 @@ table 5138690 "Admeasurement Scale Line"
         AdScaleHeader_LT.LockTable();
         if AdScaleHeader_LT.Get("Document No.") then begin
             AdScaleHeader_LT."Last Date/Time Modified" := CurrentDateTime();
-            AdScaleHeader_LT."Last Modified by User" := UserId();
+            AdScaleHeader_LT."Last Modified by User" := CopyStr(UserId(), 1, MaxStrLen(AdScaleHeader_LT."Last Modified by User"));
             AdScaleHeader_LT.Modify();
         end;
         // ...beterna FD 21.06.17
@@ -376,7 +376,7 @@ table 5138690 "Admeasurement Scale Line"
     end;
 
     [Scope('OnPrem')]
-    procedure TrasferGradierValueLine(var LP_AdmeasureLine: Record "Admeasurement Scale Line"; LP_CurrFieldNo: Integer; LP_Value: Code[10]; xValue_P: Code[10])
+    procedure TrasferGradierValueLine(var LP_AdmeasureLine: Record "Admeasurement Scale Line"; LP_CurrFieldNo: Integer; LP_Value: Code[20]; xValue_P: Code[20])
     var
         LT_AdmeasureHeader: Record "Admeasurement Scale";
         LT_AdmeasureLineSize: Record "Admeasurement Scale Line";

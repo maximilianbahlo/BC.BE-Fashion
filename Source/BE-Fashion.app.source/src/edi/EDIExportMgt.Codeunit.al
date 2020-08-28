@@ -79,6 +79,23 @@ codeunit 5407707 "EDI Export Mgt."
     end;
 
     [Scope('OnPrem')]
+    procedure SendWhseShipHeaderAsEDI(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    var
+        EDIExportHandler_LT: Record "EDI Export Handler";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
+    begin
+        // OUT ORDRSP Erstellung
+        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Warehouse Shipment Header",
+                                                    0,
+                                                    WarehouseShipmentHeader_PT."No.",
+                                                    EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP",
+                                                    EDIExportHandler_LT,
+                                                    EDIExportHandler_LT.Status::Create,
+                                                    false,
+                                                    2);
+    end;
+
+    [Scope('OnPrem')]
     procedure CancelExportEntry(var EDIExportHandler_PT: Record "EDI Export Handler"): Boolean
     var
         CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1';

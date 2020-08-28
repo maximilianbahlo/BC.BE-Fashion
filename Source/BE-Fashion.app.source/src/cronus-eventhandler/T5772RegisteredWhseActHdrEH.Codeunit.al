@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5772 "Registered Whse. Activity Hdr.".
+/// Modules: [cronus-object-functions] 
 /// </summary>
 codeunit 5407753 T_5772_RegisteredWhseActHdr_EH
 {
@@ -9,7 +10,8 @@ codeunit 5407753 T_5772_RegisteredWhseActHdr_EH
         RegWhseActHdrFunctions_LC: Codeunit "Reg. Whse. Act. Hdr. Functions";
     begin
         if RunTrigger then
-            RegWhseActHdrFunctions_LC.OnBeforeInsertEvent_FN(Rec);
+            // [cronus-object-functions] Fill registered-fields.
+            RegWhseActHdrFunctions_LC.FillRegisteredFields(Rec);
     end;
 }
 

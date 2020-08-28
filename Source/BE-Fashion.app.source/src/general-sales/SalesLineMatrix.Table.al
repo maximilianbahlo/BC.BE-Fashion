@@ -772,7 +772,7 @@ table 5079331 "Sales Line Matrix"
         MatrixLineFieldRef_G: FieldRef;
         MatrixLineFieldRefSize_G: FieldRef;
         Prefacing_G: Boolean;
-        CurrentColour_G: Code[10];
+        CurrentColour_G: Code[35];
 
     [Scope('OnPrem')]
     procedure AddColourLine(SizeLineNo_P: Integer; xLine_PT: Record "Sales Line Matrix")

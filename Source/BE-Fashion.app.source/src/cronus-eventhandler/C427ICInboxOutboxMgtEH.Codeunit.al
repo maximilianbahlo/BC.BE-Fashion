@@ -9,7 +9,7 @@ codeunit 5407793 C_427_ICInboxOutboxMgt_EH
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "ICInboxOutboxMgt Functions";
     begin
-        // [intercompany] CRONUS-IC deaktivieren
+        // [intercompany] CRONUS-IC deaktivieren.
         ICInboxOutboxMgtFunctions_LC.DisableCreateOutboxSalesInvTrans(SalesInvoiceHeader, IsHandled);
     end;
 
@@ -18,7 +18,7 @@ codeunit 5407793 C_427_ICInboxOutboxMgt_EH
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "ICInboxOutboxMgt Functions";
     begin
-        // [intercompany] CRONUS-IC deaktivieren
+        // [intercompany] CRONUS-IC deaktivieren.
         ICInboxOutboxMgtFunctions_LC.DisableCreateOutboxSalesCrMemoTrans(SalesCrMemoHeader, IsHandled);
     end;
 
@@ -27,7 +27,7 @@ codeunit 5407793 C_427_ICInboxOutboxMgt_EH
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "ICInboxOutboxMgt Functions";
     begin
-        // [intercompany] FN-Felder in OutboxTransToInbox() füllen
+        // [intercompany] FN-Felder in OutboxTransToInbox() füllen.
         ICInboxOutboxMgtFunctions_LC.FillFNFieldsInOutboxTransToInbox(ICOutboxTransaction, ICInboxTransaction);
     end;
 
@@ -36,7 +36,7 @@ codeunit 5407793 C_427_ICInboxOutboxMgt_EH
     var
         ICInboxOutboxMgtFunctions_LC: Codeunit "ICInboxOutboxMgt Functions";
     begin
-        // [intercompany] IC-Eingang Artikel Zu-/Abschl.-Zuweisung aus IC Ausgang kopieren
+        // [intercompany] IC-Eingang Artikel Zu-/Abschl.-Zuweisung aus IC Ausgang kopieren.
         ICInboxOutboxMgtFunctions_LC.MoveItemChargeOutboxToInbox(ICOutboxTransaction);
     end;
 }

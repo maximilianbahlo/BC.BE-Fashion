@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 6651 "Return Shipment Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407646 T_6651_ReturnShipmentLine_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407646 T_6651_ReturnShipmentLine_EH
     var
         ReturnShipmentLineFunctions_LC: Codeunit "Return Shipment Line Functions";
     begin
-        // beterna KWE 02.09.2019
-        ReturnShipmentLineFunctions_LC.OnBeforeValidateVendorItemNo_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        ReturnShipmentLineFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", 'OnAfterCopyFieldsFromReturnShipmentLine', '', false, false)]
@@ -17,8 +18,8 @@ codeunit 5407646 T_6651_ReturnShipmentLine_EH
     var
         ReturnShipmentLineFunctions_LC: Codeunit "Return Shipment Line Functions";
     begin
-        // beterna KWE 02.09.2019
-        ReturnShipmentLineFunctions_LC.OnAfterCopyFieldsFromReturnShipmentLine_FN(ReturnShipmentLine, PurchaseLine);
+        // [cronus-object-functions] Copy FN fields from ReturnShipmentLine to PurchaseLine.
+        ReturnShipmentLineFunctions_LC.FillFNFieldsFromReturnShipmentLine(ReturnShipmentLine, PurchaseLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", 'OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine', '', false, false)]
@@ -26,8 +27,8 @@ codeunit 5407646 T_6651_ReturnShipmentLine_EH
     var
         ReturnShipmentLineFunctions_LC: Codeunit "Return Shipment Line Functions";
     begin
-        // beterna KWE 02.09.2019
-        ReturnShipmentLineFunctions_LC.OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine_FN(ReturnShipmentLine, PurchaseLine, IsHandled);
+        // [cronus-object-functions] Calc outstanding quantitiy for invoice line.
+        ReturnShipmentLineFunctions_LC.CalcQtyForInvoiceLince(ReturnShipmentLine, PurchaseLine, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", 'OnBeforeInsertInvLineFromRetShptLine', '', false, false)]
@@ -35,8 +36,8 @@ codeunit 5407646 T_6651_ReturnShipmentLine_EH
     var
         ReturnShipmentLineFunctions_LC: Codeunit "Return Shipment Line Functions";
     begin
-        // beterna KWE 02.09.2019
-        ReturnShipmentLineFunctions_LC.OnBeforeInsertInvLineFromRetShptLine_FN(PurchLine, PurchOrderLine, ReturnShipmentLine, IsHandled);
+        // [cronus-object-functions] Check if invoice line should be inserted.
+        ReturnShipmentLineFunctions_LC.CheckIfInvoiceLineShouldBeInserted(PurchLine, PurchOrderLine, ReturnShipmentLine, IsHandled);
     end;
 }
 

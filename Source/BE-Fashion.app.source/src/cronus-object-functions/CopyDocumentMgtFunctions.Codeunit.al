@@ -26,14 +26,14 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         EnterDocNoTxt: Label 'Please enter a Document No.';
 
     [Scope('OnPrem')]
-    procedure OnAfterInitSalesLineFields_FN(var SalesLine_PT: Record "Sales Line")
+    procedure FillFNFieldsOnAfterInitSalesLine(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 18.07.19 aus COD6620 Fkt. InitSalesLineFields
         SalesLine_PT."Prepmt. Amt. Incl. VAT" := 0;
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeCopySalesInvLinesToBuffer_FN(var FromSalesLine_PT: Record "Sales Line"; var FromSalesInvLine_PT: Record "Sales Invoice Line")
+    procedure FillReturnedSalesOrderNoFromSalesInvLine(var FromSalesLine_PT: Record "Sales Line"; var FromSalesInvLine_PT: Record "Sales Invoice Line")
     begin
         // beterna CLI 18.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
         // Fashion BEDAV BC SF 17.04.15
@@ -42,7 +42,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeCopySalesShptLinesToBuffer_FN(var FromSalesLine: Record "Sales Line"; var FromSalesShptLine: Record "Sales Shipment Line")
+    procedure FillReturnedSalesOrderNoFromSalesShptLine(var FromSalesLine: Record "Sales Line"; var FromSalesShptLine: Record "Sales Shipment Line")
     begin
         // beterna CLI 18.07.19 aus COD6620 Fkt. CopySalesShptLinesToDoc
         // Fashion BC SF 17.04.15
@@ -51,46 +51,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnUpdateSalesLineOnAfterSetDefaultValuesToSalesLine_FN(var ToSalesLine_PT: Record "Sales Line"; var FromSalesLine_PT: Record "Sales Line"; FromSalesDocType_P: Enum "Sales Document Type")
-    var
-        CommissionMgt_LC: Codeunit "Commission Mgt.";
-    begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. UpdateSalesLine
-        // Fashion PROV
-        Clear(CommissionMgt_LC);
-        CommissionMgt_LC.CopySalesDocCommToDocComm(FromSalesLine_PT, ToSalesLine_PT);
-        CopySalesLineComment_FN(FromSalesLine_PT."Document No.", FromSalesLine_PT."Line No.", FromSalesDocType_P, ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");   // Fashion BEDAV SF 18.02.16
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterCopyFieldsFromOldSalesHeaderOnBeforeUpdateCustLedgerEntry_FN(var ToSalesHeader_PT: Record "Sales Header"; FromDocNo_P: Code[20]; FromDocType_P: Option)
-    var
-        CopyDocumentMgt_LC: Codeunit "Copy Document Mgt.";
-    begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesDoc
-        ClearSalesHeadFashionFields_FN(ToSalesHeader_PT);
-        CopySalesHeaderComment_FN(FromDocNo_P, "Sales Comment Document Type".FromInteger(CopyDocumentMgt_LC.DeferralTypeForSalesDoc(FromDocType_P)), ToSalesHeader_PT."No.", ToSalesHeader_PT."Document Type");  // BEDAV SF 18.02.16
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterCopyFieldsFromOldPurchHeaderOnBeforeUpdateCustLedgerEntry_FN(var ToPurchHeader_PT: Record "Purchase Header")
-    begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. CopyPurchDoc
-        ClearPurchHeadFashionFields_FN(ToPurchHeader_PT);
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterCopyPurchLines_FN(var FromPurchLine_PT: Record "Purchase Line"; var ToPurchLine_PT: Record "Purchase Line")
-    var
-        CommissionMgt_LC: Codeunit "Commission Mgt.";
-    begin
-        // beterna CLI 22.07.19 aus COD6620 Fkt. UpdatePurchLine
-        // Fashion PROV
-        CommissionMgt_LC.CopyPurchDocCommToDocComm(FromPurchLine_PT, ToPurchLine_PT);
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterRecalculateSalesLine_FN(var ToSalesLine_PT: Record "Sales Line")
+    procedure ValidateAgentNoOnSalesLine(var ToSalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. RecalculateSalesLine
         // Fashion PROV
@@ -98,7 +59,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterRecalculatePurchLine_FN(var ToPurchLine_PT: Record "Purchase Line")
+    procedure ValidateAgentNoOnPurchLine(var ToPurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. RecalculatePurchLine
         // Fashion PROV
@@ -106,21 +67,20 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnCopySalesShptLinesToBuffer_FN(var FromSalesShptLine_PT: Record "Sales Shipment Line"; var ToSalesLine_PT: Record "Sales Line"; RecalculateLines_P: Boolean)
+    procedure CopySalesPstdDocCommToDocCommForBuffer(var FromSalesShptLine_PT: Record "Sales Shipment Line"; var ToSalesLine_PT: Record "Sales Line"; RecalculateLines_P: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesShptLinesToDoc
         // Fashion PROV
         if not RecalculateLines_P then begin
-            Clear(CommissionMgt_LC);
             CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", ToSalesLine_PT);
         end;
-        CopySalesLineComment_FN(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", "Sales Comment Document Type"::Shipment, ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
+
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopySalesLineFromSalesLineBuffer_FN(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
+    procedure CopySalesPstdDocCommToDocCommForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
@@ -131,13 +91,23 @@ codeunit 5138687 "Copy Document Mgt. Functions"
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", ToSalesLine_PT);
             end;
-            CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
-            // Fashion BEDAV SF 18.02.16
         end;
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopySalesLineFromSalesCrMemoLineBuffer_FN(var ToSalesLine_PT: Record "Sales Line"; FromSalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
+    procedure CopySalesCommentLineForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
+    var
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
+    begin
+        // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
+        // Fashion PROV 
+        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then begin
+            CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CopySalesPstdDocCommToDocCommForSalesCrMemoLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
@@ -148,13 +118,21 @@ codeunit 5138687 "Copy Document Mgt. Functions"
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", ToSalesLine_PT);
             end;
-            CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
-            // Fashion BEDAV SF 18.02.16
         end;
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopySalesLineFromReturnRcptLineBuffer_FN(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
+    procedure CopySalesLineCommentForSalesCrMemoLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
+    var
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
+    begin
+        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then begin
+            CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CopySalesPstdDocCommToDocCommForReturnRcptLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
@@ -165,12 +143,22 @@ codeunit 5138687 "Copy Document Mgt. Functions"
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", ToSalesLine_PT);
             end;
+        end;
+    end;
+
+
+    [Scope('OnPrem')]
+    procedure CopySalesLineCommentForReturnRcptLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
+    var
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
+    begin
+        if CopyItemTrkg_P then begin
             CopySalesLineComment_FN(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", "Sales Comment Document Type"::"Posted Return Receipt", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
         end;
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopyPurchLineFromPurchRcptLineBuffer_FN(var ToPurchLine_PT: Record "Purchase Line"; FromPurchRcptLine_PT: Record "Purch. Rcpt. Line"; RecalculateLines_P: Boolean; CopyItemTrkg_P: Boolean)
+    procedure CopyPurchPstdDocCommToDocCommFromPurchRcptLineBuffer(var ToPurchLine_PT: Record "Purchase Line"; FromPurchRcptLine_PT: Record "Purch. Rcpt. Line"; RecalculateLines_P: Boolean; CopyItemTrkg_P: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
@@ -178,13 +166,12 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         // Fashion PROV
         if CopyItemTrkg_P then
             if not RecalculateLines_P then begin
-                Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchRcptLine_PT."Document No.", FromPurchRcptLine_PT."Line No.", ToPurchLine_PT);
             end;
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopyPurchLineFromPurchLineBuffer_FN(var ToPurchLine: Record "Purchase Line"; FromPurchInvLine: Record "Purch. Inv. Line"; RecalculateLines: Boolean; ToPurchHeader: Record "Purchase Header"; FromPurchLineBuf: Record "Purchase Line")
+    procedure CopyPurchPstdDocCommToDocCommFromPurchLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchInvLine: Record "Purch. Inv. Line"; RecalculateLines: Boolean; ToPurchHeader: Record "Purchase Header"; FromPurchLineBuf: Record "Purchase Line")
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
@@ -200,7 +187,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopyPurchLineFromPurchCrMemoLineBuffer_FN(var ToPurchLine: Record "Purchase Line"; FromPurchCrMemoLine: Record "Purch. Cr. Memo Line"; RecalculateLines: Boolean; FromPurchLineBuf: Record "Purchase Line")
+    procedure CopyPurchPstdDocCommToDocCommFromPurchCrMemoLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchCrMemoLine: Record "Purch. Cr. Memo Line"; RecalculateLines: Boolean; FromPurchLineBuf: Record "Purchase Line")
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
@@ -208,13 +195,12 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         // Fashion PROV
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then
             if not RecalculateLines then begin
-                Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
             end;
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopyPurchLineFromReturnShptLineBuffer_FN(var ToPurchLine: Record "Purchase Line"; FromReturnShptLine: Record "Return Shipment Line"; RecalculateLines: Boolean; CopyItemTrkg_P: Boolean)
+    procedure CopyPurchPstdDocCommToDocCommFromReturnShptLineBuffer(var ToPurchLine: Record "Purchase Line"; FromReturnShptLine: Record "Return Shipment Line"; RecalculateLines: Boolean; CopyItemTrkg_P: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
@@ -222,7 +208,6 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         // Fashion PROV
         if CopyItemTrkg_P then
             if not RecalculateLines then begin
-                Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromReturnShptLine."Document No.", FromReturnShptLine."Line No.", ToPurchLine);
             end;
     end;

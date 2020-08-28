@@ -1078,30 +1078,6 @@ codeunit 5138666 "Whse.-Post Receipt FN"
         end;
     end;
 
-    procedure UpdateDESADV_FN(var WhseRcptHeader: Record "Warehouse Receipt Header")
-    var
-        INDESADVHeader_LT: Record "IN DESADV Header";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-    begin
-        // beterna SKe 17.06.2019
-        // Zugehörige DESADV aktualisieren
-        if (WhseRcptHeader."Source Type" = Database::"IN DESADV Header") and (WhseRcptHeader."Source No." <> '') then begin
-            INDESADVHeader_LT.LockTable();
-            if INDESADVHeader_LT.Get(WhseRcptHeader."Source No.") then begin
-                INDESADVHeader_LT."Posted Document No." := WhseRcptHeader."Last Receiving No.";
-                INDESADVHeader_LT.Modify();
-
-                WarehouseReceiptHeader_LT.Reset();
-                WarehouseReceiptHeader_LT.SetFilter("No.", '<>%1', WhseRcptHeader."No.");
-                WarehouseReceiptHeader_LT.SetRange("Source Type", Database::"IN DESADV Header");
-                WarehouseReceiptHeader_LT.SetRange("Source No.", WhseRcptHeader."Source No.");
-                if WarehouseReceiptHeader_LT.IsEmpty() then
-                    INDESADVHeader_LT.Delete(true);
-
-            end;
-        end;
-    end;
-
     procedure FillFNFieldsOnWarehouseJournalLine(var TempWarehouseJournalLine_PT: Record "Warehouse Journal Line" temporary; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     var
         Item_LT: Record Item;

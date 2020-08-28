@@ -93,17 +93,16 @@ table 5079320 "Label Print Job Header"
 
             trigger OnValidate()
             var
-                Text001_L: Label '%1 must be blank.';
-                CustomerPriceGroup_LT: Record "Customer Price Group";
                 Customer_LT: Record Customer;
-                Campaign_LT: Record Campaign;
-                Text002_L: Label 'The FN Sales Price Calculation is currently not useable to find campaign prices.';
+                CustomerPriceGroup_LT: Record "Customer Price Group";
                 IsHandled_L: Boolean;
+                SalesCodeBlankErr: Label '%1 must be blank.', Comment = '%1';
+                CampaignPriceMsg: Label 'The FN Sales Price Calculation is currently not useable to find campaign prices.';
             begin
                 if "Sales Code" <> '' then
                     case "Sales Type" of
                         "Sales Type"::"All Customers":
-                            Error(Text001_L, FieldCaption("Sales Code"));
+                            Error(SalesCodeBlankErr, FieldCaption("Sales Code"));
                         "Sales Type"::"Customer Price Group":
                             begin
                                 CustomerPriceGroup_LT.Get("Sales Code");
@@ -119,7 +118,7 @@ table 5079320 "Label Print Job Header"
                                 IsHandled_L := false;
                                 OnValidateSalesCodeForSalesTypeCampaign(Rec, IsHandled_L);
                                 if not IsHandled_L then
-                                    Message(Text002_L);
+                                    Message(CampaignPriceMsg);
                             end;
                     end;
             end;

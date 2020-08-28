@@ -1289,5 +1289,44 @@ codeunit 5079467 "IN DESADV Mgt."
             INDESADVLine_PT.Modify();
         end;
     end;
+
+    procedure UpdateDESADV_FN(var WhseRcptHeader: Record "Warehouse Receipt Header")
+    var
+        INDESADVHeader_LT: Record "IN DESADV Header";
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+    begin
+        // Zugehörige DESADV aktualisieren
+        if (WhseRcptHeader."Source Type" = Database::"IN DESADV Header") and (WhseRcptHeader."Source No." <> '') then begin
+            INDESADVHeader_LT.LockTable();
+            if INDESADVHeader_LT.Get(WhseRcptHeader."Source No.") then begin
+                INDESADVHeader_LT."Posted Document No." := WhseRcptHeader."Last Receiving No.";
+                INDESADVHeader_LT.Modify();
+
+                WarehouseReceiptHeader_LT.Reset();
+                WarehouseReceiptHeader_LT.SetFilter("No.", '<>%1', WhseRcptHeader."No.");
+                WarehouseReceiptHeader_LT.SetRange("Source Type", Database::"IN DESADV Header");
+                WarehouseReceiptHeader_LT.SetRange("Source No.", WhseRcptHeader."Source No.");
+                if WarehouseReceiptHeader_LT.IsEmpty() then
+                    INDESADVHeader_LT.Delete(true);
+
+            end;
+        end;
+    end;
+
+    procedure ClearAssignedINDESADV(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    var
+        INDESADVHeader_LT: Record "IN DESADV Header";
+    begin
+        // beterna KWE 27.08.2019
+        // Übernommen aus TAB7316 "Warehouse Receipt Header" OnDelete().
+        if WarehouseReceiptHeader_PT."Source Type" = Database::"IN DESADV Header" then
+            if INDESADVHeader_LT.Get(WarehouseReceiptHeader_PT."Source No.") then begin
+                INDESADVHeader_LT."Document created" := false;
+                INDESADVHeader_LT."Document No." := '';
+                INDESADVHeader_LT."Document Creation Date" := 0D;
+                INDESADVHeader_LT.Modify();
+            end;
+    end;
+
 }
 

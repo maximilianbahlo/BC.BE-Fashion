@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5877 "Phys. Invt. Record Header".
+/// Modules: [cronus-object-functions]
 /// </summary>
 Codeunit 5407778 T_5877_PhysInvtRecordHeader_EH
 {
@@ -8,9 +9,9 @@ Codeunit 5407778 T_5877_PhysInvtRecordHeader_EH
     var
         PhysInvtRecordHeaderFunc_LC: Codeunit "Phys. Invt. Record Header Func";
     begin
-        // beterna CLI 16.08.19
         if RunTrigger then
-            PhysInvtRecordHeaderFunc_LC.OnBeforeInsertEvent_FN(Rec);
+            // [cronus-object-functions]
+            PhysInvtRecordHeaderFunc_LC.FillFNFieldsOnPhysInvtRecordHeader(Rec);
     end;
 }
 

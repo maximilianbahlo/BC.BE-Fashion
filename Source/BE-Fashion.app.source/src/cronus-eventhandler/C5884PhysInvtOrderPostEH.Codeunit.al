@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5884 "Phys. Invt. Order-Post".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407900 C_5884_PhysInvtOrderPost_EH
 {
@@ -8,11 +9,10 @@ codeunit 5407900 C_5884_PhysInvtOrderPost_EH
     var
         PhysInvtOrderPostFunct_LC: Codeunit "Phys. Invt. Order-Post Funct.";
     begin
-        // beterna SKe 19.07.2019
-        // Inventurterminverwaltung aktualisieren
+        // [cronus-object-functions] Inventurterminverwaltung aktualisieren.
         PhysInvtOrderPostFunct_LC.CalcDifferenceValue(PhysInvtOrderHeader, PstdPhysInvtOrderHdr);
 
-        // Differenzbetrag berechnen
+        // [cronus-object-functions] Differenzbetrag berechnen.
         PhysInvtOrderPostFunct_LC.UpdatePhysInventoryManagement(PhysInvtOrderHeader, PstdPhysInvtOrderHdr);
     end;
 
@@ -21,8 +21,7 @@ codeunit 5407900 C_5884_PhysInvtOrderPost_EH
     var
         PhysInvtOrderPostFunct_LC: Codeunit "Phys. Invt. Order-Post Funct.";
     begin
-        // beterna SKe 29.01.2020
-        // Fill additional FN fields
+        // [cronus-object-functions] Fill additional FN fields.
         PhysInvtOrderPostFunct_LC.FillFNFieldsOnItemJnlPostLine(ItemJournalLine, PhysInvtOrderLine);
     end;
 }

@@ -306,7 +306,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         GetInSeasonPerItemColour_LQ: Query "GetInSeason Per Item Colour";
         GetInSeasonPerItemColDESC_LQ: Query "GetInSeason Per Item Col. DESC";
         xItemNo_L: Code[20];
-        xColourCode_L: Code[20];
+        xColourCode_L: Code[35];
         ItemFilter_L: Text[250];
         ColourFilter_L: Text[250];
         ItemCatFilter_L: Text[250];

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7310 "Whse.-Shipment Release".
+/// Modules: [cronus-object-functions] [customer-block] [prepayment] [edi]
 /// </summary>
 codeunit 5407806 C_7310_WhseShptRelease_EH
 {
@@ -8,32 +9,32 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
         WhseShipmentReleFunctions_LC: Codeunit "Whse.-Shipment Rele. Functions";
+        PrepaymentFNMgt_LC: Codeunit "Prepayment FN Mgt.";
     begin
-        // beterna SKe 11.07.2019
-        // Prüfung ob Debitor für Lieferung gesperrt ist
+        // [customer-block] Prüfung ob Debitor für Lieferung gesperrt ist.
         CustomerBlockReasonMgt_LC.CheckCustomerBlockedOnBeforeReleaseWhseShpt(WarehouseShipmentHeader);
 
-        // Prüfung Kreditlimit
+        // [cronus-object-functions] Prüfung Kreditlimit.
         WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(WarehouseShipmentHeader);
 
-        // Prüfung Sperre durch Kreditlimit
+        // [cronus-object-functions] Prüfung Sperre durch Kreditlimit.
         WhseShipmentReleFunctions_LC.CheckIsBlocked(WarehouseShipmentHeader);
 
-        // Prüfung Vorauskasse notwendig
-        WhseShipmentReleFunctions_LC.CheckPrepaymentNecessary(WarehouseShipmentHeader);
+        // [prepayment] Prüfung Vorauskasse notwendig.
+        PrepaymentFNMgt_LC.CheckPrepaymentNecessary(WarehouseShipmentHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnAfterRelease', '', false, false)]
     local procedure OnAfterRelease_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         WhseShipmentReleFunctions_LC: Codeunit "Whse.-Shipment Rele. Functions";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
     begin
-        // beterna SKe 11.07.2019
-        // FN Felder auf Zeilen bei Release füllen
+        // [cronus-object-functions] FN Felder auf Zeilen bei Release füllen.
         WhseShipmentReleFunctions_LC.FillFNFieldsOnRelease(WarehouseShipmentHeader, WarehouseShipmentLine);
 
-        // OUT ORDRSP Erstellung
-        WhseShipmentReleFunctions_LC.SendEdiOUTDocuments_FN(WarehouseShipmentHeader);
+        // [edi] OUT ORDRSP Erstellung.
+        EDIExportMgt_LC.SendWhseShipHeaderAsEDI(WarehouseShipmentHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnBeforeReopen', '', false, false)]
@@ -41,8 +42,7 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
     var
         WhseShipmentReleFunctions_LC: Codeunit "Whse.-Shipment Rele. Functions";
     begin
-        // beterna SKe 12.07.2019
-        // Prüfung Kreditlimit
+        // [cronus-object-functions] Prüfung Kreditlimit.
         WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(WarehouseShipmentHeader);
     end;
 
@@ -51,7 +51,7 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
     var
         WhseShipmentReleFunctions_LC: Codeunit "Whse.-Shipment Rele. Functions";
     begin
-        // beterna SKe 12.07.2019
+        // [cronus-object-functions] Fill FN fields.
         WhseShipmentReleFunctions_LC.FillFNFieldsOnReopen(WarehouseShipmentHeader);
     end;
 }

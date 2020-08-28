@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 83 "Item Journal Line".
+/// Modules: [cronus-object-functions] [consignment] [sales-bonus]
 /// </summary>
 codeunit 5407850 T_83_ItemJournalLine_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Fill FN fields in CopyFromSalesLine().
-        ItemJournalLineFunctions_LC.CopyFromSalesLineToItemJrnlLine_FN(ItemJnlLine, SalesLine);
+        // [cronus-object-functions] Fill FN fields in CopyFromSalesLine().
+        ItemJournalLineFunctions_LC.FillFNFieldsInItemJrnlLineFromSalesLine(ItemJnlLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromPurchLine', '', false, false)]
@@ -17,8 +18,8 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Fill FN fields in CopyFromPurchLine().
-        ItemJournalLineFunctions_LC.CopyFromPurchLineToItemJrnlLine_FN(ItemJnlLine, PurchLine);
+        // [cronus-object-functions] Fill FN fields in CopyFromPurchLine().
+        ItemJournalLineFunctions_LC.FillFNFieldsInItemJrnlLineFromPurchLine(ItemJnlLine, PurchLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromSalesHeader', '', false, false)]
@@ -27,9 +28,8 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // beterna SKe 24.04.2019
-        // Fill FN fields in CopyFromSalesHeader().
-        ItemJournalLineFunctions_LC.CopyItemJnlLineFromSalesHeader_FN(ItemJnlLine, SalesHeader);
+        // [cronus-object-functions] Fill FN fields in CopyFromSalesHeader().
+        ItemJournalLineFunctions_LC.FillFNFieldsInItemJnlLineFromSalesHeader(ItemJnlLine, SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromPurchHeader', '', false, false)]
@@ -38,9 +38,8 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // beterna KWE 05.08.2019
-        // Fill FN fields in CopyFromPurchHeader().
-        ItemJournalLineFunctions_LC.CopyItemJnlLineFromPurchHeader_FN(ItemJnlLine, PurchHeader);
+        // [cronus-object-functions] Fill FN fields in CopyFromPurchHeader().
+        ItemJournalLineFunctions_LC.FillFNFieldsInItemJnlLineFromPurchHeader(ItemJnlLine, PurchHeader);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnValidateItemNoOnAfterGetItem', '', false, false)]
@@ -49,9 +48,8 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // beterna SKe 28.01.2020
-        // Fill FN fields on item journal line from item
-        ItemJournalLineFunctions_LC.FillFNFieldsForItemNo(ItemJournalLine, Item);
+        // [cronus-object-functions] Fill FN fields on item journal line from item.
+        ItemJournalLineFunctions_LC.FillFNFieldsInItemJnlLineFromItem(ItemJournalLine, Item);
     end;
 
 
@@ -61,8 +59,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // beterna SKe 28.01.2020
-        // Clear FN fields
+        // [cronus-object-functions] Clear FN fields.
         ItemJournalLineFunctions_LC.InitFields_FN(Rec);
     end;
 
@@ -74,16 +71,16 @@ codeunit 5407850 T_83_ItemJournalLine_EH
         ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
     begin
         // beterna SKe 28.01.2020
-        // Create FN dimensions for item no.
+        // [cronus-object-functions] Create FN dimensions for item no.
         ItemJournalLineFunctions_LC.CreateFNDimForItemNo(Rec);
 
-        // Get EAN
+        // [cronus-object-functions] Get EAN.
         ItemJournalLineFunctions_LC.GetEAN_FN(Rec);
 
-        // Get Gen. Bus. Posting Group from Fashion Setup
+        // [cronus-object-functions] Get Gen. Bus. Posting Group from Fashion Setup.
         ItemJournalLineFunctions_LC.FillGenBusPostingGroup(Rec);
 
-        // BEDAV CZ 14.03.16 Get consignment types and posting groups
+        // [consignment] Get consignment types and posting groups.
         ConsignmentMgt_LC.SetConsignmentValuesOnItemJnlLine(Rec, Rec.FieldNo("Item No."));
     end;
 
@@ -93,7 +90,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Get Gross Sales Price for Posting Date
+        // [cronus-object-functions] Get Gross Sales Price for Posting Date.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForPostingDate(Rec, xRec);
     end;
 
@@ -103,10 +100,10 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Get Gross Sales Price for Location
+        // [cronus-object-functions] Get Gross Sales Price for location.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForLocationCode(Rec, xRec);
 
-        // Create Dimension for Location
+        // [cronus-object-functions] Create Dimension for location.
         ItemJournalLineFunctions_LC.CreateDimensionsForLocation(Rec);
     end;
 
@@ -116,10 +113,10 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Get Gross Sales Price for New Location
+        // [cronus-object-functions] Get Gross Sales Price for New Location.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForNewLocationCode(Rec, xRec);
 
-        // Create Dimension for New Location
+        // [cronus-object-functions] Create Dimension for New Location.
         ItemJournalLineFunctions_LC.CreateDimensionsForNewLocation(Rec);
     end;
 
@@ -129,14 +126,14 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Get Gross Sales Price
+        // [cronus-object-functions] Get Gross Sales Price.
         ItemJournalLineFunctions_LC.CalcGrossSalesPrices_FN(Rec);
 
-        // Check blocked for purchase
+        // [cronus-object-functions] Check if item variant is blocked for purchase.
         ItemJournalLineFunctions_LC.CheckIfVariantBlockedForPurchase(Rec);
 
-        // Get FN fields
-        ItemJournalLineFunctions_LC.FillFNFieldsForVariantCode(Rec, xRec);
+        // [cronus-object-functions] Fill FN Fields.
+        ItemJournalLineFunctions_LC.FillFNFieldsInItemJnlLineFromItemVariant(Rec, xRec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Quantity', false, false)]
@@ -144,12 +141,13 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     procedure OnAfterValidateQuantity(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
+        SalesBonusMgt_LC: Codeunit "Sales Bonus Mgt.";
     begin
-        // Clear Discount Amount Gross
+        // [cronus-object-functions] Clear Discount Amount Gross.
         ItemJournalLineFunctions_LC.ClearDiscountAmountGross(Rec);
 
-        // Get Sales Bonus Code
-        ItemJournalLineFunctions_LC.GetSalesBonus_FN(Rec);
+        // [sales-bonus] Get Sales Bonus Code.
+        SalesBonusMgt_LC.GetSalesBonus_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", 'OnAfterValidateEvent', 'Salespers./Purch. Code', false, false)]
@@ -158,7 +156,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Create Dimension For Salesperson/Purchaser
+        // [cronus-object-functions] Create Dimension For Salesperson/Purchaser.
         ItemJournalLineFunctions_LC.CreateDimensionsForSalespersPurchCode(Rec);
     end;
 
@@ -168,7 +166,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Get Zone Code For Bin
+        // [cronus-object-functions] Get Zone Code For Bin.
         ItemJournalLineFunctions_LC.GetZoneCodeForBin(Rec);
     end;
 
@@ -178,7 +176,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Get New Zone Code For New Bin
+        // [cronus-object-functions] Get New Zone Code For New Bin.
         ItemJournalLineFunctions_LC.GetNewZoneCodeForNewBin(Rec);
     end;
 
@@ -188,7 +186,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         ItemJournalLineFunctions_LC: Codeunit "Item Journal Line Functions";
     begin
-        // Get Unit Amount
+        // [cronus-object-functions] Get Unit Amount.
         ItemJournalLineFunctions_LC.GetUnitAmount_FN(ItemJournalLine, CalledByFieldNo, IsHandled);
     end;
 
@@ -198,7 +196,7 @@ codeunit 5407850 T_83_ItemJournalLine_EH
     var
         DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";
     begin
-        // Create FN dimension
+        // [cronus-object-functions] Create FN dimension.
         DimensionMgtFunctions_LC.CreateItemJnlLineDim(ItemJournalLine, CallingFieldNo, TableID, No);
     end;
 

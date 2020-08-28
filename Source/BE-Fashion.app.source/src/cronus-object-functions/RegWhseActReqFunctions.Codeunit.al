@@ -8,7 +8,7 @@ codeunit 5079442 "Reg. Whse. Act. Req. Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCreateRegActivHeader_FN(var WhseActivityHeader_PT: Record "Warehouse Activity Header")
+    procedure InsertRegistWhseActivityRequest(var WhseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         WarehouseActivityRequest_LT: Record "Warehouse Activity Request";
         RegistWhseActivityRequest_LT: Record "Regist. Whse. Activity Request";

@@ -9,7 +9,7 @@ codeunit 5079224 "P_729_CopyItem_EH.Codeunit.al"
     var
         CopyItemMgt_LC: Codeunit "Copy Item Mgt.";
     begin
-        // [copy-item] Use ingredient no.series if the source item is an ingredient.
+        // [copy-item] Use ingredient no. series if the source item is an ingredient.
         CopyItemMgt_LC.SetIngredientNoSeries(CopyItemBuffer);
     end;
 }

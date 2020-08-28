@@ -21,6 +21,8 @@ codeunit 5138653 "Customer Block Reason Mgt."
             exit;
 
         SetDefaultCustomerBlockReason(Rec);
+
+        Rec.Modify(); // beterna SFI 13.08.18
     end;
 
     [Scope('OnPrem')]
@@ -135,6 +137,13 @@ codeunit 5138653 "Customer Block Reason Mgt."
         else
             Customer_PT.Blocked := Customer_PT.Blocked::" ";
         Customer_PT.Modify();  // beterna CLI 16.04.2019
+    end;
+
+    procedure SetBlockReasonFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
+    begin
+        // beterna SKe 02.09.2019
+        // Set "Customer Block Reason Code"
+        SalesHeader_PT."Customer Block Reason Code" := Customer_PT."Customer Block Reason Code";
     end;
 
     local procedure UpdateCustomerBlocks(var Customer_PT: Record Customer)

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5901 "Service Item Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232608 T_5901_ServiceItemLine_EH
 {
@@ -8,8 +9,8 @@ codeunit 5232608 T_5901_ServiceItemLine_EH
     var
         ServiceItemLineFunctions_LC: Codeunit "Service Item Line Functions";
     begin
-        // beterna CLI 16.08.19
-        ServiceItemLineFunctions_LC.OnBeforeValidateVendorItemNo_FN(Rec);
+        // [cronus-object-functions]
+        ServiceItemLineFunctions_LC.SetVendorItemNoToUppercase(Rec);
     end;
 }
 

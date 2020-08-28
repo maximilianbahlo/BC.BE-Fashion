@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5407531 "Phys. Inventory Management".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407775 T_5407531_PhysInvtManagemnt_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407775 T_5407531_PhysInvtManagemnt_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 21.03.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 }

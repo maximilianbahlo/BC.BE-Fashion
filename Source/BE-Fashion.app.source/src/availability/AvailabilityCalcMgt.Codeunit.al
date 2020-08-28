@@ -641,7 +641,7 @@ codeunit 5079201 "Availability Calc. Mgt."
         EmptyCodeArray_L: array[40] of Code[10];
         InventoryLocationFilter_L: Text[250];
         PurchaseLocationFilter_L: Text[1024];
-        SalesLocationFilter_L: Text[250];
+        SalesLocationFilter_L: Text[1024];
         VariantCode_L: Code[10];
         FirstReceipt_L: Boolean;
         NewCalculated_L: Boolean;
@@ -1365,8 +1365,8 @@ codeunit 5079201 "Availability Calc. Mgt."
         else
             //FN ROP 12.06.18...
             LastIndex_L := AMLineTempAvail_LTT.FieldNo("Field 40");
-            //statt:LastIndex_L := AMLineTempAvail_LTT.FIELDNO("Field 20");
-            // ...FN ROP 12.06.18
+        //statt:LastIndex_L := AMLineTempAvail_LTT.FIELDNO("Field 20");
+        // ...FN ROP 12.06.18
 
         AMLineTempOrder_LTT.Reset();
         AMLineTempOrder_LTT.SetRange("Line Type", AMLineTempOrder_LTT."Line Type"::Order);
@@ -1497,8 +1497,8 @@ codeunit 5079201 "Availability Calc. Mgt."
         else
             //FN ROP 12.06.18...
             LastIndex_L := AMLineTempAvail_LTT.FieldNo("Field 40");
-            //statt:LastIndex_L := AMLineTempAvail_LTT.FIELDNO("Field 20");
-            // ...FN ROP 12.06.18
+        //statt:LastIndex_L := AMLineTempAvail_LTT.FIELDNO("Field 20");
+        // ...FN ROP 12.06.18
 
         if AMLineTempAvail_LTT.Find('-') then
             repeat

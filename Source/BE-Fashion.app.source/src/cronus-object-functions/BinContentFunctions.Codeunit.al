@@ -73,30 +73,18 @@ codeunit 5138717 "Bin Content Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInsert_FN(var BinContent_PT: Record "Bin Content"; RunTrigger_P: Boolean)
+    procedure SetRegisteringDate(var BinContent_PT: Record "Bin Content"; RunTrigger_P: Boolean)
     var
         WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
         // beterna KWE 26.08.2019
-        // Übernommen aus TAB7302 "Bin Content" OnInsert().
-        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(BinContent_PT, BinContent_PT.FIELDNO("Variant Code"));  // beterna THK 11.05.20
-
+        // Übernommen aus TAB7302 "Bin Content" OnInsert().    
         IF RunTrigger_P THEN
             BinContent_PT."Registering Date" := WorkDate();
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeDelete_FN(var BinContent_PT: Record "Bin Content")
-    var
-        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
-    begin
-        // beterna KWE 26.08.2019
-        // Übernommen aus TAB7302 "Bin Content" OnInsert().
-        WHSGoodDataMgt_LC.DeleteTriggerBin(BinContent_PT, false);
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnBeforeRename_FN(var BinContent_PT: Record "Bin Content")
+    procedure ForbidRename(var BinContent_PT: Record "Bin Content")
     var
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
     begin
@@ -106,17 +94,7 @@ codeunit 5138717 "Bin Content Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateVariantCode_FN(var BinContent_PT: Record "Bin Content"; var xBinContent_PT: Record "Bin Content"; CurrFieldNo_P: Integer)
-    var
-        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
-    begin
-        // beterna KWE 26.08.2019
-        // Übernommen aus TAB7302 "Bin Content" Variant Code - OnValidate().
-        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(BinContent_PT, BinContent_PT.FieldNo(BinContent_PT."Variant Code"));
-    end;
-
-    [Scope('OnPrem')]
-    procedure OnAfterValidateZoneCode_FN(var BinContent_PT: Record "Bin Content"; var xBinContent_PT: Record "Bin Content"; CurrFieldNo_P: Integer)
+    procedure SetBinCodeFixed(var BinContent_PT: Record "Bin Content")
     var
         Zone_LT: Record Zone;
     begin
@@ -136,18 +114,17 @@ codeunit 5138717 "Bin Content Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidateItemNoOnAfterValidateUoMCode_FN(var BinContent_PT: Record "Bin Content"; Item_PT: Record Item)
+    procedure FillFNFieldsOnBinContentFromItem(var BinContent_PT: Record "Bin Content"; Item_PT: Record Item)
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Item No. - OnValidate().
         BinContent_PT."Item Description" := Item_PT.Description;
         BinContent_PT."Item No. 2" := Item_PT."No. 2";
         BinContent_PT.Validate(BinContent_PT."Item Category Code", Item_PT."Item Category Code");
-
     end;
 
     [Scope('OnPrem')]
-    procedure OnValidateItemNoOnBeforeValidateVariantCode_FN(var BinContent_PT: Record "Bin Content"; var IsHandled_P: Boolean)
+    procedure ValidateVariantCode(var BinContent_PT: Record "Bin Content"; var IsHandled_P: Boolean)
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" Item No. - OnValidate().

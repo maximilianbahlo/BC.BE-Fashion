@@ -21,7 +21,7 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnSalesLine2ReceiptLineOnAfterInitNewLine_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; SalesLine_PT: Record "Sales Line")
+    procedure FillFNFieldsInSalesLine2ReceiptLine(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", SalesLine_PT."No.");
@@ -31,7 +31,7 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnPurchLine2ReceiptLineOnAfterInitNewLine_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchLine_PT: Record "Purchase Line")
+    procedure FillFNFieldsInPurchLine2Receipt(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", PurchLine_PT."No.");
@@ -44,14 +44,14 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchaseLine_PT: Record "Purchase Line")
+    procedure FillFNFieldsInPurchLine2ReceiptLine(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. PurchLine2ReceiptLine
         FillWhseRcptLineFields_FN(WarehouseReceiptLine_PT, PurchaseLine_PT);
     end;
 
     [Scope('OnPrem')]
-    procedure OnTransLine2ReceiptLineOnAfterInitNewLine_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; TransLine_PT: Record "Transfer Line")
+    procedure FillFNFieldsInTransLine2Receipt(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; TransLine_PT: Record "Transfer Line")
     begin
         // beterna CLI 25.07.19 aus COD5750 Fkt. TransLine2ReceiptLine
         WhseReceiptLine_PT.Validate(WhseReceiptLine_PT."Item No.", TransLine_PT."Item No.");

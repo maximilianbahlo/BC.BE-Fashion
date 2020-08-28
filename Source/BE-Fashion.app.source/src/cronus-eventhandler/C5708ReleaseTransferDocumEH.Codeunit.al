@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5708 "Release Transfer Document".
+/// Modules: [general whs]
 /// </summary>
 codeunit 5407874 C_5708_ReleaseTransferDocum_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407874 C_5708_ReleaseTransferDocum_EH
     var
         WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
-        // Fashion WHS PSB fill zone fields on transfer header on release
+        // [general whs] Fill zone fields on transfer header on release.
         WHSGoodDataMgt_LC.TransferHeaderFindZonesForHeader(TransferHeader);
     end;
 
@@ -17,7 +18,7 @@ codeunit 5407874 C_5708_ReleaseTransferDocum_EH
     var
         WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
-        // Fashion WHS PSB clear zone fields on transfer header on reopen
+        // [general whs] Clear zone fields on transfer header on reopen.
         WHSGoodDataMgt_LC.TransferHeaderClearZonesForHeader(TransferHeader);
     end;
 

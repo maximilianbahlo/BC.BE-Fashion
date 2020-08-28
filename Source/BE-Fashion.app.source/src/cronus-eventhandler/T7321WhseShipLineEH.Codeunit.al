@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7321 "Warehouse Shipment Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232641 T_7321_WhseShipLine_EH
 {
@@ -8,9 +9,9 @@ codeunit 5232641 T_7321_WhseShipLine_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // beterna KWE 26.08.2019
         if RunTrigger then
-            WhseShptLineFunctions_LC.OnAfterDelete_FN(Rec, RunTrigger);
+            // [cronus-object-functions] Delete package lines.
+            WhseShptLineFunctions_LC.DeletePackageLines_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnAfterValidateEvent', 'Qty. to Ship', false, false)]
@@ -18,8 +19,8 @@ codeunit 5232641 T_7321_WhseShipLine_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // beterna KWE 26.08.2019
-        WhseShptLineFunctions_LC.OnAfterValidateQtytoShip_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions] Calculate "Amount Qty. to Ship".
+        WhseShptLineFunctions_LC.UpdateAmountsToShip_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnBeforeValidateEvent', 'Qty. to Ship (Base)', false, false)]
@@ -27,8 +28,8 @@ codeunit 5232641 T_7321_WhseShipLine_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // beterna KWE 26.08.2019
-        WhseShptLineFunctions_LC.OnBeforeValidateQtytoShipBase_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        WhseShptLineFunctions_LC.CheckQtyPerUnitOfMeasure(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnBeforeValidateEvent', 'Variant Code', false, false)]
@@ -36,8 +37,8 @@ codeunit 5232641 T_7321_WhseShipLine_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // beterna KWE 26.08.2019
-        WhseShptLineFunctions_LC.OnBeforeValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions] Fill fashion attributes.
+        WhseShptLineFunctions_LC.FillFNAttributesOnWhseShipLine(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnBeforeCreatePickDoc', '', false, false)]
@@ -45,7 +46,7 @@ codeunit 5232641 T_7321_WhseShipLine_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // Call report with additional commit
+        // [cronus-object-functions] Call report with additional commit.
         WhseShptLineFunctions_LC.CreatePickDocFromWhseShpt_FN(WarehouseShipmentLine, WarehouseShipmentHeader, HideValidationDialog, IsHandled);
     end;
 }

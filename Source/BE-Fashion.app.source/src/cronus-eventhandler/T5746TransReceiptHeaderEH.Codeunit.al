@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5746 "Transfer Receipt Header".
+/// Modules: [cronus-object-functions] 
 /// </summary>
 codeunit 5407835 T_5746_TransReceiptHeader_EH
 {
@@ -8,7 +9,8 @@ codeunit 5407835 T_5746_TransReceiptHeader_EH
     var
         TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
     begin
-        TransferHeaderFunctions_LC.CopyFromTransHeaderToTransRecHeader(TransferReceiptHeader, TransferHeader);  // beterna USC 01.02.2018
+        // [cronus-object-functions]
+        TransferHeaderFunctions_LC.CopyFromTransHeaderToTransRecHeader(TransferReceiptHeader, TransferHeader);
     end;
 }
 

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 1315 "Chart Management".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407742 C_1315_ChartManagement_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407742 C_1315_ChartManagement_EH
     var
         ChartManagementFunctions_LC: Codeunit "Chart Management Functions";
     begin
-        // beterna CLI 20.05.19
+        // [cronus-object-functions]
         ChartManagementFunctions_LC.ChartDescription_FN(ChartDefinition, ChartDescription, IsHandled);
     end;
 
@@ -17,7 +18,7 @@ codeunit 5407742 C_1315_ChartManagement_EH
     var
         ChartManagementFunctions_LC: Codeunit "Chart Management Functions";
     begin
-        // beterna CLI 20.05.19
+        // [cronus-object-functions]
         ChartManagementFunctions_LC.DataPointClicked_FN(BusinessChartBuffer, ChartDefinition, IsHandled);
     end;
 
@@ -26,7 +27,7 @@ codeunit 5407742 C_1315_ChartManagement_EH
     var
         ChartManagementFunctions_LC: Codeunit "Chart Management Functions";
     begin
-        // beterna CLI 20.05.19
+        // [cronus-object-functions]
         ChartManagementFunctions_LC.PopulateChartDefinitionTable_FN();
     end;
 
@@ -35,7 +36,7 @@ codeunit 5407742 C_1315_ChartManagement_EH
     var
         ChartManagementFunctions_LC: Codeunit "Chart Management Functions";
     begin
-        // beterna CLI 20.05.19
+        // [cronus-object-functions]
         ChartManagementFunctions_LC.SetPeriodLength_FN(ChartDefinition, PeriodLength, IsHandled);
     end;
 
@@ -44,7 +45,7 @@ codeunit 5407742 C_1315_ChartManagement_EH
     var
         ChartManagementFunctions_LC: Codeunit "Chart Management Functions";
     begin
-        // beterna CLI 20.05.19
+        // [cronus-object-functions]
         ChartManagementFunctions_LC.UpdateChart_FN(ChartDefinition, BusinessChartBuffer, Period, IsHandled);
     end;
 
@@ -53,7 +54,7 @@ codeunit 5407742 C_1315_ChartManagement_EH
     var
         ChartManagementFunctions_LC: Codeunit "Chart Management Functions";
     begin
-        // beterna CLI 20.05.19
+        // [cronus-object-functions]
         ChartManagementFunctions_LC.UpdateNextPrevious_FN(ChartDefinition, Result, IsHandled);
     end;
 
@@ -62,7 +63,7 @@ codeunit 5407742 C_1315_ChartManagement_EH
     var
         ChartManagementFunctions_LC: Codeunit "Chart Management Functions";
     begin
-        // beterna CLI 20.05.19
+        // [cronus-object-functions]
         ChartManagementFunctions_LC.UpdateStatusText_FN(ChartDefinition, BusinessChartBuffer, StatusText, IsHandled);
     end;
 }

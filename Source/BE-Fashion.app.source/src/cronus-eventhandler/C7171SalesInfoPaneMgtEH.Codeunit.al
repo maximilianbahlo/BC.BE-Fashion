@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7171 "Sales Info-Pane Management".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407906 "C_7171_SalesInfoPaneMgt_EH"
 {
@@ -8,8 +9,7 @@ codeunit 5407906 "C_7171_SalesInfoPaneMgt_EH"
     var
         SalesInfoPaneFNMgt_LC: Codeunit "SalesInfo-Pane FN Mgt.";
     begin
-        // beterna KWE 22.07.2019
-        // Item Details öffnen
+        // [cronus-object-functions] Item Details öffnen.
         SalesInfoPaneFNMgt_LC.LookupItem_FN(SalesLine, Item, IsHandled);
     end;
 }

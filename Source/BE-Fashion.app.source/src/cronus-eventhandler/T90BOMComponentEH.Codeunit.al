@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 90 "BOM Component".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407637 T_90_BOMComponent_EH
 {
@@ -8,9 +9,7 @@ codeunit 5407637 T_90_BOMComponent_EH
     var
         BOMComponentFunctions_LC: Codeunit "BOM Component Functions";
     begin
-        // beterna KWE 08.08.2019
-        // Setzt die BOM Component No2
-        // Übernommen aus TAB90 CopyFromItem().
+        // [cronus-object-functions] Setzt die BOM Component No. 2.
         BOMComponentFunctions_LC.SetBOMComponent_FN(BOMComponent, Item);
     end;
 
@@ -19,8 +18,8 @@ codeunit 5407637 T_90_BOMComponent_EH
     var
         BOMComponentFunctions_LC: Codeunit "BOM Component Functions";
     begin
-        // beterna KWE 30.08.2019
-        BOMComponentFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions] Fill Colour, Size Run and Size.
+        BOMComponentFunctions_LC.VerifyFashionAttributes_FN(Rec, Rec.FieldNo(Rec."Variant Code"));
     end;
 }
 

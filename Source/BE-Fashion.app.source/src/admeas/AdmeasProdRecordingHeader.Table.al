@@ -119,13 +119,13 @@ table 5407729 "Admeas. Prod. Recording Header"
     trigger OnInsert()
     begin
         "Creation Date/Time" := CurrentDateTime();
-        "Created by User" := UserId();
+        "Created by User" := CopyStr(UserId(), 1, 50);
     end;
 
     trigger OnModify()
     begin
         "Last Date/Time Modified" := CurrentDateTime();
-        "Last Modified by User" := UserId();
+        "Last Modified by User" := CopyStr(UserId(), 1, 50);
     end;
 
     trigger OnRename()
@@ -213,7 +213,7 @@ table 5407729 "Admeas. Prod. Recording Header"
                 AdmeasProdRecordingLine_LT."Line No." := NextLineNo_L;
                 NextLineNo_L += 10000;
                 AdmeasProdRecordingLine_LT."Admeasurement Code" := AdmeasScaleLine_LT."Admeasurement Code";
-                AdmeasProdRecordingLine_LT.Description := AdmeasScaleLine_LT.Description;
+                AdmeasProdRecordingLine_LT.Description := CopyStr(AdmeasScaleLine_LT.Description, 1, MaxStrLen(AdmeasProdRecordingLine_LT.Description));
 
                 Clear(RecordRefSource_LRR);
                 Clear(RecordRefDest_LRR);

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 82 "Item Journal Template".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407645 T_82_ItemJournalTemplate_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407645 T_82_ItemJournalTemplate_EH
     var
         ItemJournalTemplateFcts_LC: Codeunit "Item Journal Template Fcts.";
     begin
-        // beterna KWE 30.08.2019
+        // [cronus-object-functions]
         ItemJournalTemplateFcts_LC.OnAfterValidateType(ItemJournalTemplate, SourceCodeSetup);
     end;
 }

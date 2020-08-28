@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7302 "WMS Management".
+/// Modules: [cronus-object-functions] [advice]
 /// </summary>
 codeunit 5407790 C_7302_WMSManagement_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407790 C_7302_WMSManagement_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.SetIsHandled_FN(IsHandled);
     end;
 
@@ -17,7 +18,7 @@ codeunit 5407790 C_7302_WMSManagement_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.SetIsHandled_FN(IsHandled);
     end;
 
@@ -26,7 +27,7 @@ codeunit 5407790 C_7302_WMSManagement_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions] Enable/Disable whse. employee check.
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -35,7 +36,7 @@ codeunit 5407790 C_7302_WMSManagement_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions] Enable/Disable whse. employee check.
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -44,7 +45,7 @@ codeunit 5407790 C_7302_WMSManagement_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions] Enable/Disable whse. employee check.
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
@@ -53,7 +54,7 @@ codeunit 5407790 C_7302_WMSManagement_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions] Enable/Disable whse. employee check.
         WMSManagementFunctions_LC.LocationIsAllowed_FN(LocationAllowed);
     end;
 
@@ -62,17 +63,17 @@ codeunit 5407790 C_7302_WMSManagement_EH
     var
         WhseJnlLineFunctions_LC: Codeunit "Whse.-Jnl.-Line Functions";
     begin
-        // beterna CLI 15.05.19
-        WhseJnlLineFunctions_LC.InsertFashionFieldsFromItemJnlLine_FN(WarehouseJournalLine, ItemJournalLine);
+        // [cronus-object-functions]
+        WhseJnlLineFunctions_LC.InsertFNFieldsFromItemJnlLine(WarehouseJournalLine, ItemJournalLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", 'OnShowSourceDocLine', '', false, false)]
     local procedure OnShowSourceDocLine(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; SourceLineNo: Integer; SourceSubLineNo: Integer)
     var
-        WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
+        AdviceMgt_LC: Codeunit "Advice Mgt.";
     begin
-        // beterna CLI 15.05.19
-        WMSManagementFunctions_LC.RunAdviceLinesLookup_FN(SourceType, SourceSubType, SourceNo, SourceLineNo, SourceSubLineNo);
+        // [advice] Lookup advice lines.
+        AdviceMgt_LC.RunAdviceLinesLookup(SourceType, SourceSubType, SourceNo, SourceLineNo, SourceSubLineNo);
     end;
 }
 

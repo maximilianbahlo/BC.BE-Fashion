@@ -8,7 +8,7 @@ codeunit 5232560 "Service Item Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeValidateVendorItemNo_FN(var ServiceItemLine_PT: Record "Service Item Line")
+    procedure SetVendorItemNoToUppercase(var ServiceItemLine_PT: Record "Service Item Line")
     begin
         ServiceItemLine_PT."Vendor Item No." := UpperCase(ServiceItemLine_PT."Vendor Item No.");
     end;

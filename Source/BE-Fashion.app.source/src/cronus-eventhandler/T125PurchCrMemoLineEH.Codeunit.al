@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 125 "Purch. Cr. Memo Line".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407651 "T_125_Purch.Cr.MemoLine_EH"
 {
@@ -8,8 +9,8 @@ codeunit 5407651 "T_125_Purch.Cr.MemoLine_EH"
     var
         PurchaseCreditMemoFunctions_LC: Codeunit "Purchase Credit Memo Functions";
     begin
-        // beterna KWE 16.08.2019
-        PurchaseCreditMemoFunctions_LC.OnAfterValidateVendorItemNo_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        PurchaseCreditMemoFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
     end;
 }
 

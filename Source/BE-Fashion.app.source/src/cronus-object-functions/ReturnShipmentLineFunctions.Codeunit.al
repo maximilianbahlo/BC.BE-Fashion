@@ -9,7 +9,7 @@ codeunit 5232588 "Return Shipment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeValidateVendorItemNo_FN(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var xReturnShipmentLine_PT: Record "Return Shipment Line"; CurrFieldNo_P: Integer)
+    procedure SetVendorItemNoToUppercase(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var xReturnShipmentLine_PT: Record "Return Shipment Line"; CurrFieldNo_P: Integer)
     begin
         // beterna 02.09.2019
         // Übernommen aus TAB6651 "Return Shipment Line" Vendor Item No. - OnValidate().
@@ -17,7 +17,7 @@ codeunit 5232588 "Return Shipment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopyFieldsFromReturnShipmentLine_FN(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line")
+    procedure FillFNFieldsFromReturnShipmentLine(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchaseHeader_LT: Record "Purchase Header";
     begin
@@ -33,7 +33,7 @@ codeunit 5232588 "Return Shipment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine_FN(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line"; var IsHandled_P: Boolean)
+    procedure CalcQtyForInvoiceLince(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line"; var IsHandled_P: Boolean)
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
@@ -44,7 +44,7 @@ codeunit 5232588 "Return Shipment Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnBeforeInsertInvLineFromRetShptLine_FN(var PurchLine_PT: Record "Purchase Line"; var PurchOrderLine_PT: Record "Purchase Line"; var ReturnShipmentLine_PT: Record "Return Shipment Line"; var IsHandled_P: Boolean)
+    procedure CheckIfInvoiceLineShouldBeInserted(var PurchLine_PT: Record "Purchase Line"; var PurchOrderLine_PT: Record "Purchase Line"; var ReturnShipmentLine_PT: Record "Return Shipment Line"; var IsHandled_P: Boolean)
     begin
         // beterna KWE 02.09.2019
         // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().

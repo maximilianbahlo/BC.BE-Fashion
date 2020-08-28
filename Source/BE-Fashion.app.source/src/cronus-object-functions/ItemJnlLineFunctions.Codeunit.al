@@ -67,7 +67,12 @@ codeunit 5079447 "Item Jnl. Line Functions"
         FieldRef_LFR: FieldRef;
         Index_L: Integer;
         FieldNo_L: Integer;
+        IsHandled_L: Boolean;
     begin
+        OnBeforeCheckSalesLineAvailability_FN(SalesLine_PT, OldSalesLine_PT, SetSalesHeader_P, IsHandled_L);
+        if IsHandled_L then
+            exit;
+
         // TK 30.06.2015 Ticket 464
         if not (OrderType_LT.Get(OrderType_LT.Type::Sale, SalesLine_PT."Order Type (variable)")
                and OrderType_LT."Check Availability")
@@ -201,6 +206,11 @@ codeunit 5079447 "Item Jnl. Line Functions"
         end;
         ItemJnlLine_PT."EAN-Code" := TransferLine_PT."EAN-Code";
         ItemJnlLine_PT."Retail Consigment Type" := TransferLine_PT."Retail Consigment Type";  // BEDAV CZ 12.02.16
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckSalesLineAvailability_FN(SalesLine_PT: Record "Sales Line"; OldSalesLine_PT: Record "Sales Line"; SetSalesHeader_P: Boolean; var IsHandled_P: Boolean)
+    begin
     end;
 }
 

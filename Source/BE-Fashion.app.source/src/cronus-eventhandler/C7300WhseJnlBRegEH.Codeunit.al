@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7300 "Whse. Jnl.-B.Register+Print".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407621 "C_7300_WhseJnlBRegEH"
 {
@@ -8,8 +9,7 @@ codeunit 5407621 "C_7300_WhseJnlBRegEH"
     var
         WhseJnlBRegPrintFcts_LC: Codeunit "Whse.Jnl.-B.Reg.+Print Fcts.";
     begin
-        // beterna KWE 22.07.2019
-        // Commit nach RegisterBatch setzen
+        // [cronus-object-functions] Commit nach RegisterBatch setzen.
         WhseJnlBRegPrintFcts_LC.SetCommit();
     end;
 }

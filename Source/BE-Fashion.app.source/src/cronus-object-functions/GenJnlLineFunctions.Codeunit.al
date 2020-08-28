@@ -26,7 +26,7 @@ codeunit 5079434 "Gen. Jnl. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopyGenJnlLineFromPurchHeader(PurchaseHeader_PT: Record "Purchase Header"; var GenJournalLine_PT: Record "Gen. Journal Line")
+    procedure CopyFNFieldsFromPurchHeader(PurchaseHeader_PT: Record "Purchase Header"; var GenJournalLine_PT: Record "Gen. Journal Line")
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB81
@@ -34,7 +34,7 @@ codeunit 5079434 "Gen. Jnl. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterCopyGenJnlLineFromSalesHeader(SalesHeader_PT: Record "Sales Header"; var GenJournalLine_PT: Record "Gen. Journal Line")
+    procedure CopyFNFieldsFromSalesHeader(SalesHeader_PT: Record "Sales Header"; var GenJournalLine_PT: Record "Gen. Journal Line")
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB81

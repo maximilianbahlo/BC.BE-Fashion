@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5700 "Stockkeeping Unit".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5232647 T_5700_StockkeepingUnit_EH
 {
@@ -8,8 +9,8 @@ codeunit 5232647 T_5700_StockkeepingUnit_EH
     var
         StockkeepingUnitFunctions_LC: Codeunit "Stockkeeping Unit Functions";
     begin
-        // beterna KWE 19.08.2019
-        StockkeepingUnitFunctions_LC.OnAfterValidateVendorItemNo_FN(Rec, xRec, CurrFieldNo);
+        // [cronus-object-functions]
+        StockkeepingUnitFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
     end;
 }
 

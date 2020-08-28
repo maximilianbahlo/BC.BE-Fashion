@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 18 "Customer".
+/// Modules: [customer-block] [cronus-object-functions] 
 /// </summary>
 codeunit 5407802 T_18_Customer_EH
 {
@@ -9,9 +10,8 @@ codeunit 5407802 T_18_Customer_EH
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
     begin
         if RunTrigger then begin
-            // Set Default Customer Block Reason
+            // [customer-block] Set default customer block reason.
             CustomerBlockReasonMgt_LC.SetDefaultCustomerBlockReasonOnCustomer(Rec, RunTrigger);
-            Rec.Modify(); // beterna SFI 13.08.18
         end;
     end;
 
@@ -20,6 +20,7 @@ codeunit 5407802 T_18_Customer_EH
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
     begin
+        // [customer-block] Set block type and create changelog entry.
         CustomerBlockReasonMgt_LC.OnAfterValidateCustomerBlockReasonOnCustomer(Rec, xRec, CurrFieldNo);
     end;
 
@@ -28,7 +29,7 @@ codeunit 5407802 T_18_Customer_EH
     var
         CustomerFunctions_LC: Codeunit "Customer Functions";
     begin
-        // beterna KWE 16.08.2019
+        // [cronus-object-functions] Check if deletion is allowed (Customer hierarchy).
         if RunTrigger then
             CustomerFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
@@ -39,8 +40,13 @@ codeunit 5407802 T_18_Customer_EH
         CustomerFunctions_LC: Codeunit "Customer Functions";
     begin
         // beterna KWE 16.08.2019
-        if RunTrigger then
-            CustomerFunctions_LC.OnAfterDelete_FN(Rec);
+        if RunTrigger then begin
+            // [cronus-object-functions] Reset "Customer No." on linked contacts.
+            CustomerFunctions_LC.DeleteCustomerNoOnContacts(Rec);
+
+            // [cronus-object-functions] Delete supplier conditions for customer.
+            CustomerFunctions_LC.DeleteSupplierConditions(Rec);
+        end;
     end;
 }
 

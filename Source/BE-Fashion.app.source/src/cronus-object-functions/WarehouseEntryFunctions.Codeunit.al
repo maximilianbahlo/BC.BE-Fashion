@@ -9,7 +9,7 @@ codeunit 5138667 "Warehouse Entry Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnInitWhseEntryCopyFromWhseJnlLine(var WarehouseEntry_PT: Record "Warehouse Entry"; WarehouseJournalLine_PT: Record "Warehouse Journal Line")
+    procedure FillFNFieldsOnWhseEntry(var WarehouseEntry_PT: Record "Warehouse Entry"; WarehouseJournalLine_PT: Record "Warehouse Journal Line")
     begin
         // beterna CLI 07.05.19
         if WarehouseJournalLine_PT."Phys. Inventory" then begin

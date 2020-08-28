@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7346 "Internal Movement Header".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407780 T_7346_InternalMovementHead_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407780 T_7346_InternalMovementHead_EH
     var
         WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
     begin
-        // beterna CLI 15.05.19
+        // [cronus-object-functions]
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 }

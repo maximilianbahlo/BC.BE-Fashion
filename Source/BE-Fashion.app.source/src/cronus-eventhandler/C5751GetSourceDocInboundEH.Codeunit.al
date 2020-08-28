@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 5751 "Get Source Doc. Inbound".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407902 C_5751_GetSourceDocInbound_EH
 {
@@ -8,7 +9,7 @@ codeunit 5407902 C_5751_GetSourceDocInbound_EH
     var
         GetSourceDocInboundFunc_LC: Codeunit "Get Source Doc. Inbound Func.";
     begin
-        // beterna CLI 09.08.19
+        // [cronus-object-functions] Replace GetSingleInboundDoc().
         GetSourceDocInboundFunc_LC.GetSingleInboundDoc_FN(WarehouseReceiptHeader, IsHandled);
     end;
 }

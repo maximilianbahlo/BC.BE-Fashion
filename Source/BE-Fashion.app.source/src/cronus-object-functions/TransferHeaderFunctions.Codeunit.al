@@ -22,66 +22,6 @@ codeunit 5079405 "Transfer Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CheckAndPostAsSalesShipment(var TransferHeader_PT: Record "Transfer Header")
-    var
-        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
-        PostAsSales_L: Boolean;
-        Inbound_L: Boolean;
-    begin
-        // beterna CLI 24.07.19
-        // Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten. Aus COD5704 Fkt. OnRun().
-        // Ursprünglich: BEDAV TJ 13.02.17
-        PostAsSales_L := InnercompanyPostingMgt_LC.IsSalesNeeded(TransferHeader_PT, Inbound_L, 0);   //0 = Shipment
-        if PostAsSales_L then begin
-            TransferHeader_PT.Validate("Post as Sales", PostAsSales_L);
-            TransferHeader_PT.Modify();
-            InnercompanyPostingMgt_LC.PostTransferAsInvoiceFromTransferDocument(TransferHeader_PT, Inbound_L, 0);   //0 = Shipment
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure CheckAndPostAsSalesReceipt(var TransferHeader_PT: Record "Transfer Header")
-    var
-        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
-        PostAsSales_L: Boolean;
-        Inbound_L: Boolean;
-    begin
-        // beterna CLI 24.07.19
-        // Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten. Aus COD5705 Fkt. OnRun().
-        // Ursprünglich: BEDAV TJ 13.02.17
-        PostAsSales_L := InnercompanyPostingMgt_LC.IsSalesNeeded(TransferHeader_PT, Inbound_L, 1);   //1 = Receipt
-        if PostAsSales_L then begin
-            TransferHeader_PT.Validate("Post as Sales", PostAsSales_L);
-            TransferHeader_PT.Modify();
-            InnercompanyPostingMgt_LC.PostTransferAsInvoiceFromTransferDocument(TransferHeader_PT, Inbound_L, 1);   //1 = Receipt
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure CheckPostItemShipment(var TransferShipmentHeader_PT: Record "Transfer Shipment Header"; var IsHandled_P: Boolean)
-    var
-        TransferHeader_LT: Record "Transfer Header";
-    begin
-        // beterna CLI 24.07.19
-        // Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
-        if TransferHeader_LT.Get(TransferShipmentHeader_PT."Transfer Order No.") then
-            if TransferHeader_LT."Post as Sales" then
-                IsHandled_P := true;
-    end;
-
-    [Scope('OnPrem')]
-    procedure CheckPostItemReceipt(var TransferReceiptHeader_PT: Record "Transfer Receipt Header"; var IsHandled_P: Boolean)
-    var
-        TransferHeader_LT: Record "Transfer Header";
-    begin
-        // beterna CLI 24.07.19
-        // Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
-        if TransferHeader_LT.Get(TransferReceiptHeader_PT."Transfer Order No.") then
-            if TransferHeader_LT."Post as Sales" then
-                IsHandled_P := true;
-    end;
-
-    [Scope('OnPrem')]
     procedure CheckDirectTransferWithFN(TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "Fashion Setup";
@@ -433,7 +373,7 @@ codeunit 5079405 "Transfer Header Functions"
         end;
     end;
 
-    procedure OnBeforeShouldDeleteOneTransferOrder_FN(var TransferLine: Record "Transfer Line"; var ShouldDelete: Boolean; var IsHandled: Boolean)
+    procedure CheckIfShouldDeleteTransferOrder(var TransferLine: Record "Transfer Line"; var ShouldDelete: Boolean; var IsHandled: Boolean)
     var
         FashionSetup_LT: Record "Fashion Setup";
     begin

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 414 "IC Outbox Transaction".
+/// Modules: [intercompany]
 /// </summary>
 codeunit 5079216 "IC Outbox Transaction EH"
 {
@@ -8,8 +9,7 @@ codeunit 5079216 "IC Outbox Transaction EH"
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // beterna SKe 10.02.2020
-        // Clone "Document Type" to "Document Type FN"
+        // [intercompany] Clone "Document Type" to "Document Type FN".
         ICPostingMgt_LC.SetICOutboxDocumentTypeFN(Rec);
     end;
 
@@ -18,8 +18,7 @@ codeunit 5079216 "IC Outbox Transaction EH"
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // beterna SKe 10.02.2020
-        // Clone "Document Type" to "Document Type FN"
+        // [intercompany] Clone "Document Type" to "Document Type FN".
         ICPostingMgt_LC.SetICOutboxDocumentTypeFN(Rec);
     end;
 }

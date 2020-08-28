@@ -1,25 +1,17 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5107 "Sales Header Archive".
+/// Modules: [commission]
 /// </summary>
 codeunit 5407816 T_5107_SalesHeaderArchive_EH
 {
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header Archive", 'OnAfterInsertEvent', '', false, false)]
-    local procedure OnAfterInsert(var Rec: Record "Sales Header Archive"; RunTrigger: Boolean)
-    var
-        SalesHeaderArchiveFunctions_LC: Codeunit "Sales Header Archive Functions";
-    begin
-        // beterna KWE 16.08.2019
-        SalesHeaderArchiveFunctions_LC.OnAfterInsert_FN(Rec, RunTrigger);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Header Archive", 'OnAfterDeleteEvent', '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Sales Header Archive"; RunTrigger: Boolean)
     var
-        SalesHeaderArchiveFunctions_LC: Codeunit "Sales Header Archive Functions";
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        // beterna KWE 16.08.2019
         if RunTrigger then
-            SalesHeaderArchiveFunctions_LC.OnAfterDelete_FN(Rec, RunTrigger);
+            // [commission] Delete archived commission lines.
+            CommissionMgt_LC.DeleteArchivedSalesCommissionLines(Rec);
     end;
 }
 

@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 472 "Job Queue Entry".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5407643 T_472_JobQueueEntry_EH
 {
@@ -8,8 +9,8 @@ codeunit 5407643 T_472_JobQueueEntry_EH
     var
         JobQueueEntryFunctions_LC: Codeunit "Job Queue Entry Functions";
     begin
-        // beterna KWE 15.08.2019
-        JobQueueEntryFunctions_LC.FillFNFieldsInInsertLogEntry_FN(JobQueueLogEntry, JobQueueEntry);
+        // [cronus-object-functions] Fill FN fields.
+        JobQueueEntryFunctions_LC.FillFNFieldsInInsertLogEntry(JobQueueLogEntry, JobQueueEntry);
     end;
 }
 

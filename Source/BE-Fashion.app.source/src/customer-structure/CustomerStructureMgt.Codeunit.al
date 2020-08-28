@@ -275,7 +275,7 @@ codeunit 5407529 "Customer Structure Mgt."
                     ApplyFiltersOnCustomer(Customer3_LT)
                 else
                     ApplyActivityFilterOnCustomer(Customer3_LT); //Nur Aktivität soll gefiltert werden
-                
+
                 if Customer3_LT.FindSet() then begin
                     InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 1, CustStructBuffer_LT."Line Type"::"Organization Unit", Customer2_LT);
                     InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 2, Customer2_LT."No.");
@@ -631,7 +631,7 @@ codeunit 5407529 "Customer Structure Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure DeleteDCAdress(ShipToAddress_PT: Record "Ship-to Address")
+    procedure DeleteDCAddress(ShipToAddress_PT: Record "Ship-to Address")
     var
         ShipToAddress_LT: Record "Ship-to Address";
     begin
@@ -695,6 +695,22 @@ codeunit 5407529 "Customer Structure Mgt."
             FashionSalesOrder_LP.SetRecord(SalesHeader_LT);
             FashionSalesOrder_LP.Run();
         end;
+    end;
+
+    procedure ProcessShipToAddrModification(var ShiptoAddress_PT: Record "Ship-to Address"; var xShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
+    var
+        CustomerStructureMgt_LC: Codeunit "Customer Structure Mgt.";
+        CannotModifyAddressErr: Label 'You can´t modify the Address at this Customer. \ For modifying the Address you have to use Customer %1.', Comment = '%1';
+    begin
+        // beterna KWE 22.08.2019
+        // Übernommen aus TAB222 "Ship-to Address" - OnModify().
+        // Fashion BEDAV SF 14.03.16
+        if ShiptoAddress_PT."Source Ship-to-Addr. Cust. No." <> '' then
+            Error(CannotModifyAddressErr, ShiptoAddress_PT."Source Ship-to-Addr. Cust. No.");
+
+        if ShiptoAddress_PT."Distribution Center" then
+            CustomerStructureMgt_LC.UpdateDCAddress(ShiptoAddress_PT);
+
     end;
 
     local procedure CreateSalesInitSalesOrder(CustomerStructureBuffer_PTT: Record "Customer Structure Buffer" temporary; var SalesHeader_PT: Record "Sales Header")

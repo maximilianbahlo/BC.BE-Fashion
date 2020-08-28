@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 39 "Purchase Line".
+/// Modules: [cronus-object-functions] [consignment] [adv-text] [component-providing] [advice] [lot] [innercompany]
 /// </summary>
 codeunit 5407830 T_39_PurchaseLine_EH
 {
@@ -12,13 +13,13 @@ codeunit 5407830 T_39_PurchaseLine_EH
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
-                // [PROV] Create sales commission lines for purchase line
+                // [commission] Create sales commission lines for purchase line.
                 CommissionMgt_LC.CreatePurchaseCommissionLines(Rec);
 
-                // beterna MTH 25.07.18: Create or update Purchase Component Line
+                // [component-providing] Create or update Purchase Component Line.
                 ProductionMgt_LC.CreateOrUpdateProductionCompLine(Rec, Rec, RunTrigger);
 
-                // [TB] Adv Text Mgt insert
+                // [adv-text] Adv Text Mgt insert.
                 FashionExtendedTextMgt_LC.TracePurchaseLineOnInsert(Rec);
             end;
     end;
@@ -29,7 +30,7 @@ codeunit 5407830 T_39_PurchaseLine_EH
         PurchaseComponentMgt_LC: Codeunit "Purchase Component Mgt.";
     begin
         if not Rec.IsTemporary() then
-            // beterna MTH 25.07.18: Create or update Purchase Component Line
+            // [component-providing] Create or update Purchase Component Line.
             if RunTrigger then
                 PurchaseComponentMgt_LC.CreateOrUpdateProductionCompLine(Rec, xRec, RunTrigger);
     end;
@@ -43,16 +44,16 @@ codeunit 5407830 T_39_PurchaseLine_EH
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
-                // [Advice] Check if advice line exists
+                // [advice] Check if advice line exists.
                 AdviceMgt_LC.CheckIfDeleteOrderLine(Rec);
 
-                // [IC] Check if action is allowed for linked IC document
+                // [intercompany] Check if action is allowed for linked IC document.
                 ICPostingMgt_LC.PurchLineCheckChange(Rec, 0);
 
-                // Reset "Quantity in Invoice" on purchase receipt line
+                // [cronus-object-functions] Reset "Quantity in Invoice" on purchase receipt line.
                 PurchaseLineFunctions_LC.ResetQuantityInInvoice(Rec);
 
-                // Reset "Quantity in Cr. Memo" on return shipment line
+                // [cronus-object-functions] Reset "Quantity in Cr. Memo" on return shipment line.
                 PurchaseLineFunctions_LC.ResetQuantityInCrMemo(Rec);
             end;
     end;
@@ -69,22 +70,22 @@ codeunit 5407830 T_39_PurchaseLine_EH
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
-                // [PROV] Delete sales commission lines for purchase line
+                // [commission] Delete sales commission lines for purchase line.
                 CommissionMgt_LC.DeletePurchaseDocCommissionLines(Rec);
 
-                // beterna MTH 25.07.18: Create or update Purchase Component Line
+                // [component-providing] Create or update Purchase Component Line.
                 PurchaseComponentMgt_LC.DeleteProductionCompLine(Rec, RunTrigger, RunTrigger);
 
-                // [TB] Adv Text Mgt delete
+                // [adv-text] Adv Text Mgt delete.
                 FashionExtendedTextMgt_LC.TracePurchaseLineOnDelete(Rec);
 
-                // Reset consigment entries
+                // [consignment] Reset consigment entries.
                 ConsignmentMgt_LC.ResetConsigInvLine_FN(Rec);
 
-                // Delete Reservation entries
+                // [cronus-object-functions] Delete Reservation entries.
                 PurchaseLineFunctions_LC.DeleteReservEntryLine_FN(Rec);
 
-                // Delete all purchase lines with same lot code
+                // [lot] Delete all purchase lines with same lot code.
                 LotMgt_LC.DeleteLotFromPurchaseLine_FN(Rec);
             end;
     end;
@@ -94,7 +95,7 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna USC 01.02.18 Update Unit Cost and Amount if item exists
+        // [cronus-object-functions] Update Unit Cost and Amount if item exists.
         PurchaseLineFunctions_LC.BeforeUpdateDirectUnitCost_FN(PurchLine);
     end;
 
@@ -103,7 +104,7 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        //beterna MTH 15.05.18 #1134 Do not replace unit cost wenn unit cost is defined by return reason code
+        // [cronus-object-functions] Do not replace unit cost wenn unit cost is defined by return reason code.
         PurchaseLineFunctions_LC.AfterUpdateDirectUnitCost_FN(PurchLine, xPurchLine, CalledByFieldNo, CurrFieldNo);
     end;
 
@@ -112,9 +113,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.PurchLineCheckChange(Rec, Rec.FieldNo(Rec.Type));
     end;
 
@@ -123,9 +123,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         FashionExtendedTextMgt_LC: Codeunit "Advanced Text Mgt.";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then
-            // [TB] Adv Text Mgt
+            // [adv-text] Adv Text Mgt.
             FashionExtendedTextMgt_LC.TracePurchaseLineValidates(Rec, xRec, Rec.FieldNo(Type));
     end;
 
@@ -135,12 +134,11 @@ codeunit 5407830 T_39_PurchaseLine_EH
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then begin
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.PurchLineCheckChange(Rec, Rec.FieldNo(Rec."No."));
 
-            // Perform FN checks
+            // [cronus-object-functions] Perform FN checks.
             PurchaseLineFunctions_LC.CheckItemNo(Rec, xRec, CurrFieldNo);
         end;
     end;
@@ -151,12 +149,14 @@ codeunit 5407830 T_39_PurchaseLine_EH
         FashionExtendedTextMgt_LC: Codeunit "Advanced Text Mgt.";
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then begin
-            // [TB] Adv Text Mgt
+            // [cronus-object-functions] Set quantity to 1 for gl accounts and ressources.
+            PurchaseLineFunctions_LC.SetQtyToOneForGLAccAndRessource(Rec, CurrFieldNo);
+
+            // [adv-text] Adv Text Mgt.
             FashionExtendedTextMgt_LC.TracePurchaseLineValidates(Rec, xRec, Rec.FieldNo("No."));
 
-            // Calc Gross Sales Profit for No.
+            // [cronus-object-functions] Calc Gross Sales Profit for No.
             PurchaseLineFunctions_LC.CalculateProfitForNo(Rec);
         end;
     end;
@@ -169,13 +169,13 @@ codeunit 5407830 T_39_PurchaseLine_EH
     begin
         // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then begin
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document
             ICPostingMgt_LC.PurchLineCheckChange(Rec, Rec.FieldNo(Quantity));
 
-            // Check if purchase line is assigned to lot
+            // [cronus-object-functions] Check if purchase line is assigned to lot.
             PurchaseLineFunctions_LC.CheckLotCode(Rec, CurrFieldNo);
 
-            // Check if consignment invoice entries existing
+            // [cronus-object-functions] Check if consignment invoice entries existing.
             PurchaseLineFunctions_LC.CheckChangeConsiInvLine_FN(Rec, CurrFieldNo);
         end;
     end;
@@ -185,18 +185,14 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then begin
-            // Set quantity to 1 for gl accounts and ressources
-            PurchaseLineFunctions_LC.SetQtyToOneForGLAccAndRessource(Rec, CurrFieldNo);
-
-            // Set "Amount (LCY)" to zero if amount/quantity is zero
+            // [component-providing] Set "Amount (LCY)" to zero if amount/quantity is zero.
             PurchaseLineFunctions_LC.ResetAmountLCY(Rec);
 
-            // Update "Quantity in Invoice" on
+            // [cronus-object-functions] Update "Quantity in Invoice" on.
             PurchaseLineFunctions_LC.UpdateQuantityInInvoice(Rec, xRec);
 
-            // Update "Quantity in Cr. Memo"
+            // [cronus-object-functions] Update "Quantity in Cr. Memo".
             PurchaseLineFunctions_LC.UpdateQuantityInCrMemo(Rec, xRec);
         end;
     end;
@@ -206,12 +202,11 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 16.01.2020
         if not Rec.IsTemporary() then begin
-            // Calc Gross Sales Profit
+            // [cronus-object-functions] Calc Gross Sales Profit.
             PurchaseLineFunctions_LC.CalculateProfit_FN(Rec);
 
-            // Calc Gross Sales Price
+            // [cronus-object-functions] Calc Gross Sales Price.
             PurchaseLineFunctions_LC.CalcGrossSalesPriceForDirectUnitCost(Rec, CurrFieldNo);
         end;
     end;
@@ -222,9 +217,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // beterna SKe 30.09.2019
         if not PurchaseLine.IsTemporary() then
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.PurchLineCheckChange(PurchaseLine, PurchaseLine.FieldNo(PurchaseLine."Variant Code"));
     end;
 
@@ -233,9 +227,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.PurchLineCheckChange(Rec, Rec.FieldNo(Rec."Unit of Measure Code"));
     end;
 
@@ -244,28 +237,26 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then
-            // [IC] Check if action is allowed for linked IC document
+            // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.PurchLineCheckChange(Rec, Rec.FieldNo("Location Code"));
     end;
 
-    // 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", 'OnAfterValidateEvent', 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
         DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";
+        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then begin
-            // Set "Is Innercompany Posting"
-            PurchaseLineFunctions_LC.SetIsInnerCompanyTransfer(Rec);
+            // [innercompany] Set "Is Innercompany Posting".
+            InnercompanyPostingMgt_LC.SetIsInnerCompanyTransferOnPurchaseLine(Rec);
 
-            // Get() Gross Sales Price for Location
+            // [cronus-object-functions] Get() Gross Sales Price for Location.
             PurchaseLineFunctions_LC.CalcGrossSalesPriceForLocationCode(Rec, xRec);
 
-            // Create FN dimension for location
+            // [cronus-object-functions] Create FN dimension for location.
             DimensionMgtFunctions_LC.CreatePurchaseLineDimForLocation(Rec);
         end;
     end;
@@ -275,9 +266,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 30.09.2019
         if not Rec.IsTemporary() then
-            // Get() Gross Sales Price for Expected Receipt Date
+            // [cronus-object-functions] Get() Gross Sales Price for Expected Receipt Date.
             PurchaseLineFunctions_LC.CalcGrossSalesPriceForExpectedReceiptDate(Rec, xRec);
     end;
 
@@ -288,18 +278,17 @@ codeunit 5407830 T_39_PurchaseLine_EH
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
         ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
     begin
-        // beterna SKe 17.01.2020
         if not PurchLine.IsTemporary() then begin
-            // Calc Gross Sales Price for items without variants
+            // [cronus-object-functions] Calc Gross Sales Price for items without variants.
             PurchaseLineFunctions_LC.CalcGrossSalesPrice(PurchLine, xPurchLine);
 
-            // Get() Consignment Type and posting groups
+            // [consignment] Get() Consignment Type and posting groups.
             ConsignmentMgt_LC.SetConsignmentValuesOnPurchLine(PurchLine, PurchLine.FieldNo("No."));
 
-            // Get() EAN
+            // [cronus-object-functions] Get() EAN.
             PurchaseLineFunctions_LC.GetEAN_FN(PurchLine);
 
-            // Copy FN Fields
+            // [cronus-object-functions] Copy FN Fields.
             PurchaseLineFunctions_LC.CopyFromItem_FN(PurchLine, Item);
         end;
     end;
@@ -309,9 +298,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 20.01.2020
         if not Rec.IsTemporary() then
-            // Set FN fields after variant validation
+            // [cronus-object-functions] Set FN fields after variant validation.
             PurchaseLineFunctions_LC.ValidateVariant_FN(Rec, xRec);
     end;
 
@@ -320,9 +308,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 20.01.2020
         if not Rec.IsTemporary() then
-            // Set FN fields after Item Category Code validation
+            // [cronus-object-functions] Set FN fields after Item Category Code validation.
             PurchaseLineFunctions_LC.ValidateItemCategoryCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
@@ -331,9 +318,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 20.01.2020
         if not PurchLine.IsTemporary() then
-            // Set qty = 1
+            // [cronus-object-functions] Set qty = 1.
             PurchaseLineFunctions_LC.SetGLQty(PurchLine);
     end;
 
@@ -342,9 +328,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 20.01.2020
         if not PurchLine.IsTemporary() then
-            // Calc "Amount (LCY)"
+            // [cronus-object-functions] Calc "Amount (LCY)".
             PurchaseLineFunctions_LC.CalcAmountLCY(PurchLine);
     end;
 
@@ -353,9 +338,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 20.01.2020
         if not PurchLine.IsTemporary() then
-            // Calc Canceled Amount (LCY)
+            // [cronus-object-functions] Calc "Canceled Amount (LCY).
             PurchaseLineFunctions_LC.UpdCanceledAmountLCY_FN(PurchLine);
     end;
 
@@ -364,9 +348,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 16.01.2020
         if not PurchLine.IsTemporary() then
-            // Copy fields from header to line
+            // [cronus-object-functions] Copy fields from header to line.
             PurchaseLineFunctions_LC.InitHeaderDefaults_FN(PurchLine, PurchHeader);
     end;
 
@@ -375,9 +358,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 27.01.2020
         if not PurchLine.IsTemporary() then
-            // Calc fn amount fields
+            // [cronus-object-functions] Calc fn amount fields.
             PurchaseLineFunctions_LC.InitOutstandingAmount_FN(PurchLine, PurchHeader, Currency);
     end;
 
@@ -386,9 +368,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 27.01.2020
         if not PurchaseLine.IsTemporary() then
-            // replaces t39 purchase line UpdateDirectUnitCost()
+            // [cronus-object-functions] Replaces t39 purchase line UpdateDirectUnitCost().
             PurchaseLineFunctions_LC.UpdateDirectUnitCost_FN(PurchaseHeader, PurchaseLine, CalledByFieldNo, CallingFieldNo, IsHandled)
     end;
 
@@ -397,9 +378,8 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
-        // beterna SKe 27.01.2020
         if not PurchaseLine.IsTemporary() then
-            // Calc "Qty. To Overship"
+            // [cronus-object-functions] Calc "Qty. To Overship".
             PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
     end;
 
@@ -408,7 +388,7 @@ codeunit 5407830 T_39_PurchaseLine_EH
     var
         DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";
     begin
-        // Create FN dimension
+        // [cronus-object-functions] Create FN dimension.
         DimensionMgtFunctions_LC.CreatePurchaseLineDim(PurchLine, CallingFieldNo, TableID, No);
     end;
 

@@ -84,7 +84,7 @@ table 5138694 "Admeas. Prod. Development Text"
         if AdmeasurementScaleText_LT.FindSet(false, false) then
             repeat
                 CommentLine_LTT."Line No." := CommentLine_LTT."Line No." + 1;
-                CommentLine_LTT.Comment := AdmeasurementScaleText_LT.Description;
+                CommentLine_LTT.Comment := CopyStr(AdmeasurementScaleText_LT.Description, 1, 80);
                 CommentLine_LTT.Insert();
             until AdmeasurementScaleText_LT.Next() = 0;
 

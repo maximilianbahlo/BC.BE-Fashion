@@ -99,7 +99,7 @@ codeunit 5138728 "Assembly Header Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure OnAfterValidateQuantity_FN(var AssemblyHeader_PT: Record "Assembly Header"; var xAssemblyHeader_PT: Record "Assembly Header"; CurrFieldNo_P: Integer)
+    procedure CallUpdateUnitCost(var AssemblyHeader_PT: Record "Assembly Header"; var xAssemblyHeader_PT: Record "Assembly Header"; CurrFieldNo_P: Integer)
     begin
         // beterna 23.08.2019
         // Übernommen aus TAB900 "Assembly Header" Quantity - OnValidate().

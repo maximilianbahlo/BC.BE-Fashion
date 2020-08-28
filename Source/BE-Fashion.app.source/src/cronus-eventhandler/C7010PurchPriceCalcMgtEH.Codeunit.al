@@ -1,5 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7010 "Purch. Price Calc. Mgt.".
+/// Modules: [cronus-object-functions]
 /// </summary>
 codeunit 5079220 C_7010_PurchPriceCalcMgt_EH
 {
@@ -8,7 +9,7 @@ codeunit 5079220 C_7010_PurchPriceCalcMgt_EH
     var
         PurchPriceCalcFunctions_LC: Codeunit "Purch. Price Calc. Functions";
     begin
-        // beterna KWE 24.01.2020
+        // [cronus-object-functions]
         PurchPriceCalcFunctions_LC.FindPurchPrice_FN(ItemJournalLine, TempPurchasePrice);
     end;
 }

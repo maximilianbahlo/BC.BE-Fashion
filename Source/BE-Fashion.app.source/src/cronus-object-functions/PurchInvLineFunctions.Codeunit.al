@@ -8,7 +8,7 @@ codeunit 5232552 "Purch. Inv. Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure ValidateVendorItemNo_FN(var PurchInvLine_PT: Record "Purch. Inv. Line"; var xPurchInvLine_PT: Record "Purch. Inv. Line"; CurrFieldNo_P: Integer)
+    procedure SetVendorItemNoToUppercase(var PurchInvLine_PT: Record "Purch. Inv. Line"; var xPurchInvLine_PT: Record "Purch. Inv. Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 15.08.2019
         // Übernommen aus TAB123
